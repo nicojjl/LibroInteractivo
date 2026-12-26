@@ -315,10 +315,19 @@
     if (!els?.article) return "Aplicación web";
     const { html } = PyBook;
     const doneSet = getCompletedSet();
-    const totalLessons = (catalog.modules || []).reduce((acc, m) => acc + (m.lessons?.length || 0), 0);
-    const doneLessons = (catalog.modules || []).flatMap((m) => m.lessons || []).filter((l) => doneSet.has(l.id)).length;
+    const modules = catalog.modules || [];
+    const allLessons = modules.flatMap((m) => m.lessons || []);
+    const totalLessons = allLessons.length;
+    const doneLessons = allLessons.filter((l) => doneSet.has(l.id)).length;
+    const nextLesson = allLessons.find((l) => !doneSet.has(l.id)) || allLessons[0] || { id: "tel335-m01-l1", code: "M01 · C1", rawTitle: "Problema, usuarios y necesidades" };
+    const nextModId = modules.find((m) => (m.lessons || []).some((l) => l.id === nextLesson.id))?.id || modules[0]?.id;
+    const primaryCtaLabel = doneLessons === 0
+      ? `Comenzar ${nextLesson.code}`
+      : doneLessons >= totalLessons
+        ? `Repasar ${nextLesson.code}`
+        : `Retomar ${nextLesson.code}`;
 
-    const moduleCards = (catalog.modules || []).map((mod, idx) => {
+    const moduleCards = modules.map((mod) => {
       const done = (mod.lessons || []).filter((l) => doneSet.has(l.id)).length;
       const items = (mod.lessons || []).map((lesson) => {
         const isDone = doneSet.has(lesson.id);
@@ -333,7 +342,7 @@
         `;
       });
       return html`
-        <details class="opt-module-card"${PyBook.raw(idx < 2 ? " open" : "")}>
+        <details class="opt-module-card" data-tel335-module="${mod.id}"${PyBook.raw(mod.id === nextModId ? " open" : "")}>
           <summary class="opt-module-summary">
             <span class="opt-module-summary-main">
               <span class="opt-module-title">${mod.title}</span>
@@ -355,29 +364,39 @@
             <h1>${catalog.course.title}</h1>
             <p class="opt-lead">${catalog.course.subtitle}</p>
             <div class="opt-stats-row">
-              <span class="opt-stat-chip"><strong>Módulos:</strong> ${catalog.modules.length}</span>
+              <span class="opt-stat-chip"><strong>Módulos:</strong> ${modules.length}</span>
               <span class="opt-stat-chip"><strong>Clases:</strong> ${totalLessons} (${catalog.course.totalMinutes} min)</span>
               <span class="opt-stat-chip"><strong>Progreso:</strong> ${doneLessons}/${totalLessons}</span>
             </div>
             <div class="opt-hero-actions">
-              <a href="#tel335-m01-l1" class="code-btn opt-primary-btn">Comenzar M01 · C1</a>
+              <a href="#${nextLesson.id}" class="code-btn opt-primary-btn" id="tel335-resume-btn">${primaryCtaLabel}</a>
               <a href="#${NET_SIM_ID}" class="code-btn">Simulador de red</a>
-              <a href="#tel335-m02-l4" class="code-btn">Petición web (7 pasos)</a>
-              <a href="#tel335-m08-l4" class="code-btn">Reintentos e idempotencia</a>
             </div>
           </header>
 
-          <p>Cada módulo termina con un certamen de 90 minutos. El temario enlaza a la preparación de cada evaluación.</p>
-
           <section aria-labelledby="tel335-mapa-heading">
-            <h2 id="tel335-mapa-heading">Mapa de los 14 módulos (56 clases)</h2>
+            <div class="tel335-syllabus-header">
+              <h2 id="tel335-mapa-heading">Mapa de los 14 módulos (56 clases)</h2>
+              <div class="tel335-syllabus-controls">
+                <button type="button" class="code-btn" id="tel335-expand-all">Expandir todos</button>
+                <button type="button" class="code-btn" id="tel335-collapse-all">Contraer todos</button>
+              </div>
+            </div>
+            <p class="tel335-welcome-note">Cada módulo termina con un certamen de 90 min (formas A/B).</p>
             <div class="opt-syllabus-grid">${moduleCards}</div>
           </section>
         </section>
       `
     );
 
-    setPrevNext(null, { id: "tel335-m01-l1", title: "M01 · C1 · Problema, usuarios y necesidades" });
+    els.article.querySelector("#tel335-expand-all")?.addEventListener("click", () => {
+      els.article.querySelectorAll("details[data-tel335-module]").forEach((d) => { d.open = true; });
+    });
+    els.article.querySelector("#tel335-collapse-all")?.addEventListener("click", () => {
+      els.article.querySelectorAll("details[data-tel335-module]").forEach((d) => { d.open = false; });
+    });
+
+    setPrevNext(null, { id: nextLesson.id, title: `${nextLesson.code} · ${nextLesson.rawTitle}` });
     return "Aplicación web";
   }
 
@@ -550,6 +569,7 @@
             ${svgBody}
           </svg>
         </div>
+        <p class="tel335-scroll-hint" aria-hidden="true">Desliza el diagrama horizontalmente para ver todos los pasos →</p>
         <figcaption><strong>${typeLabels[kind] || "Diagrama"}:</strong> ${diagram.title} — ${diagram.desc} Usa clic o Enter/Espacio en cada nodo o botón.</figcaption>
       </figure>
     `;
@@ -662,10 +682,6 @@
             <p class="opt-lead">${lesson.summary}</p>
             <div class="opt-stats-row">
               ${estChips}
-              <span class="opt-stat-chip">Planteamiento ${ts.planteamiento} min</span>
-              <span class="opt-stat-chip">Diagrama ${ts.explicacionVisual} min</span>
-              <span class="opt-stat-chip">Análisis ${ts.analisisCaso} min</span>
-              <span class="opt-stat-chip">Práctica ${ts.practica} min</span>
               <span class="opt-stat-chip">Ticket: <code>${lesson.problem.ticket}</code></span>
             </div>
           </header>

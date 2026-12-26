@@ -277,7 +277,7 @@
     const order = spec.lessonPilot ? DEFAULT_SECTION_ORDER : resolveSectionOrder(spec);
     const officialTags = (lesson.officialIds || []).length
       ? lesson.officialIds.map((id) => html`<span class="opt-tag">${id}</span>`)
-      : [html`<span class="opt-tag">${categoryLabel(lesson.category)}</span>`];
+      : [];
 
     const blocks = {
       preguntaInicial: () => {

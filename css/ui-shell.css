@@ -1,549 +1,514 @@
-/* Estilos compartidos de shell: Progreso plegable (03), navegación del índice (04) y panel Personalizar (05–06). */
-
 .sidebar-progress-toggle {
-  appearance: none;
-  width: 100%;
-  margin-top: 0.45rem;
-  padding: 0.42rem 0.55rem;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 7px;
-  background: rgba(255, 255, 255, 0.06);
-  color: inherit;
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 0.84rem;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  cursor: pointer;
-  transition: background-color 0.14s ease, border-color 0.14s ease;
+appearance: none;
+width: 100%;
+margin-top: 0.45rem;
+padding: 0.42rem 0.55rem;
+border: 1px solid rgba(255, 255, 255, 0.14);
+border-radius: 7px;
+background: rgba(255, 255, 255, 0.06);
+color: inherit;
+font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+font-size: 0.84rem;
+font-weight: 600;
+display: flex;
+align-items: center;
+justify-content: space-between;
+cursor: pointer;
+transition: background-color 0.14s ease, border-color 0.14s ease;
 }
-
 .sidebar-progress-toggle:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.28);
+background: rgba(255, 255, 255, 0.12);
+border-color: rgba(255, 255, 255, 0.28);
 }
-
 .sidebar-progress-toggle:focus-visible {
-  outline: 2px solid var(--accent, #b8561c);
-  outline-offset: 2px;
+outline: 2px solid var(--accent, #b8561c);
+outline-offset: 2px;
 }
-
 .sidebar-progress-chevron {
-  display: inline-block;
-  font-size: 0.8rem;
-  transition: transform 0.15s ease;
+display: inline-block;
+font-size: 0.8rem;
+transition: transform 0.15s ease;
 }
-
 .sidebar-progress-toggle[aria-expanded="true"] .sidebar-progress-chevron {
-  transform: rotate(90deg);
+transform: rotate(90deg);
 }
-
 .sidebar-course-stats.is-collapsed {
-  display: none;
+display: none;
 }
-
 #sidebar-progress-panel {
-  margin-top: 0.45rem;
-  padding-top: 0.25rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.18rem;
+margin-top: 0.45rem;
+padding-top: 0.25rem;
+display: flex;
+flex-direction: column;
+gap: 0.18rem;
 }
-
 #sidebar-progress-panel[hidden] {
-  display: none;
+display: none;
 }
-
 .sidebar-stat-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-top: 0.26rem;
+display: flex;
+align-items: baseline;
+justify-content: space-between;
+gap: 0.5rem;
+margin-top: 0.26rem;
 }
-
 .sidebar-stat-row .progress-summary {
-  font-size: 0.78rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+font-size: 0.78rem;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
 }
-
 .progress-pct {
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 0.76rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  opacity: 0.9;
-  min-width: 2.6rem;
-  text-align: right;
-  flex-shrink: 0;
+font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+font-size: 0.76rem;
+font-weight: 700;
+font-variant-numeric: tabular-nums;
+opacity: 0.9;
+min-width: 2.6rem;
+text-align: right;
+flex-shrink: 0;
 }
-
 .sidebar-progress-detail-link {
-  margin-top: 0.42rem;
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: inherit;
-  opacity: 0.88;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  align-self: flex-start;
-  padding: 0.15rem 0;
+margin-top: 0.42rem;
+font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+font-size: 0.76rem;
+font-weight: 600;
+color: inherit;
+opacity: 0.88;
+text-decoration: underline;
+text-underline-offset: 2px;
+align-self: flex-start;
+padding: 0.15rem 0;
 }
-
 .sidebar-progress-detail-link:hover,
 .sidebar-progress-detail-link:focus-visible {
-  opacity: 1;
+opacity: 1;
 }
-
-/* Mantener encabezado apilado limpio debajo del nombre del libro en escritorio y móvil */
 .sidebar-header {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0.2rem;
-  position: relative;
+display: flex;
+flex-direction: column;
+align-items: stretch;
+gap: 0.2rem;
+position: relative;
 }
-
 .sidebar-header .brand-link {
-  padding-right: 2rem;
+padding-right: 2rem;
 }
-
 .sidebar-header #sidebar-close {
-  position: absolute;
-  top: 0.85rem;
-  right: 0.75rem;
+position: absolute;
+top: 0.85rem;
+right: 0.75rem;
 }
-
 .ui-custom-panel input[type="range"],
 .ui-custom-panel input[type="checkbox"] {
-  accent-color: var(--accent);
+accent-color: var(--accent);
 }
-
-/* Encargo 04: Navegación del índice con jerarquía, fila clicable completa y cero salto al seleccionar */
 .chapter-nav .nav-row {
-  display: flex;
-  align-items: center;
-  border-radius: 6px;
-  min-height: 2rem;
-  box-sizing: border-box;
-  border: 0;
-  transition: background-color 0.12s ease;
+display: flex;
+align-items: center;
+border-radius: 6px;
+min-height: 2rem;
+box-sizing: border-box;
+border: 0;
+transition: background-color 0.12s ease;
 }
-
 .chapter-nav .nav-row.active {
-  box-shadow: inset 3px 0 0 var(--accent, #b8561c);
-  background: rgba(184, 86, 28, 0.18);
+box-shadow: inset 3px 0 0 var(--accent, #b8561c);
+background: rgba(184, 86, 28, 0.18);
 }
-
 .chapter-nav .nav-row a.nav-label {
-  flex: 1 1 auto;
-  display: flex;
-  align-items: center;
-  min-height: 2rem;
-  padding: 0.24rem 0.45rem 0.24rem 0.2rem;
-  box-sizing: border-box;
-  font-weight: 500;
-  line-height: 1.28;
+flex: 1 1 auto;
+display: flex;
+align-items: center;
+min-height: 2rem;
+padding: 0.24rem 0.45rem 0.24rem 0.2rem;
+box-sizing: border-box;
+font-weight: 500;
+line-height: 1.28;
 }
-
 .chapter-nav .nav-row.active a.nav-label {
-  font-weight: 500; /* Evita salto de ancho al cambiar de ítem activo */
+font-weight: 500;
 }
-
 .chapter-nav .nav-course-root > .nav-row {
-  min-height: 2.35rem;
-  margin-top: 0.18rem;
+min-height: 2.35rem;
+margin-top: 0.18rem;
 }
-
 .chapter-nav .nav-course-btn {
-  flex: 1 1 auto;
-  text-align: left;
-  font-weight: 700;
-  letter-spacing: 0.01em;
+flex: 1 1 auto;
+text-align: left;
+font-weight: 700;
+letter-spacing: 0.01em;
 }
-
 .chapter-nav .nav-children .nav-children {
-  padding-left: 0.85rem;
+padding-left: 0.85rem;
 }
-
 .chapter-nav .nav-toggle-caret {
-  flex-shrink: 0;
-  min-width: 1.65rem;
-  min-height: 1.85rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 5px;
+flex-shrink: 0;
+min-width: 1.65rem;
+min-height: 1.85rem;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+border-radius: 5px;
 }
-
 .chapter-nav .nav-toggle-caret:focus-visible,
 .chapter-nav .nav-row a.nav-label:focus-visible,
 .chapter-nav .nav-module-btn:focus-visible {
-  outline: 2px solid var(--accent, #b8561c);
-  outline-offset: -2px;
+outline: 2px solid var(--accent, #b8561c);
+outline-offset: -2px;
 }
-
-/* Densidad compacta del índice (usada por Encargo 06) */
 [data-sidebar-density="compact"] .chapter-nav .nav-row {
-  min-height: 1.68rem;
+min-height: 1.68rem;
 }
-
 [data-sidebar-density="compact"] .chapter-nav .nav-row a.nav-label {
-  min-height: 1.68rem;
-  padding-top: 0.14rem;
-  padding-bottom: 0.14rem;
-  font-size: 0.82rem;
+min-height: 1.68rem;
+padding-top: 0.14rem;
+padding-bottom: 0.14rem;
+font-size: 0.82rem;
 }
-
 [data-sidebar-density="compact"] .chapter-nav .nav-course-root > .nav-row {
-  min-height: 2rem;
-  margin-top: 0.06rem;
+min-height: 2rem;
+margin-top: 0.06rem;
 }
-
-/* Ocultar herramientas secundarias de la barra superior cuando el usuario lo elige (Encargo 06) */
 [data-hide-pomodoro="1"] .pomodoro-picker,
 [data-hide-github="1"] .topbar-right .external-link {
-  display: none;
+display: none;
 }
-
-/* Botón y panel único Personalizar (Encargos 05–06) */
 .ui-custom-picker {
-  position: relative;
+position: relative;
 }
-
 .ui-custom-trigger {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.34rem 0.62rem;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  background: var(--code-card-bg);
-  color: var(--fg);
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 0.8rem;
-  font-weight: 600;
-  cursor: pointer;
+display: inline-flex;
+align-items: center;
+gap: 0.35rem;
+padding: 0.34rem 0.62rem;
+border: 1px solid var(--border);
+border-radius: 7px;
+background: var(--code-card-bg);
+color: var(--fg);
+font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+font-size: 0.8rem;
+font-weight: 600;
+cursor: pointer;
 }
-
 .ui-custom-trigger:hover {
-  border-color: var(--accent);
-  background: var(--accent-soft);
+border-color: var(--accent);
+background: var(--accent-soft);
 }
-
 .ui-custom-trigger:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+outline: 2px solid var(--accent);
+outline-offset: 2px;
 }
-
 .ui-custom-panel {
-  position: fixed;
-  top: 3.4rem;
-  right: 0.9rem;
-  z-index: 1200;
-  width: min(340px, calc(100vw - 1.5rem));
-  max-height: calc(100vh - 4.4rem);
-  overflow-y: auto;
-  background: var(--code-card-bg);
-  color: var(--fg);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.22);
-  padding: 0.85rem 0.95rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.72rem;
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 0.83rem;
+position: fixed;
+top: 3.4rem;
+right: 0.9rem;
+z-index: 1200;
+width: min(340px, calc(100vw - 1.5rem));
+max-height: calc(100vh - 4.4rem);
+overflow-y: auto;
+background: var(--code-card-bg);
+color: var(--fg);
+border: 1px solid var(--border);
+border-radius: 12px;
+box-shadow: 0 16px 38px rgba(0, 0, 0, 0.22);
+padding: 0.85rem 0.95rem;
+display: flex;
+flex-direction: column;
+gap: 0.72rem;
+font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+font-size: 0.83rem;
 }
-
 .ui-custom-panel[hidden] {
-  display: none;
+display: none;
 }
-
 .ui-custom-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 0.48rem;
+display: flex;
+align-items: center;
+justify-content: space-between;
+border-bottom: 1px solid var(--border);
+padding-bottom: 0.48rem;
 }
-
 .ui-custom-head strong {
-  font-size: 0.95rem;
-  color: var(--accent);
+font-size: 0.95rem;
+color: var(--accent);
 }
-
 .ui-custom-sec {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  padding-bottom: 0.6rem;
-  border-bottom: 1px solid var(--border);
+display: flex;
+flex-direction: column;
+gap: 0.4rem;
+padding-bottom: 0.6rem;
+border-bottom: 1px solid var(--border);
 }
-
 .ui-custom-sec:last-of-type {
-  border-bottom: 0;
-  padding-bottom: 0;
+border-bottom: 0;
+padding-bottom: 0;
 }
-
 .ui-custom-sec-title {
-  margin: 0;
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--fg-muted);
+margin: 0;
+font-size: 0.72rem;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 0.05em;
+color: var(--fg-muted);
 }
-
 .ui-custom-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.34rem;
+display: flex;
+flex-wrap: wrap;
+gap: 0.34rem;
 }
-
 .ui-chip-btn {
-  appearance: none;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--fg);
-  border-radius: 6px;
-  padding: 0.3rem 0.56rem;
-  font-family: inherit;
-  font-size: 0.78rem;
-  font-weight: 600;
-  cursor: pointer;
+appearance: none;
+border: 1px solid var(--border);
+background: var(--bg);
+color: var(--fg);
+border-radius: 6px;
+padding: 0.3rem 0.56rem;
+font-family: inherit;
+font-size: 0.78rem;
+font-weight: 600;
+cursor: pointer;
 }
-
 .ui-chip-btn:hover {
-  border-color: var(--accent);
+border-color: var(--accent);
 }
-
 .ui-chip-btn[aria-pressed="true"] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
+background: var(--accent);
+border-color: var(--accent);
+color: #fff;
 }
-
 [data-theme="ayu"] .ui-chip-btn[aria-pressed="true"] {
-  color: #0f1419;
+color: #0f1419;
 }
-
 .ui-custom-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 0.5rem;
 }
-
 .ui-custom-check {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  cursor: pointer;
-  font-size: 0.81rem;
+display: flex;
+align-items: center;
+gap: 0.45rem;
+cursor: pointer;
+font-size: 0.81rem;
 }
-
 .ui-custom-foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.4rem;
-  padding-top: 0.45rem;
-  border-top: 1px solid var(--border);
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: space-between;
+gap: 0.4rem;
+padding-top: 0.45rem;
+border-top: 1px solid var(--border);
 }
-
 .ui-custom-note {
-  margin: 0;
-  font-size: 0.72rem;
-  color: var(--fg-muted);
+margin: 0;
+font-size: 0.72rem;
+color: var(--fg-muted);
 }
-
 .ui-custom-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  font-size: 0.78rem;
+display: flex;
+flex-wrap: wrap;
+gap: 0.5rem;
+font-size: 0.78rem;
 }
-
 .ui-custom-links a,
 .ui-custom-links button {
-  color: var(--accent);
-  background: none;
-  border: 0;
-  padding: 0;
-  font: inherit;
-  text-decoration: underline;
-  cursor: pointer;
+color: var(--accent);
+background: none;
+border: 0;
+padding: 0;
+font: inherit;
+text-decoration: underline;
+cursor: pointer;
 }
-
 @media (max-width: 680px) {
-  .ui-custom-trigger-lbl {
-    display: none;
-  }
+.ui-custom-trigger-lbl {
+display: none;
 }
-
-/* Encargos 07–08: Ancho, zoom al 200%, tipografía legible y barras de desplazamiento consistentes */
+}
 .content-area {
-  scrollbar-width: thin;
-  scrollbar-color: color-mix(in srgb, var(--fg-muted) 45%, transparent) transparent;
+scrollbar-width: thin;
+scrollbar-color: color-mix(in srgb, var(--fg-muted) 45%, transparent) transparent;
 }
-
 .chapter-nav,
 .ui-custom-panel,
 .rlab-log-list,
 .rlab-term {
-  scrollbar-width: thin;
-  scrollbar-color: color-mix(in srgb, var(--fg-muted) 45%, transparent) transparent;
+scrollbar-width: thin;
+scrollbar-color: color-mix(in srgb, var(--fg-muted) 45%, transparent) transparent;
 }
-
-/* Longitud de línea cómoda para prosa sin recortar tablas, código, editores ni lienzos */
 .chapter-article > p,
 .chapter-article > ul,
 .chapter-article > ol,
 .chapter-article .welcome-lead {
-  max-width: 72ch;
+max-width: 72ch;
 }
-
 .table-wrap,
 .chapter-article pre,
 .redes-svg-wrap,
 .opt-viz-wrap {
-  max-width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
+max-width: 100%;
+overflow-x: auto;
+-webkit-overflow-scrolling: touch;
 }
-
-/* Indicador de carga único y contenido estable sin saltos bruscos */
 .ui-loading-skeleton {
-  display: block;
-  min-height: 1.5rem;
-  border-radius: 6px;
-  padding: 0.45rem 0.7rem;
-  font-size: 0.86rem;
-  color: var(--fg-muted);
-  background: color-mix(in srgb, var(--border) 42%, transparent);
+display: block;
+min-height: 1.5rem;
+border-radius: 6px;
+padding: 0.45rem 0.7rem;
+font-size: 0.86rem;
+color: var(--fg-muted);
+background: color-mix(in srgb, var(--border) 42%, transparent);
 }
-
-/* Reorganización limpia de la barra superior y controles bajo zoom 200% o pantalla estrecha */
 .topbar {
-  flex-wrap: wrap;
-  row-gap: 0.35rem;
+flex-wrap: wrap;
+row-gap: 0.35rem;
 }
-
 .topbar-right {
-  flex-wrap: wrap;
-  justify-content: flex-end;
+flex-wrap: wrap;
+justify-content: flex-end;
 }
-
-/* Respeta animaciones desactivadas por usuario o sistema */
 [data-motion-off] *,
 [data-motion-off] *::before,
 [data-motion-off] *::after {
-  transition-duration: 0.001ms !important;
-  animation-duration: 0.001ms !important;
+transition-duration: 0.001ms !important;
+animation-duration: 0.001ms !important;
 }
-
 @media (prefers-reduced-motion: reduce) {
-  .sidebar-progress-toggle,
-  .sidebar-progress-chevron,
-  .chapter-nav .nav-row {
-    transition: none;
-  }
+.sidebar-progress-toggle,
+.sidebar-progress-chevron,
+.chapter-nav .nav-row {
+transition: none;
 }
-
-/* Encargos 12, 15 y 23: Jerarquía de preguntas, filas clicables completas, foco visible y botones consistentes */
+}
 .quiz-option {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.55rem;
-  padding: 0.52rem 0.68rem;
-  border-radius: 7px;
-  border: 1px solid var(--border);
-  background: var(--code-card-bg);
-  cursor: pointer;
-  line-height: 1.45;
-  box-sizing: border-box;
-  width: 100%;
-  margin-bottom: 0.38rem;
+display: flex;
+align-items: flex-start;
+gap: 0.55rem;
+padding: 0.52rem 0.68rem;
+border-radius: 7px;
+border: 1px solid var(--border);
+background: var(--code-card-bg);
+cursor: pointer;
+line-height: 1.45;
+box-sizing: border-box;
+width: 100%;
+margin-bottom: 0.38rem;
 }
-
 .quiz-option:hover {
-  border-color: var(--accent);
-  background: var(--accent-soft);
+border-color: var(--accent);
+background: var(--accent-soft);
 }
-
 .quiz-option:has(input:focus-visible) {
-  outline: 2.5px solid var(--accent);
-  outline-offset: 2px;
+outline: 2.5px solid var(--accent);
+outline-offset: 2px;
 }
-
 .quiz-option:has(input:checked) {
-  border-color: var(--accent);
-  background: var(--accent-soft);
+border-color: var(--accent);
+background: var(--accent-soft);
 }
-
 .quiz-option input[type="radio"],
 .quiz-option input[type="checkbox"] {
-  margin-top: 0.22rem;
-  flex-shrink: 0;
-  accent-color: var(--accent);
+margin-top: 0.22rem;
+flex-shrink: 0;
+accent-color: var(--accent);
 }
-
-/* Encargo 24: Etiquetas de formularios claras, errores junto al campo y foco consistente */
 .chapter-article input:focus-visible,
 .chapter-article select:focus-visible,
 .chapter-article textarea:focus-visible,
 .chapter-article button:focus-visible,
 .chapter-article a:focus-visible,
 .search-inner input:focus-visible {
-  outline: 2.5px solid var(--accent);
-  outline-offset: 2px;
+outline: 2.5px solid var(--accent);
+outline-offset: 2px;
 }
-
 .chapter-article select {
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
-
 .chapter-article code,
 .chapter-article pre,
 .chapter-article kbd {
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
-
-/* Encargos 16–21: Separación visual limpia en código/salida y controles de barra de herramientas */
 .chapter-actions {
-  flex-wrap: wrap;
-  gap: 0.6rem;
+flex-wrap: wrap;
+gap: 0.6rem;
 }
-
 .welcome-course {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
+display: flex;
+flex-direction: column;
+gap: 0.35rem;
 }
-
 .welcome-course:focus-visible {
-  outline: 2.5px solid var(--accent);
-  outline-offset: 2px;
+outline: 2.5px solid var(--accent);
+outline-offset: 2px;
 }
-
-/* Encargos 19 y 27: Respeta ancho en móvil 390 px incluso con texto grande */
 @media (max-width: 480px) {
-  .chapter-article {
-    overflow-wrap: break-word;
-  }
-  .ui-custom-panel {
-    right: 0.5rem;
-    width: calc(100vw - 1rem);
-  }
-  .chapter-actions .complete-btn {
-    width: 100%;
-    justify-content: center;
-  }
+.chapter-article {
+overflow-wrap: break-word;
+}
+.ui-custom-panel {
+right: 0.5rem;
+width: calc(100vw - 1rem);
+}
+.chapter-actions .complete-btn {
+width: 100%;
+justify-content: center;
+}
+}
+@media (min-width: 760px) {
+.topbar {
+flex-wrap: nowrap;
+}
+.topbar-left,
+.topbar-right {
+flex-shrink: 0;
+}
+.topbar-title {
+flex: 1 1 auto;
+min-width: 0;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+text-align: center;
+padding-inline: 0.5rem;
+}
+}
+#study-goal-root:empty {
+display: none;
+}
+#chapter-article .tldr-box:has(+ .lesson-meta) {
+display: none;
+}
+.tel335-syllabus-header {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: space-between;
+gap: 0.65rem;
+margin-bottom: 0.85rem;
+}
+.tel335-syllabus-header h2 {
+margin: 0;
+}
+.tel335-syllabus-controls {
+display: flex;
+flex-wrap: wrap;
+gap: 0.45rem;
+}
+.tel335-scroll-hint {
+display: none;
+margin: 0.45rem 0 0;
+font-size: 0.78rem;
+color: var(--fg-muted);
+}
+@media (max-width: 720px) {
+.tel335-scroll-hint {
+display: block;
+}
+.tel335-diagram-svg {
+min-width: 560px;
+}
 }
