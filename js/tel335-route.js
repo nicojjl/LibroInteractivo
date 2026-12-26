@@ -677,7 +677,7 @@
       html`
         <div class="tel335-lesson">
           <header class="opt-hero">
-            <p class="opt-eyebrow">${mod.title} · ${lesson.code}</p>
+            <p class="opt-eyebrow">${mod.title} · ${lesson.code.split("·").pop().trim()}</p>
             <h1>${lesson.rawTitle}</h1>
             <p class="opt-lead">${lesson.summary}</p>
             <div class="opt-stats-row">
@@ -706,7 +706,6 @@
           <section>
             <h2>3 · Comparativa y ejemplo (${ts.analisisCaso} min)</h2>
             <h3>${lesson.analysis.title}</h3>
-            <p>Compara las alternativas del caso y explica qué evidencia usarías para decidir entre ellas.</p>
             <div class="tel335-table-wrap">
               <table class="tel335-table">
                 <thead><tr>${ths}</tr></thead>

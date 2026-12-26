@@ -417,7 +417,7 @@
             ]);
         return html`
           <section class="callout opt-block opt-block-resumen" data-opt-section="resumen">
-            <p class="opt-summary-kicker">Conclusión · ${lesson.code}</p>
+            <p class="opt-summary-kicker">${lesson.code}</p>
             <h2>Resumen y cierre</h2>
             <ul class="opt-summary-list">
               ${points.map((point) => html`
@@ -538,7 +538,7 @@
           </section>` : ""}
           ${spec.introduccion ? html`
             <section class="opt-introduction" aria-label="Introducción">
-              <p class="opt-review-kicker">Clase ${lesson.code} · Introducción</p>
+              <p class="opt-review-kicker">Clase ${lesson.code}</p>
               <h2>Introducción</h2>
               <p class="opt-intro-lead">${spec.introduccion.lead}</p>
               <div class="opt-intro-layout">

@@ -476,9 +476,7 @@ text-align: center;
 padding-inline: 0.5rem;
 }
 }
-#study-goal-root:empty {
-display: none;
-}
+#study-goal-root:empty,.stage-card:empty{display:none;}
 #chapter-article .tldr-box:has(+ .lesson-meta) {
 display: none;
 }
