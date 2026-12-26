@@ -79,6 +79,9 @@ jobs:
       - name: Comprobar Redes y simuladores en Chromium
         run: npm run test:redes:browser
 
+      - name: Comprobar interfaz y recorridos UI en Chromium
+        run: npm run test:ui
+
       - name: Subir informe HTML de Playwright
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

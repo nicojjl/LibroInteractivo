@@ -61,9 +61,13 @@ Generadas con `node tools/capture-ui-lote2.mjs` y `node tools/capture-ui-lote2.m
 | `npm run test:stamp` | ✅ OK | 20 referencias en `index.html` y 150 en `assetHashes`. |
 | `npm run test:aplicacion-web` | ✅ OK | 14 módulos, 56 clases, 14 certámenes A/B y chequeo de sesgo. |
 | `npm run test:optimizacion` | ✅ OK | Fases y plantillas verificadas. |
-| `npm run test:ui` | ✅ OK | `test-ui-shell`, `test-ui-regressions` (7 rutas 1280/390, `openBookMs=185`, `openLessonMs=76`) y `test-ui-lote2` (7 recorridos + móvil 390 px, 0 errores JS). |
+| `npm run test:ui` | ✅ OK | `test-ui-shell`, `test-ui-regressions` (7 rutas 1280/390, `openBookMs=185`, `openLessonMs=76`) y `test-ui-lote2` (7 recorridos + móvil 390 px, 0 errores JS). Conectada al job `browser` de `.github/workflows/validate.yml` (`+15.2 s` medidos en local). |
 | `npm run test:a11y` | ✅ OK | `165` capítulos y `172` escrituras HTML (`61` propias) revisadas. |
 | `npm run test:xss` | ✅ OK | Saneamiento XSS verificado. |
 | `npm run check:links` | ✅ OK | `165` capítulos y `43` términos de glosario, 0 enlaces rotos. |
+
+> **Nota explícita sobre audio en dictado (`#ingles-anki`):** la prueba automatizada `tools/test-ui-lote2.mjs` comprueba la **interacción en Chromium** (estados `aria-pressed`, botones `Reproducir`/`Repetir`/`Velocidad lenta 0.75×` y 2 invocaciones a un doble simulado de `speechSynthesis` con `rate: 0.75`). **No comprueba audio audible real ni voces reales del sistema operativo.**
+
+> **Capturas versionadas:** `npm run test:ui` no reescribe capturas versionadas (`test-ui-shell.mjs` solo escribe PNG en `test-results/ui-shots/` con `--shots` o `UI_SHOTS=1`; `test-ui-regressions.mjs` y `test-ui-lote2.mjs` no escriben capturas).
 
 Nota sobre `css/ui-shell.css`: al compactar comentarios y espacios en blanco (`13,360 → 10,716 B`) se mantuvo el precache del SW dentro del límite estricto de `1,500,000` bytes sin modificar ningún umbral ni eliminar reglas CSS.
