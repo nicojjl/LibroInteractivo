@@ -371,10 +371,10 @@
       const freeLab = {
         id: FREE_LAB_ID,
         code: "Laboratorio libre",
-        title: "Banco de pruebas L2/L3/VLAN/DHCP/IPv6",
+        title: "Modo libre estilo Packet Tracer",
         brief: "",
-        initialTopology: window.RedesEngine.defaultLan(),
-        capabilities: { addPc: true, addSwitch: true, addRouter: true, vlans: true, dhcpDns: true, ipv6: true },
+        initialTopology: window.RedesEngine.createState({ nodes: [], links: [] }),
+        capabilities: { addPc: true, addSwitch: true, addRouter: true, addServer: true, addCloud: true, vlans: true, dhcpDns: true, ipv6: true },
       };
       activeUnmount = window.RedesLabView.mount(els.article, {
         lab: freeLab,

@@ -27,34 +27,40 @@
   }
 
   function makePcSvg() {
-    const svg = svgEl("svg", { viewBox: "0 0 92 60", class: "netsim-node-icon", "aria-hidden": "true", focusable: "false" });
-    // Monitor
-    svg.appendChild(svgEl("rect", { x: "6", y: "6", width: "54", height: "38", rx: "4", fill: "#ebe7df", stroke: "#4a4642", "stroke-width": "2" }));
-    svg.appendChild(svgEl("rect", { x: "11", y: "11", width: "44", height: "28", rx: "2", fill: "#fffcf7", stroke: "#9c948b", "stroke-width": "1.2" }));
-    svg.appendChild(svgEl("line", { x1: "26", y1: "44", x2: "24", y2: "53", stroke: "#4a4642", "stroke-width": "2" }));
-    svg.appendChild(svgEl("line", { x1: "40", y1: "44", x2: "42", y2: "53", stroke: "#4a4642", "stroke-width": "2" }));
-    svg.appendChild(svgEl("line", { x1: "18", y1: "53", x2: "48", y2: "53", stroke: "#4a4642", "stroke-width": "2.2", "stroke-linecap": "round" }));
-    // Torre
-    svg.appendChild(svgEl("rect", { x: "66", y: "6", width: "20", height: "47", rx: "3", fill: "#ebe7df", stroke: "#4a4642", "stroke-width": "2" }));
-    svg.appendChild(svgEl("line", { x1: "71", y1: "14", x2: "81", y2: "14", stroke: "#78716a", "stroke-width": "1.8" }));
-    svg.appendChild(svgEl("line", { x1: "71", y1: "19", x2: "81", y2: "19", stroke: "#78716a", "stroke-width": "1.8" }));
-    svg.appendChild(svgEl("circle", { cx: "76", cy: "44", r: "2.2", fill: "#1f8a5b" }));
+    const st = { stroke: "var(--pt-stroke)", "stroke-width": "2", "stroke-linejoin": "round", "stroke-linecap": "round" };
+    const svg = svgEl("svg", { viewBox: "0 0 112 68", class: "netsim-node-icon", "aria-hidden": "true", focusable: "false" });
+    svg.appendChild(svgEl("rect", { x: "8", y: "6", width: "56", height: "36", rx: "4", fill: "var(--pt-fill)", ...st }));
+    svg.appendChild(svgEl("rect", { x: "13", y: "11", width: "46", height: "26", rx: "2", fill: "var(--pt-screen)", stroke: "var(--pt-stroke)", "stroke-width": "1.2" }));
+    svg.appendChild(svgEl("path", { d: "M30 42 l-2 7 h16 l-2 -7 M22 49 h28", fill: "none", ...st }));
+    svg.appendChild(svgEl("rect", { x: "72", y: "6", width: "26", height: "45", rx: "3", fill: "var(--pt-fill)", ...st }));
+    svg.appendChild(svgEl("line", { x1: "78", y1: "14", x2: "92", y2: "14", stroke: "var(--pt-stroke)", "stroke-width": "1.6" }));
+    svg.appendChild(svgEl("line", { x1: "78", y1: "20", x2: "92", y2: "20", stroke: "var(--pt-stroke)", "stroke-width": "1.6" }));
+    svg.appendChild(svgEl("circle", { cx: "85", cy: "41", r: "2.4", fill: "var(--pt-arrow)" }));
+    svg.appendChild(svgEl("polygon", { points: "10,55 62,55 68,63 4,63", fill: "var(--pt-fill-top)", ...st, "stroke-width": "1.7" }));
+    svg.appendChild(svgEl("ellipse", { cx: "85", cy: "59", rx: "7", ry: "4.5", fill: "var(--pt-fill-top)", ...st, "stroke-width": "1.7" }));
     return svg;
   }
 
   function makeSwitchSvg() {
-    const svg = svgEl("svg", { viewBox: "0 0 112 46", class: "netsim-node-icon", "aria-hidden": "true", focusable: "false" });
-    // Chasis frontal + tapa en perspectiva discreta
-    svg.appendChild(svgEl("polygon", { points: "12,6 100,6 108,16 4,16", fill: "#ebe7df", stroke: "#4a4642", "stroke-width": "2", "stroke-linejoin": "round" }));
-    svg.appendChild(svgEl("rect", { x: "4", y: "16", width: "104", height: "24", rx: "3", fill: "#f4f1ea", stroke: "#4a4642", "stroke-width": "2" }));
-    // Puertos
+    const st = { stroke: "var(--pt-stroke)", "stroke-width": "2", "stroke-linejoin": "round", "stroke-linecap": "round" };
+    const svg = svgEl("svg", { viewBox: "0 0 112 52", class: "netsim-node-icon", "aria-hidden": "true", focusable: "false" });
+    svg.appendChild(svgEl("polygon", { points: "14,6 98,6 108,22 4,22", fill: "var(--pt-fill-top)", ...st }));
+    svg.appendChild(svgEl("rect", { x: "4", y: "22", width: "104", height: "23", rx: "2.5", fill: "var(--pt-fill-side)", ...st }));
+    const arrow = (x1, y1, x2, y2, dir) => {
+      svg.appendChild(svgEl("line", { x1, y1, x2, y2, stroke: "var(--pt-arrow)", "stroke-width": "2", "stroke-linecap": "round" }));
+      svg.appendChild(svgEl("polyline", { points: dir > 0 ? `${x2 - 5},${y2 - 3.5} ${x2},${y2} ${x2 - 5},${y2 + 3.5}` : `${x2 + 5},${y2 - 3.5} ${x2},${y2} ${x2 + 5},${y2 + 3.5}`, fill: "none", stroke: "var(--pt-arrow)", "stroke-width": "1.8", "stroke-linecap": "round", "stroke-linejoin": "round" }));
+    };
+    arrow(52, 11, 28, 11, -1);
+    arrow(58, 11, 82, 11, 1);
+    arrow(46, 17, 22, 17, -1);
+    arrow(64, 17, 88, 17, 1);
     for (let row = 0; row < 2; row++) {
       for (let col = 0; col < 10; col++) {
-        svg.appendChild(svgEl("rect", { x: String(11 + col * 7.5), y: String(22 + row * 8), width: "5", height: "5", rx: "0.8", fill: "#2e2a27" }));
+        svg.appendChild(svgEl("rect", { x: String(11 + col * 7.8), y: String(27 + row * 7.5), width: "5.2", height: "5.2", rx: "0.8", fill: "var(--pt-port-bg)" }));
       }
     }
-    svg.appendChild(svgEl("circle", { cx: "95", cy: "24", r: "2.1", fill: "#1f8a5b" }));
-    svg.appendChild(svgEl("circle", { cx: "95", cy: "31", r: "2.1", fill: "#1f8a5b" }));
+    svg.appendChild(svgEl("circle", { cx: "95", cy: "30", r: "2", fill: "var(--pt-port-up)" }));
+    svg.appendChild(svgEl("circle", { cx: "95", cy: "37", r: "2", fill: "var(--pt-port-up)" }));
     return svg;
   }
 
@@ -150,7 +156,7 @@
           isActive && ev.protocol === "ERROR" ? "is-active-error" : "",
         ].filter(Boolean).join(" ");
 
-        const line = svgEl("line", { x1: pA.x, y1: pA.y, x2: pB.x, y2: pB.y, class: cls });
+        const line = svgEl("line", { x1: pA.x, y1: pA.y, x2: pB.x, y2: pB.y, class: cls, "data-ns-link": link.id });
         line.setAttribute("vector-effect", "non-scaling-stroke");
         svg.appendChild(line);
 
@@ -184,9 +190,11 @@
         const px2 = pB.x - (dx / dist) * offset;
         const py2 = pB.y - (dy / dist) * offset;
         const d1 = el("span", dotCls);
+        d1.dataset.nsDot = `${link.id}-a`;
         d1.style.left = `${px1}%`;
         d1.style.top = `${py1}%`;
         const d2 = el("span", dotCls);
+        d2.dataset.nsDot = `${link.id}-b`;
         d2.style.left = `${px2}%`;
         d2.style.top = `${py2}%`;
         canvas.append(d1, d2);
@@ -266,10 +274,55 @@
           const dy = e.clientY - dragging.startY;
           if (Math.abs(dx) > 4 || Math.abs(dy) > 4) dragging.moved = true;
           if (!dragging.moved) return;
-          const nx = dragging.origX + (dx / dragging.rect.width) * 100;
-          const ny = dragging.origY + (dy / dragging.rect.height) * 100;
-          btn.style.left = `${Math.min(92, Math.max(8, nx))}%`;
-          btn.style.top = `${Math.min(84, Math.max(16, ny))}%`;
+          const nx = Math.min(92, Math.max(8, dragging.origX + (dx / dragging.rect.width) * 100));
+          const ny = Math.min(84, Math.max(16, dragging.origY + (dy / dragging.rect.height) * 100));
+          btn.style.left = `${nx}%`;
+          btn.style.top = `${ny}%`;
+          posMap.set(node.id, { x: nx, y: ny });
+          state.links.forEach((lk) => {
+            const a = posMap.get(lk.from);
+            const b = posMap.get(lk.to);
+            const lEl = svg.querySelector(`line[data-ns-link="${lk.id}"]`);
+            if (!a || !b || !lEl) return;
+            lEl.setAttribute("x1", String(a.x)); lEl.setAttribute("y1", String(a.y));
+            lEl.setAttribute("x2", String(b.x)); lEl.setAttribute("y2", String(b.y));
+            const ldx = b.x - a.x; const ldy = b.y - a.y; const ld = Math.hypot(ldx, ldy) || 1;
+            const lo = Math.min(isMobile ? 12 : 9.5, ld * 0.28);
+            const da = canvas.querySelector(`[data-ns-dot="${lk.id}-a"]`);
+            const db = canvas.querySelector(`[data-ns-dot="${lk.id}-b"]`);
+            if (da) { da.style.left = `${a.x + (ldx / ld) * lo}%`; da.style.top = `${a.y + (ldy / ld) * lo}%`; }
+            if (db) { db.style.left = `${b.x - (ldx / ld) * lo}%`; db.style.top = `${b.y - (ldy / ld) * lo}%`; }
+          });
+        });
+
+        btn.addEventListener("contextmenu", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          document.querySelectorAll(".pt-ctx-menu").forEach((m) => m.remove());
+          const menu = el("div", "pt-ctx-menu");
+          menu.setAttribute("role", "menu");
+          menu.appendChild(el("div", "pt-ctx-head", node.label));
+          const addItem = (txt, fn, cls = "") => {
+            const mb = el("button", `pt-ctx-item ${cls}`.trim(), txt);
+            mb.type = "button";
+            mb.addEventListener("click", (ev2) => { ev2.stopPropagation(); menu.remove(); fn(); });
+            menu.appendChild(mb);
+          };
+          addItem("Enlazar cable...", () => { tool = "cable"; cableSourceId = node.id; selectedNodeId = node.id; statusBanner = `Origen de cable: ${node.label}. Elige el destino.`; render(); });
+          addItem("Configurar", () => { selectedNodeId = node.id; activeTab = "topology"; render(); });
+          if (node.type === "pc") {
+            addItem("Abrir consola", () => { consolePcId = node.id; activeTab = "console"; render(); });
+          }
+          addItem(`Eliminar ${node.label}`, () => {
+            const res = engine.removeNode(state, node.id);
+            if (res.ok) { state = res.state; if (selectedNodeId === node.id) selectedNodeId = null; ensureValidConsolePc(); render(); }
+          }, "is-danger");
+          document.body.appendChild(menu);
+          const mr = menu.getBoundingClientRect();
+          menu.style.left = `${Math.min(window.innerWidth - mr.width - 12, Math.max(12, e.clientX))}px`;
+          menu.style.top = `${Math.min(window.innerHeight - mr.height - 12, Math.max(12, e.clientY))}px`;
+          const dismiss = () => { menu.remove(); document.removeEventListener("click", dismiss); };
+          setTimeout(() => document.addEventListener("click", dismiss), 0);
         });
 
         btn.addEventListener("pointerup", (e) => {

@@ -246,10 +246,10 @@
   function addNode(state, type, opts = {}) {
     const next = clone(state);
     const seq = next.nextNodeSeq++;
-    const label = opts.label || `${type === "pc" ? "PC" : type === "switch" ? "Switch" : type === "router" ? "R" : "SRV"}-${seq}`;
+    const label = opts.label || `${type === "pc" ? "PC" : type === "switch" ? "Switch" : type === "router" ? "Router" : type === "cloud" ? "Cloud" : "Server"}${seq}`;
     const id = opts.id || `${type}-${seq}`;
     const x = opts.x ?? Math.min(86, Math.max(14, 24 + ((seq * 17) % 60)));
-    const y = opts.y ?? (type === "pc" ? 72 : 28);
+    const y = opts.y ?? (type === "pc" ? 70 : type === "cloud" ? 24 : 46);
     if (type === "pc") {
       next.nodes.push({
         id, type: "pc", label,
@@ -267,9 +267,11 @@
     } else if (type === "switch") {
       next.nodes.push({ id, type: "switch", label, ports: 24, mac: macForSeq(100 + seq), x, y });
     } else if (type === "router") {
-      next.nodes.push({ id, type: "router", label, interfaces: opts.interfaces || [], staticRoutes: opts.staticRoutes || [], mac: macForSeq(200 + seq), x, y });
+      next.nodes.push({ id, type: "router", label, interfaces: opts.interfaces || [{ id: "gi0", name: "Gi0/0", ip: `192.168.${Math.min(250, seq)}.1`, prefix: 24, up: true }, { id: "gi1", name: "Gi0/1", ip: `10.0.${Math.min(250, seq)}.1`, prefix: 30, up: true }], staticRoutes: opts.staticRoutes || [], mac: macForSeq(200 + seq), x, y });
     } else if (type === "server") {
-      next.nodes.push({ id, type: "server", label, ip: opts.ip || "192.168.1.2", prefix: opts.prefix ?? 24, gateway: opts.gateway || "", mac: macForSeq(150 + seq), dhcp: opts.dhcp || null, dns: opts.dns || null, x, y });
+      next.nodes.push({ id, type: "server", label, ip: opts.ip || "192.168.1.2", prefix: opts.prefix ?? 24, gateway: opts.gateway || "", mac: macForSeq(150 + seq), dhcp: opts.dhcp || { enabled: false, poolStart: "192.168.1.100", poolEnd: "192.168.1.120", prefix: 24, gateway: "", dns: "", leases: {} }, dns: opts.dns || { enabled: true, records: {} }, x, y });
+    } else if (type === "cloud") {
+      next.nodes.push({ id, type: "cloud", label, ports: 4, mac: macForSeq(220 + seq), x, y });
     } else {
       return { ok: false, state, error: `Tipo no soportado: ${type}` };
     }

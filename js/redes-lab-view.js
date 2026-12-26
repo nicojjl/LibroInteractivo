@@ -1,5 +1,8 @@
-/* Vista interactiva de laboratorios y certámenes de "Redes de computadoras".
- * Consume RedesEngine y RedesGrader; construye el DOM sin innerHTML inseguro.
+/* Vista interactiva estilo Cisco Packet Tracer para "Redes de computadoras".
+ * - SVGs adaptables a los 4 temas (Papel, Claro, Oscuro, Noche) vía variables --pt-*.
+ * - Arrastre libre en tiempo real (cables, puertos y etiquetas siguen al nodo).
+ * - Menú contextual (clic derecho o Shift+F10) para enlazar, configurar, consola, ping o eliminar.
+ * - Modo libre inicia vacío para construir desde cero.
  */
 (function () {
   "use strict";
@@ -19,25 +22,103 @@
     return n;
   }
 
-  function deviceIcon(type) {
-    const svg = svgEl("svg", { viewBox: "0 0 64 40", width: "54", height: "34", "aria-hidden": "true", focusable: "false" });
-    if (type === "switch") {
-      svg.appendChild(svgEl("rect", { x: "4", y: "10", width: "56", height: "20", rx: "3", fill: "#ebe7df", stroke: "#4a4642", "stroke-width": "2" }));
-      for (let i = 0; i < 6; i++) svg.appendChild(svgEl("rect", { x: String(10 + i * 7), y: "16", width: "4.5", height: "8", rx: "0.8", fill: "#2e2a27" }));
-    } else if (type === "router") {
-      svg.appendChild(svgEl("ellipse", { cx: "32", cy: "20", rx: "20", ry: "13", fill: "#ebe7df", stroke: "#4a4642", "stroke-width": "2" }));
-      svg.appendChild(svgEl("path", { d: "M22 20h20M32 11v18M25 16l-4 4 4 4M39 16l4 4-4 4", fill: "none", stroke: "#963f0e", "stroke-width": "2", "stroke-linecap": "round" }));
-    } else if (type === "server") {
-      svg.appendChild(svgEl("rect", { x: "16", y: "4", width: "32", height: "32", rx: "3", fill: "#ebe7df", stroke: "#4a4642", "stroke-width": "2" }));
-      svg.appendChild(svgEl("line", { x1: "22", y1: "12", x2: "42", y2: "12", stroke: "#4a4642", "stroke-width": "2" }));
-      svg.appendChild(svgEl("line", { x1: "22", y1: "20", x2: "42", y2: "20", stroke: "#4a4642", "stroke-width": "2" }));
-      svg.appendChild(svgEl("circle", { cx: "38", cy: "29", r: "2.4", fill: "#1f8a5b" }));
-    } else {
-      svg.appendChild(svgEl("rect", { x: "8", y: "5", width: "34", height: "22", rx: "3", fill: "#ebe7df", stroke: "#4a4642", "stroke-width": "2" }));
-      svg.appendChild(svgEl("rect", { x: "12", y: "9", width: "26", height: "14", rx: "1.5", fill: "#fffcf7", stroke: "#9c948b", "stroke-width": "1" }));
-      svg.appendChild(svgEl("line", { x1: "18", y1: "32", x2: "34", y2: "32", stroke: "#4a4642", "stroke-width": "2.2" }));
-      svg.appendChild(svgEl("rect", { x: "45", y: "5", width: "12", height: "28", rx: "2", fill: "#ebe7df", stroke: "#4a4642", "stroke-width": "2" }));
+  function modelForType(type) {
+    switch (type) {
+      case "pc": return "PC-PT";
+      case "switch": return "2960-24TT";
+      case "router": return "PT8200";
+      case "server": return "Server-PT";
+      case "cloud": return "Cloud-PT";
+      default: return "Equipo";
     }
+  }
+
+  // Iconos vectoriales que cambian sus colores automáticamente según el tema activo (--pt-*).
+  function deviceIcon(type) {
+    const st = { stroke: "var(--pt-stroke)", "stroke-width": "2", "stroke-linejoin": "round", "stroke-linecap": "round" };
+
+    if (type === "switch") {
+      const svg = svgEl("svg", { viewBox: "0 0 112 52", width: "86", height: "40", "aria-hidden": "true", focusable: "false" });
+      // Tapa superior en perspectiva
+      svg.appendChild(svgEl("polygon", { points: "14,6 98,6 108,22 4,22", fill: "var(--pt-fill-top)", ...st }));
+      // Frente del chasis
+      svg.appendChild(svgEl("rect", { x: "4", y: "22", width: "104", height: "23", rx: "2.5", fill: "var(--pt-fill-side)", ...st }));
+      // 4 flechas opuestas sobre la tapa (estilo 2960)
+      const arrow = (x1, y1, x2, y2, dir) => {
+        svg.appendChild(svgEl("line", { x1, y1, x2, y2, stroke: "var(--pt-arrow)", "stroke-width": "2", "stroke-linecap": "round" }));
+        svg.appendChild(svgEl("polyline", { points: dir > 0 ? `${x2 - 5},${y2 - 3.5} ${x2},${y2} ${x2 - 5},${y2 + 3.5}` : `${x2 + 5},${y2 - 3.5} ${x2},${y2} ${x2 + 5},${y2 + 3.5}`, fill: "none", stroke: "var(--pt-arrow)", "stroke-width": "1.8", "stroke-linecap": "round", "stroke-linejoin": "round" }));
+      };
+      arrow(52, 11, 28, 11, -1);
+      arrow(58, 11, 82, 11, 1);
+      arrow(46, 17, 22, 17, -1);
+      arrow(64, 17, 88, 17, 1);
+      // 2 filas de puertos RJ-45
+      for (let r = 0; r < 2; r++) {
+        for (let c = 0; c < 10; c++) {
+          svg.appendChild(svgEl("rect", { x: String(11 + c * 7.8), y: String(27 + r * 7.5), width: "5.2", height: "5.2", rx: "0.8", fill: "var(--pt-port-bg)" }));
+        }
+      }
+      // LEDs laterales
+      svg.appendChild(svgEl("circle", { cx: "95", cy: "30", r: "2", fill: "var(--pt-port-up)" }));
+      svg.appendChild(svgEl("circle", { cx: "95", cy: "37", r: "2", fill: "var(--pt-port-up)" }));
+      return svg;
+    }
+
+    if (type === "router") {
+      const svg = svgEl("svg", { viewBox: "0 0 100 58", width: "78", height: "45", "aria-hidden": "true", focusable: "false" });
+      // Cuerpo cilíndrico
+      svg.appendChild(svgEl("path", { d: "M12 22 v16 c0 8.5 17 15 38 15 s38 -6.5 38 -15 v-16 z", fill: "var(--pt-fill-side)", ...st }));
+      // Cara superior elíptica
+      svg.appendChild(svgEl("ellipse", { cx: "50", cy: "22", rx: "38", ry: "15", fill: "var(--pt-fill-top)", ...st }));
+      // 4 flechas cruzadas (estilo PT8200 / router Cisco)
+      const diag = (pts) => svg.appendChild(svgEl("path", { d: pts, fill: "none", stroke: "var(--pt-arrow)", "stroke-width": "2.2", "stroke-linecap": "round", "stroke-linejoin": "round" }));
+      diag("M29 14 L44 20 M38 20 L44 20 L42 15");
+      diag("M71 14 L56 20 M62 20 L56 20 L58 15");
+      diag("M45 24 L30 30 M32 25 L30 30 L36 30");
+      diag("M55 24 L70 30 M68 25 L70 30 L64 30");
+      // LEDs frontales
+      [38, 46, 54, 62].forEach((cx, i) => {
+        svg.appendChild(svgEl("circle", { cx: String(cx), cy: "44", r: "1.8", fill: i === 2 ? "var(--pt-arrow)" : "var(--pt-stroke)" }));
+      });
+      return svg;
+    }
+
+    if (type === "cloud") {
+      const svg = svgEl("svg", { viewBox: "0 0 104 60", width: "82", height: "48", "aria-hidden": "true", focusable: "false" });
+      svg.appendChild(svgEl("path", {
+        d: "M27 50 h50 c12 0 21 -7 21 -16.5 c0 -8.5 -7.5 -15 -17 -15.5 c-2 -9.5 -11 -15 -22 -15 c-8.5 0 -16 4 -20.5 10.2 c-1.8 -.5 -3.7 -.7 -5.7 -.7 c-9.5 0 -17.3 6.2 -18.5 14.5 C9.5 29 5 33.8 5 39.5 C5 45.6 13.5 50 27 50 z",
+        fill: "var(--pt-fill-top)",
+        ...st,
+      }));
+      return svg;
+    }
+
+    if (type === "server") {
+      const svg = svgEl("svg", { viewBox: "0 0 70 62", width: "54", height: "48", "aria-hidden": "true", focusable: "false" });
+      svg.appendChild(svgEl("rect", { x: "14", y: "5", width: "42", height: "52", rx: "4", fill: "var(--pt-fill)", ...st }));
+      [14, 23, 32].forEach((y) => {
+        svg.appendChild(svgEl("rect", { x: "20", y: String(y), width: "30", height: "5.5", rx: "1", fill: "var(--pt-screen)", stroke: "var(--pt-stroke)", "stroke-width": "1.2" }));
+      });
+      svg.appendChild(svgEl("circle", { cx: "24", cy: "47", r: "2.3", fill: "var(--pt-port-up)" }));
+      svg.appendChild(svgEl("circle", { cx: "32", cy: "47", r: "2.3", fill: "var(--pt-arrow)" }));
+      return svg;
+    }
+
+    // PC-PT: Monitor + torre + teclado + ratón
+    const svg = svgEl("svg", { viewBox: "0 0 112 68", width: "86", height: "52", "aria-hidden": "true", focusable: "false" });
+    svg.appendChild(svgEl("rect", { x: "8", y: "6", width: "56", height: "36", rx: "4", fill: "var(--pt-fill)", ...st }));
+    svg.appendChild(svgEl("rect", { x: "13", y: "11", width: "46", height: "26", rx: "2", fill: "var(--pt-screen)", stroke: "var(--pt-stroke)", "stroke-width": "1.2" }));
+    // Base monitor
+    svg.appendChild(svgEl("path", { d: "M30 42 l-2 7 h16 l-2 -7 M22 49 h28", fill: "none", ...st }));
+    // Torre
+    svg.appendChild(svgEl("rect", { x: "72", y: "6", width: "26", height: "45", rx: "3", fill: "var(--pt-fill)", ...st }));
+    svg.appendChild(svgEl("line", { x1: "78", y1: "14", x2: "92", y2: "14", stroke: "var(--pt-stroke)", "stroke-width": "1.6" }));
+    svg.appendChild(svgEl("line", { x1: "78", y1: "20", x2: "92", y2: "20", stroke: "var(--pt-stroke)", "stroke-width": "1.6" }));
+    svg.appendChild(svgEl("circle", { cx: "85", cy: "41", r: "2.4", fill: "var(--pt-arrow)" }));
+    // Teclado
+    svg.appendChild(svgEl("polygon", { points: "10,55 62,55 68,63 4,63", fill: "var(--pt-fill-top)", ...st, "stroke-width": "1.7" }));
+    // Ratón
+    svg.appendChild(svgEl("ellipse", { cx: "85", cy: "59", rx: "7", ry: "4.5", fill: "var(--pt-fill-top)", ...st, "stroke-width": "1.7" }));
     return svg;
   }
 
@@ -53,7 +134,7 @@
     let variantId = savedAttempt?.variantId || variants?.[0]?.id || "A";
     const pickInitialTopo = () => {
       if (variants) return variants.find((v) => v.id === variantId)?.initialTopology || lab.initialTopology;
-      return lab.initialTopology || E.defaultLan();
+      return lab.initialTopology || E.createState({ nodes: [], links: [] });
     };
 
     let state = savedAttempt?.topology ? E.createState(savedAttempt.topology) : E.createState(pickInitialTopo());
@@ -62,25 +143,27 @@
     let lastResult = savedAttempt?.lastResult || null;
     let submitted = Boolean(savedAttempt?.submitted);
 
-    let activeTab = "topology"; // topology | events | console | rubric
-    let tool = "select"; // select | cable | delete
+    let activeTab = "topology";
+    let tool = "select";
     let selectedId = null;
     let cableSrcId = null;
     let broadcastView = null;
     let consoleNodeId = state.nodes.find((n) => n.type === "pc")?.id || state.nodes[0]?.id || null;
     let feedbackBanner = "";
+    let activeCtxMenu = null;
+    let dragState = null;
     const caps = lab.capabilities || {};
 
+    function closeCtxMenu() {
+      if (activeCtxMenu) {
+        activeCtxMenu.remove();
+        activeCtxMenu = null;
+      }
+    }
+
     function persist() {
-      onSave?.({
-        variantId,
-        topology: state,
-        evidence,
-        freeReport,
-        submitted,
-        lastResult,
-        updatedAt: Date.now(),
-      });
+      if (isFreeLab) return; // Modo libre inicia vacío cada sesión si no se guarda aparte
+      onSave?.({ variantId, topology: state, evidence, freeReport, submitted, lastResult, updatedAt: Date.now() });
     }
 
     function activeEvent() {
@@ -88,13 +171,16 @@
       return s && s.cursor >= 0 && s.cursor < s.events.length ? s.events[s.cursor] : null;
     }
 
+    function isMobile() {
+      return window.matchMedia("(max-width: 680px)").matches;
+    }
+
     function nodePos(n) {
-      if (window.matchMedia("(max-width: 680px)").matches) {
+      if (isMobile()) {
         const ordered = [...state.nodes].sort((a, b) => a.y - b.y || a.x - b.x);
         const i = ordered.findIndex((x) => x.id === n.id);
         const count = Math.max(1, ordered.length);
-        const cols = count >= 5 ? 2 : 1;
-        if (cols === 2) {
+        if (count >= 5) {
           const col = i % 2;
           const row = Math.floor(i / 2);
           const rows = Math.ceil(count / 2);
@@ -105,10 +191,169 @@
       return { x: n.x, y: n.y };
     }
 
+    // Menú contextual flotante (clic derecho o Shift+F10)
+    function openContextMenu(node, clientX, clientY) {
+      closeCtxMenu();
+      const menu = el("div", "pt-ctx-menu");
+      menu.setAttribute("role", "menu");
+      menu.setAttribute("aria-label", `Acciones para ${node.label}`);
+      menu.appendChild(el("div", "pt-ctx-head", `${modelForType(node.type)} · ${node.label}`));
+
+      const addItem = (txt, fn, cls = "") => {
+        const b = el("button", `pt-ctx-item ${cls}`.trim(), txt);
+        b.type = "button";
+        b.setAttribute("role", "menuitem");
+        b.addEventListener("click", (e) => {
+          e.stopPropagation();
+          closeCtxMenu();
+          fn();
+        });
+        menu.appendChild(b);
+        return b;
+      };
+
+      // Submenú rápido: enlazar cable directamente con otro equipo
+      addItem("Enlazar cable (elegir destino)...", () => {
+        tool = "cable";
+        cableSrcId = node.id;
+        selectedId = node.id;
+        feedbackBanner = `Origen de cable: ${node.label}. Haz clic en el equipo destino.`;
+        render();
+      });
+
+      const others = state.nodes.filter((o) => o.id !== node.id);
+      if (others.length) {
+        const sub = el("div", "pt-ctx-sub");
+        others.slice(0, 6).forEach((o) => {
+          const already = state.links.some((l) => (l.from === node.id && l.to === o.id) || (l.from === o.id && l.to === node.id));
+          if (already) return;
+          const ob = el("button", "pt-ctx-item", `→ Conectar con ${o.label}`);
+          ob.type = "button";
+          ob.addEventListener("click", (e) => {
+            e.stopPropagation();
+            closeCtxMenu();
+            const res = E.connectNodes(state, node.id, o.id);
+            feedbackBanner = res.ok ? `Cable conectado: ${node.label} ↔ ${o.label}.` : res.error;
+            if (res.ok) { state = res.state; persist(); }
+            render();
+          });
+          sub.appendChild(ob);
+        });
+        if (sub.childElementCount) menu.appendChild(sub);
+      }
+
+      menu.appendChild(el("div", "pt-ctx-sep"));
+      addItem("Configurar equipo", () => { selectedId = node.id; activeTab = "topology"; render(); });
+      if (node.type !== "cloud") {
+        addItem("Abrir consola", () => { consoleNodeId = node.id; activeTab = "console"; render(); });
+      }
+      if (node.type === "pc") {
+        const dst = state.nodes.find((o) => o.type === "pc" && o.id !== node.id);
+        if (dst) {
+          addItem(`Enviar ping a ${dst.label}`, () => {
+            const prep = E.tracePing(state, node.id, dst.id);
+            state = prep.state;
+            if (state.simulation.events.length) state = E.stepSimulation(state).state;
+            announce?.(state.simulation.summary);
+            persist();
+            render();
+          });
+        }
+        if (caps.vlans) {
+          addItem(broadcastView ? "Ocultar broadcast" : "Ver alcance de broadcast", () => {
+            broadcastView = broadcastView ? null : E.broadcastDomain(state, node.id);
+            render();
+          });
+        }
+      }
+
+      const myLinks = state.links.filter((l) => l.from === node.id || l.to === node.id);
+      if (myLinks.length) {
+        menu.appendChild(el("div", "pt-ctx-sep"));
+        myLinks.forEach((l) => {
+          const peer = E.findNode(state, l.from === node.id ? l.to : l.from)?.label || "?";
+          addItem(`Desconectar de ${peer}`, () => {
+            state = E.removeLink(state, l.id).state;
+            feedbackBanner = `Cable hacia ${peer} desconectado.`;
+            persist();
+            render();
+          }, "is-danger");
+        });
+      }
+
+      menu.appendChild(el("div", "pt-ctx-sep"));
+      addItem(`Eliminar ${node.label}`, () => {
+        const res = E.removeNode(state, node.id);
+        if (res.ok) {
+          state = res.state;
+          if (selectedId === node.id) selectedId = null;
+          if (cableSrcId === node.id) cableSrcId = null;
+          feedbackBanner = `${node.label} eliminado junto con sus enlaces.`;
+          persist();
+          render();
+        }
+      }, "is-danger");
+
+      document.body.appendChild(menu);
+      const rect = menu.getBoundingClientRect();
+      const left = Math.min(window.innerWidth - rect.width - 12, Math.max(12, clientX));
+      const top = Math.min(window.innerHeight - rect.height - 12, Math.max(12, clientY));
+      menu.style.left = `${left}px`;
+      menu.style.top = `${top}px`;
+      activeCtxMenu = menu;
+      menu.querySelector("button")?.focus();
+    }
+
+    // Actualiza visualmente cables, puntos de puerto y etiquetas durante arrastre en vivo
+    function syncLinkGeometry(canvas, posMap) {
+      const svg = canvas.querySelector(".rlab-links-svg");
+      if (!svg) return;
+      state.links.forEach((l) => {
+        const a = posMap.get(l.from);
+        const b = posMap.get(l.to);
+        if (!a || !b) return;
+        const line = svg.querySelector(`line[data-link-id="${l.id}"]`);
+        if (line) {
+          line.setAttribute("x1", String(a.x));
+          line.setAttribute("y1", String(a.y));
+          line.setAttribute("x2", String(b.x));
+          line.setAttribute("y2", String(b.y));
+        }
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        const isVert = Math.abs(dy) > Math.abs(dx);
+        const off = isVert ? Math.min(16, dist * 0.34) : Math.min(13, dist * 0.28);
+        const p1 = { x: a.x + (dx / dist) * off, y: a.y + (dy / dist) * off };
+        const p2 = { x: b.x - (dx / dist) * off, y: b.y - (dy / dist) * off };
+        const d1 = canvas.querySelector(`[data-port-dot="${l.id}-a"]`);
+        const d2 = canvas.querySelector(`[data-port-dot="${l.id}-b"]`);
+        const l1 = canvas.querySelector(`[data-port-lbl="${l.id}-a"]`);
+        const l2 = canvas.querySelector(`[data-port-lbl="${l.id}-b"]`);
+        if (d1) { d1.style.left = `${p1.x}%`; d1.style.top = `${p1.y}%`; }
+        if (d2) { d2.style.left = `${p2.x}%`; d2.style.top = `${p2.y}%`; }
+        const nx = isVert ? 4.8 : 0;
+        const ny = isVert ? 0 : -5.4;
+        if (l1) { l1.style.left = `${p1.x + nx}%`; l1.style.top = `${p1.y + ny}%`; }
+        if (l2) { l2.style.left = `${p2.x + nx}%`; l2.style.top = `${p2.y + ny}%`; }
+      });
+    }
+
     function buildCanvas() {
       const canvas = el("div", "rlab-canvas");
       canvas.setAttribute("role", "region");
       canvas.setAttribute("aria-label", `Topología de ${lab.title}`);
+
+      if (!state.nodes.length) {
+        const hint = el("div", "pt-empty-hint");
+        hint.append(
+          el("strong", "", "Lienzo vacío (Modo libre)"),
+          el("span", "", "Agrega equipos con + PC, + Switch, + Router, + Servidor o + Nube."),
+          el("span", "", "Arrastra cualquier equipo libremente o haz clic derecho para enlazar cables.")
+        );
+        canvas.appendChild(hint);
+        return canvas;
+      }
 
       const svg = svgEl("svg", { class: "rlab-links-svg", viewBox: "0 0 100 100", preserveAspectRatio: "none", "aria-hidden": "true" });
       const posMap = new Map(state.nodes.map((n) => [n.id, nodePos(n)]));
@@ -125,11 +370,21 @@
         if (broadcastView?.linkIds?.includes(l.id)) cls.push("is-broadcast");
         if (ev && ev.linkId === l.id) cls.push(`is-${String(ev.protocol || "").toLowerCase()}`);
 
-        const line = svgEl("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: cls.join(" ") });
+        const line = svgEl("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: cls.join(" "), "data-link-id": l.id });
         line.setAttribute("vector-effect", "non-scaling-stroke");
         svg.appendChild(line);
+
+        // Puntos de puerto y etiquetas Fa0/x, Gi0/x
+        const isDown = ev && !ev.ok && ev.linkId === l.id;
+        const dotCls = isDown ? "netsim-port-dot-html is-error" : "netsim-port-dot-html";
+        const da = el("span", dotCls); da.dataset.portDot = `${l.id}-a`;
+        const db = el("span", dotCls); db.dataset.portDot = `${l.id}-b`;
+        const la = el("span", "pt-port-label", l.fromPort || "Fa0/1"); la.dataset.portLbl = `${l.id}-a`;
+        const lb = el("span", "pt-port-label", l.toPort || "Fa0/1"); lb.dataset.portLbl = `${l.id}-b`;
+        canvas.append(da, db, la, lb);
       }
       canvas.appendChild(svg);
+      syncLinkGeometry(canvas, posMap);
 
       for (const n of state.nodes) {
         const p = posMap.get(n.id);
@@ -143,15 +398,102 @@
         if (broadcastView?.nodeIds?.includes(n.id)) btn.classList.add("is-broadcast");
         if (ev && !ev.ok && ev.to === n.id) btn.classList.add("is-error");
 
-        const subText = n.type === "pc" || n.type === "server"
-          ? `${n.ip || "sin IP"}${n.ipv6 ? " · v6" : ""}`
-          : n.type === "router"
-            ? `${(n.interfaces || []).length} ifaces`
-            : `${n.ports || 24}p LAN`;
-        btn.setAttribute("aria-label", `${n.label}: ${subText}`);
-        btn.append(deviceIcon(n.type), el("span", "rlab-node-title", n.label), el("span", "rlab-node-sub", subText));
+        const sub = n.type === "pc" || n.type === "server"
+          ? `${n.label}${n.ip ? ` · ${n.ip}` : ""}`
+          : n.label;
+        btn.setAttribute("aria-label", `${modelForType(n.type)} ${sub}`);
+        btn.append(
+          deviceIcon(n.type),
+          el("span", "pt-model-label", modelForType(n.type)),
+          el("span", "pt-name-label", n.label)
+        );
+        if (n.ip) btn.appendChild(el("span", "rlab-node-sub", `${n.ip}${n.ipv6 ? " · v6" : ""}`));
 
-        btn.addEventListener("click", () => {
+        // Arrastre libre con actualización instantánea de cables y etiquetas
+        btn.addEventListener("pointerdown", (e) => {
+          if (e.button !== 0 || isMobile() || tool !== "select") return;
+          closeCtxMenu();
+          dragState = {
+            id: n.id,
+            moved: false,
+            startX: e.clientX,
+            startY: e.clientY,
+            origX: n.x,
+            origY: n.y,
+            rect: canvas.getBoundingClientRect(),
+          };
+          btn.setPointerCapture?.(e.pointerId);
+        });
+
+        btn.addEventListener("pointermove", (e) => {
+          if (!dragState || dragState.id !== n.id) return;
+          const dx = e.clientX - dragState.startX;
+          const dy = e.clientY - dragState.startY;
+          if (Math.abs(dx) > 4 || Math.abs(dy) > 4) dragState.moved = true;
+          if (!dragState.moved) return;
+          const nx = Math.min(92, Math.max(8, dragState.origX + (dx / dragState.rect.width) * 100));
+          const ny = Math.min(84, Math.max(16, dragState.origY + (dy / dragState.rect.height) * 100));
+          btn.style.left = `${nx}%`;
+          btn.style.top = `${ny}%`;
+          posMap.set(n.id, { x: nx, y: ny });
+          syncLinkGeometry(canvas, posMap);
+        });
+
+        btn.addEventListener("pointerup", (e) => {
+          if (!dragState || dragState.id !== n.id) return;
+          const d = dragState;
+          dragState = null;
+          if (d.moved) {
+            const nx = d.origX + ((e.clientX - d.startX) / d.rect.width) * 100;
+            const ny = d.origY + ((e.clientY - d.startY) / d.rect.height) * 100;
+            const res = E.moveNode(state, n.id, nx, ny);
+            if (res.ok) {
+              state = res.state;
+              persist();
+            }
+            btn.dataset.justDragged = "1";
+            setTimeout(() => { delete btn.dataset.justDragged; }, 60);
+          }
+        });
+
+        // Clic derecho: abrir menú contextual
+        btn.addEventListener("contextmenu", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          selectedId = n.id;
+          openContextMenu(n, e.clientX, e.clientY);
+        });
+
+        // Teclado: flechas para mover libremente, Shift+F10 / ContextMenu para menú
+        btn.addEventListener("keydown", (e) => {
+          if (e.key === "ContextMenu" || (e.shiftKey && e.key === "F10")) {
+            e.preventDefault();
+            const r = btn.getBoundingClientRect();
+            openContextMenu(n, r.left + r.width / 2, r.top + r.height / 2);
+            return;
+          }
+          if (isMobile()) return;
+          const step = e.shiftKey ? 6 : 2;
+          let dx = 0; let dy = 0;
+          if (e.key === "ArrowLeft") dx = -step;
+          else if (e.key === "ArrowRight") dx = step;
+          else if (e.key === "ArrowUp") dy = -step;
+          else if (e.key === "ArrowDown") dy = step;
+          else return;
+          e.preventDefault();
+          const res = E.moveNode(state, n.id, n.x + dx, n.y + dy);
+          if (res.ok) {
+            state = res.state;
+            persist();
+            render();
+            container.querySelector(`.rlab-node[data-node-id="${n.id}"]`)?.focus();
+          }
+        });
+
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (btn.dataset.justDragged) return;
+          closeCtxMenu();
           if (tool === "delete") {
             const res = E.removeNode(state, n.id);
             if (res.ok) {
@@ -179,11 +521,21 @@
             return;
           }
           selectedId = selectedId === n.id ? null : n.id;
-          if (n.type === "pc" || n.type === "server" || n.type === "router" || n.type === "switch") consoleNodeId = n.id;
+          if (n.type !== "cloud") consoleNodeId = n.id;
           render();
         });
+
         canvas.appendChild(btn);
       }
+
+      canvas.addEventListener("click", () => {
+        closeCtxMenu();
+        if (selectedId || cableSrcId) {
+          selectedId = null;
+          cableSrcId = null;
+          render();
+        }
+      });
 
       return canvas;
     }
@@ -195,7 +547,7 @@
 
       const panel = el("section", "rlab-panel");
       panel.setAttribute("aria-label", `Configuración de ${n.label}`);
-      panel.appendChild(el("strong", "", `Configuración · ${n.label} (${n.type.toUpperCase()})`));
+      panel.appendChild(el("strong", "", `Configuración · ${modelForType(n.type)} (${n.label})`));
 
       const fields = el("div", "rlab-fields");
       const errP = el("p", "rlab-err", "");
@@ -265,7 +617,6 @@
         fields.appendChild(dhcpBtn);
       }
 
-      // Conectar por teclado
       const others = state.nodes.filter((o) => o.id !== n.id);
       if (others.length) {
         const fc = el("div", "rlab-field");
@@ -292,7 +643,6 @@
 
       panel.append(fields, errP);
 
-      // Enlaces del equipo (desconectar / configurar VLAN o Trunk)
       const myLinks = state.links.filter((l) => l.from === n.id || l.to === n.id);
       if (myLinks.length) {
         const linkRow = el("div", "rlab-fields");
@@ -349,7 +699,6 @@
         panel.appendChild(linkRow);
       }
 
-      // Panel de Router (interfaces up/down + rutas estáticas)
       if (n.type === "router") {
         const rBox = el("div", "rlab-fields");
         (n.interfaces || []).forEach((iface, idx) => {
@@ -381,16 +730,16 @@
           persist();
           render();
         });
-        panel.append(rBox, el("div", "rlab-fields"));
-        panel.lastChild.append(fDst.f, fP.f, fNh.f, addRt);
+        const rtRow = el("div", "rlab-fields");
+        rtRow.append(fDst.f, fP.f, fNh.f, addRt);
+        panel.append(rBox, rtRow);
         if ((n.staticRoutes || []).length) {
           const rList = el("div", "rlab-actions");
           n.staticRoutes.forEach((rt, idx) => {
             const rb = el("button", "rlab-btn", `✕ S ${rt.dst}/${rt.prefix} vía ${rt.nextHop}`);
             rb.type = "button";
             rb.addEventListener("click", () => {
-              const routes = n.staticRoutes.filter((_, i) => i !== idx);
-              state = E.updateNode(state, n.id, { staticRoutes: routes }).state;
+              state = E.updateNode(state, n.id, { staticRoutes: n.staticRoutes.filter((_, i) => i !== idx) }).state;
               persist();
               render();
             });
@@ -400,7 +749,6 @@
         }
       }
 
-      // Panel de Servidor (DHCP / DNS)
       if (n.type === "server" && caps.dhcpDns) {
         const sRow = el("div", "rlab-fields");
         if (n.dhcp) {
@@ -471,12 +819,13 @@
         selSrc.appendChild(o1);
         selDst.appendChild(o2);
       });
-      if (state.simulation.sourceId) selSrc.value = state.simulation.sourceId;
-      if (state.simulation.targetId) selDst.value = state.simulation.targetId;
+      if (state.simulation.sourceId && pcs.some((p) => p.id === state.simulation.sourceId)) selSrc.value = state.simulation.sourceId;
+      if (state.simulation.targetId && pcs.some((p) => p.id === state.simulation.targetId)) selDst.value = state.simulation.targetId;
 
       const pingBtn = el("button", "rlab-btn rlab-btn-primary", "Enviar ping");
       pingBtn.type = "button";
       pingBtn.id = "rlab-ping-btn";
+      pingBtn.disabled = pcs.length < 2;
       pingBtn.addEventListener("click", () => {
         broadcastView = null;
         const prep = E.tracePing(state, selSrc.value, selDst.value);
@@ -490,6 +839,7 @@
       const stepBtn = el("button", "rlab-btn", "Paso a paso");
       stepBtn.type = "button";
       stepBtn.id = "rlab-step-btn";
+      stepBtn.disabled = pcs.length < 2 && !state.simulation.events.length;
       stepBtn.addEventListener("click", () => {
         if (!state.simulation.events.length) state = E.tracePing(state, selSrc.value, selDst.value).state;
         state = E.stepSimulation(state).state;
@@ -513,6 +863,7 @@
       if (caps.ipv6) {
         const p6Btn = el("button", "rlab-btn", "Enviar ping6");
         p6Btn.type = "button";
+        p6Btn.disabled = pcs.length < 2;
         p6Btn.addEventListener("click", () => {
           const prep = E.tracePing6(state, selSrc.value, selDst.value);
           state = prep.state;
@@ -524,14 +875,14 @@
         row.appendChild(p6Btn);
       }
 
-      const restoreBtn = el("button", "rlab-btn", "Restaurar escenario");
+      const restoreBtn = el("button", "rlab-btn", isFreeLab ? "Vaciar lienzo" : "Restaurar escenario");
       restoreBtn.type = "button";
       restoreBtn.addEventListener("click", () => {
         state = E.createState(pickInitialTopo());
         selectedId = null;
         cableSrcId = null;
         broadcastView = null;
-        feedbackBanner = "Escenario inicial restaurado.";
+        feedbackBanner = isFreeLab ? "Lienzo vacío listo para empezar." : "Escenario inicial restaurado.";
         persist();
         render();
       });
@@ -547,7 +898,7 @@
         ? state.simulation.events.slice(0, Math.max(0, state.simulation.cursor + 1))
         : (activeEvent() ? [activeEvent()] : []);
       if (!visible.length) {
-        box.appendChild(el("p", "", "Sin eventos activos. Pulsa Enviar ping o Paso a paso."));
+        box.appendChild(el("p", "", "Sin eventos activos. Pulsa Enviar ping o Paso a paso (clic derecho en un equipo para más acciones)."));
         return box;
       }
       const list = el("ol", "rlab-log-list");
@@ -567,13 +918,19 @@
 
     function buildConsole() {
       const wrap = el("div", "rlab-panel");
+      const nodes = state.nodes.filter((n) => n.type !== "cloud");
+      if (!nodes.length) {
+        wrap.appendChild(el("p", "", "Agrega al menos un equipo en Topología para usar la consola."));
+        return wrap;
+      }
+      if (!nodes.some((n) => n.id === consoleNodeId)) consoleNodeId = nodes[0].id;
       const top = el("div", "rlab-fields");
       const fNode = el("div", "rlab-field");
       const lNode = el("label", "", "Equipo");
       lNode.htmlFor = "rlab-con-node";
       const sel = el("select");
       sel.id = "rlab-con-node";
-      state.nodes.forEach((n) => {
+      nodes.forEach((n) => {
         const opt = el("option", "", n.label);
         opt.value = n.id;
         if (n.id === consoleNodeId) opt.selected = true;
@@ -583,8 +940,7 @@
       fNode.append(lNode, sel);
       top.appendChild(fNode);
 
-      const quick = ["ipconfig", "arp -a", "show mac address-table", "show vlan brief", "show ip interface brief", "show ip route", "help"];
-      quick.forEach((q) => {
+      ["ipconfig", "arp -a", "show mac address-table", "show vlan brief", "show ip interface brief", "show ip route", "help"].forEach((q) => {
         const qb = el("button", "rlab-btn", q);
         qb.type = "button";
         qb.addEventListener("click", () => {
@@ -627,11 +983,6 @@
 
     function buildEvidenceAndSubmit() {
       const wrap = el("div", "rlab-panel");
-      if (isFreeLab) {
-        wrap.appendChild(el("p", "", "Laboratorio libre: experimenta con PCs, switches, routers, VLANs, DHCP/DNS e IPv6."));
-        return wrap;
-      }
-
       wrap.appendChild(el("strong", "", "Evidencias de verificación (30 pts)"));
       (lab.evidencePrompts || []).forEach((p) => {
         const fs = el("fieldset", "redes-quiz");
@@ -643,10 +994,7 @@
           rad.name = `rlab-ev-${lab.id}-${p.id}`;
           rad.value = opt.id;
           if (evidence[p.id] === opt.id) rad.checked = true;
-          rad.addEventListener("change", () => {
-            evidence[p.id] = opt.id;
-            persist();
-          });
+          rad.addEventListener("change", () => { evidence[p.id] = opt.id; persist(); });
           lbl.append(rad, el("span", "", opt.text));
           fs.appendChild(lbl);
         });
@@ -682,23 +1030,15 @@
 
       if (lastResult) {
         const s = lastResult.sections;
-        const head = el("p", lastResult.passed ? "rlab-ok" : "rlab-err", `Resultado automático: ${lastResult.total}/100 · Funcionamiento ${s.functioning.points}/40 · Restricciones ${s.constraints.points}/30 · Evidencias ${s.evidence.points}/30`);
-        wrap.appendChild(head);
+        wrap.appendChild(el("p", lastResult.passed ? "rlab-ok" : "rlab-err", `Resultado automático: ${lastResult.total}/100 · Funcionamiento ${s.functioning.points}/40 · Restricciones ${s.constraints.points}/30 · Evidencias ${s.evidence.points}/30`));
         const tbl = el("table", "rlab-rubric-table");
-        const thead = el("thead");
-        const htr = el("tr");
+        const thead = el("thead"); const htr = el("tr");
         ["Criterio", "Estado", "Puntaje", "Detalle"].forEach((h) => htr.appendChild(el("th", "", h)));
-        thead.appendChild(htr);
-        tbl.appendChild(thead);
+        thead.appendChild(htr); tbl.appendChild(thead);
         const tb = el("tbody");
         lastResult.checks.forEach((c) => {
           const tr = el("tr");
-          tr.append(
-            el("td", "", c.label),
-            el("td", c.ok ? "rlab-ok" : "rlab-err", c.ok ? "✓ Cumple" : "✗ Pendiente"),
-            el("td", "", `${c.points}/${c.max}`),
-            el("td", "", c.detail)
-          );
+          tr.append(el("td", "", c.label), el("td", c.ok ? "rlab-ok" : "rlab-err", c.ok ? "✓ Cumple" : "✗ Pendiente"), el("td", "", `${c.points}/${c.max}`), el("td", "", c.detail));
           tb.appendChild(tr);
         });
         tbl.appendChild(tb);
@@ -713,9 +1053,7 @@
         const ol = el("ol");
         (lab.referenceSolution.steps || []).forEach((st) => ol.appendChild(el("li", "", st)));
         det.appendChild(ol);
-        if (lab.referenceSolution.expectedOutput) {
-          det.appendChild(el("pre", "redes-pre", lab.referenceSolution.expectedOutput));
-        }
+        if (lab.referenceSolution.expectedOutput) det.appendChild(el("pre", "redes-pre", lab.referenceSolution.expectedOutput));
         wrap.appendChild(det);
       }
       if (submitted && lab.freeReportRubric) {
@@ -730,6 +1068,7 @@
     }
 
     function render() {
+      closeCtxMenu();
       const card = el("section", "rlab-card");
       card.setAttribute("aria-label", lab.title);
 
@@ -766,9 +1105,7 @@
           vb.addEventListener("click", () => {
             variantId = v.id;
             state = E.createState(v.initialTopology);
-            selectedId = null;
-            submitted = false;
-            lastResult = null;
+            selectedId = null; submitted = false; lastResult = null;
             persist();
             render();
           });
@@ -782,26 +1119,36 @@
 
       if (activeTab === "topology") {
         const tb = el("div", "rlab-toolbar");
-        if (caps.addPc !== false) {
-          const b = el("button", "rlab-btn", "+ PC"); b.type = "button";
-          b.addEventListener("click", () => { const r = E.addNode(state, "pc"); if (r.ok) { state = r.state; selectedId = r.nodeId; persist(); render(); } });
+        const addBtn = (lbl, type) => {
+          const b = el("button", "rlab-btn", lbl);
+          b.type = "button";
+          b.addEventListener("click", () => {
+            const count = state.nodes.length;
+            const opts = isFreeLab ? { x: 20 + ((count * 19) % 62), y: 24 + ((count * 21) % 52) } : {};
+            const r = E.addNode(state, type, opts);
+            if (r.ok) {
+              state = r.state;
+              selectedId = r.nodeId;
+              if (type !== "cloud") consoleNodeId = r.nodeId;
+              feedbackBanner = `${modelForType(type)} agregado. Arrástralo libremente o haz clic derecho para enlazar.`;
+              persist();
+              render();
+            }
+          });
           tb.appendChild(b);
-        }
-        if (caps.addSwitch !== false) {
-          const b = el("button", "rlab-btn", "+ Switch"); b.type = "button";
-          b.addEventListener("click", () => { const r = E.addNode(state, "switch"); if (r.ok) { state = r.state; selectedId = r.nodeId; persist(); render(); } });
-          tb.appendChild(b);
-        }
-        if (caps.addRouter) {
-          const b = el("button", "rlab-btn", "+ Router"); b.type = "button";
-          b.addEventListener("click", () => { const r = E.addNode(state, "router"); if (r.ok) { state = r.state; selectedId = r.nodeId; persist(); render(); } });
-          tb.appendChild(b);
-        }
+        };
+        if (caps.addPc !== false) addBtn("+ PC", "pc");
+        if (caps.addSwitch !== false) addBtn("+ Switch", "switch");
+        if (caps.addRouter) addBtn("+ Router", "router");
+        if (caps.addServer) addBtn("+ Servidor", "server");
+        if (caps.addCloud) addBtn("+ Nube", "cloud");
+
         const cb = el("button", "rlab-btn", "Cable"); cb.type = "button"; cb.setAttribute("aria-pressed", String(tool === "cable"));
         cb.addEventListener("click", () => { tool = tool === "cable" ? "select" : "cable"; cableSrcId = null; render(); });
         const db = el("button", "rlab-btn", "Eliminar"); db.type = "button"; db.setAttribute("aria-pressed", String(tool === "delete"));
         db.addEventListener("click", () => { tool = tool === "delete" ? "select" : "delete"; cableSrcId = null; render(); });
         tb.append(cb, db);
+
         card.append(tb, buildCanvas());
         const insp = buildInspector();
         if (insp) card.appendChild(insp);
@@ -817,8 +1164,17 @@
       container.replaceChildren(card);
     }
 
+    const onGlobalClick = () => closeCtxMenu();
+    const onGlobalKey = (e) => { if (e.key === "Escape") closeCtxMenu(); };
+    document.addEventListener("click", onGlobalClick);
+    document.addEventListener("keydown", onGlobalKey);
     render();
-    return () => {};
+
+    return () => {
+      closeCtxMenu();
+      document.removeEventListener("click", onGlobalClick);
+      document.removeEventListener("keydown", onGlobalKey);
+    };
   }
 
   window.RedesLabView = { mount };
