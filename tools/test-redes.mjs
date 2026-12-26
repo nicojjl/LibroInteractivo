@@ -1,0 +1,237 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import http from "node:http";
+import path from "node:path";
+import { createRequire } from "node:module";
+import { chromium } from "@playwright/test";
+
+const require = createRequire(import.meta.url);
+const E = require("../js/redes-engine.js");
+const G = require("../js/redes-grader.js");
+
+const ROOT = path.resolve(process.cwd());
+const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, "redes/data/catalog.json"), "utf8"));
+const labsDoc = JSON.parse(fs.readFileSync(path.join(ROOT, "redes/data/labs.json"), "utf8"));
+const labs = labsDoc.labs;
+
+// 1. Validación estructural: 8 módulos x 4 clases = 32 + 8 laboratorios
+assert.equal(catalog.modules.length, 8, "Debe haber 8 módulos");
+assert.equal(labs.length, 8, "Debe haber 8 certámenes de laboratorio");
+let totalLessons = 0;
+for (const mod of catalog.modules) {
+  assert.equal(mod.lessons.length, 4, `${mod.id} debe tener 4 clases`);
+  const data = JSON.parse(fs.readFileSync(path.join(ROOT, mod.dataFile), "utf8"));
+  assert.equal(data.lessons.length, 4);
+  for (const l of data.lessons) {
+    totalLessons++;
+    assert.ok(l.plannedMinutes >= 25 && l.plannedMinutes <= 30, `${l.id} debe planificar 25-30 min`);
+    assert.ok(l.situation && l.visual?.alt && l.demo?.output && l.demo?.lookFor && l.guided?.length && l.challenge?.solution && l.closing?.check, `${l.id} debe contener los 6 bloques`);
+  }
+}
+assert.equal(totalLessons, 32, "Total de clases debe ser 32");
+console.log("  ✅ Estructura verificada: 8 módulos, 32 clases (6 bloques, 25-30 min planificados), 8 certámenes");
+
+// 2. Matriz completa de los 8 evaluadores (correcta, alternativa, parcial, errores típicos)
+const labById = (id) => labs.find((l) => l.id === id);
+
+{
+  // M01
+  const l = labById("redes-m01-lab");
+  assert.equal(G.gradeLab(l, E.createState(l.initialTopology), {}).passed, false);
+  let s = E.createState(l.initialTopology);
+  s = E.updateNode(s, "pc-2", { ip: "192.168.10.20", prefix: 24 }).state;
+  s = E.updateNode(s, "pc-3", { ip: "192.168.10.30", prefix: 24 }).state;
+  // Parcial sin conectar PC-3
+  assert.equal(G.gradeLab(l, s, { "m01-ev1": "a", "m01-ev2": "b" }).passed, false);
+  s = E.connectNodes(s, "pc-3", "sw-0").state;
+  assert.equal(G.gradeLab(l, s, { "m01-ev1": "a", "m01-ev2": "b" }).total, 100);
+}
+{
+  // M02 (sin reparar / sin evidencia falla; reparado + evidencia = 100)
+  const l = labById("redes-m02-lab");
+  assert.equal(G.gradeLab(l, E.createState(l.initialTopology), {}).passed, false);
+  const s = E.connectNodes(E.createState(l.initialTopology), "sw-0", "pc-2").state;
+  assert.equal(G.gradeLab(l, s, {}).total, 70); // Sin evidencia pierde 30 pts
+  assert.equal(G.gradeLab(l, s, { "m02-ev1": "a", "m02-ev2": "b" }).total, 100);
+}
+{
+  // M03 (solapado falla aunque pings pasen; óptimo y alternativo = 100)
+  const l = labById("redes-m03-lab");
+  assert.equal(G.gradeLab(l, E.createState(l.initialTopology), { "m03-ev1": "a", "m03-ev2": "b" }).passed, false);
+  let s1 = E.createState(l.initialTopology);
+  s1 = E.updateNode(s1, "pc-a1", { ip: "10.20.0.10", prefix: 26 }).state;
+  s1 = E.updateNode(s1, "pc-a2", { ip: "10.20.0.20", prefix: 26 }).state;
+  s1 = E.updateNode(s1, "pc-b1", { ip: "10.20.0.70", prefix: 27 }).state;
+  s1 = E.updateNode(s1, "pc-b2", { ip: "10.20.0.80", prefix: 27 }).state;
+  assert.equal(G.gradeLab(l, s1, { "m03-ev1": "a", "m03-ev2": "b" }).total, 100);
+  let s2 = E.updateNode(s1, "pc-b1", { ip: "10.20.0.130", prefix: 26 }).state;
+  s2 = E.updateNode(s2, "pc-b2", { ip: "10.20.0.140", prefix: 26 }).state;
+  assert.equal(G.gradeLab(l, s2, { "m03-ev1": "a", "m03-ev2": "b" }).total, 100);
+}
+{
+  // M04 (solo ida falla; bidireccional = 100)
+  const l = labById("redes-m04-lab");
+  let s = E.createState(l.initialTopology);
+  s = E.updateNode(s, "r-sur", { interfaces: E.findNode(s, "r-sur").interfaces.map((i) => ({ ...i, up: true })) }).state;
+  s = E.updateNode(s, "r-norte", { staticRoutes: [{ dst: "192.168.2.0", prefix: 24, nextHop: "10.0.0.2" }] }).state;
+  assert.equal(G.gradeLab(l, s, { "m04-ev1": "b", "m04-ev2": "a" }).passed, false);
+  s = E.updateNode(s, "r-sur", { staticRoutes: [{ dst: "192.168.1.0", prefix: 24, nextHop: "10.0.0.1" }] }).state;
+  assert.equal(G.gradeLab(l, s, { "m04-ev1": "b", "m04-ev2": "a" }).total, 100);
+}
+{
+  // M05 (troncal sin VLAN 20 falla; desconectar PC falla; completo = 100)
+  const l = labById("redes-m05-lab");
+  let s = E.updateLink(E.createState(l.initialTopology), "l-v10-b", { mode: "access", vlan: 10 }).state;
+  assert.equal(G.gradeLab(l, s, { "m05-ev1": "a", "m05-ev2": "a" }).passed, false);
+  s = E.updateLink(s, "lnk-trunk", { mode: "trunk", allowedVlans: [10, 20] }).state;
+  assert.equal(G.gradeLab(l, s, { "m05-ev1": "a", "m05-ev2": "a" }).total, 100);
+  assert.equal(G.gradeLab(l, E.removeLink(s, "l-v20-b").state, { "m05-ev1": "a", "m05-ev2": "a" }).passed, false);
+}
+{
+  // M06 (IP manual falla; solo IP sin DNS falla; DHCP + DNS = 100)
+  const l = labById("redes-m06-lab");
+  let man = E.createState(l.initialTopology);
+  man = E.updateNode(man, "pc-c1", { ip: "192.168.30.101", prefix: 24, gateway: "192.168.30.1", dns: "192.168.30.10", ipSource: "static" }).state;
+  man = E.updateNode(man, "pc-c2", { ip: "192.168.30.102", prefix: 24, gateway: "192.168.30.1", dns: "192.168.30.10", ipSource: "static" }).state;
+  assert.equal(G.gradeLab(l, man, { "m06-ev1": "a", "m06-ev2": "b" }).passed, false);
+  let s = E.createState(l.initialTopology);
+  s = E.updateNode(s, "srv-1", { dhcp: { ...E.findNode(s, "srv-1").dhcp, enabled: true } }).state;
+  s = E.runDhcpLease(s, "pc-c1").state;
+  s = E.runDhcpLease(s, "pc-c2").state;
+  assert.equal(G.gradeLab(l, s, { "m06-ev1": "a", "m06-ev2": "b" }).passed, false);
+  s = E.updateNode(s, "srv-1", { dnsConfig: { enabled: true, records: { "portal.sala.example": "192.168.30.10" } } }).state;
+  assert.equal(G.gradeLab(l, s, { "m06-ev1": "a", "m06-ev2": "b" }).total, 100);
+}
+{
+  // M07 (duplicado DAD falla; equivalente y comprimida = 100)
+  const l = labById("redes-m07-lab");
+  assert.equal(G.gradeLab(l, E.createState(l.initialTopology), { "m07-ev1": "a", "m07-ev2": "b" }).passed, false);
+  const s1 = E.updateNode(E.createState(l.initialTopology), "pc-2", { ipv6: "2001:0db8:0010:0:0:0:0:20" }).state;
+  assert.equal(G.gradeLab(l, s1, { "m07-ev1": "a", "m07-ev2": "b" }).total, 100);
+  const s2 = E.updateNode(E.createState(l.initialTopology), "pc-2", { ipv6: "2001:db8:10::20" }).state;
+  assert.equal(G.gradeLab(l, s2, { "m07-ev1": "a", "m07-ev2": "b" }).total, 100);
+}
+{
+  // M08 variantes A y B
+  const l = labById("redes-m08-lab");
+  assert.equal(G.gradeLab(l, E.createState(l.variants[0].initialTopology), {}).passed, false);
+  let a = E.createState(l.variants[0].initialTopology);
+  a = E.updateLink(a, "lnk-trunk", { mode: "trunk", allowedVlans: [10, 20] }).state;
+  a = E.updateNode(a, "srv-ofi", { dhcp: { ...E.findNode(a, "srv-ofi").dhcp, enabled: true }, dnsConfig: { enabled: true, records: { "intranet.oficina.example": "192.168.10.5" } } }).state;
+  a = E.runDhcpLease(a, "pc-adm2").state;
+  assert.equal(G.gradeLab(l, a, { "m08-ev1": "a", "m08-ev2": "b" }).total, 100);
+
+  assert.equal(G.gradeLab(l, E.createState(l.variants[1].initialTopology), {}).passed, false);
+  let b = E.createState(l.variants[1].initialTopology);
+  b = E.updateLink(b, "l-a2", { mode: "access", vlan: 10 }).state;
+  b = E.updateNode(b, "pc-adm1", { dns: "192.168.10.5" }).state;
+  b = E.updateNode(b, "srv-ofi", { dnsConfig: { enabled: true, records: { "intranet.oficina.example": "192.168.10.5" } } }).state;
+  b = E.runDhcpLease(b, "pc-adm2").state;
+  assert.equal(G.gradeLab(l, b, { "m08-ev1": "a", "m08-ev2": "b" }).total, 100);
+}
+console.log("  ✅ Los 8 evaluadores (solución válida, alternativa, parcial y errores) OK");
+
+// 3. E2E en Chromium: navegación, persistencia, progreso, teclado, tema oscuro, móvil y boceto LAN existente
+const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2" };
+function startServer() {
+  return new Promise((resolve) => {
+    const server = http.createServer((req, res) => {
+      const urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
+      const rel = urlPath === "/" ? "index.html" : urlPath.replace(/^\/+/, "");
+      const fp = path.join(ROOT, rel);
+      if (!fp.startsWith(ROOT) || !fs.existsSync(fp) || fs.statSync(fp).isDirectory()) { res.writeHead(404); res.end(); return; }
+      res.writeHead(200, { "Content-Type": MIME[path.extname(fp).toLowerCase()] || "application/octet-stream" });
+      fs.createReadStream(fp).pipe(res);
+    });
+    server.listen(0, "127.0.0.1", () => resolve({ server, base: `http://127.0.0.1:${server.address().port}` }));
+  });
+}
+
+async function runBrowser() {
+  const { server, base } = await startServer();
+  const browser = await chromium.launch({ headless: true });
+  const errors = [];
+  const shotDir = path.join(ROOT, "docs/capturas");
+  fs.mkdirSync(shotDir, { recursive: true });
+  try {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const page = await ctx.newPage();
+    page.on("pageerror", (e) => errors.push(`[pageerror] ${e.message}`));
+    page.on("console", (m) => { if (m.type() === "error") errors.push(`[console.error] ${m.text()}`); });
+
+    // Portada -> Redes -> M01 C1 -> completar -> progreso 1/32
+    await page.goto(`${base}/#portada`, { waitUntil: "domcontentloaded" });
+    await page.waitForSelector('a[href="#redes-bienvenida"]');
+    await page.click('a[href="#redes-bienvenida"]');
+    await page.waitForSelector(".redes-grid");
+    await page.click('.redes-hero a[href="#redes-m01-l1"]');
+    await page.waitForSelector("#redes-mark-btn");
+    await page.click("#redes-mark-btn");
+    assert.ok((await page.locator("#redes-progress-summary").innerText()).includes("1/32"));
+
+    // Visitar los 8 certámenes + laboratorio libre + boceto LAN existente
+    for (const l of labs) {
+      await page.goto(`${base}/#${l.id}`, { waitUntil: "domcontentloaded" });
+      await page.waitForSelector(".rlab-card");
+    }
+    await page.goto(`${base}/#redes-laboratorio`, { waitUntil: "domcontentloaded" });
+    await page.waitForSelector(".rlab-card");
+    await page.goto(`${base}/#tel335-simulador-red`, { waitUntil: "domcontentloaded" });
+    await page.waitForSelector(".netsim-card");
+
+    // Flujo real completo en M01: resolver, calificar 100/100, desbloquear solución y comprobar persistencia tras recarga
+    await page.goto(`${base}/#redes-m01-lab`, { waitUntil: "domcontentloaded" });
+    await page.waitForSelector('.rlab-node[data-node-id="pc-2"]');
+    await page.click('.rlab-node[data-node-id="pc-2"]');
+    await page.fill("#rlab-f-ipv4", "192.168.10.20");
+    await page.click('.rlab-panel button:has-text("Aplicar")');
+    await page.click('.rlab-node[data-node-id="pc-3"]');
+    await page.fill("#rlab-f-ipv4", "192.168.10.30");
+    await page.click('.rlab-panel button:has-text("Aplicar")');
+    await page.selectOption("#rlab-conn-sel", "sw-0");
+    await page.click('.rlab-panel button:has-text("Conectar")');
+    await page.click('#rlab-ping-btn');
+    await page.screenshot({ path: path.join(shotDir, "redes-m01-lab-1280.png"), fullPage: false });
+    await page.click('button[data-rlab-tab="rubric"]');
+    await page.locator('input[name="rlab-ev-redes-m01-lab-m01-ev1"][value="a"]').check();
+    await page.locator('input[name="rlab-ev-redes-m01-lab-m01-ev2"][value="b"]').check();
+    await page.click("#rlab-grade-btn");
+    assert.ok((await page.locator(".rlab-panel").innerText()).includes("100/100"));
+    assert.ok((await page.locator(".rlab-panel").innerText()).includes("Solución de referencia"));
+
+    // Recargar y comprobar persistencia
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.waitForSelector('button[data-rlab-tab="rubric"]');
+    await page.click('button[data-rlab-tab="rubric"]');
+    assert.ok((await page.locator(".rlab-panel").innerText()).includes("100/100"), "El intento debe persistir al recargar");
+
+    // Tema oscuro
+    await page.evaluate(() => document.documentElement.setAttribute("data-theme", "coal"));
+    await page.click('button[data-rlab-tab="topology"]');
+    await page.keyboard.press("Tab");
+    await ctx.close();
+
+    // Móvil 390 px
+    const mCtx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const mPage = await mCtx.newPage();
+    mPage.on("pageerror", (e) => errors.push(`[mobile pageerror] ${e.message}`));
+    mPage.on("console", (m) => { if (m.type() === "error") errors.push(`[mobile console.error] ${m.text()}`); });
+    await mPage.goto(`${base}/#redes-m01-lab`, { waitUntil: "domcontentloaded" });
+    await mPage.waitForSelector(".rlab-card");
+    const overflow = await mPage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+    assert.equal(overflow, false, "Móvil 390 px no debe tener overflow horizontal");
+    await mPage.screenshot({ path: path.join(shotDir, "redes-m01-lab-390.png"), fullPage: false });
+    await mCtx.close();
+
+    assert.equal(errors.length, 0, `Errores detectados:\n${errors.join("\n")}`);
+    console.log("  ✅ Chromium OK: portada, progreso 1/32, 8 certámenes, lab libre, boceto LAN, persistencia 100/100, tema oscuro y móvil 390 px");
+  } finally {
+    await browser.close();
+    server.close();
+  }
+}
+
+runBrowser().catch((e) => {
+  console.error("❌ test-redes FALLÓ:", e);
+  process.exit(1);
+});

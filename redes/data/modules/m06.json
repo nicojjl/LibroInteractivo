@@ -112,7 +112,7 @@
           "prompt": "¿Qué significa una respuesta NXDOMAIN al consultar portal.sala.example?",
           "options": [
             { "id": "a", "text": "El servidor DNS respondió, pero no existe registro para ese nombre.", "ok": true, "fb": "Correcto: el problema es el registro, no el cable." },
-            { "id: "b", "text": "El cable Ethernet de PC-C1 está desconectado.", "ok": false, "fb": "Sin cable no llegaría respuesta del servidor DNS." },
+            { "id": "b", "text": "El cable Ethernet de PC-C1 está desconectado.", "ok": false, "fb": "Sin cable no llegaría respuesta del servidor DNS." },
             { "id": "c", "text": "El prefijo IPv4 cambió a /8.", "ok": false, "fb": "NXDOMAIN es un código de respuesta DNS." }
           ]
         }
@@ -151,7 +151,7 @@
           "options": [
             { "id": "a", "text": "Verificar IP/DHCP → probar ping por IP → probar nslookup.", "ok": true, "fb": "Exacto: avanza desde la configuración base hasta el servicio de nombres." },
             { "id": "b", "text": "Cambiar el nombre de la sala en la etiqueta del switch.", "ok": false, "fb": "Eso no influye en el tráfico de red." },
-            { "id: "c", "text": "Borrar todos los registros DNS antes de revisar IP.", "ok": false, "fb": "Destruiría configuración sana antes de diagnosticar." }
+            { "id": "c", "text": "Borrar todos los registros DNS antes de revisar IP.", "ok": false, "fb": "Destruiría configuración sana antes de diagnosticar." }
           ]
         }
       }

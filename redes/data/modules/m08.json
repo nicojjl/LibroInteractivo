@@ -112,7 +112,7 @@
           "prompt": "Si en una oficina fallan tanto el enlace troncal como el DNS, ¿qué conviene reparar primero?",
           "options": [
             { "id": "a", "text": "El enlace troncal (capa 2) antes de probar DNS.", "ok": true, "fb": "Exacto: DNS necesita conectividad subyacente." },
-            { "id: "b", "text": "Solo DNS, ignorando el troncal.", "ok": false, "fb": "Sin camino L2 la consulta DNS nunca llegará." },
+            { "id": "b", "text": "Solo DNS, ignorando el troncal.", "ok": false, "fb": "Sin camino L2 la consulta DNS nunca llegará." },
             { "id": "c", "text": "Conectar Visitantes a VLAN 10 para ahorrar pasos.", "ok": false, "fb": "Eso rompe el aislamiento exigido." }
           ]
         }
