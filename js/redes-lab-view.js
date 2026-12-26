@@ -224,7 +224,11 @@
     let activePortMenu = null;
     let lastPortTriggerId = null;
     let activeCanvasRef = null;
+    let activeWorkspaceRef = null;
     let activePosMapRef = null;
+    let activeLinkCache = null; // Map linkId -> { l, nA, nB, line, hit, triA, triB }
+    let dragRafId = null;
+    let dragPending = null;
     let dragState = null;
     const caps = lab.capabilities || {};
 
@@ -638,15 +642,11 @@
       return "var(--pt-port-up)";
     }
 
-    // Dibuja cables recortados en PÍXELES REALES al borde exacto de cada icono (nunca atraviesan imágenes ni etiquetas)
-    function syncLinkGeometry(canvas, posMap) {
-      const svg = canvas.querySelector(".rlab-links-svg");
-      if (!svg) return;
-      const cw = canvas.clientWidth || 800;
-      const ch = canvas.clientHeight || 360;
-      svg.setAttribute("viewBox", `0 0 ${cw} ${ch}`);
-      svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
-      svg.replaceChildren();
+    function updateSingleLink(entry, posMap, cw, ch) {
+      const { l, nA, nB, line, hit, triA, triB } = entry;
+      const pA = posMap.get(l.from);
+      const pB = posMap.get(l.to);
+      if (!pA || !pB) return;
 
       const clipToBox = (cx, cy, vx, vy, halfW, halfH) => {
         const sx = Math.abs(vx) > 0.001 ? halfW / Math.abs(vx) : Infinity;
@@ -654,7 +654,6 @@
         const t = Math.min(sx, sy);
         return { x: cx + vx * t, y: cy + vy * t };
       };
-
       const iconBounds = (node) => {
         if (node?.type === "switch") return { hw: 46, hh: 22 };
         if (node?.type === "router") return { hw: 43, hh: 25 };
@@ -662,8 +661,7 @@
         if (node?.type === "server") return { hw: 29, hh: 26 };
         return { hw: 39, hh: 24 };
       };
-
-      const triPoints = (x, y, ux, uy, size = 7) => {
+      const triPoints = (x, y, ux, uy, size = 6.8) => {
         const px = -uy;
         const py = ux;
         const tipX = x + ux * (size * 1.15);
@@ -675,32 +673,100 @@
         return `${tipX.toFixed(1)},${tipY.toFixed(1)} ${b1x.toFixed(1)},${b1y.toFixed(1)} ${b2x.toFixed(1)},${b2y.toFixed(1)}`;
       };
 
+      const cAx = (pA.x / 100) * cw;
+      const cAy = (pA.y / 100) * ch - 9;
+      const cBx = (pB.x / 100) * cw;
+      const cBy = (pB.y / 100) * ch - 9;
+      const dx = cBx - cAx;
+      const dy = cBy - cAy;
+      const dist = Math.hypot(dx, dy) || 1;
+      const ux = dx / dist;
+      const uy = dy / dist;
+      const bA = iconBounds(nA);
+      const bB = iconBounds(nB);
+      const extraBottomA = uy > 0.55 ? 24 : 0;
+      const extraBottomB = uy < -0.55 ? 24 : 0;
+      const start = clipToBox(cAx, cAy, ux, uy, bA.hw + 3, bA.hh + 3 + extraBottomA);
+      const end = clipToBox(cBx, cBy, -ux, -uy, bB.hw + 3, bB.hh + 3 + extraBottomB);
+
+      const x1 = start.x.toFixed(1);
+      const y1 = start.y.toFixed(1);
+      const x2 = end.x.toFixed(1);
+      const y2 = end.y.toFixed(1);
+      line.setAttribute("x1", x1); line.setAttribute("y1", y1); line.setAttribute("x2", x2); line.setAttribute("y2", y2);
+      if (hit) { hit.setAttribute("x1", x1); hit.setAttribute("y1", y1); hit.setAttribute("x2", x2); hit.setAttribute("y2", y2); }
+      const showTri = Math.hypot(end.x - start.x, end.y - start.y) > 40;
+      if (triA && triB) {
+        if (showTri) {
+          triA.setAttribute("points", triPoints(start.x + ux * 12, start.y + uy * 12, ux, uy));
+          triB.setAttribute("points", triPoints(end.x - ux * 12, end.y - uy * 12, ux, uy));
+          triA.removeAttribute("visibility");
+          triB.removeAttribute("visibility");
+        } else {
+          triA.setAttribute("visibility", "hidden");
+          triB.setAttribute("visibility", "hidden");
+        }
+      }
+    }
+
+    function updateLinksForNode(nodeId, posMap) {
+      if (!activeCanvasRef || !activeLinkCache) return;
+      const cw = activeCanvasRef.clientWidth || 800;
+      const ch = activeCanvasRef.clientHeight || 360;
+      for (const entry of activeLinkCache.values()) {
+        if (entry.l.from === nodeId || entry.l.to === nodeId) {
+          updateSingleLink(entry, posMap, cw, ch);
+        }
+      }
+    }
+
+    function updateLinkHighlights() {
+      if (!activeLinkCache) return;
+      for (const entry of activeLinkCache.values()) {
+        entry.line.classList.toggle("is-selected-link", selectedLinkId === entry.l.id);
+      }
+    }
+
+    function refreshInspectorOnly() {
+      if (!activeWorkspaceRef) { render(); return; }
+      const oldInsp = activeWorkspaceRef.querySelector(".pt-inspector");
+      const newInsp = buildInspector();
+      if (oldInsp) oldInsp.remove();
+      activeWorkspaceRef.classList.toggle("has-inspector", Boolean(newInsp));
+      if (newInsp) activeWorkspaceRef.appendChild(newInsp);
+      activeWorkspaceRef.querySelectorAll(".rlab-node").forEach((b) => {
+        b.classList.toggle("is-selected", b.dataset.nodeId === selectedId);
+      });
+      updateLinkHighlights();
+      if (activeCanvasRef && activePosMapRef) {
+        requestAnimationFrame(() => syncLinkGeometry(activeCanvasRef, activePosMapRef));
+      }
+    }
+
+    // Dibuja/sincroniza cables recortados en píxeles reales reutilizando nodos SVG cuando existen
+    function syncLinkGeometry(canvas, posMap) {
+      const svg = canvas.querySelector(".rlab-links-svg");
+      if (!svg) return;
+      const cw = canvas.clientWidth || 800;
+      const ch = canvas.clientHeight || 360;
+      svg.setAttribute("viewBox", `0 0 ${cw} ${ch}`);
+      svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+
+      if (activeLinkCache && activeCanvasRef === canvas && activeLinkCache.size === state.links.length && svg.childElementCount > 0) {
+        for (const entry of activeLinkCache.values()) {
+          updateSingleLink(entry, posMap, cw, ch);
+        }
+        updateLinkHighlights();
+        return;
+      }
+
+      svg.replaceChildren();
+      const cache = new Map();
       const ev = activeEvent();
       for (const l of state.links) {
         const nA = E.findNode(state, l.from);
         const nB = E.findNode(state, l.to);
-        const pA = posMap.get(l.from);
-        const pB = posMap.get(l.to);
-        if (!nA || !nB || !pA || !pB) continue;
-
-        // El centro del icono está levemente arriba del centro del botón (1 línea de nombre debajo)
-        const cAx = (pA.x / 100) * cw;
-        const cAy = (pA.y / 100) * ch - 9;
-        const cBx = (pB.x / 100) * cw;
-        const cBy = (pB.y / 100) * ch - 9;
-        const dx = cBx - cAx;
-        const dy = cBy - cAy;
-        const dist = Math.hypot(dx, dy) || 1;
-        const ux = dx / dist;
-        const uy = dy / dist;
-
-        const bA = iconBounds(nA);
-        const bB = iconBounds(nB);
-        // Holgura extra al salir por abajo para librar el nombre del equipo en vista móvil vertical
-        const extraBottomA = uy > 0.55 ? 24 : 0;
-        const extraBottomB = uy < -0.55 ? 24 : 0;
-        const start = clipToBox(cAx, cAy, ux, uy, bA.hw + 3, bA.hh + 3 + extraBottomA);
-        const end = clipToBox(cBx, cBy, -ux, -uy, bB.hw + 3, bB.hh + 3 + extraBottomB);
+        if (!nA || !nB) continue;
 
         const stA = linkEndpointStatus(l, l.from);
         const stB = linkEndpointStatus(l, l.to);
@@ -714,25 +780,13 @@
         if (selectedLinkId === l.id) cls.push("is-selected-link");
         if (ev && ev.linkId === l.id) cls.push(`is-${String(ev.protocol || "").toLowerCase()}`);
 
-        const line = svgEl("line", {
-          x1: start.x.toFixed(1),
-          y1: start.y.toFixed(1),
-          x2: end.x.toFixed(1),
-          y2: end.y.toFixed(1),
-          class: cls.join(" "),
-          "data-link-id": l.id,
-        });
+        const line = svgEl("line", { class: cls.join(" "), "data-link-id": l.id });
         if (isDashed) line.setAttribute("stroke-dasharray", "6 5");
         svg.appendChild(line);
 
-        // Área táctil/clicable del cable para seleccionar y desconectar
         const pNameA = E.portDisplayName(nA, l.fromPort);
         const pNameB = E.portDisplayName(nB, l.toPort);
         const hit = svgEl("line", {
-          x1: start.x.toFixed(1),
-          y1: start.y.toFixed(1),
-          x2: end.x.toFixed(1),
-          y2: end.y.toFixed(1),
           class: "rlab-link-hit",
           "data-link-hit": l.id,
           role: "button",
@@ -764,24 +818,15 @@
         });
         svg.appendChild(hit);
 
-        // Triángulos de estado exactos como la 3.ª imagen (verde OK, amarillo negociando, rojo fallo)
-        const t1x = start.x + ux * 12;
-        const t1y = start.y + uy * 12;
-        const t2x = end.x - ux * 12;
-        const t2y = end.y - uy * 12;
-        if (Math.hypot(end.x - start.x, end.y - start.y) > 40) {
-          svg.appendChild(svgEl("polygon", {
-            points: triPoints(t1x, t1y, ux, uy, 6.8),
-            fill: statusColor(stA),
-            "data-tri": `${l.id}-a`,
-          }));
-          svg.appendChild(svgEl("polygon", {
-            points: triPoints(t2x, t2y, ux, uy, 6.8),
-            fill: statusColor(stB),
-            "data-tri": `${l.id}-b`,
-          }));
-        }
+        const triA = svgEl("polygon", { fill: statusColor(stA), "data-tri": `${l.id}-a` });
+        const triB = svgEl("polygon", { fill: statusColor(stB), "data-tri": `${l.id}-b` });
+        svg.append(triA, triB);
+
+        const entry = { l, nA, nB, line, hit, triA, triB };
+        updateSingleLink(entry, posMap, cw, ch);
+        cache.set(l.id, entry);
       }
+      activeLinkCache = cache;
     }
 
     function buildCanvas() {
@@ -852,19 +897,34 @@
           if (!dragState.moved) return;
           const nx = Math.min(92, Math.max(8, dragState.origX + (dx / dragState.rect.width) * 100));
           const ny = Math.min(84, Math.max(16, dragState.origY + (dy / dragState.rect.height) * 100));
-          btn.style.left = `${nx}%`;
-          btn.style.top = `${ny}%`;
-          posMap.set(n.id, { x: nx, y: ny });
-          syncLinkGeometry(canvas, posMap);
+          dragPending = { btn, nodeId: n.id, nx, ny };
+          if (dragRafId === null) {
+            dragRafId = requestAnimationFrame(() => {
+              dragRafId = null;
+              if (!dragPending) return;
+              const p = dragPending;
+              dragPending = null;
+              p.btn.style.left = `${p.nx}%`;
+              p.btn.style.top = `${p.ny}%`;
+              posMap.set(p.nodeId, { x: p.nx, y: p.ny });
+              updateLinksForNode(p.nodeId, posMap);
+            });
+          }
         });
 
         btn.addEventListener("pointerup", (e) => {
           if (!dragState || dragState.id !== n.id) return;
+          if (dragRafId !== null) { cancelAnimationFrame(dragRafId); dragRafId = null; }
+          dragPending = null;
           const d = dragState;
           dragState = null;
           if (d.moved) {
-            const nx = d.origX + ((e.clientX - d.startX) / d.rect.width) * 100;
-            const ny = d.origY + ((e.clientY - d.startY) / d.rect.height) * 100;
+            const nx = Math.min(92, Math.max(8, d.origX + ((e.clientX - d.startX) / d.rect.width) * 100));
+            const ny = Math.min(84, Math.max(16, d.origY + ((e.clientY - d.startY) / d.rect.height) * 100));
+            btn.style.left = `${nx}%`;
+            btn.style.top = `${ny}%`;
+            posMap.set(n.id, { x: nx, y: ny });
+            updateLinksForNode(n.id, posMap);
             const res = E.moveNode(state, n.id, nx, ny);
             if (res.ok) {
               state = res.state;
@@ -900,12 +960,16 @@
           else if (e.key === "ArrowDown") dy = step;
           else return;
           e.preventDefault();
-          const res = E.moveNode(state, n.id, n.x + dx, n.y + dy);
+          const curNode = E.findNode(state, n.id) || n;
+          const res = E.moveNode(state, n.id, curNode.x + dx, curNode.y + dy);
           if (res.ok) {
             state = res.state;
+            const moved = E.findNode(state, n.id);
+            btn.style.left = `${moved.x}%`;
+            btn.style.top = `${moved.y}%`;
+            posMap.set(n.id, { x: moved.x, y: moved.y });
+            updateLinksForNode(n.id, posMap);
             persist();
-            render();
-            container.querySelector(`.rlab-node[data-node-id="${n.id}"]`)?.focus();
           }
         });
 
@@ -931,7 +995,7 @@
           selectedLinkId = null;
           selectedId = selectedId === n.id ? null : n.id;
           if (n.type !== "cloud") consoleNodeId = n.id;
-          render();
+          refreshInspectorOnly();
         });
 
         canvas.appendChild(btn);
@@ -982,7 +1046,7 @@
       const closeBtn = el("button", "rlab-btn pt-insp-close", "× Cerrar");
       closeBtn.type = "button";
       closeBtn.setAttribute("aria-label", "Cerrar inspector");
-      closeBtn.addEventListener("click", () => { selectedId = null; render(); });
+      closeBtn.addEventListener("click", () => { selectedId = null; refreshInspectorOnly(); });
       head.append(titleBox, closeBtn);
       panel.append(head, deviceHardwareSvg(n, portStatuses));
 
@@ -1721,6 +1785,7 @@
 
         const insp = buildInspector();
         const ws = el("div", `rlab-workspace ${insp ? "has-inspector" : ""}`.trim());
+        activeWorkspaceRef = ws;
         ws.appendChild(buildCanvas());
         if (insp) ws.appendChild(insp);
         card.append(tb, cablePalette, ws);
@@ -1763,6 +1828,7 @@
         card.appendChild(buildEvidenceAndSubmit());
       }
 
+      if (activeTab !== "topology") activeWorkspaceRef = null;
       container.replaceChildren(card);
     }
 
@@ -1779,12 +1845,13 @@
     document.addEventListener("keydown", onGlobalKey);
     render();
 
-    return () => {
-      closeCtxMenu();
-      closePortMenu(false);
-      document.removeEventListener("click", onGlobalClick);
-      document.removeEventListener("keydown", onGlobalKey);
-    };
+      return () => {
+        if (dragRafId !== null) { cancelAnimationFrame(dragRafId); dragRafId = null; }
+        closeCtxMenu();
+        closePortMenu(false);
+        document.removeEventListener("click", onGlobalClick);
+        document.removeEventListener("keydown", onGlobalKey);
+      };
   }
 
   window.RedesLabView = { mount };

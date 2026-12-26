@@ -374,14 +374,19 @@ async function runBrowser() {
     const failTxt = await page.locator(".rlab-panel").first().innerText();
     assert.ok(failTxt.includes("✗ Pendiente") && !failTxt.includes("100/100"), "Entrega inicial sin reparar debe fallar");
 
-    // Volver a topología, resolver, probar movimiento por teclado y ejecutar ambos pings
+    // Volver a topología, resolver, probar movimiento por teclado (foco preservado) y ejecutar ambos pings
     await page.click('button[data-rlab-tab="topology"]');
     await page.waitForSelector('.rlab-node[data-node-id="pc-2"]');
     const origLeft = await page.locator('.rlab-node[data-node-id="pc-2"]').evaluate((el) => parseFloat(el.style.left));
     await page.locator('.rlab-node[data-node-id="pc-2"]').focus();
     await page.keyboard.press("ArrowLeft");
+    await page.keyboard.press("ArrowLeft");
+    const focusedId = await page.evaluate(() => document.activeElement?.dataset?.nodeId || "");
+    assert.equal(focusedId, "pc-2", "El teclado debe mantener el foco en PC-2 tras moverlo");
     const movedLeft = await page.locator('.rlab-node[data-node-id="pc-2"]').evaluate((el) => parseFloat(el.style.left));
-    assert.ok(movedLeft < origLeft, `Teclado ArrowLeft debe mover PC-2 (${origLeft} -> ${movedLeft})`);
+    assert.ok(movedLeft < origLeft - 3, `Teclado ArrowLeft x2 debe mover PC-2 (${origLeft} -> ${movedLeft})`);
+    const lnk2x2 = await page.locator('line.rlab-link[data-link-id="lnk-2"]').getAttribute("x2");
+    assert.ok(Number(lnk2x2) > 0, "El cable lnk-2 debe seguir alineado tras mover PC-2");
 
     await page.click('.rlab-node[data-node-id="pc-2"]');
     await page.fill("#rlab-f-ipv4", "192.168.10.20");
