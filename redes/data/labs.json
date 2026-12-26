@@ -825,6 +825,169 @@
         ],
         "expectedOutput": "Switch-1> show vlan brief\n  Gi0/1 -> Switch-2  TRUNK  allowed=10,20\nPC-V10-A -> PC-V10-B: OK\nPC-V20-A -> PC-V20-B: OK\nPC-V10-A -> PC-V20-B: Fallo (aislado)"
       }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "redes-m06-lab",
+      "moduleId": "redes-m06",
+      "code": "M06 · Certamen",
+      "title": "Habilita una sala nueva",
+      "estimatedMinutes": 40,
+      "timeNote": "Planificación orientativa (pendiente de piloto humano)",
+      "brief": "Activa el servicio DHCP en SRV-1 (GW 192.168.30.1, DNS 192.168.30.10), añade el registro DNS portal.sala.example -> 192.168.30.10 y solicita concesión automática en PC-C1 y PC-C2.",
+      "initialTopology": {
+        "version": 2,
+        "nodes": [
+          {
+            "id": "pc-c1",
+            "type": "pc",
+            "label": "PC-C1",
+            "ip": "",
+            "prefix": 24,
+            "gateway": "",
+            "dns": "",
+            "ipSource": "static",
+            "mac": "02:AA:00:00:00:51",
+            "x": 18,
+            "y": 30
+          },
+          {
+            "id": "pc-c2",
+            "type": "pc",
+            "label": "PC-C2",
+            "ip": "",
+            "prefix": 24,
+            "gateway": "",
+            "dns": "",
+            "ipSource": "static",
+            "mac": "02:AA:00:00:00:52",
+            "x": 18,
+            "y": 70
+          },
+          {
+            "id": "sw-0",
+            "type": "switch",
+            "label": "Switch-0",
+            "ports": 24,
+            "mac": "02:AA:00:00:00:91",
+            "x": 50,
+            "y": 50
+          },
+          {
+            "id": "srv-1",
+            "type": "server",
+            "label": "SRV-1",
+            "ip": "192.168.30.10",
+            "prefix": 24,
+            "gateway": "192.168.30.1",
+            "mac": "02:AA:00:00:00:99",
+            "x": 82,
+            "y": 50,
+            "dhcp": {
+              "enabled": false,
+              "poolStart": "192.168.30.100",
+              "poolEnd": "192.168.30.120",
+              "prefix": 24,
+              "gateway": "192.168.30.1",
+              "dns": "192.168.30.10",
+              "leases": {}
+            },
+            "dns": {
+              "enabled": true,
+              "records": {}
+            }
+          }
+        ],
+        "links": [
+          {
+            "id": "l-c1",
+            "from": "pc-c1",
+            "to": "sw-0",
+            "fromPort": "Fa0/1",
+            "toPort": "Fa0/1",
+            "mode": "access",
+            "vlan": 1
+          },
+          {
+            "id": "l-c2",
+            "from": "pc-c2",
+            "to": "sw-0",
+            "fromPort": "Fa0/1",
+            "toPort": "Fa0/2",
+            "mode": "access",
+            "vlan": 1
+          },
+          {
+            "id": "l-srv",
+            "from": "sw-0",
+            "to": "srv-1",
+            "fromPort": "Fa0/3",
+            "toPort": "Fa0/1",
+            "mode": "access",
+            "vlan": 1
+          }
+        ]
+      },
+      "capabilities": {
+        "addPc": false,
+        "addSwitch": false,
+        "addRouter": false,
+        "vlans": false,
+        "dhcpDns": true,
+        "ipv6": false
+      },
+      "evidencePrompts": [
+        {
+          "id": "m06-ev1",
+          "prompt": "¿Qué parámetro confirma en ipconfig que la IP vino de DHCP y no fue escrita a mano?",
+          "options": [
+            {
+              "id": "a",
+              "text": "El indicador (dhcp) junto a la dirección IPv4/prefijo."
+            },
+            {
+              "id": "b",
+              "text": "El tamaño de pantalla del computador."
+            },
+            {
+              "id": "c",
+              "text": "Que el switch tenga 24 puertos."
+            }
+          ],
+          "correct": "a",
+          "hint": "Compara (static) frente a (dhcp) en ipconfig."
+        },
+        {
+          "id": "m06-ev2",
+          "prompt": "Si ping 192.168.30.10 responde pero nslookup portal.sala.example devuelve NXDOMAIN, ¿qué falta?",
+          "options": [
+            {
+              "id": "a",
+              "text": "El cable hacia Switch-0."
+            },
+            {
+              "id": "b",
+              "text": "El registro A para portal.sala.example en el servidor DNS."
+            },
+            {
+              "id": "c",
+              "text": "Cambiar ambos clientes a IP manual."
+            }
+          ],
+          "correct": "b",
+          "hint": "La red y el servidor DNS ya responden."
+        }
+      ],
+      "referenceSolution": {
+        "summary": "Habilitar DHCP en SRV-1, registrar portal.sala.example -> 192.168.30.10 en DNS y ejecutar Solicitar DHCP en PC-C1 y PC-C2.",
+        "steps": [
+          "Selecciona SRV-1 y activa DHCP (botón DHCP: ACTIVO).",
+          "Guarda el registro DNS portal.sala.example -> 192.168.30.10.",
+          "Selecciona PC-C1 y pulsa Solicitar DHCP; repite en PC-C2.",
+          "Comprueba ipconfig y nslookup portal.sala.example en Consola."
+        ],
+        "expectedOutput": "PC-C1> ipconfig -> 192.168.30.100/24 (dhcp) · GW 192.168.30.1 · DNS 192.168.30.10\nPC-C1> nslookup portal.sala.example -> 192.168.30.10"
+      }
     }
   ]
 }

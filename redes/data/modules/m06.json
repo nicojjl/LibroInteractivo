@@ -1,0 +1,160 @@
+{
+  "id": "redes-m06",
+  "code": "M06",
+  "title": "M06 · DHCP y DNS",
+  "labId": "redes-m06-lab",
+  "lessons": [
+    {
+      "id": "redes-m06-l1",
+      "code": "M06 · C1",
+      "rawTitle": "Configuración manual frente a automática",
+      "plannedMinutes": 25,
+      "summary": "Diferencia cuándo conviene IP estática (servidores, gateways) frente a asignación automática por DHCP (equipos cliente).",
+      "situation": "Abres una sala nueva con 30 PCs cliente. Configurar cada IP, máscara, gateway y DNS a mano es propenso a errores y duplicados.",
+      "visual": {
+        "title": "Roles estáticos vs. dinámicos",
+        "nodes": ["SRV-1 (estática .10)", "DHCP (ámbito dinámico)", "PC-C1 / PC-C2 (clientes)"],
+        "alt": "El servidor y el router usan IP fija conocida; los clientes solicitan su configuración por DHCP."
+      },
+      "demo": {
+        "output": "PC-C1> ipconfig\nPC-C1: IPv4 192.168.30.100/24 (dhcp) · GW 192.168.30.1 · DNS 192.168.30.10",
+        "lookFor": "Observa el origen entre paréntesis: (dhcp) acredita concesión automática; (static) indica IP escrita manualmente."
+      },
+      "guided": [
+        "Abre el certamen M06 y selecciona SRV-1.",
+        "Revisa si el servicio DHCP está ACTIVO o APAGADO.",
+        "Ejecuta ipconfig en PC-C1 para confirmar si ya tiene dirección."
+      ],
+      "challenge": {
+        "prompt": "Si escribes una IP válida a mano en PC-C1 sin activar el servidor DHCP, ¿por qué falla la evaluación del módulo?",
+        "hint": "El evaluador comprueba el origen real de la concesión.",
+        "solution": "Porque una IP manual no demuestra que el servicio DHCP funcione ni entrega automáticamente parámetros a nuevos clientes que se conecten."
+      },
+      "closing": {
+        "summary": "Infraestructura (servidores/routers) usa IP fija; clientes en salas dinámicas deben recibir sus parámetros desde DHCP.",
+        "check": {
+          "prompt": "¿Por qué una IP escrita a mano NO acredita que DHCP funciona?",
+          "options": [
+            { "id": "a", "text": "No genera concesión DHCP (origen static en vez de dhcp).", "ok": true, "fb": "Exacto: el servicio DHCP podría seguir apagado." },
+            { "id": "b", "text": "Porque Ethernet rechaza cualquier IP estática.", "ok": false, "fb": "Ethernet sí permite IPs estáticas; no cumple el objetivo DHCP." },
+            { "id": "c", "text": "Porque una IP estática no puede responder ICMP.", "ok": false, "fb": "Una IP estática sí responde ICMP." }
+          ]
+        }
+      }
+    },
+    {
+      "id": "redes-m06-l2",
+      "code": "M06 · C2",
+      "rawTitle": "DHCP local: proceso DORA y parámetros",
+      "plannedMinutes": 28,
+      "summary": "Sigue los cuatro mensajes DORA (DISCOVER, OFFER, REQUEST, ACK) y los parámetros entregados al cliente.",
+      "situation": "Al encender PC-C1 y PC-C2 en la sala nueva, ambos piden configuración automática al servidor DHCP de su LAN.",
+      "visual": {
+        "title": "Intercambio DHCP (DORA)",
+        "nodes": ["1. DISCOVER (broadcast)", "2. OFFER · 3. REQUEST", "4. ACK (concesión)"],
+        "alt": "El cliente descubre en difusión, el servidor ofrece una IP libre, el cliente la solicita y el servidor confirma con ACK."
+      },
+      "demo": {
+        "output": "[DHCP] DHCP DISCOVER -> SRV-1\n[DHCP] DHCP OFFER -> 192.168.30.100/24 (GW 192.168.30.1, DNS 192.168.30.10)\n[DHCP] DHCP ACK -> concesión activa",
+        "lookFor": "Confirma cuatro datos en la oferta: IP única, prefijo, gateway y servidor DNS."
+      },
+      "guided": [
+        "En el certamen M06, activa DHCP en SRV-1.",
+        "Asegúrate de que GW ámbito sea 192.168.30.1 y DNS ámbito sea 192.168.30.10.",
+        "Pulsa Solicitar DHCP en PC-C1 y PC-C2 y verifica que reciban IPs distintas."
+      ],
+      "challenge": {
+        "prompt": "Si el servidor DHCP está apagado, ¿qué evento aparece al ejecutar dhcp renew en un cliente?",
+        "hint": "DISCOVER se envía en difusión pero nadie responde.",
+        "solution": "Aparece [ERROR] Sin servidor DHCP: ningún servidor respondió al DISCOVER en esa LAN."
+      },
+      "closing": {
+        "summary": "DHCP entrega IP, máscara, gateway y DNS mediante el diálogo DORA, evitando duplicados dentro del ámbito.",
+        "check": {
+          "prompt": "¿Qué orden exacto sigue una concesión DHCP?",
+          "options": [
+            { "id": "a", "text": "DISCOVER → OFFER → REQUEST → ACK.", "ok": true, "fb": "Exacto: DORA." },
+            { "id": "b", "text": "ACK → REQUEST → OFFER → DISCOVER.", "ok": false, "fb": "Ese es el orden invertido." },
+            { "id": "c", "text": "SYN → DNS → ICMP → FIN.", "ok": false, "fb": "Esos pertenecen a otros protocolos." }
+          ]
+        }
+      }
+    },
+    {
+      "id": "redes-m06-l3",
+      "code": "M06 · C3",
+      "rawTitle": "DNS básico y resolución de nombres",
+      "plannedMinutes": 28,
+      "summary": "Agrega registros A y diferencia entre alcanzar un servidor por IP y resolverlo por nombre.",
+      "situation": "Los alumnos pueden hacer ping a 192.168.30.10 sin problemas, pero escribir portal.sala.example falla con NXDOMAIN.",
+      "visual": {
+        "title": "Flujo de consulta DNS",
+        "nodes": ["PC-C1 (nslookup)", "DNS Query → SRV-1", "192.168.30.10"],
+        "alt": "PC-C1 envía una consulta DNS a su servidor configurado (192.168.30.10) para traducir portal.sala.example a IPv4."
+      },
+      "demo": {
+        "output": "PC-C1> nslookup portal.sala.example\nDNS fallo: La red y el servidor DNS responden, pero falta el registro A.",
+        "lookFor": "NXDOMAIN confirma que la red y el servidor DNS SÍ responden; el fallo está únicamente en el registro faltante."
+      },
+      "guided": [
+        "En SRV-1 añade el registro DNS portal.sala.example → 192.168.30.10.",
+        "En la consola de PC-C1 ejecuta nslookup portal.sala.example.",
+        "Verifica el evento DNS Query → DNS Response en la pestaña Eventos."
+      ],
+      "challenge": {
+        "prompt": "Si ping 192.168.30.10 funciona pero nslookup portal.sala.example falla con NXDOMAIN, ¿qué capa está bien y qué falta?",
+        "hint": "El servidor DNS alcanzó a responder.",
+        "solution": "Capas 1–3 y conectividad al DNS están bien. Falta únicamente el registro A para portal.sala.example en la zona DNS."
+      },
+      "closing": {
+        "summary": "DNS traduce nombres legibles a direcciones IP; responder por IP no garantiza que los nombres estén registrados.",
+        "check": {
+          "prompt": "¿Qué significa una respuesta NXDOMAIN al consultar portal.sala.example?",
+          "options": [
+            { "id": "a", "text": "El servidor DNS respondió, pero no existe registro para ese nombre.", "ok": true, "fb": "Correcto: el problema es el registro, no el cable." },
+            { "id: "b", "text": "El cable Ethernet de PC-C1 está desconectado.", "ok": false, "fb": "Sin cable no llegaría respuesta del servidor DNS." },
+            { "id": "c", "text": "El prefijo IPv4 cambió a /8.", "ok": false, "fb": "NXDOMAIN es un código de respuesta DNS." }
+          ]
+        }
+      }
+    },
+    {
+      "id": "redes-m06-l4",
+      "code": "M06 · C4",
+      "rawTitle": "Diagnóstico por capas: concesión, IP y nombre",
+      "plannedMinutes": 28,
+      "summary": "Separa sistemáticamente tres verificaciones independientes: (1) concesión DHCP, (2) alcance por IP y (3) resolución por nombre.",
+      "situation": "Un usuario reporta 'no carga el portal'. Necesitas probar en orden exacto para ubicar si el problema es DHCP, red IP o DNS.",
+      "visual": {
+        "title": "Escalera de diagnóstico de servicios",
+        "nodes": ["1. ipconfig (DHCP)", "2. ping IP (red)", "3. nslookup (DNS)"],
+        "alt": "Primero se verifica tener IP válida, luego alcanzar la IP destino y finalmente resolver el nombre DNS."
+      },
+      "demo": {
+        "output": "1) PC-C1> ipconfig      -> 192.168.30.100/24 (dhcp)\n2) PC-C1> ping 192.168.30.10 -> Respuesta 1ms\n3) PC-C1> nslookup portal.sala.example -> 192.168.30.10",
+        "lookFor": "Detén el diagnóstico en la primera prueba que falle: esa indica el componente exacto a reparar."
+      },
+      "guided": [
+        "En PC-C1 ejecuta ipconfig, ping 192.168.30.10 y nslookup portal.sala.example en orden.",
+        "Confirma que PC-C2 también tenga IP distinta otorgada por DHCP.",
+        "Revisa el resumen de la rúbrica en el certamen M06."
+      ],
+      "challenge": {
+        "prompt": "Un equipo tiene IP válida por DHCP y responde ping a 192.168.30.10, pero no tiene campo DNS configurado. ¿Qué ocurrirá al abrir portal.sala.example?",
+        "hint": "El equipo no sabe a qué IP enviar la consulta DNS.",
+        "solution": "Fallará con 'Sin servidor DNS configurado', aunque el ping por IP siga funcionando normalmente."
+      },
+      "closing": {
+        "summary": "Separar concesión DHCP, alcance IP y resolución DNS convierte un reclamo vago en un diagnóstico preciso.",
+        "check": {
+          "prompt": "¿Cuál es el orden más efectivo para diagnosticar 'no abre portal.sala.example'?",
+          "options": [
+            { "id": "a", "text": "Verificar IP/DHCP → probar ping por IP → probar nslookup.", "ok": true, "fb": "Exacto: avanza desde la configuración base hasta el servicio de nombres." },
+            { "id": "b", "text": "Cambiar el nombre de la sala en la etiqueta del switch.", "ok": false, "fb": "Eso no influye en el tráfico de red." },
+            { "id: "c", "text": "Borrar todos los registros DNS antes de revisar IP.", "ok": false, "fb": "Destruiría configuración sana antes de diagnosticar." }
+          ]
+        }
+      }
+    }
+  ]
+}
