@@ -69,6 +69,7 @@
     "test:ingles:writing": "node ingles/tools/test-writing-course.mjs",
     "test:ingles:fases": "node ingles/tools/test-pilot-telemetry.mjs && node ingles/tools/test-fase4.mjs",
     "test:optimizacion": "node tools/test-optimizacion.mjs",
+    "test:ui": "node tools/test-ui-shell.mjs && node tools/test-ui-regressions.mjs && node tools/test-ui-lote2.mjs",
     "build:blood": "node tools/build-blood.mjs",
     "test:blood": "node tools/test-blood.mjs",
     "bench:blood": "node tools/bench-blood.mjs"
