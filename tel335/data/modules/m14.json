@@ -1,8 +1,8 @@
 {
   "id": "tel335-m14",
   "code": "M14",
-  "title": "M14 · Proyecto y defensa",
-  "description": "Del encargo a un plan entregable, decisiones de arquitectura y alcance, revisión y demo al cliente, y defensa técnica y comercial.",
+  "title": "M14 · Integración, entrega y defensa",
+  "description": "Planificación por hitos verificables, decisiones de arquitectura (ADR), demostración confiable y defensa técnica/comercial (cierre mediante certamen del módulo).",
   "lessons": [
     {
       "id": "tel335-m14-l1",
@@ -10,12 +10,12 @@
       "shortTitle": "C1 · Del encargo a un plan entregable (25 min)",
       "rawTitle": "Convertir un encargo abierto en un plan por hitos verificables",
       "summary": "Estructurar el proyecto de sistema de reservas en hitos con entregas observables, riesgos y responsables.",
-      "durationMinutes": 25,
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
         "title": "Un equipo entrega un documento de 20 páginas sin fechas, riesgos ni criterios",
@@ -24,7 +24,7 @@
       },
       "diagram": {
         "type": "flow",
-        "title": "Hoja de ruta de 4 hitos para el proyecto TEL-335",
+        "title": "Hoja de ruta de 4 hitos para el caso de aplicación",
         "desc": "H1 Alcance/contrato → H2 Backend+DB → H3 Web+Android → H4 Pruebas, deploy y propuesta comercial.",
         "steps": [
           {
@@ -108,49 +108,49 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. ¿Qué debe definir cada hito de un plan entregable?",
+            "prompt": "1. ¿Qué debe precisar cada hito de un plan entregable?",
             "options": [
               {
                 "id": "a",
-                "text": "Un resultado observable, fecha estimada y criterio de verificación.",
+                "text": "Resultado observable, fecha estimada y criterio de prueba.",
                 "ok": true,
-                "fb": "Correcto. Permite seguir el avance real."
+                "fb": "Permite evaluar avance real sin ambigüedad."
               },
               {
                 "id": "b",
-                "text": "Solo una palabra general como «avanzar».",
+                "text": "Una etiqueta general como 'seguir desarrollando'.",
                 "ok": false,
-                "fb": "Incorrecto. No es verificable."
+                "fb": "No permite comprobar cumplimiento."
               },
               {
                 "id": "c",
-                "text": "Solo el nombre del editor de código.",
+                "text": "Solo el nombre del editor o IDE utilizado.",
                 "ok": false,
-                "fb": "Incorrecto. No define entrega."
+                "fb": "Irrelevante para el entregable."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Por qué registrar riesgos desde el inicio?",
+            "prompt": "2. ¿Para qué se registran los principales riesgos al inicio?",
             "options": [
               {
                 "id": "a",
-                "text": "Permite mitigar atrasos y dependencias antes de que bloqueen la entrega.",
-                "ok": true,
-                "fb": "Correcto. Gestión proactiva."
+                "text": "Para justificar no cumplir ningún plazo acordado.",
+                "ok": false,
+                "fb": "Sirve para prevenir, no para excusar."
               },
               {
                 "id": "b",
-                "text": "Para rendirse antes de empezar.",
-                "ok": false,
-                "fb": "Incorrecto. Permite prepararse."
+                "text": "Para preparar mitigaciones antes de que bloqueen la entrega.",
+                "ok": true,
+                "fb": "Reduce impacto de sorpresas previsibles."
               },
               {
                 "id": "c",
-                "text": "Porque MongoDB lo exige.",
+                "text": "Porque los servidores HTTP los exigen en cabeceras.",
                 "ok": false,
-                "fb": "Incorrecto. No está relacionado."
+                "fb": "Es una práctica de dirección técnica."
               }
             ]
           },
@@ -160,25 +160,54 @@
             "options": [
               {
                 "id": "a",
-                "text": "Web y Android pueden avanzar en paralelo sin esperar el backend completo.",
-                "ok": true,
-                "fb": "Correcto. Reduce bloqueos entre integrantes."
+                "text": "Elimina la necesidad de pruebas de integración luego.",
+                "ok": false,
+                "fb": "El contrato se verifica al integrar."
               },
               {
                 "id": "b",
-                "text": "Elimina necesidad de pruebas.",
+                "text": "Garantiza cero errores en el modelo de datos.",
                 "ok": false,
-                "fb": "Incorrecto. Luego se prueba contra el contrato."
+                "fb": "El modelo también requiere validación."
               },
               {
                 "id": "c",
-                "text": "Reduce el contraste CSS.",
-                "ok": false,
-                "fb": "Incorrecto. No está relacionado."
+                "text": "Web y móvil avanzan en paralelo con menos bloqueos.",
+                "ok": true,
+                "fb": "Ambos lados conocen entradas, salidas y errores."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "Hoja de ruta verificable de 4 hitos (caso de estudio)",
+        "input": "Encargo abierto: 'Queremos ordenar las reservas en 8 semanas.'",
+        "output": "H1 (S1–2): MVP + contrato REST + modelo.\nH2 (S3–4): API + índices + auth.\nH3 (S5–6): Web + móvil con estados.\nH4 (S7–8): Pruebas, deploy, costos y demo.",
+        "note": "Este módulo cierra con su certamen escrito de 90 min; no exige entregar un proyecto evaluado."
+      },
+      "workedExample": {
+        "title": "Transformar un objetivo difuso en hitos verificables",
+        "steps": [
+          "Separar el encargo en 4 hitos con entregable observable y fecha tentativa.",
+          "Asociar a cada hito un criterio de verificación objetivo (no 'avanzar').",
+          "Identificar los 3 mayores riesgos (ej. cambios de alcance, concurrencia, red lenta).",
+          "Asignar mitigación y responsable a cada riesgo.",
+          "Acordar explícitamente qué queda fuera de esta versión."
+        ],
+        "takeaway": "Un plan útil permite detectar desvíos en la semana 2, no el último día."
+      },
+      "transfer": {
+        "title": "Retraso de una integración externa",
+        "scenario": "El envío de correos depende de un proveedor cuya cuenta aún no está aprobada en la semana 4.",
+        "prompt": "Define una mitigación para no bloquear el avance del hito H2.",
+        "solution": "Definir una interfaz Notifier con implementación local en desarrollo (log simulado) para completar pruebas de H2 y acoplar el proveedor real en cuanto se apruebe la credencial."
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     },
     {
@@ -187,12 +216,12 @@
       "shortTitle": "C2 · Decisiones de arquitectura y alcance (25 min)",
       "rawTitle": "Registros de decisión de arquitectura (ADR) y trade-offs honestos",
       "summary": "Documentar por qué se eligió cada tecnología (SQL vs MongoDB, PWA vs Android, JS modular vs framework) con sus beneficios y costos.",
-      "durationMinutes": 25,
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
         "title": "En la defensa preguntan «¿por qué usaron MongoDB y no PostgreSQL?» y hay silencio",
@@ -209,7 +238,7 @@
             "short": "Contexto",
             "title": "Problema y restricciones",
             "layer": "Base",
-            "detail": "Tamaño del equipo, plazo, tráfico y requisitos TEL-335.",
+            "detail": "Tamaño del equipo, plazo, tráfico y requisitos del cliente.",
             "failure": "Decir «porque es mejor en general»."
           },
           {
@@ -275,77 +304,106 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. ¿Qué demuestra que una decisión de arquitectura está bien pensada?",
+            "prompt": "1. ¿Qué refleja un buen registro de decisión de arquitectura?",
             "options": [
               {
                 "id": "a",
-                "text": "Explicar tanto los beneficios como las desventajas asumidas y cómo se mitigan.",
+                "text": "Explicar beneficios, trade-offs asumidos y sus mitigaciones.",
                 "ok": true,
-                "fb": "Correcto. Toda arquitectura implica compromisos."
+                "fb": "Aporta transparencia técnica para el futuro."
               },
               {
                 "id": "b",
-                "text": "Afirmar que no tiene ningún defecto.",
+                "text": "Asegurar que la opción elegida no presenta ninguna desventaja.",
                 "ok": false,
-                "fb": "Incorrecto. Ninguna tecnología es perfecta para todo."
+                "fb": "Toda decisión implica compromisos reales."
               },
               {
                 "id": "c",
-                "text": "Usar solo frases de marketing.",
+                "text": "Copiar un manual completo sin relacionarlo con el caso.",
                 "ok": false,
-                "fb": "Incorrecto. Falta rigor técnico."
+                "fb": "No justifica la elección concreta."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Qué tamaño conviene para un ADR de proyecto?",
+            "prompt": "2. ¿Qué extensión resulta más práctica para un ADR?",
             "options": [
               {
                 "id": "a",
-                "text": "Breve y concreto (aprox. 1 página por decisión clave).",
-                "ok": true,
-                "fb": "Correcto. Fácil de leer y mantener en Git."
+                "text": "Un documento extenso de más de 100 páginas.",
+                "ok": false,
+                "fb": "Nadie lo mantiene ni lo consulta."
               },
               {
                 "id": "b",
-                "text": "150 páginas copiadas de documentación.",
-                "ok": false,
-                "fb": "Incorrecto. Nadie lo consulta."
+                "text": "Aproximadamente 1 página breve y mantenida en Git.",
+                "ok": true,
+                "fb": "Fácil de revisar en Pull Requests y auditorías."
               },
               {
                 "id": "c",
-                "text": "Cero documentación.",
+                "text": "Ningún registro escrito para ahorrar tiempo.",
                 "ok": false,
-                "fb": "Incorrecto. Se pierde el porqué."
+                "fb": "Obliga a redescubrir el porqué meses después."
               }
             ]
           },
           {
             "id": "q3",
-            "prompt": "3. ¿Qué incluye la sección de «Consecuencias»?",
+            "prompt": "3. ¿Qué documenta la sección de «Consecuencias»?",
             "options": [
               {
                 "id": "a",
-                "text": "Impactos positivos, costos/limitaciones y mitigaciones.",
-                "ok": true,
-                "fb": "Correcto. Da transparencia técnica."
+                "text": "Credenciales de despliegue y llaves de firma.",
+                "ok": false,
+                "fb": "Nunca se versionan secretos en documentación."
               },
               {
                 "id": "b",
-                "text": "Solo agradecimientos.",
+                "text": "La lista de nombres del equipo únicamente.",
                 "ok": false,
-                "fb": "Incorrecto. No corresponde a un ADR."
+                "fb": "No explica el impacto técnico."
               },
               {
                 "id": "c",
-                "text": "La contraseña de producción.",
-                "ok": false,
-                "fb": "Incorrecto. Nunca secretos."
+                "text": "Impactos positivos, costos asumidos y acciones de mitigación.",
+                "ok": true,
+                "fb": "Hace explícitos los compromisos de la elección."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "Mini-ADR de 1 página (MongoDB vs. PostgreSQL)",
+        "input": "Contexto: equipo de 3, plazo 6 semanas, dominio de reservas con JSON.\nAlternativas: PostgreSQL vs MongoDB.",
+        "output": "Decisión: MongoDB + índice único parcial.\nTrade-offs: menos joins nativos; mitigado con snapshots y validación.\nRevisar si: surgen reportes contables multi-tabla.",
+        "note": "Documentar pros, contras y disparador de revisión demuestra criterio maduro."
+      },
+      "workedExample": {
+        "title": "Redactar un registro de decisión (ADR)",
+        "steps": [
+          "Resumir el contexto real y restricciones (equipo, plazo, tráfico, presupuesto).",
+          "Comparar al menos dos alternativas viables con los mismos criterios.",
+          "Establecer una decisión clara sin ambigüedad.",
+          "Listar desventajas asumidas y cómo se mitigan.",
+          "Definir qué condición futura justificaría reabrir la decisión."
+        ],
+        "takeaway": "En ingeniería no existen elecciones sin costos, solo compromisos conscientes."
+      },
+      "transfer": {
+        "title": "Elegir JS modular vs. framework SPA",
+        "scenario": "Debes justificar por qué una plataforma de 4 vistas eligió módulos ES nativos.",
+        "prompt": "Redacta decisión, 1 beneficio medible, 1 desventaja y cuándo revisar.",
+        "solution": "Decisión: módulos ES nativos. Beneficio: núcleo ligero (<120 KB) y cero build complejo. Desventaja: disciplina manual para sincronizar estado. Revisar si supera 15 vistas con estado compartido complejo."
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     },
     {
@@ -354,12 +412,12 @@
       "shortTitle": "C3 · Revisión, demostración y entrega al cliente (25 min)",
       "rawTitle": "Preparar una demo en vivo confiable y el traspaso al cliente",
       "summary": "Demostrar el flujo de negocio real (éxito y manejo de error), entregar documentación operativa y tener plan B si falla el Wi-Fi.",
-      "durationMinutes": 25,
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
         "title": "La demo falla porque la sala no tiene Wi-Fi y no había datos ni video de respaldo",
@@ -452,95 +510,124 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. ¿Por qué conviene incluir un caso de error (ej. 409) en la demo?",
+            "prompt": "1. ¿Por qué mostrar un caso de error controlado (ej. 409) en una demo?",
             "options": [
               {
                 "id": "a",
-                "text": "Demuestra madurez técnica y que la regla crítica realmente protege al negocio.",
+                "text": "Evidencia que las reglas críticas realmente protegen datos.",
                 "ok": true,
-                "fb": "Correcto. Da mucha más confianza que solo el camino feliz."
+                "fb": "Supera ampliamente mostrar solo el camino feliz."
               },
               {
                 "id": "b",
-                "text": "Para arruinar la presentación.",
+                "text": "Demuestra que el servidor falla ante cualquier carga.",
                 "ok": false,
-                "fb": "Incorrecto. Es un caso controlado y esperado."
+                "fb": "409 es la respuesta correcta ante conflicto."
               },
               {
                 "id": "c",
-                "text": "Porque es obligatorio fallar el servidor.",
+                "text": "Permite omitir la explicación del problema inicial.",
                 "ok": false,
-                "fb": "Incorrecto. 409 es comportamiento correcto."
+                "fb": "El contexto de negocio sigue abriendo la demo."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Qué incluye un buen traspaso al cliente?",
+            "prompt": "2. ¿Qué incluye un buen traspaso operativo al cliente?",
             "options": [
               {
                 "id": "a",
-                "text": "Guía de operación, variables requeridas (sin secretos), respaldos y pendientes.",
-                "ok": true,
-                "fb": "Correcto. Permite continuidad."
+                "text": "Solo un enlace corto sin instrucciones adicionales.",
+                "ok": false,
+                "fb": "Impide continuidad ante fallos o rotaciones."
               },
               {
                 "id": "b",
-                "text": "Solo una diapositiva con el logo.",
-                "ok": false,
-                "fb": "Incorrecto. Es insuficiente."
+                "text": "Guía de operación, variables (sin valores), backups y pendientes.",
+                "ok": true,
+                "fb": "Facilita mantenimiento seguro y ordenado."
               },
               {
                 "id": "c",
-                "text": "Enviar claves por chat público.",
+                "text": "Un correo con las contraseñas reales en texto claro.",
                 "ok": false,
-                "fb": "Incorrecto. Inseguro."
+                "fb": "Expone credenciales innecesariamente."
               }
             ]
           },
           {
             "id": "q3",
-            "prompt": "3. ¿Qué es un buen plan B durante una demo en vivo?",
+            "prompt": "3. ¿Qué constituye un plan B prudente para una demo?",
             "options": [
               {
                 "id": "a",
-                "text": "Tener datos semilla listos y un video corto de respaldo si falla la red.",
-                "ok": true,
-                "fb": "Correcto. Evita perder la evaluación por imprevistos externos."
+                "text": "Improvisar cambios de código en vivo durante la sala.",
+                "ok": false,
+                "fb": "Aumenta riesgo de fallos inesperados."
               },
               {
                 "id": "b",
-                "text": "No ensayar nunca.",
+                "text": "Omitir todo ensayo previo para sonar espontáneo.",
                 "ok": false,
-                "fb": "Incorrecto. Aumenta riesgo de fallo."
+                "fb": "Improvisar suele extender tiempos y ocultar fallos."
               },
               {
                 "id": "c",
-                "text": "Improvisar código frente al cliente.",
-                "ok": false,
-                "fb": "Incorrecto. Riesgoso e innecesario."
+                "text": "Contar con datos semilla y video breve de respaldo.",
+                "ok": true,
+                "fb": "Protege contra imprevistos de red externos."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "Guion cronometrado de demostración (8–10 min)",
+        "input": "0–1 min: problema real.\n1–5 min: flujo feliz web/móvil.\n5–7 min: caso 409 / error controlado.\n7–9 min: pruebas, costo y pendientes.",
+        "output": "Plan B preparado:\nDatos semilla limpios (.example) + grabación corta local en caso de caída Wi-Fi.",
+        "note": "Mostrar cómo el sistema bloquea un error genera más confianza que mostrar solo pantallas bonitas."
+      },
+      "workedExample": {
+        "title": "Preparar una entrega y demostración confiable",
+        "steps": [
+          "Limpiar el entorno y cargar datos semilla ficticios coherentes.",
+          "Ensayar el guion completo cronometrando transiciones.",
+          "Incluir explícitamente un caso borde (ej. doble reserva rechazada con 409).",
+          "Preparar grabación breve de respaldo por si falla la red externa.",
+          "Entregar guía breve de operación, variables requeridas (sin secretos) y pendientes."
+        ],
+        "takeaway": "Una entrega profesional permite que otra persona opere el sistema sin depender de ti."
+      },
+      "transfer": {
+        "title": "Se cae Internet 2 minutos antes de la demostración",
+        "scenario": "Tienes que mostrar el comportamiento de la aplicación a una audiencia técnica sin conexión externa.",
+        "prompt": "Define qué dos activos previos salvan la demostración y qué aclararías.",
+        "solution": "Usar entorno local con datos semilla y, si falla algo de terceros, el video corto de respaldo del mismo commit. Aclarar con transparencia qué parte corre local y cuál está grabada."
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     },
     {
       "id": "tel335-m14-l4",
       "code": "M14 · C4",
       "shortTitle": "C4 · Defensa técnica y comercial (25 min)",
-      "rawTitle": "Defensa integral: responder preguntas de arquitectura, calidad, IA y negocio",
+      "rawTitle": "Defensa técnica y comercial: responder con evidencia y límites honestos",
       "summary": "Sustentar el proyecto completo con evidencia ante preguntas técnicas y comerciales de seguimiento.",
-      "durationMinutes": 25,
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
-        "title": "El jurado pregunta por concurrencia, seguridad, costo y retorno en 5 minutos",
-        "body": "Entrenar respuestas breves, honestas y basadas en evidencia para cerrar con éxito la evaluación final de TEL-335.",
+        "title": "En una revisión técnica preguntan por concurrencia, seguridad, costo y retorno en 5 minutos",
+        "body": "Entrenar respuestas directas, verificables y honestas sobre arquitectura, calidad, revisión de IA y sostenibilidad comercial (preparación directa para el certamen de cierre del módulo, sin proyecto evaluado).",
         "ticket": "PRJ-1404 · Preguntas del jurado"
       },
       "diagram": {
@@ -629,77 +716,106 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. ¿Qué es lo mejor si el jurado pregunta algo que tu proyecto aún no implementa?",
+            "prompt": "1. ¿Qué conviene responder si preguntan algo aún no implementado?",
             "options": [
               {
                 "id": "a",
-                "text": "Reconocerlo con honestidad y explicar cómo lo implementarías y probarías.",
+                "text": "Reconocerlo y explicar cómo lo implementarías y probarías.",
                 "ok": true,
-                "fb": "Correcto. La honestidad técnica suma credibilidad."
+                "fb": "Sostiene credibilidad y demuestra criterio de ingeniería."
               },
               {
                 "id": "b",
-                "text": "Inventar que sí está hecho.",
+                "text": "Afirmar que sí está hecho esperando no tener que mostrarlo.",
                 "ok": false,
-                "fb": "Incorrecto. Se descubre rápido y perjudica la evaluación."
+                "fb": "Se detecta al pedir evidencia y perjudica la evaluación."
               },
               {
                 "id": "c",
-                "text": "Cambiar de tema sin responder.",
+                "text": "Cambiar inmediatamente de tema hacia el diseño visual.",
                 "ok": false,
-                "fb": "Incorrecto. Evade la pregunta."
+                "fb": "Evade la pregunta central sin demostrar dominio."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Qué conecta mejor la parte técnica con la comercial en una defensa?",
+            "prompt": "2. ¿Qué conecta mejor decisiones técnicas y comerciales?",
             "options": [
               {
                 "id": "a",
-                "text": "Explicar cómo decisiones como caché, índices o soporte acotado protegen costo, margen y confianza del cliente.",
-                "ok": true,
-                "fb": "Correcto. Visión completa de ingeniería."
+                "text": "Separar ambos planos como asuntos totalmente independientes.",
+                "ok": false,
+                "fb": "Pierde la visión integral del sistema."
               },
               {
                 "id": "b",
-                "text": "Separar ambos mundos como si no se relacionaran.",
-                "ok": false,
-                "fb": "Incorrecto. Pierde coherencia."
+                "text": "Mostrar cómo índices, caché o SLA protegen margen y confianza.",
+                "ok": true,
+                "fb": "Demuestra comprensión real de producto e ingeniería."
               },
               {
                 "id": "c",
-                "text": "Ignorar el presupuesto.",
+                "text": "Ignorar el costo mensual porque el código funciona local.",
                 "ok": false,
-                "fb": "Incorrecto. Todo proyecto real tiene restricciones."
+                "fb": "Todo sistema en producción requiere sostenibilidad."
               }
             ]
           },
           {
             "id": "q3",
-            "prompt": "3. ¿Qué evalúa el proyecto final (40%) en TEL-335?",
+            "prompt": "3. ¿Qué evalúa el cierre del módulo M14 en Aplicación web?",
             "options": [
               {
                 "id": "a",
-                "text": "Comprensión técnica extremo-a-extremo, dirección/revisión del trabajo y defensa comercial.",
-                "ok": true,
-                "fb": "Correcto. Integra los resultados de aprendizaje del curso."
+                "text": "Entregar un proyecto obligatorio de varias semanas evaluado.",
+                "ok": false,
+                "fb": "El cierre del curso es el certamen escrito del módulo."
               },
               {
                 "id": "b",
-                "text": "Solo diseño de logotipo.",
+                "text": "Memorizar siglas sueltas sin aplicarlas a ningún escenario.",
                 "ok": false,
-                "fb": "Incorrecto. Es mucho más amplio."
+                "fb": "Se evalúa razonamiento y evidencia sobre casos."
               },
               {
                 "id": "c",
-                "text": "Memorizar siglas sin aplicarlas.",
-                "ok": false,
-                "fb": "Incorrecto. Se evalúa con evidencia y defensa."
+                "text": "Integrar decisiones técnicas, calidad y negocio en el certamen.",
+                "ok": true,
+                "fb": "Mide comprensión, dirección y defensa con evidencia."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "Ejemplo de pregunta difícil y respuesta basada en evidencia",
+        "input": "Pregunta: '¿Qué pasa si dos clientes reservan la misma sala en el mismo milisegundo?'",
+        "output": "Respuesta directa: 'Solo uno gana (201) y el segundo recibe 409.'\nEvidencia: índice único parcial {roomId,startAt} en CONFIRMED + captura E11000 + test concurrente.",
+        "note": "Primero responde la conclusión en una frase; luego respalda con evidencia y reconoce límites."
+      },
+      "workedExample": {
+        "title": "Estructurar una respuesta en 3 pasos ante evaluación técnica",
+        "steps": [
+          "Escuchar la pregunta completa sin interrumpir ni desviarse.",
+          "Entregar la conclusión directa en la primera oración.",
+          "Citar evidencia concreta (prueba, métrica, índice, cálculo de margen).",
+          "Reconocer con honestidad lo que no está implementado o sus limitaciones.",
+          "Indicar qué cambio y prueba lo resolverían en una siguiente iteración."
+        ],
+        "takeaway": "La credibilidad técnica nace de combinar evidencia verificable con honestidad sobre límites."
+      },
+      "transfer": {
+        "title": "Pregunta sobre algo aún no resuelto",
+        "scenario": "Te preguntan cómo escalarías de 1 a 50 locales con reportes contables complejos, algo que aún no has probado bajo carga.",
+        "prompt": "Redacta una respuesta honesta en 3 líneas con evidencia y próximo paso.",
+        "solution": "Hoy no está probado a escala de 50 locales. Para validar, correría una prueba de carga simulando p95 y revisaría si el volumen de joins justifica agregar/migrar reportes a SQL antes de comprometer ese crecimiento."
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     }
   ]

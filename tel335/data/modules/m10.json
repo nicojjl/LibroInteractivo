@@ -10,12 +10,12 @@
       "shortTitle": "C1 · Pruebas unitarias e integración (25 min)",
       "rawTitle": "Pirámide de pruebas: unitarias rápidas e integración real",
       "summary": "Equilibrar pruebas unitarias para lógica pura con pruebas de integración para API y base de datos.",
-      "durationMinutes": 25,
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
         "title": "Un bug de cálculo de tarifas llega a producción pese a tener pruebas E2E",
@@ -108,77 +108,106 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. ¿Qué nivel detecta mejor un error en el cálculo de descuentos?",
+            "prompt": "1. ¿Qué nivel atrapa más rápido errores de aritmética en tarifas?",
             "options": [
               {
                 "id": "a",
-                "text": "Prueba unitaria rápida sobre la función de cálculo.",
+                "text": "Una prueba unitaria aislada sobre la función de cálculo.",
                 "ok": true,
-                "fb": "Correcto. Aísla todos los casos borde en milisegundos."
+                "fb": "Cubre decenas de bordes en pocos milisegundos."
               },
               {
                 "id": "b",
-                "text": "Solo una revisión visual de colores.",
+                "text": "Un recorrido E2E abriendo el navegador completo.",
                 "ok": false,
-                "fb": "Incorrecto. No verifica aritmética."
+                "fb": "Es más lento y difícil de diagnosticar por caso."
               },
               {
                 "id": "c",
-                "text": "Un ping al DNS.",
+                "text": "Una captura manual de pantalla en un teléfono.",
                 "ok": false,
-                "fb": "Incorrecto. No tiene relación."
+                "fb": "No verifica sistemáticamente casos borde."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Por qué no mockear siempre MongoDB?",
+            "prompt": "2. ¿Qué limitación tiene mockear siempre la base de datos?",
             "options": [
               {
                 "id": "a",
-                "text": "Un mock no detecta índices faltantes ni errores reales de consulta.",
-                "ok": true,
-                "fb": "Correcto. Las pruebas de integración cubren esa brecha."
+                "text": "Impide ejecutar pruebas desde la línea de comandos.",
+                "ok": false,
+                "fb": "Los mocks corren rápido en CLI; el límite es fidelidad."
               },
               {
                 "id": "b",
-                "text": "Porque los mocks son ilegales.",
-                "ok": false,
-                "fb": "Incorrecto. Son útiles en unitarias."
+                "text": "No detecta índices ausentes ni errores reales de consulta.",
+                "ok": true,
+                "fb": "Por eso se complementa con integración real."
               },
               {
                 "id": "c",
-                "text": "Porque impiden usar JSON.",
+                "text": "Obliga a desplegar cambios en producción antes de probar.",
                 "ok": false,
-                "fb": "Incorrecto. No está relacionado."
+                "fb": "No está relacionado."
               }
             ]
           },
           {
             "id": "q3",
-            "prompt": "3. ¿Qué hace que una prueba sea «flaky» (inestable)?",
+            "prompt": "3. ¿Qué convierte a una prueba en inestable (flaky)?",
             "options": [
               {
                 "id": "a",
-                "text": "Depender de tiempos aleatorios, red externa o estado residual de otra prueba.",
-                "ok": true,
-                "fb": "Correcto. Aísla reloj, datos y red."
+                "text": "Usar aserciones estrictas con mensajes descriptivos.",
+                "ok": false,
+                "fb": "Eso mejora precisión y diagnóstico."
               },
               {
                 "id": "b",
-                "text": "Tener mensajes de error claros.",
+                "text": "Ejecutarse en menos de un segundo en local.",
                 "ok": false,
-                "fb": "Incorrecto. Eso la hace mejor."
+                "fb": "La velocidad es una ventaja, no un defecto."
               },
               {
                 "id": "c",
-                "text": "Usar asserts estrictos.",
-                "ok": false,
-                "fb": "Incorrecto. Los asserts estrictos mejoran precisión."
+                "text": "Depender de red externa, tiempos aleatorios o estado residual.",
+                "ok": true,
+                "fb": "Aislar reloj, datos y red asegura repetibilidad."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "Bug de tarifa que sobrevivió a mocks superficiales",
+        "input": "Mock en test unitario: db.find() siempre devuelve true.\nResultado real en MongoDB: índice faltante y E11000 sin capturar.",
+        "output": "Pirámide equilibrada:\n- Unitarias: cálculo tarifa/fechas (5 ms)\n- Integración: API + DB real (800 ms)\n- E2E: flujo crítico completo (10 s)",
+        "note": "Cada nivel de prueba atrapa una clase distinta de errores."
+      },
+      "workedExample": {
+        "title": "Diseñar la cobertura mínima de un endpoint de reservas",
+        "steps": [
+          "Unitarias: probar 0 horas, horario inválido, tarifa normal y descuento borde.",
+          "Integración: POST válido (201), duplicado concurrente (409) y sin permiso (403).",
+          "Contrato: comprobar claves JSON, tipos y formato ISO-8601 UTC.",
+          "E2E: cubrir solo el recorrido crítico (listar → reservar → recargar).",
+          "Aislar estado y reloj para que la suite sea determinista en cualquier máquina."
+        ],
+        "takeaway": "Una suite rápida y confiable se ejecuta en cada cambio; una suite lenta se termina ignorando."
+      },
+      "transfer": {
+        "title": "Prueba que falla solo el último día del mes",
+        "scenario": "Un test crea una reserva usando new Date() + 1 día y compara contra una fecha fija del mes actual.",
+        "prompt": "Explica por qué es inestable (flaky) y cómo volverla determinista.",
+        "solution": "Depende del reloj real del sistema (cambia de mes/año/horario de verano). Solución: inyectar un reloj fijo (clock = () => new Date('2026-06-15T12:00:00Z')) para que el test dé siempre el mismo resultado."
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     },
     {
@@ -187,12 +216,12 @@
       "shortTitle": "C2 · Contratos y recorridos de navegador (25 min)",
       "rawTitle": "Pruebas de contrato API y recorridos E2E en Chromium",
       "summary": "Comprobar que la API cumple su esquema JSON y que el usuario puede completar el flujo real en escritorio y móvil sin errores de consola.",
-      "durationMinutes": 25,
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
         "title": "Un cambio menor en el backend rompe la pantalla de reservas en Chromium",
@@ -285,77 +314,106 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. ¿Qué detecta una prueba de contrato que las unitarias con mock suelen omitir?",
+            "prompt": "1. ¿Qué detecta una prueba de contrato API?",
             "options": [
               {
                 "id": "a",
-                "text": "Desajustes reales entre el JSON que envía la API y el que espera el cliente.",
+                "text": "Diferencias entre el JSON real emitido y el esperado.",
                 "ok": true,
-                "fb": "Correcto. Alinea backend, web y Android."
+                "fb": "Alinea backend, web y clientes móviles."
               },
               {
                 "id": "b",
-                "text": "Errores tipográficos en comentarios.",
+                "text": "El contraste de colores en modo oscuro de la web.",
                 "ok": false,
-                "fb": "Incorrecto. No evalúa comentarios."
+                "fb": "Eso corresponde a pruebas visuales/a11y."
               },
               {
                 "id": "c",
-                "text": "Tamaño de fuente en PDF.",
+                "text": "La ortografía de comentarios internos del código.",
                 "ok": false,
-                "fb": "Incorrecto. No está relacionado."
+                "fb": "No evalúa comentarios."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Qué condición de móvil se mide fácilmente en Chromium?",
+            "prompt": "2. ¿Qué verifica scrollWidth <= innerWidth en 390 px?",
             "options": [
               {
                 "id": "a",
-                "text": "Que document.documentElement.scrollWidth no supere el ancho de 390 px.",
-                "ok": true,
-                "fb": "Correcto. Detecta desbordamiento horizontal."
+                "text": "Que el navegador haya cargado las fuentes tipográficas.",
+                "ok": false,
+                "fb": "Solo verifica ancho horizontal del documento."
               },
               {
                 "id": "b",
-                "text": "Que el usuario tenga batería llena.",
-                "ok": false,
-                "fb": "Incorrecto. No es parte de layout."
+                "text": "Que no exista desbordamiento ni scroll horizontal indeseado.",
+                "ok": true,
+                "fb": "Indicador básico esencial de diseño adaptable."
               },
               {
                 "id": "c",
-                "text": "Que la app esté en la tienda.",
+                "text": "Que la cookie de sesión incluya el atributo HttpOnly.",
                 "ok": false,
-                "fb": "Incorrecto. Solo evalúa render web."
+                "fb": "Es una verificación de layout, no seguridad."
               }
             ]
           },
           {
             "id": "q3",
-            "prompt": "3. ¿Por qué vigilar console.error y pageerror en E2E?",
+            "prompt": "3. ¿Por qué fallar el E2E ante console.error o pageerror?",
             "options": [
               {
                 "id": "a",
-                "text": "Atrapan excepciones no controladas aunque la página parezca renderizarse.",
-                "ok": true,
-                "fb": "Correcto. Evita bugs silenciosos."
+                "text": "Impide cargar hojas CSS externas en desarrollo.",
+                "ok": false,
+                "fb": "No bloquea recursos."
               },
               {
                 "id": "b",
-                "text": "Para cambiar el color del tema.",
+                "text": "Elimina la necesidad de pruebas unitarias.",
                 "ok": false,
-                "fb": "Incorrecto. No está relacionado."
+                "fb": "Complementa las demás capas."
               },
               {
                 "id": "c",
-                "text": "Para desactivar CSS.",
-                "ok": false,
-                "fb": "Incorrecto. No afecta estilos."
+                "text": "Atrapa excepciones ocultas aunque la página siga visible.",
+                "ok": true,
+                "fb": "Evita que pasen fallos silenciosos en producción."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "Desajuste real detectado solo por contrato + E2E",
+        "input": "Backend renombró roomId -> room.\nUnitarias con mock antiguo: 12/12 VERDE.",
+        "output": "Prueba de contrato: FALLO (falta 'roomId').\nE2E Chromium: pageerror TypeError + lista vacía en 390 px.",
+        "note": "Vigilar console.error, pageerror y scrollWidth en 390 px evita regresiones silenciosas."
+      },
+      "workedExample": {
+        "title": "Escribir un smoke test útil en Chromium",
+        "steps": [
+          "Registrar listeners para pageerror, console.error y respuestas HTTP >= 400.",
+          "Navegar usando los enlaces visibles que usa el estudiante/cliente.",
+          "Completar la acción principal, recargar y confirmar persistencia real.",
+          "Cambiar viewport a 390×844 y afirmar scrollWidth <= innerWidth.",
+          "Fallar explícitamente si se acumuló cualquier error de consola."
+        ],
+        "takeaway": "Un solo smoke test real vale más que 10 capturas manuales sin aserciones."
+      },
+      "transfer": {
+        "title": "Botón tapado por una barra fija en móvil",
+        "scenario": "En escritorio el botón 'Confirmar' funciona perfecto, pero en 390 px queda oculto bajo el pie fijo.",
+        "prompt": "Define una comprobación automatizada que atrape este fallo visual/operativo.",
+        "solution": "En Playwright con viewport 390×844, hacer scrollIntoViewIfNeeded y click() real (sin force: true) comprobando visibilidad y hit-target, además de verificar scrollWidth <= innerWidth."
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     },
     {
@@ -364,12 +422,12 @@
       "shortTitle": "C3 · Depuración y diagnóstico (25 min)",
       "rawTitle": "Depuración sistemática: reproducir, aislar, medir y confirmar",
       "summary": "Resolver fallos complejos usando hipótesis verificables y evidencia (red, logs, trazas) en lugar de cambiar código al azar.",
-      "durationMinutes": 25,
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
         "title": "Un equipo cambia 5 cosas al azar y no sabe cuál arregló (o rompió) el sistema",
@@ -462,77 +520,106 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. ¿Por qué no conviene cambiar varias cosas a la vez al depurar?",
+            "prompt": "1. ¿Por qué cambiar una sola variable por hipótesis al depurar?",
             "options": [
               {
                 "id": "a",
-                "text": "Impide saber qué cambio causó o resolvió el problema.",
+                "text": "Permite saber con certeza qué cambio explica el resultado.",
                 "ok": true,
-                "fb": "Correcto. Aísla una variable a la vez."
+                "fb": "Evita introducir nuevos fallos mezclados."
               },
               {
                 "id": "b",
-                "text": "Porque Git lo prohíbe.",
+                "text": "Porque el compilador rechaza múltiples ediciones juntas.",
                 "ok": false,
-                "fb": "Incorrecto. Es un principio de diagnóstico."
+                "fb": "El compilador las acepta; es disciplina de diagnóstico."
               },
               {
                 "id": "c",
-                "text": "Porque borra la base de datos.",
+                "text": "Porque Git impide revisar diffs con más de una línea.",
                 "ok": false,
-                "fb": "Incorrecto. No está relacionado."
+                "fb": "Git muestra diffs completos sin problema."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Qué cierra correctamente la corrección de un bug?",
+            "prompt": "2. ¿Qué cierra adecuadamente la corrección de un defecto?",
             "options": [
               {
                 "id": "a",
-                "text": "Una prueba de regresión que falle sin el arreglo y pase con él.",
-                "ok": true,
-                "fb": "Correcto. Evita que el bug regrese."
+                "text": "Un comentario advirtiendo no editar esa sección.",
+                "ok": false,
+                "fb": "No impide ni detecta regresiones futuras."
               },
               {
                 "id": "b",
-                "text": "Un comentario «no tocar».",
-                "ok": false,
-                "fb": "Incorrecto. No verifica nada."
+                "text": "Una prueba de regresión que falle antes y pase después.",
+                "ok": true,
+                "fb": "Congela la corrección de forma verificable."
               },
               {
                 "id": "c",
-                "text": "Un try/catch vacío.",
+                "text": "Un bloque catch vacío para silenciar el síntoma.",
                 "ok": false,
-                "fb": "Incorrecto. Oculta el error."
+                "fb": "Solo oculta el defecto."
               }
             ]
           },
           {
             "id": "q3",
-            "prompt": "3. ¿Qué herramienta ayuda a aislar si un fallo viene del cliente o del servidor?",
+            "prompt": "3. ¿Qué herramienta separa fallos de cliente vs. servidor?",
             "options": [
               {
                 "id": "a",
-                "text": "La pestaña Network de DevTools junto con el código HTTP y respuesta.",
-                "ok": true,
-                "fb": "Correcto. Muestra la frontera exacta."
+                "text": "Reiniciar el editor de texto tras cada intento.",
+                "ok": false,
+                "fb": "No ofrece evidencia de ejecución."
               },
               {
                 "id": "b",
-                "text": "Cambiar el fondo de pantalla.",
+                "text": "Cambiar el tema visual entre claro y oscuro.",
                 "ok": false,
-                "fb": "Incorrecto. No ofrece evidencia."
+                "fb": "No diagnostica flujos de red."
               },
               {
                 "id": "c",
-                "text": "Reinstalar el navegador cada hora.",
-                "ok": false,
-                "fb": "Incorrecto. No diagnostica."
+                "text": "La pestaña Network con código HTTP, cabeceras y respuesta.",
+                "ok": true,
+                "fb": "Expone la frontera exacta de intercambio."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "Aislamiento de un bug intermitente ('a veces falla')",
+        "input": "Síntoma: 1 de cada 5 reservas no se guarda.\nDevTools Network: 200 OK en 4 casos, 422 en 1 caso (payload con coma decimal).",
+        "output": "Causa raíz encontrada en 3 min:\ninput type='text' permitía '8,5' que fallaba parseFloat en servidor.",
+        "note": "Observa evidencia antes de editar código; una hipótesis por intento."
+      },
+      "workedExample": {
+        "title": "Aplicar método científico de depuración",
+        "steps": [
+          "Reproducir el fallo con el conjunto mínimo de pasos.",
+          "Inspeccionar frontera (DevTools Network / logs) para ubicar la capa exacta.",
+          "Formular una hipótesis falsable y probar un solo cambio a la vez.",
+          "Corregir la causa raíz (evitar parches mágicos tipo setTimeout).",
+          "Escribir el test de regresión que falla sin el fix y pasa con el fix."
+        ],
+        "takeaway": "Si no puedes explicar por qué se arregló, el fallo sigue latente."
+      },
+      "transfer": {
+        "title": "Parche con setTimeout(500) que esconde una carrera",
+        "scenario": "Una vista a veces leía datos antes de que terminara el fetch; alguien agregó setTimeout(500) y dijo 'ya funciona'.",
+        "prompt": "Explica por qué el parche fallará en redes lentas y cuál es la corrección raíz.",
+        "solution": "En 3G/4G o CPU cargada el fetch tardará más de 500 ms y volverá el bug. Corrección: encadenar la actualización a la resolución real de la promesa (await / Promise) en vez de adivinar tiempos."
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     },
     {
@@ -541,16 +628,16 @@
       "shortTitle": "C4 · Criterios de aceptación y evidencia de entrega (25 min)",
       "rawTitle": "Checklist de entrega: evidencia reproducible frente al «en mi PC funciona»",
       "summary": "Cerrar un lote o sprint con commit identificado, comandos ejecutados, resultados exactos y pendientes declarados.",
-      "durationMinutes": 25,
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
         "title": "El cliente recibe un correo diciendo «todo listo», pero no hay pruebas ni commit",
-        "body": "Para evaluar una entrega de TEL-335 o de un equipo real se necesita trazabilidad entre requisito, código, prueba y pendientes.",
+        "body": "Para evaluar una entrega de un equipo se necesita trazabilidad entre requisito, código, prueba y pendientes.",
         "ticket": "QA-1004 · Entrega sin evidencia"
       },
       "diagram": {
@@ -611,7 +698,7 @@
           [
             "Versión",
             "«La última»",
-            "Rama tel-335, commit 3cf12a8"
+            "Rama del curso y SHA del cambio"
           ],
           [
             "Pruebas",
@@ -639,77 +726,106 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. ¿Qué debe hacer el equipo si una prueba no pudo ejecutarse por falta de entorno?",
+            "prompt": "1. ¿Cómo actuar si una prueba no pudo correr por falta de entorno?",
             "options": [
               {
                 "id": "a",
-                "text": "Declararlo explícitamente como pendiente junto con la causa.",
+                "text": "Declararla explícitamente como pendiente con su causa.",
                 "ok": true,
-                "fb": "Correcto. Transparencia permite completar la verificación después."
+                "fb": "Permite completar la verificación de forma transparente."
               },
               {
                 "id": "b",
-                "text": "Marcarla como aprobada igualmente.",
+                "text": "Omitir su mención para no preocupar al cliente.",
                 "ok": false,
-                "fb": "Incorrecto. Es evidencia falsa."
+                "fb": "Oculta un riesgo real en la entrega."
               },
               {
                 "id": "c",
-                "text": "Borrar el archivo de prueba.",
+                "text": "Anotarla como aprobada porque los demás tests pasaron.",
                 "ok": false,
-                "fb": "Incorrecto. Esconde riesgo real."
+                "fb": "Es evidencia falsa y rompe confianza."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Qué dato permite identificar sin ambigüedad el código revisado?",
+            "prompt": "2. ¿Qué identifica sin ambigüedad la versión revisada?",
             "options": [
               {
                 "id": "a",
-                "text": "El SHA completo del commit.",
-                "ok": true,
-                "fb": "Correcto. Es una referencia inmutable en Git."
+                "text": "La expresión 'la versión que envié ayer'.",
+                "ok": false,
+                "fb": "Ambigua si hubo varios cambios."
               },
               {
                 "id": "b",
-                "text": "La frase «la versión de ayer».",
-                "ok": false,
-                "fb": "Incorrecto. Es ambigua."
+                "text": "El SHA completo del commit en Git.",
+                "ok": true,
+                "fb": "Referencia inmutable y verificable."
               },
               {
                 "id": "c",
-                "text": "El nombre del monitor.",
+                "text": "Una captura de pantalla recortada de la ventana.",
                 "ok": false,
-                "fb": "Incorrecto. No identifica el código."
+                "fb": "No enlaza con el código fuente exacto."
               }
             ]
           },
           {
             "id": "q3",
-            "prompt": "3. ¿Por qué el «en mi PC funciona» no es evidencia suficiente?",
+            "prompt": "3. ¿Por qué no basta decir 'en mi PC funciona'?",
             "options": [
               {
                 "id": "a",
-                "text": "Puede depender de archivos locales, caché o variables que no existen en el entorno limpio.",
-                "ok": true,
-                "fb": "Correcto. Las pruebas deben ser reproducibles."
+                "text": "Porque las aplicaciones web nunca corren localmente.",
+                "ok": false,
+                "fb": "Sí corren, pero local no garantiza portabilidad."
               },
               {
                 "id": "b",
-                "text": "Porque el código no corre en PCs.",
+                "text": "Porque los navegadores ignoran el código local.",
                 "ok": false,
-                "fb": "Incorrecto. Sí corre, pero no garantiza portabilidad."
+                "fb": "No es correcto; el problema es el entorno no controlado."
               },
               {
                 "id": "c",
-                "text": "Porque Git lo prohíbe.",
-                "ok": false,
-                "fb": "Incorrecto. Es un estándar de ingeniería."
+                "text": "Puede depender de caché, archivos o variables locales.",
+                "ok": true,
+                "fb": "Las pruebas deben reproducirse en un entorno limpio."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "Informe de cierre vago vs. evidencia auditable",
+        "input": "Vago: 'Ya subí todo y funciona bien.'",
+        "output": "Auditable:\nCommit: 452baa4 · Alcance: M01–M03\nPruebas: test-tel335 OK, test-budget 119.9/120 KB\nPendiente: test E2E en Safari no ejecutado.",
+        "note": "Declarar lo no ejecutado con honestidad es señal de rigor profesional."
+      },
+      "workedExample": {
+        "title": "Armar el paquete de entrega de un lote",
+        "steps": [
+          "Verificar git status y git diff limpios (sin archivos accidentales ni secretos).",
+          "Ejecutar las pruebas automatizadas y anotar salidas exactas.",
+          "Registrar el SHA completo y la rama de la entrega.",
+          "Enumerar riesgos conocidos o pruebas no ejecutadas en ese entorno.",
+          "Presentar el resumen para revisión independiente antes de integrar."
+        ],
+        "takeaway": "La confianza en un equipo nace de evidencia reproducible, no de promesas."
+      },
+      "transfer": {
+        "title": "Entorno de CI sin acceso a un dispositivo físico",
+        "scenario": "Debes entregar cambios de UI móvil, pero hoy no tienes teléfono físico Android para probar TalkBack.",
+        "prompt": "Redacta cómo reportarlo en el cierre sin falsear evidencia.",
+        "solution": "Reportar pruebas ejecutadas (build, unitarias, lint XML, emulador) y marcar explícitamente en Pendientes: 'Verificación manual de TalkBack en dispositivo físico no ejecutada por falta de hardware; requerida antes de publicación'."
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     }
   ]

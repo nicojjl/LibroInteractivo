@@ -10,12 +10,12 @@
       "shortTitle": "C1 · Segmentos, entrevistas y validación (25 min)",
       "rawTitle": "Segmentos de clientes, entrevistas reales y validación de demanda",
       "summary": "Hablar con negocios locales antes de construir, formulando preguntas sobre hechos pasados en vez de promesas hipotéticas.",
-      "durationMinutes": 25,
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
         "title": "20 personas dijeron «sí, la usaría», pero nadie se registró al lanzar",
@@ -103,77 +103,106 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. ¿Por qué «¿te gusta mi idea?» es una mala pregunta de entrevista?",
+            "prompt": "1. ¿Por qué evitar preguntar '¿te gusta mi idea?' en entrevistas?",
             "options": [
               {
                 "id": "a",
-                "text": "Por cortesía la gente suele decir que sí sin que exista necesidad real.",
+                "text": "Por cortesía se responde sí sin reflejar dolor real.",
                 "ok": true,
-                "fb": "Correcto. Busca evidencia de comportamiento pasado."
+                "fb": "Prefiere hechos pasados y pérdidas observables."
               },
               {
                 "id": "b",
-                "text": "Porque viola HTTP.",
+                "text": "Porque incumple políticas de privacidad de datos.",
                 "ok": false,
-                "fb": "Incorrecto. Es un sesgo de entrevista."
+                "fb": "Es un sesgo metodológico, no un tema legal."
               },
               {
                 "id": "c",
-                "text": "Porque requiere base de datos.",
+                "text": "Porque impide definir rutas REST consistentes.",
                 "ok": false,
-                "fb": "Incorrecto. No está relacionado."
+                "fb": "Corresponde a descubrimiento comercial."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Qué señal valida mejor un problema?",
+            "prompt": "2. ¿Qué evidencia valida mejor la urgencia de un problema?",
             "options": [
               {
                 "id": "a",
-                "text": "Que el negocio ya gasta tiempo o dinero intentando resolverlo hoy.",
-                "ok": true,
-                "fb": "Correcto. Demuestra urgencia real."
+                "text": "Varios comentarios positivos en una publicación.",
+                "ok": false,
+                "fb": "No demuestra disposición a cambiar de hábito ni pagar."
               },
               {
                 "id": "b",
-                "text": "10 likes en una publicación.",
-                "ok": false,
-                "fb": "Incorrecto. No prueba disposición a adoptar o pagar."
+                "text": "Que el negocio ya pierda tiempo o dinero intentando resolverlo.",
+                "ok": true,
+                "fb": "Indica dolor activo y medible."
               },
               {
                 "id": "c",
-                "text": "Que a tu equipo le parece divertido.",
+                "text": "Que el equipo encuentre entretenido programarlo.",
                 "ok": false,
-                "fb": "Incorrecto. No valida demanda."
+                "fb": "El entusiasmo interno no prueba demanda."
               }
             ]
           },
           {
             "id": "q3",
-            "prompt": "3. ¿Cuál es el competidor más común para un software de reservas local?",
+            "prompt": "3. ¿Cuál suele ser el mayor competidor de un software local?",
             "options": [
               {
                 "id": "a",
-                "text": "WhatsApp, cuaderno o planillas gratuitas.",
-                "ok": true,
-                "fb": "Correcto. Siempre compites contra el hábito actual."
+                "text": "Solo grandes corporaciones multinacionales.",
+                "ok": false,
+                "fb": "Muchos negocios aún ni usan software pagado."
               },
               {
                 "id": "b",
-                "text": "Ninguno.",
+                "text": "Ninguno si el diseño usa tipografía moderna.",
                 "ok": false,
-                "fb": "Incorrecto. Siempre hay una alternativa actual."
+                "fb": "Siempre existe una alternativa actual."
               },
               {
                 "id": "c",
-                "text": "Solo empresas multinacionales.",
-                "ok": false,
-                "fb": "Incorrecto. La inercia manual suele ser el mayor rival."
+                "text": "Hábitos manuales actuales como WhatsApp o cuaderno.",
+                "ok": true,
+                "fb": "Son gratuitos, conocidos y cuesta cambiarlos."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "Comparativa de respuestas en entrevista de validación",
+        "input": "Pregunta débil: '¿Usarías una app de reservas?'\nRespuesta: 'Sí, ¡qué buena idea!'",
+        "output": "Pregunta fuerte: '¿Cuántas dobles reservas tuviste el mes pasado y cómo las resolviste?'\nRespuesta: '3 en marzo; regalé 1 hora ($9.000) y perdí un cliente.'",
+        "note": "Los hechos pasados con pérdida real predicen adopción mejor que las promesas."
+      },
+      "workedExample": {
+        "title": "Preparar un guion de validación en 5 pasos",
+        "steps": [
+          "Elegir un segmento concreto y cercano (ej. salas de estudio o barberías de barrio).",
+          "Formular preguntas sobre el último episodio real, no sobre el futuro hipotético.",
+          "Registrar la alternativa actual (cuaderno, WhatsApp, planilla) y su costo en tiempo/dinero.",
+          "Proponer un piloto acotado con compromiso concreto (usar datos reales 2 semanas).",
+          "Decidir con evidencia si construir, ajustar el foco o cambiar de segmento."
+        ],
+        "takeaway": "Si nadie paga ni invierte tiempo en resolverlo hoy, difícilmente lo adoptará mañana."
+      },
+      "transfer": {
+        "title": "Muchas opiniones positivas pero cero registros",
+        "scenario": "El equipo entrevistó a 15 conocidos; todos elogiaron el prototipo, pero al abrir el piloto 0 locales cargaron sus horarios.",
+        "prompt": "Diagnostica el sesgo principal y propón una prueba de demanda real.",
+        "solution": "Sesgo de cortesía y muestra no representativa (conocidos). Prueba real: contactar 10 negocios que ya usan reservas por chat, pedir que comprometan 30 min para configurar un piloto real con sus próximos turnos y medir cuántos lo completan."
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     },
     {
@@ -182,12 +211,12 @@
       "shortTitle": "C2 · Propuesta de valor y competencia (25 min)",
       "rawTitle": "Propuesta de valor clara, diferenciación y análisis competitivo",
       "summary": "Explicar en una frase para quién es el producto, qué resultado medible entrega y por qué supera la alternativa actual.",
-      "durationMinutes": 25,
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
         "title": "La portada describe librerías técnicas en vez del beneficio para el negocio",
@@ -275,77 +304,106 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. ¿Qué debe comunicar primero una propuesta de valor comercial?",
+            "prompt": "1. ¿Qué debe destacar primero una propuesta de valor?",
             "options": [
               {
                 "id": "a",
-                "text": "Qué problema concreto resuelve y qué beneficio obtiene el cliente.",
+                "text": "Qué problema resuelve y qué resultado gana el cliente.",
                 "ok": true,
-                "fb": "Correcto. La tecnología es el medio, no el beneficio."
+                "fb": "La tecnología es el medio para entregar ese beneficio."
               },
               {
                 "id": "b",
-                "text": "El nombre de la versión de Node.js.",
+                "text": "La lista de librerías npm y versión del lenguaje.",
                 "ok": false,
-                "fb": "Incorrecto. Es un detalle técnico interno."
+                "fb": "No responde a las prioridades del comprador."
               },
               {
                 "id": "c",
-                "text": "La lista de paquetes npm.",
+                "text": "El nombre de las ramas y estrategia usada en Git.",
                 "ok": false,
-                "fb": "Incorrecto. No aporta al comprador."
+                "fb": "Es un detalle interno de desarrollo."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Qué debes evitar al comparar tu producto con la competencia?",
+            "prompt": "2. ¿Qué error debilita una comparación competitiva?",
             "options": [
               {
                 "id": "a",
-                "text": "Ignorar alternativas manuales (cuaderno/WhatsApp) o prometer features inexistentes.",
-                "ok": true,
-                "fb": "Correcto. La honestidad fortalece confianza."
+                "text": "Reconocer puntos donde un competidor es más fuerte.",
+                "ok": false,
+                "fb": "Admitir límites aumenta credibilidad."
               },
               {
                 "id": "b",
-                "text": "Reconocer dónde el competidor es más fuerte.",
-                "ok": false,
-                "fb": "Incorrecto. Es parte de un análisis realista."
+                "text": "Ignorar el hábito manual o prometer funciones inexistentes.",
+                "ok": true,
+                "fb": "Erosiona confianza al contrastar con la realidad."
               },
               {
                 "id": "c",
-                "text": "Destacar tu diferenciador claro.",
+                "text": "Definir con claridad el segmento donde sí destacas.",
                 "ok": false,
-                "fb": "Incorrecto. Sí conviene destacarlo."
+                "fb": "Ayuda a enfocar el mensaje comercial."
               }
             ]
           },
           {
             "id": "q3",
-            "prompt": "3. ¿Qué respalda mejor una promesa comercial?",
+            "prompt": "3. ¿Qué respalda mejor una promesa frente a un cliente?",
             "options": [
               {
                 "id": "a",
-                "text": "Una demostración funcional y métricas de un piloto.",
-                "ok": true,
-                "fb": "Correcto. La evidencia reduce el riesgo percibido."
+                "text": "Usar adjetivos como revolucionario y disruptivo.",
+                "ok": false,
+                "fb": "Son frases genéricas sin evidencia."
               },
               {
                 "id": "b",
-                "text": "Solo adjetivos como «revolucionario».",
+                "text": "Mantener el precio oculto hasta terminar el contrato.",
                 "ok": false,
-                "fb": "Incorrecto. No aportan credibilidad."
+                "fb": "La transparencia facilita la decisión."
               },
               {
                 "id": "c",
-                "text": "Ocultar el precio.",
-                "ok": false,
-                "fb": "Incorrecto. La transparencia ayuda a cerrar."
+                "text": "Una demo real y resultados verificables de un piloto.",
+                "ok": true,
+                "fb": "Reduce el riesgo percibido al adoptar."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "Mensaje centrado en tecnología vs. resultado de negocio",
+        "input": "Técnico: 'Sistema full-stack en Node.js, MongoDB y Android Java.'",
+        "output": "Valor: 'Elimina dobles reservas en tu local y confirma cupos en segundos desde celular.'",
+        "note": "El dueño compra menos pérdidas y menos horas al teléfono, no siglas técnicas."
+      },
+      "workedExample": {
+        "title": "Construir una propuesta de valor verificable",
+        "steps": [
+          "Nombrar explícitamente a quién va dirigida (segmento concreto).",
+          "Cuantificar el dolor actual (ej. horas respondiendo mensajes o cupos perdidos).",
+          "Expresar el resultado prometido en lenguaje simple y medible.",
+          "Comparar honestamente contra la alternativa actual (cuaderno, WhatsApp, SaaS genérico).",
+          "Respaldar la promesa con una demo funcional o resultado de piloto."
+        ],
+        "takeaway": "Si un cliente no entiende en 10 segundos qué gana, sigue con su cuaderno."
+      },
+      "transfer": {
+        "title": "Página de aterrizaje para una clínica pequeña",
+        "scenario": "La portada lista 8 tecnologías (REST, TLS, Docker, MongoDB, XML, Grid, JSON, Git) pero no menciona reservas ni reducción de inasistencias.",
+        "prompt": "Redacta un titular, subtítulo y prueba concreta orientada al comprador.",
+        "solution": "Titular: 'Llena tu agenda sin perder horas confirmando chats'. Subtítulo: 'Tus pacientes reservan horarios libres desde el celular y reciben confirmación al instante'. Prueba: 'Demo en vivo + piloto de 14 días sin permanencia'."
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     },
     {
@@ -354,12 +412,12 @@
       "shortTitle": "C3 · Precio, margen y costo de soporte (25 min)",
       "rawTitle": "Modelo de precios, costos de infraestructura, soporte y margen real",
       "summary": "Calcular el punto de equilibrio considerando hosting, base de datos, dominio, soporte humano y horas de mantención.",
-      "durationMinutes": 25,
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
         "title": "Con 10 clientes pagando poco, el negocio pierde dinero por horas de soporte",
@@ -457,77 +515,106 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. ¿Qué costo suelen olvidar los equipos estudiantiles al fijar un precio?",
+            "prompt": "1. ¿Qué costo suele omitirse al calcular un precio SaaS?",
             "options": [
               {
                 "id": "a",
-                "text": "Las horas de soporte humano, mantención y actualizaciones.",
+                "text": "Las horas reales de soporte, mantención y actualizaciones.",
                 "ok": true,
-                "fb": "Correcto. El servidor rara vez es el único costo."
+                "fb": "El tiempo humano suele superar el costo del servidor."
               },
               {
                 "id": "b",
-                "text": "El nombre de la carpeta Git.",
+                "text": "El nombre de la etiqueta principal en index.html.",
                 "ok": false,
-                "fb": "Incorrecto. No tiene costo."
+                "fb": "No representa un costo económico."
               },
               {
                 "id": "c",
-                "text": "La etiqueta <title>.",
+                "text": "La elección de una tipografía libre con licencia OFL.",
                 "ok": false,
-                "fb": "Incorrecto. No tiene costo."
+                "fb": "Las fuentes libres no cobran licencia por uso."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Qué ocurre si el precio es menor que el costo variable por cliente?",
+            "prompt": "2. ¿Qué ocurre si el precio es inferior al costo variable unitario?",
             "options": [
               {
                 "id": "a",
-                "text": "Cada cliente nuevo aumenta las pérdidas del negocio.",
-                "ok": true,
-                "fb": "Correcto. Nunca escala de forma sostenible."
+                "text": "Se vuelve rentable automáticamente al sumar 100 clientes.",
+                "ok": false,
+                "fb": "El déficit se multiplica con cada cliente nuevo."
               },
               {
                 "id": "b",
-                "text": "Se vuelve rentable por volumen.",
-                "ok": false,
-                "fb": "Incorrecto. Al contrario, empeora."
+                "text": "Cada nuevo cliente incrementa la pérdida mensual.",
+                "ok": true,
+                "fb": "El margen de contribución es negativo."
               },
               {
                 "id": "c",
-                "text": "Aumenta el margen.",
+                "text": "Desaparecen los costos fijos de dominio y servidor.",
                 "ok": false,
-                "fb": "Incorrecto. El margen es negativo."
+                "fb": "Los costos fijos permanecen activos."
               }
             ]
           },
           {
             "id": "q3",
-            "prompt": "3. ¿Por qué acotar el soporte incluido en el plan básico?",
+            "prompt": "3. ¿Para qué sirve acotar el soporte incluido en el plan base?",
             "options": [
               {
                 "id": "a",
-                "text": "Para proteger el margen y evitar que el soporte consuma todo el tiempo de desarrollo.",
-                "ok": true,
-                "fb": "Correcto.Define expectativas claras (SLA)."
+                "text": "Para ignorar definitivamente caídas críticas del sistema.",
+                "ok": false,
+                "fb": "Los incidentes graves siempre requieren atención."
               },
               {
                 "id": "b",
-                "text": "Para no atender nunca errores.",
+                "text": "Para eliminar respaldos periódicos de los clientes.",
                 "ok": false,
-                "fb": "Incorrecto. Los fallos críticos siempre se atienden."
+                "fb": "Los backups siguen siendo parte del servicio."
               },
               {
                 "id": "c",
-                "text": "Para eliminar backups.",
-                "ok": false,
-                "fb": "Incorrecto. Los backups siguen siendo obligatorios."
+                "text": "Para proteger el margen y fijar expectativas claras (SLA).",
+                "ok": true,
+                "fb": "Evita que el soporte ilimitado consuma toda capacidad."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "Cálculo numérico de punto de equilibrio (CLP ficticios)",
+        "input": "Costos fijos/mes: $60.000 (infra base + dominio + monitoreo).\nPrecio plan: $25.000.\nCosto variable/cliente: $4.000 (DB/mail) + $6.000 (0,5 h soporte) = $10.000.",
+        "output": "Margen contribución = $25.000 − $10.000 = $15.000 (60%).\nPunto de equilibrio = $60.000 / $15.000 = 4 clientes.\nSi soporte sube a 2 h ($24.000), margen cae a -$3.000.",
+        "note": "Un soporte ilimitado mal valorizado vuelve inviable el negocio al crecer."
+      },
+      "workedExample": {
+        "title": "Evaluar sostenibilidad de un plan mensual",
+        "steps": [
+          "Separar costos fijos mensuales (infra base, dominio, mantención mínima).",
+          "Estimar costos variables por cliente (almacenamiento, correos y tiempo real de soporte).",
+          "Calcular margen de contribución unitario (precio − variable).",
+          "Dividir costos fijos por margen unitario para obtener punto de equilibrio.",
+          "Probar sensibilidad: ¿qué ocurre si las horas de soporte se duplican?"
+        ],
+        "takeaway": "Cada hora de soporte humano es un costo real aunque la atiendas tú mismo."
+      },
+      "transfer": {
+        "title": "Subida inesperada de tickets de soporte",
+        "scenario": "Con precio $18.000/mes y variable de infra $4.000, los clientes piden 1,5 h de soporte ($18.000/mes valorizado).",
+        "prompt": "Calcula el margen actual y propón dos cambios concretos para volverlo sostenible.",
+        "solution": "Margen = $18.000 − ($4.000 + $18.000) = -$4.000 por cliente (pierde dinero al crecer). Cambios: (1) mejorar onboarding/preguntas frecuentes para bajar soporte a < 0,5 h; (2) subir plan o acotar SLA (soporte en horario hábil con cupo de solicitudes)."
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     },
     {
@@ -536,12 +623,12 @@
       "shortTitle": "C4 · Adopción, retención y métricas de negocio (25 min)",
       "rawTitle": "Métricas de adopción, activación, retención y salud del producto",
       "summary": "Distinguir métricas de vanidad (visitas/descargas) de señales reales de valor (reservas completadas y negocios activos mes a mes).",
-      "durationMinutes": 25,
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
         "title": "La app celebra 1.000 descargas, pero solo 12 personas hicieron una reserva real",
@@ -634,77 +721,106 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. ¿Cuál es una métrica accionable para ReservaFácil?",
+            "prompt": "1. ¿Cuál es una métrica accionable de retención?",
             "options": [
               {
                 "id": "a",
-                "text": "Porcentaje de negocios que siguen gestionando reservas activas a los 30 días.",
+                "text": "Porcentaje de locales activos gestionando turnos al mes 2.",
                 "ok": true,
-                "fb": "Correcto. Refleja retención y valor real."
+                "fb": "Refleja adopción sostenida y utilidad real."
               },
               {
                 "id": "b",
-                "text": "Total de veces que se recargó la portada.",
+                "text": "Suma acumulada de recargas en la portada del sitio.",
                 "ok": false,
-                "fb": "Incorrecto. Es una métrica de vanidad."
+                "fb": "Es una métrica de vanidad sin relación con valor."
               },
               {
                 "id": "c",
-                "text": "Cantidad de líneas de código.",
+                "text": "Total de commits publicados durante el último mes.",
                 "ok": false,
-                "fb": "Incorrecto. No mide valor entregado."
+                "fb": "Mide actividad interna, no valor al cliente."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Qué indica alta adquisición con muy baja activación?",
+            "prompt": "2. ¿Qué sugiere alta adquisición con baja activación?",
             "options": [
               {
                 "id": "a",
-                "text": "Fricción en el onboarding o desajuste entre promesa y producto.",
-                "ok": true,
-                "fb": "Correcto. Investiga el paso donde abandonan."
+                "text": "Que el producto ya alcanzó retención óptima sostenible.",
+                "ok": false,
+                "fb": "La activación ocurre antes de retener."
               },
               {
                 "id": "b",
-                "text": "Que el negocio no tiene competencia.",
-                "ok": false,
-                "fb": "Incorrecto. No demuestra eso."
+                "text": "Fricción en el inicio o desajuste entre promesa y producto.",
+                "ok": true,
+                "fb": "Conviene corregir onboarding antes de escalar marketing."
               },
               {
                 "id": "c",
-                "text": "Que la base de datos es perfecta.",
+                "text": "Que la base de datos no requiere índices compuestos.",
                 "ok": false,
-                "fb": "Incorrecto. No está relacionado."
+                "fb": "No guarda relación directa."
               }
             ]
           },
           {
             "id": "q3",
-            "prompt": "3. ¿Por qué preguntar el motivo cuando un cliente deja de pagar (churn)?",
+            "prompt": "3. ¿Por qué indagar el motivo cuando un negocio cancela?",
             "options": [
               {
                 "id": "a",
-                "text": "Para detectar si la causa es producto, soporte, bugs o precio y corregirla.",
-                "ok": true,
-                "fb": "Correcto. Es la fuente más directa de mejora."
+                "text": "Para enviar correos promocionales diarios sin permiso.",
+                "ok": false,
+                "fb": "Daña confianza y privacidad."
               },
               {
                 "id": "b",
-                "text": "Para enviarle spam diario.",
+                "text": "Para borrar inmediatamente los logs históricos.",
                 "ok": false,
-                "fb": "Incorrecto. Daña la reputación."
+                "fb": "No corresponde borrar trazas de auditoría."
               },
               {
                 "id": "c",
-                "text": "Para borrar los respaldos.",
-                "ok": false,
-                "fb": "Incorrecto. No está relacionado."
+                "text": "Para detectar si la causa es producto, bugs, soporte o precio.",
+                "ok": true,
+                "fb": "Aporta evidencia directa para priorizar mejoras."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "Embudo de ejemplo con 1.000 visitas",
+        "input": "Visitas: 1.000\nRegistros: 120 (12%)\n1.ª reserva real (activación): 40 (33% de reg.)\nActivos al mes 2 (retención): 18 (45% de act.)",
+        "output": "Conclusión: invertir en anuncios antes de mejorar activación (33% -> 60%) desperdicia 2 de cada 3 registros.",
+        "note": "Mide comportamiento real, no solo conteo bruto de clics o descargas."
+      },
+      "workedExample": {
+        "title": "Elegir métricas accionables en 5 pasos",
+        "steps": [
+          "Definir el evento exacto de valor (ej. primera reserva confirmada real).",
+          "Medir conversión paso a paso en el embudo para hallar la mayor fuga.",
+          "Seguir retención a 30 días de los negocios activos.",
+          "Registrar motivo principal cuando un usuario abandona (churn).",
+          "Limitar telemetría a eventos agregados necesarios sin rastreo invasivo."
+        ],
+        "takeaway": "Una métrica sirve únicamente si cambia una decisión concreta cuando sube o baja."
+      },
+      "transfer": {
+        "title": "Celebrar 2.000 descargas con 15 reservas al mes",
+        "scenario": "El equipo planea pagar publicidad para llegar a 10.000 descargas aunque la mayoría no pasa del formulario inicial.",
+        "prompt": "Explica por qué no conviene escalar anuncios aún y qué medirías primero.",
+        "solution": "Existe un problema de activación (el embudo pierde usuarios al inicio). Antes de gastar en adquisición, instrumentar el paso exacto de abandono (registro, selección de hora, error de red) y probar una mejora hasta elevar activación."
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     }
   ]

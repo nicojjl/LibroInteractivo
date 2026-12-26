@@ -10,12 +10,12 @@
       "shortTitle": "C1 · HTML semántico y formularios (25 min)",
       "rawTitle": "HTML semántico, estructura de documento y formularios claros",
       "summary": "Usar landmarks, encabezados en orden y formularios con etiquetas explícitas para usuarios, buscadores y tecnologías de asistencia.",
-      "durationMinutes": 25,
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
         "title": "Un formulario hecho solo con <div> confunde a lectores de pantalla y móviles",
@@ -108,77 +108,106 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. ¿Por qué no basta usar placeholder como etiqueta de un campo?",
+            "prompt": "1. ¿Por qué un placeholder no sustituye a <label>?",
             "options": [
               {
                 "id": "a",
-                "text": "Desaparece al escribir y no reemplaza un <label> asociado.",
+                "text": "Desaparece al escribir y no nombra de forma estable el campo.",
                 "ok": true,
-                "fb": "Correcto. Afecta memoria, usabilidad y lectores de pantalla."
+                "fb": "Reduce memoria de contexto y compatibilidad con lectores."
               },
               {
                 "id": "b",
-                "text": "Porque bloquea la tecla Enter.",
+                "text": "Impide activar la validación nativa de campos requeridos.",
                 "ok": false,
-                "fb": "Incorrecto. El problema es accesibilidad y claridad."
+                "fb": "El atributo required sigue funcionando sin label."
               },
               {
                 "id": "c",
-                "text": "Porque HTML5 no soporta placeholder.",
+                "text": "Deshabilita el teclado virtual en dispositivos Android.",
                 "ok": false,
-                "fb": "Incorrecto. Sí lo soporta, como pista complementaria."
+                "fb": "El teclado depende principalmente del atributo type."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Qué ventaja entrega <button type=\"submit\"> frente a un <div>?",
+            "prompt": "2. ¿Qué resuelve <button type=\"submit\"> frente a un <div>?",
             "options": [
               {
                 "id": "a",
-                "text": "Foco nativo por Tab, activación con Enter/Espacio y rol semántico automático.",
-                "ok": true,
-                "fb": "Correcto. Los controles nativos resuelven accesibilidad base."
+                "text": "Permite enviar el formulario sin escribir ningún evento JS.",
+                "ok": false,
+                "fb": "También permite JS; su ventaja clave es la accesibilidad nativa."
               },
               {
                 "id": "b",
-                "text": "Cambia la IP del servidor.",
-                "ok": false,
-                "fb": "Incorrecto. Solo mejora la semántica e interacción."
+                "text": "Incluye foco Tab, Enter/Espacio y rol semántico nativo.",
+                "ok": true,
+                "fb": "Funciona de manera coherente en ratón, teclado y lectores."
               },
               {
                 "id": "c",
-                "text": "Evita usar CSS.",
+                "text": "Evita tener que declarar estilos CSS de borde y color.",
                 "ok": false,
-                "fb": "Incorrecto. El botón nativo se estiliza libremente con CSS."
+                "fb": "El aspecto visual se personaliza normalmente con CSS."
               }
             ]
           },
           {
             "id": "q3",
-            "prompt": "3. ¿Qué tipo de input abre el teclado adecuado para correo en móviles?",
+            "prompt": "3. ¿Qué tipo de input optimiza el teclado móvil para correo?",
             "options": [
               {
                 "id": "a",
-                "text": "type=\"email\".",
-                "ok": true,
-                "fb": "Correcto. También habilita validación básica de formato."
+                "text": "type=\"search\".",
+                "ok": false,
+                "fb": "Orientado a campos de búsqueda general."
               },
               {
                 "id": "b",
-                "text": "type=\"hidden\".",
+                "text": "type=\"text\".",
                 "ok": false,
-                "fb": "Incorrecto. hidden no es visible."
+                "fb": "Muestra el teclado genérico sin tecla rápida @."
               },
               {
                 "id": "c",
-                "text": "type=\"range\".",
-                "ok": false,
-                "fb": "Incorrecto. range es un deslizador numérico."
+                "text": "type=\"email\".",
+                "ok": true,
+                "fb": "Muestra @ y habilita comprobación básica de formato."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "HTML de formulario inaccesible vs. semántico",
+        "input": "<div class='field'><input placeholder='Correo'></div>\n<div class='btn' onclick='enviar()'>Reservar</div>",
+        "output": "<label for='mail'>Correo</label>\n<input id='mail' type='email' autocomplete='email' required>\n<button type='submit'>Reservar</button>",
+        "note": "Los controles nativos entregan teclado, foco y rol accesible sin código extra."
+      },
+      "workedExample": {
+        "title": "Auditar un formulario en 5 pasos con teclado",
+        "steps": [
+          "Verificar un único <h1> descriptivo dentro de <main>.",
+          "Comprobar que cada input tenga <label for='id'> visible y persistente al escribir.",
+          "Agrupar opciones de radio o fechas relacionadas con <fieldset> y <legend>.",
+          "Confirmar que type='email', type='date' y autocomplete activen el teclado móvil correcto.",
+          "Probar envío presionando Enter sin tocar el ratón y revisar mensajes aria-live."
+        ],
+        "takeaway": "Si un botón es un <div>, tendrás que reimplementar a mano lo que <button> ya hace gratis."
+      },
+      "transfer": {
+        "title": "Buscador de catálogo sin etiqueta visible",
+        "scenario": "Una biblioteca puso una lupa SVG dentro de un <div onclick> y un <input placeholder='Buscar'> sin label ni name.",
+        "prompt": "Redacta el marcado accesible mínimo para el buscador y su botón de envío.",
+        "solution": "<form role='search'><label for='q'>Buscar en catálogo</label><input id='q' name='q' type='search'><button type='submit' aria-label='Buscar'><svg aria-hidden='true'>...</svg></button></form>."
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     },
     {
@@ -187,12 +216,12 @@
       "shortTitle": "C2 · CSS y diseño adaptable (25 min)",
       "rawTitle": "CSS moderno, maquetación flexible y diseño adaptable",
       "summary": "Construir interfaces fluidas desde móvil (390 px) hasta escritorio usando variables CSS, Flexbox, Grid y media queries.",
-      "durationMinutes": 25,
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
         "title": "La tabla de horarios provoca scroll horizontal en teléfonos",
@@ -285,77 +314,106 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. ¿Qué propiedad evita que un ancho fijo de 980 px rompa un móvil de 390 px?",
+            "prompt": "1. ¿Qué ajuste corrige un ancho rígido que desborda 390 px?",
             "options": [
               {
                 "id": "a",
-                "text": "Usar width: 100% y max-width en lugar de width fijo.",
+                "text": "Reemplazar width fijo por width: 100% y max-width.",
                 "ok": true,
-                "fb": "Correcto. Así el contenedor se adapta al viewport."
+                "fb": "Permite que el bloque se adapte de forma fluida."
               },
               {
                 "id": "b",
-                "text": "Eliminar el viewport meta tag.",
+                "text": "Aplicar overflow: hidden en body para ocultar el exceso.",
                 "ok": false,
-                "fb": "Incorrecto. Sin viewport el móvil reduce todo el texto."
+                "fb": "Recorta contenido útil e impide acceder a botones."
               },
               {
                 "id": "c",
-                "text": "Poner overflow: hidden en body.",
+                "text": "Quitar la metaetiqueta viewport de index.html.",
                 "ok": false,
-                "fb": "Incorrecto. Eso recortaría contenido útil en vez de adaptarlo."
+                "fb": "Hace que el móvil aleje toda la página volviéndola ilegible."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Para qué caso encaja mejor CSS Grid que Flexbox?",
+            "prompt": "2. ¿Dónde resulta más natural CSS Grid que Flexbox?",
             "options": [
               {
                 "id": "a",
-                "text": "Una rejilla bidimensional de horarios y salas.",
-                "ok": true,
-                "fb": "Correcto. Grid controla filas y columnas a la vez."
+                "text": "Una fila simple de tres botones de acción alineados.",
+                "ok": false,
+                "fb": "Un solo eje suele resolverse más claro con Flexbox."
               },
               {
                 "id": "b",
-                "text": "Un único botón con ícono y texto.",
-                "ok": false,
-                "fb": "Incorrecto. Un eje simple es ideal para Flexbox."
+                "text": "Un bloque de calendario con filas de horas y columnas de salas.",
+                "ok": true,
+                "fb": "Grid coordina simultáneamente dos dimensiones."
               },
               {
                 "id": "c",
-                "text": "Cambiar el idioma de la página.",
+                "text": "Una insignia compacta con un ícono y una etiqueta corta.",
                 "ok": false,
-                "fb": "Incorrecto. Es un atributo HTML (lang)."
+                "fb": "Alineación lineal interna es ideal para Flexbox."
               }
             ]
           },
           {
             "id": "q3",
-            "prompt": "3. ¿Qué ventaja dan las variables CSS en :root?",
+            "prompt": "3. ¿Qué ventaja práctica aportan las variables CSS en :root?",
             "options": [
               {
                 "id": "a",
-                "text": "Mantener coherencia visual y facilitar temas como claro/oscuro.",
-                "ok": true,
-                "fb": "Correcto. Un cambio en el token actualiza todo el sistema."
+                "text": "Evitan cargar archivos CSS externos en navegadores modernos.",
+                "ok": false,
+                "fb": "Las variables siguen viviendo dentro de hojas CSS."
               },
               {
                 "id": "b",
-                "text": "Reemplazan HTTPS.",
+                "text": "Reducen automáticamente el peso de las imágenes PNG.",
                 "ok": false,
-                "fb": "Incorrecto. No guardan relación con seguridad de transporte."
+                "fb": "No tienen efecto sobre archivos binarios."
               },
               {
                 "id": "c",
-                "text": "Aceleran consultas MongoDB.",
-                "ok": false,
-                "fb": "Incorrecto. Solo aplican en presentación."
+                "text": "Centralizan colores y escalas para mantener temas coherentes.",
+                "ok": true,
+                "fb": "Modificar un token actualiza de forma consistente la interfaz."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "Causa real de overflow en 390 px",
+        "input": ".slots-table { width: 980px; }\n/* scrollWidth = 980px > innerWidth = 390px */",
+        "output": ".slots-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));\n  gap: 0.75rem;\n}",
+        "note": "Evitar anchos fijos en contenedores hace que el diseño escale desde 390 px hasta escritorio."
+      },
+      "workedExample": {
+        "title": "Convertir un layout rígido en mobile-first",
+        "steps": [
+          "Eliminar width fijos de escritorio en contenedores padre y usar width: 100% + max-width.",
+          "Declarar tokens en :root para espaciados, bordes y tipografía fluida (clamp).",
+          "Aplicar Flexbox con flex-wrap: wrap para barras de botones y chips.",
+          "Usar Grid con repeat(auto-fit, minmax(220px, 1fr)) para tarjetas de horarios.",
+          "Comprobar document.documentElement.scrollWidth <= window.innerWidth en 390 px y zoom 200%."
+        ],
+        "takeaway": "Una media query corrige excepciones; una base fluida evita la mayoría de roturas."
+      },
+      "transfer": {
+        "title": "Tabla de precios de 6 columnas en móvil",
+        "scenario": "Una tabla de comparación se desborda 260 px en teléfonos de 390 px y corta la columna 'Elegir plan'.",
+        "prompt": "Propón dos soluciones CSS compatibles con accesibilidad (sin ocultar contenido).",
+        "solution": "1) Envolver la tabla en un contenedor con overflow-x: auto y foco/etiqueta clara, preservando <th scope>; 2) En pantallas estrechas, transformar cada fila en tarjeta legible manteniendo la asociación etiqueta-valor."
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     },
     {
@@ -364,12 +422,12 @@
       "shortTitle": "C3 · Accesibilidad y teclado (25 min)",
       "rawTitle": "Accesibilidad (WCAG 2.2 AA) y navegación por teclado",
       "summary": "Asegurar contraste, foco visible, tamaño táctil, movimiento reducido y anuncios ARIA comprensibles sin depender solo del color.",
-      "durationMinutes": 25,
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
         "title": "Un usuario con teclado no sabe en qué botón está ni puede cerrar el modal",
@@ -462,77 +520,106 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. ¿Por qué no debe eliminarse el indicador de foco sin reemplazo?",
+            "prompt": "1. ¿Qué consecuencia tiene usar outline: none sin reemplazo?",
             "options": [
               {
                 "id": "a",
-                "text": "Impide saber qué elemento recibirá Enter o Espacio al navegar con teclado.",
+                "text": "Impide identificar visualmente qué control recibirá el teclado.",
                 "ok": true,
-                "fb": "Correcto. Usa :focus-visible para un foco claro y limpio."
+                "fb": "Rompe WCAG 2.2 AA para usuarios de teclado."
               },
               {
                 "id": "b",
-                "text": "Porque el navegador deja de cargar JavaScript.",
+                "text": "Desactiva la navegación por botones dentro de formularios.",
                 "ok": false,
-                "fb": "Incorrecto. Es un problema de operabilidad."
+                "fb": "El foco sigue moviéndose, pero se vuelve invisible."
               },
               {
                 "id": "c",
-                "text": "Porque impide el envío de cookies.",
+                "text": "Anula el contraste configurado en las variables de texto.",
                 "ok": false,
-                "fb": "Incorrecto. No afecta la red."
+                "fb": "Afecta el indicador de foco, no el color de los párrafos."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Cómo mejorar un indicador de sala que solo usa color verde/rojo?",
+            "prompt": "2. ¿Cómo volver accesible un estado marcado solo en verde o rojo?",
             "options": [
               {
                 "id": "a",
-                "text": "Agregar etiqueta textual o símbolo claro («Libre» / «Ocupado»).",
-                "ok": true,
-                "fb": "Correcto. Así también se entiende sin percibir el matiz."
+                "text": "Reducir el tamaño del indicador para ocupar menos ancho.",
+                "ok": false,
+                "fb": "Empeora legibilidad y precisión táctil."
               },
               {
                 "id": "b",
-                "text": "Hacer el círculo más pequeño.",
-                "ok": false,
-                "fb": "Incorrecto. Empeora la legibilidad."
+                "text": "Acompañar el color con un texto o símbolo inequívoco.",
+                "ok": true,
+                "fb": "Comunica el estado incluso sin distinguir ambos matices."
               },
               {
                 "id": "c",
-                "text": "Quitar la leyenda.",
+                "text": "Usar un verde más brillante con menor contraste de fondo.",
                 "ok": false,
-                "fb": "Incorrecto. Aumenta la ambigüedad."
+                "fb": "Aumenta la dificultad visual en lugar de resolverla."
               }
             ]
           },
           {
             "id": "q3",
-            "prompt": "3. ¿Qué regla CSS respeta a usuarios sensibles al movimiento?",
+            "prompt": "3. ¿Qué regla CSS adapta animaciones para usuarios sensibles?",
             "options": [
               {
                 "id": "a",
-                "text": "@media (prefers-reduced-motion: reduce).",
-                "ok": true,
-                "fb": "Correcto. Permite suavizar o desactivar animaciones."
+                "text": "@media (hover: none).",
+                "ok": false,
+                "fb": "Detecta capacidad de hover en pantallas táctiles."
               },
               {
                 "id": "b",
-                "text": "@media (orientation: landscape).",
+                "text": "@media (max-width: 600px).",
                 "ok": false,
-                "fb": "Incorrecto. Solo detecta orientación."
+                "fb": "Adapta diseño por ancho de viewport, no por movimiento."
               },
               {
                 "id": "c",
-                "text": "display: none.",
-                "ok": false,
-                "fb": "Incorrecto. Ocultaría el contenido."
+                "text": "@media (prefers-reduced-motion: reduce).",
+                "ok": true,
+                "fb": "Permite suavizar o desactivar movimiento no esencial."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "Comparativa de contraste y foco medidos",
+        "input": "Texto gris #9ca3af sobre #ffffff → contraste 2.5:1 (FALLA AA)\nbutton { outline: none; } → sin foco visible",
+        "output": "Texto #4a453f sobre #ffffff → contraste 9.4:1 (PASA AA)\n:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }",
+        "note": "AA exige 4.5:1 en texto normal y 3:1 en texto grande o componentes gráficos."
+      },
+      "workedExample": {
+        "title": "Corregir tres barreras de accesibilidad frecuentes",
+        "steps": [
+          "Auditar toda la vista usando únicamente Tab, Shift+Tab, Enter, Espacio y Escape.",
+          "Sustituir indicadores basados solo en color (punto verde/rojo) por texto + símbolo ('✓ Libre' / '✕ Ocupado').",
+          "Restaurar :focus-visible de alto contraste en botones, enlaces e inputs.",
+          "Aumentar controles interactivos pequeños a un mínimo cómodo de 44×44 px.",
+          "Respetar @media (prefers-reduced-motion: reduce) anulando transiciones bruscas."
+        ],
+        "takeaway": "La accesibilidad mejora también la claridad en pantallas con reflejo o uso con una mano."
+      },
+      "transfer": {
+        "title": "Modal de confirmación atrapado",
+        "scenario": "Al abrir 'Cancelar reserva', el foco queda detrás del modal y presionar Escape no lo cierra.",
+        "prompt": "Define tres requisitos de teclado para corregir el modal.",
+        "solution": "(1) Al abrir, mover foco al título o primer botón del modal; (2) mantener Tab dentro del modal (focus trap) y permitir cerrar con Escape; (3) al cerrar, devolver el foco al botón que abrió el modal."
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     },
     {
@@ -540,13 +627,13 @@
       "code": "M03 · C4",
       "shortTitle": "C4 · Prototipos, diseño visual y arte multimedial (25 min)",
       "rawTitle": "Prototipos, jerarquía visual y arte multimedial ligero",
-      "summary": "Conectar el contenido de arte multimedial del programa TEL-335 con prototipos rápidos, SVG ligeros, tipografía y peso de descarga.",
-      "durationMinutes": 25,
+      "summary": "Conectar el contenido de arte multimedial del curso con prototipos rápidos, SVG ligeros, tipografía y peso de descarga.",
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
         "title": "Un banner de 6 MB arruina la carga en datos móviles",
@@ -639,77 +726,106 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. ¿Qué formato conviene para un diagrama técnico interactivo?",
+            "prompt": "1. ¿Qué formato resulta más adecuado para un diagrama técnico?",
             "options": [
               {
                 "id": "a",
-                "text": "SVG con <title> y <desc>.",
+                "text": "SVG con <title>, <desc> y texto seleccionable.",
                 "ok": true,
-                "fb": "Correcto. Es ligero, nítido y accesible."
+                "fb": "Es vectorial, liviano y accesible para lectores."
               },
               {
                 "id": "b",
-                "text": "BMP sin compresión.",
+                "text": "PNG exportado en resolución 4K para escritorio.",
                 "ok": false,
-                "fb": "Incorrecto. Es enorme y no escala bien."
+                "fb": "Pesa mucho más y pierde nitidez al hacer zoom."
               },
               {
                 "id": "c",
-                "text": "Captura JPEG dentro de un div.",
+                "text": "JPEG con compresión fuerte sobre líneas delgadas.",
                 "ok": false,
-                "fb": "Incorrecto. Pierde nitidez e interactividad."
+                "fb": "Genera artefactos borrosos en texto y trazos."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Qué principio mejora la jerarquía de una pantalla de reserva?",
+            "prompt": "2. ¿Qué refuerza la jerarquía visual de una vista de reserva?",
             "options": [
               {
                 "id": "a",
-                "text": "Destacar una sola acción primaria y mantener buen espacio en blanco.",
-                "ok": true,
-                "fb": "Correcto. Guía la vista del usuario sin ruido."
+                "text": "Asignar colores distintos y saturados a cada botón.",
+                "ok": false,
+                "fb": "Compite por la atención y dificulta priorizar."
               },
               {
                 "id": "b",
-                "text": "Poner cinco tipografías distintas en el mismo bloque.",
-                "ok": false,
-                "fb": "Incorrecto. Genera desorden visual."
+                "text": "Destacar una acción primaria y dar espacio al contenido.",
+                "ok": true,
+                "fb": "Orienta la atención sin saturar al usuario."
               },
               {
                 "id": "c",
-                "text": "Usar texto de 9 px para ahorrar altura.",
+                "text": "Alternar cuatro familias tipográficas dentro del formulario.",
                 "ok": false,
-                "fb": "Incorrecto. Perjudica la legibilidad."
+                "fb": "Reduce cohesión visual y velocidad de lectura."
               }
             ]
           },
           {
             "id": "q3",
-            "prompt": "3. ¿Qué debes revisar antes de publicar una fuente o ilustración?",
+            "prompt": "3. ¿Qué debes verificar antes de incluir una fuente o ilustración?",
             "options": [
               {
                 "id": "a",
-                "text": "Su licencia y atribución requerida.",
-                "ok": true,
-                "fb": "Correcto. Evita problemas legales y mantiene trazabilidad."
+                "text": "Que tenga al menos diez variantes de peso y estilo.",
+                "ok": false,
+                "fb": "Más pesos aumentan descarga si no se usan."
               },
               {
                 "id": "b",
-                "text": "Solo que se vea bonita.",
+                "text": "Que esté alojada en un servidor externo sin copia local.",
                 "ok": false,
-                "fb": "Incorrecto. Las licencias también importan en entregas reales."
+                "fb": "Depender de terceros añade riesgo de caída y privacidad."
               },
               {
                 "id": "c",
-                "text": "Que pese más de 5 MB.",
-                "ok": false,
-                "fb": "Incorrecto. El peso debe optimizarse."
+                "text": "Que su licencia permita el uso y atribución requerida.",
+                "ok": true,
+                "fb": "Previene incumplimientos legales al publicar."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "Impacto de formato en descarga de portada (4G simulado)",
+        "input": "Banner hero.png (4000×2400): 4.2 MB → ~8.4 s en 4G limitado\nÍconos como 12 PNG separados: 180 KB",
+        "output": "Banner hero.webp (1200×720): 92 KB → ~0.2 s\nSprite SVG inline (12 íconos): 6 KB, nítido en cualquier DPI",
+        "note": "El arte multimedial de calidad también respeta datos móviles y tiempo de carga."
+      },
+      "workedExample": {
+        "title": "Optimizar un recurso visual sin perder nitidez",
+        "steps": [
+          "Decidir si el gráfico es vectorial (íconos, diagramas, logotipos → SVG) o fotográfico (WebP/AVIF).",
+          "Exportar fotografías al tamaño máximo real de uso con width/height para evitar saltos de layout (CLS).",
+          "En diagramas SVG, añadir role='img', <title>, <desc> y alternativa textual equivalente.",
+          "Diferir recursos fuera de pantalla con loading='lazy'.",
+          "Registrar autoría y licencia (ej. OFL-1.1, CC BY 4.0) en THIRD_PARTY_NOTICES o documentación."
+        ],
+        "takeaway": "Elegir el formato adecuado reduce 90% del peso antes de tocar una sola línea de JavaScript."
+      },
+      "transfer": {
+        "title": "Manual interactivo con video de fondo en portada",
+        "scenario": "El cliente quiere un video MP4 de 18 MB reproduciéndose automáticamente con sonido al abrir la app en celulares.",
+        "prompt": "Propón una alternativa accesible y liviana que conserve el valor comunicativo.",
+        "solution": "Reemplazar el autoplay con una imagen póster WebP ligera (~80 KB) y un botón explícito para reproducir el video bajo demanda, con subtítulos y sin sonido automático (respetando datos móviles y WCAG)."
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     }
   ]

@@ -10,12 +10,12 @@
       "shortTitle": "C1 · Datos, funciones y eventos (25 min)",
       "rawTitle": "Datos, funciones puras y eventos en JavaScript",
       "summary": "Modelar reservas con objetos/arreglos, transformar datos con funciones predecibles y reaccionar a eventos sin código frágil.",
-      "durationMinutes": 25,
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
         "title": "Un evento de filtro altera el arreglo original y borra salas al desmarcar",
@@ -108,77 +108,106 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. ¿Qué caracteriza a una función pura?",
+            "prompt": "1. ¿Qué propiedad define a una función pura?",
             "options": [
               {
                 "id": "a",
-                "text": "No muta sus entradas ni depende de efectos externos; misma entrada, misma salida.",
+                "text": "No muta entradas ni causa efectos externos; salida determinista.",
                 "ok": true,
-                "fb": "Correcto. Facilita pruebas y depuración."
+                "fb": "Facilita pruebas unitarias y razonamiento local."
               },
               {
                 "id": "b",
-                "text": "Siempre llama a fetch().",
+                "text": "Depende de variables globales compartidas para ahorrar parámetros.",
                 "ok": false,
-                "fb": "Incorrecto. Las llamadas de red son efectos secundarios."
+                "fb": "Los estados globales rompen predictibilidad."
               },
               {
                 "id": "c",
-                "text": "Solo funciona en Chrome.",
+                "text": "Se ejecuta siempre de forma asíncrona con async/await.",
                 "ok": false,
-                "fb": "Incorrecto. Es un concepto general de programación."
+                "fb": "La asincronía es independiente de la pureza."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Qué riesgo tiene usar splice() sobre la lista maestra al filtrar?",
+            "prompt": "2. ¿Qué ocurre al filtrar una lista maestra usando splice()?",
             "options": [
               {
                 "id": "a",
-                "text": "Se pierden elementos al volver a mostrar todo sin recargar.",
-                "ok": true,
-                "fb": "Correcto. Usa filter() para derivar sin destruir la fuente."
+                "text": "Aumenta la memoria ocupada duplicando cada registro.",
+                "ok": false,
+                "fb": "Al contrario, elimina elementos del arreglo original."
               },
               {
                 "id": "b",
-                "text": "Cambia la codificación UTF-8.",
-                "ok": false,
-                "fb": "Incorrecto. No afecta codificación."
+                "text": "Se pierden elementos al limpiar el texto de búsqueda.",
+                "ok": true,
+                "fb": "splice destruye la fuente; usa filter() para derivar."
               },
               {
                 "id": "c",
-                "text": "Bloquea el DNS.",
+                "text": "Se invierte automáticamente el orden de los elementos.",
                 "ok": false,
-                "fb": "Incorrecto. Solo ocurre en memoria."
+                "fb": "Eso ocurre con reverse(), no con splice()."
               }
             ]
           },
           {
             "id": "q3",
-            "prompt": "3. ¿Por qué preferir addEventListener sobre onclick en HTML?",
+            "prompt": "3. ¿Por qué preferir addEventListener frente a onclick inline?",
             "options": [
               {
                 "id": "a",
-                "text": "Separa estructura de comportamiento y permite CSP más estricta.",
-                "ok": true,
-                "fb": "Correcto. También permite registrar múltiples listeners ordenadamente."
+                "text": "Evita declarar funciones para responder a clics.",
+                "ok": false,
+                "fb": "El listener sigue recibiendo una función controladora."
               },
               {
                 "id": "b",
-                "text": "Porque onclick no existe en botones.",
+                "text": "Elimina la necesidad de usar botones semánticos.",
                 "ok": false,
-                "fb": "Incorrecto. Existe, pero acopla y debilita CSP."
+                "fb": "La semántica accesible sigue requiriendo <button>."
               },
               {
                 "id": "c",
-                "text": "Porque evita escribir funciones.",
-                "ok": false,
-                "fb": "Incorrecto. El listener sigue invocando una función."
+                "text": "Separa estructura y lógica, y admite CSP más estricta.",
+                "ok": true,
+                "fb": "Además permite componer y limpiar listeners ordenadamente."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "Bug de mutación con splice() al filtrar salas",
+        "input": "const rooms = ['Norte', 'Sur', 'Silenciosa'];\n// Bug: rooms.splice(...) al buscar 'sil'",
+        "output": "Al borrar búsqueda: rooms = ['Silenciosa'] (perdió 2 salas).\nCon filter(): source intacta, vista derivada = ['Silenciosa'] -> 3 salas.",
+        "note": "Mutar el arreglo maestro obliga al usuario a recargar la página para recuperar los datos."
+      },
+      "workedExample": {
+        "title": "Escribir y verificar una función pura de filtrado",
+        "steps": [
+          "Mantener allRooms intacto como fuente única en memoria.",
+          "Recibir (rooms, query, minCap) como parámetros sin leer el DOM dentro de la función.",
+          "Normalizar query con trim().toLowerCase() y devolver [...rooms] si está vacía.",
+          "Combinar filter() para coincidencia de texto y capacidad mínima.",
+          "Comprobar con assert que allRooms.length no cambia tras tres búsquedas distintas."
+        ],
+        "takeaway": "Separar lógica pura de DOM convierte errores sutiles en pruebas unitarias de 5 líneas."
+      },
+      "transfer": {
+        "title": "Ordenar horarios por precio sin desordenar el original",
+        "scenario": "Al pulsar 'Ordenar por precio', list.sort(...) altera el orden cronológico original y ya no se puede volver atrás.",
+        "prompt": "Explica el fallo y escribe la corrección inmutable en una línea.",
+        "solution": "Array.prototype.sort() muta el arreglo en sitio. Solución: ordenar una copia superficial con [...list].sort((a, b) => a.price - b.price), conservando list en orden cronológico."
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     },
     {
@@ -187,12 +216,12 @@
       "shortTitle": "C2 · DOM y estado de la interfaz (25 min)",
       "rawTitle": "DOM, estado único y renderizado seguro sin XSS",
       "summary": "Mantener el DOM sincronizado con un objeto de estado y evitar inyección de HTML usando textContent o plantillas escapadas.",
-      "durationMinutes": 25,
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
         "title": "Un nombre de reserva con <img onerror=...> ejecuta JavaScript",
@@ -285,77 +314,106 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. ¿Qué ocurre si insertas texto de usuario con textContent?",
+            "prompt": "1. ¿Qué hace textContent con una cadena que contiene etiquetas HTML?",
             "options": [
               {
                 "id": "a",
-                "text": "Se muestra literalmente como texto sin interpretarse como HTML.",
+                "text": "La inserta como texto literal sin interpretarla ni ejecutarla.",
                 "ok": true,
-                "fb": "Correcto. Previene inyección de etiquetas y scripts."
+                "fb": "Neutraliza inyección de etiquetas y manejadores onerror."
               },
               {
                 "id": "b",
-                "text": "Se ejecuta como JavaScript.",
+                "text": "La interpreta como nodos HTML ignorando los atributos script.",
                 "ok": false,
-                "fb": "Incorrecto. Eso ocurre con innerHTML/eval."
+                "fb": "textContent no parsea HTML en absoluto."
               },
               {
                 "id": "c",
-                "text": "Se envía a MongoDB.",
+                "text": "La rechaza lanzando una excepción de seguridad.",
                 "ok": false,
-                "fb": "Incorrecto. Solo actualiza un nodo DOM."
+                "fb": "No lanza error; simplemente la representa como texto."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Qué problema evita tener una única fuente de verdad (estado)?",
+            "prompt": "2. ¿Qué fallo reduce tener una única fuente de verdad?",
             "options": [
               {
                 "id": "a",
-                "text": "Contadores y listas desincronizados tras editar o borrar un ítem.",
-                "ok": true,
-                "fb": "Correcto. Toda la vista deriva del mismo objeto."
+                "text": "Necesidad de enviar peticiones HTTP autenticadas.",
+                "ok": false,
+                "fb": "El estado cliente no reemplaza la seguridad en servidor."
               },
               {
                 "id": "b",
-                "text": "Necesitar CSS.",
-                "ok": false,
-                "fb": "Incorrecto. CSS sigue definiendo la presentación."
+                "text": "Contadores y listas que quedan desincronizados tras editar.",
+                "ok": true,
+                "fb": "Cada componente refleja el mismo objeto de estado."
               },
               {
                 "id": "c",
-                "text": "Tener que usar Git.",
+                "text": "Peso total de los estilos CSS compilados.",
                 "ok": false,
-                "fb": "Incorrecto. No reemplaza control de versiones."
+                "fb": "No tiene impacto sobre el tamaño de CSS."
               }
             ]
           },
           {
             "id": "q3",
-            "prompt": "3. ¿Qué es recomendable mostrar cuando una búsqueda devuelve 0 resultados?",
+            "prompt": "3. ¿Qué debe ver el usuario si un filtro devuelve 0 resultados?",
             "options": [
               {
                 "id": "a",
-                "text": "Un mensaje claro indicando que no hay coincidencias y cómo limpiar el filtro.",
-                "ok": true,
-                "fb": "Correcto. Evita que el usuario piense que la app falló."
+                "text": "El contenedor completamente vacío para ahorrar espacio.",
+                "ok": false,
+                "fb": "Hace dudar si la aplicación cargó correctamente."
               },
               {
                 "id": "b",
-                "text": "Nada en pantalla.",
+                "text": "La lista completa anterior ignorando la búsqueda escrita.",
                 "ok": false,
-                "fb": "Incorrecto. Genera confusión."
+                "fb": "Genera incoherencia entre filtro y resultados."
               },
               {
                 "id": "c",
-                "text": "Un alert() bloqueante.",
-                "ok": false,
-                "fb": "Incorrecto. Interrumpe el flujo."
+                "text": "Un mensaje explicativo y una acción para limpiar el filtro.",
+                "ok": true,
+                "fb": "Distingue ausencia de coincidencias de un fallo técnico."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "Payload XSS neutralizado al renderizar",
+        "input": "Nombre recibido desde formulario:\n\"<img src=x onerror=alert('XSS')>\"",
+        "output": "Con innerHTML directo: crea nodo <img> y ejecuta onerror.\nCon textContent / escapeHtml: muestra el texto literal inofensivo.",
+        "note": "Toda entrada externa —incluso de usuarios autenticados— debe tratarse como no confiable."
+      },
+      "workedExample": {
+        "title": "Mantener sincronizados lista, contador y estado vacío",
+        "steps": [
+          "Guardar en un único objeto state: { items, filter, selectedId }.",
+          "Al agregar o cancelar una reserva, actualizar state y llamar una sola función render(state).",
+          "Dentro de render(), calcular conteo e ítems visibles desde state (nunca leyendo el DOM).",
+          "Insertar textos de usuario exclusivamente mediante textContent o plantillas con escape automático.",
+          "Probar con un nombre que contenga <script> y <img onerror> verificando que no se ejecute."
+        ],
+        "takeaway": "Una sola fuente de verdad + escape automático elimina tanto desyncs visuales como XSS reflejado/almacenado."
+      },
+      "transfer": {
+        "title": "Contador de carrito desactualizado al eliminar",
+        "scenario": "Al borrar un producto del carrito, la fila desaparece pero el número de la barra superior y el total siguen mostrando el valor anterior.",
+        "prompt": "Explica la causa estructural y cómo refactorizarlo con estado único.",
+        "solution": "La UI modifica el DOM en dos lugares independientes sin una fuente común. Refactorizar manteniendo state.cart = [...], derivando filas, badge y subtotal dentro de renderCart(state) tras cada acción."
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     },
     {
@@ -364,12 +422,12 @@
       "shortTitle": "C3 · Promesas, fetch y errores (25 min)",
       "rawTitle": "Promesas, async/await, fetch y manejo explícito de errores",
       "summary": "Recordar que fetch solo rechaza por fallos de red: 404 y 500 llegan con res.ok === false y deben manejarse explícitamente.",
-      "durationMinutes": 25,
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
         "title": "fetch() no entra al bloque catch cuando el servidor responde 500",
@@ -462,77 +520,106 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. ¿Cuándo rechaza su promesa la función fetch()?",
+            "prompt": "1. ¿Cuándo rechaza su promesa fetch()?",
             "options": [
               {
                 "id": "a",
-                "text": "Ante fallos de red o cancelación (no ante códigos 404 o 500).",
+                "text": "Ante fallos de red, DNS o cancelación por AbortController.",
                 "ok": true,
-                "fb": "Correcto. Por eso siempre se comprueba res.ok."
+                "fb": "Por eso es obligatorio comprobar res.ok explícitamente."
               },
               {
                 "id": "b",
-                "text": "En cualquier código distinto de 200.",
+                "text": "Ante cualquier código HTTP distinto de 200 OK.",
                 "ok": false,
-                "fb": "Incorrecto. 4xx y 5xx resuelven la promesa con res.ok === false."
+                "fb": "Los códigos 4xx y 5xx resuelven la promesa con res.ok = false."
               },
               {
                 "id": "c",
-                "text": "Nunca.",
+                "text": "Solo cuando el cuerpo devuelto excede 1 MB.",
                 "ok": false,
-                "fb": "Incorrecto. Sí rechaza si no hay red o se aborta."
+                "fb": "El tamaño no es la regla general de rechazo de fetch."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Qué ocurre si haces un catch (e) {} vacío?",
+            "prompt": "2. ¿Qué consecuencia tiene un catch (e) {} vacío?",
             "options": [
               {
                 "id": "a",
-                "text": "Oculta fallos reales y deja al usuario sin explicación.",
-                "ok": true,
-                "fb": "Correcto. Siempre informa o registra el error."
+                "text": "Reintenta la operación en segundo plano al volver la red.",
+                "ok": false,
+                "fb": "Un catch vacío simplemente descarta la excepción."
               },
               {
                 "id": "b",
-                "text": "Corrige automáticamente el servidor.",
-                "ok": false,
-                "fb": "Incorrecto. Solo esconde el síntoma."
+                "text": "Oculta fallos reales y deja al usuario sin diagnóstico.",
+                "ok": true,
+                "fb": "Siempre informa al usuario o registra el error apropiadamente."
               },
               {
                 "id": "c",
-                "text": "Mejora el rendimiento.",
+                "text": "Mantiene el navegador protegido ante respuestas 500.",
                 "ok": false,
-                "fb": "Incorrecto. Dificulta el diagnóstico."
+                "fb": "Los 500 ni siquiera entran al catch sin validar res.ok."
               }
             ]
           },
           {
             "id": "q3",
-            "prompt": "3. ¿Para qué sirve el bloque finally en un flujo de carga?",
+            "prompt": "3. ¿Qué garantiza el bloque finally en una petición?",
             "options": [
               {
                 "id": "a",
-                "text": "Desactivar el indicador de carga ocurra éxito o error.",
-                "ok": true,
-                "fb": "Correcto. Evita que la interfaz quede bloqueada."
+                "text": "Que el servidor confirme la escritura en base de datos.",
+                "ok": false,
+                "fb": "finally solo se ejecuta localmente en el cliente."
               },
               {
                 "id": "b",
-                "text": "Repetir la petición infinitamente.",
+                "text": "Que la promesa se cancele si tarda más de 10 segundos.",
                 "ok": false,
-                "fb": "Incorrecto. No reintenta por sí mismo."
+                "fb": "Eso requiere AbortController, no finally."
               },
               {
                 "id": "c",
-                "text": "Cifrar el JSON.",
-                "ok": false,
-                "fb": "Incorrecto. El cifrado lo realiza TLS."
+                "text": "Que se libere el spinner/botón ocurra éxito o error.",
+                "ok": true,
+                "fb": "Evita interfaces bloqueadas tras un fallo inesperado."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "Respuesta HTTP 500 que engaña a un catch simple",
+        "input": "try { const r = await fetch('/api/slots'); const d = await r.json(); }\ncatch (e) { showError(e); }",
+        "output": "Servidor responde 500 {\"error\":\"DB_DOWN\"}.\nfetch() NO lanza error -> d.map() explota con TypeError confuso.",
+        "note": "Verifica if (!res.ok) y usa AbortController para evitar esperas infinitas."
+      },
+      "workedExample": {
+        "title": "Implementar un cliente fetch con timeout y estados",
+        "steps": [
+          "Activar estado loading y deshabilitar el botón de envío para evitar doble clic.",
+          "Crear un AbortController con setTimeout de 10 s y pasarlo como { signal }.",
+          "Llamar a fetch() y comprobar if (!res.ok) para lanzar error contextual con res.status.",
+          "Validar que el cuerpo sea JSON esperado antes de actualizar el estado success o empty.",
+          "Limpiar el timer y restaurar loading=false dentro del bloque finally."
+        ],
+        "takeaway": "Solo manejando red, timeout, res.ok y finally logras una interfaz que nunca se queda congelada."
+      },
+      "transfer": {
+        "title": "Spinner eterno cuando cae la sesión (401)",
+        "scenario": "El token expira y GET /api/reservations responde 401. El código esperaba un arreglo y nunca apaga el spinner.",
+        "prompt": "Describe cómo manejar específicamente 401, 500 y corte de red.",
+        "solution": "401: apagar spinner, limpiar sesión y redirigir a login con aviso. 500: mostrar mensaje de problema temporal + botón Reintentar. Corte de red (catch): informar falta de conexión y conservar caché si existe."
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     },
     {
@@ -541,12 +628,12 @@
       "shortTitle": "C4 · Componentes, rutas y cuándo usar un framework (25 min)",
       "rawTitle": "Componentes, enrutamiento y cuándo sí (o no) usar un framework",
       "summary": "Tomar decisiones pragmáticas entre HTML/JS modular y frameworks SPA según complejidad, equipo y presupuesto de carga.",
-      "durationMinutes": 25,
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
         "title": "Un equipo propone instalar 300 KB de framework para un formulario de 2 pantallas",
@@ -639,77 +726,106 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. ¿Cuándo se justifica adoptar un framework frontend?",
+            "prompt": "1. ¿Cuándo conviene adoptar un framework frontend?",
             "options": [
               {
                 "id": "a",
-                "text": "Cuando la complejidad del estado, rutas y tamaño del equipo compensan el costo de build y peso.",
+                "text": "Cuando el estado complejo y el equipo justifican su costo.",
                 "ok": true,
-                "fb": "Correcto. Es una decisión de ingeniería basada en trade-offs."
+                "fb": "Es una decisión técnica basada en beneficios y carga real."
               },
               {
                 "id": "b",
-                "text": "Siempre, incluso para una página estática de 1 párrafo.",
+                "text": "Siempre que la aplicación utilice etiquetas HTML5 y CSS.",
                 "ok": false,
-                "fb": "Incorrecto. Añade sobrecarga innecesaria."
+                "fb": "Páginas simples se resuelven más rápido sin framework."
               },
               {
                 "id": "c",
-                "text": "Para evitar aprender HTML y HTTP.",
+                "text": "Cuando se desea evitar diseñar rutas o accesibilidad.",
                 "ok": false,
-                "fb": "Incorrecto. Todo framework se apoya en HTML, CSS, JS y HTTP."
+                "fb": "Ambos aspectos siguen requiriendo diseño cuidadoso."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Qué característica debe respetar cualquier sistema de rutas cliente?",
+            "prompt": "2. ¿Qué comportamiento debe respetar un enrutador cliente?",
             "options": [
               {
                 "id": "a",
-                "text": "Que el botón Atrás y compartir una URL lleven a la vista esperada.",
-                "ok": true,
-                "fb": "Correcto. Así la web mantiene su navegación natural."
+                "text": "Mantener siempre la misma URL fija en la barra.",
+                "ok": false,
+                "fb": "Impide enlazar, recargar o guardar marcadores."
               },
               {
                 "id": "b",
-                "text": "Ocultar siempre la URL en la barra.",
-                "ok": false,
-                "fb": "Incorrecto. Perjudica enlaces y accesibilidad."
+                "text": "Que compartir URL y pulsar Atrás carguen la vista esperada.",
+                "ok": true,
+                "fb": "Conserva la navegación estándar esperada en la web."
               },
               {
                 "id": "c",
-                "text": "Desactivar la recarga.",
+                "text": "Ocultar errores de carga redirigiendo sin aviso.",
                 "ok": false,
-                "fb": "Incorrecto. Recargar debe funcionar."
+                "fb": "Los fallos de ruta deben explicarse claramente."
               }
             ]
           },
           {
             "id": "q3",
-            "prompt": "3. ¿Qué costo oculto trae agregar muchas librerías npm?",
+            "prompt": "3. ¿Qué costo recurrente introducen demasiadas dependencias?",
             "options": [
               {
                 "id": "a",
-                "text": "Superficie de fallos, peso extra y mantenimiento de actualizaciones de seguridad.",
-                "ok": true,
-                "fb": "Correcto. Menos dependencias innecesarias implican menos riesgo."
+                "text": "Restringen la compatibilidad con el protocolo HTTPS.",
+                "ok": false,
+                "fb": "No tienen relación con TLS."
               },
               {
                 "id": "b",
-                "text": "Obliga a usar XML.",
+                "text": "Obligan a migrar el backend desde Node.js a Java.",
                 "ok": false,
-                "fb": "Incorrecto. No está relacionado."
+                "fb": "Frontend y backend son independientes."
               },
               {
                 "id": "c",
-                "text": "Acelera siempre el tiempo de carga.",
-                "ok": false,
-                "fb": "Incorrecto. Suele incrementarlo."
+                "text": "Mayor superficie de vulnerabilidades y peso a mantener.",
+                "ok": true,
+                "fb": "Cada paquete exige actualizaciones y auditoría periódica."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "Comparativa de peso inicial en móvil (sin caché)",
+        "input": "Opción A (ES modules nativos, 3 vistas): 18 KB JS\nOpción B (Framework SPA + router + libs): 240 KB JS",
+        "output": "Parseo y descarga en gama media:\nOpción A: ~90 ms\nOpción B: ~650 ms + mantenimiento de 45 dependencias.",
+        "note": "Un framework se paga cuando el estado y el equipo realmente justifican su costo."
+      },
+      "workedExample": {
+        "title": "Evaluar si una app necesita framework o módulos nativos",
+        "steps": [
+          "Contar vistas, formularios complejos y estado compartido entre múltiples paneles.",
+          "Medir experiencia real del equipo y semanas disponibles hasta la entrega.",
+          "Fijar un presupuesto de JavaScript inicial acorde a dispositivos móviles reales.",
+          "Revisar requisitos de SEO, enlace directo (hash/history) y botón Atrás.",
+          "Documentar la decisión en 1 párrafo con sus beneficios y desventajas aceptadas."
+        ],
+        "takeaway": "Elegir por moda suma complejidad accidental; elegir por restricciones reales entrega antes y mejor."
+      },
+      "transfer": {
+        "title": "Panel interno de 18 vistas en tiempo real",
+        "scenario": "Una clínica crece y ahora tiene calendario simultáneo, inventario, caja, notificaciones y permisos para 8 roles, con un equipo de 5 desarrolladores.",
+        "prompt": "¿Seguirías con JS sin framework o migrarías? Justifica con 3 criterios.",
+        "solution": "Aquí conviene evaluar un framework con tipado/componentes: (1) alta densidad de estado compartido entre 18 vistas, (2) 5 personas necesitan convenciones comunes, y (3) el costo del runtime se amortiza por productividad y menor tasa de bugs."
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     }
   ]

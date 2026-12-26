@@ -10,12 +10,12 @@
       "shortTitle": "C1 · Historial, ramas y diffs (25 min)",
       "rawTitle": "Git: historial limpio, ramas por tarea y lectura de diffs",
       "summary": "Trabajar en ramas cortas, commits atómicos y revisar el diff antes de integrar.",
-      "durationMinutes": 25,
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
         "title": "Un único commit cambia 42 archivos y se llama «cambios varios»",
@@ -108,77 +108,106 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. ¿Qué ventaja da revisar git diff antes de commitear?",
+            "prompt": "1. ¿Para qué sirve revisar git diff antes de hacer commit?",
             "options": [
               {
                 "id": "a",
-                "text": "Detectar cambios accidentales, depuración o secretos antes de guardarlos.",
+                "text": "Detectar trazas, secretos o archivos ajenos al objetivo.",
                 "ok": true,
-                "fb": "Correcto. Evita ensuciar el historial."
+                "fb": "Previene errores antes de registrarlos en el historial."
               },
               {
                 "id": "b",
-                "text": "Aumentar el tamaño del commit.",
+                "text": "Incrementar la cantidad de líneas modificadas por sprint.",
                 "ok": false,
-                "fb": "Incorrecto. Lo hace más limpio."
+                "fb": "El objetivo es limpieza, no volumen."
               },
               {
                 "id": "c",
-                "text": "Eliminar la necesidad de ramas.",
+                "text": "Omitir la ejecución de las pruebas unitarias locales.",
                 "ok": false,
-                "fb": "Incorrecto. Son complementarios."
+                "fb": "La inspección complementa las pruebas, no las sustituye."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Qué comando revierte un commit publicado sin reescribir la historia?",
+            "prompt": "2. ¿Qué comando revierte un commit compartido sin reescribir historia?",
             "options": [
               {
                 "id": "a",
-                "text": "git revert <sha>.",
-                "ok": true,
-                "fb": "Correcto. Crea un nuevo commit inverso."
+                "text": "git push --force.",
+                "ok": false,
+                "fb": "Reescribe historia y perjudica al resto del equipo."
               },
               {
                 "id": "b",
-                "text": "git push --force.",
-                "ok": false,
-                "fb": "Incorrecto. Riesgoso en ramas compartidas."
+                "text": "git revert <sha>.",
+                "ok": true,
+                "fb": "Crea un commit nuevo que deshace el cambio con seguridad."
               },
               {
                 "id": "c",
-                "text": "rm -rf .git.",
+                "text": "git reset --hard sobre main remoto.",
                 "ok": false,
-                "fb": "Incorrecto. Destruye el repositorio."
+                "fb": "Destruye commits publicados."
               }
             ]
           },
           {
             "id": "q3",
-            "prompt": "3. ¿Qué archivo debe evitarse en git add?",
+            "prompt": "3. ¿Qué archivo no debe entrar en git add?",
             "options": [
               {
                 "id": "a",
-                "text": "Archivos .env con credenciales y artefactos locales no rastreados.",
-                "ok": true,
-                "fb": "Correcto. Usa .gitignore y agrega archivos explícitos."
+                "text": "Archivos de pruebas automatizadas del repositorio.",
+                "ok": false,
+                "fb": "Las pruebas sí deben versionarse junto al código."
               },
               {
                 "id": "b",
-                "text": "El archivo de pruebas unitarias.",
+                "text": "Esquemas de validación del contrato de la API.",
                 "ok": false,
-                "fb": "Incorrecto. Las pruebas sí deben versionarse."
+                "fb": "Forman parte de la fuente de verdad."
               },
               {
                 "id": "c",
-                "text": "El catálogo JSON fuente.",
-                "ok": false,
-                "fb": "Incorrecto. Sí forma parte del proyecto."
+                "text": "Archivos .env con credenciales o salidas temporales locales.",
+                "ok": true,
+                "fb": "Deben figurar en .gitignore y nunca versionarse."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "Inspección de git diff antes de commitear",
+        "input": "+ console.log('DEBUG', process.env.DB_PASS);\n+ const ok = true;\n Archivo no deseado: .env",
+        "output": "Corrección previa al commit:\n1. Quitar línea de DEBUG.\n2. Confirmar .env en .gitignore.\n3. git add archivo.js explícito (evitar git add .).",
+        "note": "Un commit atómico permite entender y revertir exactamente un cambio."
+      },
+      "workedExample": {
+        "title": "Crear una rama y commit limpio",
+        "steps": [
+          "Comprobar git status y partir desde la rama principal actualizada.",
+          "Crear una rama corta con nombre descriptivo (ej. fix/idempotency-key).",
+          "Hacer únicamente el cambio necesario para el objetivo.",
+          "Revisar git diff completo y ejecutar las pruebas relevantes.",
+          "Registrar el commit con mensaje imperativo que resuma el cambio."
+        ],
+        "takeaway": "Commits pequeños convierten una emergencia en un git revert de 5 segundos."
+      },
+      "transfer": {
+        "title": "Reversión de cambio defectuoso ya compartido",
+        "scenario": "Tres compañeros ya bajaron main con un commit que rompió las cancelaciones. Alguien sugiere git push --force.",
+        "prompt": "Explica por qué evitar force-push en main y qué comando usarías.",
+        "solution": "force-push reescribe historial compartido y puede borrar o desalinear el trabajo de los demás. Usar git revert <sha>, ejecutar pruebas y publicar el commit inverso normalmente."
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     },
     {
@@ -187,12 +216,12 @@
       "shortTitle": "C2 · Integración y revisión de código (25 min)",
       "rawTitle": "Pull Requests, revisión de código constructiva y merge seguro",
       "summary": "Revisar cambios por riesgo, exactitud, contratos y pruebas en lugar de discutir preferencias cosméticas.",
-      "durationMinutes": 25,
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
         "title": "Un compañero escribe «LGTM 👍» en 10 segundos y rompe el login",
@@ -280,77 +309,106 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. ¿Qué debe priorizar una revisión de código?",
+            "prompt": "1. ¿Qué aspecto debe priorizarse en una revisión de código?",
             "options": [
               {
                 "id": "a",
-                "text": "Correctitud, seguridad, manejo de errores y pruebas verificables.",
+                "text": "Exactitud lógica, permisos, bordes y pruebas ejecutadas.",
                 "ok": true,
-                "fb": "Correcto. El estilo mecánico lo cubren linters."
+                "fb": "Ataca defectos de mayor impacto en producción."
               },
               {
                 "id": "b",
-                "text": "Solo preferencias personales de indentación.",
+                "text": "Preferencias personales sobre comillas simples o dobles.",
                 "ok": false,
-                "fb": "Incorrecto. No reduce riesgo funcional."
+                "fb": "Eso conviene automatizarlo con linter/formatter."
               },
               {
                 "id": "c",
-                "text": "Aprobar rápido sin leer el diff.",
+                "text": "Cantidad de comentarios extensos añadidos al archivo.",
                 "ok": false,
-                "fb": "Incorrecto. Pierde todo el propósito de la revisión."
+                "fb": "No garantiza que el código sea correcto."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Qué incluye un buen hallazgo de revisión?",
+            "prompt": "2. ¿Qué contiene un hallazgo de revisión útil?",
             "options": [
               {
                 "id": "a",
-                "text": "Ubicación exacta, impacto concreto y cómo comprobar la corrección.",
-                "ok": true,
-                "fb": "Correcto. Permite corregir sin adivinar."
+                "text": "Aprobación rápida para no frenar la fecha de entrega.",
+                "ok": false,
+                "fb": "Deja pasar regresiones prevenibles."
               },
               {
                 "id": "b",
-                "text": "Un insulto o crítica vaga.",
-                "ok": false,
-                "fb": "Incorrecto. Daña al equipo y no ayuda."
+                "text": "Archivo y línea, impacto concreto y prueba verificable.",
+                "ok": true,
+                "fb": "Permite corregir con precisión sin ambigüedad."
               },
               {
                 "id": "c",
-                "text": "Silencio total.",
+                "text": "Una crítica general sin señalar el problema exacto.",
                 "ok": false,
-                "fb": "Incorrecto. Esconde defectos."
+                "fb": "Genera fricción y no orienta la mejora."
               }
             ]
           },
           {
             "id": "q3",
-            "prompt": "3. ¿Cuál es la señal para aprobar un PR?",
+            "prompt": "3. ¿Cuándo corresponde aprobar e integrar un PR?",
             "options": [
               {
                 "id": "a",
-                "text": "Hallazgos críticos resueltos y pruebas pertinentes en verde.",
-                "ok": true,
-                "fb": "Correcto. Hay evidencia objetiva."
+                "text": "Cuando supera las mil líneas de cambios acumulados.",
+                "ok": false,
+                "fb": "Los PR grandes son más propensos a ocultar errores."
               },
               {
                 "id": "b",
-                "text": "El autor tiene prisa.",
+                "text": "Cuando el autor indica verbalmente que funcionó en su PC.",
                 "ok": false,
-                "fb": "Incorrecto. La urgencia no reemplaza verificación."
+                "fb": "Falta evidencia verificable y revisión de diff."
               },
               {
                 "id": "c",
-                "text": "Tiene más de 2.000 líneas.",
-                "ok": false,
-                "fb": "Incorrecto. Los PR grandes son más propensos a errores."
+                "text": "Cuando los hallazgos críticos se resolvieron y hay pruebas verdes.",
+                "ok": true,
+                "fb": "Cierra el ciclo con evidencia objetiva."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "Comentario vago vs. hallazgo accionable",
+        "input": "Vago: 'Esta función se ve rara, cámbiala.'",
+        "output": "Accionable: '[Alta] api.js:42 — no valida res.ok ante 500. Impacto: falso éxito. Prueba: simular HTTP 500 y exigir error visible.'",
+        "note": "Un buen hallazgo señala ubicación, impacto real y cómo comprobar la corrección."
+      },
+      "workedExample": {
+        "title": "Revisar un Pull Request de 30 líneas",
+        "steps": [
+          "Leer el objetivo declarado y confirmar que el diff no incluye cambios fuera de alcance.",
+          "Revisar lógica de bordes: nulos, fechas límite, permisos y códigos 4xx/5xx.",
+          "Confirmar que no haya secretos ni dependencias innecesarias.",
+          "Verificar la evidencia de pruebas ejecutadas en el PR.",
+          "Redactar observaciones priorizadas (Alta/Media/Baja) sin mezclar estilo mecánico."
+        ],
+        "takeaway": "La revisión de código protege exactitud y riesgo, no preferencias personales de formato."
+      },
+      "transfer": {
+        "title": "Pull Request de 1.800 líneas que nadie quiere revisar",
+        "scenario": "Un compañero junta en un solo PR un cambio de CSS, un fix de auth y una migración de MongoDB.",
+        "prompt": "Propón cómo dividirlo y por qué reduce el riesgo de merge.",
+        "solution": "Separar en 3 PRs independientes: (1) fix de auth con su prueba, (2) migración compatible con respaldo previo, (3) ajuste visual. Permite revisar cada riesgo rápido y revertir uno sin tumbar los otros."
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     },
     {
@@ -358,13 +416,13 @@
       "code": "M09 · C3",
       "shortTitle": "C3 · Scrum, backlog y estimación (25 min)",
       "rawTitle": "Scrum práctico: backlog priorizado, sprints, Definition of Done y estimación",
-      "summary": "Planificar iteraciones cortas usando historias pequeñas, estimación relativa y una Definition of Done comprobable (eje oficial de TEL-335).",
-      "durationMinutes": 25,
+      "summary": "Planificar iteraciones cortas usando historias pequeñas, estimación relativa y una Definition of Done comprobable.",
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
         "title": "Un sprint de 2 semanas cierra con 5 historias al «90% listo» y 0 desplegables",
@@ -457,77 +515,106 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. ¿Qué incluye una buena estimación en Scrum?",
+            "prompt": "1. ¿Qué debe abarcar una estimación realista en Scrum?",
             "options": [
               {
                 "id": "a",
-                "text": "Diseño, implementación, pruebas, revisión de código e integración.",
+                "text": "Diseño, código, pruebas, revisión e integración.",
                 "ok": true,
-                "fb": "Correcto. Refleja el costo real de terminar."
+                "fb": "Captura el esfuerzo real para dejar algo entregable."
               },
               {
                 "id": "b",
-                "text": "Solo los minutos de escritura de código.",
+                "text": "Exclusivamente el tiempo de escritura en el editor.",
                 "ok": false,
-                "fb": "Incorrecto. Subestima sistemáticamente el trabajo."
+                "fb": "Suele subestimar la mitad del trabajo total."
               },
               {
                 "id": "c",
-                "text": "Cero margen para imprevistos.",
+                "text": "Cero margen para correcciones o imprevistos.",
                 "ok": false,
-                "fb": "Incorrecto. Provoca atrasos recurrentes."
+                "fb": "Provoca atrasos sistemáticos cada iteración."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Qué significa «Definition of Done» (DoD)?",
+            "prompt": "2. ¿Qué establece la Definition of Done (DoD)?",
             "options": [
               {
                 "id": "a",
-                "text": "La lista compartida de criterios de calidad que toda historia cumple antes de cerrarse.",
-                "ok": true,
-                "fb": "Correcto. Evita trabajo incompleto disfrazado."
+                "text": "La fecha oficial de entrega del semestre académico.",
+                "ok": false,
+                "fb": "La DoD aplica a cada incremento del sprint."
               },
               {
                 "id": "b",
-                "text": "La fecha de término del semestre.",
-                "ok": false,
-                "fb": "Incorrecto. Aplica a cada incremento."
+                "text": "Los criterios compartidos de calidad para cerrar una historia.",
+                "ok": true,
+                "fb": "Asegura consistencia y evita entregas a medias."
               },
               {
                 "id": "c",
-                "text": "El nombre del repositorio.",
+                "text": "El orden alfabético del directorio de módulos.",
                 "ok": false,
-                "fb": "Incorrecto. No está relacionado."
+                "fb": "No tiene relación con la calidad del incremento."
               }
             ]
           },
           {
             "id": "q3",
-            "prompt": "3. ¿Qué objetivo tiene la Retrospectiva?",
+            "prompt": "3. ¿Cuál es el propósito central de la Retrospectiva?",
             "options": [
               {
                 "id": "a",
-                "text": "Inspeccionar cómo trabajó el equipo y acordar una mejora concreta.",
-                "ok": true,
-                "fb": "Correcto. Mejora continua en cada iteración."
+                "text": "Repriorizar el backlog según nuevas ventas comerciales.",
+                "ok": false,
+                "fb": "Eso corresponde al refinamiento o planificación."
               },
               {
                 "id": "b",
-                "text": "Buscar culpables personales.",
+                "text": "Identificar responsables individuales de cada retraso.",
                 "ok": false,
-                "fb": "Incorrecto. Foco en proceso, no en culpas."
+                "fb": "El foco está en mejorar el proceso del equipo."
               },
               {
                 "id": "c",
-                "text": "Agregar requisitos sin prioridad.",
-                "ok": false,
-                "fb": "Incorrecto. Eso corresponde al Backlog."
+                "text": "Evaluar cómo trabajó el equipo y acordar una mejora.",
+                "ok": true,
+                "fb": "Habilita aprendizaje continuo sprint a sprint."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "Sprint sobrecargado vs. sprint realista",
+        "input": "Capacidad: 40 pts. Comprometido: 58 pts (solo estimando código).\nResultado: 5 historias 'al 90%', 0 desplegadas.",
+        "output": "Plan realista: 32 pts (incluyendo pruebas, revisión y buffer 20%).\nResultado: 4 historias 100% terminadas cumpliendo DoD.",
+        "note": "Un incremento pequeño terminado vale más que cinco funciones a medio hacer."
+      },
+      "workedExample": {
+        "title": "Estimar y cerrar una historia con Definition of Done",
+        "steps": [
+          "Dividir la épica ('app reservas') en historias pequeñas entregables en 1–3 días.",
+          "Estimar considerando diseño, implementación, pruebas, revisión e integración.",
+          "Dejar margen (15–20%) para bloqueos imprevistos o soporte.",
+          "Validar la DoD antes de mover una tarjeta a Terminado.",
+          "En la Retrospectiva, elegir una mejora concreta y medible para el próximo sprint."
+        ],
+        "takeaway": "Si 'terminado' no incluye pruebas y revisión, la deuda se acumula en silencio."
+      },
+      "transfer": {
+        "title": "Historia eterna en progreso",
+        "scenario": "La tarjeta 'Login completo' lleva 9 días en 'En progreso' sin moverse y nadie sabe cuánto falta.",
+        "prompt": "Divídela en 3 tareas verticales pequeñas que puedan cerrarse en 1–2 días.",
+        "solution": "1) POST /api/login con hash y 401/200 probado; 2) Cookie segura + middleware de sesión protegida; 3) Formulario web/Android con estados de error y logout revocado."
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     },
     {
@@ -536,12 +623,12 @@
       "shortTitle": "C4 · Delegar a una IA con requisitos y pruebas (25 min)",
       "rawTitle": "Dirección técnica de agentes de IA: prompts acotados, diff y verificación",
       "summary": "Delegar tareas a una IA como un junior rápido: especificar requisitos, restricciones, pruebas esperadas y revisar siempre el diff.",
-      "durationMinutes": 25,
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
         "title": "Una IA generó un endpoint que «se ve bien» pero omitió autorización y pruebas",
@@ -634,77 +721,106 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. ¿Por qué no basta leer la explicación de la IA sin correr pruebas?",
+            "prompt": "1. ¿Por qué ejecutar las pruebas aunque la IA explique muy bien su código?",
             "options": [
               {
                 "id": "a",
-                "text": "Puede sonar convincente y aun así contener bugs, regresiones o fallos de seguridad.",
+                "text": "Una explicación convincente puede ocultar bugs o regresiones.",
                 "ok": true,
-                "fb": "Correcto. La evidencia ejecutable manda."
+                "fb": "La única garantía es la evidencia ejecutable real."
               },
               {
                 "id": "b",
-                "text": "Porque las pruebas son solo para Git.",
+                "text": "Porque el repositorio rechaza commits hechos con texto claro.",
                 "ok": false,
-                "fb": "Incorrecto. Verifican el comportamiento real."
+                "fb": "No existe tal restricción."
               },
               {
                 "id": "c",
-                "text": "Porque la IA no entiende español.",
+                "text": "Porque los linters reemplazan completamente los tests.",
                 "ok": false,
-                "fb": "Incorrecto. El riesgo es la falta de verificación."
+                "fb": "Los linters no verifican lógica ni seguridad de negocio."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Qué debes revisar primero en el diff generado por una IA?",
+            "prompt": "2. ¿Qué debes revisar primero en un diff generado por IA?",
             "options": [
               {
                 "id": "a",
-                "text": "Alcance (no tocó archivos indebidos), seguridad, validación y bordes.",
-                "ok": true,
-                "fb": "Correcto. Igual que revisarías a un desarrollador junior."
+                "text": "Extensión y estilo literario de los comentarios.",
+                "ok": false,
+                "fb": "Los comentarios no prueban corrección."
               },
               {
                 "id": "b",
-                "text": "Solo que haya comentarios largos.",
-                "ok": false,
-                "fb": "Incorrecto. Los comentarios no prueban exactitud."
+                "text": "Alcance, dependencias, validación, seguridad y bordes.",
+                "ok": true,
+                "fb": "Igual criterio que al revisar un PR humano."
               },
               {
                 "id": "c",
-                "text": "Que agregue muchas librerías nuevas.",
+                "text": "Que modifique la mayor cantidad posible de archivos.",
                 "ok": false,
-                "fb": "Incorrecto. Menos dependencias suelen ser mejor."
+                "fb": "Cambios pequeños y acotados son más seguros."
               }
             ]
           },
           {
             "id": "q3",
-            "prompt": "3. ¿Qué aporta una revisión en solo lectura con otro modelo (como Codex)?",
+            "prompt": "3. ¿Qué aporta una revisión de solo lectura con otro agente?",
             "options": [
               {
                 "id": "a",
-                "text": "Un segundo criterio independiente enfocado en detectar defectos antes del merge.",
-                "ok": true,
-                "fb": "Correcto. Reduce puntos ciegos."
+                "text": "Publicar directamente en main sin ejecutar pruebas.",
+                "ok": false,
+                "fb": "Nunca debe omitirse la verificación ni autorización."
               },
               {
                 "id": "b",
-                "text": "Reemplaza toda necesidad de pruebas.",
+                "text": "Sustituir totalmente el criterio del desarrollador.",
                 "ok": false,
-                "fb": "Incorrecto. Complementa las pruebas."
+                "fb": "La decisión final siempre recae en quien dirige."
               },
               {
                 "id": "c",
-                "text": "Publica automáticamente en producción.",
-                "ok": false,
-                "fb": "Incorrecto. Solo entrega hallazgos."
+                "text": "Un contraste independiente que detecta omisiones.",
+                "ok": true,
+                "fb": "Reduce sesgos de confirmación antes de integrar."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "Prompt vago vs. encargo verificable a un agente de IA",
+        "input": "Vago: 'Haz el endpoint para borrar reservas.'\nResultado IA: borra por ID sin comprobar dueño (IDOR).",
+        "output": "Verificable: 'Modifica solo DELETE /api/reservations/:id. Exige 401 sin sesión, 404 si no existe, 403 si no es dueño ni admin. Añade test y muestra diff.'",
+        "note": "Un agente de IA acelera escritura; la responsabilidad de dirección y verificación sigue siendo humana."
+      },
+      "workedExample": {
+        "title": "Dirigir y auditar una contribución generada por IA",
+        "steps": [
+          "Especificar objetivo exacto, archivos permitidos y restricciones (no tocar X).",
+          "Incluir explícitamente casos borde: 401, 403, 404, 409, timeout y accesibilidad.",
+          "Revisar el diff completo buscando cambios no pedidos o dependencias nuevas.",
+          "Ejecutar las pruebas reales localmente sin aceptar solo un 'todo listo'.",
+          "Solicitar revisión en solo lectura con un segundo criterio para detectar puntos ciegos."
+        ],
+        "takeaway": "Delegar bien exige criterios claros antes y verificación ejecutable después."
+      },
+      "transfer": {
+        "title": "La IA sugiere instalar una librería nueva para formatear fechas",
+        "scenario": "Para mostrar '26/12/2026', el agente añadió una dependencia pesada de 70 KB sin pedir permiso.",
+        "prompt": "Redacta la observación de revisión y la alternativa nativa estándar.",
+        "solution": "Observación: cambio fuera de alcance y aumento innecesario de peso/mantenimiento. Alternativa: usar Intl.DateTimeFormat('es-CL') nativo de JavaScript (0 KB extra) y quitar la dependencia."
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     }
   ]

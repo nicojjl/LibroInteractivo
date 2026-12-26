@@ -10,12 +10,12 @@
       "shortTitle": "C1 · Android consumiendo la API REST (25 min)",
       "rawTitle": "Android consumiendo una API REST fuera del hilo principal",
       "summary": "Ejecutar peticiones HTTP en segundo plano, parsear JSON con seguridad y volver al hilo de UI para actualizar las vistas.",
-      "durationMinutes": 25,
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
         "title": "La app muestra NetworkOnMainThreadException o se congela al consultar salas",
@@ -108,77 +108,106 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. ¿Por qué Android prohíbe peticiones de red en el hilo principal?",
+            "prompt": "1. ¿Por qué Android bloquea peticiones de red en el hilo principal?",
             "options": [
               {
                 "id": "a",
-                "text": "Porque bloquearía el dibujo y respuesta táctil, causando congelamiento (ANR).",
+                "text": "Porque bloquearía dibujo y respuesta táctil causando ANR.",
                 "ok": true,
-                "fb": "Correcto. La red siempre se ejecuta en segundo plano."
+                "fb": "Mantener UI fluida exige delegar I/O a segundo plano."
               },
               {
                 "id": "b",
-                "text": "Porque el hilo principal no soporta JSON.",
+                "text": "Porque ese hilo no permite serializar cadenas JSON.",
                 "ok": false,
-                "fb": "Incorrecto. Es una restricción de capacidad de respuesta UI."
+                "fb": "JSON funciona en cualquier hilo; el problema es el bloqueo."
               },
               {
                 "id": "c",
-                "text": "Porque impide usar XML.",
+                "text": "Porque los certificados TLS solo corren en background.",
                 "ok": false,
-                "fb": "Incorrecto. No está relacionado."
+                "fb": "Es una política de capacidad de respuesta de interfaz."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Para qué sirven los timeouts de conexión y lectura?",
+            "prompt": "2. ¿Qué evitan los timeouts de conexión y lectura?",
             "options": [
               {
                 "id": "a",
-                "text": "Evitar que la app espere eternamente si el servidor o la señal se cuelgan.",
-                "ok": true,
-                "fb": "Correcto. Permiten informar el fallo y ofrecer reintento."
+                "text": "Que el usuario necesite permiso INTERNET en el manifiesto.",
+                "ok": false,
+                "fb": "El permiso sigue siendo obligatorio."
               },
               {
                 "id": "b",
-                "text": "Aumentar el brillo de la pantalla.",
-                "ok": false,
-                "fb": "Incorrecto. Solo acotan espera de red."
+                "text": "Esperas indefinidas cuando el servidor o señal se cuelgan.",
+                "ok": true,
+                "fb": "Permiten liberar estado y ofrecer reintento claro."
               },
               {
                 "id": "c",
-                "text": "Omitir TLS.",
+                "text": "Que las respuestas 404 devuelvan texto en HTML.",
                 "ok": false,
-                "fb": "Incorrecto. TLS sigue activo."
+                "fb": "Los timeouts solo acotan duración de espera."
               }
             ]
           },
           {
             "id": "q3",
-            "prompt": "3. ¿Qué debe verificar la app antes de parsear el cuerpo como JSON?",
+            "prompt": "3. ¿Qué revisar antes de invocar el parser JSON en el cliente?",
             "options": [
               {
                 "id": "a",
-                "text": "Que el código HTTP y Content-Type sean los esperados.",
-                "ok": true,
-                "fb": "Correcto. Evita fallos ante respuestas HTML 502/503."
+                "text": "Que el método de la llamada haya sido únicamente POST.",
+                "ok": false,
+                "fb": "GET también devuelve JSON frecuentemente."
               },
               {
                 "id": "b",
-                "text": "Que el tema sea claro.",
+                "text": "Que la Activity tenga habilitado el modo oscuro.",
                 "ok": false,
-                "fb": "Incorrecto. No afecta el parseo."
+                "fb": "El tema visual no afecta la respuesta HTTP."
               },
               {
                 "id": "c",
-                "text": "Que no haya espacio en el disco.",
-                "ok": false,
-                "fb": "Incorrecto. No es el chequeo del response."
+                "text": "Código de estado HTTP y cabecera Content-Type esperada.",
+                "ok": true,
+                "fb": "Previene crashes ante páginas HTML de error 502/503."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "Excepción de red en hilo principal vs. hilo de fondo",
+        "input": "onClick() -> httpClient.execute(req)\nResultado: android.os.NetworkOnMainThreadException",
+        "output": "executor.execute(() -> {\n  // HTTP con connectTimeout=10s, readTimeout=15s\n  runOnUiThread(() -> renderState(result));\n});",
+        "note": "Siempre valida código HTTP y Content-Type antes de parsear el cuerpo como JSON."
+      },
+      "workedExample": {
+        "title": "Ejecutar GET /api/rooms de forma segura en Android",
+        "steps": [
+          "Mostrar indicador loading en el hilo UI antes de salir a red.",
+          "Despachar la llamada HTTPS en un Executor con timeouts de conexión y lectura.",
+          "Verificar si código HTTP es 2xx y Content-Type incluye application/json.",
+          "Mapear JSON a modelos Java usando optString/validación de nulos.",
+          "Volver al hilo UI comprobando !isFinishing() && !isDestroyed() antes de tocar vistas."
+        ],
+        "takeaway": "Si la red corre fuera de UI y tiene timeouts, la app nunca se congela."
+      },
+      "transfer": {
+        "title": "Crash cuando llega una página HTML 502 en vez de JSON",
+        "scenario": "El proxy intermedio responde 502 Bad Gateway con HTML. La app Android intenta new JSONObject(body) y se cierra.",
+        "prompt": "Define las dos comprobaciones previas al parseo y el mensaje al usuario.",
+        "solution": "Comprobar (1) status en 200..299 y (2) cabecera Content-Type con application/json. Si falla, evitar JSONObject y mostrar estado error recuperable: 'El servicio no está disponible ahora. Reintenta en unos segundos.'"
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     },
     {
@@ -187,12 +216,12 @@
       "shortTitle": "C2 · Estados de carga, error y vacío (25 min)",
       "rawTitle": "Diseñar explícitamente estados de carga, éxito, vacío y error",
       "summary": "Evitar pantallas en blanco o spinners eternos modelando los cuatro estados posibles de toda vista conectada.",
-      "durationMinutes": 25,
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
         "title": "Un usuario nuevo ve una pantalla totalmente blanca y cree que la app está rota",
@@ -290,77 +319,106 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. ¿En qué se diferencia el estado «vacío» del estado «error»?",
+            "prompt": "1. ¿Qué diferencia al estado vacío del estado de error?",
             "options": [
               {
                 "id": "a",
-                "text": "En vacío la consulta funcionó y no hay registros; en error no se pudo obtener la información.",
+                "text": "En vacío la consulta funcionó sin filas; en error falló.",
                 "ok": true,
-                "fb": "Correcto. Cada uno necesita mensaje y acción distinta."
+                "fb": "Cada estado merece mensaje y acción propios."
               },
               {
                 "id": "b",
-                "text": "Son idénticos: ambos muestran pantalla blanca.",
+                "text": "Vacío ocurre solo al perder conexión Wi-Fi por varios minutos.",
                 "ok": false,
-                "fb": "Incorrecto. Ninguno debe mostrar pantalla blanca."
+                "fb": "Sin red corresponde a estado de error u offline."
               },
               {
                 "id": "c",
-                "text": "El error solo existe en Android.",
+                "text": "Solo el estado vacío requiere usar un spinner de progreso.",
                 "ok": false,
-                "fb": "Incorrecto. Aplica a web y móvil."
+                "fb": "El spinner aplica al estado de carga (loading)."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Qué mejora la experiencia si ya había reservas cacheadas y cae el Wi-Fi?",
+            "prompt": "2. ¿Qué conviene mostrar si cae la red y existe caché previa?",
             "options": [
               {
                 "id": "a",
-                "text": "Mostrar la lista guardada con un aviso claro de que está sin conexión.",
-                "ok": true,
-                "fb": "Correcto. Permite seguir consultando horarios."
+                "text": "Vaciar el almacenamiento local hasta recuperar señal.",
+                "ok": false,
+                "fb": "Quita información que seguía siendo consultable."
               },
               {
                 "id": "b",
-                "text": "Borrar todo el almacenamiento local.",
-                "ok": false,
-                "fb": "Incorrecto. Quita información útil."
+                "text": "Mantener los datos guardados con aviso claro de desconexión.",
+                "ok": true,
+                "fb": "Aporta utilidad sin ocultar la falta de sincronía."
               },
               {
                 "id": "c",
-                "text": "Cerrar la sesión del usuario.",
+                "text": "Cerrar la sesión y redirigir a la pantalla de login.",
                 "ok": false,
-                "fb": "Incorrecto. No es un fallo de autenticación."
+                "fb": "Un fallo de red no equivale a un error 401."
               }
             ]
           },
           {
             "id": "q3",
-            "prompt": "3. ¿Qué botón no debería faltar en una vista de error de red?",
+            "prompt": "3. ¿Qué acción es indispensable en una vista de error de red?",
             "options": [
               {
                 "id": "a",
-                "text": "Reintentar.",
-                "ok": true,
-                "fb": "Correcto. Da recuperación inmediata al usuario."
+                "text": "Un enlace para borrar los datos locales guardados.",
+                "ok": false,
+                "fb": "Perdería caché útil sin resolver el corte."
               },
               {
                 "id": "b",
-                "text": "Desinstalar app.",
+                "text": "Un mensaje técnico con el stack trace de la excepción.",
                 "ok": false,
-                "fb": "Incorrecto. No resuelve un corte de red."
+                "fb": "Confunde al usuario y expone internos."
               },
               {
                 "id": "c",
-                "text": "Borrar base de datos.",
-                "ok": false,
-                "fb": "Incorrecto. Nunca debe exponerse."
+                "text": "Un control visible de Reintentar accesible por teclado.",
+                "ok": true,
+                "fb": "Permite recuperación inmediata al volver señal."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "Cuatro escenarios distintos confundidos en una pantalla blanca",
+        "input": "1. Petición aún en vuelo (2 s)\n2. Respuesta 200 con []\n3. Timeout de red\n4. Caché previa de ayer sin Wi-Fi",
+        "output": "1 → Loading con texto accesible\n2 → Empty guiado ('Crear reserva')\n3 → Error claro + Reintentar\n4 → Caché + banner 'Sin conexión'",
+        "note": "Una pantalla blanca obliga al usuario a adivinar si algo falló."
+      },
+      "workedExample": {
+        "title": "Modelar la máquina de estados de Mis Reservas",
+        "steps": [
+          "Al abrir, pasar a LOADING; si existe caché local, mostrarla inmediatamente.",
+          "Si la respuesta es 200 con registros, pasar a CONTENT y actualizar caché.",
+          "Si la respuesta es 200 con [], pasar a EMPTY con botón hacia el catálogo.",
+          "Si falla la red y no hay caché, mostrar ERROR con explicación y botón Reintentar.",
+          "Si falla la red pero existe caché, conservar datos con aviso 'Solo lectura · Sin conexión'."
+        ],
+        "takeaway": "Diseñar los 4 estados evita la mitad de los tickets de soporte de una app móvil."
+      },
+      "transfer": {
+        "title": "Aviso de 'Sin conexión' demasiado intrusivo",
+        "scenario": "El usuario pierde señal 3 segundos y la app borra todas las reservas en pantalla reemplazándolas por un modal bloqueante.",
+        "prompt": "Rediseña la transición de estado para mantener utilidad sin engañar sobre frescura.",
+        "solution": "No descartar la caché válida: mantener visibles las reservas guardadas, deshabilitar solo acciones que requieren servidor (o encolarlas como pendientes) y mostrar un banner discreto 'Sin conexión · datos de hace 3 min'."
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     },
     {
@@ -369,12 +427,12 @@
       "shortTitle": "C3 · Persistencia local y sincronización (25 min)",
       "rawTitle": "Persistencia local (Room/SQLite, localStorage) y cola de sincronización",
       "summary": "Guardar lecturas para consulta offline, encolar acciones pendientes y marcar claramente qué está sincronizado y qué está pendiente.",
-      "durationMinutes": 25,
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
         "title": "Un técnico en subterráneo pierde los cambios al volver a tener señal",
@@ -467,77 +525,106 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. ¿Por qué no debes mostrar «Reserva confirmada» mientras solo está en cola local?",
+            "prompt": "1. ¿Por qué no mostrar 'Confirmada' si solo está en outbox local?",
             "options": [
               {
                 "id": "a",
-                "text": "Porque otro usuario podría haber tomado ese bloque antes de que llegue al servidor.",
+                "text": "Porque otro cliente podría ocupar el cupo antes de sincronizar.",
                 "ok": true,
-                "fb": "Correcto. Debe mostrarse «Pendiente de confirmación»."
+                "fb": "Solo el servidor autoriza la confirmación definitiva."
               },
               {
                 "id": "b",
-                "text": "Porque SQLite no guarda texto.",
+                "text": "Porque SQLite no admite almacenar cadenas UTF-8.",
                 "ok": false,
-                "fb": "Incorrecto. Es un problema de verdad de estado."
+                "fb": "SQLite almacena texto sin inconvenientes."
               },
               {
                 "id": "c",
-                "text": "Porque impide usar SVG.",
+                "text": "Porque impide dibujar íconos vectoriales SVG.",
                 "ok": false,
-                "fb": "Incorrecto. No está relacionado."
+                "fb": "No existe relación técnica entre ambos."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Qué ocurre si borras una tarea de la cola outbox antes de recibir 2xx?",
+            "prompt": "2. ¿Qué pasa si eliminas el ítem local antes de recibir 2xx?",
             "options": [
               {
                 "id": "a",
-                "text": "Se pierde el cambio si la petición falla en camino.",
-                "ok": true,
-                "fb": "Correcto. Elimina o marca enviada solo tras confirmación."
+                "text": "Se duplica automáticamente en la base MongoDB.",
+                "ok": false,
+                "fb": "El riesgo principal aquí es la pérdida, no duplicado."
               },
               {
                 "id": "b",
-                "text": "Se duplica en MongoDB.",
-                "ok": false,
-                "fb": "Incorrecto. El riesgo ahí es la pérdida silenciosa."
+                "text": "Si la red falla en camino, el cambio se pierde en silencio.",
+                "ok": true,
+                "fb": "Mantén el ítem pendiente hasta confirmación real."
               },
               {
                 "id": "c",
-                "text": "Mejora el TLS.",
+                "text": "Acelera la validación de certificados TLS.",
                 "ok": false,
-                "fb": "Incorrecto. No está relacionado."
+                "fb": "No afecta el protocolo de seguridad."
               }
             ]
           },
           {
             "id": "q3",
-            "prompt": "3. ¿Qué dato no debe guardarse en caché local sin protección?",
+            "prompt": "3. ¿Qué dato conviene excluir de la caché local no cifrada?",
             "options": [
               {
                 "id": "a",
-                "text": "Contraseñas en texto plano.",
-                "ok": true,
-                "fb": "Correcto. Solo guarda tokens adecuados y datos mínimos."
+                "text": "El horario público de atención de las salas.",
+                "ok": false,
+                "fb": "Los datos públicos sí son seguros de cachear."
               },
               {
                 "id": "b",
-                "text": "El catálogo público de horarios.",
+                "text": "La preferencia de tema y tamaño de lectura.",
                 "ok": false,
-                "fb": "Incorrecto. Los horarios públicos sí pueden cachearse."
+                "fb": "No contiene información sensible."
               },
               {
                 "id": "c",
-                "text": "La preferencia de tema oscuro.",
-                "ok": false,
-                "fb": "Incorrecto. Es inocua."
+                "text": "Contraseñas o credenciales maestras en texto plano.",
+                "ok": true,
+                "fb": "Aumenta el impacto ante robo o acceso al dispositivo."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "Esquema mínimo de cola local (outbox)",
+        "input": "{ localId: 'tmp-7', clientRequestId: 'uuid-9a2f', payload: {...}, syncStatus: 'PENDING_SYNC', attempts: 1 }",
+        "output": "Al recuperar red: POST con Idempotency-Key: uuid-9a2f.\nSolo al recibir 2xx: cambia a SYNCED y guarda serverId.",
+        "note": "Nunca muestres 'Confirmado' mientras el registro viva solo en el dispositivo."
+      },
+      "workedExample": {
+        "title": "Sincronizar acciones creadas sin señal",
+        "steps": [
+          "Persistir el registro en SQLite/Room o IndexedDB con estado PENDING_SYNC.",
+          "Mostrar una insignia textual clara: 'Pendiente de confirmación'.",
+          "Cuando vuelve la red, enviar elementos en orden con backoff acotado.",
+          "Incluir clientRequestId como Idempotency-Key en cada reintento.",
+          "Marcar SYNCED o eliminar de outbox únicamente tras recibir respuesta 2xx."
+        ],
+        "takeaway": "La honestidad de estado ('pendiente' vs 'confirmado') evita reclamos por reservas no recibidas."
+      },
+      "transfer": {
+        "title": "Pérdida silenciosa de registros en zona rural",
+        "scenario": "Una app de inspecciones borra cada formulario de la cola outbox apenas inicia el POST para 'no duplicarlo'. Dos veces falla la red a mitad de envío y se pierden informes.",
+        "prompt": "Corrige la política de borrado y explica cómo evitar duplicados a la vez.",
+        "solution": "Eliminar de outbox solo al recibir 2xx del servidor (at-least-once delivery). Para evitar duplicados al reintentar, enviar siempre la misma Idempotency-Key persistida en la fila del outbox."
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     },
     {
@@ -546,12 +633,12 @@
       "shortTitle": "C4 · Conflictos, reintentos y operaciones duplicadas (25 min)",
       "rawTitle": "Conflictos, reintentos seguros e idempotencia (caso reserva lenta)",
       "summary": "Seguir una reserva cuyo servidor responde tarde, detectar dónde se duplica y combinar control de UI, Idempotency-Key e índice único.",
-      "durationMinutes": 25,
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
         "title": "Una reserva tarda en responder, el usuario reintenta y se crean dos reservas",
@@ -644,77 +731,106 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. Si el cliente sufre un timeout esperando respuesta de un POST, ¿qué sabe realmente?",
+            "prompt": "1. ¿Qué sabe con certeza el cliente tras vencer un timeout POST?",
             "options": [
               {
                 "id": "a",
-                "text": "Desconoce si el servidor ya procesó la reserva o no.",
+                "text": "Que el resultado es desconocido hasta verificar o reintentar.",
                 "ok": true,
-                "fb": "Correcto. Un timeout no garantiza que la escritura haya fallado."
+                "fb": "Un timeout no descarta que el servidor haya persistido."
               },
               {
                 "id": "b",
-                "text": "Que la reserva nunca se guardó.",
+                "text": "Que el servidor rechazó y revirtió toda escritura.",
                 "ok": false,
-                "fb": "Incorrecto. La petición pudo completarse y perderse la respuesta."
+                "fb": "La escritura pudo completarse antes de perderse la respuesta."
               },
               {
                 "id": "c",
-                "text": "Que la sala fue eliminada.",
+                "text": "Que la base de datos perdió el índice compuesto.",
                 "ok": false,
-                "fb": "Incorrecto. No hay evidencia de eso."
+                "fb": "No existe evidencia sobre el estado interno de índices."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Qué ocurre si el cliente genera una Idempotency-Key distinta en cada reintento?",
+            "prompt": "2. ¿Qué ocurre al generar otra Idempotency-Key en el reintento?",
             "options": [
               {
                 "id": "a",
-                "text": "Pierde la protección: el servidor las trata como reservas nuevas distintas.",
-                "ok": true,
-                "fb": "Correcto. La clave debe ligarse a la intención, no al intento."
+                "text": "Mejora la velocidad de búsqueda en el índice único.",
+                "ok": false,
+                "fb": "No acelera; anula la deduplicación."
               },
               {
                 "id": "b",
-                "text": "Acelera la base de datos.",
-                "ok": false,
-                "fb": "Incorrecto. Aumenta riesgo de duplicados."
+                "text": "El servidor la interpreta como una intención nueva distinta.",
+                "ok": true,
+                "fb": "La clave debe mantenerse fija por intención de reserva."
               },
               {
                 "id": "c",
-                "text": "Cifra el cuerpo JSON.",
+                "text": "Fuerza una renovación del certificado TLS.",
                 "ok": false,
-                "fb": "Incorrecto. No es su función."
+                "fb": "No guarda relación con TLS."
               }
             ]
           },
           {
             "id": "q3",
-            "prompt": "3. ¿Cuál prueba demuestra que la protección contra duplicados funciona de verdad?",
+            "prompt": "3. ¿Qué prueba comprueba realmente la protección contra duplicados?",
             "options": [
               {
                 "id": "a",
-                "text": "Enviar dos POST idénticos (con la misma clave) tras simular timeout y comprobar que existe exactamente 1 reserva.",
-                "ok": true,
-                "fb": "Correcto. Prueba directa de idempotencia extremo-a-extremo."
+                "text": "Verificar visualmente que el botón quede gris al pasar mouse.",
+                "ok": false,
+                "fb": "No verifica el comportamiento concurrente del servidor."
               },
               {
                 "id": "b",
-                "text": "Revisar que el botón sea azul.",
+                "text": "Lanzar dos GET seguidos al endpoint de disponibilidad.",
                 "ok": false,
-                "fb": "Incorrecto. No prueba concurrencia ni idempotencia."
+                "fb": "GET no ejercita el camino crítico de escritura."
               },
               {
                 "id": "c",
-                "text": "Hacer solo un GET /api/rooms.",
-                "ok": false,
-                "fb": "Incorrecto. GET no ejercita el camino de escritura."
+                "text": "Enviar dos POST con igual clave y confirmar 1 sola reserva.",
+                "ok": true,
+                "fb": "Valida de forma directa la invariante extremo-a-extremo."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "Traza temporal de reserva duplicada por respuesta lenta",
+        "input": "t=0s: Cliente envía POST #1 (timeout 10 s).\nt=4s: Servidor guarda reserva #1 en DB.\nt=10s: Cliente corta espera (no vio el 201).\nt=12s: Usuario pulsa Reintentar → POST #2.",
+        "output": "Sin Idempotency-Key: se crean reserva #1 y reserva #2.\nCon Idempotency-Key fija ('9a2f...'): POST #2 devuelve reserva #1 (1 solo registro).",
+        "note": "Un timeout significa 'resultado desconocido', nunca 'operación no ejecutada'."
+      },
+      "workedExample": {
+        "title": "Coordinar UI, API y MongoDB contra duplicados",
+        "steps": [
+          "UI: generar una Idempotency-Key UUID por intención y deshabilitar botón mientras vuela.",
+          "UI: si hay timeout y el usuario reintenta esa intención, reutilizar la MISMA clave.",
+          "API: guardar de forma atómica { key, response } junto con la reserva.",
+          "DB: mantener índice único en idempotencyKey y en (roomId, startAt) para CONFIRMED.",
+          "Prueba: simular timeout + segundo POST con igual clave → exactamente 1 reserva creada."
+        ],
+        "takeaway": "La interfaz reduce intentos accidentales; solo la API + DB garantizan idempotencia real."
+      },
+      "transfer": {
+        "title": "Pago duplicado en máquina de autoservicio",
+        "scenario": "El cliente apoya la tarjeta, la pantalla dice 'Sin respuesta', vuelve a intentar y se cobran dos pasajes.",
+        "prompt": "Define una medida en UI, una en API y la prueba que exigirías antes de aceptar la corrección.",
+        "solution": "UI: bloquear re-envío y conservar el mismo transactionKey en el reintento. API: deduplicar por transactionKey devolviendo el estado original (y exponer GET de consulta). Prueba: ejecutar dos POST idénticos concurrentes y verificar exactamente 1 cargo en DB."
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     }
   ]

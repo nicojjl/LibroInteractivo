@@ -10,12 +10,12 @@
       "shortTitle": "C1 · Dominios y DNS (25 min)",
       "rawTitle": "Dominios, jerarquía DNS y resolución de nombres",
       "summary": "Entender cómo un nombre legible como biblio.faronorte.example se traduce a una IP y por qué importa el TTL.",
-      "durationMinutes": 25,
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
         "title": "El sitio dejó de abrir para la mitad de los estudiantes tras cambiar de servidor",
@@ -113,77 +113,106 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. ¿Por qué unos usuarios ven el servidor antiguo tras una migración?",
+            "prompt": "1. ¿Por qué coexisten usuarios en dos IP tras migrar un dominio?",
             "options": [
               {
                 "id": "a",
-                "text": "Porque sus cachés DNS aún conservan la IP previa mientras no venza el TTL.",
+                "text": "Las cachés DNS retienen el registro previo hasta vencer su TTL.",
                 "ok": true,
-                "fb": "Correcto. Reducir el TTL antes de migrar acelera la propagación."
+                "fb": "Cada resolver y cliente expira su copia en momentos distintos."
               },
               {
                 "id": "b",
-                "text": "Porque CSS guarda la IP.",
+                "text": "El navegador alterna al azar entre la IP antigua y la nueva.",
                 "ok": false,
-                "fb": "Incorrecto. Es un comportamiento normal de caché DNS."
+                "fb": "Solo consulta según caché vigente o múltiples registros A."
               },
               {
                 "id": "c",
-                "text": "Porque JSON no admite cambios de dominio.",
+                "text": "El certificado TLS obliga a usar la IP anterior un día entero.",
                 "ok": false,
-                "fb": "Incorrecto. No tiene relación con JSON."
+                "fb": "TLS valida el nombre de dominio, no el TTL DNS."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Qué significa NXDOMAIN?",
+            "prompt": "2. ¿Qué indica una respuesta NXDOMAIN del resolver?",
             "options": [
               {
                 "id": "a",
-                "text": "El dominio solicitado no existe en el DNS.",
-                "ok": true,
-                "fb": "Correcto. Es un error de resolución previo a TCP y HTTP."
+                "text": "El servidor HTTP recibió la ruta pero respondió no encontrada.",
+                "ok": false,
+                "fb": "Eso sería un código HTTP 404, no un error de DNS."
               },
               {
                 "id": "b",
-                "text": "El servidor web devolvió HTML vacío.",
-                "ok": false,
-                "fb": "Incorrecto. Nunca se llegó al servidor HTTP."
+                "text": "El dominio consultado no existe en la zona DNS autoritativa.",
+                "ok": true,
+                "fb": "Ocurre en la fase de resolución, antes de abrir conexión TCP."
               },
               {
                 "id": "c",
-                "text": "La contraseña del usuario es inválida.",
+                "text": "El puerto 443 está bloqueado por un cortafuegos perimetral.",
                 "ok": false,
-                "fb": "Incorrecto. Es un código DNS, no de autenticación."
+                "fb": "Un bloqueo de puerto produce timeout o connection refused."
               }
             ]
           },
           {
             "id": "q3",
-            "prompt": "3. ¿Qué registro convierte un nombre en una dirección IPv4?",
+            "prompt": "3. ¿Qué registro mapea un nombre directamente a una IPv4?",
             "options": [
               {
                 "id": "a",
-                "text": "Registro A.",
-                "ok": true,
-                "fb": "Correcto. A = IPv4, AAAA = IPv6."
+                "text": "Registro CNAME.",
+                "ok": false,
+                "fb": "CNAME define un alias hacia otro nombre de dominio."
               },
               {
                 "id": "b",
-                "text": "Registro MX.",
+                "text": "Registro AAAA.",
                 "ok": false,
-                "fb": "Incorrecto. MX dirige correo electrónico."
+                "fb": "AAAA resuelve hacia una dirección IPv6 de 128 bits."
               },
               {
                 "id": "c",
-                "text": "Registro TXT.",
-                "ok": false,
-                "fb": "Incorrecto. TXT almacena texto de verificación o políticas."
+                "text": "Registro A.",
+                "ok": true,
+                "fb": "A asocia un nombre de dominio a una dirección IPv4."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "Salida simulada de consulta DNS (TTL y migración)",
+        "input": "$ dig +noall +answer biblio.faronorte.example A\nAntes de migrar: TTL 86400 s (24 h)",
+        "output": "biblio.faronorte.example. 300 IN A 203.0.113.42\nTras bajar TTL a 300 s (5 min), el cambio a 203.0.113.88 propaga rápido.",
+        "note": "IP reservada RFC 5737 y dominio RFC 2606 usados solo para fines didácticos."
+      },
+      "workedExample": {
+        "title": "Planificar una migración de servidor sin caída visible",
+        "steps": [
+          "48 horas antes: bajar el TTL del registro A de 86400 s a 300 s.",
+          "Desplegar la nueva versión y certificado TLS válido en 203.0.113.88.",
+          "Cambiar el registro A en el servidor autoritativo a 203.0.113.88.",
+          "Monitorear logs en ambos servidores durante la ventana de expiración de cachés.",
+          "Cuando el tráfico al nodo antiguo llegue a cero, apagarlo y restaurar un TTL mayor."
+        ],
+        "takeaway": "La propagación DNS no es instantánea: está acotada por el TTL previo almacenado en cada caché."
+      },
+      "transfer": {
+        "title": "Subdominio de pruebas inaccesible",
+        "scenario": "El equipo creó api-stg.mirador.example pero al hacer curl reciben Could not resolve host (NXDOMAIN).",
+        "prompt": "Indica qué 3 capas descartas de inmediato y qué dos comprobaciones DNS ejecutarías.",
+        "solution": "Descartas TCP, TLS y lógica HTTP porque nunca hubo IP destino. Comprobaciones: (1) verificar ortografía exacta del subdominio y zona DNS autoritativa; (2) confirmar que exista registro A/AAAA/CNAME publicado y esperar expiración de caché negativa."
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     },
     {
@@ -192,12 +221,12 @@
       "shortTitle": "C2 · HTTP, métodos y estados (25 min)",
       "rawTitle": "HTTP, semántica de métodos y códigos de estado",
       "summary": "Elegir correctamente GET, POST, PUT, PATCH y DELETE e interpretar familias 2xx, 3xx, 4xx y 5xx en APIs y navegadores.",
-      "durationMinutes": 25,
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
         "title": "Una API responde 200 OK incluso cuando falla la validación",
@@ -306,77 +335,106 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. ¿Qué código HTTP corresponde a una reserva rechazada porque el bloque ya está ocupado?",
+            "prompt": "1. ¿Qué estado HTTP corresponde cuando el bloque ya está tomado?",
             "options": [
               {
                 "id": "a",
-                "text": "200 OK con mensaje de error.",
-                "ok": false,
-                "fb": "Incorrecto. Engaña a clientes y monitores."
+                "text": "409 Conflict.",
+                "ok": true,
+                "fb": "Señala conflicto con el estado actual del recurso."
               },
               {
                 "id": "b",
-                "text": "409 Conflict.",
-                "ok": true,
-                "fb": "Correcto. Indica conflicto con el estado actual del recurso."
+                "text": "404 Not Found.",
+                "ok": false,
+                "fb": "404 indica que la ruta o recurso consultado no existe."
               },
               {
                 "id": "c",
-                "text": "500 Internal Server Error.",
+                "text": "502 Bad Gateway.",
                 "ok": false,
-                "fb": "Incorrecto. No es una caída inesperada del servidor."
+                "fb": "502 reporta fallo de un servidor intermedio o proxy."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Cuál método no debería producir cambios en el servidor?",
+            "prompt": "2. ¿Cuál método HTTP es seguro y no debe mutar estado?",
             "options": [
               {
                 "id": "a",
-                "text": "GET.",
-                "ok": true,
-                "fb": "Correcto. GET es seguro: solo consulta datos."
+                "text": "PATCH.",
+                "ok": false,
+                "fb": "PATCH aplica modificaciones parciales sobre un recurso."
               },
               {
                 "id": "b",
-                "text": "POST.",
-                "ok": false,
-                "fb": "Incorrecto. POST suele crear o disparar acciones."
+                "text": "GET.",
+                "ok": true,
+                "fb": "GET solo recupera representaciones sin efectos secundarios."
               },
               {
                 "id": "c",
-                "text": "DELETE.",
+                "text": "POST.",
                 "ok": false,
-                "fb": "Incorrecto. DELETE elimina recursos."
+                "fb": "POST suele crear recursos o desencadenar acciones."
               }
             ]
           },
           {
             "id": "q3",
-            "prompt": "3. ¿Qué indica la familia de estados 5xx?",
+            "prompt": "3. ¿Qué indica un código de la familia 5xx?",
             "options": [
               {
                 "id": "a",
-                "text": "Un fallo en el servidor o servicio intermedio.",
-                "ok": true,
-                "fb": "Correcto. Ej.: 500, 502 Bad Gateway, 503 Service Unavailable."
+                "text": "El recurso cambió permanentemente de dirección pública.",
+                "ok": false,
+                "fb": "Las redirecciones pertenecen a la familia 3xx."
               },
               {
                 "id": "b",
-                "text": "Una redirección de ruta.",
+                "text": "Los datos enviados por el cliente incumplen el esquema.",
                 "ok": false,
-                "fb": "Incorrecto. Las redirecciones son 3xx."
+                "fb": "Errores del cliente se reportan con 4xx (400/422)."
               },
               {
                 "id": "c",
-                "text": "Que la solicitud fue aceptada correctamente.",
-                "ok": false,
-                "fb": "Incorrecto. El éxito es 2xx."
+                "text": "El fallo ocurrió en el servidor o servicio aguas arriba.",
+                "ok": true,
+                "fb": "Ejemplos: 500 error interno, 502 gateway, 503 no disponible."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "Petición y respuesta HTTP defectuosa vs. corregida",
+        "input": "POST /api/reservations HTTP/1.1\nContent-Type: application/json\n{\"roomId\":\"B2\",\"startAt\":\"2026-12-28T15:00:00Z\"}",
+        "output": "Defecto: HTTP/1.1 200 OK {\"error\":\"ocupado\"}\nCorrecto: HTTP/1.1 409 Conflict\n{\"code\":\"SLOT_TAKEN\",\"message\":\"Bloque no disponible\"}",
+        "note": "Los clientes y sistemas de monitoreo confían en el código HTTP para distinguir éxito de fallo."
+      },
+      "workedExample": {
+        "title": "Elegir método y código de estado para cada operación",
+        "steps": [
+          "Listar horarios disponibles: GET /api/slots → 200 OK (seguro e idempotente).",
+          "Crear reserva válida: POST /api/reservations → 201 Created con cabecera Location.",
+          "Crear reserva con payload inválido: POST → 400 o 422 con detalle de campos.",
+          "Crear reserva sobre bloque ocupado: POST → 409 Conflict.",
+          "Cancelar reserva propia: DELETE /api/reservations/:id → 204 No Content o 200 OK."
+        ],
+        "takeaway": "Si una respuesta de error viaja como 200 OK, rompes tanto la lógica del cliente como las alertas de servidor."
+      },
+      "transfer": {
+        "title": "Enlace GET que borra datos",
+        "scenario": "Un panel administrativo incluye <a href='/api/users/delete?id=42'>Eliminar</a>. Un buscador o precarga del navegador borra cuentas al visitar el enlace.",
+        "prompt": "Explica por qué GET no debe ejecutar borrados y cómo rediseñar la operación.",
+        "solution": "GET es un método seguro: clientes, crawlers y prefetchers pueden llamarlo sin intención destructiva. Debe reemplazarse por un formulario/botón que envíe DELETE /api/users/42 con autenticación, autorización y protección CSRF."
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     },
     {
@@ -385,12 +443,12 @@
       "shortTitle": "C3 · HTTPS, cookies y sesiones (25 min)",
       "rawTitle": "HTTPS, cookies, sesiones y protección básica del estado",
       "summary": "Comprender qué protege TLS y cómo funcionan las cookies HttpOnly, Secure y SameSite para mantener sesiones.",
-      "durationMinutes": 25,
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
         "title": "Un script de prueba lee la cookie de sesión con document.cookie",
@@ -483,77 +541,106 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. ¿Qué evita el atributo HttpOnly en una cookie?",
+            "prompt": "1. ¿Qué riesgo mitiga el atributo HttpOnly en una cookie?",
             "options": [
               {
                 "id": "a",
-                "text": "Que scripts del navegador la lean mediante document.cookie.",
+                "text": "Lectura directa de la cookie desde scripts del navegador.",
                 "ok": true,
-                "fb": "Correcto. Reduce el impacto directo de un XSS."
+                "fb": "Impide acceso vía document.cookie y reduce impacto de XSS."
               },
               {
                 "id": "b",
-                "text": "Que el navegador la envíe al servidor.",
+                "text": "Envío de la cookie desde sitios externos vía formularios.",
                 "ok": false,
-                "fb": "Incorrecto. El navegador sigue enviándola en HTTP/HTTPS."
+                "fb": "Esa exposición la reduce el atributo SameSite."
               },
               {
                 "id": "c",
-                "text": "Que la cookie tenga fecha de expiración.",
+                "text": "Transmisión accidental por HTTP sin cifrado TLS.",
                 "ok": false,
-                "fb": "Incorrecto. Eso lo controlan Max-Age o Expires."
+                "fb": "Eso lo bloquea específicamente el atributo Secure."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Qué protege HTTPS/TLS en el transporte?",
+            "prompt": "2. ¿Qué propiedades garantiza TLS en una conexión HTTPS?",
             "options": [
               {
                 "id": "a",
-                "text": "Confidencialidad, integridad y autenticidad del servidor.",
-                "ok": true,
-                "fb": "Correcto. Evita que terceros lean o alteren el tráfico en la red."
+                "text": "Validación de esquema JSON y ausencia de errores 4xx.",
+                "ok": false,
+                "fb": "TLS protege el transporte; la API valida datos y rutas."
               },
               {
                 "id": "b",
-                "text": "Que no existan errores 404.",
-                "ok": false,
-                "fb": "Incorrecto. TLS no valida rutas de aplicación."
+                "text": "Confidencialidad, integridad y autenticidad del servidor.",
+                "ok": true,
+                "fb": "Impide lectura y alteración de mensajes en la red."
               },
               {
                 "id": "c",
-                "text": "Que una contraseña débil sea segura.",
+                "text": "Almacenamiento seguro de contraseñas dentro de MongoDB.",
                 "ok": false,
-                "fb": "Incorrecto. Siguen siendo necesarias contraseñas fuertes y hashing."
+                "fb": "En reposo se requiere hashing lento con salt (Argon2/bcrypt)."
               }
             ]
           },
           {
             "id": "q3",
-            "prompt": "3. ¿Qué falta si cerrar sesión solo borra una variable en el cliente?",
+            "prompt": "3. ¿Qué falta cuando cerrar sesión solo borra estado en UI?",
             "options": [
               {
                 "id": "a",
-                "text": "Invalidar el token o registro de sesión en el servidor.",
-                "ok": true,
-                "fb": "Correcto. De otro modo la sesión capturada seguiría válida."
+                "text": "Comprimir la hoja de estilos antes de redirigir.",
+                "ok": false,
+                "fb": "La compresión no interviene en la validez de sesión."
               },
               {
                 "id": "b",
-                "text": "Cambiar el color del botón salir.",
+                "text": "Cambiar el registro A del subdominio de autenticación.",
                 "ok": false,
-                "fb": "Incorrecto. Es un control de estado en servidor."
+                "fb": "DNS no gestiona sesiones de usuario."
               },
               {
                 "id": "c",
-                "text": "Reiniciar el DNS del usuario.",
-                "ok": false,
-                "fb": "Incorrecto. DNS no almacena sesiones."
+                "text": "Invalidar el identificador de sesión en el servidor.",
+                "ok": true,
+                "fb": "Sin revocación en backend, un token capturado sigue vigente."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "Inspección de cabecera Set-Cookie",
+        "input": "Respuesta antigua:\nSet-Cookie: sid=abc123; Path=/",
+        "output": "Respuesta endurecida:\nSet-Cookie: sid=9f2c...opaco; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=3600",
+        "note": "Sin HttpOnly un script malicioso lee la sesión; sin Secure puede viajar en texto claro."
+      },
+      "workedExample": {
+        "title": "Revisar una sesión de punta a punta",
+        "steps": [
+          "Comprobar que el login viaja por HTTPS mediante POST (nunca parámetros en URL).",
+          "Verificar que el servidor genera un identificador aleatorio opaco, no el ID numérico del usuario.",
+          "Confirmar los atributos HttpOnly, Secure y SameSite=Lax/Strict en Set-Cookie.",
+          "Al cerrar sesión, borrar el registro de sesión en servidor y expirar la cookie.",
+          "Comprobar en DevTools que document.cookie no muestra el valor de sid."
+        ],
+        "takeaway": "La seguridad de sesión combina transporte cifrado (TLS), atributos de cookie y expiración real en servidor."
+      },
+      "transfer": {
+        "title": "Recordar sesión en computador compartido",
+        "scenario": "En un laboratorio público, un estudiante pulsa 'Salir' y cierra la pestaña. Otro usuario pega la cookie previa y sigue viendo las reservas.",
+        "prompt": "Explica qué falló en el logout y qué dos acciones lo corrigen.",
+        "solution": "El logout solo limpió estado local sin revocar el identificador en el servidor. Debe: (1) invalidar/eliminar la sesión en el backend al recibir POST /api/logout, y (2) devolver Set-Cookie con Max-Age=0 para limpiar el navegador."
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     },
     {
@@ -562,12 +649,12 @@
       "shortTitle": "C4 · Navegador, caché y recorrido completo (25 min)",
       "rawTitle": "Navegador, caché y el recorrido completo de una petición web",
       "summary": "Integrar URL, DNS, TCP, TLS, petición HTTP, caché, respuesta y renderizado en un diagnóstico real de punta a punta.",
-      "durationMinutes": 25,
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
         "title": "Camila recibe fallas distintas al abrir el catálogo desde campus",
@@ -682,77 +769,106 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. ¿Qué parte de la URL nunca viaja al servidor?",
+            "prompt": "1. ¿Qué segmento de la URL permanece siempre en el cliente?",
             "options": [
               {
                 "id": "a",
-                "text": "?q=redes&page=2",
-                "ok": false,
-                "fb": "Incorrecto. La query sí se envía en la línea de petición."
+                "text": "El fragmento de ancla #resultados.",
+                "ok": true,
+                "fb": "El navegador lo usa al final para ubicar el id local."
               },
               {
                 "id": "b",
-                "text": "#resultados",
-                "ok": true,
-                "fb": "Correcto. El fragmento se procesa localmente en el navegador."
+                "text": "La cadena de consulta ?q=redes&page=2.",
+                "ok": false,
+                "fb": "La query se transmite al servidor para filtrar o paginar."
               },
               {
                 "id": "c",
-                "text": "/catalogo",
+                "text": "La ruta de recurso /catalogo.",
                 "ok": false,
-                "fb": "Incorrecto. La ruta indica qué recurso se pide."
+                "fb": "La ruta viaja en la línea de petición HTTP."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Qué permite responder 304 Not Modified con ETag?",
+            "prompt": "2. ¿Qué consigue responder 304 Not Modified con ETag?",
             "options": [
               {
                 "id": "a",
-                "text": "Reutilizar la copia en caché del cliente sin reenviar todo el cuerpo.",
-                "ok": true,
-                "fb": "Correcto. Ahorra ancho de banda y acelera la carga."
+                "text": "Evitar la negociación de certificado TLS en visitas futuras.",
+                "ok": false,
+                "fb": "El cifrado TLS sigue protegiendo la validación HTTP."
               },
               {
                 "id": "b",
-                "text": "Omitir la validación TLS.",
-                "ok": false,
-                "fb": "Incorrecto. El tráfico sigue viajando cifrado."
+                "text": "Reutilizar la respuesta en caché sin retransmitir el cuerpo.",
+                "ok": true,
+                "fb": "Valida frescura y reduce ancho de banda."
               },
               {
                 "id": "c",
-                "text": "Evitar el DNS en el primer acceso.",
+                "text": "Sustituir la resolución DNS del subdominio en primer acceso.",
                 "ok": false,
-                "fb": "Incorrecto. 304 es un mecanismo de caché HTTP."
+                "fb": "304 opera en la capa HTTP, no en DNS."
               }
             ]
           },
           {
             "id": "q3",
-            "prompt": "3. Si llega un 404 Not Found desde 203.0.113.42, ¿qué sí funcionó?",
+            "prompt": "3. ¿Qué prueba haber recibido HTTP 404 desde 203.0.113.42?",
             "options": [
               {
                 "id": "a",
-                "text": "DNS, TCP, TLS, envío de petición y servidor HTTP.",
-                "ok": true,
-                "fb": "Correcto. Un 404 demuestra que el canal funcionó; la ruta es la ausente."
+                "text": "El servidor HTTP está apagado o inaccesible desde la red.",
+                "ok": false,
+                "fb": "Un servidor caído produce timeout o connection refused."
               },
               {
                 "id": "b",
-                "text": "Solo el CSS local.",
+                "text": "Falló el certificado TLS antes de transmitir la cabecera.",
                 "ok": false,
-                "fb": "Incorrecto. La respuesta vino del servidor remoto."
+                "fb": "Un error TLS impide recibir una respuesta HTTP 404."
               },
               {
                 "id": "c",
-                "text": "Nada: el servidor está apagado.",
-                "ok": false,
-                "fb": "Incorrecto. Si estuviera apagado no habría código 404."
+                "text": "DNS, TCP, TLS y el servidor respondieron, pero falta la ruta.",
+                "ok": true,
+                "fb": "404 es una respuesta HTTP válida emitida por el servidor."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "Ticket BFN-204 · URL completa y 4 síntomas reales",
+        "input": "URL: https://biblio.faronorte.example:443/catalogo?q=redes&page=2#resultados\nIP ficticia (RFC 5737): 203.0.113.42",
+        "output": "A: NXDOMAIN → falla paso 2 (DNS).\nB: Cert. vencido → falla paso 4 (TLS).\nC: 404 Not Found → falla paso 6 (ruta).\nD: 200 sin salto → pasos 1 y 7 (hash local).",
+        "note": "Aprender a ubicar la capa exacta evita culpar al backend cuando falló DNS o el DOM."
+      },
+      "workedExample": {
+        "title": "Diagnosticar 4 fallos distintos sobre la misma URL",
+        "steps": [
+          "Descomponer la URL: https (esquema), biblio.faronorte.example (host), 443 (puerto), /catalogo (ruta), ?q=redes&page=2 (query), #resultados (fragmento local).",
+          "Ante NXDOMAIN, detener diagnóstico en DNS: jamás existió conexión TCP hacia 203.0.113.42.",
+          "Ante certificate expired, confirmar que DNS y TCP funcionaron, pero TLS bloqueó el envío de HTTP.",
+          "Ante 404, confirmar que toda la red funcionó y solo falló el enrutamiento de la ruta /catalgo.",
+          "Ante 200 sin scroll a #resultados, revisar si el HTML devuelto incluye id='resultados'."
+        ],
+        "takeaway": "Cada error visible en el navegador te dice hasta qué paso llegó la petición con certeza."
+      },
+      "transfer": {
+        "title": "Caché HTTP con ETag y 304 Not Modified",
+        "scenario": "El catálogo de libros cambia una vez al día, pero 500 estudiantes lo recargan cada hora descargando 120 KB cada vez.",
+        "prompt": "Explica cómo ETag + If-None-Match + 304 reducen transferencia sin servir datos obsoletos.",
+        "solution": "El servidor devuelve ETag: 'v42' y Cache-Control: max-age=300. En la siguiente consulta tras expirar, el navegador envía If-None-Match: 'v42'. Si no cambió, la API responde 304 Not Modified sin cuerpo, ahorrando los 120 KB y confirmando vigencia."
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     }
   ]

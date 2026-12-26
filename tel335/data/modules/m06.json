@@ -10,12 +10,12 @@
       "shortTitle": "C1 · Entidades y relaciones (25 min)",
       "rawTitle": "Modelado de entidades, relaciones y reglas de negocio",
       "summary": "Modelar usuarios, salas, reservas y operaciones de idempotencia distinguiendo cardinalidades y claves naturales.",
-      "durationMinutes": 25,
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
         "title": "Un cambio de nombre de sala deja reservas históricas con datos contradictorios",
@@ -108,77 +108,106 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. ¿Por qué conviene guardar totalClpSnapshot en cada reserva?",
+            "prompt": "1. ¿Por qué guardar totalClpSnapshot dentro de cada reserva?",
             "options": [
               {
                 "id": "a",
-                "text": "Para que futuros cambios de tarifa no alteren cobros históricos.",
+                "text": "Para que cambios de tarifa futuros no alteren el historial.",
                 "ok": true,
-                "fb": "Correcto. Los hechos contables deben conservar su valor original."
+                "fb": "Preserva exactamente el monto acordado al reservar."
               },
               {
                 "id": "b",
-                "text": "Para evitar crear índices.",
+                "text": "Para evitar crear índices compuestos en la colección.",
                 "ok": false,
-                "fb": "Incorrecto. Los índices siguen siendo necesarios."
+                "fb": "Los índices siguen siendo necesarios para consultas y unicidad."
               },
               {
                 "id": "c",
-                "text": "Porque MongoDB no permite números en rooms.",
+                "text": "Para permitir que el cliente elija libremente el precio.",
                 "ok": false,
-                "fb": "Incorrecto. Sí los permite."
+                "fb": "El snapshot lo calcula y fija el servidor."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Por qué no conviene embeber miles de reservas dentro del documento User?",
+            "prompt": "2. ¿Qué problema causa embeber miles de reservas en User?",
             "options": [
               {
                 "id": "a",
-                "text": "El documento crece sin límite, encarece lecturas y afecta el tope de tamaño.",
-                "ok": true,
-                "fb": "Correcto. Las colecciones no acotadas se referencian."
+                "text": "Los formatos JSON impiden anidar arreglos de objetos.",
+                "ok": false,
+                "fb": "JSON sí admite arreglos; el límite es operativo."
               },
               {
                 "id": "b",
-                "text": "Porque JSON no soporta arreglos.",
-                "ok": false,
-                "fb": "Incorrecto. Sí los soporta."
+                "text": "El documento crece sin cota y encarece cada lectura.",
+                "ok": true,
+                "fb": "Las colecciones no acotadas conviene guardarlas aparte."
               },
               {
                 "id": "c",
-                "text": "Porque impide usar HTTPS.",
+                "text": "Desactiva la validación de contraseñas en el backend.",
                 "ok": false,
-                "fb": "Incorrecto. No está relacionado."
+                "fb": "No afecta autenticación directamente."
               }
             ]
           },
           {
             "id": "q3",
-            "prompt": "3. ¿Qué identificador evita duplicar «Sala B2» y «sala b-2»?",
+            "prompt": "3. ¿Qué evita fragmentar 'Sala B2' y 'sala b-2' en reportes?",
             "options": [
               {
                 "id": "a",
-                "text": "Un roomId estable y único.",
-                "ok": true,
-                "fb": "Correcto. El nombre visible puede cambiar sin romper referencias."
+                "text": "Validar únicamente en el cliente web con expresiones.",
+                "ok": false,
+                "fb": "Otros clientes podrían seguir enviando variantes."
               },
               {
                 "id": "b",
-                "text": "El color del botón.",
+                "text": "Guardar las reservas sin referencia a la sala elegida.",
                 "ok": false,
-                "fb": "Incorrecto. Es solo visual."
+                "fb": "Haría imposible saber qué sala fue ocupada."
               },
               {
                 "id": "c",
-                "text": "Un comentario en CSS.",
-                "ok": false,
-                "fb": "Incorrecto. No forma parte del modelo de datos."
+                "text": "Referenciar un roomId estable y único en cada reserva.",
+                "ok": true,
+                "fb": "Permite cambiar la etiqueta visible sin duplicar entidad."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "Inconsistencia por usar nombres editables como clave",
+        "input": "Reservas históricas:\n{ room: 'sala b2', total: 8000 }\n{ room: 'Sala B-2', total: 8500 }\n{ room: 'B2', total: 9000 }",
+        "output": "Modelo normalizado:\nrooms: { id: 'room_b2', name: 'Sala B2', hourlyRateClp: 9000 }\nreservations: { id: 'res_1', roomId: 'room_b2', totalClpSnapshot: 8000 }",
+        "note": "Usa IDs estables para relaciones y snapshots para valores históricos como precios."
+      },
+      "workedExample": {
+        "title": "Separar entidades maestras de hechos históricos",
+        "steps": [
+          "Identificar entidades estables (User, Room) y hechos que crecen sin límite (Reservation).",
+          "Asignar IDs inmutables (userId, roomId) para no romper relaciones al editar nombres.",
+          "Evitar embeber arreglos de miles de reservas dentro de User o Room.",
+          "Guardar totalClpSnapshot al crear la reserva para proteger auditoría histórica.",
+          "Documentar la regla de cardinalidad (1:N) y la restricción de unicidad."
+        ],
+        "takeaway": "Modela pensando en cómo cambian los datos con el tiempo, no solo en el día 1."
+      },
+      "transfer": {
+        "title": "Catálogo de cursos con profesores que cambian de apellido o cargo",
+        "scenario": "Un sistema guarda el texto 'Prof. Ana Pérez' en cada acta de nota. Al actualizar su nombre, las actas previas quedan inconsistentes.",
+        "prompt": "Define qué referenciar por ID y qué conviene conservar como snapshot en el acta.",
+        "solution": "Referenciar instructorId para vincular consultas actuales; si el acta es un registro oficial congelado, guardar snapshot de la fecha, nota final y programa vigente al momento del cierre."
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     },
     {
@@ -187,12 +216,12 @@
       "shortTitle": "C2 · Cuándo usar SQL o documentos (25 min)",
       "rawTitle": "Comparativa práctica: bases relacionales (SQL) vs. documentos (NoSQL)",
       "summary": "Elegir según patrones de acceso, transacciones, integridad referencial y evolución del esquema — sin fanatismos.",
-      "durationMinutes": 25,
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
         "title": "Un equipo elige MongoDB solo porque «es más moderno» sin analizar sus consultas",
@@ -290,77 +319,106 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. ¿Cuándo suele destacar una base documental como MongoDB?",
+            "prompt": "1. ¿Cuándo suele encajar bien una base documental como MongoDB?",
             "options": [
               {
                 "id": "a",
-                "text": "Cuando los datos se leen/escriben como agregados JSON coherentes y con atributos variables.",
+                "text": "Cuando se guardan agregados JSON autónomos y variables.",
                 "ok": true,
-                "fb": "Correcto. Además encaja naturalmente con APIs REST/JSON en Node.js."
+                "fb": "Se alinea naturalmente con APIs REST/JSON."
               },
               {
                 "id": "b",
-                "text": "Cuando se busca no tener jamás índices ni respaldos.",
+                "text": "Cuando no se desea mantener respaldos ni índices.",
                 "ok": false,
-                "fb": "Incorrecto. Toda base en producción necesita índices y respaldos."
+                "fb": "Todo motor en producción exige respaldos e índices."
               },
               {
                 "id": "c",
-                "text": "Cuando no existen reglas de validación.",
+                "text": "Cuando todas las consultas cruzan ocho tablas normalizadas.",
                 "ok": false,
-                "fb": "Incorrecto. La validación sigue siendo indispensable."
+                "fb": "Joins frecuentes favorecen motores relacionales."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Qué ventaja ofrece SQL para informes financieros con muchos cruces?",
+            "prompt": "2. ¿Qué fortaleza destaca en SQL para informes contables?",
             "options": [
               {
                 "id": "a",
-                "text": "Integridad referencial nativa y joins optimizados.",
-                "ok": true,
-                "fb": "Correcto. Evita inconsistencias y simplifica consultas analíticas."
+                "text": "Ausencia total de necesidad de migraciones de esquema.",
+                "ok": false,
+                "fb": "Al contrario, SQL exige migraciones controladas."
               },
               {
                 "id": "b",
-                "text": "No necesita servidores.",
-                "ok": false,
-                "fb": "Incorrecto. Ambos pueden operar en servidor o nube."
+                "text": "Integridad referencial nativa y joins optimizados.",
+                "ok": true,
+                "fb": "Reduce inconsistencias entre entidades relacionadas."
               },
               {
                 "id": "c",
-                "text": "Evita usar HTTPS.",
+                "text": "Ejecución directa desde el navegador sin servidor.",
                 "ok": false,
-                "fb": "Incorrecto. No está relacionado."
+                "fb": "Ambos motores viven detrás de una API segura."
               }
             ]
           },
           {
             "id": "q3",
-            "prompt": "3. ¿Qué error es común en MVPs pequeños?",
+            "prompt": "3. ¿Qué decisión suele complicar innecesariamente un MVP?",
             "options": [
               {
                 "id": "a",
-                "text": "Agregar múltiples bases de datos sin necesidad real.",
-                "ok": true,
-                "fb": "Correcto. Multiplica la complejidad operativa y de respaldo."
+                "text": "Documentar las consultas principales antes de crear tablas.",
+                "ok": false,
+                "fb": "Es una buena práctica de modelado."
               },
               {
                 "id": "b",
-                "text": "Documentar las consultas principales.",
+                "text": "Crear datos ficticios para probar consultas límite.",
                 "ok": false,
-                "fb": "Incorrecto. Documentarlas es una buena práctica."
+                "fb": "Ayuda a detectar problemas temprano."
               },
               {
                 "id": "c",
-                "text": "Probar el modelo con datos de ejemplo.",
-                "ok": false,
-                "fb": "Incorrecto. Ayuda a detectar fallos temprano."
+                "text": "Introducir dos o tres bases distintas sin necesidad real.",
+                "ok": true,
+                "fb": "Multiplica costo operativo, sincronización y respaldos."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "Misma pregunta de negocio en SQL vs. MongoDB",
+        "input": "Caso A: conciliación contable (pagos, boletas, asientos, joins estrictos).\nCaso B: fichas de equipos con atributos variables (JSON anidado).",
+        "output": "Caso A → favorece SQL (claves foráneas, joins, esquema rígido).\nCaso B → encaja bien con MongoDB (documentos autónomos).",
+        "note": "Elegir motor es una decisión de patrones de lectura/escritura e integridad, no de modas."
+      },
+      "workedExample": {
+        "title": "Justificar SQL o MongoDB con 4 criterios",
+        "steps": [
+          "Escribir las 5 consultas más frecuentes del sistema (lecturas y escrituras).",
+          "Evaluar si los datos se manipulan como un agregado completo o como tablas cruzadas.",
+          "Revisar necesidades de claves foráneas, transacciones multi-entidad y reportes ad-hoc.",
+          "Considerar experiencia del equipo y costo de respaldo/operación.",
+          "Registrar la decisión junto con sus limitaciones aceptadas."
+        ],
+        "takeaway": "Un solo motor bien operado supera a mezclar tres bases distintas en un MVP."
+      },
+      "transfer": {
+        "title": "Sistema de reparto de pedidos con facturación tributaria",
+        "scenario": "Una empresa necesita cruzar pedidos, líneas de factura, notas de crédito, stock por bodega y reportes mensuales estrictos.",
+        "prompt": "¿Elegirías SQL o MongoDB como almacén principal? Argumenta dos razones y un trade-off.",
+        "solution": "SQL (PostgreSQL/MySQL) es más adecuado por integridad referencial entre facturas/notas de crédito, transacciones ACID naturales y reportes con joins. Trade-off: requiere migraciones de esquema explícitas ante cambios."
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     },
     {
@@ -369,12 +427,12 @@
       "shortTitle": "C3 · MongoDB, consultas e índices (25 min)",
       "rawTitle": "MongoDB: colecciones, consultas, proyección e índices únicos",
       "summary": "Escribir consultas eficientes en MongoDB, proyectar solo los campos necesarios e impedir reservas duplicadas con índices compuestos únicos.",
-      "durationMinutes": 25,
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
         "title": "Dos peticiones simultáneas crean la misma reserva y el listado tarda 2 s",
@@ -467,77 +525,106 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. ¿Por qué findOne() seguido de insertOne() no basta bajo concurrencia?",
+            "prompt": "1. ¿Por qué findOne() + insertOne() falla bajo concurrencia?",
             "options": [
               {
                 "id": "a",
-                "text": "Entre ambas llamadas puede entrar otra petición y ambas insertarán.",
+                "text": "Entre ambas llamadas puede entrar otra petición simultánea.",
                 "ok": true,
-                "fb": "Correcto. Solo una restricción atómica (índice único) cierra la carrera."
+                "fb": "Solo una restricción atómica en DB elimina la carrera."
               },
               {
                 "id": "b",
-                "text": "Porque MongoDB no admite findOne().",
+                "text": "MongoDB bloquea findOne() dentro de funciones asíncronas.",
                 "ok": false,
-                "fb": "Incorrecto. Sí lo admite."
+                "fb": "findOne() funciona en async; el fallo es de atomicidad."
               },
               {
                 "id": "c",
-                "text": "Porque JSON no permite fechas.",
+                "text": "El formato BSON no admite comparaciones de fechas.",
                 "ok": false,
-                "fb": "Incorrecto. No es el motivo."
+                "fb": "BSON sí almacena y ordena fechas nativamente."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Qué código HTTP debe devolver la API cuando captura E11000 por bloque ocupado?",
+            "prompt": "2. ¿Qué código HTTP corresponde al capturar E11000 por cupo tomado?",
             "options": [
               {
                 "id": "a",
-                "text": "409 Conflict.",
-                "ok": true,
-                "fb": "Correcto. Comunica el conflicto de estado de forma estándar."
+                "text": "500 Internal Server Error.",
+                "ok": false,
+                "fb": "Un conflicto esperado no es una caída inesperada."
               },
               {
                 "id": "b",
-                "text": "200 OK.",
-                "ok": false,
-                "fb": "Incorrecto. Ocultaría el fallo."
+                "text": "409 Conflict.",
+                "ok": true,
+                "fb": "Refleja con precisión el conflicto de unicidad."
               },
               {
                 "id": "c",
                 "text": "401 Unauthorized.",
                 "ok": false,
-                "fb": "Incorrecto. No es un error de sesión."
+                "fb": "No es un problema de sesión."
               }
             ]
           },
           {
             "id": "q3",
-            "prompt": "3. ¿Qué ventaja da un partialFilterExpression con status: CONFIRMED?",
+            "prompt": "3. ¿Qué ventaja aporta partialFilterExpression con CONFIRMED?",
             "options": [
               {
                 "id": "a",
-                "text": "Una reserva cancelada no bloquea que otro cliente reserve ese mismo horario.",
-                "ok": true,
-                "fb": "Correcto. Mantiene el historial y libera el cupo."
+                "text": "Elimina automáticamente los registros cancelados antiguos.",
+                "ok": false,
+                "fb": "Los conserva intactos para historial."
               },
               {
                 "id": "b",
-                "text": "Borra las reservas antiguas.",
+                "text": "Acelera el cifrado TLS en la conexión del driver.",
                 "ok": false,
-                "fb": "Incorrecto. Las conserva intactas."
+                "fb": "No afecta el transporte de red."
               },
               {
                 "id": "c",
-                "text": "Desactiva la validación de JSON.",
-                "ok": false,
-                "fb": "Incorrecto. No afecta validación."
+                "text": "Permite volver a reservar un bloque previamente cancelado.",
+                "ok": true,
+                "fb": "Solo exige unicidad entre reservas activas."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "Salida simulada explain() antes y después del índice",
+        "input": "Sin índice (100k docs):\nstage: 'COLLSCAN', docsExamined: 100000, timeMs: 1420",
+        "output": "Con índice { roomId: 1, startAt: 1 }:\nstage: 'IXSCAN', docsExamined: 1, timeMs: 3\n+ unique partial (CONFIRMED) bloquea carrera con E11000.",
+        "note": "findOne() + insertOne() deja una ventana de carrera; el índice único la cierra atómicamente."
+      },
+      "workedExample": {
+        "title": "Garantizar 0 dobles reservas bajo concurrencia",
+        "steps": [
+          "Crear índice compuesto único con partialFilterExpression: { status: 'CONFIRMED' }.",
+          "Ejecutar insertOne() directamente sin depender de un findOne() previo como candado.",
+          "Envolver en try/catch y verificar if (err.code === 11000).",
+          "Traducir E11000 a respuesta HTTP 409 Conflict con mensaje claro.",
+          "Probar con Promise.all([post1, post2]) verificando exactamente 1 creado (201) y 1 rechazado (409)."
+        ],
+        "takeaway": "Las invariantes críticas de unicidad deben vivir en la base de datos, no solo en if() de aplicación."
+      },
+      "transfer": {
+        "title": "Reserva cancelada que impide volver a reservar",
+        "scenario": "El equipo creó un índice único { roomId: 1, startAt: 1 } sin filtro parcial. Al cancelar una reserva, nadie más puede tomar ese horario.",
+        "prompt": "Explica la causa y escribe la corrección del índice.",
+        "solution": "El documento CANCELLED sigue existiendo por historial y bloquea la clave única. Solución: recrear el índice con partialFilterExpression: { status: 'CONFIRMED' } para aplicar unicidad solo a reservas activas."
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     },
     {
@@ -546,12 +633,12 @@
       "shortTitle": "C4 · Consistencia, migraciones y recuperación (25 min)",
       "rawTitle": "Consistencia, evolución de esquema, respaldos y restauración probada",
       "summary": "Planificar cambios compatibles en colecciones y verificar que un respaldo realmente se puede restaurar.",
-      "durationMinutes": 25,
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
         "title": "Un despliegue cambió el nombre de `hora` a `startAt` y dejó dos formatos mezclados",
@@ -639,77 +726,106 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. ¿Cuándo puedes afirmar que tienes un respaldo confiable?",
+            "prompt": "1. ¿Cuándo es realmente confiable una estrategia de respaldo?",
             "options": [
               {
                 "id": "a",
-                "text": "Cuando has probado restaurarlo en un entorno limpio y validado sus datos.",
+                "text": "Cuando se probó restaurarla en limpio validando registros.",
                 "ok": true,
-                "fb": "Correcto. Un backup no probado es solo una suposición."
+                "fb": "Solo una restauración verificada prueba recuperabilidad."
               },
               {
                 "id": "b",
-                "text": "Cuando ves un cron configurado.",
+                "text": "Cuando existe una tarea cron programada todas las noches.",
                 "ok": false,
-                "fb": "Incorrecto. El cron podría estar fallando en silencio."
+                "fb": "El job puede fallar en silencio o generar archivos vacíos."
               },
               {
                 "id": "c",
-                "text": "Cuando el archivo pesa 0 KB.",
+                "text": "Cuando el archivo se guarda junto a la base principal.",
                 "ok": false,
-                "fb": "Incorrecto. Un archivo vacío no contiene datos."
+                "fb": "Si falla el disco, se pierden ambos."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Qué propiedad debe tener un script de migración de datos?",
+            "prompt": "2. ¿Qué característica protege un script de migración?",
             "options": [
               {
                 "id": "a",
-                "text": "Idempotente: si se ejecuta de nuevo, no duplica ni corrompe registros.",
-                "ok": true,
-                "fb": "Correcto. Permite reintentar con seguridad."
+                "text": "Que borre primero todos los registros previos de prueba.",
+                "ok": false,
+                "fb": "Destruye información histórica."
               },
               {
                 "id": "b",
-                "text": "Borrar toda la colección primero.",
-                "ok": false,
-                "fb": "Incorrecto. Destruye datos históricos."
+                "text": "Que sea idempotente si debe reintentarse dos veces.",
+                "ok": true,
+                "fb": "Reejecutarlo no duplica ni corrompe datos."
               },
               {
                 "id": "c",
-                "text": "Ejecutarse sin respaldo.",
+                "text": "Que solo corra cuando hay usuarios activos comprando.",
                 "ok": false,
-                "fb": "Incorrecto. Siempre respalda antes."
+                "fb": "Aumenta contención innecesaria."
               }
             ]
           },
           {
             "id": "q3",
-            "prompt": "3. ¿Por qué no guardar el respaldo en el mismo disco de la base?",
+            "prompt": "3. ¿Por qué almacenar copias de respaldo en otra ubicación?",
             "options": [
               {
                 "id": "a",
-                "text": "Si falla o se pierde ese disco, se pierden base y respaldo juntos.",
-                "ok": true,
-                "fb": "Correcto. Las copias deben almacenarse en una ubicación separada."
+                "text": "Para cumplir una restricción obligatoria del formato JSON.",
+                "ok": false,
+                "fb": "Es un principio de resiliencia operativa."
               },
               {
                 "id": "b",
-                "text": "Porque MongoDB lo prohíbe.",
+                "text": "Para reducir el tiempo de compilación de la app móvil.",
                 "ok": false,
-                "fb": "Incorrecto. Es una buena práctica de resiliencia."
+                "fb": "No tiene relación con builds."
               },
               {
                 "id": "c",
-                "text": "Porque ocupa más ancho de banda.",
-                "ok": false,
-                "fb": "Incorrecto. Protege contra pérdida total."
+                "text": "Si el servidor o disco se pierde, el respaldo sobrevive.",
+                "ok": true,
+                "fb": "Evita un punto único de fallo catastrófico."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "Migración Expand–Migrate–Contract (campo hora → startAt)",
+        "input": "Paso 1: escribir ambos (hora y startAt).\nPaso 2: backfill idempotente en docs donde falta startAt.\nPaso 3: verificar conteos en copia.",
+        "output": "Antes: 14,200 docs con 'hora'.\nDespués: 14,200 docs con 'startAt' válido.\nRestore en entorno limpio: 14,200/14,200 OK.",
+        "note": "Un respaldo automático no probado es solo una suposición de recuperación."
+      },
+      "workedExample": {
+        "title": "Ejecutar un cambio de esquema sin caída",
+        "steps": [
+          "Tomar respaldo externo cifrado antes de tocar cualquier dato.",
+          "Desplegar código que lee startAt con fallback a hora y escribe ambos (Expand).",
+          "Ejecutar script de backfill idempotente por lotes filtrando { startAt: { $exists: false } }.",
+          "Comprobar que 0 documentos carecen de startAt y validar vistas principales.",
+          "En un despliegue posterior, dejar de leer/escribir hora (Contract)."
+        ],
+        "takeaway": "Si la migración es idempotente y compatible hacia atrás, puedes revertir código sin perder datos."
+      },
+      "transfer": {
+        "title": "Archivo de respaldo de 0 bytes durante un incidente",
+        "scenario": "Al fallar un borrado accidental, el equipo descubre que el script de backup nocturno fallaba silenciosamente por falta de permisos desde hace 3 meses.",
+        "prompt": "Define tres controles preventivos para que no vuelva a ocurrir.",
+        "solution": "1) Alertar ante fallo o tamaño anómalo (< umbral mínimo) del job de backup; 2) almacenar copias fuera del servidor principal; 3) programar simulacros periódicos de restauración en un entorno aislado verificando conteos."
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     }
   ]

@@ -10,12 +10,12 @@
       "shortTitle": "C1 · Límites de confianza y flujos de datos (25 min)",
       "rawTitle": "Modelado simple de amenazas: fronteras de confianza y superficies",
       "summary": "Identificar dónde entra información no confiable (web, Android, webhooks) y proteger cada frontera de forma proporcionada.",
-      "durationMinutes": 25,
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
         "title": "Un equipo confía en los datos que vienen de su propia app Android",
@@ -108,77 +108,106 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. ¿Por qué la app Android no está dentro de la frontera de confianza del servidor?",
+            "prompt": "1. ¿Por qué no confiar en el header User-Agent de la app Android?",
             "options": [
               {
                 "id": "a",
-                "text": "Un atacante puede inspeccionarla o enviar peticiones directas a la API sin usar la app.",
+                "text": "Cualquier cliente HTTP puede falsificarlo fácilmente.",
                 "ok": true,
-                "fb": "Correcto. Toda petición entrante se valida en servidor."
+                "fb": "Solo sesiones/tokens verificados prueban identidad."
               },
               {
                 "id": "b",
-                "text": "Porque Android no soporta JSON.",
+                "text": "Los dispositivos móviles omiten esa cabecera en HTTPS.",
                 "ok": false,
-                "fb": "Incorrecto. Sí lo soporta."
+                "fb": "Sí suelen enviarla, pero es trivial falsificarla."
               },
               {
                 "id": "c",
-                "text": "Porque los celulares no tienen IP.",
+                "text": "Solo funciona en peticiones GET sin cuerpo JSON.",
                 "ok": false,
-                "fb": "Incorrecto. No es el motivo."
+                "fb": "El header puede viajar en cualquier método."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Qué puerto nunca debería exponerse públicamente sin necesidad en Internet?",
+            "prompt": "2. ¿Qué servicio nunca debería exponerse abierto a Internet?",
             "options": [
               {
                 "id": "a",
-                "text": "El puerto directo de administración de la base de datos (ej. 27017).",
-                "ok": true,
-                "fb": "Correcto. Solo debe aceptar tráfico desde la API autorizada."
+                "text": "El puerto 443 de la API pública protegida con TLS.",
+                "ok": false,
+                "fb": "443 es el puerto público esperado."
               },
               {
                 "id": "b",
-                "text": "El puerto 443 de HTTPS.",
-                "ok": false,
-                "fb": "Incorrecto. 443 es el puerto público web."
+                "text": "El puerto directo de la base de datos (ej. 27017).",
+                "ok": true,
+                "fb": "Solo debe aceptar tráfico de la API autorizada."
               },
               {
                 "id": "c",
-                "text": "Ninguno: todo debe ser público.",
+                "text": "Los archivos estáticos públicos del catálogo.",
                 "ok": false,
-                "fb": "Incorrecto. Minimiza superficie expuesta."
+                "fb": "Los recursos públicos sí se sirven al exterior."
               }
             ]
           },
           {
             "id": "q3",
-            "prompt": "3. ¿Qué mitiga un rate limit en POST /api/login?",
+            "prompt": "3. ¿Qué mitiga aplicar rate limit en POST /api/login?",
             "options": [
               {
                 "id": "a",
-                "text": "Intentos masivos de fuerza bruta y abuso de recursos.",
-                "ok": true,
-                "fb": "Correcto. Limita velocidad por IP/cuenta."
+                "text": "Inyecciones HTML en títulos del catálogo público.",
+                "ok": false,
+                "fb": "XSS se mitiga con escape y CSP."
               },
               {
                 "id": "b",
-                "text": "Errores de CSS.",
+                "text": "Falta de índice compuesto en consultas de reservas.",
                 "ok": false,
-                "fb": "Incorrecto. No afecta estilos."
+                "fb": "No afecta consultas de base de datos."
               },
               {
                 "id": "c",
-                "text": "Falta de índice en salas.",
-                "ok": false,
-                "fb": "Incorrecto. No está relacionado."
+                "text": "Ataques masivos de fuerza bruta y abuso de recursos.",
+                "ok": true,
+                "fb": "Frena intentos automatizados devolviendo 429."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "Fronteras de confianza y abuso típico",
+        "input": "Entrada pública (no confiable): headers, JSON, query, IDs.\nPuerto interno (debe cerrarse): MongoDB 27017.",
+        "output": "Controles:\n1. Validar/autorizar en API aunque diga User-Agent: Android.\n2. Rate limit en /api/login.\n3. DB accesible solo desde la red privada de la API.",
+        "note": "Toda entrada que cruza la red puede haber sido construida a mano por un atacante."
+      },
+      "workedExample": {
+        "title": "Hacer un modelado ligero de amenazas en 5 pasos",
+        "steps": [
+          "Enumerar activos críticos (cuentas, integridad de reservas, disponibilidad).",
+          "Trazar fronteras entre cliente externo, API pública y base interna.",
+          "Preguntar por cada entrada: ¿qué pasa si la manipulan, repiten o inundan?",
+          "Asignar un control concreto y proporcionado por cada riesgo prioritario.",
+          "Escribir una prueba defensiva que verifique que el abuso es rechazado."
+        ],
+        "takeaway": "Modelar amenazas temprano cuesta minutos y evita rediseños completos luego."
+      },
+      "transfer": {
+        "title": "Endpoint de login sin límite de intentos",
+        "scenario": "El servidor permite 10.000 intentos por minuto contra POST /api/login desde la misma IP.",
+        "prompt": "Propón dos controles defensivos proporcionados y una prueba verificable.",
+        "solution": "1) Rate limiting por IP y cuenta con espera progresiva (429 Too Many Requests); 2) hashing lento (Argon2/bcrypt) y respuesta genérica ('credenciales inválidas'). Prueba: enviar N+1 intentos seguidos y comprobar HTTP 429."
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     },
     {
@@ -187,12 +216,12 @@
       "shortTitle": "C2 · Permisos y protección de sesiones (25 min)",
       "rawTitle": "Hashing de contraseñas, sesiones seguras y mínimo privilegio",
       "summary": "Proteger credenciales con algoritmos lentos con salt, endurecer sesiones y conceder solo el acceso necesario.",
-      "durationMinutes": 25,
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
         "title": "Un token de sesión nunca caduca y se guarda en la URL de un correo",
@@ -285,77 +314,106 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. ¿Por qué no deben enviarse tokens de sesión en la URL (?token=...)?",
+            "prompt": "1. ¿Por qué evitar tokens de sesión dentro de la URL?",
             "options": [
               {
                 "id": "a",
-                "text": "Quedan guardados en historiales, logs de servidor y cabeceras Referer.",
+                "text": "Quedan registrados en logs, historiales y cabecera Referer.",
                 "ok": true,
-                "fb": "Correcto. Usa cabeceras Authorization o cookies HttpOnly."
+                "fb": "Usa cookie HttpOnly o header Authorization."
               },
               {
                 "id": "b",
-                "text": "Porque HTTPS no cifra la URL.",
+                "text": "Porque TLS no cifra la ruta ni los parámetros.",
                 "ok": false,
-                "fb": "Incorrecto. TLS sí cifra en tránsito, pero se registran en texto claro en logs."
+                "fb": "TLS sí los cifra en tránsito; el problema es el almacenamiento en logs."
               },
               {
                 "id": "c",
-                "text": "Porque JSON no los soporta.",
+                "text": "Porque los servidores HTTP limitan URLs a 10 caracteres.",
                 "ok": false,
-                "fb": "Incorrecto. No está relacionado."
+                "fb": "No es el motivo real."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Qué algoritmo es adecuado para almacenar contraseñas?",
+            "prompt": "2. ¿Qué opción es adecuada para guardar contraseñas?",
             "options": [
               {
                 "id": "a",
-                "text": "Argon2, scrypt o bcrypt con salt único.",
-                "ok": true,
-                "fb": "Correcto. Están diseñados para ser lentos frente a fuerza bruta."
+                "text": "Codificación Base64 sin salt para comparar rápido.",
+                "ok": false,
+                "fb": "Base64 se revierte al instante."
               },
               {
                 "id": "b",
-                "text": "Texto plano.",
-                "ok": false,
-                "fb": "Incorrecto. Totalmente inseguro."
+                "text": "Argon2, scrypt o bcrypt con salt único por usuario.",
+                "ok": true,
+                "fb": "Resistentes a ataques por fuerza bruta."
               },
               {
                 "id": "c",
-                "text": "Base64.",
+                "text": "MD5 simple porque genera hashes cortos y uniformes.",
                 "ok": false,
-                "fb": "Incorrecto. Base64 es codificación reversible, no hash."
+                "fb": "MD5 es demasiado rápido y vulnerable."
               }
             ]
           },
           {
             "id": "q3",
-            "prompt": "3. ¿Qué significa principio de mínimo privilegio?",
+            "prompt": "3. ¿Qué exige el principio de mínimo privilegio?",
             "options": [
               {
                 "id": "a",
-                "text": "Otorgar a cada usuario y servicio solo los permisos necesarios para su tarea.",
-                "ok": true,
-                "fb": "Correcto. Limita el daño en caso de compromiso."
+                "text": "Compartir la misma clave admin entre todo el equipo.",
+                "ok": false,
+                "fb": "Dificulta revocación y auditoría."
               },
               {
                 "id": "b",
-                "text": "Dar permisos de admin a todos.",
+                "text": "Conceder acceso completo en staging por comodidad.",
                 "ok": false,
-                "fb": "Incorrecto. Es lo opuesto."
+                "fb": "Conviene replicar permisos acotados."
               },
               {
                 "id": "c",
-                "text": "Eliminar el login.",
-                "ok": false,
-                "fb": "Incorrecto. No protege el acceso."
+                "text": "Otorgar únicamente los permisos requeridos para la tarea.",
+                "ok": true,
+                "fb": "Acota el daño si una cuenta o servicio se compromete."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "Credencial expuesta en URL vs. cabecera segura",
+        "input": "Inseguro: GET /api/reservas?token=eyJ... (queda en logs/Referer)\nHash débil: MD5(password)",
+        "output": "Seguro: Authorization: Bearer ... o Cookie HttpOnly; Secure; SameSite=Lax\nHash: Argon2id/bcrypt con salt único.",
+        "note": "Base64 es codificación reversible; nunca es cifrado ni hashing de contraseñas."
+      },
+      "workedExample": {
+        "title": "Endurecer autenticación y privilegios de punta a punta",
+        "steps": [
+          "Almacenar contraseñas solo con hash lento y salt único (Argon2id/scrypt/bcrypt).",
+          "Nunca enviar tokens de sesión en query strings ni guardarlos en logs.",
+          "Fijar expiración (TTL) y revocación real en servidor al cerrar sesión.",
+          "Aplicar mínimo privilegio: la cuenta DB de la API no debe ser superadmin global.",
+          "Probar que una sesión cerrada recibe 401 si se reutiliza."
+        ],
+        "takeaway": "Combina contraseñas bien protegidas, sesiones acotadas y privilegios mínimos."
+      },
+      "transfer": {
+        "title": "Aplicación Node.js conectada como root de MongoDB",
+        "scenario": "El backend usa un usuario con permisos de borrar cualquier base y crear administradores.",
+        "prompt": "Define el principio incumplido y los permisos mínimos que asignarías.",
+        "solution": "Incumple mínimo privilegio. Asignar un usuario exclusivo para la base de la app con solo lectura/escritura en sus colecciones necesarias (sin permisos de administración de cluster)."
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     },
     {
@@ -364,12 +422,12 @@
       "shortTitle": "C3 · Datos personales, acceso y retención (25 min)",
       "rawTitle": "Privacidad por diseño: minimización, acceso y retención de datos",
       "summary": "Recoger solo los datos necesarios para operar reservas, evitar filtraciones en logs y definir cuánto tiempo se conservan.",
-      "durationMinutes": 25,
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
         "title": "El formulario de reserva pide RUT, dirección particular y fecha de nacimiento",
@@ -462,77 +520,106 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. ¿Cuál es el principio de minimización de datos?",
+            "prompt": "1. ¿En qué consiste la minimización de datos personales?",
             "options": [
               {
                 "id": "a",
-                "text": "Recolectar únicamente los datos estrictamente necesarios para la finalidad del servicio.",
+                "text": "Recoger solo los datos necesarios para prestar el servicio.",
                 "ok": true,
-                "fb": "Correcto. Reduce riesgo de exposición y costos."
+                "fb": "Base de la privacidad por diseño."
               },
               {
                 "id": "b",
-                "text": "Guardar todos los datos posibles por si acaso.",
+                "text": "Recolectar todo dato posible para futuras campañas.",
                 "ok": false,
-                "fb": "Incorrecto. Aumenta la superficie de daño."
+                "fb": "Incrementa riesgo de filtración y carga de custodia."
               },
               {
                 "id": "c",
-                "text": "Publicar la base en GitHub.",
+                "text": "Guardar correos sin contraseña en archivos públicos.",
                 "ok": false,
-                "fb": "Incorrecto. Nunca."
+                "fb": "Expone datos innecesariamente."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Qué riesgo tiene hacer console.log(req.body) en el endpoint de login?",
+            "prompt": "2. ¿Qué riesgo tiene imprimir req.body en el endpoint de login?",
             "options": [
               {
                 "id": "a",
-                "text": "Filtra contraseñas en texto plano hacia los logs del servidor.",
-                "ok": true,
-                "fb": "Correcto. Sanitiza siempre los logs."
+                "text": "Reduce la precisión del cálculo de latencia p95.",
+                "ok": false,
+                "fb": "No es el riesgo principal de seguridad."
               },
               {
                 "id": "b",
-                "text": "Acelera la API.",
-                "ok": false,
-                "fb": "Incorrecto. No es el efecto principal."
+                "text": "Registra contraseñas en texto plano dentro de los logs.",
+                "ok": true,
+                "fb": "Sanea siempre campos sensibles antes de loguear."
               },
               {
                 "id": "c",
-                "text": "Evita errores 404.",
+                "text": "Bloquea la emisión de cookies con SameSite=Lax.",
                 "ok": false,
-                "fb": "Incorrecto. No está relacionado."
+                "fb": "No interviene en cookies."
               }
             ]
           },
           {
             "id": "q3",
-            "prompt": "3. ¿Qué datos deben usarse en ejemplos, pruebas y capturas del curso?",
+            "prompt": "3. ¿Qué tipo de datos corresponde usar en pruebas y capturas?",
             "options": [
               {
                 "id": "a",
-                "text": "Datos ficticios reservados como .example y 203.0.113.x.",
-                "ok": true,
-                "fb": "Correcto. Protege a personas reales."
+                "text": "Copias directas de clientes reales para realismo total.",
+                "ok": false,
+                "fb": "Nunca expongas datos reales en pruebas o docs."
               },
               {
                 "id": "b",
-                "text": "Correos y teléfonos reales de compañeros.",
+                "text": "Credenciales reales de staging con permisos amplios.",
                 "ok": false,
-                "fb": "Incorrecto. No publiques datos personales reales."
+                "fb": "Las credenciales no deben incluirse en pruebas."
               },
               {
                 "id": "c",
-                "text": "Credenciales reales de producción.",
-                "ok": false,
-                "fb": "Incorrecto. Nunca."
+                "text": "Datos sintéticos reservados (.example y 203.0.113.x).",
+                "ok": true,
+                "fb": "Protege privacidad manteniendo trazabilidad real."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "Sanitización de logs antes y después",
+        "input": "console.log('Login', req.body);\n-> { email:'ana@cliente.example', password:'MiPassword123' }",
+        "output": "log.info({ event:'login_failed', requestId:'r-92', reason:'INVALID_CREDENTIALS' });\nSin contraseñas, tokens ni datos personales innecesarios.",
+        "note": "Minimizar datos recogidos y registrados reduce el impacto de cualquier incidente."
+      },
+      "workedExample": {
+        "title": "Revisar privacidad en un formulario de reservas",
+        "steps": [
+          "Listar cada campo del formulario y justificar si es indispensable para operar.",
+          "Eliminar campos sobrantes (dirección, fecha de nacimiento, documento innecesario).",
+          "Confirmar que los logs omiten cuerpos completos de autenticación y tokens.",
+          "Definir plazo de retención (ej. anonimizar reservas antiguas tras 12 meses).",
+          "Asegurar que entornos de prueba usan exclusivamente datos ficticios .example."
+        ],
+        "takeaway": "El dato más seguro es el dato personal que no necesitas recolectar."
+      },
+      "transfer": {
+        "title": "Volcado de producción usado en laptops de desarrollo",
+        "scenario": "Para depurar un reporte, el equipo descargó la base real con correos y teléfonos a sus computadores personales.",
+        "prompt": "Explica el riesgo y propone dos alternativas seguras.",
+        "solution": "Riesgo: exposición/pérdida de datos personales fuera del entorno protegido. Alternativas: (1) script de datos semilla sintéticos (.example), o (2) copia anonimizada sin identificadores reales."
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     },
     {
@@ -541,12 +628,12 @@
       "shortTitle": "C4 · Dependencias, secretos y respuesta a incidentes (25 min)",
       "rawTitle": "Gestión de secretos, auditoría de dependencias y qué hacer ante un incidente",
       "summary": "Nunca subir secretos a Git, reducir dependencias innecesarias y seguir un protocolo claro si una clave se filtra.",
-      "durationMinutes": 25,
+      "durationMinutes": 26,
       "timeSplit": {
         "planteamiento": 5,
         "explicacionVisual": 8,
         "analisisCaso": 7,
-        "practica": 5
+        "practica": 6
       },
       "problem": {
         "title": "Un estudiante commiteó la cadena de conexión de MongoDB en un repo público",
@@ -634,77 +721,106 @@
         "quiz": [
           {
             "id": "q1",
-            "prompt": "1. Si subes por error una clave API a un repositorio público, ¿cuál es el PRIMER paso?",
+            "prompt": "1. ¿Cuál es el primer paso tras subir una clave real a GitHub público?",
             "options": [
               {
                 "id": "a",
-                "text": "Revocar y rotar la clave de inmediato.",
+                "text": "Revocar y rotar la clave de inmediato en el proveedor.",
                 "ok": true,
-                "fb": "Correcto. Borrar la línea en otro commit no elimina el historial ni a quienes ya la copiaron."
+                "fb": "Es la única forma de invalidar una credencial expuesta."
               },
               {
                 "id": "b",
-                "text": "Borrar solo la línea en un nuevo commit y no hacer nada más.",
+                "text": "Borrar la línea en otro commit manteniendo la misma clave.",
                 "ok": false,
-                "fb": "Incorrecto. La clave sigue activa y expuesta."
+                "fb": "Sigue visible en el historial y copias previas."
               },
               {
                 "id": "c",
-                "text": "Cambiar el color del README.",
+                "text": "Renombrar el archivo donde estaba pegada la clave.",
                 "ok": false,
-                "fb": "Incorrecto. No resuelve el incidente."
+                "fb": "El secreto continúa activo y legible."
               }
             ]
           },
           {
             "id": "q2",
-            "prompt": "2. ¿Dónde deben vivir las credenciales de base de datos?",
+            "prompt": "2. ¿Dónde deben configurarse las credenciales de producción?",
             "options": [
               {
                 "id": "a",
-                "text": "En variables de entorno o un gestor de secretos fuera de Git.",
-                "ok": true,
-                "fb": "Correcto. Así nunca se versionan en el código."
+                "text": "Dentro de app.js en un bloque ofuscado con Base64.",
+                "ok": false,
+                "fb": "La ofuscación se revierte en segundos."
               },
               {
                 "id": "b",
-                "text": "En app.js o en la app Android.",
-                "ok": false,
-                "fb": "Incorrecto. Cualquiera podría leerlas."
+                "text": "En variables de entorno o gestor de secretos fuera de Git.",
+                "ok": true,
+                "fb": "Evita versionar secretos dentro del repositorio."
               },
               {
                 "id": "c",
-                "text": "En .env.example con valores reales.",
+                "text": "En .env.example con valores reales para el equipo.",
                 "ok": false,
-                "fb": "Incorrecto. .env.example solo lleva nombres vacíos."
+                "fb": ".env.example solo documenta nombres vacíos."
               }
             ]
           },
           {
             "id": "q3",
-            "prompt": "3. ¿Por qué revisar periódicamente las dependencias npm?",
+            "prompt": "3. ¿Por qué auditar periódicamente las dependencias?",
             "options": [
               {
                 "id": "a",
-                "text": "Para detectar y actualizar librerías con vulnerabilidades conocidas.",
-                "ok": true,
-                "fb": "Correcto. Reduce riesgo en la cadena de suministro."
+                "text": "Para aumentar la cantidad de librerías en package.json.",
+                "ok": false,
+                "fb": "Conviene minimizar dependencias."
               },
               {
                 "id": "b",
-                "text": "Para aumentar el tamaño de node_modules.",
+                "text": "Para evitar respaldos programados de la base de datos.",
                 "ok": false,
-                "fb": "Incorrecto. No es el objetivo."
+                "fb": "No está relacionado con backups."
               },
               {
                 "id": "c",
-                "text": "Para evitar hacer backups.",
-                "ok": false,
-                "fb": "Incorrecto. No está relacionado."
+                "text": "Para detectar y corregir vulnerabilidades conocidas.",
+                "ok": true,
+                "fb": "Reduce riesgos en la cadena de suministro."
               }
             ]
           }
         ]
+      },
+      "evidence": {
+        "title": "Protocolo de incidente: secreto filtrado en Git",
+        "input": "t=0m: Push accidental de .env con DB_URI real en repo público.",
+        "output": "t=2m: Revocar/rotar clave en proveedor (invalida la filtrada).\nt=15m: Revisar logs de acceso.\nt=30m: Mover a variable de entorno + .gitignore + .env.example.",
+        "note": "Un segundo commit borrando la línea NO invalida una credencial ya expuesta."
+      },
+      "workedExample": {
+        "title": "Ejecutar respuesta ordenada ante exposición de clave",
+        "steps": [
+          "Asumir compromiso inmediato y rotar/revocar la credencial en el proveedor.",
+          "Verificar en logs si existieron conexiones o consultas anómalas durante la exposición.",
+          "Colocar la nueva credencial en variables de entorno o gestor de secretos.",
+          "Asegurar .env en .gitignore y dejar solo nombres vacíos en .env.example.",
+          "Añadir revisión previa al push/CI para evitar reincidencia."
+        ],
+        "takeaway": "La velocidad de rotación determina el daño real de una filtración accidental."
+      },
+      "transfer": {
+        "title": "Alerta crítica en dependencia npm antigua",
+        "scenario": "El escaneo de dependencias reporta una vulnerabilidad alta en una librería instalada hace 2 años que solo se usaba para formatear una fecha.",
+        "prompt": "Compara actualizar la librería vs. reemplazarla por código nativo.",
+        "solution": "Si el uso es trivial (formatear fecha), eliminar la dependencia y usar Intl.DateTimeFormat nativo reduce permanentemente la superficie de riesgo y mantenimiento. Si es compleja/crítica, actualizar y correr pruebas de regresión."
+      },
+      "estimatedMinutes": {
+        "lectura": 7,
+        "ejemplo": 8,
+        "resolucion": 6,
+        "correccion": 5
       }
     }
   ]
