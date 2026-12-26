@@ -9,9 +9,11 @@
   --pt-screen: #fdf9f4;
   --pt-port-bg: #2f231e;
   --pt-arrow: #963f0e;
-  --pt-link: #b88a70;
+  --pt-arrow-fill: #c77b58;
+  --pt-link: #a67860;
   --pt-port-up: #1f8a5b;
-  --pt-port-down: #a63d2d;
+  --pt-port-warn: #d98a00;
+  --pt-port-down: #b91c1c;
   --pt-grid: rgba(120, 96, 80, 0.22);
 }
 
@@ -23,8 +25,10 @@
   --pt-screen: #f8fafc;
   --pt-port-bg: #1f2328;
   --pt-arrow: #0969da;
+  --pt-arrow-fill: #54a3ff;
   --pt-link: #6d89a8;
   --pt-port-up: #1a7f37;
+  --pt-port-warn: #bf8700;
   --pt-port-down: #cf222e;
   --pt-grid: rgba(36, 41, 47, 0.16);
 }
@@ -37,8 +41,10 @@
   --pt-screen: #14181e;
   --pt-port-bg: #0e1116;
   --pt-arrow: #60a5fa;
+  --pt-arrow-fill: #60a5fa;
   --pt-link: #64748b;
   --pt-port-up: #34d399;
+  --pt-port-warn: #fbbf24;
   --pt-port-down: #f87171;
   --pt-grid: rgba(148, 163, 184, 0.2);
 }
@@ -51,8 +57,10 @@
   --pt-screen: #0f1419;
   --pt-port-bg: #0a0e13;
   --pt-arrow: #ffb454;
+  --pt-arrow-fill: #ffb454;
   --pt-link: #827b6a;
   --pt-port-up: #aad94c;
+  --pt-port-warn: #facc15;
   --pt-port-down: #f07178;
   --pt-grid: rgba(230, 225, 207, 0.16);
 }

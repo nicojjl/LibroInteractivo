@@ -33,60 +33,63 @@
     }
   }
 
-  // Iconos vectoriales que cambian sus colores automáticamente según el tema activo (--pt-*).
+  // Iconos vectoriales exactos estilo Packet Tracer adaptables a los 4 temas (--pt-*).
   function deviceIcon(type) {
-    const st = { stroke: "var(--pt-stroke)", "stroke-width": "2", "stroke-linejoin": "round", "stroke-linecap": "round" };
+    const st = { stroke: "var(--pt-stroke)", "stroke-width": "2.2", "stroke-linejoin": "round", "stroke-linecap": "round" };
 
     if (type === "switch") {
-      const svg = svgEl("svg", { viewBox: "0 0 112 52", width: "86", height: "40", "aria-hidden": "true", focusable: "false" });
-      // Tapa superior en perspectiva
-      svg.appendChild(svgEl("polygon", { points: "14,6 98,6 108,22 4,22", fill: "var(--pt-fill-top)", ...st }));
-      // Frente del chasis
-      svg.appendChild(svgEl("rect", { x: "4", y: "22", width: "104", height: "23", rx: "2.5", fill: "var(--pt-fill-side)", ...st }));
-      // 4 flechas opuestas sobre la tapa (estilo 2960)
+      // Exacto a la 2.ª imagen: tapa limpia con 4 flechas estrictamente dentro + bisel oscuro + 2x10 puertos + 2 LEDs verdes
+      const svg = svgEl("svg", { viewBox: "0 0 120 56", width: "92", height: "43", class: "pt-dev-svg", "aria-hidden": "true", focusable: "false" });
+      svg.appendChild(svgEl("polygon", { points: "16,6 104,6 114,22 6,22", fill: "var(--pt-fill-top)", ...st }));
+      svg.appendChild(svgEl("rect", { x: "6", y: "22", width: "108", height: "28", rx: "3", fill: "var(--pt-fill-side)", ...st }));
+      // Bisel interior oscuro donde van los puertos
+      svg.appendChild(svgEl("rect", { x: "10", y: "26", width: "100", height: "20", rx: "2", fill: "var(--pt-port-bg)", opacity: "0.92" }));
+      // 4 flechas horizontales opuestas estrictamente dentro del trapecio superior
       const arrow = (x1, y1, x2, y2, dir) => {
-        svg.appendChild(svgEl("line", { x1, y1, x2, y2, stroke: "var(--pt-arrow)", "stroke-width": "2", "stroke-linecap": "round" }));
-        svg.appendChild(svgEl("polyline", { points: dir > 0 ? `${x2 - 5},${y2 - 3.5} ${x2},${y2} ${x2 - 5},${y2 + 3.5}` : `${x2 + 5},${y2 - 3.5} ${x2},${y2} ${x2 + 5},${y2 + 3.5}`, fill: "none", stroke: "var(--pt-arrow)", "stroke-width": "1.8", "stroke-linecap": "round", "stroke-linejoin": "round" }));
+        svg.appendChild(svgEl("line", { x1, y1, x2, y2, stroke: "var(--pt-arrow)", "stroke-width": "2.3", "stroke-linecap": "round" }));
+        svg.appendChild(svgEl("polyline", { points: dir > 0 ? `${x2 - 5},${y2 - 3.2} ${x2},${y2} ${x2 - 5},${y2 + 3.2}` : `${x2 + 5},${y2 - 3.2} ${x2},${y2} ${x2 + 5},${y2 + 3.2}`, fill: "none", stroke: "var(--pt-arrow)", "stroke-width": "2.1", "stroke-linecap": "round", "stroke-linejoin": "round" }));
       };
-      arrow(52, 11, 28, 11, -1);
-      arrow(58, 11, 82, 11, 1);
-      arrow(46, 17, 22, 17, -1);
-      arrow(64, 17, 88, 17, 1);
-      // 2 filas de puertos RJ-45
+      arrow(55, 11, 31, 11, -1);
+      arrow(65, 11, 89, 11, 1);
+      arrow(50, 17, 25, 17, -1);
+      arrow(70, 17, 95, 17, 1);
+      // 2 filas de 9 puertos RJ-45 + 2 LEDs verdes
       for (let r = 0; r < 2; r++) {
-        for (let c = 0; c < 10; c++) {
-          svg.appendChild(svgEl("rect", { x: String(11 + c * 7.8), y: String(27 + r * 7.5), width: "5.2", height: "5.2", rx: "0.8", fill: "var(--pt-port-bg)" }));
+        for (let c = 0; c < 9; c++) {
+          svg.appendChild(svgEl("rect", { x: String(15 + c * 8.2), y: String(29.5 + r * 7.8), width: "5.2", height: "5.2", rx: "0.7", fill: "var(--pt-fill-side)", opacity: "0.42" }));
         }
       }
-      // LEDs laterales
-      svg.appendChild(svgEl("circle", { cx: "95", cy: "30", r: "2", fill: "var(--pt-port-up)" }));
-      svg.appendChild(svgEl("circle", { cx: "95", cy: "37", r: "2", fill: "var(--pt-port-up)" }));
+      svg.appendChild(svgEl("circle", { cx: "99", cy: "32.5", r: "2.3", fill: "var(--pt-port-up)" }));
+      svg.appendChild(svgEl("circle", { cx: "99", cy: "40", r: "2.3", fill: "var(--pt-port-up)" }));
       return svg;
     }
 
     if (type === "router") {
-      const svg = svgEl("svg", { viewBox: "0 0 100 58", width: "78", height: "45", "aria-hidden": "true", focusable: "false" });
-      // Cuerpo cilíndrico
-      svg.appendChild(svgEl("path", { d: "M12 22 v16 c0 8.5 17 15 38 15 s38 -6.5 38 -15 v-16 z", fill: "var(--pt-fill-side)", ...st }));
-      // Cara superior elíptica
-      svg.appendChild(svgEl("ellipse", { cx: "50", cy: "22", rx: "38", ry: "15", fill: "var(--pt-fill-top)", ...st }));
-      // 4 flechas cruzadas (estilo PT8200 / router Cisco)
-      const diag = (pts) => svg.appendChild(svgEl("path", { d: pts, fill: "none", stroke: "var(--pt-arrow)", "stroke-width": "2.2", "stroke-linecap": "round", "stroke-linejoin": "round" }));
-      diag("M29 14 L44 20 M38 20 L44 20 L42 15");
-      diag("M71 14 L56 20 M62 20 L56 20 L58 15");
-      diag("M45 24 L30 30 M32 25 L30 30 L36 30");
-      diag("M55 24 L70 30 M68 25 L70 30 L64 30");
-      // LEDs frontales
-      [38, 46, 54, 62].forEach((cx, i) => {
-        svg.appendChild(svgEl("circle", { cx: String(cx), cy: "44", r: "1.8", fill: i === 2 ? "var(--pt-arrow)" : "var(--pt-stroke)" }));
-      });
+      // Exacto a la 1.ª imagen: cilindro 3D + 4 flechas gruesas rellenas con borde + 3 LEDs verticales en el frente derecho
+      const svg = svgEl("svg", { viewBox: "0 0 112 66", width: "86", height: "50", class: "pt-dev-svg", "aria-hidden": "true", focusable: "false" });
+      svg.appendChild(svgEl("path", { d: "M10 25 v18 c0 10.5 20.5 18 46 18 s46 -7.5 46 -18 v-18 z", fill: "var(--pt-fill-side)", ...st }));
+      svg.appendChild(svgEl("ellipse", { cx: "56", cy: "25", rx: "46", ry: "18", fill: "var(--pt-fill-top)", ...st }));
+      // 4 flechas gruesas rellenas con contorno oscuro (exacto a referencia 1)
+      const fArrow = (pts) => svg.appendChild(svgEl("polygon", { points: pts, fill: "var(--pt-arrow-fill)", stroke: "var(--pt-stroke)", "stroke-width": "1.6", "stroke-linejoin": "round" }));
+      // Arriba-izq -> centro (entrante)
+      fArrow("32,14 44,19 46,16 51,23 41,24 43,21 31,17");
+      // Arriba-der <- centro (saliente)
+      fArrow("59,21 69,17 67,14 78,15 73,22 71,19 61,23");
+      // Abajo-izq <- centro (saliente)
+      fArrow("52,27 42,32 44,35 33,34 38,27 40,30 50,25");
+      // Abajo-der -> centro (entrante)
+      fArrow("80,35 68,30 66,33 61,26 71,25 69,28 81,32");
+      // 3 LEDs ovalados verticales en la curva derecha
+      svg.appendChild(svgEl("ellipse", { cx: "79", cy: "50", rx: "1.9", ry: "3", fill: "var(--pt-arrow-fill)", opacity: "0.7" }));
+      svg.appendChild(svgEl("ellipse", { cx: "86", cy: "48", rx: "1.9", ry: "3", fill: "var(--pt-arrow)" }));
+      svg.appendChild(svgEl("ellipse", { cx: "93", cy: "45", rx: "1.9", ry: "3", fill: "var(--pt-arrow-fill)" }));
       return svg;
     }
 
     if (type === "cloud") {
-      const svg = svgEl("svg", { viewBox: "0 0 104 60", width: "82", height: "48", "aria-hidden": "true", focusable: "false" });
+      const svg = svgEl("svg", { viewBox: "0 0 112 64", width: "86", height: "49", class: "pt-dev-svg", "aria-hidden": "true", focusable: "false" });
       svg.appendChild(svgEl("path", {
-        d: "M27 50 h50 c12 0 21 -7 21 -16.5 c0 -8.5 -7.5 -15 -17 -15.5 c-2 -9.5 -11 -15 -22 -15 c-8.5 0 -16 4 -20.5 10.2 c-1.8 -.5 -3.7 -.7 -5.7 -.7 c-9.5 0 -17.3 6.2 -18.5 14.5 C9.5 29 5 33.8 5 39.5 C5 45.6 13.5 50 27 50 z",
+        d: "M28 54 h56 c13 0 22 -7.5 22 -17.5 c0 -9 -8 -15.5 -18 -16 c-2.2 -10 -12 -16 -23.5 -16 c-9 0 -17 4.2 -21.5 10.6 c-2 -.5 -4 -.7 -6 -.7 c-10 0 -18.5 6.5 -19.5 15 C9.5 31 5 36.5 5 42.5 C5 49 14 54 28 54 z",
         fill: "var(--pt-fill-top)",
         ...st,
       }));
@@ -94,31 +97,26 @@
     }
 
     if (type === "server") {
-      const svg = svgEl("svg", { viewBox: "0 0 70 62", width: "54", height: "48", "aria-hidden": "true", focusable: "false" });
-      svg.appendChild(svgEl("rect", { x: "14", y: "5", width: "42", height: "52", rx: "4", fill: "var(--pt-fill)", ...st }));
-      [14, 23, 32].forEach((y) => {
-        svg.appendChild(svgEl("rect", { x: "20", y: String(y), width: "30", height: "5.5", rx: "1", fill: "var(--pt-screen)", stroke: "var(--pt-stroke)", "stroke-width": "1.2" }));
+      const svg = svgEl("svg", { viewBox: "0 0 72 64", width: "56", height: "50", class: "pt-dev-svg", "aria-hidden": "true", focusable: "false" });
+      svg.appendChild(svgEl("rect", { x: "14", y: "5", width: "44", height: "54", rx: "4", fill: "var(--pt-fill)", ...st }));
+      [14, 24, 34].forEach((y) => {
+        svg.appendChild(svgEl("rect", { x: "20", y: String(y), width: "32", height: "5.8", rx: "1", fill: "var(--pt-screen)", stroke: "var(--pt-stroke)", "stroke-width": "1.3" }));
       });
-      svg.appendChild(svgEl("circle", { cx: "24", cy: "47", r: "2.3", fill: "var(--pt-port-up)" }));
-      svg.appendChild(svgEl("circle", { cx: "32", cy: "47", r: "2.3", fill: "var(--pt-arrow)" }));
+      svg.appendChild(svgEl("circle", { cx: "25", cy: "49", r: "2.4", fill: "var(--pt-port-up)" }));
+      svg.appendChild(svgEl("circle", { cx: "34", cy: "49", r: "2.4", fill: "var(--pt-arrow)" }));
       return svg;
     }
 
-    // PC-PT: Monitor + torre + teclado + ratón
-    const svg = svgEl("svg", { viewBox: "0 0 112 68", width: "86", height: "52", "aria-hidden": "true", focusable: "false" });
-    svg.appendChild(svgEl("rect", { x: "8", y: "6", width: "56", height: "36", rx: "4", fill: "var(--pt-fill)", ...st }));
-    svg.appendChild(svgEl("rect", { x: "13", y: "11", width: "46", height: "26", rx: "2", fill: "var(--pt-screen)", stroke: "var(--pt-stroke)", "stroke-width": "1.2" }));
-    // Base monitor
-    svg.appendChild(svgEl("path", { d: "M30 42 l-2 7 h16 l-2 -7 M22 49 h28", fill: "none", ...st }));
-    // Torre
-    svg.appendChild(svgEl("rect", { x: "72", y: "6", width: "26", height: "45", rx: "3", fill: "var(--pt-fill)", ...st }));
-    svg.appendChild(svgEl("line", { x1: "78", y1: "14", x2: "92", y2: "14", stroke: "var(--pt-stroke)", "stroke-width": "1.6" }));
-    svg.appendChild(svgEl("line", { x1: "78", y1: "20", x2: "92", y2: "20", stroke: "var(--pt-stroke)", "stroke-width": "1.6" }));
-    svg.appendChild(svgEl("circle", { cx: "85", cy: "41", r: "2.4", fill: "var(--pt-arrow)" }));
+    // PC-PT SIN torre ("sacale el tarro al pc"): monitor + base + teclado + ratón centrados
+    const svg = svgEl("svg", { viewBox: "0 0 100 68", width: "78", height: "53", class: "pt-dev-svg", "aria-hidden": "true", focusable: "false" });
+    svg.appendChild(svgEl("rect", { x: "14", y: "6", width: "68", height: "40", rx: "4.5", fill: "var(--pt-fill)", ...st }));
+    svg.appendChild(svgEl("rect", { x: "20", y: "11", width: "56", height: "29", rx: "2", fill: "var(--pt-screen)", stroke: "var(--pt-stroke)", "stroke-width": "1.3" }));
+    // Base del monitor
+    svg.appendChild(svgEl("path", { d: "M42 46 l-2 6 h16 l-2 -6 M33 52 h30", fill: "none", ...st }));
     // Teclado
-    svg.appendChild(svgEl("polygon", { points: "10,55 62,55 68,63 4,63", fill: "var(--pt-fill-top)", ...st, "stroke-width": "1.7" }));
-    // Ratón
-    svg.appendChild(svgEl("ellipse", { cx: "85", cy: "59", rx: "7", ry: "4.5", fill: "var(--pt-fill-top)", ...st, "stroke-width": "1.7" }));
+    svg.appendChild(svgEl("polygon", { points: "16,56 72,56 78,64 10,64", fill: "var(--pt-fill-top)", ...st, "stroke-width": "1.8" }));
+    // Ratón a la derecha del teclado
+    svg.appendChild(svgEl("ellipse", { cx: "88", cy: "60", rx: "6.5", ry: "4.2", fill: "var(--pt-fill-top)", ...st, "stroke-width": "1.8" }));
     return svg;
   }
 
@@ -304,39 +302,143 @@
       menu.querySelector("button")?.focus();
     }
 
-    // Actualiza visualmente cables, puntos de puerto y etiquetas durante arrastre en vivo
+    // Calcula estado real de un enlace: "up" (triángulo verde), "warn" (amarillo: negociando/OSPF/ARP) o "down" (rojo: error/down)
+    function linkEndpointStatus(link, nodeId) {
+      const ev = activeEvent();
+      const node = E.findNode(state, nodeId);
+      const otherId = link.from === nodeId ? link.to : link.from;
+      const other = E.findNode(state, otherId);
+      if (ev && ev.linkId === link.id) {
+        if (!ev.ok) return "down";
+        if (ev.protocol === "ARP" || ev.protocol === "NDP" || ev.protocol === "DHCP" || ev.protocol === "DNS") return "warn";
+        return "up";
+      }
+      if (node?.type === "router" && Array.isArray(node.interfaces)) {
+        const downIf = node.interfaces.some((i) => !i.up);
+        if (downIf && other?.type === "router") return "down";
+      }
+      if (other?.type === "router" && Array.isArray(other.interfaces) && other.interfaces.some((i) => !i.up) && node?.type === "router") {
+        return "down";
+      }
+      if (link.mode === "trunk" && Array.isArray(link.allowedVlans) && link.allowedVlans.length < 2) {
+        return "warn";
+      }
+      if (node?.type === "pc" && (!node.ip || (node.ipSource !== "dhcp" && caps.dhcpDns))) {
+        return "warn";
+      }
+      return "up";
+    }
+
+    function statusColor(st) {
+      if (st === "down") return "var(--pt-port-down)";
+      if (st === "warn") return "var(--pt-port-warn)";
+      return "var(--pt-port-up)";
+    }
+
+    // Dibuja cables recortados en PÍXELES REALES al borde exacto de cada icono (nunca atraviesan imágenes ni etiquetas)
     function syncLinkGeometry(canvas, posMap) {
       const svg = canvas.querySelector(".rlab-links-svg");
       if (!svg) return;
-      state.links.forEach((l) => {
-        const a = posMap.get(l.from);
-        const b = posMap.get(l.to);
-        if (!a || !b) return;
-        const line = svg.querySelector(`line[data-link-id="${l.id}"]`);
-        if (line) {
-          line.setAttribute("x1", String(a.x));
-          line.setAttribute("y1", String(a.y));
-          line.setAttribute("x2", String(b.x));
-          line.setAttribute("y2", String(b.y));
-        }
-        const dx = b.x - a.x;
-        const dy = b.y - a.y;
+      const cw = canvas.clientWidth || 800;
+      const ch = canvas.clientHeight || 360;
+      svg.setAttribute("viewBox", `0 0 ${cw} ${ch}`);
+      svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+      svg.replaceChildren();
+
+      const clipToBox = (cx, cy, vx, vy, halfW, halfH) => {
+        const sx = Math.abs(vx) > 0.001 ? halfW / Math.abs(vx) : Infinity;
+        const sy = Math.abs(vy) > 0.001 ? halfH / Math.abs(vy) : Infinity;
+        const t = Math.min(sx, sy);
+        return { x: cx + vx * t, y: cy + vy * t };
+      };
+
+      const iconBounds = (node) => {
+        if (node?.type === "switch") return { hw: 50, hh: 25 };
+        if (node?.type === "router") return { hw: 47, hh: 29 };
+        if (node?.type === "cloud") return { hw: 47, hh: 28 };
+        if (node?.type === "server") return { hw: 32, hh: 29 };
+        return { hw: 44, hh: 30 };
+      };
+
+      const triPoints = (x, y, ux, uy, size = 7) => {
+        const px = -uy;
+        const py = ux;
+        const tipX = x + ux * (size * 1.15);
+        const tipY = y + uy * (size * 1.15);
+        const b1x = x - ux * (size * 0.45) + px * (size * 0.65);
+        const b1y = y - uy * (size * 0.45) + py * (size * 0.65);
+        const b2x = x - ux * (size * 0.45) - px * (size * 0.65);
+        const b2y = y - uy * (size * 0.45) - py * (size * 0.65);
+        return `${tipX.toFixed(1)},${tipY.toFixed(1)} ${b1x.toFixed(1)},${b1y.toFixed(1)} ${b2x.toFixed(1)},${b2y.toFixed(1)}`;
+      };
+
+      const ev = activeEvent();
+      for (const l of state.links) {
+        const nA = E.findNode(state, l.from);
+        const nB = E.findNode(state, l.to);
+        const pA = posMap.get(l.from);
+        const pB = posMap.get(l.to);
+        if (!nA || !nB || !pA || !pB) continue;
+
+        // El centro del icono está ligeramente arriba del centro del botón (por las 2 líneas de texto debajo)
+        const cAx = (pA.x / 100) * cw;
+        const cAy = (pA.y / 100) * ch - 18;
+        const cBx = (pB.x / 100) * cw;
+        const cBy = (pB.y / 100) * ch - 18;
+        const dx = cBx - cAx;
+        const dy = cBy - cAy;
         const dist = Math.hypot(dx, dy) || 1;
-        const isVert = Math.abs(dy) > Math.abs(dx);
-        const off = isVert ? Math.min(16, dist * 0.34) : Math.min(13, dist * 0.28);
-        const p1 = { x: a.x + (dx / dist) * off, y: a.y + (dy / dist) * off };
-        const p2 = { x: b.x - (dx / dist) * off, y: b.y - (dy / dist) * off };
-        const d1 = canvas.querySelector(`[data-port-dot="${l.id}-a"]`);
-        const d2 = canvas.querySelector(`[data-port-dot="${l.id}-b"]`);
-        const l1 = canvas.querySelector(`[data-port-lbl="${l.id}-a"]`);
-        const l2 = canvas.querySelector(`[data-port-lbl="${l.id}-b"]`);
-        if (d1) { d1.style.left = `${p1.x}%`; d1.style.top = `${p1.y}%`; }
-        if (d2) { d2.style.left = `${p2.x}%`; d2.style.top = `${p2.y}%`; }
-        const nx = isVert ? 4.8 : 0;
-        const ny = isVert ? 0 : -5.4;
-        if (l1) { l1.style.left = `${p1.x + nx}%`; l1.style.top = `${p1.y + ny}%`; }
-        if (l2) { l2.style.left = `${p2.x + nx}%`; l2.style.top = `${p2.y + ny}%`; }
-      });
+        const ux = dx / dist;
+        const uy = dy / dist;
+
+        const bA = iconBounds(nA);
+        const bB = iconBounds(nB);
+        // Desplazamiento adicional si la línea sale por abajo para librar el texto del equipo (ej. Cloud-PT / Cloud0)
+        const extraBottomA = uy > 0.6 ? 34 : 0;
+        const extraBottomB = uy < -0.6 ? 34 : 0;
+        const start = clipToBox(cAx, cAy, ux, uy, bA.hw + 4, bA.hh + 4 + extraBottomA);
+        const end = clipToBox(cBx, cBy, -ux, -uy, bB.hw + 4, bB.hh + 4 + extraBottomB);
+
+        const stA = linkEndpointStatus(l, l.from);
+        const stB = linkEndpointStatus(l, l.to);
+        const isDashed = stA === "down" || stB === "down" || (ev && ev.linkId === l.id && (ev.protocol === "ARP" || ev.protocol === "NDP"));
+
+        const cls = ["rlab-link"];
+        if (l.mode === "trunk") cls.push("is-trunk");
+        else if (Number(l.vlan) === 10) cls.push("is-v10");
+        else if (Number(l.vlan) === 20) cls.push("is-v20");
+        if (broadcastView?.linkIds?.includes(l.id)) cls.push("is-broadcast");
+        if (ev && ev.linkId === l.id) cls.push(`is-${String(ev.protocol || "").toLowerCase()}`);
+
+        const line = svgEl("line", {
+          x1: start.x.toFixed(1),
+          y1: start.y.toFixed(1),
+          x2: end.x.toFixed(1),
+          y2: end.y.toFixed(1),
+          class: cls.join(" "),
+          "data-link-id": l.id,
+        });
+        if (isDashed) line.setAttribute("stroke-dasharray", "6 5");
+        svg.appendChild(line);
+
+        // Triángulos de estado exactos como la 3.ª imagen (verde OK, amarillo negociando, rojo fallo)
+        const t1x = start.x + ux * 12;
+        const t1y = start.y + uy * 12;
+        const t2x = end.x - ux * 12;
+        const t2y = end.y - uy * 12;
+        if (Math.hypot(end.x - start.x, end.y - start.y) > 40) {
+          svg.appendChild(svgEl("polygon", {
+            points: triPoints(t1x, t1y, ux, uy, 6.8),
+            fill: statusColor(stA),
+            "data-tri": `${l.id}-a`,
+          }));
+          svg.appendChild(svgEl("polygon", {
+            points: triPoints(t2x, t2y, ux, uy, 6.8),
+            fill: statusColor(stB),
+            "data-tri": `${l.id}-b`,
+          }));
+        }
+      }
     }
 
     function buildCanvas() {
@@ -355,36 +457,10 @@
         return canvas;
       }
 
-      const svg = svgEl("svg", { class: "rlab-links-svg", viewBox: "0 0 100 100", preserveAspectRatio: "none", "aria-hidden": "true" });
+      const svg = svgEl("svg", { class: "rlab-links-svg", "aria-hidden": "true" });
+      canvas.appendChild(svg);
       const posMap = new Map(state.nodes.map((n) => [n.id, nodePos(n)]));
       const ev = activeEvent();
-
-      for (const l of state.links) {
-        const a = posMap.get(l.from);
-        const b = posMap.get(l.to);
-        if (!a || !b) continue;
-        const cls = ["rlab-link"];
-        if (l.mode === "trunk") cls.push("is-trunk");
-        else if (Number(l.vlan) === 10) cls.push("is-v10");
-        else if (Number(l.vlan) === 20) cls.push("is-v20");
-        if (broadcastView?.linkIds?.includes(l.id)) cls.push("is-broadcast");
-        if (ev && ev.linkId === l.id) cls.push(`is-${String(ev.protocol || "").toLowerCase()}`);
-
-        const line = svgEl("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: cls.join(" "), "data-link-id": l.id });
-        line.setAttribute("vector-effect", "non-scaling-stroke");
-        svg.appendChild(line);
-
-        // Puntos de puerto y etiquetas Fa0/x, Gi0/x
-        const isDown = ev && !ev.ok && ev.linkId === l.id;
-        const dotCls = isDown ? "netsim-port-dot-html is-error" : "netsim-port-dot-html";
-        const da = el("span", dotCls); da.dataset.portDot = `${l.id}-a`;
-        const db = el("span", dotCls); db.dataset.portDot = `${l.id}-b`;
-        const la = el("span", "pt-port-label", l.fromPort || "Fa0/1"); la.dataset.portLbl = `${l.id}-a`;
-        const lb = el("span", "pt-port-label", l.toPort || "Fa0/1"); lb.dataset.portLbl = `${l.id}-b`;
-        canvas.append(da, db, la, lb);
-      }
-      canvas.appendChild(svg);
-      syncLinkGeometry(canvas, posMap);
 
       for (const n of state.nodes) {
         const p = posMap.get(n.id);
@@ -537,6 +613,9 @@
         }
       });
 
+      // Ajustar cables y triángulos de inmediato y refinar en el siguiente frame con medidas reales en px
+      syncLinkGeometry(canvas, posMap);
+      requestAnimationFrame(() => syncLinkGeometry(canvas, posMap));
       return canvas;
     }
 

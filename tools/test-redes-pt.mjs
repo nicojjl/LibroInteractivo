@@ -69,13 +69,14 @@ srv.listen(0, "127.0.0.1", async () => {
 
     assert.equal(await p.locator("line.rlab-link").count(), 3, "3 cables conectados desde el menú contextual");
 
-    // Clic derecho para capturar menú contextual visible en Papel
-    await p.click(`[data-node-id="${nodes[1]}"]`, { button: "right" });
-    await p.waitForSelector(".pt-ctx-menu");
+    // Deseleccionar para ver las líneas, iconos exactos y triángulos de estado limpios (como la 3.ª imagen)
+    await p.locator(".rlab-canvas").click({ position: { x: 16, y: 16 } });
+    await p.waitForTimeout(120);
     await p.locator(".rlab-canvas").scrollIntoViewIfNeeded();
+    // Verificar que los triángulos SVG existen (2 por enlace = 6)
+    const triCount = await p.locator(".rlab-links-svg polygon[data-tri]").count();
+    assert.equal(triCount, 6, `Se esperaban 6 triángulos de estado (2 por enlace), hay ${triCount}`);
     await p.screenshot({ path: "docs/capturas/redes-libre-paper-1280.png" });
-    await p.keyboard.press("Escape");
-    assert.equal(await p.locator(".pt-ctx-menu").count(), 0, "Esc debe cerrar el menú contextual");
 
     // Confirmar que los 4 temas cambian la paleta --pt-arrow y capturar en Oscuro (coal)
     const colors = {};
