@@ -988,6 +988,137 @@
         ],
         "expectedOutput": "PC-C1> ipconfig -> 192.168.30.100/24 (dhcp) · GW 192.168.30.1 · DNS 192.168.30.10\nPC-C1> nslookup portal.sala.example -> 192.168.30.10"
       }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "redes-m07-lab",
+      "moduleId": "redes-m07",
+      "code": "M07 · Certamen",
+      "title": "Activa IPv6 en una LAN existente",
+      "estimatedMinutes": 35,
+      "timeNote": "Planificación orientativa (pendiente de piloto humano)",
+      "brief": "Resuelve el conflicto DAD causado por dos direcciones IPv6 equivalentes en PC-1 y PC-2. Asigna direcciones únicas dentro de 2001:db8:10::/64 (se aceptan formas expandidas o comprimidas) manteniendo operativo el servicio IPv4.",
+      "initialTopology": {
+        "version": 2,
+        "nodes": [
+          {
+            "id": "pc-1",
+            "type": "pc",
+            "label": "PC-1",
+            "ip": "192.168.10.10",
+            "prefix": 24,
+            "gateway": "",
+            "ipv6": "2001:db8:10::10",
+            "ipv6Prefix": 64,
+            "linkLocal": "fe80::10",
+            "mac": "02:AA:00:00:00:61",
+            "x": 18,
+            "y": 50
+          },
+          {
+            "id": "sw-0",
+            "type": "switch",
+            "label": "Switch-0",
+            "ports": 24,
+            "mac": "02:AA:00:00:00:95",
+            "x": 50,
+            "y": 50
+          },
+          {
+            "id": "pc-2",
+            "type": "pc",
+            "label": "PC-2",
+            "ip": "192.168.10.20",
+            "prefix": 24,
+            "gateway": "",
+            "ipv6": "2001:0db8:0010:0000:0000:0000:0000:0010",
+            "ipv6Prefix": 64,
+            "linkLocal": "fe80::20",
+            "mac": "02:AA:00:00:00:62",
+            "x": 82,
+            "y": 50
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "pc-1",
+            "to": "sw-0",
+            "fromPort": "Fa0/1",
+            "toPort": "Fa0/1",
+            "mode": "access",
+            "vlan": 1
+          },
+          {
+            "id": "l2",
+            "from": "sw-0",
+            "to": "pc-2",
+            "fromPort": "Fa0/2",
+            "toPort": "Fa0/1",
+            "mode": "access",
+            "vlan": 1
+          }
+        ]
+      },
+      "capabilities": {
+        "addPc": false,
+        "addSwitch": false,
+        "addRouter": false,
+        "vlans": false,
+        "dhcpDns": false,
+        "ipv6": true
+      },
+      "evidencePrompts": [
+        {
+          "id": "m07-ev1",
+          "prompt": "¿Por qué falló inicialmente ping6 aunque el texto de PC-1 y PC-2 se veía diferente?",
+          "options": [
+            {
+              "id": "a",
+              "text": "2001:db8:10::10 y 2001:0db8:0010:0000:0000:0000:0000:0010 son la misma dirección (conflicto DAD)."
+            },
+            {
+              "id": "b",
+              "text": "Los switches L2 bloquean completamente el prefijo 2001:db8::/32."
+            },
+            {
+              "id": "c",
+              "text": "IPv6 no permite usar ceros en ningún octeto."
+            }
+          ],
+          "correct": "a",
+          "hint": "Expande ambas direcciones a 8 grupos de 4 dígitos hexadecimales."
+        },
+        {
+          "id": "m07-ev2",
+          "prompt": "¿Qué par de mensajes NDP reemplaza a ARP en IPv6?",
+          "options": [
+            {
+              "id": "a",
+              "text": "DISCOVER y ACK."
+            },
+            {
+              "id": "b",
+              "text": "Neighbor Solicitation (NS) y Neighbor Advertisement (NA)."
+            },
+            {
+              "id": "c",
+              "text": "DNS Query y NXDOMAIN."
+            }
+          ],
+          "correct": "b",
+          "hint": "Revisa los eventos con etiqueta [NDP] al ejecutar ping6."
+        }
+      ],
+      "referenceSolution": {
+        "summary": "Cambiar la dirección IPv6 de PC-2 a una única dentro de 2001:db8:10::/64 (ej. 2001:db8:10::20 o su forma expandida equivalente) conservando IPv4.",
+        "steps": [
+          "Selecciona PC-2 y cambia IPv6 a 2001:db8:10::20 (o equivalente).",
+          "Ejecuta Enviar ping6 y comprueba NDP NS/NA + ICMPv6 Echo Reply.",
+          "Ejecuta Enviar ping para confirmar continuidad de IPv4."
+        ],
+        "expectedOutput": "PC-1> ping6 2001:db8:10::20 -> ICMPv6 Echo Reply (1 ms)\nPC-1> ping 192.168.10.20 -> Respuesta 1ms"
+      }
     }
   ]
 }

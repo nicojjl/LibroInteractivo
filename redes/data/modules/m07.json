@@ -1,0 +1,160 @@
+{
+  "id": "redes-m07",
+  "code": "M07",
+  "title": "M07 · IPv6 en una LAN",
+  "labId": "redes-m07-lab",
+  "lessons": [
+    {
+      "id": "redes-m07-l1",
+      "code": "M07 · C1",
+      "rawTitle": "Formato IPv6 y reglas de compresión",
+      "plannedMinutes": 26,
+      "summary": "Reconoce ocho grupos hexadecimales de 16 bits, omite ceros a la izquierda y aplica :: una sola vez.",
+      "situation": "Un colega escribe 2001:0db8:0010:0000:0000:0000:0000:0010 y tú escribes 2001:db8:10::10. Aunque el texto luce distinto, ambos nombraron la MISMA dirección.",
+      "visual": {
+        "title": "Equivalencia textual IPv6",
+        "nodes": ["2001:0db8:0010:0000:0000:0000:0000:0010", "==", "2001:db8:10::10"],
+        "alt": "Las reglas de compresión omiten ceros iniciales en cada grupo y reemplazan una sola secuencia de grupos en cero por ::."
+      },
+      "demo": {
+        "output": "Forma larga : 2001:0db8:0010:0000:0000:0000:0000:0010\nForma corta : 2001:db8:10::10\nResultado   : Idénticas (mismo valor de 128 bits)",
+        "lookFor": "Nunca uses :: dos veces en una misma dirección, porque resultaría ambigua al expandirse."
+      },
+      "guided": [
+        "Compara en papel 2001:0db8:10:0:0:0:0:20 y 2001:db8:10::20.",
+        "En el certamen M07, prueba escribir una dirección expandida válida en PC-2.",
+        "Observa que el simulador normaliza y acepta la forma equivalente."
+      ],
+      "challenge": {
+        "prompt": "¿Por qué es inválida la dirección 2001::db8::10?",
+        "hint": "Intenta reconstruir cuántos grupos de ceros van en cada ::.",
+        "solution": "Porque contiene dos veces ::, por lo que no se puede saber de forma única cuántos bloques de 0000 corresponden a cada lado."
+      },
+      "closing": {
+        "summary": "IPv6 usa 128 bits en hexadecimal; varias cadenas distintas pueden representar exactamente la misma dirección.",
+        "check": {
+          "prompt": "¿Qué dirección es equivalente a 2001:0db8:0010:0000:0000:0000:0000:0010?",
+          "options": [
+            { "id": "a", "text": "2001:db8:10::10", "ok": true, "fb": "Exacto: misma dirección comprimida." },
+            { "id": "b", "text": "2001:db8:10::1", "ok": false, "fb": "Omite un cero a la derecha (1 != 10)." },
+            { "id": "c", "text": "2001::db8:10::10", "ok": false, "fb": "No se permite usar :: dos veces." }
+          ]
+        }
+      }
+    },
+    {
+      "id": "redes-m07-l2",
+      "code": "M07 · C2",
+      "rawTitle": "Prefijos /64 y direcciones link-local",
+      "plannedMinutes": 28,
+      "summary": "Distingue las direcciones globales/ULA (/64 de documentación 2001:db8::/32) de las link-local fe80::/10.",
+      "situation": "En una LAN con doble pila, PC-1 necesita un prefijo /64 compartido con PC-2 para alcanzarlo directamente sin router.",
+      "visual": {
+        "title": "Estructura /64 en IPv6",
+        "nodes": ["64 bits de prefijo (2001:db8:10::)", "64 bits de interfaz (::10 / ::20)", "Link-local fe80::"],
+        "alt": "En una LAN IPv6 estándar, el prefijo ocupa los primeros 64 bits y la interfaz los 64 restantes; fe80:: solo vive dentro del enlace local."
+      },
+      "demo": {
+        "output": "PC-1> ipconfig\nPC-1: IPv4 192.168.10.10/24 · IPv6 2001:db8:10::10/64",
+        "lookFor": "Ambos PCs deben compartir los primeros 4 grupos (2001:0db8:0010:0000) para comunicarse directo en /64."
+      },
+      "guided": [
+        "En M07 verifica que PC-1 esté en 2001:db8:10::10/64.",
+        "Asigna a PC-2 una dirección única en 2001:db8:10::/64 (ej. 2001:db8:10::20).",
+        "Confirma que su dirección IPv4 NO se haya borrado."
+      ],
+      "challenge": {
+        "prompt": "¿Por qué se usa 2001:db8::/32 en ejemplos y laboratorios de clase?",
+        "hint": "Es análogo a 192.0.2.0/24 o .example en IPv4.",
+        "solution": "RFC 3849 reserva 2001:db8::/32 exclusivamente para documentación y laboratorios sin colisionar con redes reales en Internet."
+      },
+      "closing": {
+        "summary": "Los primeros 64 bits definen la subred LAN IPv6; fe80:: opera únicamente dentro del enlace local.",
+        "check": {
+          "prompt": "¿Qué par comparte el mismo prefijo /64 en esta LAN?",
+          "options": [
+            { "id": "a", "text": "2001:db8:10::10/64 y 2001:db8:10::20/64", "ok": true, "fb": "Exacto: coinciden los primeros 64 bits." },
+            { "id": "b", "text": "2001:db8:10::10/64 y 2001:db8:20::10/64", "ok": false, "fb": "El tercer bloque difiere (10 vs. 20)." },
+            { "id": "c", "text": "2001:db8:10::10/64 y 2001:db9:10::10/64", "ok": false, "fb": "El segundo bloque difiere (db8 vs. db9)." }
+          ]
+        }
+      }
+    },
+    {
+      "id": "redes-m07-l3",
+      "code": "M07 · C3",
+      "rawTitle": "Descubrimiento de vecinos (NDP) y DAD",
+      "plannedMinutes": 30,
+      "summary": "Reemplaza el modelo ARP por Neighbor Solicitation/Advertisement (NDP) y comprende la detección de direcciones duplicadas (DAD).",
+      "situation": "Al activar IPv6 en PC-2 se dejó accidentalmente la misma dirección equivalente que PC-1. DAD bloquea la comunicación hasta resolver el conflicto.",
+      "visual": {
+        "title": "Flujo NDP y verificación DAD",
+        "nodes": ["1. DAD (¿está libre?)", "2. NDP NS → / ← NA", "3. ICMPv6 Echo"],
+        "alt": "IPv6 no usa ARP: verifica unicidad con DAD, resuelve MAC con NS/NA y luego envía ICMPv6."
+      },
+      "demo": {
+        "output": "[ERROR] Conflicto DAD (IPv6 duplicada)\nDos equipos en la misma LAN comparten 2001:db8:10::10.",
+        "lookFor": "Incluso si un equipo usa la forma expandida y el otro la comprimida, DAD detecta que son la misma dirección."
+      },
+      "guided": [
+        "En M07, pulsa Enviar ping6 ANTES de corregir PC-2 y lee el evento DAD.",
+        "Cambia PC-2 a una dirección única dentro de 2001:db8:10::/64.",
+        "Ejecuta Enviar ping6 y luego ipv6 neighbors en la consola de PC-1."
+      ],
+      "challenge": {
+        "prompt": "¿Qué protocolo cumple en IPv6 la función que ARP cumplía en IPv4?",
+        "hint": "Observa las etiquetas [NDP] en el simulador.",
+        "solution": "NDP (Neighbor Discovery Protocol) mediante mensajes ICMPv6 Neighbor Solicitation (NS) y Neighbor Advertisement (NA)."
+      },
+      "closing": {
+        "summary": "En IPv6, NDP descubre vecinos (NS/NA) y DAD frena colisiones antes de permitir tráfico duplicado.",
+        "check": {
+          "prompt": "Si PC-1 tiene 2001:db8:10::10 y PC-2 tiene 2001:0db8:0010::0010, ¿qué ocurre?",
+          "options": [
+            { "id": "a", "text": "Conflicto DAD: son exactamente la misma dirección IPv6.", "ok": true, "fb": "Exacto: equivalencia canónica genera colisión." },
+            { "id": "b", "text": "Se comunican normalmente por ser textos distintos.", "ok": false, "fb": "La red compara los 128 bits, no la cadena literal." },
+            { "id": "c", "text": "Se desactiva IPv4 automáticamente.", "ok": false, "fb": "El conflicto ocurre en el plano IPv6." }
+          ]
+        }
+      }
+    },
+    {
+      "id": "redes-m07-l4",
+      "code": "M07 · C4",
+      "rawTitle": "Diagnóstico en doble pila (IPv4 + IPv6)",
+      "plannedMinutes": 27,
+      "summary": "Verifica por separado el funcionamiento de IPv4 e IPv6 para confirmar que migrar no rompa el servicio existente.",
+      "situation": "Al activar IPv6 en una oficina real, el requisito es claro: ambos protocolos deben convivir operativos en los mismos PCs.",
+      "visual": {
+        "title": "Doble pila operativa",
+        "nodes": ["IPv4 (ping OK)", "LAN compartida", "IPv6 (ping6 OK)"],
+        "alt": "En doble pila, cada host mantiene una dirección IPv4 y una IPv6 independientes operando sobre la misma interfaz."
+      },
+      "demo": {
+        "output": "PC-1> ping 192.168.10.20  -> Respuesta 1ms\nPC-1> ping6 2001:db8:10::20 -> ICMPv6 Echo Reply (1 ms)",
+        "lookFor": "Prueba siempre AMBOS protocolos por separado antes de dar por concluida una activación dual-stack."
+      },
+      "guided": [
+        "Tras reparar el conflicto IPv6 en M07, ejecuta Enviar ping6.",
+        "Ejecuta también Enviar ping (IPv4) para validar continuidad.",
+        "Comprueba ambas tablas en Consola: arp -a e ipv6 neighbors."
+      ],
+      "challenge": {
+        "prompt": "Si ping6 funciona pero alguien borró por accidente la IPv4 de PC-2, ¿por qué no aprueba el certamen?",
+        "hint": "Doble pila exige continuidad de ambos servicios.",
+        "solution": "Porque los clientes heredados IPv4 perderían conectividad; la evaluación verifica explícitamente ping IPv4 además de ping6."
+      },
+      "closing": {
+        "summary": "Una migración en doble pila solo se acepta cuando IPv6 opera limpio sin degradar ni interrumpir IPv4.",
+        "check": {
+          "prompt": "¿Qué conjunto de pruebas acredita una doble pila funcional en PC-1 ↔ PC-2?",
+          "options": [
+            { "id": "a", "text": "Verificar ping6 (sin conflicto DAD) y también ping IPv4 exitoso.", "ok": true, "fb": "Correcto: ambos planos deben funcionar." },
+            { "id": "b", "text": "Solo verificar que se borró la dirección IPv4.", "ok": false, "fb": "Eso rompería la continuidad de IPv4." },
+            { "id": "c", "text": "Solo mirar si la etiqueta del switch dice v6.", "ok": false, "fb": "Sin pruebas reales no hay evidencia." }
+          ]
+        }
+      }
+    }
+  ]
+}
