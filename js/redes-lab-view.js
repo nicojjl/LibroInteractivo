@@ -33,56 +33,46 @@
     }
   }
 
-  // Iconos vectoriales exactos estilo Packet Tracer adaptables a los 4 temas (--pt-*).
+  // Familia original de iconos vectoriales consistentes y adaptables a los 4 temas (--pt-*).
   function deviceIcon(type) {
-    const st = { stroke: "var(--pt-stroke)", "stroke-width": "2.2", "stroke-linejoin": "round", "stroke-linecap": "round" };
+    const st = { stroke: "var(--pt-stroke)", "stroke-width": "2.1", "stroke-linejoin": "round", "stroke-linecap": "round" };
 
     if (type === "switch") {
-      // Exacto a la 2.ª imagen: tapa limpia con 4 flechas estrictamente dentro + bisel oscuro + 2x10 puertos + 2 LEDs verdes
       const svg = svgEl("svg", { viewBox: "0 0 120 56", width: "92", height: "43", class: "pt-dev-svg", "aria-hidden": "true", focusable: "false" });
-      svg.appendChild(svgEl("polygon", { points: "16,6 104,6 114,22 6,22", fill: "var(--pt-fill-top)", ...st }));
-      svg.appendChild(svgEl("rect", { x: "6", y: "22", width: "108", height: "28", rx: "3", fill: "var(--pt-fill-side)", ...st }));
-      // Bisel interior oscuro donde van los puertos
-      svg.appendChild(svgEl("rect", { x: "10", y: "26", width: "100", height: "20", rx: "2", fill: "var(--pt-port-bg)", opacity: "0.92" }));
-      // 4 flechas horizontales opuestas estrictamente dentro del trapecio superior
-      const arrow = (x1, y1, x2, y2, dir) => {
-        svg.appendChild(svgEl("line", { x1, y1, x2, y2, stroke: "var(--pt-arrow)", "stroke-width": "2.3", "stroke-linecap": "round" }));
-        svg.appendChild(svgEl("polyline", { points: dir > 0 ? `${x2 - 5},${y2 - 3.2} ${x2},${y2} ${x2 - 5},${y2 + 3.2}` : `${x2 + 5},${y2 - 3.2} ${x2},${y2} ${x2 + 5},${y2 + 3.2}`, fill: "none", stroke: "var(--pt-arrow)", "stroke-width": "2.1", "stroke-linecap": "round", "stroke-linejoin": "round" }));
+      svg.appendChild(svgEl("polygon", { points: "16,7 104,7 114,23 6,23", fill: "var(--pt-fill-top)", ...st }));
+      svg.appendChild(svgEl("rect", { x: "6", y: "23", width: "108", height: "27", rx: "3", fill: "var(--pt-fill-side)", ...st }));
+      svg.appendChild(svgEl("rect", { x: "11", y: "27", width: "98", height: "19", rx: "2", fill: "var(--pt-port-bg)" }));
+      const swArrow = (x1, y1, x2, y2, dir) => {
+        svg.appendChild(svgEl("line", { x1, y1, x2, y2, stroke: "var(--pt-arrow)", "stroke-width": "2.2", "stroke-linecap": "round" }));
+        svg.appendChild(svgEl("polyline", { points: dir > 0 ? `${x2 - 4.8},${y2 - 3} ${x2},${y2} ${x2 - 4.8},${y2 + 3}` : `${x2 + 4.8},${y2 - 3} ${x2},${y2} ${x2 + 4.8},${y2 + 3}`, fill: "none", stroke: "var(--pt-arrow)", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round" }));
       };
-      arrow(55, 11, 31, 11, -1);
-      arrow(65, 11, 89, 11, 1);
-      arrow(50, 17, 25, 17, -1);
-      arrow(70, 17, 95, 17, 1);
-      // 2 filas de 9 puertos RJ-45 + 2 LEDs verdes
+      swArrow(55, 12, 31, 12, -1);
+      swArrow(65, 12, 89, 12, 1);
+      swArrow(50, 18, 26, 18, -1);
+      swArrow(70, 18, 94, 18, 1);
       for (let r = 0; r < 2; r++) {
-        for (let c = 0; c < 9; c++) {
-          svg.appendChild(svgEl("rect", { x: String(15 + c * 8.2), y: String(29.5 + r * 7.8), width: "5.2", height: "5.2", rx: "0.7", fill: "var(--pt-fill-side)", opacity: "0.42" }));
+        for (let c = 0; c < 10; c++) {
+          svg.appendChild(svgEl("rect", { x: String(15 + c * 7.6), y: String(30.2 + r * 7.6), width: "4.8", height: "4.8", rx: "0.7", fill: "var(--pt-fill-side)", opacity: "0.52" }));
         }
       }
-      svg.appendChild(svgEl("circle", { cx: "99", cy: "32.5", r: "2.3", fill: "var(--pt-port-up)" }));
-      svg.appendChild(svgEl("circle", { cx: "99", cy: "40", r: "2.3", fill: "var(--pt-port-up)" }));
+      svg.appendChild(svgEl("rect", { x: "94", y: "30.5", width: "5", height: "5", rx: "0.7", fill: "var(--pt-arrow)", opacity: "0.75" }));
+      svg.appendChild(svgEl("circle", { cx: "103", cy: "33", r: "2.2", fill: "var(--pt-port-up)" }));
+      svg.appendChild(svgEl("circle", { cx: "103", cy: "40.2", r: "2.2", fill: "var(--pt-port-up)" }));
       return svg;
     }
 
     if (type === "router") {
-      // Exacto a la 1.ª imagen: cilindro 3D + 4 flechas gruesas rellenas con borde + 3 LEDs verticales en el frente derecho
       const svg = svgEl("svg", { viewBox: "0 0 112 66", width: "86", height: "50", class: "pt-dev-svg", "aria-hidden": "true", focusable: "false" });
-      svg.appendChild(svgEl("path", { d: "M10 25 v18 c0 10.5 20.5 18 46 18 s46 -7.5 46 -18 v-18 z", fill: "var(--pt-fill-side)", ...st }));
-      svg.appendChild(svgEl("ellipse", { cx: "56", cy: "25", rx: "46", ry: "18", fill: "var(--pt-fill-top)", ...st }));
-      // 4 flechas gruesas rellenas con contorno oscuro (exacto a referencia 1)
-      const fArrow = (pts) => svg.appendChild(svgEl("polygon", { points: pts, fill: "var(--pt-arrow-fill)", stroke: "var(--pt-stroke)", "stroke-width": "1.6", "stroke-linejoin": "round" }));
-      // Arriba-izq -> centro (entrante)
+      svg.appendChild(svgEl("path", { d: "M10 25 v19 c0 10.2 20.5 17.5 46 17.5 s46 -7.3 46 -17.5 v-19 z", fill: "var(--pt-fill-side)", ...st }));
+      svg.appendChild(svgEl("ellipse", { cx: "56", cy: "25", rx: "46", ry: "17.5", fill: "var(--pt-fill-top)", ...st }));
+      const fArrow = (pts) => svg.appendChild(svgEl("polygon", { points: pts, fill: "var(--pt-arrow-fill)", stroke: "var(--pt-stroke)", "stroke-width": "1.5", "stroke-linejoin": "round" }));
       fArrow("32,14 44,19 46,16 51,23 41,24 43,21 31,17");
-      // Arriba-der <- centro (saliente)
       fArrow("59,21 69,17 67,14 78,15 73,22 71,19 61,23");
-      // Abajo-izq <- centro (saliente)
       fArrow("52,27 42,32 44,35 33,34 38,27 40,30 50,25");
-      // Abajo-der -> centro (entrante)
       fArrow("80,35 68,30 66,33 61,26 71,25 69,28 81,32");
-      // 3 LEDs ovalados verticales en la curva derecha
-      svg.appendChild(svgEl("ellipse", { cx: "79", cy: "50", rx: "1.9", ry: "3", fill: "var(--pt-arrow-fill)", opacity: "0.7" }));
-      svg.appendChild(svgEl("ellipse", { cx: "86", cy: "48", rx: "1.9", ry: "3", fill: "var(--pt-arrow)" }));
-      svg.appendChild(svgEl("ellipse", { cx: "93", cy: "45", rx: "1.9", ry: "3", fill: "var(--pt-arrow-fill)" }));
+      svg.appendChild(svgEl("ellipse", { cx: "78", cy: "50", rx: "2", ry: "3", fill: "var(--pt-port-up)" }));
+      svg.appendChild(svgEl("ellipse", { cx: "85", cy: "48", rx: "2", ry: "3", fill: "var(--pt-arrow)" }));
+      svg.appendChild(svgEl("ellipse", { cx: "92", cy: "45", rx: "2", ry: "3", fill: "var(--pt-arrow-fill)" }));
       return svg;
     }
 
@@ -93,30 +83,108 @@
         fill: "var(--pt-fill-top)",
         ...st,
       }));
+      svg.appendChild(svgEl("path", { d: "M31 44 h46", stroke: "var(--pt-arrow)", "stroke-width": "1.8", "stroke-dasharray": "4 4", opacity: "0.55" }));
       return svg;
     }
 
     if (type === "server") {
-      const svg = svgEl("svg", { viewBox: "0 0 72 64", width: "56", height: "50", class: "pt-dev-svg", "aria-hidden": "true", focusable: "false" });
-      svg.appendChild(svgEl("rect", { x: "14", y: "5", width: "44", height: "54", rx: "4", fill: "var(--pt-fill)", ...st }));
+      const svg = svgEl("svg", { viewBox: "0 0 76 68", width: "58", height: "52", class: "pt-dev-svg", "aria-hidden": "true", focusable: "false" });
+      svg.appendChild(svgEl("rect", { x: "14", y: "5", width: "48", height: "58", rx: "5", fill: "var(--pt-fill-side)", ...st }));
+      svg.appendChild(svgEl("rect", { x: "18", y: "9", width: "40", height: "38", rx: "2.5", fill: "var(--pt-fill-top)", stroke: "var(--pt-stroke)", "stroke-width": "1.3" }));
       [14, 24, 34].forEach((y) => {
-        svg.appendChild(svgEl("rect", { x: "20", y: String(y), width: "32", height: "5.8", rx: "1", fill: "var(--pt-screen)", stroke: "var(--pt-stroke)", "stroke-width": "1.3" }));
+        svg.appendChild(svgEl("rect", { x: "22", y: String(y), width: "32", height: "6.2", rx: "1.2", fill: "var(--pt-port-bg)" }));
+        svg.appendChild(svgEl("circle", { cx: "27", cy: String(y + 3.1), r: "1.5", fill: "var(--pt-port-up)" }));
       });
-      svg.appendChild(svgEl("circle", { cx: "25", cy: "49", r: "2.4", fill: "var(--pt-port-up)" }));
-      svg.appendChild(svgEl("circle", { cx: "34", cy: "49", r: "2.4", fill: "var(--pt-arrow)" }));
+      svg.appendChild(svgEl("rect", { x: "22", y: "52", width: "16", height: "5", rx: "1", fill: "var(--pt-arrow)", opacity: "0.7" }));
+      svg.appendChild(svgEl("circle", { cx: "51", cy: "54.5", r: "2.6", fill: "var(--pt-port-up)" }));
       return svg;
     }
 
-    // PC-PT SIN torre ("sacale el tarro al pc"): monitor + base + teclado + ratón centrados
+    // PC: monitor widescreen + base + teclado + ratón (sin torre, silueta limpia)
     const svg = svgEl("svg", { viewBox: "0 0 100 68", width: "78", height: "53", class: "pt-dev-svg", "aria-hidden": "true", focusable: "false" });
     svg.appendChild(svgEl("rect", { x: "14", y: "6", width: "68", height: "40", rx: "4.5", fill: "var(--pt-fill)", ...st }));
     svg.appendChild(svgEl("rect", { x: "20", y: "11", width: "56", height: "29", rx: "2", fill: "var(--pt-screen)", stroke: "var(--pt-stroke)", "stroke-width": "1.3" }));
-    // Base del monitor
+    svg.appendChild(svgEl("line", { x1: "28", y1: "20", x2: "48", y2: "20", stroke: "var(--pt-arrow)", "stroke-width": "1.8", opacity: "0.45", "stroke-linecap": "round" }));
+    svg.appendChild(svgEl("line", { x1: "28", y1: "27", x2: "60", y2: "27", stroke: "var(--pt-stroke)", "stroke-width": "1.5", opacity: "0.28", "stroke-linecap": "round" }));
     svg.appendChild(svgEl("path", { d: "M42 46 l-2 6 h16 l-2 -6 M33 52 h30", fill: "none", ...st }));
-    // Teclado
     svg.appendChild(svgEl("polygon", { points: "16,56 72,56 78,64 10,64", fill: "var(--pt-fill-top)", ...st, "stroke-width": "1.8" }));
-    // Ratón a la derecha del teclado
     svg.appendChild(svgEl("ellipse", { cx: "88", cy: "60", rx: "6.5", ry: "4.2", fill: "var(--pt-fill-top)", ...st, "stroke-width": "1.8" }));
+    return svg;
+  }
+
+  // Ilustración original del panel frontal/trasero para ubicar puertos en el inspector
+  function deviceHardwareSvg(node, portStatuses) {
+    const portColor = (p) => {
+      if (!p) return "var(--pt-fill-side)";
+      if (p.status === "incompatible") return "var(--pt-arrow-fill)";
+      if (p.status === "occupied") return p.up === false ? "var(--pt-port-down)" : "var(--pt-port-up)";
+      return p.up === false ? "var(--pt-port-down)" : "var(--pt-fill-side)";
+    };
+    const svg = svgEl("svg", { viewBox: "0 0 280 68", class: "pt-hw-svg", role: "img", "aria-label": `Panel de puertos de ${node.label}` });
+    svg.appendChild(svgEl("rect", { x: "6", y: "10", width: "268", height: "48", rx: "6", fill: "var(--pt-port-bg)", stroke: "var(--pt-stroke)", "stroke-width": "1.8" }));
+
+    if (node.type === "pc") {
+      const fe = portStatuses.find((p) => p.name === "FastEthernet0");
+      const rs = portStatuses.find((p) => p.name === "RS 232");
+      svg.appendChild(svgEl("text", { x: "18", y: "26", fill: "#cbd5e1", "font-size": "9", "font-family": "system-ui, sans-serif" })).textContent = "PANEL TRASERO · PC";
+      svg.appendChild(svgEl("rect", { x: "20", y: "32", width: "28", height: "18", rx: "3", fill: portColor(fe), stroke: "#cbd5e1", "stroke-width": "1.2" }));
+      svg.appendChild(svgEl("text", { x: "55", y: "44", fill: "#f8fafc", "font-size": "9.5", "font-family": "monospace" })).textContent = "Fa0";
+      svg.appendChild(svgEl("rect", { x: "96", y: "34", width: "30", height: "14", rx: "3", fill: portColor(rs), stroke: "#cbd5e1", "stroke-width": "1.2" }));
+      svg.appendChild(svgEl("text", { x: "132", y: "44", fill: "#cbd5e1", "font-size": "9", "font-family": "monospace" })).textContent = "RS 232";
+      svg.appendChild(svgEl("circle", { cx: "248", cy: "34", r: "7", fill: "var(--pt-port-up)", stroke: "#cbd5e1", "stroke-width": "1.2" }));
+      return svg;
+    }
+
+    if (node.type === "server") {
+      const fe = portStatuses.find((p) => p.name === "FastEthernet0");
+      const cs = portStatuses.find((p) => p.name === "Console");
+      svg.appendChild(svgEl("text", { x: "18", y: "24", fill: "#cbd5e1", "font-size": "8.5", "font-family": "system-ui, sans-serif" })).textContent = "FRONTAL RACK · SERVER";
+      for (let b = 0; b < 3; b++) {
+        svg.appendChild(svgEl("rect", { x: String(18 + b * 46), y: "30", width: "40", height: "20", rx: "2", fill: "var(--pt-fill-side)", opacity: "0.28", stroke: "#94a3b8", "stroke-width": "1" }));
+      }
+      svg.appendChild(svgEl("rect", { x: "172", y: "31", width: "22", height: "18", rx: "2.5", fill: portColor(fe), stroke: "#cbd5e1", "stroke-width": "1.2" }));
+      svg.appendChild(svgEl("text", { x: "198", y: "43", fill: "#f8fafc", "font-size": "9", "font-family": "monospace" })).textContent = "Fa0";
+      svg.appendChild(svgEl("rect", { x: "226", y: "31", width: "18", height: "18", rx: "2.5", fill: portColor(cs), stroke: "#cbd5e1", "stroke-width": "1.2" }));
+      svg.appendChild(svgEl("text", { x: "247", y: "43", fill: "#cbd5e1", "font-size": "8.2", "font-family": "monospace" })).textContent = "Con";
+      return svg;
+    }
+
+    if (node.type === "router") {
+      const eth = portStatuses.filter((p) => p.kind === "ethernet");
+      const cs = portStatuses.find((p) => p.name === "Console");
+      svg.appendChild(svgEl("text", { x: "18", y: "23", fill: "#cbd5e1", "font-size": "8.5", "font-family": "system-ui, sans-serif" })).textContent = "PANEL TRASERO · ROUTER";
+      eth.slice(0, 3).forEach((p, idx) => {
+        const x = 18 + idx * 62;
+        svg.appendChild(svgEl("rect", { x: String(x), y: "30", width: "26", height: "18", rx: "3", fill: portColor(p), stroke: "#cbd5e1", "stroke-width": "1.2" }));
+        svg.appendChild(svgEl("text", { x: String(x + 30), y: "42", fill: "#f8fafc", "font-size": "8.5", "font-family": "monospace" })).textContent = `G0/${idx}`;
+      });
+      svg.appendChild(svgEl("rect", { x: "212", y: "30", width: "22", height: "18", rx: "3", fill: portColor(cs), stroke: "#cbd5e1", "stroke-width": "1.2" }));
+      svg.appendChild(svgEl("text", { x: "238", y: "42", fill: "#cbd5e1", "font-size": "8", "font-family": "monospace" })).textContent = "Con";
+      return svg;
+    }
+
+    if (node.type === "switch") {
+      svg.appendChild(svgEl("text", { x: "16", y: "21", fill: "#cbd5e1", "font-size": "8", "font-family": "system-ui, sans-serif" })).textContent = "FRONTAL · SWITCH 24 PUERTOS + 2 UPLINK";
+      for (let i = 0; i < 24; i++) {
+        const row = i < 12 ? 0 : 1;
+        const col = i % 12;
+        const p = portStatuses.find((x) => x.name === `FastEthernet0/${i + 1}`);
+        svg.appendChild(svgEl("rect", { x: String(16 + col * 16), y: String(26 + row * 14), width: "12", height: "10", rx: "1.5", fill: portColor(p), stroke: "#94a3b8", "stroke-width": "0.9" }));
+      }
+      ["GigabitEthernet0/1", "GigabitEthernet0/2"].forEach((name, idx) => {
+        const p = portStatuses.find((x) => x.name === name);
+        svg.appendChild(svgEl("rect", { x: String(216 + idx * 18), y: "28", width: "14", height: "12", rx: "1.5", fill: portColor(p), stroke: "#cbd5e1", "stroke-width": "1" }));
+      });
+      const cs = portStatuses.find((x) => x.name === "Console");
+      svg.appendChild(svgEl("rect", { x: "254", y: "38", width: "12", height: "12", rx: "1.5", fill: portColor(cs), stroke: "#cbd5e1", "stroke-width": "1" }));
+      return svg;
+    }
+
+    svg.appendChild(svgEl("text", { x: "18", y: "24", fill: "#cbd5e1", "font-size": "8.5", "font-family": "system-ui, sans-serif" })).textContent = "NUBE · ACCESOS WAN/LAN";
+    portStatuses.slice(0, 4).forEach((p, idx) => {
+      svg.appendChild(svgEl("rect", { x: String(20 + idx * 60), y: "30", width: "26", height: "18", rx: "3", fill: portColor(p), stroke: "#cbd5e1", "stroke-width": "1.2" }));
+      svg.appendChild(svgEl("text", { x: String(50 + idx * 60), y: "42", fill: "#f8fafc", "font-size": "8.5", "font-family": "monospace" })).textContent = `F0/${idx}`;
+    });
     return svg;
   }
 
@@ -142,6 +210,7 @@
     let submitted = Boolean(savedAttempt?.submitted);
 
     let activeTab = "topology";
+    let inspectorTab = "config";
     let tool = "select";
     let cableType = null;
     let selectedId = null;
@@ -357,7 +426,7 @@
         } else if (e.key === "Escape") {
           e.preventDefault();
           e.stopPropagation();
-          closePortMenu(true);
+          cancelCableMode("Conexión cancelada.", true);
         }
       });
 
@@ -392,16 +461,30 @@
 
     function nodePos(n) {
       if (isMobile()) {
+        const switches = state.nodes.filter((x) => x.type === "switch" || x.type === "router");
+        const others = state.nodes.filter((x) => x.type !== "switch" && x.type !== "router");
+        if (state.nodes.length >= 3 && switches.length === 1 && others.length >= 2) {
+          if (n.id === switches[0].id) return { x: 50, y: 48 };
+          const idx = others.findIndex((x) => x.id === n.id);
+          const half = Math.ceil(others.length / 2);
+          const isTop = idx < half;
+          const row = isTop ? others.slice(0, half) : others.slice(half);
+          const ri = row.findIndex((x) => x.id === n.id);
+          return {
+            x: row.length === 1 ? 50 : 25 + (50 * ri) / (row.length - 1),
+            y: isTop ? 18 : 80,
+          };
+        }
         const ordered = [...state.nodes].sort((a, b) => a.y - b.y || a.x - b.x);
         const i = ordered.findIndex((x) => x.id === n.id);
         const count = Math.max(1, ordered.length);
-        if (count >= 5) {
+        if (count >= 4) {
           const col = i % 2;
           const row = Math.floor(i / 2);
           const rows = Math.ceil(count / 2);
-          return { x: col === 0 ? 27 : 73, y: rows === 1 ? 50 : 16 + (68 * row) / (rows - 1) };
+          return { x: col === 0 ? 27 : 73, y: rows === 1 ? 50 : 18 + (64 * row) / (rows - 1) };
         }
-        return { x: 50, y: count === 1 ? 50 : 14 + (72 * i) / (count - 1) };
+        return { x: 50, y: count === 1 ? 50 : 16 + (68 * i) / (count - 1) };
       }
       return { x: n.x, y: n.y };
     }
@@ -573,11 +656,11 @@
       };
 
       const iconBounds = (node) => {
-        if (node?.type === "switch") return { hw: 50, hh: 25 };
-        if (node?.type === "router") return { hw: 47, hh: 29 };
-        if (node?.type === "cloud") return { hw: 47, hh: 28 };
-        if (node?.type === "server") return { hw: 32, hh: 29 };
-        return { hw: 44, hh: 30 };
+        if (node?.type === "switch") return { hw: 46, hh: 22 };
+        if (node?.type === "router") return { hw: 43, hh: 25 };
+        if (node?.type === "cloud") return { hw: 43, hh: 24 };
+        if (node?.type === "server") return { hw: 29, hh: 26 };
+        return { hw: 39, hh: 24 };
       };
 
       const triPoints = (x, y, ux, uy, size = 7) => {
@@ -600,11 +683,11 @@
         const pB = posMap.get(l.to);
         if (!nA || !nB || !pA || !pB) continue;
 
-        // El centro del icono está ligeramente arriba del centro del botón (por las 2 líneas de texto debajo)
+        // El centro del icono está levemente arriba del centro del botón (1 línea de nombre debajo)
         const cAx = (pA.x / 100) * cw;
-        const cAy = (pA.y / 100) * ch - 18;
+        const cAy = (pA.y / 100) * ch - 9;
         const cBx = (pB.x / 100) * cw;
-        const cBy = (pB.y / 100) * ch - 18;
+        const cBy = (pB.y / 100) * ch - 9;
         const dx = cBx - cAx;
         const dy = cBy - cAy;
         const dist = Math.hypot(dx, dy) || 1;
@@ -613,11 +696,11 @@
 
         const bA = iconBounds(nA);
         const bB = iconBounds(nB);
-        // Desplazamiento adicional si la línea sale por abajo para librar el texto del equipo (ej. Cloud-PT / Cloud0)
-        const extraBottomA = uy > 0.6 ? 34 : 0;
-        const extraBottomB = uy < -0.6 ? 34 : 0;
-        const start = clipToBox(cAx, cAy, ux, uy, bA.hw + 4, bA.hh + 4 + extraBottomA);
-        const end = clipToBox(cBx, cBy, -ux, -uy, bB.hw + 4, bB.hh + 4 + extraBottomB);
+        // Holgura extra al salir por abajo para librar el nombre del equipo en vista móvil vertical
+        const extraBottomA = uy > 0.55 ? 24 : 0;
+        const extraBottomB = uy < -0.55 ? 24 : 0;
+        const start = clipToBox(cAx, cAy, ux, uy, bA.hw + 3, bA.hh + 3 + extraBottomA);
+        const end = clipToBox(cBx, cBy, -ux, -uy, bB.hw + 3, bB.hh + 3 + extraBottomB);
 
         const stA = linkEndpointStatus(l, l.from);
         const stB = linkEndpointStatus(l, l.to);
@@ -742,10 +825,8 @@
         btn.setAttribute("aria-label", `${modelForType(n.type)} ${sub}`);
         btn.append(
           deviceIcon(n.type),
-          el("span", "pt-model-label", modelForType(n.type)),
           el("span", "pt-name-label", n.label)
         );
-        if (n.ip) btn.appendChild(el("span", "rlab-node-sub", `${n.ip}${n.ipv6 ? " · v6" : ""}`));
 
         // Arrastre libre con actualización instantánea de cables y etiquetas
         btn.addEventListener("pointerdown", (e) => {
@@ -883,9 +964,99 @@
       const n = E.findNode(state, selectedId);
       if (!n) return null;
 
-      const panel = el("section", "rlab-panel");
-      panel.setAttribute("aria-label", `Configuración de ${n.label}`);
-      panel.appendChild(el("strong", "", `Configuración · ${modelForType(n.type)} (${n.label})`));
+      const portStatuses = E.getPortStatuses(state, n.id, "ethernet");
+      const availTabs = n.type === "cloud"
+        ? [["interfaces", "Interfaces"]]
+        : [["interfaces", "Interfaces"], ["config", "Configuración"], ["console", "Consola"]];
+      if (!availTabs.some(([id]) => id === inspectorTab)) inspectorTab = availTabs[0][0];
+
+      const panel = el("aside", "rlab-panel pt-inspector");
+      panel.setAttribute("aria-label", `Inspector de ${n.label}`);
+
+      const head = el("div", "pt-insp-head");
+      const titleBox = el("div", "pt-insp-title");
+      titleBox.append(
+        el("strong", "", n.label),
+        el("span", "pt-port-sub", `${modelForType(n.type)}${n.ip ? ` · ${n.ip}/${n.prefix ?? 24}` : ""}`)
+      );
+      const closeBtn = el("button", "rlab-btn pt-insp-close", "× Cerrar");
+      closeBtn.type = "button";
+      closeBtn.setAttribute("aria-label", "Cerrar inspector");
+      closeBtn.addEventListener("click", () => { selectedId = null; render(); });
+      head.append(titleBox, closeBtn);
+      panel.append(head, deviceHardwareSvg(n, portStatuses));
+
+      const iTabs = el("div", "pt-insp-tabs");
+      iTabs.setAttribute("role", "tablist");
+      iTabs.setAttribute("aria-label", "Secciones del inspector");
+      availTabs.forEach(([id, lbl]) => {
+        const tb = el("button", "pt-insp-tab", lbl);
+        tb.type = "button";
+        tb.setAttribute("role", "tab");
+        tb.dataset.inspTab = id;
+        tb.setAttribute("aria-selected", String(inspectorTab === id));
+        tb.addEventListener("click", () => { inspectorTab = id; render(); });
+        iTabs.appendChild(tb);
+      });
+      panel.appendChild(iTabs);
+
+      if (inspectorTab === "interfaces") {
+        const list = el("div", "pt-iface-list");
+        portStatuses.forEach((p) => {
+          const isLinked = p.status === "occupied";
+          const row = el(isLinked ? "button" : "div", `pt-iface-row is-${p.status}${selectedLinkId && p.linkId === selectedLinkId ? " is-active" : ""}`);
+          if (isLinked) {
+            row.type = "button";
+            row.dataset.highlightLink = p.linkId;
+            row.setAttribute("aria-label", `Resaltar cable de ${p.name} hacia ${p.peerLabel}`);
+            row.addEventListener("click", () => {
+              selectedLinkId = selectedLinkId === p.linkId ? null : p.linkId;
+              render();
+            });
+          }
+          const top = el("span", "pt-port-row");
+          const stateText = isLinked ? (p.up === false ? "Down" : "Activo") : (p.status === "incompatible" ? "Serie" : (p.up === false ? "Down" : "Libre"));
+          top.append(
+            el("span", "pt-port-name", p.name),
+            el("span", `pt-port-badge is-${isLinked && p.up !== false ? "free" : (p.status === "incompatible" ? "incompatible" : (p.up === false ? "incompatible" : "occupied"))}`, stateText)
+          );
+          const subTxt = isLinked ? `→ ${p.peerLabel} (${p.peerPort})` : (p.detail || p.reason);
+          row.append(top, el("span", "pt-port-reason", subTxt));
+          list.appendChild(row);
+        });
+        panel.appendChild(list);
+        return panel;
+      }
+
+      if (inspectorTab === "console" && n.type !== "cloud") {
+        const term = el("div", "rlab-term pt-insp-term");
+        term.setAttribute("role", "log");
+        term.setAttribute("aria-live", "polite");
+        const lines = state.consoleHistory[n.id] || [];
+        if (!lines.length) term.appendChild(el("p", "", "Escribe un comando (ej. help, ipconfig, show ip route)."));
+        lines.forEach((item) => term.appendChild(el("p", `is-${item.kind}`, item.text)));
+
+        const cForm = el("form", "rlab-fields");
+        const cInp = el("input");
+        cInp.type = "text";
+        cInp.id = "pt-insp-con-input";
+        cInp.placeholder = "ipconfig / ping / help";
+        cInp.style.flex = "1";
+        cInp.style.minWidth = "120px";
+        cInp.setAttribute("aria-label", `Comando en ${n.label}`);
+        const cBtn = el("button", "rlab-btn rlab-btn-primary", "Ejecutar");
+        cBtn.type = "submit";
+        cForm.append(cInp, cBtn);
+        cForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          state = E.runCommand(state, n.id, cInp.value).state;
+          persist();
+          render();
+          container.querySelector("#pt-insp-con-input")?.focus();
+        });
+        panel.append(term, cForm);
+        return panel;
+      }
 
       const fields = el("div", "rlab-fields");
       const errP = el("p", "rlab-err", "");
@@ -1485,7 +1656,7 @@
           b.type = "button";
           b.addEventListener("click", () => {
             const count = state.nodes.length;
-            const opts = isFreeLab ? { x: 20 + ((count * 19) % 62), y: 24 + ((count * 21) % 52) } : {};
+            const opts = isFreeLab ? { x: 22 + ((count * 36) % 60), y: 28 + ((count * 26) % 42) } : {};
             const r = E.addNode(state, type, opts);
             if (r.ok) {
               state = r.state;
@@ -1548,7 +1719,11 @@
         });
         tb.append(db);
 
-        card.append(tb, cablePalette, buildCanvas());
+        const insp = buildInspector();
+        const ws = el("div", `rlab-workspace ${insp ? "has-inspector" : ""}`.trim());
+        ws.appendChild(buildCanvas());
+        if (insp) ws.appendChild(insp);
+        card.append(tb, cablePalette, ws);
         if (selectedLinkId) {
           const lnk = E.findLink(state, selectedLinkId);
           if (lnk) {
@@ -1577,8 +1752,8 @@
             card.appendChild(bar);
           }
         }
-        const insp = buildInspector();
-        if (insp) card.appendChild(insp);
+        const _oldInspSlot = null;
+        void _oldInspSlot;
         card.append(buildActions(), buildEventsPanel(false));
       } else if (activeTab === "events") {
         card.append(buildCanvas(), buildActions(), buildEventsPanel(true));

@@ -286,12 +286,13 @@ async function runBrowser() {
       assert.ok(h1.includes(l.title), `Certamen ${l.id} debe mostrar su título`);
     }
 
-    // Probar ambas variantes de M08 desde su ruta normal
+    // Probar ambas variantes de M08 desde su ruta normal (IP ahora vive en el inspector lateral)
     await page.goto(`${base}/#redes-m08-lab`, { waitUntil: "domcontentloaded" });
     await page.waitForSelector('button:has-text("Variante A")');
     await page.click('button:has-text("Variante B")');
     assert.equal(await page.locator('button:has-text("Variante B")').getAttribute("aria-pressed"), "true");
-    assert.ok((await page.locator(".rlab-node[data-node-id=\"pc-adm2\"]").innerText()).includes("192.168.10.99"));
+    await page.click('.rlab-node[data-node-id="pc-adm2"]');
+    assert.ok((await page.locator(".pt-inspector").innerText()).includes("192.168.10.99"));
     await page.click('button:has-text("Variante A")');
     assert.equal(await page.locator('button:has-text("Variante A")').getAttribute("aria-pressed"), "true");
 
@@ -338,9 +339,27 @@ async function runBrowser() {
     await page.click(`.rlab-node[data-node-id="${freePc}"]`);
     assert.equal(await page.locator('.pt-port-menu button[data-port-name="FastEthernet0"]').getAttribute("data-port-status"), "occupied");
     await page.keyboard.press("Escape");
-    // Seleccionar cable y desconectar
-    await page.locator("line.rlab-link-hit").first().focus();
-    await page.keyboard.press("Enter");
+    // Abrir menú de puertos del Router (captura opcional) y verificar interfaz GigabitEthernet0/0/0 ocupada
+    await page.click('button[data-cable-tool="ethernet"]');
+    await page.click(`.rlab-node[data-node-id="${freeRt}"]`);
+    await page.waitForSelector('.pt-port-menu button[data-port-name="GigabitEthernet0/0/0"]');
+    assert.equal(await page.locator('.pt-port-menu button[data-port-name="GigabitEthernet0/0/0"]').getAttribute("data-port-status"), "occupied");
+    if (WRITE_SHOTS) await page.screenshot({ path: path.join(shotDir, "redes-b2-router-ports-1280.png"), fullPage: false });
+    await page.keyboard.press("Escape");
+    // Inspector lateral del PC: Interfaces (resalta cable) + Configuración + Consola
+    await page.click(`.rlab-node[data-node-id="${freePc}"]`);
+    await page.waitForSelector(".pt-inspector");
+    await page.click('.pt-insp-tab[data-insp-tab="interfaces"]');
+    await page.locator(".pt-iface-row[data-highlight-link]").first().click();
+    assert.equal(await page.locator("line.rlab-link.is-selected-link").count(), 1, "Elegir puerto conectado debe resaltar su cable");
+    if (WRITE_SHOTS) await page.screenshot({ path: path.join(shotDir, "redes-b2-pc-inspector-1280.png"), fullPage: false });
+    await page.click('.pt-insp-tab[data-insp-tab="console"]');
+    await page.fill("#pt-insp-con-input", "ipconfig");
+    await page.click('.pt-inspector form button[type="submit"]');
+    assert.ok((await page.locator(".pt-insp-term").innerText()).includes("IPv4"));
+    await page.click(".pt-insp-close");
+    // El cable sigue resaltado; comprobar barra de cable y desconectar
+    assert.equal(await page.locator(".pt-link-bar").count(), 1, "La barra de cable seleccionado debe seguir visible");
     await page.click('.pt-link-bar button:has-text("Desconectar")');
     assert.equal(await page.locator("line.rlab-link").count(), 0, "Desconectar debe eliminar el enlace");
 
@@ -386,7 +405,7 @@ async function runBrowser() {
 
     if (WRITE_SHOTS) {
       await page.click('button[data-rlab-tab="topology"]');
-      await page.screenshot({ path: path.join(shotDir, "redes-m01-lab-1280.png"), fullPage: false });
+      await page.screenshot({ path: path.join(shotDir, "redes-b2-lan-1280.png"), fullPage: false });
       await page.click('button[data-rlab-tab="rubric"]');
     }
 
@@ -424,7 +443,9 @@ async function runBrowser() {
       const overflow = await mPage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
       assert.equal(overflow, false, `Móvil 390 px en #${route} no debe tener overflow horizontal`);
       if (WRITE_SHOTS && route === "redes-m01-lab") {
-        await mPage.screenshot({ path: path.join(shotDir, "redes-m01-lab-390.png"), fullPage: false });
+        await mPage.locator(".rlab-canvas").scrollIntoViewIfNeeded();
+        await mPage.waitForTimeout(100);
+        await mPage.screenshot({ path: path.join(shotDir, "redes-b2-lan-390.png"), fullPage: false });
       }
     }
     await mCtx.close();

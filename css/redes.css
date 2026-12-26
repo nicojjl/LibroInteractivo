@@ -376,6 +376,130 @@
   justify-content: flex-end;
 }
 
+/* Workspace lado a lado: lienzo + inspector lateral */
+.rlab-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .rlab-workspace.has-inspector {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+}
+
+.pt-inspector {
+  max-height: 520px;
+  overflow-y: auto;
+  border-left: 3px solid var(--accent);
+}
+
+.pt-insp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.pt-insp-title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+}
+
+.pt-insp-close {
+  padding: 0.22rem 0.52rem;
+  font-size: 0.76rem;
+}
+
+.pt-hw-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.pt-insp-tabs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  background: var(--inline-code-bg);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.pt-insp-tab {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--fg-muted);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.34rem 0.35rem;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.pt-insp-tab[aria-selected="true"] {
+  background: var(--accent);
+  color: #fff;
+}
+
+[data-theme="ayu"] .pt-insp-tab[aria-selected="true"] {
+  color: #0f1419;
+}
+
+.pt-iface-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.pt-iface-row {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--border);
+  background: var(--code-card-bg);
+  color: var(--fg);
+  border-radius: 6px;
+  padding: 0.38rem 0.52rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  font-family: inherit;
+}
+
+button.pt-iface-row {
+  cursor: pointer;
+}
+
+button.pt-iface-row:hover,
+button.pt-iface-row:focus-visible,
+.pt-iface-row.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  outline: none;
+}
+
+.pt-insp-term {
+  min-height: 120px;
+  max-height: 180px;
+}
+
+.pt-name-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--fg);
+}
+
 /* Laboratorio interactivo */
 .rlab-card {
   background: var(--code-card-bg);
