@@ -1,0 +1,105 @@
+/* Estilos compartidos de shell: Progreso plegable (03), navegación del índice (04) y panel Personalizar (05–06). */
+
+.sidebar-progress-toggle {
+  appearance: none;
+  width: 100%;
+  margin-top: 0.45rem;
+  padding: 0.42rem 0.55rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.06);
+  color: inherit;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.sidebar-progress-toggle:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.sidebar-progress-toggle:focus-visible {
+  outline: 2px solid var(--accent, #b8561c);
+  outline-offset: 2px;
+}
+
+.sidebar-progress-chevron {
+  display: inline-block;
+  font-size: 0.8rem;
+  transition: transform 0.15s ease;
+}
+
+.sidebar-progress-toggle[aria-expanded="true"] .sidebar-progress-chevron {
+  transform: rotate(90deg);
+}
+
+.sidebar-course-stats.is-collapsed {
+  display: none;
+}
+
+#sidebar-progress-panel {
+  margin-top: 0.45rem;
+  padding-top: 0.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+#sidebar-progress-panel[hidden] {
+  display: none;
+}
+
+.sidebar-stat-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.26rem;
+}
+
+.sidebar-stat-row .progress-summary {
+  font-size: 0.78rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.progress-pct {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.9;
+  min-width: 2.6rem;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.sidebar-progress-detail-link {
+  margin-top: 0.42rem;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: inherit;
+  opacity: 0.88;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  align-self: flex-start;
+  padding: 0.15rem 0;
+}
+
+.sidebar-progress-detail-link:hover,
+.sidebar-progress-detail-link:focus-visible {
+  opacity: 1;
+}
+
+/* Mantener altura/ancho estable al abrir/cerrar en móvil y escritorio */
+.sidebar-header {
+  gap: 0.2rem;
+}

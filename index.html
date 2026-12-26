@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="styles.css?v=0c313e87" />
   <link rel="stylesheet" href="css/pasos-idea.css?v=1ff09ce1" />
   <link rel="stylesheet" href="css/lenguajes.css?v=67dd423f" />
+  <link rel="stylesheet" href="css/ui-shell.css" />
 </head>
 <body>
   <a href="#contenido" class="skip-link">Saltar al contenido</a>
@@ -48,25 +49,37 @@
         <a href="#portada" class="brand-link">
           <svg class="sidebar-icon" aria-hidden="true" focusable="false"><use href="assets/sidebar-icons.svg#book"></use></svg> <span class="brand-title">LibroInteractivo</span>
         </a>
-        <div class="sidebar-course-stats">
-          <span id="progress-summary" class="progress-summary">Python: 0 / 165</span>
+        <button id="sidebar-progress-toggle" class="sidebar-progress-toggle" type="button" aria-expanded="false" aria-controls="sidebar-progress-panel">
+          <span class="sidebar-progress-toggle-label">Progreso</span>
+          <span id="sidebar-progress-chevron" class="sidebar-progress-chevron" aria-hidden="true">▸</span>
+        </button>
+        <div id="sidebar-progress-panel" class="sidebar-course-stats is-collapsed" role="region" aria-label="Resumen de progreso por curso" hidden>
+          <div class="sidebar-stat-row">
+            <span id="progress-summary" class="progress-summary">Python: 0 / 165</span>
+            <span id="progress-pct" class="progress-pct" aria-hidden="true">0%</span>
+          </div>
           <div class="sidebar-progress-track" aria-hidden="true"><div id="progress-bar" class="sidebar-progress-fill"></div></div>
-          <div class="sidebar-english-summary">
-            <span id="ingles-progress-summary" class="progress-summary" aria-live="polite"></span>
+          <div class="sidebar-stat-row">
+            <span id="ingles-progress-summary" class="progress-summary" aria-live="polite">Inglés: 0/343</span>
+            <span id="ingles-progress-pct" class="progress-pct" aria-hidden="true">0%</span>
           </div>
           <div class="sidebar-progress-track" aria-hidden="true"><div id="ingles-progress-bar" class="sidebar-progress-fill"></div></div>
-          <div class="sidebar-english-summary">
+          <div class="sidebar-stat-row">
             <span id="opt-progress-summary" class="progress-summary" aria-live="polite">Optimización: 0/29</span>
+            <span id="opt-progress-pct" class="progress-pct" aria-hidden="true">0%</span>
           </div>
           <div class="sidebar-progress-track" aria-hidden="true"><div id="opt-progress-bar" class="sidebar-progress-fill"></div></div>
-          <div class="sidebar-english-summary">
+          <div class="sidebar-stat-row">
             <span id="tel335-progress-summary" class="progress-summary" aria-live="polite">Aplicación web: 0/56</span>
+            <span id="tel335-progress-pct" class="progress-pct" aria-hidden="true">0%</span>
           </div>
           <div class="sidebar-progress-track" aria-hidden="true"><div id="tel335-progress-bar" class="sidebar-progress-fill"></div></div>
-          <div class="sidebar-english-summary">
+          <div class="sidebar-stat-row">
             <span id="redes-progress-summary" class="progress-summary" aria-live="polite">Redes: 0/32</span>
+            <span id="redes-progress-pct" class="progress-pct" aria-hidden="true">0%</span>
           </div>
           <div class="sidebar-progress-track" aria-hidden="true"><div id="redes-progress-bar" class="sidebar-progress-fill"></div></div>
+          <a href="#mi-progreso" class="sidebar-progress-detail-link">Ver estadísticas detalladas</a>
         </div>
         <button id="sidebar-close" class="icon-btn mobile-only" aria-label="Cerrar índice" title="Cerrar índice">✕</button>
       </div>
@@ -311,5 +324,6 @@
   <script defer src="app.js?v=0e83b111"></script>
   <script defer src="js/lenguajes.js?v=2cc33c56"></script>
   <script defer src="js/m2-l1-pilot.js?v=6126cb40"></script>
+  <script defer src="js/ui-shell.js"></script>
 </body>
 </html>
