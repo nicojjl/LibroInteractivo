@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "51a881b82a";
+const CACHE_VERSION = "4e19582c0c";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -34,7 +34,7 @@ const PRECACHE_SHELL = [
   "blood/optimizacion/kernels.mjs",
   "css/lenguajes.css?v=67dd423f",
   "css/pasos-idea.css?v=1ff09ce1",
-  "css/ui-shell.css",
+  "css/ui-shell.css?v=41706d99",
   "data/certamenes/m1.js",
   "data/certamenes/m10.js",
   "data/certamenes/m11.js",
@@ -59,7 +59,7 @@ const PRECACHE_SHELL = [
   "data/certamenes/mportafolio.js",
   "data/certamenes/mweb.js",
   "data/glossary.json",
-  "data/manifest.js?v=05ddb42c",
+  "data/manifest.js?v=41e01636",
   "index.html",
   "js/app/certamen.js?v=6f159c1d",
   "js/app/html.js?v=0f1fdb13",
@@ -75,7 +75,7 @@ const PRECACHE_SHELL = [
   "js/seo-redirect.js",
   "js/storage.js?v=43b3a06a",
   "js/tel335-route.js",
-  "js/ui-shell.js",
+  "js/ui-shell.js?v=0431e762",
   "manifest.webmanifest?v=062ac110",
   "optimizacion/data/caso-telematico.json",
   "optimizacion/data/encargos.json",
@@ -569,7 +569,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/exercises/mod-9.js?v=305c02c7",
   "data/exercises/mportafolio.js?v=f8cdd7e7",
   "data/exercises/mweb.js?v=ee6193d6",
-  "data/intro.js?v=82aca2e1",
+  "data/intro.js?v=f0848c22",
   "data/mod0.js?v=96182f60",
   "data/mod10_part1.js?v=612e201d",
   "data/mod10_part2.js?v=e4cbc61d",
