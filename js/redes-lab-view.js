@@ -143,12 +143,19 @@
 
     let activeTab = "topology";
     let tool = "select";
+    let cableType = null;
     let selectedId = null;
+    let selectedLinkId = null;
+    let cableSrc = null; // { nodeId, portId, portName }
     let cableSrcId = null;
     let broadcastView = null;
     let consoleNodeId = state.nodes.find((n) => n.type === "pc")?.id || state.nodes[0]?.id || null;
     let feedbackBanner = "";
     let activeCtxMenu = null;
+    let activePortMenu = null;
+    let lastPortTriggerId = null;
+    let activeCanvasRef = null;
+    let activePosMapRef = null;
     let dragState = null;
     const caps = lab.capabilities || {};
 
@@ -157,6 +164,216 @@
         activeCtxMenu.remove();
         activeCtxMenu = null;
       }
+    }
+
+    function closePortMenu(restoreFocus = false) {
+      if (activePortMenu) {
+        activePortMenu.remove();
+        activePortMenu = null;
+      }
+      if (restoreFocus && lastPortTriggerId) {
+        const target = container.querySelector(`.rlab-node[data-node-id="${lastPortTriggerId}"]`);
+        target?.focus();
+      }
+    }
+
+    function cancelCableMode(msg = "Conexión cancelada.", restoreFocus = false) {
+      const had = tool === "cable" || cableSrc || activePortMenu;
+      closePortMenu(false);
+      tool = "select";
+      cableType = null;
+      cableSrc = null;
+      cableSrcId = null;
+      if (had) feedbackBanner = msg;
+      render();
+      if (restoreFocus && lastPortTriggerId) {
+        container.querySelector(`.rlab-node[data-node-id="${lastPortTriggerId}"]`)?.focus();
+      }
+    }
+
+    function updatePreviewLine(clientX, clientY) {
+      if (!activeCanvasRef || !cableSrc || !activePosMapRef) return;
+      const svg = activeCanvasRef.querySelector(".rlab-links-svg");
+      if (!svg) return;
+      let pl = svg.querySelector(".rlab-link-preview");
+      if (!pl) {
+        pl = svgEl("line", { class: "rlab-link-preview", "aria-hidden": "true" });
+        svg.appendChild(pl);
+      }
+      const rect = activeCanvasRef.getBoundingClientRect();
+      const pSrc = activePosMapRef.get(cableSrc.nodeId);
+      if (!pSrc) return;
+      const x1 = (pSrc.x / 100) * rect.width;
+      const y1 = (pSrc.y / 100) * rect.height - 16;
+      const x2 = Math.min(rect.width, Math.max(0, clientX - rect.left));
+      const y2 = Math.min(rect.height, Math.max(0, clientY - rect.top));
+      pl.setAttribute("x1", x1.toFixed(1));
+      pl.setAttribute("y1", y1.toFixed(1));
+      pl.setAttribute("x2", x2.toFixed(1));
+      pl.setAttribute("y2", y2.toFixed(1));
+    }
+
+    function openPortMenu(node, anchorBtn) {
+      closeCtxMenu();
+      closePortMenu(false);
+      lastPortTriggerId = node.id;
+      const cType = cableType || "auto";
+      const isDest = Boolean(cableSrc && cableSrc.nodeId !== node.id);
+      const statuses = E.getPortStatuses(state, node.id, cType);
+
+      const menu = el("div", "pt-port-menu");
+      menu.setAttribute("role", "menu");
+      menu.dataset.portMenuNode = node.id;
+      menu.setAttribute("aria-label", `${isDest ? "Puerto de destino" : "Puerto de origen"} en ${node.label}`);
+
+      const head = el("div", "pt-port-head");
+      head.append(
+        el("strong", "", `${isDest ? "Destino" : "Origen"} · ${node.label}`),
+        el("span", "pt-port-sub", `${modelForType(node.type)} · Cable ${cType === "auto" ? "Automático" : "Ethernet"}`)
+      );
+      menu.appendChild(head);
+
+      const list = el("div", "pt-port-list");
+      const pickPort = (portInfo) => {
+        if (portInfo.status !== "free") {
+          feedbackBanner = `${portInfo.name} (${portInfo.statusLabel}): ${portInfo.reason}`;
+          announce?.(feedbackBanner);
+          const msgEl = menu.querySelector(".pt-port-msg");
+          if (msgEl) {
+            msgEl.textContent = feedbackBanner;
+            msgEl.hidden = false;
+          }
+          return;
+        }
+        if (!cableSrc || cableSrc.nodeId === node.id) {
+          cableSrc = { nodeId: node.id, portId: portInfo.id, portName: portInfo.name };
+          cableSrcId = node.id;
+          selectedId = null;
+          selectedLinkId = null;
+          feedbackBanner = `Origen: ${node.label} (${portInfo.name}). Elige equipo de destino o pulsa Esc para cancelar.`;
+          announce?.(feedbackBanner);
+          closePortMenu(false);
+          render();
+          return;
+        }
+        const res = E.connectNodes(state, cableSrc.nodeId, node.id, {
+          cableType: cType,
+          fromPort: cableSrc.portId,
+          toPort: portInfo.id,
+        });
+        const srcNode = E.findNode(state, cableSrc.nodeId);
+        if (!res.ok) {
+          feedbackBanner = res.error;
+          announce?.(feedbackBanner);
+          const msgEl = menu.querySelector(".pt-port-msg");
+          if (msgEl) { msgEl.textContent = res.error; msgEl.hidden = false; }
+          return;
+        }
+        const fromLabel = srcNode ? `${srcNode.label} (${cableSrc.portName})` : cableSrc.nodeId;
+        state = res.state;
+        cableSrc = null;
+        cableSrcId = null;
+        tool = "select";
+        cableType = null;
+        selectedLinkId = res.linkId;
+        feedbackBanner = `Conectado: ${fromLabel} ↔ ${node.label} (${portInfo.name}).`;
+        announce?.(feedbackBanner);
+        closePortMenu(false);
+        persist();
+        render();
+      };
+
+      if (cType === "auto") {
+        const firstFree = statuses.find((p) => p.status === "free");
+        if (firstFree) {
+          const autoBtn = el("button", "pt-port-item is-auto");
+          autoBtn.type = "button";
+          autoBtn.setAttribute("role", "menuitem");
+          autoBtn.append(
+            el("span", "pt-port-name", `Automático (${firstFree.name})`),
+            el("span", "pt-port-badge is-free", "Libre")
+          );
+          autoBtn.addEventListener("click", (e) => { e.stopPropagation(); pickPort(firstFree); });
+          list.appendChild(autoBtn);
+        }
+      }
+
+      statuses.forEach((p, idx) => {
+        const btn = el("button", `pt-port-item is-${p.status}`);
+        btn.type = "button";
+        btn.setAttribute("role", "menuitem");
+        btn.dataset.portId = p.id;
+        btn.dataset.portName = p.name;
+        btn.dataset.portStatus = p.status;
+        if (p.status !== "free") btn.setAttribute("aria-disabled", "true");
+        const reasonId = `pt-pr-${node.id}-${idx}`;
+        btn.setAttribute("aria-describedby", reasonId);
+        const top = el("span", "pt-port-row");
+        top.append(
+          el("span", "pt-port-name", p.name),
+          el("span", `pt-port-badge is-${p.status}`, p.statusLabel)
+        );
+        const rsn = el("span", "pt-port-reason", p.reason);
+        rsn.id = reasonId;
+        btn.append(top, rsn);
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          pickPort(p);
+        });
+        list.appendChild(btn);
+      });
+
+      const msgEl = el("p", "pt-port-msg", "");
+      msgEl.hidden = true;
+      msgEl.setAttribute("role", "status");
+      msgEl.setAttribute("aria-live", "polite");
+
+      const foot = el("div", "pt-port-foot");
+      const cancelBtn = el("button", "rlab-btn", "Cancelar conexión");
+      cancelBtn.type = "button";
+      cancelBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        cancelCableMode("Conexión cancelada.", true);
+      });
+      foot.appendChild(cancelBtn);
+
+      menu.append(list, msgEl, foot);
+      menu.addEventListener("click", (e) => e.stopPropagation());
+      menu.addEventListener("keydown", (e) => {
+        const items = [...menu.querySelectorAll('[role="menuitem"]')];
+        const i = items.indexOf(document.activeElement);
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          items[(i + 1) % items.length]?.focus();
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          items[(i - 1 + items.length) % items.length]?.focus();
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          items[0]?.focus();
+        } else if (e.key === "End") {
+          e.preventDefault();
+          items[items.length - 1]?.focus();
+        } else if (e.key === "Escape") {
+          e.preventDefault();
+          e.stopPropagation();
+          closePortMenu(true);
+        }
+      });
+
+      // Anclar junto al equipo sin reconstruir el lienzo
+      document.body.appendChild(menu);
+      const rect = anchorBtn.getBoundingClientRect();
+      const mr = menu.getBoundingClientRect();
+      let left = rect.right + 8;
+      if (left + mr.width > window.innerWidth - 12) left = Math.max(12, rect.left - mr.width - 8);
+      if (left + mr.width > window.innerWidth - 12) left = Math.max(12, window.innerWidth - mr.width - 12);
+      const top = Math.min(window.innerHeight - mr.height - 12, Math.max(12, rect.top - 10));
+      menu.style.left = `${left}px`;
+      menu.style.top = `${top}px`;
+      activePortMenu = menu;
+      const firstFocus = menu.querySelector('[role="menuitem"]');
+      firstFocus?.focus();
     }
 
     function persist() {
@@ -210,13 +427,16 @@
         return b;
       };
 
-      // Submenú rápido: enlazar cable directamente con otro equipo
-      addItem("Enlazar cable (elegir destino)...", () => {
+      // Submenú rápido: enlazar cable directamente por interfaz
+      addItem("Enlazar cable Ethernet (elegir puerto)...", () => {
         tool = "cable";
-        cableSrcId = node.id;
+        cableType = "ethernet";
+        cableSrc = null;
+        cableSrcId = null;
         selectedId = node.id;
-        feedbackBanner = `Origen de cable: ${node.label}. Haz clic en el equipo destino.`;
         render();
+        const anchor = container.querySelector(`.rlab-node[data-node-id="${node.id}"]`);
+        if (anchor) openPortMenu(node, anchor);
       });
 
       const others = state.nodes.filter((o) => o.id !== node.id);
@@ -408,6 +628,7 @@
         else if (Number(l.vlan) === 10) cls.push("is-v10");
         else if (Number(l.vlan) === 20) cls.push("is-v20");
         if (broadcastView?.linkIds?.includes(l.id)) cls.push("is-broadcast");
+        if (selectedLinkId === l.id) cls.push("is-selected-link");
         if (ev && ev.linkId === l.id) cls.push(`is-${String(ev.protocol || "").toLowerCase()}`);
 
         const line = svgEl("line", {
@@ -420,6 +641,45 @@
         });
         if (isDashed) line.setAttribute("stroke-dasharray", "6 5");
         svg.appendChild(line);
+
+        // Área táctil/clicable del cable para seleccionar y desconectar
+        const pNameA = E.portDisplayName(nA, l.fromPort);
+        const pNameB = E.portDisplayName(nB, l.toPort);
+        const hit = svgEl("line", {
+          x1: start.x.toFixed(1),
+          y1: start.y.toFixed(1),
+          x2: end.x.toFixed(1),
+          y2: end.y.toFixed(1),
+          class: "rlab-link-hit",
+          "data-link-hit": l.id,
+          role: "button",
+          tabindex: "0",
+          "aria-label": `Cable de ${nA.label} (${pNameA}) a ${nB.label} (${pNameB})`,
+        });
+        const selectLink = (evt) => {
+          evt.stopPropagation();
+          closeCtxMenu();
+          closePortMenu(false);
+          if (tool === "delete") {
+            state = E.removeLink(state, l.id).state;
+            selectedLinkId = null;
+            feedbackBanner = `Cable desconectado: ${nA.label} (${pNameA}) ↔ ${nB.label} (${pNameB}).`;
+            persist();
+            render();
+            return;
+          }
+          selectedId = null;
+          selectedLinkId = selectedLinkId === l.id ? null : l.id;
+          render();
+        };
+        hit.addEventListener("click", selectLink);
+        hit.addEventListener("keydown", (evt) => {
+          if (evt.key === "Enter" || evt.key === " ") {
+            evt.preventDefault();
+            selectLink(evt);
+          }
+        });
+        svg.appendChild(hit);
 
         // Triángulos de estado exactos como la 3.ª imagen (verde OK, amarillo negociando, rojo fallo)
         const t1x = start.x + ux * 12;
@@ -457,9 +717,11 @@
         return canvas;
       }
 
-      const svg = svgEl("svg", { class: "rlab-links-svg", "aria-hidden": "true" });
+      const svg = svgEl("svg", { class: "rlab-links-svg", "aria-hidden": "false" });
       canvas.appendChild(svg);
       const posMap = new Map(state.nodes.map((n) => [n.id, nodePos(n)]));
+      activeCanvasRef = canvas;
+      activePosMapRef = posMap;
       const ev = activeEvent();
 
       for (const n of state.nodes) {
@@ -582,20 +844,10 @@
             return;
           }
           if (tool === "cable") {
-            if (!cableSrcId) {
-              cableSrcId = n.id;
-              selectedId = n.id;
-              feedbackBanner = `Origen de cable: ${n.label}. Elige el destino.`;
-              render();
-              return;
-            }
-            const res = E.connectNodes(state, cableSrcId, n.id);
-            cableSrcId = null;
-            feedbackBanner = res.ok ? `Conectado con ${n.label}.` : res.error;
-            if (res.ok) { state = res.state; persist(); }
-            render();
+            openPortMenu(n, btn);
             return;
           }
+          selectedLinkId = null;
           selectedId = selectedId === n.id ? null : n.id;
           if (n.type !== "cloud") consoleNodeId = n.id;
           render();
@@ -604,11 +856,18 @@
         canvas.appendChild(btn);
       }
 
+      canvas.addEventListener("pointermove", (e) => {
+        if (tool === "cable" && cableSrc && !isMobile()) {
+          updatePreviewLine(e.clientX, e.clientY);
+        }
+      });
+
       canvas.addEventListener("click", () => {
         closeCtxMenu();
-        if (selectedId || cableSrcId) {
+        closePortMenu(false);
+        if (selectedId || selectedLinkId) {
           selectedId = null;
-          cableSrcId = null;
+          selectedLinkId = null;
           render();
         }
       });
@@ -1245,13 +1504,79 @@
         if (caps.addServer) addBtn("+ Servidor", "server");
         if (caps.addCloud) addBtn("+ Nube", "cloud");
 
-        const cb = el("button", "rlab-btn", "Cable"); cb.type = "button"; cb.setAttribute("aria-pressed", String(tool === "cable"));
-        cb.addEventListener("click", () => { tool = tool === "cable" ? "select" : "cable"; cableSrcId = null; render(); });
-        const db = el("button", "rlab-btn", "Eliminar"); db.type = "button"; db.setAttribute("aria-pressed", String(tool === "delete"));
-        db.addEventListener("click", () => { tool = tool === "delete" ? "select" : "delete"; cableSrcId = null; render(); });
-        tb.append(cb, db);
+        const cablePalette = el("div", "pt-cable-palette");
+        cablePalette.setAttribute("role", "toolbar");
+        cablePalette.setAttribute("aria-label", "Paleta de cables");
+        cablePalette.appendChild(el("span", "pt-cable-lbl", "Cables:"));
+        E.CABLE_TYPES.forEach((ct) => {
+          const b = el("button", "rlab-btn pt-cable-btn", ct.label);
+          b.type = "button";
+          b.dataset.cableTool = ct.id;
+          b.title = ct.desc;
+          b.setAttribute("aria-pressed", String(tool === "cable" && cableType === ct.id));
+          b.addEventListener("click", () => {
+            if (tool === "cable" && cableType === ct.id) {
+              cancelCableMode("Modo cable desactivado.");
+              return;
+            }
+            tool = "cable";
+            cableType = ct.id;
+            cableSrc = null;
+            cableSrcId = null;
+            selectedLinkId = null;
+            feedbackBanner = `Cable ${ct.label}: pulsa el equipo de origen para elegir su puerto.`;
+            render();
+          });
+          cablePalette.appendChild(b);
+        });
+        if (tool === "cable") {
+          const cancelBtn = el("button", "rlab-btn pt-cable-cancel", "Cancelar conexión");
+          cancelBtn.type = "button";
+          cancelBtn.id = "rlab-cancel-cable";
+          cancelBtn.addEventListener("click", () => cancelCableMode("Conexión cancelada.", true));
+          cablePalette.appendChild(cancelBtn);
+        }
 
-        card.append(tb, buildCanvas());
+        const db = el("button", "rlab-btn", "Eliminar"); db.type = "button"; db.setAttribute("aria-pressed", String(tool === "delete"));
+        db.addEventListener("click", () => {
+          closePortMenu(false);
+          cableSrc = null;
+          cableSrcId = null;
+          cableType = null;
+          tool = tool === "delete" ? "select" : "delete";
+          render();
+        });
+        tb.append(db);
+
+        card.append(tb, cablePalette, buildCanvas());
+        if (selectedLinkId) {
+          const lnk = E.findLink(state, selectedLinkId);
+          if (lnk) {
+            const nA = E.findNode(state, lnk.from);
+            const nB = E.findNode(state, lnk.to);
+            const pA = nA ? E.portDisplayName(nA, lnk.fromPort) : lnk.fromPort;
+            const pB = nB ? E.portDisplayName(nB, lnk.toPort) : lnk.toPort;
+            const bar = el("div", "pt-link-bar");
+            bar.setAttribute("role", "region");
+            bar.setAttribute("aria-label", "Cable seleccionado");
+            bar.append(
+              el("span", "", `Cable seleccionado: ${nA?.label || lnk.from} (${pA}) ↔ ${nB?.label || lnk.to} (${pB})`),
+              (() => {
+                const disc = el("button", "rlab-btn is-danger-btn", "Desconectar");
+                disc.type = "button";
+                disc.addEventListener("click", () => {
+                  state = E.removeLink(state, lnk.id).state;
+                  selectedLinkId = null;
+                  feedbackBanner = `Cable desconectado: ${nA?.label || lnk.from} (${pA}) ↔ ${nB?.label || lnk.to} (${pB}).`;
+                  persist();
+                  render();
+                });
+                return disc;
+              })()
+            );
+            card.appendChild(bar);
+          }
+        }
         const insp = buildInspector();
         if (insp) card.appendChild(insp);
         card.append(buildActions(), buildEventsPanel(false));
@@ -1266,14 +1591,22 @@
       container.replaceChildren(card);
     }
 
-    const onGlobalClick = () => closeCtxMenu();
-    const onGlobalKey = (e) => { if (e.key === "Escape") closeCtxMenu(); };
+    const onGlobalClick = () => { closeCtxMenu(); closePortMenu(false); };
+    const onGlobalKey = (e) => {
+      if (e.key === "Escape") {
+        if (activeCtxMenu) { closeCtxMenu(); return; }
+        if (activePortMenu || tool === "cable" || cableSrc) {
+          cancelCableMode("Conexión cancelada.", true);
+        }
+      }
+    };
     document.addEventListener("click", onGlobalClick);
     document.addEventListener("keydown", onGlobalKey);
     render();
 
     return () => {
       closeCtxMenu();
+      closePortMenu(false);
       document.removeEventListener("click", onGlobalClick);
       document.removeEventListener("keydown", onGlobalKey);
     };

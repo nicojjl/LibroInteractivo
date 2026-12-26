@@ -184,6 +184,198 @@
   color: var(--fg-muted);
 }
 
+/* Paleta de cables y menú de puertos */
+.pt-cable-palette {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.65rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 0.8rem;
+}
+
+.pt-cable-lbl {
+  font-weight: 700;
+  color: var(--fg-muted);
+  margin-right: 0.15rem;
+}
+
+.pt-cable-cancel,
+.is-danger-btn {
+  border-color: var(--pt-port-down, #b91c1c);
+  color: var(--pt-port-down, #b91c1c);
+}
+
+.rlab-link-hit {
+  stroke: transparent;
+  stroke-width: 14;
+  fill: none;
+  pointer-events: stroke;
+  cursor: pointer;
+}
+
+.rlab-link-hit:focus-visible {
+  outline: none;
+  stroke: color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.rlab-link.is-selected-link {
+  stroke: var(--accent);
+  stroke-width: 4;
+}
+
+.rlab-link-preview {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 4;
+  pointer-events: none;
+}
+
+.pt-link-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 8px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.pt-port-menu {
+  position: fixed;
+  z-index: 9998;
+  width: min(310px, calc(100vw - 24px));
+  max-height: min(380px, calc(100vh - 24px));
+  display: flex;
+  flex-direction: column;
+  background: var(--code-card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+
+.pt-port-head {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  font-size: 0.84rem;
+}
+
+.pt-port-sub {
+  font-size: 0.74rem;
+  color: var(--fg-muted);
+}
+
+.pt-port-list {
+  overflow-y: auto;
+  padding: 0.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.pt-port-item {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg);
+  border-radius: 7px;
+  padding: 0.44rem 0.6rem;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  font-family: inherit;
+}
+
+.pt-port-item:hover,
+.pt-port-item:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  outline: none;
+}
+
+.pt-port-item.is-occupied,
+.pt-port-item.is-incompatible {
+  opacity: 0.82;
+}
+
+.pt-port-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.pt-port-name {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.79rem;
+  font-weight: 700;
+}
+
+.pt-port-badge {
+  font-size: 0.69rem;
+  font-weight: 700;
+  padding: 0.1rem 0.42rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+.pt-port-badge.is-free {
+  background: color-mix(in srgb, var(--pt-port-up, #1f8a5b) 16%, transparent);
+  color: var(--pt-port-up, #1f8a5b);
+  border-color: color-mix(in srgb, var(--pt-port-up, #1f8a5b) 40%, transparent);
+}
+
+.pt-port-badge.is-occupied {
+  background: color-mix(in srgb, var(--pt-port-warn, #d98a00) 16%, transparent);
+  color: var(--pt-port-warn, #9a6200);
+  border-color: color-mix(in srgb, var(--pt-port-warn, #d98a00) 40%, transparent);
+}
+
+.pt-port-badge.is-incompatible {
+  background: color-mix(in srgb, var(--pt-port-down, #b91c1c) 14%, transparent);
+  color: var(--pt-port-down, #b91c1c);
+  border-color: color-mix(in srgb, var(--pt-port-down, #b91c1c) 38%, transparent);
+}
+
+.pt-port-reason {
+  font-size: 0.72rem;
+  color: var(--fg-muted);
+}
+
+.pt-port-msg {
+  margin: 0;
+  padding: 0.4rem 0.7rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--pt-port-down, #b91c1c);
+  background: color-mix(in srgb, var(--pt-port-down, #b91c1c) 10%, transparent);
+  border-top: 1px solid var(--border);
+}
+
+.pt-port-foot {
+  padding: 0.45rem 0.65rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+}
+
 /* Laboratorio interactivo */
 .rlab-card {
   background: var(--code-card-bg);

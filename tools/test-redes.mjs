@@ -192,7 +192,38 @@ const execPing6 = (s, a, b) => E.runAll(E.tracePing6(s, a, b).state);
   b = E.resolveDns(b, "pc-adm1", "intranet.oficina.example").state;
   assert.equal(G.gradeLab(l, b, { "m08-ev1": "a", "m08-ev2": "b" }).total, 100);
 }
-console.log("  ✅ Los 8 evaluadores (evidencia real, obsoleta, MC-only, alternativa, legado) OK");
+{
+  // Bloque 1: Validación de cableado por interfaces (PC FastEthernet0 -> Router GigabitEthernet0/0/0, ocupado, incompatible, auto)
+  let s = E.createState({ nodes: [], links: [] });
+  const rPc = E.addNode(s, "pc", { id: "pc-t", label: "PC-T" }); s = rPc.state;
+  const rRt = E.addNode(s, "router", { id: "r-t", label: "R-T" }); s = rRt.state;
+  // RS 232 y Console no son compatibles con Ethernet
+  const incPc = E.connectNodes(s, "pc-t", "r-t", { cableType: "ethernet", fromPort: "RS 232", toPort: "GigabitEthernet0/0/0" });
+  assert.equal(incPc.ok, false);
+  assert.ok(incPc.error.toLowerCase().includes("no compatible"));
+  const incRt = E.connectNodes(s, "pc-t", "r-t", { cableType: "ethernet", fromPort: "FastEthernet0", toPort: "Console" });
+  assert.equal(incRt.ok, false);
+  assert.ok(incRt.error.toLowerCase().includes("no compatible"));
+  // Conexión explícita PC FastEthernet0 -> Router GigabitEthernet0/0/0
+  const okConn = E.connectNodes(s, "pc-t", "r-t", { cableType: "ethernet", fromPort: "FastEthernet0", toPort: "GigabitEthernet0/0/0" });
+  assert.equal(okConn.ok, true);
+  assert.equal(E.portDisplayName(E.findNode(okConn.state, "pc-t"), okConn.link.fromPort), "FastEthernet0");
+  assert.equal(E.portDisplayName(E.findNode(okConn.state, "r-t"), okConn.link.toPort), "GigabitEthernet0/0/0");
+  // Verificar puerto ocupado
+  const occ = E.canConnectPort(okConn.state, "pc-t", "FastEthernet0", "ethernet");
+  assert.equal(occ.ok, false);
+  assert.equal(occ.status, "occupied");
+  const occR = E.canConnectPort(okConn.state, "r-t", "GigabitEthernet0/0/0", "ethernet");
+  assert.equal(occR.ok, false);
+  assert.equal(occR.status, "occupied");
+  // Verificar modo automático salta puerto ocupado y serie
+  const rSw = E.addNode(okConn.state, "switch", { id: "sw-t", label: "SW-T" });
+  const autoConn = E.connectNodes(rSw.state, "r-t", "sw-t", { cableType: "auto" });
+  assert.equal(autoConn.ok, true);
+  assert.equal(E.portDisplayName(E.findNode(autoConn.state, "r-t"), autoConn.link.fromPort), "GigabitEthernet0/0/1");
+  assert.equal(E.portDisplayName(E.findNode(autoConn.state, "sw-t"), autoConn.link.toPort), "FastEthernet0/1");
+}
+console.log("  ✅ Los 8 evaluadores + cableado por interfaces (auto, ethernet, ocupado, incompatible) OK");
 
 // 3. E2E en Chromium: navegación, persistencia, progreso, teclado, tema oscuro, móvil y boceto LAN existente
 const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2" };
@@ -264,9 +295,55 @@ async function runBrowser() {
     await page.click('button:has-text("Variante A")');
     assert.equal(await page.locator('button:has-text("Variante A")').getAttribute("aria-pressed"), "true");
 
-    // Laboratorio libre y boceto LAN existente
+    // Laboratorio libre: cableado por interfaces (PC FastEthernet0 -> Router GigabitEthernet0/0/0, incompatible, Esc, ocupado, desconectar)
     await page.goto(`${base}/#redes-laboratorio`, { waitUntil: "domcontentloaded" });
     await page.waitForSelector(".rlab-card");
+    await page.click('button:has-text("+ PC")');
+    await page.click('button:has-text("+ Router")');
+    const freeIds = await page.locator(".rlab-node").evaluateAll((els) => els.map((e) => e.dataset.nodeId));
+    const freePc = freeIds.find((id) => id.startsWith("pc-"));
+    const freeRt = freeIds.find((id) => id.startsWith("router-"));
+    await page.click('button[data-cable-tool="ethernet"]');
+    await page.click(`.rlab-node[data-node-id="${freePc}"]`);
+    await page.waitForSelector(".pt-port-menu");
+    // Intentar puerto incompatible (RS 232) por teclado no debe conectar ni cerrar el menú
+    const rsBtn = page.locator('.pt-port-menu button[data-port-name="RS 232"]');
+    assert.equal(await rsBtn.getAttribute("data-port-status"), "incompatible");
+    await rsBtn.focus();
+    await page.keyboard.press("Enter");
+    assert.ok((await page.locator(".pt-port-msg").innerText()).includes("No compatible"));
+    // Elegir FastEthernet0 y comprobar cable provisional + cancelación con Esc
+    await page.click('.pt-port-menu button[data-port-name="FastEthernet0"]');
+    await page.waitForSelector(`.rlab-node[data-node-id="${freePc}"].is-cable-src`);
+    const cBox = await page.locator(".rlab-canvas").boundingBox();
+    await page.mouse.move(cBox.x + cBox.width * 0.55, cBox.y + cBox.height * 0.5);
+    assert.equal(await page.locator(".rlab-link-preview").count(), 1, "Debe mostrarse el cable provisional al mover el puntero");
+    await page.keyboard.press("Escape");
+    assert.equal(await page.locator("line.rlab-link").count(), 0, "Esc debe cancelar sin dejar enlaces parciales");
+    // Conectar PC FastEthernet0 -> Router GigabitEthernet0/0/0 por teclado y clic
+    await page.click('button[data-cable-tool="ethernet"]');
+    await page.locator(`.rlab-node[data-node-id="${freePc}"]`).focus();
+    await page.keyboard.press("Enter");
+    await page.waitForSelector('.pt-port-menu button[data-port-name="FastEthernet0"]');
+    await page.keyboard.press("Enter");
+    await page.locator(`.rlab-node[data-node-id="${freeRt}"]`).focus();
+    await page.keyboard.press("Enter");
+    await page.waitForSelector('.pt-port-menu button[data-port-name="GigabitEthernet0/0/0"]');
+    await page.click('.pt-port-menu button[data-port-name="GigabitEthernet0/0/0"]');
+    assert.equal(await page.locator("line.rlab-link").count(), 1, "Debe crearse el enlace PC -> Router");
+    const linkBarTxt = await page.locator(".pt-link-bar").innerText();
+    assert.ok(linkBarTxt.includes("FastEthernet0") && linkBarTxt.includes("GigabitEthernet0/0/0"), `Barra de cable debe mostrar ambos extremos: ${linkBarTxt}`);
+    // Verificar estado Ocupado al abrir de nuevo el menú del PC
+    await page.click('button[data-cable-tool="ethernet"]');
+    await page.click(`.rlab-node[data-node-id="${freePc}"]`);
+    assert.equal(await page.locator('.pt-port-menu button[data-port-name="FastEthernet0"]').getAttribute("data-port-status"), "occupied");
+    await page.keyboard.press("Escape");
+    // Seleccionar cable y desconectar
+    await page.locator("line.rlab-link-hit").first().focus();
+    await page.keyboard.press("Enter");
+    await page.click('.pt-link-bar button:has-text("Desconectar")');
+    assert.equal(await page.locator("line.rlab-link").count(), 0, "Desconectar debe eliminar el enlace");
+
     await page.goto(`${base}/#tel335-simulador-red`, { waitUntil: "domcontentloaded" });
     await page.waitForSelector(".netsim-card");
 

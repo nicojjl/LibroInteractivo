@@ -261,16 +261,168 @@
     });
   }
 
-  function nextFreePort(state, nodeId) {
-    const used = new Set();
-    for (const l of state.links) {
-      if (l.from === nodeId) used.add(l.fromPort);
-      if (l.to === nodeId) used.add(l.toPort);
+  const CABLE_TYPES = [
+    { id: "auto", label: "Automático", desc: "Elige el primer par de puertos Ethernet libres y compatibles." },
+    { id: "ethernet", label: "Ethernet", desc: "Cable de cobre directo para interfaces FastEthernet / GigabitEthernet." },
+  ];
+
+  function portCanonicalId(nodeOrType, portId) {
+    const type = typeof nodeOrType === "string" ? nodeOrType : nodeOrType?.type;
+    const raw = String(portId || "").trim();
+    if (!raw) return "";
+    if (type === "pc" || type === "server") {
+      if (/^(fa0\/\d+|fastethernet0)$/i.test(raw)) return "FastEthernet0";
+      if (/^rs\s*232$/i.test(raw)) return "RS 232";
+      if (/^console$/i.test(raw)) return "Console";
     }
-    for (let i = 1; i <= 24; i++) {
-      if (!used.has(`Fa0/${i}`)) return `Fa0/${i}`;
+    if (type === "router") {
+      const m = raw.match(/^gi(?:gabitethernet)?0\/(?:0\/)?(\d+)$/i);
+      if (m) return `GigabitEthernet0/0/${m[1]}`;
+      if (/^console$/i.test(raw)) return "Console";
     }
-    return `Fa0/${used.size + 1}`;
+    if (type === "switch") {
+      const mf = raw.match(/^fa(?:stethernet)?0\/(\d+)$/i);
+      if (mf) return `FastEthernet0/${mf[1]}`;
+      const mg = raw.match(/^gi(?:gabitethernet)?0\/(\d+)$/i);
+      if (mg) return `GigabitEthernet0/${mg[1]}`;
+      if (/^console$/i.test(raw)) return "Console";
+    }
+    if (type === "cloud") {
+      const mc = raw.match(/^fa(?:stethernet)?0\/(\d+)$/i);
+      if (mc) return `FastEthernet0/${mc[1]}`;
+    }
+    return raw;
+  }
+
+  function portDisplayName(nodeOrType, portId) {
+    return portCanonicalId(nodeOrType, portId) || String(portId || "");
+  }
+
+  function listInterfaces(state, nodeId) {
+    const n = findNode(state, nodeId);
+    if (!n) return [];
+    const list = [];
+    if (n.type === "pc") {
+      list.push({ id: "FastEthernet0", name: "FastEthernet0", kind: "ethernet", up: true, detail: "NIC 100 Mbps" });
+      list.push({ id: "RS 232", name: "RS 232", kind: "serial-console", up: true, detail: "Serie de consola" });
+    } else if (n.type === "server") {
+      list.push({ id: "FastEthernet0", name: "FastEthernet0", kind: "ethernet", up: true, detail: "NIC 1 Gbps" });
+      list.push({ id: "Console", name: "Console", kind: "serial-console", up: true, detail: "Gestión serie" });
+    } else if (n.type === "router") {
+      const ifs = Array.isArray(n.interfaces) && n.interfaces.length
+        ? n.interfaces
+        : [{ id: "gi0", name: "Gi0/0", ip: "", prefix: 24, up: true }, { id: "gi1", name: "Gi0/1", ip: "", prefix: 30, up: true }];
+      ifs.forEach((iface) => {
+        const full = portDisplayName(n, iface.name);
+        list.push({
+          id: iface.name,
+          canonical: full,
+          name: full,
+          kind: "ethernet",
+          up: Boolean(iface.up),
+          ip: iface.ip || "",
+          prefix: iface.prefix ?? null,
+          detail: iface.ip ? `${iface.ip}/${iface.prefix}` : (iface.up ? "Sin IP" : "Apagada"),
+        });
+      });
+      list.push({ id: "Console", name: "Console", kind: "serial-console", up: true, detail: "Gestión serie" });
+    } else if (n.type === "switch") {
+      const count = Math.min(24, Number(n.ports) || 24);
+      for (let i = 1; i <= count; i++) {
+        list.push({ id: `Fa0/${i}`, canonical: `FastEthernet0/${i}`, name: `FastEthernet0/${i}`, kind: "ethernet", up: true, detail: "Acceso / Trunk" });
+      }
+      for (let g = 1; g <= 2; g++) {
+        list.push({ id: `Gi0/${g}`, canonical: `GigabitEthernet0/${g}`, name: `GigabitEthernet0/${g}`, kind: "ethernet", up: true, detail: "Uplink 1 Gbps" });
+      }
+      list.push({ id: "Console", name: "Console", kind: "serial-console", up: true, detail: "Gestión serie" });
+    } else if (n.type === "cloud") {
+      for (let i = 0; i < 4; i++) {
+        list.push({ id: `Fa0/${i}`, canonical: `FastEthernet0/${i}`, name: `FastEthernet0/${i}`, kind: "ethernet", up: true, detail: "Acceso WAN/LAN" });
+      }
+    }
+    return list;
+  }
+
+  function getPortStatuses(state, nodeId, cableType = "auto") {
+    const n = findNode(state, nodeId);
+    if (!n) return [];
+    const ifaces = listInterfaces(state, nodeId);
+    const links = state.links || [];
+    const byCanon = new Map();
+    for (const l of links) {
+      if (l.from === nodeId) {
+        const key = portCanonicalId(n, l.fromPort);
+        const peer = findNode(state, l.to);
+        byCanon.set(key, { link: l, peer, peerPort: peer ? portDisplayName(peer, l.toPort) : l.toPort });
+      } else if (l.to === nodeId) {
+        const key = portCanonicalId(n, l.toPort);
+        const peer = findNode(state, l.from);
+        byCanon.set(key, { link: l, peer, peerPort: peer ? portDisplayName(peer, l.fromPort) : l.fromPort });
+      }
+    }
+    return ifaces.map((it) => {
+      const canon = it.canonical || portCanonicalId(n, it.id);
+      const occ = byCanon.get(canon);
+      const compatible = it.kind === "ethernet" && (cableType === "auto" || cableType === "ethernet");
+      if (occ) {
+        return {
+          ...it,
+          canonical: canon,
+          status: "occupied",
+          statusLabel: "Ocupado",
+          reason: `Conectado a ${occ.peer?.label || occ.link.to} (${occ.peerPort}).`,
+          linkId: occ.link.id,
+          peerId: occ.peer?.id || null,
+          peerLabel: occ.peer?.label || null,
+          peerPort: occ.peerPort,
+          mode: occ.link.mode || "access",
+          vlan: occ.link.vlan ?? 1,
+          allowedVlans: occ.link.allowedVlans || null,
+        };
+      }
+      if (!compatible) {
+        return {
+          ...it,
+          canonical: canon,
+          status: "incompatible",
+          statusLabel: "No compatible",
+          reason: it.kind === "serial-console"
+            ? "Puerto serie/consola: no admite cable Ethernet."
+            : `No compatible con cable ${cableType}.`,
+          linkId: null,
+          peerId: null,
+          peerLabel: null,
+          peerPort: null,
+        };
+      }
+      return {
+        ...it,
+        canonical: canon,
+        status: "free",
+        statusLabel: "Libre",
+        reason: it.up === false ? "Disponible (interfaz administrativamente down)." : "Disponible para conectar.",
+        linkId: null,
+        peerId: null,
+        peerLabel: null,
+        peerPort: null,
+      };
+    });
+  }
+
+  function nextFreePort(state, nodeId, cableType = "auto") {
+    const free = getPortStatuses(state, nodeId, cableType).find((p) => p.status === "free");
+    return free ? free.id : null;
+  }
+
+  function canConnectPort(state, nodeId, portId, cableType = "auto") {
+    const n = findNode(state, nodeId);
+    if (!n) return { ok: false, status: "missing", reason: "Equipo inexistente." };
+    const canon = portCanonicalId(n, portId);
+    const info = getPortStatuses(state, nodeId, cableType).find((p) => p.id === portId || p.canonical === canon);
+    if (!info) return { ok: false, status: "missing", reason: `Puerto '${portId}' no existe en ${n.label}.` };
+    if (info.status === "occupied") return { ok: false, status: "occupied", reason: `Puerto ${info.name} ocupado: ${info.reason}`, iface: info };
+    if (info.status === "incompatible") return { ok: false, status: "incompatible", reason: `Puerto ${info.name} no compatible: ${info.reason}`, iface: info };
+    return { ok: true, status: "free", reason: "Disponible", iface: info };
   }
 
   function addNode(state, type, opts = {}) {
@@ -297,7 +449,15 @@
     } else if (type === "switch") {
       next.nodes.push({ id, type: "switch", label, ports: 24, mac: macForSeq(100 + seq), x, y });
     } else if (type === "router") {
-      next.nodes.push({ id, type: "router", label, interfaces: opts.interfaces || [{ id: "gi0", name: "Gi0/0", ip: `192.168.${Math.min(250, seq)}.1`, prefix: 24, up: true }, { id: "gi1", name: "Gi0/1", ip: `10.0.${Math.min(250, seq)}.1`, prefix: 30, up: true }], staticRoutes: opts.staticRoutes || [], mac: macForSeq(200 + seq), x, y });
+      next.nodes.push({
+        id, type: "router", label,
+        interfaces: opts.interfaces || [
+          { id: "gi0", name: "Gi0/0", ip: `192.168.${Math.min(250, seq)}.1`, prefix: 24, up: true },
+          { id: "gi1", name: "Gi0/1", ip: `10.0.${Math.min(250, seq)}.1`, prefix: 30, up: true },
+          { id: "gi2", name: "Gi0/2", ip: "", prefix: 24, up: false },
+        ],
+        staticRoutes: opts.staticRoutes || [], mac: macForSeq(200 + seq), x, y,
+      });
     } else if (type === "server") {
       next.nodes.push({ id, type: "server", label, ip: opts.ip || "192.168.1.2", prefix: opts.prefix ?? 24, gateway: opts.gateway || "", mac: macForSeq(150 + seq), dhcp: opts.dhcp || { enabled: false, poolStart: "192.168.1.100", poolEnd: "192.168.1.120", prefix: 24, gateway: "", dns: "", leases: {} }, dns: opts.dns || { enabled: true, records: {} }, x, y });
     } else if (type === "cloud") {
@@ -320,23 +480,50 @@
 
   function connectNodes(state, idA, idB, opts = {}) {
     if (!idA || !idB || idA === idB) return { ok: false, state, error: "Elige dos equipos distintos." };
+    const cableType = opts.cableType || "auto";
+    if (cableType !== "auto" && cableType !== "ethernet") {
+      return { ok: false, state, error: `Tipo de cable no soportado: ${cableType}.` };
+    }
     const next = clone(state);
-    if (!findNode(next, idA) || !findNode(next, idB)) return { ok: false, state, error: "Equipo inexistente." };
+    const nA = findNode(next, idA);
+    const nB = findNode(next, idB);
+    if (!nA || !nB) return { ok: false, state, error: "Equipo inexistente." };
     const dup = next.links.some((l) => (l.from === idA && l.to === idB) || (l.from === idB && l.to === idA));
     if (dup) return { ok: false, state, error: "Ya existe un cable entre esos equipos." };
+
+    let fromPort = opts.fromPort || null;
+    let toPort = opts.toPort || null;
+    if (fromPort) {
+      const checkA = canConnectPort(next, idA, fromPort, cableType);
+      if (!checkA.ok) return { ok: false, state, error: checkA.reason };
+      fromPort = checkA.iface.id;
+    } else {
+      fromPort = nextFreePort(next, idA, cableType);
+      if (!fromPort) return { ok: false, state, error: `${nA.label} no tiene puertos Ethernet libres.` };
+    }
+    if (toPort) {
+      const checkB = canConnectPort(next, idB, toPort, cableType);
+      if (!checkB.ok) return { ok: false, state, error: checkB.reason };
+      toPort = checkB.iface.id;
+    } else {
+      toPort = nextFreePort(next, idB, cableType);
+      if (!toPort) return { ok: false, state, error: `${nB.label} no tiene puertos Ethernet libres.` };
+    }
+
     const link = {
       id: opts.id || `lnk-${next.nextLinkSeq++}`,
       from: idA,
       to: idB,
-      fromPort: opts.fromPort || nextFreePort(next, idA),
-      toPort: opts.toPort || nextFreePort(next, idB),
+      fromPort,
+      toPort,
+      cableType: cableType === "auto" ? "ethernet" : cableType,
       mode: opts.mode || "access",
       vlan: opts.vlan ?? 1,
       allowedVlans: Array.isArray(opts.allowedVlans) ? [...opts.allowedVlans] : undefined,
     };
     next.links.push(link);
     bumpRev(next);
-    return { ok: true, state: next, linkId: link.id };
+    return { ok: true, state: next, linkId: link.id, link };
   }
 
   function removeLink(state, linkId) {
@@ -1182,6 +1369,7 @@
   return {
     parseIpv4, formatIpv4, isValidPrefix, ipv4Info, sameSubnet, subnetsOverlap, subnetInside,
     expandIpv6, compressIpv6, sameIpv6, isValidIpv6, sameIpv6Prefix64,
+    CABLE_TYPES, portCanonicalId, portDisplayName, listInterfaces, getPortStatuses, canConnectPort, nextFreePort,
     createState, defaultLan, emptySim, findNode, findLink,
     addNode, moveNode, connectNodes, removeLink, removeNode, updateNode, updateLink,
     linkAllowsVlan, nodeVlan, findL2Path, broadcastDomain, findDuplicateIpv6,
