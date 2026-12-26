@@ -12,6 +12,7 @@
 
   const moduleCache = new Map();
   let labsCache = null;
+  let practiceCache = null;
   let assetsPromise = null;
   let activeUnmount = null;
 
@@ -110,6 +111,15 @@
     const data = await res.json();
     labsCache = Array.isArray(data.labs) ? data.labs : [];
     return labsCache;
+  }
+
+  async function ensurePracticeScenarios() {
+    if (practiceCache) return practiceCache;
+    const res = await fetch("redes/data/practice-scenarios.json");
+    if (!res.ok) throw new Error(`HTTP ${res.status} al cargar redes/data/practice-scenarios.json`);
+    const data = await res.json();
+    practiceCache = Array.isArray(data.scenarios) ? data.scenarios : [];
+    return practiceCache;
   }
 
   function flatRoutes(catalog) {
@@ -299,9 +309,22 @@
           </section>
 
           <section class="redes-block">
-            <h2>4 · Práctica guiada</h2>
-            <ol>${(lesson.guided || []).map((s) => html`<li>${s}</li>`)}</ol>
-            <p><a class="code-btn" href="#${mod.labId}">Probar en el laboratorio del módulo</a></p>
+            <h2>4 · Práctica guiada (predecir → ejecutar → observar → explicar)</h2>
+            ${lesson.practice
+              ? html`
+                  <ol class="redes-peoe">
+                    <li><strong>Predecir:</strong> ${lesson.practice.predict}</li>
+                    <li><strong>Ejecutar:</strong> ${lesson.practice.execute}</li>
+                    <li><strong>Observar:</strong> ${lesson.practice.observe}</li>
+                    <li><strong>Explicar:</strong> ${lesson.practice.explain}</li>
+                  </ol>
+                  <p>
+                    <button type="button" class="code-btn opt-primary-btn" id="redes-open-practice" data-scenario-id="${lesson.practice.scenarioId}">Abrir escenario guiado (${lesson.practice.title})</button>
+                  </p>
+                  <div id="redes-practice-mount" aria-label="Simulador de práctica guiada"></div>
+                `
+              : html`<ol>${(lesson.guided || []).map((s) => html`<li>${s}</li>`)}</ol>`}
+            <p class="redes-practice-note">Este escenario de práctica es distinto del certamen evaluado. <a href="#${mod.labId}">Ir al certamen del módulo cuando termines las 4 clases</a>.</p>
           </section>
 
           <section class="redes-block">
@@ -339,6 +362,32 @@
         });
       });
     }
+
+    els.article.querySelector("#redes-open-practice")?.addEventListener("click", async (e) => {
+      const btn = e.currentTarget;
+      const mountBox = els.article.querySelector("#redes-practice-mount");
+      const scenarioId = btn.getAttribute("data-scenario-id");
+      if (!mountBox || !scenarioId) return;
+      if (mountBox.dataset.mounted === "1") {
+        clearActive();
+        mountBox.replaceChildren();
+        mountBox.dataset.mounted = "0";
+        btn.textContent = `Abrir escenario guiado (${lesson.practice?.title || "práctica"})`;
+        return;
+      }
+      const scenarios = await ensurePracticeScenarios();
+      const sc = scenarios.find((x) => x.id === scenarioId);
+      if (!sc) return;
+      clearActive();
+      activeUnmount = window.RedesLabView.mount(mountBox, {
+        lab: sc,
+        isPractice: true,
+        announce: PyBook.announce,
+      });
+      mountBox.dataset.mounted = "1";
+      btn.textContent = "Ocultar escenario guiado";
+      PyBook.announce?.(`Escenario de práctica cargado: ${sc.title}`);
+    });
 
     els.article.querySelector("#redes-mark-btn")?.addEventListener("click", () => {
       toggleRedesComplete();

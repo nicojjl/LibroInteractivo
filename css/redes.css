@@ -170,6 +170,20 @@
 .redes-fb.is-ok { color: var(--viz-add); }
 .redes-fb.is-err { color: var(--viz-del); }
 
+.redes-peoe {
+  margin: 0.4rem 0 0.7rem;
+  padding-left: 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.redes-practice-note {
+  margin-top: 0.65rem;
+  font-size: 0.86rem;
+  color: var(--fg-muted);
+}
+
 /* Laboratorio interactivo */
 .rlab-card {
   background: var(--code-card-bg);

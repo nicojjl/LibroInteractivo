@@ -13,23 +13,41 @@ const ROOT = path.resolve(process.cwd());
 const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, "redes/data/catalog.json"), "utf8"));
 const labsDoc = JSON.parse(fs.readFileSync(path.join(ROOT, "redes/data/labs.json"), "utf8"));
 const labs = labsDoc.labs;
+const practiceDoc = JSON.parse(fs.readFileSync(path.join(ROOT, "redes/data/practice-scenarios.json"), "utf8"));
+const practiceById = new Map(practiceDoc.scenarios.map((s) => [s.id, s]));
 
-// 1. Validación estructural: 8 módulos x 4 clases = 32 + 8 laboratorios
+// 1. Validación estructural: 8 módulos x 4 clases = 32 + 8 laboratorios + escenarios guiados distintos + equilibrio de cierres
 assert.equal(catalog.modules.length, 8, "Debe haber 8 módulos");
 assert.equal(labs.length, 8, "Debe haber 8 certámenes de laboratorio");
 let totalLessons = 0;
+const keyCounts = { a: 0, b: 0, c: 0 };
 for (const mod of catalog.modules) {
   assert.equal(mod.lessons.length, 4, `${mod.id} debe tener 4 clases`);
   const data = JSON.parse(fs.readFileSync(path.join(ROOT, mod.dataFile), "utf8"));
   assert.equal(data.lessons.length, 4);
+  const lab = labs.find((x) => x.id === mod.labId);
+  const labNodeIds = new Set((lab?.variants ? lab.variants[0].initialTopology.nodes : lab?.initialTopology?.nodes || []).map((n) => n.id));
   for (const l of data.lessons) {
     totalLessons++;
     assert.ok(l.plannedMinutes >= 25 && l.plannedMinutes <= 30, `${l.id} debe planificar 25-30 min`);
     assert.ok(l.situation && l.visual?.alt && l.demo?.output && l.demo?.lookFor && l.guided?.length && l.challenge?.solution && l.closing?.check, `${l.id} debe contener los 6 bloques`);
+    assert.ok(l.practice?.scenarioId && l.practice.predict && l.practice.execute && l.practice.observe && l.practice.explain, `${l.id} debe incluir práctica guiada predecir/ejecutar/observar/explicar`);
+    const sc = practiceById.get(l.practice.scenarioId);
+    assert.ok(sc, `${l.id} apunta a escenario inexistente: ${l.practice.scenarioId}`);
+    assert.ok(sc.id !== mod.labId, `${l.id} no debe apuntar directamente al certamen ${mod.labId}`);
+    const overlap = sc.initialTopology.nodes.filter((n) => labNodeIds.has(n.id));
+    assert.equal(overlap.length, 0, `${l.id} (${sc.id}) comparte nodos con el certamen ${mod.labId}: ${overlap.map((n) => n.id).join(",")}`);
+    const corrects = l.closing.check.options.filter((o) => o.ok);
+    assert.equal(corrects.length, 1, `${l.id} debe tener exactamente 1 opción correcta`);
+    assert.ok(corrects[0].id in keyCounts, `${l.id} clave inesperada: ${corrects[0].id}`);
+    keyCounts[corrects[0].id]++;
   }
 }
 assert.equal(totalLessons, 32, "Total de clases debe ser 32");
-console.log("  ✅ Estructura verificada: 8 módulos, 32 clases (6 bloques, 25-30 min planificados), 8 certámenes");
+const maxKeyCount = Math.max(keyCounts.a, keyCounts.b, keyCounts.c);
+const maxKeyPct = (maxKeyCount / totalLessons) * 100;
+assert.ok(maxKeyPct <= 40, `Sesgo en cierres excesivo: ${JSON.stringify(keyCounts)} (máx ${maxKeyPct.toFixed(1)}% > 40%)`);
+console.log(`  ✅ Estructura verificada: 8 módulos, 32 clases (prácticas distintas PEOE, cierres ${JSON.stringify(keyCounts)} máx ${maxKeyPct.toFixed(1)}%), 8 certámenes`);
 
 // 2. Matriz completa de los 8 evaluadores (evidencia real del simulador, obsoleta, MC-only, alternativa, legado)
 const labById = (id) => labs.find((l) => l.id === id);
@@ -214,6 +232,18 @@ async function runBrowser() {
     await page.waitForSelector("#redes-mark-btn");
     await page.click("#redes-mark-btn");
     assert.ok((await page.locator("#redes-progress-summary").innerText()).includes("1/32"));
+
+    // Probar escenario guiado distinto inline y feedback de cierre en M08 · C1
+    await page.goto(`${base}/#redes-m08-l1`, { waitUntil: "domcontentloaded" });
+    await page.waitForSelector("#redes-open-practice");
+    assert.ok((await page.locator(".redes-peoe").innerText()).includes("Predecir:"));
+    await page.click("#redes-open-practice");
+    await page.waitForSelector("#redes-practice-mount .rlab-card");
+    assert.equal(await page.locator('#redes-practice-mount button[data-rlab-tab="rubric"]').count(), 0, "Escenario guiado no debe exponer rúbrica de certamen");
+    await page.locator('input[name="rq-redes-m08-l1"][value="b"]').check();
+    assert.ok((await page.locator('[data-redes-quiz="redes-m08-l1"] .redes-fb').innerText()).startsWith("✓"), "Opción correcta b debe devolver feedback positivo");
+    await page.locator('input[name="rq-redes-m08-l1"][value="a"]').check();
+    assert.ok((await page.locator('[data-redes-quiz="redes-m08-l1"] .redes-fb').innerText()).startsWith("✗"), "Distractor a debe devolver feedback negativo");
 
     // Navegar normalmente desde la bienvenida a los 8 certámenes + laboratorio libre + boceto LAN
     for (const l of labs) {

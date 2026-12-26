@@ -10,21 +10,29 @@
       "rawTitle": "Decisión local o remota y puerta de enlace",
       "plannedMinutes": 26,
       "summary": "Determina si un destino está en la misma subred o si debe enviarse al default gateway.",
-      "situation": "PC-Norte (192.168.1.10/24) intenta hacer ping a PC-Sur (192.168.2.10/24). Sin puerta de enlace, el paquete nunca sale hacia R-Norte.",
+      "situation": "PC-EdA (172.16.1.10/24) intenta hacer ping a PC-EdB (172.16.2.10/24). Sin puerta de enlace, el paquete nunca sale hacia R-EdA.",
       "visual": {
         "title": "Decisión en el host origen",
-        "nodes": ["PC-Norte (.1.10/24)", "¿Misma subred?", "Gateway (.1.1)"],
-        "alt": "Al detectar que 192.168.2.10 no pertenece a 192.168.1.0/24, PC-Norte entrega la trama al gateway 192.168.1.1."
+        "nodes": ["PC-EdA (172.16.1.10)", "¿Misma subred?", "Gateway (172.16.1.1)"],
+        "alt": "Al detectar que 172.16.2.10 no pertenece a 172.16.1.0/24, PC-EdA entrega la trama al gateway 172.16.1.1."
       },
       "demo": {
-        "output": "PC-Norte> ipconfig\nPC-Norte: IPv4 192.168.1.10/24 · GW 192.168.1.1",
-        "lookFor": "Comprueba que la IP del gateway (192.168.1.1) pertenezca a la misma subred que el host."
+        "output": "PC-EdA> ipconfig\nPC-EdA: IPv4 172.16.1.10/24 · GW 172.16.1.1",
+        "lookFor": "Comprueba que la IP del gateway (172.16.1.1) pertenezca a la misma subred que el host."
       },
       "guided": [
-        "Abre el laboratorio M04 y selecciona PC-Norte.",
-        "Confirma que su gateway sea 192.168.1.1.",
-        "Ejecuta show ip interface brief en la consola de R-Norte."
+        "Abre el escenario entre edificios y selecciona PC-EdA.",
+        "Confirma que su gateway sea 172.16.1.1.",
+        "Ejecuta show ip interface brief en la consola de R-EdA."
       ],
+      "practice": {
+        "scenarioId": "prac-m04-campus",
+        "title": "Enlace entre dos edificios (172.16.x.0/24)",
+        "predict": "¿Usará PC-EdA ARP directo para 172.16.2.10 o enviará la trama a su gateway 172.16.1.1?",
+        "execute": "Envía ping PC-EdA → PC-EdB y abre la pestaña Eventos.",
+        "observe": "Lee a qué IP entrega PC-EdA el primer salto.",
+        "explain": "Justifica por qué el gateway debe pertenecer obligatoriamente a 172.16.1.0/24."
+      },
       "challenge": {
         "prompt": "¿Por qué no sirve configurar como gateway la IP 192.168.2.1 en PC-Norte (192.168.1.10/24)?",
         "hint": "El host necesita alcanzar su gateway directamente en capa 2.",
@@ -35,9 +43,9 @@
         "check": {
           "prompt": "¿Qué hace PC-Norte (192.168.1.10/24) al enviar un paquete a 192.168.2.10?",
           "options": [
-            { "id": "a", "text": "Difunde ARP directamente por 192.168.2.10.", "ok": false, "fb": "El broadcast ARP no cruza routers." },
+            { "id": "a", "text": "Difunde ARP directamente por 192.168.2.10 dentro de su LAN.", "ok": false, "fb": "El broadcast ARP no cruza routers ni alcanza otra subred." },
             { "id": "b", "text": "Entrega la trama a su gateway local 192.168.1.1.", "ok": true, "fb": "Exacto: el router se encarga del salto remoto." },
-            { "id": "c", "text": "Cambia automáticamente su máscara a /16.", "ok": false, "fb": "Los hosts no alteran su máscara por destino." }
+            { "id": "c", "text": "Recorta su prefijo de /24 a /16 para alcanzarlo directo.", "ok": false, "fb": "Los hosts no alteran su máscara por destino." }
           ]
         }
       }
@@ -48,21 +56,29 @@
       "rawTitle": "Interfaces de router y estado up/down",
       "plannedMinutes": 28,
       "summary": "Lee show ip interface brief y comprueba por qué una interfaz caída detiene todo el reenvío hacia esa red.",
-      "situation": "La sede Sur tiene bien configurados sus PCs, pero nadie alcanza el gateway 192.168.2.1 porque la interfaz Gi0/0 de R-Sur quedó administrativamente abajo.",
+      "situation": "Un edificio tiene bien configurados sus PCs, pero nadie alcanza el destino remoto cuando una interfaz de tránsito queda administrativamente abajo.",
       "visual": {
-        "title": "Interfaces de R-Norte y R-Sur",
-        "nodes": ["R-Norte Gi0/0 .1.1", "Enlace 10.0.0.0/30", "R-Sur Gi0/0 .2.1"],
-        "alt": "Cada router conecta una red de usuarios por Gi0/0 y el enlace de tránsito 10.0.0.0/30 por Gi0/1."
+        "title": "Interfaces de R-EdA y R-EdB",
+        "nodes": ["R-EdA Gi0/0 .1.1", "Enlace 10.10.10.0/30", "R-EdB Gi0/0 .2.1"],
+        "alt": "Cada router conecta una red de usuarios por Gi0/0 y el enlace de tránsito 10.10.10.0/30 por Gi0/1."
       },
       "demo": {
-        "output": "R-Sur> show ip interface brief\n  Gi0/0  192.168.2.1  /24  up/up\n  Gi0/1  10.0.0.2     /30  down/down",
+        "output": "R-EdB> show ip interface brief\n  Gi0/0  172.16.2.1   /24  up/up\n  Gi0/1  10.10.10.2   /30  up/up",
         "lookFor": "Si una interfaz figura down/down, no aparece como ruta conectada ni puede recibir paquetes del vecino."
       },
       "guided": [
-        "Selecciona R-Norte y R-Sur en el certamen M04.",
-        "Revisa el estado UP/DOWN de cada interfaz y activa las que estén caídas.",
-        "Ejecuta show ip interface brief en Consola para confirmar up/up."
+        "Selecciona R-EdA y R-EdB en el escenario entre edificios.",
+        "Revisa el estado UP/DOWN de Gi0/0 y Gi0/1 en ambos routers.",
+        "Ejecuta show ip interface brief en Consola."
       ],
+      "practice": {
+        "scenarioId": "prac-m04-campus",
+        "title": "Enlace entre dos edificios (172.16.x.0/24)",
+        "predict": "Si bajas Gi0/1 en R-EdB, ¿seguirá viendo R-EdB la red 10.10.10.0/30 como conectada?",
+        "execute": "En R-EdB pulsa Gi0/1 para cambiarla a DOWN, ejecuta show ip route y luego devuélvela a UP.",
+        "observe": "Observa cómo desaparece y reaparece la ruta conectada (C).",
+        "explain": "Explica qué efecto tiene un down/down en el enlace de tránsito frente a la LAN interna."
+      },
       "challenge": {
         "prompt": "Si la interfaz Gi0/1 (10.0.0.2/30) de R-Sur está en down/down, ¿qué afecta exactamente?",
         "hint": "Gi0/1 une R-Sur con R-Norte.",
@@ -73,9 +89,9 @@
         "check": {
           "prompt": "¿Qué dato de show ip interface brief revela que un enlace de router está deshabilitado?",
           "options": [
-            { "id": "a", "text": "Estado down/down en la fila de la interfaz.", "ok": true, "fb": "Correcto: impide enviar o recibir tráfico por esa boca." },
-            { "id": "b", "text": "Que el prefijo sea /30 en el tránsito.", "ok": false, "fb": "Un /30 es estándar para enlaces punto a punto." },
-            { "id": "c", "text": "Que la IP comience con 10.", "ok": false, "fb": "10.0.0.0/8 es un bloque privado válido (RFC 1918)." }
+            { "id": "a", "text": "Que la interfaz use un prefijo /30 en el enlace punto a punto.", "ok": false, "fb": "Un /30 es estándar para enlaces punto a punto entre routers." },
+            { "id": "b", "text": "Que la dirección IP pertenezca al rango privado 10.0.0.0/8.", "ok": false, "fb": "10.0.0.0/8 es un bloque privado válido (RFC 1918)." },
+            { "id": "c", "text": "Estado down/down en la fila de la interfaz.", "ok": true, "fb": "Correcto: impide enviar o recibir tráfico por esa boca." }
           ]
         }
       }
@@ -86,21 +102,29 @@
       "rawTitle": "Rutas conectadas y rutas estáticas",
       "plannedMinutes": 30,
       "summary": "Distingue rutas conectadas (C) de estáticas (S) y añade el siguiente salto correcto en cada router.",
-      "situation": "R-Norte conoce 192.168.1.0/24 y 10.0.0.0/30 porque las tiene conectadas, pero desconoce cómo llegar a 192.168.2.0/24.",
+      "situation": "R-EdA conoce 172.16.1.0/24 y 10.10.10.0/30 porque están conectadas, y tiene ruta estática hacia 172.16.2.0/24; pero R-EdB aún no sabe volver.",
       "visual": {
-        "title": "Tabla de rutas entre sedes",
-        "nodes": ["R-Norte: S .2.0/24 vía 10.0.0.2", "Tránsito 10.0.0.0/30", "R-Sur: S .1.0/24 vía 10.0.0.1"],
-        "alt": "R-Norte apunta hacia 10.0.0.2 para alcanzar 192.168.2.0/24 y R-Sur apunta hacia 10.0.0.1 para alcanzar 192.168.1.0/24."
+        "title": "Tabla de rutas entre edificios",
+        "nodes": ["R-EdA: S .2.0/24 vía .10.2", "Tránsito 10.10.10.0/30", "R-EdB: S .1.0/24 vía .10.1"],
+        "alt": "R-EdA apunta hacia 10.10.10.2 para alcanzar 172.16.2.0/24 y R-EdB apunta hacia 10.10.10.1 para alcanzar 172.16.1.0/24."
       },
       "demo": {
-        "output": "R-Norte> show ip route\n  C  192.168.1.0/24 conectada (Gi0/0)\n  C  10.0.0.0/30 conectada (Gi0/1)\n  S  192.168.2.0/24 vía 10.0.0.2",
+        "output": "R-EdA> show ip route\n  C  172.16.1.0/24 conectada (Gi0/0)\n  C  10.10.10.0/30 conectada (Gi0/1)\n  S  172.16.2.0/24 vía 10.10.10.2",
         "lookFor": "La letra C indica subred conectada directamente; la letra S indica una ruta estática configurada."
       },
       "guided": [
-        "En R-Norte añade la ruta estática 192.168.2.0/24 vía 10.0.0.2.",
-        "Ejecuta Enviar ping Norte → Sur sin configurar todavía R-Sur y observa dónde se detiene.",
-        "Lee el motivo exacto del descarte en el registro de eventos."
+        "Abre el escenario de campus y consulta show ip route en R-EdA y R-EdB.",
+        "Envía ping PC-EdA → PC-EdB antes de tocar R-EdB.",
+        "Añade en R-EdB la ruta estática 172.16.1.0/24 vía 10.10.10.1 y repite el ping."
       ],
+      "practice": {
+        "scenarioId": "prac-m04-campus",
+        "title": "Enlace entre dos edificios (172.16.x.0/24)",
+        "predict": "¿Llegará la solicitud ICMP hasta PC-EdB antes de configurar R-EdB?",
+        "execute": "Envía ping PC-EdA → PC-EdB sin editar; luego añade 172.16.1.0/24 vía 10.10.10.1 en R-EdB y repite.",
+        "observe": "Revisa en Eventos el momento exacto en que aparece Retorno: Sin ruta.",
+        "explain": "Justifica por qué el next-hop de R-EdB es 10.10.10.1 y no 172.16.1.10."
+      },
       "challenge": {
         "prompt": "¿Por qué falla el ping si configuras la ruta estática en R-Norte pero la olvidas en R-Sur?",
         "hint": "Un ping necesita tanto Echo Request (ida) como Echo Reply (vuelta).",
@@ -112,8 +136,8 @@
           "prompt": "En R-Sur (10.0.0.2/30), ¿cuál es el siguiente salto correcto para alcanzar 192.168.1.0/24?",
           "options": [
             { "id": "a", "text": "10.0.0.1 (la interfaz de tránsito de R-Norte).", "ok": true, "fb": "Exacto: es la IP vecina directamente alcanzable." },
-            { "id": "b", "text": "192.168.1.10 (el PC final).", "ok": false, "fb": "El next-hop debe ser la IP del router vecino en tránsito." },
-            { "id": "c", "text": "10.0.0.2 (su propia IP).", "ok": false, "fb": "No tiene sentido apuntarse a sí mismo." }
+            { "id": "b", "text": "192.168.1.10 (la dirección del PC final remoto).", "ok": false, "fb": "El next-hop debe ser la IP del router vecino en tránsito." },
+            { "id": "c", "text": "10.0.0.2 (su propia interfaz en el tránsito).", "ok": false, "fb": "Apuntarse a sí mismo provoca un bucle o error de encaminamiento." }
           ]
         }
       }
@@ -124,21 +148,29 @@
       "rawTitle": "Diagnóstico de la ruta de retorno",
       "plannedMinutes": 28,
       "summary": "Usa el registro de eventos y show ip route para confirmar dónde cae el paquete: ida o retorno.",
-      "situation": "Un colega jura que 'la red está rota porque ping no responde', pero los eventos muestran que la solicitud llegó al destino y solo cayó al regresar.",
+      "situation": "Un colega afirma que 'la ida está rota porque ping no responde', pero los eventos muestran que la solicitud llegó al destino y solo cayó al regresar.",
       "visual": {
         "title": "Asimetría de ida y vuelta",
-        "nodes": ["Ida OK → PC-Sur", "Retorno → R-Sur", "✗ Sin ruta a .1.0/24"],
-        "alt": "La ida atraviesa R-Norte y R-Sur hasta PC-Sur, pero el Echo Reply muere en R-Sur por falta de ruta de retorno."
+        "nodes": ["Ida OK → PC-EdB", "Retorno → R-EdB", "✗ Sin ruta a .1.0/24"],
+        "alt": "La ida atraviesa R-EdA y R-EdB hasta PC-EdB, pero el Echo Reply muere en R-EdB por falta de ruta de retorno."
       },
       "demo": {
-        "output": "[ERROR] Retorno: Sin ruta\nSalió: R-Sur buscó una ruta hacia 192.168.1.10 en su tabla.\nRecibió: Paquete descartado en R-Sur.",
+        "output": "[ERROR] Retorno: Sin ruta\nSalió: R-EdB buscó una ruta hacia 172.16.1.10 en su tabla.\nRecibió: Paquete descartado en R-EdB.",
         "lookFor": "La palabra 'Retorno:' en el evento indica que toda la configuración de ida ya funciona; corrige solo el router de vuelta."
       },
       "guided": [
-        "Añade en R-Sur la ruta estática 192.168.1.0/24 vía 10.0.0.1.",
-        "Ejecuta ping PC-Norte → PC-Sur y verifica TTL decrementado (63).",
-        "Confirma también ping en sentido inverso (PC-Sur → PC-Norte)."
+        "Añade la ruta de retorno en R-EdB y verifica ping en ambos sentidos.",
+        "Revisa el valor TTL en la pestaña Eventos.",
+        "Confirma que tanto PC-EdA → PC-EdB como PC-EdB → PC-EdA respondan."
       ],
+      "practice": {
+        "scenarioId": "prac-m04-campus",
+        "title": "Enlace entre dos edificios (172.16.x.0/24)",
+        "predict": "¿Cuántos routers saltará el paquete entre PC-EdA y PC-EdB y qué TTL esperas ver?",
+        "execute": "Con ambas rutas configuradas, ejecuta ping PC-EdA → PC-EdB y también PC-EdB → PC-EdA.",
+        "observe": "Anota el TTL en el salto final y compáralo con el TTL=64 de una LAN local.",
+        "explain": "Explica qué indica la etiqueta 'Retorno:' al depurar un ping fallido."
+      },
       "challenge": {
         "prompt": "Si el TTL de un ICMP Echo Reply recibido en PC-Norte es 63 (y no 64), ¿qué evidencia aporta?",
         "hint": "Cada router decrementa el TTL en 1 al reenviar.",
@@ -149,9 +181,9 @@
         "check": {
           "prompt": "Si un ping llega a PC-Sur pero el registro dice 'Retorno: Sin ruta en R-Sur', ¿dónde debes actuar?",
           "options": [
-            { "id": "a", "text": "En la tabla de rutas de R-Sur hacia 192.168.1.0/24.", "ok": true, "fb": "Exacto: solo falta la ruta de vuelta en R-Sur." },
-            { "id": "b", "text": "Desconectando el cable entre PC-Norte y SW-Norte.", "ok": false, "fb": "Eso rompería la ida que ya funciona." },
-            { "id": "c", "text": "Borrando la ruta de R-Norte.", "ok": false, "fb": "R-Norte ya está encaminando correctamente." }
+            { "id": "a", "text": "Deshabilitando la interfaz Gi0/0 de R-Norte para reiniciar el enlace.", "ok": false, "fb": "Eso interrumpiría la ida que ya funciona." },
+            { "id": "b", "text": "En la tabla de rutas de R-Sur hacia 192.168.1.0/24.", "ok": true, "fb": "Exacto: solo falta la ruta de vuelta en R-Sur." },
+            { "id": "c", "text": "Eliminando la ruta estática de R-Norte hacia 192.168.2.0/24.", "ok": false, "fb": "R-Norte ya está encaminando la ida correctamente." }
           ]
         }
       }

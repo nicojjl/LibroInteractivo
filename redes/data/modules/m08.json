@@ -21,23 +21,31 @@
         "lookFor": "Anota siempre qué equipos, VLAN y servicios encontraste realmente antes de tocar un solo parámetro."
       },
       "guided": [
-        "Recorre los equipos del certamen M08 y abre show vlan brief en los switches.",
-        "Ejecuta ipconfig en cada PC para anotar su origen (static/dhcp), gateway y DNS.",
-        "Compara con los requisitos antes de aplicar cambios."
+        "Abre el escenario guiado del taller externo y ejecuta show vlan brief en SW-Taller.",
+        "Ejecuta ipconfig en Caja-1 y Caja-2 para anotar su origen (static/dhcp), gateway y DNS.",
+        "Contrasta el inventario observado con los requisitos antes de modificar parámetros."
       ],
+      "practice": {
+        "scenarioId": "prac-m08-taller",
+        "title": "Taller externo (172.16.10.0/24 · VLAN 15/25)",
+        "predict": "Sin editar nada aún, ¿qué comandos te permiten confirmar la VLAN real del troncal y si Caja-2 tiene IP válida?",
+        "execute": "Abre la pestaña Consola y ejecuta show vlan brief en SW-Taller e ipconfig en Caja-1 y Caja-2.",
+        "observe": "Anota qué VLANs están permitidas en el troncal hacia SW-Bodega y si SRV-Taller responde DHCP.",
+        "explain": "Resume al menos dos diferencias entre lo esperado y el inventario real que acabas de observar."
+      },
       "challenge": {
         "prompt": "¿Por qué conviene hacer inventario antes de reiniciar servicios o cambiar cables?",
         "hint": "Un reinicio temprano puede borrar evidencia útil del síntoma original.",
-        "solution": "Porque te permite identificar qué está sano y qué difiere del diseño esperado sin alterar partes funcionales."
+        "solution": "Porque te permite identificar qué está sano y qué difiere del diseño esperado sin alterar partes funcionales ni perder evidencia."
       },
       "closing": {
         "summary": "Todo diagnóstico confiable comienza registrando el estado real mediante comandos observables.",
         "check": {
           "prompt": "¿Qué acción corresponde al primer paso de inventario?",
           "options": [
-            { "id": "a", "text": "Consultar puertos, VLAN, IP/origen y servicios activos sin modificar aún.", "ok": true, "fb": "Exacto: primero observar y documentar." },
-            { "id": "b", "text": "Borrar todos los enlaces y empezar desde cero.", "ok": false, "fb": "Elimina evidencia y arriesga perder partes operativas." },
-            { "id": "c", "text": "Cambiar el nombre de todos los switches.", "ok": false, "fb": "No aporta datos sobre la causa." }
+            { "id": "a", "text": "Reiniciar los switches de ambos pisos para limpiar las tablas MAC.", "ok": false, "fb": "Reiniciar borra evidencia del estado original antes de medir." },
+            { "id": "b", "text": "Consultar puertos, VLAN, IP/origen y servicios activos sin modificar aún.", "ok": true, "fb": "Exacto: primero observar y documentar el estado real." },
+            { "id": "c", "text": "Reasignar direcciones IP estáticas en los equipos sin revisar DHCP.", "ok": false, "fb": "Cambiar parámetros a ciegas oculta la causa raíz." }
           ]
         }
       }
@@ -48,21 +56,29 @@
       "rawTitle": "Formulación de hipótesis verificables",
       "plannedMinutes": 26,
       "summary": "Convierte cada síntoma en una hipótesis concreta acompañada de una prueba que la confirme o descarte.",
-      "situation": "En sede-taller.example, Caja-1 no resuelve intranet.taller.example pero sí hace ping a 192.168.10.5. No adivines: formula una hipótesis precisa.",
+      "situation": "En sede-taller.example, Caja-1 no resuelve intranet.taller.example pero sí hace ping a 172.16.10.5. No adivines: formula una hipótesis precisa.",
       "visual": {
         "title": "Ciclo síntoma → hipótesis → prueba",
         "nodes": ["Síntoma observado", "Hipótesis específica", "Prueba discriminante"],
         "alt": "Una hipótesis útil predice el resultado de una prueba concreta (por ejemplo, NXDOMAIN al consultar DNS)."
       },
       "demo": {
-        "output": "Síntoma : no abre intranet.taller.example\nPrueba  : ping 192.168.10.5 -> OK | nslookup intranet.taller.example -> NXDOMAIN\nCausa   : falta registro A en DNS (red y DHCP sanos)",
+        "output": "Síntoma : no abre intranet.taller.example\nPrueba  : ping 172.16.10.5 -> OK | nslookup intranet.taller.example -> NXDOMAIN\nCausa   : falta registro A en DNS (red y DHCP sanos)",
         "lookFor": "La combinación 'ping IP OK + nslookup NXDOMAIN' descarta de golpe capas 1, 2 y 3."
       },
       "guided": [
-        "Anota cada síntoma observado en el certamen M08.",
-        "Escribe una hipótesis por fallo y la prueba exacta que usarás para comprobarla.",
-        "Descarta las capas sanas con evidencia en consola."
+        "En el escenario del taller, formula una hipótesis para la falta de alcance hacia Caja-2.",
+        "Ejecuta ping 172.16.10.5 y nslookup intranet.taller.example desde Caja-1.",
+        "Descarta las capas sanas con las salidas reales de consola."
       ],
+      "practice": {
+        "scenarioId": "prac-m08-taller",
+        "title": "Taller externo (172.16.10.0/24 · VLAN 15/25)",
+        "predict": "Si el troncal solo permite VLAN 25, ¿qué esperas que ocurra al hacer ping de Caja-1 a Caja-2 y de Caja-1 a Inv-1?",
+        "execute": "En Topología, envía ping Caja-1 → Caja-2 y también ejecuta nslookup intranet.taller.example desde Caja-1.",
+        "observe": "Revisa el protocolo y el motivo del error en la pestaña Eventos para cada prueba.",
+        "explain": "Justifica por qué cada salida confirma o descarta tu hipótesis inicial."
+      },
       "challenge": {
         "prompt": "Dos equipos tienen IP en 192.168.10.0/24 pero uno no ve al otro entre dos switches. Enumera dos hipótesis plausibles de capa 2.",
         "hint": "Piensa en los dos elementos que revisaste en M05.",
@@ -73,9 +89,9 @@
         "check": {
           "prompt": "¿Qué diferencia a una hipótesis verificable de una corazonada?",
           "options": [
-            { "id": "a", "text": "Define una prueba concreta cuyo resultado la confirma o descarta.", "ok": true, "fb": "Exacto: evidencia observable." },
-            { "id": "b", "text": "Cambia cinco parámetros a la vez para probar suerte.", "ok": false, "fb": "Eso impide saber qué corrigió el fallo." },
-            { "id": "c", "text": "Culpa siempre al router aunque no exista router.", "ok": false, "fb": "Debe ajustarse al inventario real." }
+            { "id": "a", "text": "Modifica varios parámetros simultáneamente para acortar el tiempo.", "ok": false, "fb": "Cambiar varios datos a la vez impide saber qué corrigió el fallo." },
+            { "id": "b", "text": "Asume siempre que la causa está en el enrutamiento L3 antes de probar.", "ok": false, "fb": "Debe basarse en síntomas y el inventario real, no en prejuicios." },
+            { "id": "c", "text": "Define una prueba concreta cuyo resultado la confirma o descarta.", "ok": true, "fb": "Exacto: evidencia observable y discriminante." }
           ]
         }
       }
@@ -93,27 +109,35 @@
         "alt": "Corregir primero las capas inferiores evita falsos negativos al probar los servicios de capa superior."
       },
       "demo": {
-        "output": "Orden aplicado en sede-taller.example:\n  1) Trunk allowed=10,20 -> OK\n  2) DHCP ACTIVO + dhcp renew -> OK\n  3) Registro A DNS -> OK",
+        "output": "Orden aplicado en sede-taller.example:\n  1) Trunk allowed=15,25 -> OK\n  2) DHCP ACTIVO + dhcp renew -> OK\n  3) Registro A DNS -> OK",
         "lookFor": "Tras cada cambio individual, reejecuta la prueba de esa capa antes de subir a la siguiente."
       },
       "guided": [
-        "En M08 corrige primero cualquier error de VLAN o enlace troncal.",
-        "Después activa DHCP y renueva concesiones en los clientes que corresponda.",
-        "Por último corrige el DNS o los registros faltantes."
+        "En el escenario del taller, corrige primero el troncal SW-Taller ↔ SW-Bodega a VLAN 15,25.",
+        "Después activa DHCP en SRV-Taller y solicita concesión en Caja-2.",
+        "Por último agrega el registro A intranet.taller.example → 172.16.10.5."
       ],
+      "practice": {
+        "scenarioId": "prac-m08-taller",
+        "title": "Taller externo (172.16.10.0/24 · VLAN 15/25)",
+        "predict": "¿Qué pasaría si agregas el registro DNS antes de permitir la VLAN 15 en el troncal?",
+        "execute": "Corrige el troncal (15,25), activa DHCP en SRV-Taller, pide DHCP en Caja-2 y añade el registro A paso a paso.",
+        "observe": "Tras cada cambio, repite la prueba correspondiente (ping, dhcp renew, nslookup).",
+        "explain": "Explica cómo validar una capa a la vez evitó falsos negativos."
+      },
       "challenge": {
-        "prompt": "¿Por qué no debes olvidar verificar el aislamiento de Visitantes (VLAN 20) después de reparar Administración (VLAN 10)?",
+        "prompt": "¿Por qué no debes olvidar verificar el aislamiento de Invitados (VLAN 25) después de reparar Taller (VLAN 15)?",
         "hint": "Una solución demasiado amplia puede romper una restricción de seguridad.",
-        "solution": "Porque mover Visitantes a VLAN 10 por error haría funcionar todo, pero violaría el requisito de aislamiento entre departamentos."
+        "solution": "Porque mover Invitados a VLAN 15 por error haría funcionar todo, pero violaría el requisito de aislamiento entre segmentos."
       },
       "closing": {
         "summary": "Reparar capa por capa, validando un cambio a la vez, mantiene el control y evita introducir fallos nuevos.",
         "check": {
           "prompt": "Si en una oficina fallan tanto el enlace troncal como el DNS, ¿qué conviene reparar primero?",
           "options": [
-            { "id": "a", "text": "El enlace troncal (capa 2) antes de probar DNS.", "ok": true, "fb": "Exacto: DNS necesita conectividad subyacente." },
-            { "id": "b", "text": "Solo DNS, ignorando el troncal.", "ok": false, "fb": "Sin camino L2 la consulta DNS nunca llegará." },
-            { "id": "c", "text": "Conectar Visitantes a VLAN 10 para ahorrar pasos.", "ok": false, "fb": "Eso rompe el aislamiento exigido." }
+            { "id": "a", "text": "El enlace troncal (capa 2) antes de probar DNS.", "ok": true, "fb": "Exacto: DNS necesita conectividad subyacente para responder." },
+            { "id": "b", "text": "El registro A de DNS, dejando el troncal para después.", "ok": false, "fb": "Sin camino L2 la consulta DNS nunca alcanzará al servidor." },
+            { "id": "c", "text": "Mover ambos departamentos a VLAN 1 para probar sin etiquetas.", "ok": false, "fb": "Eso rompe la segmentación y el aislamiento exigidos." }
           ]
         }
       }
@@ -131,14 +155,22 @@
         "alt": "Un informe claro vincula cada síntoma con la salida que lo demostró, la causa corregida y la prueba posterior."
       },
       "demo": {
-        "output": "Regresión mínima:\n  - Administración ↔ Administración (VLAN 10): OK\n  - Visitantes (VLAN 20) ↔ Administración (VLAN 10): AISLADO\n  - DHCP en PC cliente: origen (dhcp)\n  - DNS intranet.oficina.example: resuelto",
+        "output": "Regresión mínima:\n  - Caja-1 ↔ Caja-2 (VLAN 15): OK\n  - Inv-1 (VLAN 25) ↔ Caja-1 (VLAN 15): AISLADO\n  - DHCP en Caja-2: origen (dhcp)\n  - DNS intranet.taller.example: resuelto",
         "lookFor": "Una prueba de regresión comprueba tanto las funciones reparadas como las restricciones que debían seguir intactas."
       },
       "guided": [
-        "Tras reparar el certamen M08 (Variante A o B), ejecuta las cuatro pruebas de regresión.",
-        "Redacta el informe libre breve en la pestaña Evidencias y entrega.",
-        "Pulsa Corregir certamen y revisa tanto la nota automática como la pauta separada del informe libre."
+        "Con el escenario del taller reparado, ejecuta las cuatro pruebas de regresión.",
+        "Confirma que Inv-1 sigue sin alcanzar Caja-1.",
+        "Redacta un resumen de 4 líneas con síntoma, prueba, causa y comprobación."
       ],
+      "practice": {
+        "scenarioId": "prac-m08-taller",
+        "title": "Taller externo (172.16.10.0/24 · VLAN 15/25)",
+        "predict": "¿Qué cuatro resultados concretos necesitas ver para dar el taller por completamente validado?",
+        "execute": "Ejecuta ping Caja-1 → Caja-2, ping Caja-1 → Inv-1, ipconfig en Caja-2 y nslookup intranet.taller.example.",
+        "observe": "Verifica que los tres servicios operen y que el ping hacia Inv-1 falle como se esperaba.",
+        "explain": "Redacta el cierre técnico indicando qué evidencia respalda cada afirmación."
+      },
       "challenge": {
         "prompt": "¿Por qué en el certamen M08 el informe libre lleva una pauta visible separada de la nota automática de 100 puntos?",
         "hint": "Piensa qué se puede verificar con certeza en el motor determinista y qué requiere criterio humano.",
@@ -150,8 +182,8 @@
           "prompt": "¿Qué cuatro elementos completan un informe de diagnóstico reproducible?",
           "options": [
             { "id": "a", "text": "Síntoma, prueba ejecutada, causa raíz y verificación posterior.", "ok": true, "fb": "Exacto: permite auditar y reproducir la solución." },
-            { "id": "b", "text": "Solo la hora en que empezaste a probar.", "ok": false, "fb": "No documenta causa ni verificación." },
-            { "id": "c", "text": "Un mensaje diciendo 'ya quedó listo' sin salidas.", "ok": false, "fb": "Carece de evidencia verificable." }
+            { "id": "b", "text": "Solo la captura final de la topología sin salidas de comandos.", "ok": false, "fb": "Una imagen sin comandos no acredita el aislamiento ni DNS." },
+            { "id": "c", "text": "Una lista de equipos encendidos y la hora del cambio.", "ok": false, "fb": "Carece de causa raíz y evidencia de regresión." }
           ]
         }
       }

@@ -10,23 +10,31 @@
       "rawTitle": "Tramas Ethernet y direcciones MAC",
       "plannedMinutes": 25,
       "summary": "Comprende qué campos de capa 2 (MAC origen, MAC destino) permiten entregar datos dentro de una LAN.",
-      "situation": "PC-1 quiere enviar un ping a la IP 192.168.1.20. Aunque conoce la IP de destino, la tarjeta Ethernet necesita una dirección MAC de 48 bits para construir la trama.",
+      "situation": "Host-X quiere enviar un ping a la IP 192.168.55.22. Aunque conoce la IP destino, la tarjeta Ethernet necesita una dirección MAC de 48 bits para armar la trama.",
       "visual": {
         "title": "Estructura esencial de una trama Ethernet",
         "nodes": ["MAC Destino", "MAC Origen", "Paquete IP / Payload"],
         "alt": "Toda trama Ethernet lleva MAC destino y MAC origen antes del paquete IP encapsulado."
       },
       "demo": {
-        "output": "PC-1> ipconfig\nPC-1: IPv4 192.168.1.10/24 (static) · MAC 02:AA:00:00:00:01",
+        "output": "Host-X> ipconfig\nHost-X: IPv4 192.168.55.11/24 (static) · MAC 02:BB:00:00:02:01",
         "lookFor": "La dirección IP identifica al equipo en la red lógica (capa 3); la MAC identifica su interfaz física en la LAN (capa 2)."
       },
       "guided": [
-        "Abre el laboratorio M02 y observa los equipos PC-1 y PC-2.",
-        "Ejecuta ipconfig en la consola para confirmar la IP de cada extremo.",
+        "Abre la mesa de pruebas ARP/ICMP y selecciona Host-X.",
+        "Ejecuta ipconfig en consola para verificar la IP de ambos extremos.",
         "Identifica qué trama sale primero al pulsar Enviar ping."
       ],
+      "practice": {
+        "scenarioId": "prac-m02-mesa",
+        "title": "Mesa de pruebas ARP/ICMP (192.168.55.0/24)",
+        "predict": "¿Saldrá primero una trama ICMP o una trama ARP cuando Host-X nunca antes habló con Host-Y?",
+        "execute": "Abre la pestaña Eventos, pulsa Paso a paso una sola vez desde Host-X hacia Host-Y.",
+        "observe": "Lee el protocolo del evento 1 y la dirección destino difundida.",
+        "explain": "Explica qué dato de capa 2 falta para construir la trama ICMP inicial."
+      },
       "challenge": {
-        "prompt": "Si conoces la IP 192.168.1.20 pero no su MAC, ¿qué dirección MAC destino usará la solicitud ARP inicial?",
+        "prompt": "Si conoces la IP 192.168.55.22 pero no su MAC, ¿qué dirección MAC destino usará la solicitud ARP inicial?",
         "hint": "Es una dirección de difusión que todos los equipos del segmento reciben.",
         "solution": "Usa la MAC de broadcast FF:FF:FF:FF:FF:FF para que todos los equipos de la misma LAN escuchen la pregunta."
       },
@@ -35,9 +43,9 @@
         "check": {
           "prompt": "¿Para qué sirve la dirección MAC FF:FF:FF:FF:FF:FF?",
           "options": [
-            { "id": "a", "text": "Difundir la trama a todos los puertos de la misma LAN.", "ok": true, "fb": "Exacto: es la dirección de broadcast de capa 2." },
-            { "id": "b", "text": "Cifrar automáticamente el contenido ICMP.", "ok": false, "fb": "Ethernet broadcast no cifra datos." },
-            { "id": "c", "text": "Indicar una ruta hacia otro país.", "ok": false, "fb": "La difusión L2 no cruza routers." }
+            { "id": "a", "text": "Identificar la interfaz de puerta de enlace predeterminada.", "ok": false, "fb": "El gateway tiene su propia MAC unicast." },
+            { "id": "b", "text": "Difundir la trama a todos los puertos de la misma LAN.", "ok": true, "fb": "Exacto: es la dirección de broadcast de capa 2." },
+            { "id": "c", "text": "Marcar un paquete IP para cruzar múltiples routers.", "ok": false, "fb": "La difusión L2 queda contenida dentro de la misma LAN." }
           ]
         }
       }
@@ -48,21 +56,29 @@
       "rawTitle": "Aprendizaje del switch por MAC de origen",
       "plannedMinutes": 28,
       "summary": "Comprueba cómo el switch llena su tabla MAC registrando la dirección de origen en el puerto de entrada.",
-      "situation": "Switch-0 arranca recién encendido con su tabla MAC vacía. Cuando PC-1 envía su primera trama por Fa0/1, el switch toma nota inmediatamente.",
+      "situation": "SW-Mesa arranca con su tabla MAC vacía. Cuando Host-X envía su primera trama por Fa0/1, el switch toma nota inmediatamente.",
       "visual": {
         "title": "Aprendizaje en puerto de entrada",
-        "nodes": ["PC-1 (origen)", "Fa0/1 → Tabla MAC", "Switch-0"],
-        "alt": "Switch-0 examina la MAC de origen de la trama entrante por Fa0/1 y asocia 02:AA:00:00:00:01 con Fa0/1."
+        "nodes": ["Host-X (origen)", "Fa0/1 → Tabla MAC", "SW-Mesa"],
+        "alt": "SW-Mesa examina la MAC de origen de la trama entrante por Fa0/1 y asocia 02:BB:00:00:02:01 con Fa0/1."
       },
       "demo": {
-        "output": "Switch-0> show mac address-table\n  VLAN 1  02:AA:00:00:00:01  DYNAMIC  Fa0/1\n  VLAN 1  02:AA:00:00:00:02  DYNAMIC  Fa0/2",
+        "output": "SW-Mesa> show mac address-table\n  VLAN 1  02:BB:00:00:02:01  DYNAMIC  Fa0/1\n  VLAN 1  02:BB:00:00:02:02  DYNAMIC  Fa0/2",
         "lookFor": "Cada fila vincula una VLAN, una MAC aprendida dinámicamente y el puerto exacto por donde llegó."
       },
       "guided": [
-        "Repara el cable entre Switch-0 y PC-2 en el laboratorio M02.",
-        "Ejecuta Enviar ping y avanza con Paso a paso hasta completar el intercambio.",
-        "En Consola, ejecuta show mac address-table sobre Switch-0 y verifica ambas entradas."
+        "En la mesa de pruebas, consulta show mac address-table antes de enviar tráfico.",
+        "Envía ping Host-X → Host-Y.",
+        "Vuelve a ejecutar show mac address-table y verifica qué dos MAC se aprendieron."
       ],
+      "practice": {
+        "scenarioId": "prac-m02-mesa",
+        "title": "Mesa de pruebas ARP/ICMP (192.168.55.0/24)",
+        "predict": "¿Estará poblada la tabla MAC de SW-Mesa antes del primer ping?",
+        "execute": "En Consola ejecuta show mac address-table, luego pulsa Enviar ping y repite el comando.",
+        "observe": "Anota el puerto exacto asociado a cada dirección MAC aprendida.",
+        "explain": "Justifica por qué el switch aprende usando la MAC de origen y no la de destino."
+      },
       "challenge": {
         "prompt": "¿Aprende un switch la MAC de origen o la MAC de destino de una trama entrante?",
         "hint": "El switch solo sabe con certeza dónde está conectado quien envió la trama.",
@@ -73,9 +89,9 @@
         "check": {
           "prompt": "¿Qué dato registra Switch-0 al recibir una trama de PC-1 por el puerto Fa0/1?",
           "options": [
-            { "id": "a", "text": "La MAC de origen de PC-1 asociada a Fa0/1.", "ok": true, "fb": "Correcto: así sabrá devolver respuestas a PC-1." },
-            { "id": "b", "text": "El nombre DNS de todos los sitios visitados.", "ok": false, "fb": "Un switch L2 no almacena registros DNS." },
-            { "id": "c", "text": "La contraseña del usuario en PC-1.", "ok": false, "fb": "Ethernet no expone ni almacena credenciales." }
+            { "id": "a", "text": "La dirección IP de destino asociada al puerto Fa0/2.", "ok": false, "fb": "Un switch L2 trabaja con direcciones MAC, no IPs destino." },
+            { "id": "b", "text": "La MAC de broadcast FF:FF:FF:FF:FF:FF como destino fijo.", "ok": false, "fb": "Nunca se aprende la MAC de broadcast en la tabla MAC." },
+            { "id": "c", "text": "La MAC de origen de PC-1 asociada al puerto Fa0/1.", "ok": true, "fb": "Correcto: así sabrá devolver respuestas a PC-1." }
           ]
         }
       }
@@ -90,30 +106,38 @@
       "visual": {
         "title": "Ciclo ARP y caché",
         "nodes": ["1. ARP Request (broadcast)", "2. ARP Reply (unicast)", "3. Caché ARP poblada"],
-        "alt": "Primero PC-1 pregunta en difusión quién tiene la IP; PC-2 responde en unicast con su MAC y PC-1 la almacena en caché ARP."
+        "alt": "Primero Host-X pregunta en difusión quién tiene la IP; Host-Y responde en unicast con su MAC y Host-X la almacena en caché ARP."
       },
       "demo": {
-        "output": "PC-1> arp -a\n  192.168.1.20    02:AA:00:00:00:02  dinámica",
+        "output": "Host-X> arp -a\n  192.168.55.22    02:BB:00:00:02:02  dinámica",
         "lookFor": "Si esta tabla contiene la IP destino, el siguiente ping salta directo a ICMP Echo Request."
       },
       "guided": [
-        "Con la caché vacía (Reiniciar ejecución), envía un ping PC-1 → PC-2 y cuenta los eventos totales (8).",
-        "Sin reiniciar, pulsa Enviar ping una segunda vez y observa que ahora solo se generan eventos ICMP (4).",
-        "Ejecuta arp -a en la consola de PC-1 para comprobar la entrada aprendida."
+        "Con caché vacía, envía ping Host-X → Host-Y y cuenta los 8 eventos.",
+        "Sin pulsar Reiniciar ejecución, vuelve a pulsar Enviar ping y observa solo 4 eventos ICMP.",
+        "Ejecuta arp -a en la consola de Host-X."
       ],
+      "practice": {
+        "scenarioId": "prac-m02-mesa",
+        "title": "Mesa de pruebas ARP/ICMP (192.168.55.0/24)",
+        "predict": "¿Cuántos eventos tendrá el segundo ping inmediato frente al primero (8 eventos)?",
+        "execute": "Pulsa Enviar ping, luego sin reiniciar pulsa Enviar ping una segunda vez y revisa Eventos y arp -a.",
+        "observe": "Compara el número de tramas [ARP] del primer ping frente al segundo.",
+        "explain": "Explica qué entrada guardada en caché evitó difundir nuevamente ARP Request."
+      },
       "challenge": {
-        "prompt": "¿Por qué el segundo ping consecutivo entre PC-1 y PC-2 omitió el intercambio ARP?",
-        "hint": "Revisa qué guardó PC-1 tras recibir el ARP Reply en el primer ping.",
-        "solution": "Porque PC-1 almacenó el mapeo 192.168.1.20 → 02:AA:00:00:00:02 en su caché ARP y lo reutilizó directamente."
+        "prompt": "¿Por qué el segundo ping consecutivo entre Host-X y Host-Y omitió el intercambio ARP?",
+        "hint": "Revisa qué guardó Host-X tras recibir el ARP Reply en el primer ping.",
+        "solution": "Porque Host-X almacenó el mapeo 192.168.55.22 → 02:BB:00:00:02:02 en su caché ARP y lo reutilizó directamente."
       },
       "closing": {
         "summary": "ARP resuelve IP→MAC mediante difusión inicial y respuesta unicast; la caché local evita inundar la LAN en cada paquete.",
         "check": {
           "prompt": "¿Qué ocurre en un segundo ping inmediato tras resolverse ARP?",
           "options": [
-            { "id": "a", "text": "Vuelve a difundir dos ARP Request idénticos siempre.", "ok": false, "fb": "Mientras la entrada esté en caché, no repite ARP." },
-            { "id": "b", "text": "Reutiliza la caché ARP y envía directamente ICMP.", "ok": true, "fb": "Exacto: solo genera las tramas ICMP." },
-            { "id": "c", "text": "Reinicia la tabla MAC de Switch-0.", "ok": false, "fb": "La tabla MAC se mantiene mientras haya tráfico." }
+            { "id": "a", "text": "Reutiliza la caché ARP y envía directamente ICMP.", "ok": true, "fb": "Exacto: solo genera las tramas ICMP." },
+            { "id": "b", "text": "Repite ambos ARP Request por seguridad antes de ICMP.", "ok": false, "fb": "Mientras la entrada esté en caché, no repite ARP." },
+            { "id": "c", "text": "Vacía automáticamente la tabla MAC de Switch-0.", "ok": false, "fb": "La tabla MAC se mantiene mientras circule tráfico." }
           ]
         }
       }
@@ -124,21 +148,29 @@
       "rawTitle": "ICMP Echo Request y Reply",
       "plannedMinutes": 25,
       "summary": "Lee el intercambio ICMP hop-by-hop y diferencia con claridad fallos de ARP frente a fallos de ICMP.",
-      "situation": "Un estudiante dice 'ICMP está roto' cuando en realidad nunca salió una respuesta ARP porque el cable a PC-2 estaba suelto.",
+      "situation": "Un compañero dice 'ICMP está roto' cuando en realidad nunca salió una respuesta ARP porque el cable al destino estaba suelto.",
       "visual": {
         "title": "Separación ARP vs. ICMP",
         "nodes": ["ARP (resuelve MAC)", "ICMP Request →", "← ICMP Reply"],
         "alt": "Primero se completa la resolución ARP; solo entonces viajan ICMP Echo Request hacia destino e ICMP Echo Reply de vuelta."
       },
       "demo": {
-        "output": "[ICMP] 10:15:04 · ICMP Echo Request (TTL 64)\nSalió: PC-1 (Fa0/1) envió ICMP Echo Request hacia 192.168.1.20.",
+        "output": "[ICMP] 10:15:04 · ICMP Echo Request (TTL 64)\nSalió: Host-X (Fa0/1) envió ICMP Echo Request hacia 192.168.55.22.",
         "lookFor": "Lee la etiqueta del protocolo: [ARP] indica resolución de capa 2; [ICMP] indica la prueba real de ida y vuelta."
       },
       "guided": [
-        "Abre el registro expandido en la pestaña Eventos de M02.",
-        "Localiza en qué paso cambia la etiqueta de [ARP] a [ICMP].",
-        "Confirma que el Echo Reply recorre los saltos en sentido inverso hacia PC-1."
+        "Abre el registro expandido en la pestaña Eventos de la mesa de pruebas.",
+        "Localiza el paso exacto donde cambia la etiqueta de [ARP] a [ICMP].",
+        "Confirma que el Echo Reply recorre los saltos en sentido inverso."
       ],
+      "practice": {
+        "scenarioId": "prac-m02-mesa",
+        "title": "Mesa de pruebas ARP/ICMP (192.168.55.0/24)",
+        "predict": "Si quitas el cable entre SW-Mesa y Host-Y, ¿verás algún evento [ICMP]?",
+        "execute": "En Topología envía ping con cable conectado y luego desconecta Host-Y para repetir el ping.",
+        "observe": "Revisa en Eventos en qué protocolo se detiene la ejecución fallida.",
+        "explain": "Diferencia un fallo en la resolución de capa 2 frente a un fallo de capa 3."
+      },
       "challenge": {
         "prompt": "Si el evento se detiene con [ARP] sin respuesta, ¿es un fallo de aplicación o de capa 2/enlace?",
         "hint": "ICMP ni siquiera alcanzó a enviarse.",
@@ -149,9 +181,9 @@
         "check": {
           "prompt": "Si en el registro solo aparece ARP Request sin ARP Reply ni ICMP, ¿qué ocurrió?",
           "options": [
-            { "id": "a", "text": "No se pudo resolver la MAC destino en la LAN.", "ok": true, "fb": "Exacto: sin ARP Reply no sale la trama ICMP." },
-            { "id": "b", "text": "El ICMP Echo Reply ya llegó con éxito.", "ok": false, "fb": "Sin solicitud ni respuesta ICMP no hay confirmación." },
-            { "id": "c", "text": "La caché ARP ya estaba llena de antemano.", "ok": false, "fb": "Una caché llena habría omitido el ARP Request." }
+            { "id": "a", "text": "La caché ARP ya contenía la MAC del destino.", "ok": false, "fb": "Una caché poblada habría omitido el ARP Request." },
+            { "id": "b", "text": "No se pudo resolver la MAC destino en la LAN.", "ok": true, "fb": "Exacto: sin ARP Reply no sale la trama ICMP." },
+            { "id": "c", "text": "ICMP Echo Reply se perdió en el router remoto.", "ok": false, "fb": "En una LAN local sin respuesta ARP ni siquiera salió ICMP." }
           ]
         }
       }

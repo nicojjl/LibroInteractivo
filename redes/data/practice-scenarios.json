@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "scenarios": [
+    {
+      "id": "prac-m01-oficina",
+      "moduleId": "redes-m01",
+      "code": "Práctica M01",
+      "title": "Estudio pequeño (192.168.40.0/24)",
+      "brief": "Escenario de práctica distinto del certamen: Est-A (.10) y Est-B (.20) ya comparten la LAN. Observa los puertos y prueba conectar Est-C (.30) antes de pasar al certamen.",
+      "capabilities": { "addPc": true, "addSwitch": true, "addRouter": false, "vlans": false, "dhcpDns": false, "ipv6": false },
+      "initialTopology": {
+        "version": 2,
+        "nodes": [
+          { "id": "est-a", "type": "pc", "label": "Est-A", "ip": "192.168.40.10", "prefix": 24, "gateway": "", "mac": "02:BB:00:00:01:01", "x": 18, "y": 48 },
+          { "id": "sw-ofi", "type": "switch", "label": "SW-Ofi", "ports": 24, "mac": "02:BB:00:00:01:64", "x": 50, "y": 48 },
+          { "id": "est-b", "type": "pc", "label": "Est-B", "ip": "192.168.40.20", "prefix": 24, "gateway": "", "mac": "02:BB:00:00:01:02", "x": 82, "y": 28 },
+          { "id": "est-c", "type": "pc", "label": "Est-C", "ip": "192.168.40.30", "prefix": 24, "gateway": "", "mac": "02:BB:00:00:01:03", "x": 82, "y": 72 }
+        ],
+        "links": [
+          { "id": "p1-l1", "from": "est-a", "to": "sw-ofi", "fromPort": "Fa0/1", "toPort": "Fa0/1", "mode": "access", "vlan": 1 },
+          { "id": "p1-l2", "from": "sw-ofi", "to": "est-b", "fromPort": "Fa0/2", "toPort": "Fa0/1", "mode": "access", "vlan": 1 }
+        ]
+      }
+    },
+    {
+      "id": "prac-m02-mesa",
+      "moduleId": "redes-m02",
+      "code": "Práctica M02",
+      "title": "Mesa de pruebas ARP/ICMP (192.168.55.0/24)",
+      "brief": "Escenario de práctica distinto del certamen: Host-X y Host-Y ya están cableados a SW-Mesa para comparar 1.º ping (ARP + ICMP) vs. 2.º ping (solo ICMP).",
+      "capabilities": { "addPc": false, "addSwitch": false, "addRouter": false, "vlans": false, "dhcpDns": false, "ipv6": false },
+      "initialTopology": {
+        "version": 2,
+        "nodes": [
+          { "id": "host-x", "type": "pc", "label": "Host-X", "ip": "192.168.55.11", "prefix": 24, "gateway": "", "mac": "02:BB:00:00:02:01", "x": 18, "y": 50 },
+          { "id": "sw-mesa", "type": "switch", "label": "SW-Mesa", "ports": 24, "mac": "02:BB:00:00:02:64", "x": 50, "y": 50 },
+          { "id": "host-y", "type": "pc", "label": "Host-Y", "ip": "192.168.55.22", "prefix": 24, "gateway": "", "mac": "02:BB:00:00:02:02", "x": 82, "y": 50 }
+        ],
+        "links": [
+          { "id": "p2-l1", "from": "host-x", "to": "sw-mesa", "fromPort": "Fa0/1", "toPort": "Fa0/1", "mode": "access", "vlan": 1 },
+          { "id": "p2-l2", "from": "sw-mesa", "to": "host-y", "fromPort": "Fa0/2", "toPort": "Fa0/1", "mode": "access", "vlan": 1 }
+        ]
+      }
+    },
+    {
+      "id": "prac-m03-sucursal",
+      "moduleId": "redes-m03",
+      "code": "Práctica M03",
+      "title": "Subredes de sucursal (172.20.4.0/24)",
+      "brief": "Escenario de práctica distinto del certamen: divide mentalmente 172.20.4.0/24 y comprueba qué pares caen en la misma subred /26 o /27.",
+      "capabilities": { "addPc": false, "addSwitch": false, "addRouter": false, "vlans": false, "dhcpDns": false, "ipv6": false },
+      "initialTopology": {
+        "version": 2,
+        "nodes": [
+          { "id": "dep-a1", "type": "pc", "label": "Dep-A1", "ip": "172.20.4.10", "prefix": 26, "gateway": "", "mac": "02:BB:00:00:03:01", "x": 16, "y": 30 },
+          { "id": "sw-sa", "type": "switch", "label": "SW-DepA", "ports": 24, "mac": "02:BB:00:00:03:64", "x": 38, "y": 30 },
+          { "id": "dep-a2", "type": "pc", "label": "Dep-A2", "ip": "172.20.4.70", "prefix": 26, "gateway": "", "mac": "02:BB:00:00:03:02", "x": 16, "y": 72 },
+          { "id": "dep-b1", "type": "pc", "label": "Dep-B1", "ip": "172.20.4.130", "prefix": 27, "gateway": "", "mac": "02:BB:00:00:03:03", "x": 84, "y": 30 },
+          { "id": "sw-sb", "type": "switch", "label": "SW-DepB", "ports": 24, "mac": "02:BB:00:00:03:65", "x": 62, "y": 30 },
+          { "id": "dep-b2", "type": "pc", "label": "Dep-B2", "ip": "172.20.4.140", "prefix": 27, "gateway": "", "mac": "02:BB:00:00:03:04", "x": 84, "y": 72 }
+        ],
+        "links": [
+          { "id": "p3-l1", "from": "dep-a1", "to": "sw-sa", "fromPort": "Fa0/1", "toPort": "Fa0/1", "mode": "access", "vlan": 1 },
+          { "id": "p3-l2", "from": "dep-a2", "to": "sw-sa", "fromPort": "Fa0/1", "toPort": "Fa0/2", "mode": "access", "vlan": 1 },
+          { "id": "p3-l3", "from": "dep-b1", "to": "sw-sb", "fromPort": "Fa0/1", "toPort": "Fa0/1", "mode": "access", "vlan": 1 },
+          { "id": "p3-l4", "from": "dep-b2", "to": "sw-sb", "fromPort": "Fa0/1", "toPort": "Fa0/2", "mode": "access", "vlan": 1 }
+        ]
+      }
+    },
+    {
+      "id": "prac-m04-campus",
+      "moduleId": "redes-m04",
+      "code": "Práctica M04",
+      "title": "Enlace entre dos edificios (172.16.x.0/24)",
+      "brief": "Escenario de práctica distinto del certamen: R-EdA ya tiene la ruta de ida hacia 172.16.2.0/24, pero R-EdB aún no tiene ruta de retorno.",
+      "capabilities": { "addPc": false, "addSwitch": false, "addRouter": false, "vlans": false, "dhcpDns": false, "ipv6": false },
+      "initialTopology": {
+        "version": 2,
+        "nodes": [
+          { "id": "ed-a", "type": "pc", "label": "PC-EdA", "ip": "172.16.1.10", "prefix": 24, "gateway": "172.16.1.1", "mac": "02:BB:00:00:04:01", "x": 10, "y": 50 },
+          { "id": "sw-ea", "type": "switch", "label": "SW-EdA", "ports": 24, "mac": "02:BB:00:00:04:61", "x": 24, "y": 50 },
+          { "id": "r-eda", "type": "router", "label": "R-EdA", "mac": "02:BB:00:00:04:C1", "x": 40, "y": 50,
+            "interfaces": [
+              { "id": "gi0", "name": "Gi0/0", "ip": "172.16.1.1", "prefix": 24, "up": true },
+              { "id": "gi1", "name": "Gi0/1", "ip": "10.10.10.1", "prefix": 30, "up": true }
+            ],
+            "staticRoutes": [{ "dst": "172.16.2.0", "prefix": 24, "nextHop": "10.10.10.2" }]
+          },
+          { "id": "r-edb", "type": "router", "label": "R-EdB", "mac": "02:BB:00:00:04:C2", "x": 60, "y": 50,
+            "interfaces": [
+              { "id": "gi0", "name": "Gi0/0", "ip": "172.16.2.1", "prefix": 24, "up": true },
+              { "id": "gi1", "name": "Gi0/1", "ip": "10.10.10.2", "prefix": 30, "up": true }
+            ],
+            "staticRoutes": []
+          },
+          { "id": "sw-eb", "type": "switch", "label": "SW-EdB", "ports": 24, "mac": "02:BB:00:00:04:62", "x": 76, "y": 50 },
+          { "id": "ed-b", "type": "pc", "label": "PC-EdB", "ip": "172.16.2.10", "prefix": 24, "gateway": "172.16.2.1", "mac": "02:BB:00:00:04:02", "x": 90, "y": 50 }
+        ],
+        "links": [
+          { "id": "p4-l1", "from": "ed-a", "to": "sw-ea", "fromPort": "Fa0/1", "toPort": "Fa0/1", "mode": "access", "vlan": 1 },
+          { "id": "p4-l2", "from": "sw-ea", "to": "r-eda", "fromPort": "Fa0/2", "toPort": "Gi0/0", "mode": "access", "vlan": 1 },
+          { "id": "p4-l3", "from": "r-eda", "to": "r-edb", "fromPort": "Gi0/1", "toPort": "Gi0/1", "mode": "access", "vlan": 1 },
+          { "id": "p4-l4", "from": "r-edb", "to": "sw-eb", "fromPort": "Gi0/0", "toPort": "Fa0/2", "mode": "access", "vlan": 1 },
+          { "id": "p4-l5", "from": "sw-eb", "to": "ed-b", "fromPort": "Fa0/1", "toPort": "Fa0/1", "mode": "access", "vlan": 1 }
+        ]
+      }
+    },
+    {
+      "id": "prac-m05-clinica",
+      "moduleId": "redes-m05",
+      "code": "Práctica M05",
+      "title": "Clínica con VLAN 30 y 40 (192.168.80.0/24)",
+      "brief": "Escenario de práctica distinto del certamen: Recepción (VLAN 30) y Laboratorio (VLAN 40) comparten un troncal al que le falta la VLAN 40.",
+      "capabilities": { "addPc": false, "addSwitch": false, "addRouter": false, "vlans": true, "dhcpDns": false, "ipv6": false },
+      "initialTopology": {
+        "version": 2,
+        "nodes": [
+          { "id": "rec-a", "type": "pc", "label": "Rec-A", "ip": "192.168.80.10", "prefix": 24, "gateway": "", "mac": "02:BB:00:00:05:01", "x": 14, "y": 28 },
+          { "id": "lab-a", "type": "pc", "label": "Lab-A", "ip": "192.168.80.20", "prefix": 24, "gateway": "", "mac": "02:BB:00:00:05:02", "x": 14, "y": 72 },
+          { "id": "sw-ala1", "type": "switch", "label": "SW-Ala1", "ports": 24, "mac": "02:BB:00:00:05:61", "x": 38, "y": 50 },
+          { "id": "sw-ala2", "type": "switch", "label": "SW-Ala2", "ports": 24, "mac": "02:BB:00:00:05:62", "x": 62, "y": 50 },
+          { "id": "rec-b", "type": "pc", "label": "Rec-B", "ip": "192.168.80.11", "prefix": 24, "gateway": "", "mac": "02:BB:00:00:05:03", "x": 86, "y": 28 },
+          { "id": "lab-b", "type": "pc", "label": "Lab-B", "ip": "192.168.80.21", "prefix": 24, "gateway": "", "mac": "02:BB:00:00:05:04", "x": 86, "y": 72 }
+        ],
+        "links": [
+          { "id": "p5-l1", "from": "rec-a", "to": "sw-ala1", "fromPort": "Fa0/1", "toPort": "Fa0/1", "mode": "access", "vlan": 30 },
+          { "id": "p5-l2", "from": "lab-a", "to": "sw-ala1", "fromPort": "Fa0/1", "toPort": "Fa0/2", "mode": "access", "vlan": 40 },
+          { "id": "p5-tr", "from": "sw-ala1", "to": "sw-ala2", "fromPort": "Gi0/1", "toPort": "Gi0/1", "mode": "trunk", "allowedVlans": [30] },
+          { "id": "p5-l3", "from": "sw-ala2", "to": "rec-b", "fromPort": "Fa0/1", "toPort": "Fa0/1", "mode": "access", "vlan": 30 },
+          { "id": "p5-l4", "from": "sw-ala2", "to": "lab-b", "fromPort": "Fa0/2", "toPort": "Fa0/1", "mode": "access", "vlan": 40 }
+        ]
+      }
+    },
+    {
+      "id": "prac-m06-biblioteca",
+      "moduleId": "redes-m06",
+      "code": "Práctica M06",
+      "title": "Biblioteca DHCP/DNS (192.168.60.0/24)",
+      "brief": "Escenario de práctica distinto del certamen: Bib-1 tiene IP válida y alcanza SRV-Bib, pero falta el registro A para catalogo.bib.example.",
+      "capabilities": { "addPc": false, "addSwitch": false, "addRouter": false, "vlans": false, "dhcpDns": true, "ipv6": false },
+      "initialTopology": {
+        "version": 2,
+        "nodes": [
+          { "id": "bib-1", "type": "pc", "label": "Bib-1", "ip": "192.168.60.101", "prefix": 24, "gateway": "192.168.60.1", "dns": "192.168.60.5", "ipSource": "dhcp", "mac": "02:BB:00:00:06:01", "x": 18, "y": 30 },
+          { "id": "bib-2", "type": "pc", "label": "Bib-2", "ip": "", "prefix": 24, "gateway": "", "dns": "", "ipSource": "static", "mac": "02:BB:00:00:06:02", "x": 18, "y": 70 },
+          { "id": "sw-bib", "type": "switch", "label": "SW-Bib", "ports": 24, "mac": "02:BB:00:00:06:61", "x": 50, "y": 50 },
+          { "id": "srv-bib", "type": "server", "label": "SRV-Bib", "ip": "192.168.60.5", "prefix": 24, "gateway": "192.168.60.1", "mac": "02:BB:00:00:06:99", "x": 82, "y": 50,
+            "dhcp": { "enabled": true, "poolStart": "192.168.60.100", "poolEnd": "192.168.60.120", "prefix": 24, "gateway": "192.168.60.1", "dns": "192.168.60.5", "leases": { "02:BB:00:00:06:01": "192.168.60.101" } },
+            "dns": { "enabled": true, "records": {} }
+          }
+        ],
+        "links": [
+          { "id": "p6-l1", "from": "bib-1", "to": "sw-bib", "fromPort": "Fa0/1", "toPort": "Fa0/1", "mode": "access", "vlan": 1 },
+          { "id": "p6-l2", "from": "bib-2", "to": "sw-bib", "fromPort": "Fa0/1", "toPort": "Fa0/2", "mode": "access", "vlan": 1 },
+          { "id": "p6-l3", "from": "sw-bib", "to": "srv-bib", "fromPort": "Fa0/3", "toPort": "Fa0/1", "mode": "access", "vlan": 1 }
+        ]
+      }
+    },
+    {
+      "id": "prac-m07-labv6",
+      "moduleId": "redes-m07",
+      "code": "Práctica M07",
+      "title": "Doble pila de práctica (2001:db8:40::/64)",
+      "brief": "Escenario de práctica distinto del certamen: Nodo-1 y Nodo-2 comparten 192.168.70.0/24 y 2001:db8:40::/64. Comprueba NDP, equivalencia y convivencia IPv4/IPv6.",
+      "capabilities": { "addPc": false, "addSwitch": false, "addRouter": false, "vlans": false, "dhcpDns": false, "ipv6": true },
+      "initialTopology": {
+        "version": 2,
+        "nodes": [
+          { "id": "nodo-1", "type": "pc", "label": "Nodo-1", "ip": "192.168.70.10", "prefix": 24, "gateway": "", "ipv6": "2001:db8:40::10", "ipv6Prefix": 64, "linkLocal": "fe80::41", "mac": "02:BB:00:00:07:01", "x": 18, "y": 50 },
+          { "id": "sw-v6", "type": "switch", "label": "SW-Dual", "ports": 24, "mac": "02:BB:00:00:07:61", "x": 50, "y": 50 },
+          { "id": "nodo-2", "type": "pc", "label": "Nodo-2", "ip": "192.168.70.20", "prefix": 24, "gateway": "", "ipv6": "2001:0db8:0040:0000:0000:0000:0000:0020", "ipv6Prefix": 64, "linkLocal": "fe80::42", "mac": "02:BB:00:00:07:02", "x": 82, "y": 50 }
+        ],
+        "links": [
+          { "id": "p7-l1", "from": "nodo-1", "to": "sw-v6", "fromPort": "Fa0/1", "toPort": "Fa0/1", "mode": "access", "vlan": 1 },
+          { "id": "p7-l2", "from": "sw-v6", "to": "nodo-2", "fromPort": "Fa0/2", "toPort": "Fa0/1", "mode": "access", "vlan": 1 }
+        ]
+      }
+    },
+    {
+      "id": "prac-m08-taller",
+      "moduleId": "redes-m08",
+      "code": "Práctica M08",
+      "title": "Taller externo (172.16.10.0/24 · VLAN 15/25)",
+      "brief": "Escenario guiado distinto de las variantes A/B del certamen: aplica inventario, hipótesis, reparación por capas y regresión en sede-taller.example.",
+      "capabilities": { "addPc": false, "addSwitch": false, "addRouter": false, "vlans": true, "dhcpDns": true, "ipv6": false },
+      "initialTopology": {
+        "version": 2,
+        "nodes": [
+          { "id": "caja-1", "type": "pc", "label": "Caja-1", "ip": "172.16.10.11", "prefix": 24, "gateway": "172.16.10.1", "dns": "172.16.10.5", "ipSource": "static", "mac": "02:BB:00:00:08:01", "x": 14, "y": 26 },
+          { "id": "inv-1", "type": "pc", "label": "Inv-1", "ip": "172.16.20.11", "prefix": 24, "gateway": "", "dns": "", "ipSource": "static", "mac": "02:BB:00:00:08:03", "x": 14, "y": 74 },
+          { "id": "sw-tal", "type": "switch", "label": "SW-Taller", "ports": 24, "mac": "02:BB:00:00:08:61", "x": 38, "y": 50 },
+          { "id": "sw-bod", "type": "switch", "label": "SW-Bodega", "ports": 24, "mac": "02:BB:00:00:08:62", "x": 62, "y": 50 },
+          { "id": "caja-2", "type": "pc", "label": "Caja-2", "ip": "", "prefix": 24, "gateway": "", "dns": "", "ipSource": "static", "mac": "02:BB:00:00:08:02", "x": 86, "y": 26 },
+          { "id": "srv-tal", "type": "server", "label": "SRV-Taller", "ip": "172.16.10.5", "prefix": 24, "gateway": "172.16.10.1", "mac": "02:BB:00:00:08:99", "x": 86, "y": 74,
+            "dhcp": { "enabled": false, "poolStart": "172.16.10.100", "poolEnd": "172.16.10.120", "prefix": 24, "gateway": "172.16.10.1", "dns": "172.16.10.5", "leases": {} },
+            "dns": { "enabled": true, "records": {} }
+          }
+        ],
+        "links": [
+          { "id": "p8-l1", "from": "caja-1", "to": "sw-tal", "fromPort": "Fa0/1", "toPort": "Fa0/1", "mode": "access", "vlan": 15 },
+          { "id": "p8-l2", "from": "inv-1", "to": "sw-tal", "fromPort": "Fa0/1", "toPort": "Fa0/2", "mode": "access", "vlan": 25 },
+          { "id": "p8-tr", "from": "sw-tal", "to": "sw-bod", "fromPort": "Gi0/1", "toPort": "Gi0/1", "mode": "trunk", "allowedVlans": [25] },
+          { "id": "p8-l3", "from": "sw-bod", "to": "caja-2", "fromPort": "Fa0/1", "toPort": "Fa0/1", "mode": "access", "vlan": 15 },
+          { "id": "p8-l4", "from": "sw-bod", "to": "srv-tal", "fromPort": "Fa0/2", "toPort": "Fa0/1", "mode": "access", "vlan": 15 }
+        ]
+      }
+    }
+  ]
+}

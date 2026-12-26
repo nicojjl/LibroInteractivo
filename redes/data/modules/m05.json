@@ -10,21 +10,29 @@
       "rawTitle": "Dominios de broadcast y por qué segmentar",
       "plannedMinutes": 25,
       "summary": "Entiende hasta dónde llega una trama de difusión en una LAN y cómo las VLAN dividen un switch en dominios independientes.",
-      "situation": "Finanzas y Soporte comparten dos switches en el mismo edificio. Quieres separar sus tramas de difusión sin comprar dos redes físicas aparte.",
+      "situation": "En una clínica, Recepción (VLAN 30) y Laboratorio (VLAN 40) comparten dos switches. Quieres separar sus tramas de difusión sin comprar hardware aparte.",
       "visual": {
         "title": "Dos dominios de broadcast en un mismo switch",
-        "nodes": ["VLAN 10 (Finanzas)", "Switch-1 | Switch-2", "VLAN 20 (Soporte)"],
-        "alt": "Una trama de difusión enviada en VLAN 10 solo alcanza puertos de VLAN 10; nunca cruza hacia VLAN 20 en capa 2."
+        "nodes": ["VLAN 30 (Recepción)", "SW-Ala1 | SW-Ala2", "VLAN 40 (Laboratorio)"],
+        "alt": "Una trama de difusión enviada en VLAN 30 solo alcanza puertos de VLAN 30; nunca cruza hacia VLAN 40 en capa 2."
       },
       "demo": {
-        "output": "Switch-1> show vlan brief\n  Fa0/1 -> PC-V10-A  ACCESS VLAN 10\n  Fa0/2 -> PC-V20-A  ACCESS VLAN 20\n  Gi0/1 -> Switch-2  TRUNK  allowed=10,20",
+        "output": "SW-Ala1> show vlan brief\n  Fa0/1 -> Rec-A   ACCESS VLAN 30\n  Fa0/2 -> Lab-A   ACCESS VLAN 40\n  Gi0/1 -> SW-Ala2 TRUNK  allowed=30",
         "lookFor": "Observa el modo de cada puerto: ACCESS pertenece a una sola VLAN; TRUNK transporta varias VLAN."
       },
       "guided": [
-        "Abre el certamen M05 y selecciona PC-V10-A.",
+        "Abre el escenario guiado de la clínica y selecciona Rec-A.",
         "Pulsa Ver alcance de broadcast y observa qué equipos se iluminan.",
-        "Repite sobre PC-V20-A y compara ambos dominios."
+        "Repite sobre Lab-A y compara ambos dominios."
       ],
+      "practice": {
+        "scenarioId": "prac-m05-clinica",
+        "title": "Clínica con VLAN 30 y 40 (192.168.80.0/24)",
+        "predict": "¿Alcanzará un broadcast emitido por Lab-A a Lab-B mientras el troncal solo permita VLAN 30?",
+        "execute": "Selecciona Rec-A y pulsa Ver alcance de broadcast; luego haz lo mismo con Lab-A.",
+        "observe": "Compara qué enlaces y nodos quedan iluminados en cada VLAN.",
+        "explain": "Justifica por qué una VLAN delimita el dominio de broadcast en capa 2."
+      },
       "challenge": {
         "prompt": "Si Finanzas y Soporte comparten el mismo switch sin VLAN, ¿quién recibe un ARP Request de Finanzas?",
         "hint": "Por defecto, todos los puertos de un switch nuevo pertenecen a VLAN 1.",
@@ -35,9 +43,9 @@
         "check": {
           "prompt": "¿A qué equipos llega un ARP Request emitido por un PC en VLAN 10?",
           "options": [
-            { "id": "a", "text": "Solo a los equipos en VLAN 10 (incluidos otros switches vía troncal).", "ok": true, "fb": "Exacto: VLAN delimita el dominio de difusión." },
-            { "id": "b", "text": "A todos los equipos de VLAN 20 obligatoriamente.", "ok": false, "fb": "VLAN 20 pertenece a otro dominio L2." },
-            { "id": "c", "text": "A ningún otro equipo del switch.", "ok": false, "fb": "Sí alcanza a los vecinos de la misma VLAN 10." }
+            { "id": "a", "text": "A todos los puertos del switch, sin importar su número de VLAN.", "ok": false, "fb": "El switch respeta las etiquetas y bloquea el paso a otras VLAN." },
+            { "id": "b", "text": "Únicamente a los puertos del switch local sin cruzar un troncal.", "ok": false, "fb": "Si la VLAN está permitida en el troncal, sí alcanza los otros switches." },
+            { "id": "c", "text": "Solo a los equipos en VLAN 10 (incluidos otros switches vía troncal).", "ok": true, "fb": "Exacto: VLAN delimita el dominio de difusión." }
           ]
         }
       }
@@ -47,22 +55,30 @@
       "code": "M05 · C2",
       "rawTitle": "Puertos de acceso y pertenencia a VLAN",
       "plannedMinutes": 28,
-      "summary": "Asigna puertos de acceso a VLAN 10 o VLAN 20 y confirma que el aislamiento L2 se mantiene aunque usen la misma red IP.",
-      "situation": "PC-V10-B quedó conectado en VLAN 1 por error. Aunque está cableado al Switch-2, no logra ver a PC-V10-A en Switch-1.",
+      "summary": "Asigna puertos de acceso a la VLAN de su departamento y confirma que el aislamiento L2 se mantiene aunque usen la misma red IP.",
+      "situation": "Si un equipo de Recepción queda asignado por error a VLAN 1 en el segundo switch, deja de comunicarse con su par aunque ambos estén cableados.",
       "visual": {
         "title": "Puerto de acceso en VLAN incorrecta",
-        "nodes": ["PC-V10-A (VLAN 10)", "Trunk (10,20)", "PC-V10-B (VLAN 1 ✗)"],
-        "alt": "Mientras PC-V10-B siga en VLAN 1, no pertenece al dominio de VLAN 10 y queda aislado de PC-V10-A."
+        "nodes": ["Rec-A (VLAN 30)", "Trunk (30,40)", "Rec-B (VLAN 1 ✗)"],
+        "alt": "Mientras Rec-B siga en VLAN 1, no pertenece al dominio de VLAN 30 y queda aislado de Rec-A."
       },
       "demo": {
-        "output": "Switch-2> show vlan brief\n  Fa0/1 -> PC-V10-B  ACCESS VLAN 1\n  Fa0/2 -> PC-V20-B  ACCESS VLAN 20",
+        "output": "SW-Ala2> show vlan brief\n  Fa0/1 -> Rec-B  ACCESS VLAN 30\n  Fa0/2 -> Lab-B  ACCESS VLAN 40",
         "lookFor": "Compara el número de VLAN de cada equipo final con el departamento al que debe pertenecer."
       },
       "guided": [
-        "Selecciona PC-V10-B en el certamen M05.",
-        "Cambia su enlace de acceso de VLAN 1 a VLAN 10.",
-        "Confirma en show vlan brief que ambos PCs de Finanzas figuran en VLAN 10."
+        "Abre el escenario de la clínica y consulta show vlan brief en SW-Ala2.",
+        "Prueba mover temporalmente Rec-B a VLAN 1 y verifica el fallo con Rec-A.",
+        "Devuélvelo a VLAN 30 y comprueba la recuperación."
       ],
+      "practice": {
+        "scenarioId": "prac-m05-clinica",
+        "title": "Clínica con VLAN 30 y 40 (192.168.80.0/24)",
+        "predict": "¿Qué sucederá entre Rec-A y Rec-B si cambias el acceso de Rec-B a VLAN 1?",
+        "execute": "En Rec-B cambia su acceso de VLAN 30 a VLAN 1, envía ping desde Rec-A y luego restáuralo a VLAN 30.",
+        "observe": "Revisa el evento de error L2/VLAN y la recuperación posterior.",
+        "explain": "Explica por qué aislar equipos quitando cables no resuelve el requisito de VLAN."
+      },
       "challenge": {
         "prompt": "Si alguien intenta 'aislar' VLAN 20 desconectando el cable de PC-V20-B, ¿por qué falla la evaluación?",
         "hint": "El aislamiento debe coexistir con la conectividad interna de cada departamento.",
@@ -74,8 +90,8 @@
           "prompt": "¿Por qué no basta desconectar un PC para cumplir una restricción de aislamiento VLAN?",
           "options": [
             { "id": "a", "text": "Porque rompe también la comunicación requerida dentro de su propia VLAN.", "ok": true, "fb": "Exacto: debe haber conectividad interna y aislamiento externo a la vez." },
-            { "id": "b", "text": "Porque un cable desconectado crea un puente entre VLAN 10 y 20.", "ok": false, "fb": "Un cable desconectado simplemente impide todo tráfico." },
-            { "id": "c", "text": "Porque Ethernet prohíbe dejar puertos vacíos.", "ok": false, "fb": "Los puertos pueden quedar libres sin problema." }
+            { "id": "b", "text": "Porque un puerto sin cable fusiona VLAN 10 y VLAN 20 en el switch.", "ok": false, "fb": "Un cable desconectado simplemente impide todo tráfico." },
+            { "id": "c", "text": "Porque el switch reasigna automáticamente la IP del PC al otro grupo.", "ok": false, "fb": "Un switch L2 no reasigna direcciones IP." }
           ]
         }
       }
@@ -86,21 +102,29 @@
       "rawTitle": "Enlaces troncales y VLAN permitidas",
       "plannedMinutes": 30,
       "summary": "Configura qué VLANs pueden cruzar el enlace entre dos switches y diagnostica una lista incompleta.",
-      "situation": "VLAN 10 sí cruza entre Switch-1 y Switch-2, pero VLAN 20 dejó de responder. Al revisar el enlace troncal ves allowed=10 (falta 20).",
+      "situation": "En la clínica, Recepción (VLAN 30) cruza sin problema entre SW-Ala1 y SW-Ala2, pero Laboratorio (VLAN 40) quedó cortado porque el troncal tiene allowed=30.",
       "visual": {
         "title": "Troncal entre dos switches",
-        "nodes": ["Switch-1", "Trunk allowed=10,20", "Switch-2"],
+        "nodes": ["SW-Ala1", "Trunk allowed=30,40", "SW-Ala2"],
         "alt": "El enlace troncal transporta tramas etiquetadas de múltiples VLAN; si una VLAN no está permitida, solo ese segmento se corta."
       },
       "demo": {
-        "output": "Switch-1> show vlan brief\n  Gi0/1 -> Switch-2  TRUNK  allowed=10",
-        "lookFor": "La lista allowed= debe incluir TODAS las VLAN que necesitan cruzar entre ambos switches (10,20)."
+        "output": "SW-Ala1> show vlan brief\n  Gi0/1 -> SW-Ala2  TRUNK  allowed=30",
+        "lookFor": "La lista allowed= debe incluir TODAS las VLAN que necesitan cruzar entre ambos switches (30,40)."
       },
       "guided": [
-        "Selecciona Switch-1 y localiza el enlace Trunk hacia Switch-2.",
-        "Edita las VLAN permitidas a 10,20 y pulsa OK.",
-        "Prueba ping entre PC-V10-A y PC-V10-B, y entre PC-V20-A y PC-V20-B."
+        "Envía ping Rec-A → Rec-B (OK) y Lab-A → Lab-B (falla).",
+        "Selecciona SW-Ala1 y edita el troncal hacia SW-Ala2 a 30,40.",
+        "Repite el ping Lab-A → Lab-B."
       ],
+      "practice": {
+        "scenarioId": "prac-m05-clinica",
+        "title": "Clínica con VLAN 30 y 40 (192.168.80.0/24)",
+        "predict": "¿Afectará la omisión de VLAN 40 en el troncal al tráfico de Recepción (VLAN 30)?",
+        "execute": "Prueba ping Rec-A → Rec-B y Lab-A → Lab-B; luego añade 40 al troncal (30,40) y repite ambos pings.",
+        "observe": "Confirma que Rec-A ↔ Rec-B siempre funcionó y que solo Lab-A ↔ Lab-B estaba bloqueado.",
+        "explain": "Explica cómo actúa el filtrado allowedVlans sobre las tramas etiquetadas."
+      },
       "challenge": {
         "prompt": "Si quitas la VLAN 20 de allowedVlans en el troncal, ¿sigue funcionando VLAN 10 entre ambos switches?",
         "hint": "El filtrado del troncal actúa por número de VLAN.",
@@ -111,9 +135,9 @@
         "check": {
           "prompt": "Si en el troncal figura allowed=10, ¿qué efecto observable ocurre?",
           "options": [
-            { "id": "a", "text": "VLAN 10 funciona entre switches, pero VLAN 20 queda cortada entre ellos.", "ok": true, "fb": "Correcto: el filtro afecta únicamente a las VLAN omitidas." },
-            { "id": "b", "text": "Se borran todas las MAC de los PCs.", "ok": false, "fb": "El filtro no borra hardware ni direcciones MAC." },
-            { "id": "c", "text": "VLAN 10 y VLAN 20 se fusionan en una sola red.", "ok": false, "fb": "Las VLAN siguen separadas por etiqueta." }
+            { "id": "a", "text": "VLAN 10 y VLAN 20 se mezclan en el mismo dominio de broadcast.", "ok": false, "fb": "Las VLAN siguen separadas por etiqueta 802.1Q." },
+            { "id": "b", "text": "VLAN 10 funciona entre switches, pero VLAN 20 queda cortada entre ellos.", "ok": true, "fb": "Correcto: el filtro afecta únicamente a las VLAN omitidas." },
+            { "id": "c", "text": "El enlace troncal completo se desactiva para ambas VLANs.", "ok": false, "fb": "VLAN 10 sigue permitida y operativa." }
           ]
         }
       }
@@ -124,21 +148,29 @@
       "rawTitle": "Diagnóstico de VLAN y aislamiento",
       "plannedMinutes": 27,
       "summary": "Comprueba sistemáticamente los tres requisitos de segmentación L2: intra-VLAN OK, inter-VLAN aislado y troncal coherente.",
-      "situation": "Antes de entregar la oficina segmentada, confirmas que no haya fugas entre departamentos y que cada uno alcance sus pares en el otro switch.",
+      "situation": "Antes de entregar la clínica segmentada, confirmas que no haya fugas entre departamentos y que cada uno alcance sus pares en el otro switch.",
       "visual": {
         "title": "Matriz mínima de pruebas VLAN",
-        "nodes": ["V10 ↔ V10: OK", "V20 ↔ V20: OK", "V10 ↔ V20: BLOQUEADO"],
+        "nodes": ["V30 ↔ V30: OK", "V40 ↔ V40: OK", "V30 ↔ V40: BLOQUEADO"],
         "alt": "Una red segmentada en capa 2 exige comunicación dentro de cada VLAN y fallo entre VLAN distintas."
       },
       "demo": {
-        "output": "PC-V10-A> ping PC-V10-B -> Respuesta OK\nPC-V10-A> ping PC-V20-B -> Fallo (Sin enlace L2/VLAN)",
-        "lookFor": "En este módulo de capa 2, que un ping entre VLAN 10 y VLAN 20 falle es el resultado esperado."
+        "output": "Rec-A> ping Rec-B -> Respuesta OK\nRec-A> ping Lab-B -> Fallo (Sin enlace L2/VLAN)",
+        "lookFor": "En una red solo de capa 2, que un ping entre VLAN 30 y VLAN 40 falle es el resultado esperado."
       },
       "guided": [
-        "Ejecuta ping entre PC-V10-A y PC-V10-B (debe responder).",
-        "Ejecuta ping entre PC-V20-A y PC-V20-B (debe responder).",
-        "Ejecuta ping entre PC-V10-A y PC-V20-B (debe fallar por aislamiento)."
+        "Con el troncal en 30,40, prueba Rec-A → Rec-B y Lab-A → Lab-B.",
+        "Prueba Rec-A → Lab-B y confirma que falla por aislamiento.",
+        "Verifica show vlan brief en SW-Ala1."
       ],
+      "practice": {
+        "scenarioId": "prac-m05-clinica",
+        "title": "Clínica con VLAN 30 y 40 (192.168.80.0/24)",
+        "predict": "Aunque Rec-A (.80.10) y Lab-B (.80.21) estén en 192.168.80.0/24, ¿debe responder un ping entre ellos?",
+        "execute": "Asegura el troncal en 30,40 y ejecuta ping Rec-A → Lab-B.",
+        "observe": "Revisa el mensaje exacto de fallo L2/VLAN.",
+        "explain": "Justifica qué componente de capa 3 haría falta si realmente se quisiera comunicar ambas VLAN."
+      },
       "challenge": {
         "prompt": "¿Por qué no puede responder un ping entre VLAN 10 y VLAN 20 si no hay un router en la topología?",
         "hint": "Este módulo trabaja estrictamente en capa 2.",
@@ -150,8 +182,8 @@
           "prompt": "En una red solo L2 con VLAN 10 y 20 bien configuradas, ¿qué resultado debe dar PC-V10-A → PC-V20-B?",
           "options": [
             { "id": "a", "text": "Fallo por aislamiento entre VLAN.", "ok": true, "fb": "Exacto: sin router, las VLAN están aisladas." },
-            { "id": "b", "text": "Echo Reply con TTL=64.", "ok": false, "fb": "Eso indicaría una fuga o que están en la misma VLAN." },
-            { "id": "c", "text": "Asignación automática de IPv6.", "ok": false, "fb": "No guarda relación con el aislamiento L2." }
+            { "id": "b", "text": "Echo Reply con TTL=64 porque comparten la subred IP.", "ok": false, "fb": "La segmentación L2 impide que el broadcast ARP cruce de VLAN." },
+            { "id": "c", "text": "Echo Reply con TTL=63 por conmutación directa entre VLANs.", "ok": false, "fb": "Decrementar TTL requiere un router L3, ausente aquí." }
           ]
         }
       }

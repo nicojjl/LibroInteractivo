@@ -120,7 +120,7 @@
     return svg;
   }
 
-  function mount(container, { lab, savedAttempt, onSave, onComplete, announce, isFreeLab = false } = {}) {
+  function mount(container, { lab, savedAttempt, onSave, onComplete, announce, isFreeLab = false, isPractice = false } = {}) {
     const E = window.RedesEngine;
     const G = window.RedesGrader;
     if (!E || !G) {
@@ -160,7 +160,7 @@
     }
 
     function persist() {
-      if (isFreeLab) return; // Modo libre inicia vacío cada sesión si no se guarda aparte
+      if (isFreeLab || isPractice) return;
       onSave?.({ variantId, topology: state, evidence, freeReport, submitted, lastResult, updatedAt: Date.now() });
     }
 
@@ -1183,7 +1183,7 @@
         ["topology", "Topología"],
         ["events", "Eventos"],
         ["console", "Consola"],
-        ...(isFreeLab ? [] : [["rubric", "Evidencias y entrega"]]),
+        ...(isFreeLab || isPractice ? [] : [["rubric", "Evidencias y entrega"]]),
       ];
       tabList.forEach(([id, lbl]) => {
         const t = el("button", "rlab-tab", lbl);
