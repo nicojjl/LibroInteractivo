@@ -197,6 +197,11 @@
       lastStopNodeId: null,
       sourceId: null,
       targetId: null,
+      kind: null,
+      host: null,
+      hasArp: false,
+      hasIcmp: false,
+      cacheHit: false,
     };
   }
 
@@ -204,6 +209,7 @@
     const base = seed ? clone(seed) : {};
     return {
       version: 2,
+      topologyRev: Number.isInteger(base.topologyRev) && base.topologyRev >= 1 ? base.topologyRev : 1,
       nextNodeSeq: base.nextNodeSeq || (base.nodes?.length || 0) + 10,
       nextLinkSeq: base.nextLinkSeq || (base.links?.length || 0) + 10,
       nodes: Array.isArray(base.nodes) ? base.nodes : [],
@@ -214,7 +220,31 @@
       simulation: base.simulation || emptySim(),
       consoleHistory: base.consoleHistory || {},
       eventLog: Array.isArray(base.eventLog) ? base.eventLog : [],
+      evidenceLog: Array.isArray(base.evidenceLog) ? base.evidenceLog : [],
     };
+  }
+
+  function bumpRev(state) {
+    state.topologyRev = (Number.isInteger(state.topologyRev) ? state.topologyRev : 1) + 1;
+  }
+
+  function recordEvidence(state, entry) {
+    state.evidenceLog = Array.isArray(state.evidenceLog) ? state.evidenceLog : [];
+    const rec = {
+      kind: entry.kind,
+      srcId: entry.srcId || null,
+      dstId: entry.dstId || null,
+      host: entry.host || null,
+      cmd: entry.cmd || entry.kind,
+      ok: Boolean(entry.ok),
+      hasArp: Boolean(entry.hasArp),
+      hasIcmp: Boolean(entry.hasIcmp),
+      cacheHit: Boolean(entry.cacheHit),
+      topologyRev: Number.isInteger(state.topologyRev) ? state.topologyRev : 1,
+      timestamp: entry.timestamp || new Date().toISOString().slice(11, 19),
+    };
+    state.evidenceLog.push(rec);
+    if (state.evidenceLog.length > 120) state.evidenceLog.splice(0, state.evidenceLog.length - 120);
   }
 
   function defaultLan() {
@@ -275,6 +305,7 @@
     } else {
       return { ok: false, state, error: `Tipo no soportado: ${type}` };
     }
+    bumpRev(next);
     return { ok: true, state: next, nodeId: id };
   }
 
@@ -304,6 +335,7 @@
       allowedVlans: Array.isArray(opts.allowedVlans) ? [...opts.allowedVlans] : undefined,
     };
     next.links.push(link);
+    bumpRev(next);
     return { ok: true, state: next, linkId: link.id };
   }
 
@@ -313,6 +345,7 @@
     next.links = next.links.filter((l) => l.id !== linkId);
     if (next.links.length === before) return { ok: false, state, error: "Cable no encontrado." };
     next.simulation = emptySim();
+    bumpRev(next);
     return { ok: true, state: next };
   }
 
@@ -325,6 +358,7 @@
     delete next.ndpCache[nodeId];
     delete next.macTables[nodeId];
     next.simulation = emptySim();
+    bumpRev(next);
     return { ok: true, state: next };
   }
 
@@ -375,6 +409,7 @@
       if (Array.isArray(patch.staticRoutes)) n.staticRoutes = clone(patch.staticRoutes);
     }
     next.simulation = emptySim();
+    bumpRev(next);
     return { ok: true, state: next };
   }
 
@@ -388,6 +423,7 @@
       l.allowedVlans = [...new Set(patch.allowedVlans.map(Number).filter((v) => Number.isInteger(v) && v >= 1 && v <= 4094))].sort((a, b) => a - b);
     }
     next.simulation = emptySim();
+    bumpRev(next);
     return { ok: true, state: next };
   }
 
@@ -665,7 +701,7 @@
           received: `No existe ruta de capa 2 en la VLAN ${nodeVlan(next, src.id)} hacia ${dst.label}.`,
           reason: "Revisa cables desconectados, pertenencia a VLAN o VLAN permitidas en el enlace troncal.",
         }));
-        next.simulation = { status: "ready", events, cursor: -1, error: null, sourceId, targetId, lastStopNodeId: src.id, summary: "Fallo de capa 2 o aislamiento VLAN." };
+        next.simulation = { status: "ready", events, cursor: -1, error: null, sourceId, targetId, kind: "ping", hasArp: false, hasIcmp: false, cacheHit: false, lastStopNodeId: src.id, summary: "Fallo de capa 2 o aislamiento VLAN." };
         return { ok: true, state: next };
       }
 
@@ -715,14 +751,14 @@
           reason: "Confirma conectividad bidireccional completa.",
         }));
       }
-      next.simulation = { status: "ready", events, cursor: -1, error: null, sourceId, targetId, lastStopNodeId: null, summary: `${events.length} eventos preparados (${cachedMac ? "ARP en caché" : "ARP + ICMP"}).` };
+      next.simulation = { status: "ready", events, cursor: -1, error: null, sourceId, targetId, kind: "ping", hasArp: !cachedMac, hasIcmp: true, cacheHit: Boolean(cachedMac), lastStopNodeId: null, summary: `${events.length} eventos preparados (${cachedMac ? "ARP en caché" : "ARP + ICMP"}).` };
       return { ok: true, state: next };
     }
 
     // Remoto (L3)
     const fwd = traceL3OneWay(next, src, dst.ip, dst, "ICMP Echo Request");
     if (!fwd.ok) {
-      next.simulation = { status: "ready", events: fwd.events.map((e, i) => ({ ...e, index: i })), cursor: -1, error: null, sourceId, targetId, lastStopNodeId: fwd.lastNodeId, summary: "Fallo en ruta de ida." };
+      next.simulation = { status: "ready", events: fwd.events.map((e, i) => ({ ...e, index: i })), cursor: -1, error: null, sourceId, targetId, kind: "ping", hasArp: false, hasIcmp: false, cacheHit: false, lastStopNodeId: fwd.lastNodeId, summary: "Fallo en ruta de ida." };
       return { ok: true, state: next };
     }
     const back = traceL3OneWay(next, dst, src.ip, src, "ICMP Echo Reply");
@@ -734,6 +770,10 @@
       error: null,
       sourceId,
       targetId,
+      kind: "ping",
+      hasArp: false,
+      hasIcmp: true,
+      cacheHit: false,
       lastStopNodeId: back.ok ? null : back.lastNodeId,
       summary: back.ok ? `Ruta bidireccional OK (${combined.length} eventos).` : "La ida llegó, pero falló la ruta de retorno.",
     };
@@ -802,7 +842,8 @@
       makeEvent(2, { protocol: "DHCP", kind: "DHCP_REQUEST", label: "DHCP REQUEST", from: pc.id, to: srv.id, sent: `${pc.label} confirmó aceptar ${assignedIp}.`, received: `${srv.label} validó la solicitud.`, reason: "Evita que dos clientes usen la misma dirección." }),
       makeEvent(3, { protocol: "DHCP", kind: "DHCP_ACK", label: "DHCP ACK", from: srv.id, to: pc.id, sent: `${srv.label} confirmó concesión ${assignedIp}/${pc.prefix}.`, received: `${pc.label} aplicó IP, máscara, gateway y DNS.`, reason: "Concesión DHCP completada (origen: dhcp)." }),
     ];
-    next.simulation = { status: "done", events, cursor: events.length - 1, error: null, sourceId: pc.id, targetId: srv.id, lastStopNodeId: null, summary: `${pc.label} obtuvo ${assignedIp}/${pc.prefix} por DHCP.` };
+    next.simulation = { status: "done", events, cursor: events.length - 1, error: null, sourceId: pc.id, targetId: srv.id, kind: "dhcp", lastStopNodeId: null, summary: `${pc.label} obtuvo ${assignedIp}/${pc.prefix} por DHCP.` };
+    recordEvidence(next, { kind: "dhcp", srcId: pc.id, dstId: srv.id, cmd: `dhcp renew (${pc.label} -> ${assignedIp})`, ok: true });
     return { ok: true, state: next, ip: assignedIp, events };
   }
 
@@ -836,7 +877,8 @@
       makeEvent(0, { protocol: "DNS", kind: "DNS_QUERY", label: "DNS Query", from: pc.id, to: srv.id, sent: `${pc.label} preguntó a ${srv.ip}: ¿IP de ${cleanHost}?`, received: `${srv.label} buscó en sus registros.`, reason: "Antes de conectar por nombre, el cliente traduce el dominio a IP." }),
       makeEvent(1, { protocol: "DNS", kind: "DNS_RESPONSE", label: "DNS Response", from: srv.id, to: pc.id, sent: `${srv.label} respondió ${cleanHost} → ${ip}.`, received: `${pc.label} puede abrir ahora la conexión hacia ${ip}.`, reason: "Resolución de nombre exitosa." }),
     ];
-    next.simulation = { status: "done", events, cursor: 1, error: null, sourceId: pc.id, targetId: srv.id, lastStopNodeId: null, summary: `${cleanHost} resuelto a ${ip}.` };
+    next.simulation = { status: "done", events, cursor: 1, error: null, sourceId: pc.id, targetId: srv.id, kind: "dns", host: cleanHost, lastStopNodeId: null, summary: `${cleanHost} resuelto a ${ip}.` };
+    recordEvidence(next, { kind: "dns", srcId: pc.id, dstId: srv.id, host: cleanHost, cmd: `nslookup ${cleanHost}`, ok: true });
     return { ok: true, state: next, ip, events };
   }
 
@@ -916,7 +958,7 @@
     for (const h of rev) {
       events.push(makeEvent(events.length, { protocol: "ICMPv6", kind: "ICMPV6_ECHO_REPLY", label: "ICMPv6 Echo Reply", from: h.from, to: h.to, linkId: h.linkId, port: h.fromPort, vlan: h.vlan, ttl: 64, sent: `${findNode(next, h.from).label} respondió Echo Reply IPv6.`, received: h.to === src.id ? `${src.label} recibió Echo Reply IPv6 (1 ms).` : `${findNode(next, h.to).label} reenvió la respuesta.`, reason: "Doble pila operativa por IPv6." }));
     }
-    next.simulation = { status: "ready", events, cursor: -1, error: null, sourceId: src.id, targetId: dst.id, lastStopNodeId: null, summary: `${events.length} eventos IPv6 preparados.` };
+    next.simulation = { status: "ready", events, cursor: -1, error: null, sourceId: src.id, targetId: dst.id, kind: "ping6", hasArp: !cached, hasIcmp: true, cacheHit: Boolean(cached), lastStopNodeId: null, summary: `${events.length} eventos IPv6 preparados.` };
     return { ok: true, state: next };
   }
 
@@ -954,9 +996,15 @@
       sim.status = "error";
       sim.error = ev.reason;
       sim.summary = `Detenido: ${ev.label}.`;
+      if (sim.kind === "ping" || sim.kind === "ping6") {
+        recordEvidence(next, { kind: sim.kind, srcId: sim.sourceId, dstId: sim.targetId, cmd: `${sim.kind} ${findNode(next, sim.sourceId)?.label || sim.sourceId} -> ${findNode(next, sim.targetId)?.label || sim.targetId}`, ok: false, hasArp: sim.hasArp, hasIcmp: false, cacheHit: sim.cacheHit });
+      }
     } else if (sim.cursor === sim.events.length - 1) {
       sim.status = "done";
       sim.summary = `Completado (${sim.events.length} eventos).`;
+      if (sim.kind === "ping" || sim.kind === "ping6") {
+        recordEvidence(next, { kind: sim.kind, srcId: sim.sourceId, dstId: sim.targetId, cmd: `${sim.kind} ${findNode(next, sim.sourceId)?.label || sim.sourceId} -> ${findNode(next, sim.targetId)?.label || sim.targetId}`, ok: true, hasArp: sim.hasArp, hasIcmp: true, cacheHit: sim.cacheHit });
+      }
     } else {
       sim.status = "running";
       sim.summary = `Paso ${sim.cursor + 1}/${sim.events.length}: ${ev.label}.`;
@@ -1137,6 +1185,6 @@
     createState, defaultLan, emptySim, findNode, findLink,
     addNode, moveNode, connectNodes, removeLink, removeNode, updateNode, updateLink,
     linkAllowsVlan, nodeVlan, findL2Path, broadcastDomain, findDuplicateIpv6,
-    tracePing, tracePing6, runDhcpLease, resolveDns, stepSimulation, runAll, resetSimulation, runCommand,
+    tracePing, tracePing6, runDhcpLease, resolveDns, stepSimulation, runAll, resetSimulation, runCommand, recordEvidence,
   };
 });

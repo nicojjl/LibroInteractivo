@@ -31,8 +31,10 @@ for (const mod of catalog.modules) {
 assert.equal(totalLessons, 32, "Total de clases debe ser 32");
 console.log("  ✅ Estructura verificada: 8 módulos, 32 clases (6 bloques, 25-30 min planificados), 8 certámenes");
 
-// 2. Matriz completa de los 8 evaluadores (correcta, alternativa, parcial, errores típicos)
+// 2. Matriz completa de los 8 evaluadores (evidencia real del simulador, obsoleta, MC-only, alternativa, legado)
 const labById = (id) => labs.find((l) => l.id === id);
+const execPing = (s, a, b) => E.runAll(E.tracePing(s, a, b).state);
+const execPing6 = (s, a, b) => E.runAll(E.tracePing6(s, a, b).state);
 
 {
   // M01
@@ -44,18 +46,42 @@ const labById = (id) => labs.find((l) => l.id === id);
   // Parcial sin conectar PC-3
   assert.equal(G.gradeLab(l, s, { "m01-ev1": "a", "m01-ev2": "b" }).passed, false);
   s = E.connectNodes(s, "pc-3", "sw-0").state;
+  // Solo marcar respuestas correctas sin ejecutar pruebas en el simulador -> 0/20 práctica (80/100, NO aprueba)
+  const mcOnly = G.gradeLab(l, s, { "m01-ev1": "a", "m01-ev2": "b" });
+  assert.equal(mcOnly.sections.evidence.practical, 0, "MC sin pruebas prácticas no debe acreditar pts");
+  assert.equal(mcOnly.sections.evidence.interpretive, 10);
+  assert.equal(mcOnly.passed, false, "No debe aprobar sin evidencia práctica suficiente");
+  // Orden inverso alternativo (PC-2 -> PC-1 y PC-3 -> PC-1) también válido
+  s = execPing(s, "pc-2", "pc-1");
+  s = execPing(s, "pc-3", "pc-1");
   assert.equal(G.gradeLab(l, s, { "m01-ev1": "a", "m01-ev2": "b" }).total, 100);
+  // Evidencia obsoleta: editar IP tras ejecutar pruebas invalida la evidencia previa
+  const stale = E.updateNode(s, "pc-3", { ip: "192.168.10.31", prefix: 24 }).state;
+  const staleRes = G.gradeLab(l, stale, { "m01-ev1": "a", "m01-ev2": "b" });
+  assert.equal(staleRes.sections.evidence.practical, 0, "Cambiar topología/config debe invalidar evidencia previa");
+  assert.ok(staleRes.checks.some((c) => c.detail.includes("Obsoleta")), "Debe indicar evidencia obsoleta");
+  // Compatibilidad con intento legado sin topologyRev ni evidenceLog
+  const legacyRaw = JSON.parse(JSON.stringify(s));
+  delete legacyRaw.topologyRev;
+  delete legacyRaw.evidenceLog;
+  const legacyRes = G.gradeLab(l, E.createState(legacyRaw), { "m01-ev1": "a", "m01-ev2": "b" });
+  assert.equal(legacyRes.sections.evidence.practical, 0);
+  assert.equal(legacyRes.total, 80);
 }
 {
-  // M02 (sin reparar / sin evidencia falla; reparado + evidencia = 100)
+  // M02 (sin reparar / sin evidencia falla; 1.º ping ARP + 2.º ping caché = 100)
   const l = labById("redes-m02-lab");
   assert.equal(G.gradeLab(l, E.createState(l.initialTopology), {}).passed, false);
-  const s = E.connectNodes(E.createState(l.initialTopology), "sw-0", "pc-2").state;
+  let s = E.connectNodes(E.createState(l.initialTopology), "sw-0", "pc-2").state;
   assert.equal(G.gradeLab(l, s, {}).total, 70); // Sin evidencia pierde 30 pts
+  s = execPing(s, "pc-1", "pc-2"); // 1.º ping con caché vacía (ARP)
+  const afterFirst = G.gradeLab(l, s, { "m02-ev1": "a", "m02-ev2": "b" });
+  assert.equal(afterFirst.sections.evidence.practical, 10, "Solo el 1.º ping ARP debe dar 10/20 práctica");
+  s = execPing(s, "pc-1", "pc-2"); // 2.º ping con caché poblada
   assert.equal(G.gradeLab(l, s, { "m02-ev1": "a", "m02-ev2": "b" }).total, 100);
 }
 {
-  // M03 (solapado falla aunque pings pasen; óptimo y alternativo = 100)
+  // M03 (solapado falla aunque pings pasen; óptimo y alternativo + evidencia = 100)
   const l = labById("redes-m03-lab");
   assert.equal(G.gradeLab(l, E.createState(l.initialTopology), { "m03-ev1": "a", "m03-ev2": "b" }).passed, false);
   let s1 = E.createState(l.initialTopology);
@@ -63,32 +89,41 @@ const labById = (id) => labs.find((l) => l.id === id);
   s1 = E.updateNode(s1, "pc-a2", { ip: "10.20.0.20", prefix: 26 }).state;
   s1 = E.updateNode(s1, "pc-b1", { ip: "10.20.0.70", prefix: 27 }).state;
   s1 = E.updateNode(s1, "pc-b2", { ip: "10.20.0.80", prefix: 27 }).state;
+  assert.equal(G.gradeLab(l, s1, { "m03-ev1": "a", "m03-ev2": "b" }).sections.evidence.practical, 0);
+  s1 = execPing(execPing(s1, "pc-a1", "pc-a2"), "pc-b1", "pc-b2");
   assert.equal(G.gradeLab(l, s1, { "m03-ev1": "a", "m03-ev2": "b" }).total, 100);
   let s2 = E.updateNode(s1, "pc-b1", { ip: "10.20.0.130", prefix: 26 }).state;
   s2 = E.updateNode(s2, "pc-b2", { ip: "10.20.0.140", prefix: 26 }).state;
+  s2 = execPing(execPing(s2, "pc-a1", "pc-a2"), "pc-b1", "pc-b2");
   assert.equal(G.gradeLab(l, s2, { "m03-ev1": "a", "m03-ev2": "b" }).total, 100);
 }
 {
-  // M04 (solo ida falla; bidireccional = 100)
+  // M04 (solo ida falla; un solo sentido de evidencia = 10/20; bidireccional = 100)
   const l = labById("redes-m04-lab");
   let s = E.createState(l.initialTopology);
   s = E.updateNode(s, "r-sur", { interfaces: E.findNode(s, "r-sur").interfaces.map((i) => ({ ...i, up: true })) }).state;
   s = E.updateNode(s, "r-norte", { staticRoutes: [{ dst: "192.168.2.0", prefix: 24, nextHop: "10.0.0.2" }] }).state;
   assert.equal(G.gradeLab(l, s, { "m04-ev1": "b", "m04-ev2": "a" }).passed, false);
   s = E.updateNode(s, "r-sur", { staticRoutes: [{ dst: "192.168.1.0", prefix: 24, nextHop: "10.0.0.1" }] }).state;
+  s = execPing(s, "pc-norte", "pc-sur");
+  assert.equal(G.gradeLab(l, s, { "m04-ev1": "b", "m04-ev2": "a" }).sections.evidence.practical, 10);
+  s = execPing(s, "pc-sur", "pc-norte");
   assert.equal(G.gradeLab(l, s, { "m04-ev1": "b", "m04-ev2": "a" }).total, 100);
 }
 {
-  // M05 (troncal sin VLAN 20 falla; desconectar PC falla; completo = 100)
+  // M05 (troncal sin VLAN 20 falla; desconectar PC falla; completo + aislamiento probado = 100)
   const l = labById("redes-m05-lab");
   let s = E.updateLink(E.createState(l.initialTopology), "l-v10-b", { mode: "access", vlan: 10 }).state;
   assert.equal(G.gradeLab(l, s, { "m05-ev1": "a", "m05-ev2": "a" }).passed, false);
   s = E.updateLink(s, "lnk-trunk", { mode: "trunk", allowedVlans: [10, 20] }).state;
+  s = execPing(execPing(s, "pc-v10-a", "pc-v10-b"), "pc-v20-a", "pc-v20-b");
+  assert.equal(G.gradeLab(l, s, { "m05-ev1": "a", "m05-ev2": "a" }).sections.evidence.practical, 14);
+  s = execPing(s, "pc-v10-b", "pc-v20-a"); // Par alternativo para probar aislamiento
   assert.equal(G.gradeLab(l, s, { "m05-ev1": "a", "m05-ev2": "a" }).total, 100);
   assert.equal(G.gradeLab(l, E.removeLink(s, "l-v20-b").state, { "m05-ev1": "a", "m05-ev2": "a" }).passed, false);
 }
 {
-  // M06 (IP manual falla; solo IP sin DNS falla; DHCP + DNS = 100)
+  // M06 (IP manual falla; solo IP sin DNS falla; DHCP + ping IP + DNS = 100)
   const l = labById("redes-m06-lab");
   let man = E.createState(l.initialTopology);
   man = E.updateNode(man, "pc-c1", { ip: "192.168.30.101", prefix: 24, gateway: "192.168.30.1", dns: "192.168.30.10", ipSource: "static" }).state;
@@ -100,25 +135,33 @@ const labById = (id) => labs.find((l) => l.id === id);
   s = E.runDhcpLease(s, "pc-c2").state;
   assert.equal(G.gradeLab(l, s, { "m06-ev1": "a", "m06-ev2": "b" }).passed, false);
   s = E.updateNode(s, "srv-1", { dnsConfig: { enabled: true, records: { "portal.sala.example": "192.168.30.10" } } }).state;
+  // Al cambiar DNS config en srv-1 se invalida evidencia previa: volver a solicitar DHCP / probar ping / DNS
+  s = E.runDhcpLease(s, "pc-c1").state;
+  s = execPing(s, "pc-c1", "srv-1");
+  s = E.resolveDns(s, "pc-c1", "portal.sala.example").state;
   assert.equal(G.gradeLab(l, s, { "m06-ev1": "a", "m06-ev2": "b" }).total, 100);
 }
 {
-  // M07 (duplicado DAD falla; equivalente y comprimida = 100)
+  // M07 (duplicado DAD falla; equivalente y comprimida + ping6 + ping = 100)
   const l = labById("redes-m07-lab");
   assert.equal(G.gradeLab(l, E.createState(l.initialTopology), { "m07-ev1": "a", "m07-ev2": "b" }).passed, false);
-  const s1 = E.updateNode(E.createState(l.initialTopology), "pc-2", { ipv6: "2001:0db8:0010:0:0:0:0:20" }).state;
+  let s1 = E.updateNode(E.createState(l.initialTopology), "pc-2", { ipv6: "2001:0db8:0010:0:0:0:0:20" }).state;
+  s1 = execPing(execPing6(s1, "pc-1", "pc-2"), "pc-1", "pc-2");
   assert.equal(G.gradeLab(l, s1, { "m07-ev1": "a", "m07-ev2": "b" }).total, 100);
-  const s2 = E.updateNode(E.createState(l.initialTopology), "pc-2", { ipv6: "2001:db8:10::20" }).state;
+  let s2 = E.updateNode(E.createState(l.initialTopology), "pc-2", { ipv6: "2001:db8:10::20" }).state;
+  s2 = execPing(execPing6(s2, "pc-1", "pc-2"), "pc-1", "pc-2");
   assert.equal(G.gradeLab(l, s2, { "m07-ev1": "a", "m07-ev2": "b" }).total, 100);
 }
 {
-  // M08 variantes A y B
+  // M08 variantes A y B con evidencia completa del simulador
   const l = labById("redes-m08-lab");
   assert.equal(G.gradeLab(l, E.createState(l.variants[0].initialTopology), {}).passed, false);
   let a = E.createState(l.variants[0].initialTopology);
   a = E.updateLink(a, "lnk-trunk", { mode: "trunk", allowedVlans: [10, 20] }).state;
   a = E.updateNode(a, "srv-ofi", { dhcp: { ...E.findNode(a, "srv-ofi").dhcp, enabled: true }, dnsConfig: { enabled: true, records: { "intranet.oficina.example": "192.168.10.5" } } }).state;
   a = E.runDhcpLease(a, "pc-adm2").state;
+  a = execPing(execPing(a, "pc-adm1", "pc-adm2"), "pc-adm1", "pc-vis1");
+  a = E.resolveDns(a, "pc-adm1", "intranet.oficina.example").state;
   assert.equal(G.gradeLab(l, a, { "m08-ev1": "a", "m08-ev2": "b" }).total, 100);
 
   assert.equal(G.gradeLab(l, E.createState(l.variants[1].initialTopology), {}).passed, false);
@@ -127,9 +170,11 @@ const labById = (id) => labs.find((l) => l.id === id);
   b = E.updateNode(b, "pc-adm1", { dns: "192.168.10.5" }).state;
   b = E.updateNode(b, "srv-ofi", { dnsConfig: { enabled: true, records: { "intranet.oficina.example": "192.168.10.5" } } }).state;
   b = E.runDhcpLease(b, "pc-adm2").state;
+  b = execPing(execPing(b, "pc-adm1", "pc-adm2"), "pc-adm2", "pc-vis1");
+  b = E.resolveDns(b, "pc-adm1", "intranet.oficina.example").state;
   assert.equal(G.gradeLab(l, b, { "m08-ev1": "a", "m08-ev2": "b" }).total, 100);
 }
-console.log("  ✅ Los 8 evaluadores (solución válida, alternativa, parcial y errores) OK");
+console.log("  ✅ Los 8 evaluadores (evidencia real, obsoleta, MC-only, alternativa, legado) OK");
 
 // 3. E2E en Chromium: navegación, persistencia, progreso, teclado, tema oscuro, móvil y boceto LAN existente
 const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2" };
@@ -190,20 +235,25 @@ async function runBrowser() {
     await page.click('.rlab-panel button:has-text("Aplicar")');
     await page.selectOption("#rlab-conn-sel", "sw-0");
     await page.click('.rlab-panel button:has-text("Conectar")');
+    // Ejecutar ambos pings requeridos (PC-1 -> PC-2 y PC-1 -> PC-3)
+    const dstSel = page.locator('select[aria-label="Destino de prueba"]');
+    await dstSel.selectOption("pc-2");
+    await page.click('#rlab-ping-btn');
+    await dstSel.selectOption("pc-3");
     await page.click('#rlab-ping-btn');
     await page.screenshot({ path: path.join(shotDir, "redes-m01-lab-1280.png"), fullPage: false });
     await page.click('button[data-rlab-tab="rubric"]');
     await page.locator('input[name="rlab-ev-redes-m01-lab-m01-ev1"][value="a"]').check();
     await page.locator('input[name="rlab-ev-redes-m01-lab-m01-ev2"][value="b"]').check();
     await page.click("#rlab-grade-btn");
-    assert.ok((await page.locator(".rlab-panel").innerText()).includes("100/100"));
-    assert.ok((await page.locator(".rlab-panel").innerText()).includes("Solución de referencia"));
+    assert.ok((await page.locator(".rlab-panel").first().innerText()).includes("100/100"));
+    assert.ok((await page.locator(".rlab-panel").first().innerText()).includes("Solución de referencia"));
 
     // Recargar y comprobar persistencia
     await page.reload({ waitUntil: "domcontentloaded" });
     await page.waitForSelector('button[data-rlab-tab="rubric"]');
     await page.click('button[data-rlab-tab="rubric"]');
-    assert.ok((await page.locator(".rlab-panel").innerText()).includes("100/100"), "El intento debe persistir al recargar");
+    assert.ok((await page.locator(".rlab-panel").first().innerText()).includes("100/100"), "El intento debe persistir al recargar");
 
     // Tema oscuro
     await page.evaluate(() => document.documentElement.setAttribute("data-theme", "coal"));

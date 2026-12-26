@@ -909,7 +909,7 @@
         broadcastView = null;
         const prep = E.tracePing(state, selSrc.value, selDst.value);
         state = prep.state;
-        if (state.simulation.events.length) state = E.stepSimulation(state).state;
+        if (state.simulation.events.length) state = E.runAll(state);
         announce?.(state.simulation.summary);
         persist();
         render();
@@ -942,11 +942,12 @@
       if (caps.ipv6) {
         const p6Btn = el("button", "rlab-btn", "Enviar ping6");
         p6Btn.type = "button";
+        p6Btn.id = "rlab-ping6-btn";
         p6Btn.disabled = pcs.length < 2;
         p6Btn.addEventListener("click", () => {
           const prep = E.tracePing6(state, selSrc.value, selDst.value);
           state = prep.state;
-          if (state.simulation.events.length) state = E.stepSimulation(state).state;
+          if (state.simulation.events.length) state = E.runAll(state);
           announce?.(state.simulation.summary);
           persist();
           render();
@@ -1062,7 +1063,26 @@
 
     function buildEvidenceAndSubmit() {
       const wrap = el("div", "rlab-panel");
-      wrap.appendChild(el("strong", "", "Evidencias de verificación (30 pts)"));
+      const curRev = Number.isInteger(state.topologyRev) ? state.topologyRev : 1;
+      const evLog = Array.isArray(state.evidenceLog) ? state.evidenceLog : [];
+      wrap.appendChild(el("strong", "", `Evidencias de verificación (30 pts = 20 práctica registrada + 10 interpretación) · Revisión actual #${curRev}`));
+
+      const logBox = el("div", "rlab-panel");
+      logBox.appendChild(el("strong", "", `Acciones registradas en el simulador (${evLog.length})`));
+      if (!evLog.length) {
+        logBox.appendChild(el("p", "", "Aún no has ejecutado pruebas en esta revisión. Las opciones marcadas no acreditan los 20 pts prácticos hasta ejecutar los comandos/pings requeridos."));
+      } else {
+        const ul = el("ul", "rlab-log-list");
+        evLog.slice(-8).reverse().forEach((rec) => {
+          const fresh = rec.topologyRev === curRev;
+          const li = el("li", `rlab-log-item ${rec.ok ? "" : "is-error"}`);
+          li.textContent = `${rec.ok ? "✓" : "✗"} [${rec.kind}] ${rec.cmd} — rev #${rec.topologyRev} ${fresh ? "(vigente)" : "(obsoleta: cambió la topología)"}`;
+          ul.appendChild(li);
+        });
+        logBox.appendChild(ul);
+      }
+      wrap.appendChild(logBox);
+
       (lab.evidencePrompts || []).forEach((p) => {
         const fs = el("fieldset", "redes-quiz");
         fs.appendChild(el("legend", "", p.prompt));
@@ -1109,7 +1129,10 @@
 
       if (lastResult) {
         const s = lastResult.sections;
-        wrap.appendChild(el("p", lastResult.passed ? "rlab-ok" : "rlab-err", `Resultado automático: ${lastResult.total}/100 · Funcionamiento ${s.functioning.points}/40 · Restricciones ${s.constraints.points}/30 · Evidencias ${s.evidence.points}/30`));
+        const evDetail = s.evidence.practical !== undefined
+          ? ` (práctica ${s.evidence.practical}/${s.evidence.practicalMax ?? 20} + interpretación ${s.evidence.interpretive ?? 0}/${s.evidence.interpretiveMax ?? 10})`
+          : " (intento previo)";
+        wrap.appendChild(el("p", lastResult.passed ? "rlab-ok" : "rlab-err", `Resultado automático: ${lastResult.total}/100 · Funcionamiento ${s.functioning.points}/40 · Restricciones ${s.constraints.points}/30 · Evidencias ${s.evidence.points}/30${evDetail}`));
         const tbl = el("table", "rlab-rubric-table");
         const thead = el("thead"); const htr = el("tr");
         ["Criterio", "Estado", "Puntaje", "Detalle"].forEach((h) => htr.appendChild(el("th", "", h)));
