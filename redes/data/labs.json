@@ -428,6 +428,218 @@
         ],
         "expectedOutput": "Lab A: 10.20.0.0/26 (62 útiles, broadcast .63)\nLab B: 10.20.0.64/27 (30 útiles, broadcast .95)"
       }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "redes-m04-lab",
+      "moduleId": "redes-m04",
+      "code": "M04 · Certamen",
+      "title": "Une dos sedes",
+      "estimatedMinutes": 40,
+      "timeNote": "Planificación orientativa (pendiente de piloto humano)",
+      "brief": "Comunica PC-Norte (192.168.1.10/24) con PC-Sur (192.168.2.10/24) a través de R-Norte, enlace de tránsito 10.0.0.0/30 y R-Sur. Activa la interfaz caída y configura las rutas estáticas en ambos sentidos.",
+      "initialTopology": {
+        "version": 2,
+        "nodes": [
+          {
+            "id": "pc-norte",
+            "type": "pc",
+            "label": "PC-Norte",
+            "ip": "192.168.1.10",
+            "prefix": 24,
+            "gateway": "192.168.1.1",
+            "mac": "02:AA:00:00:00:31",
+            "x": 10,
+            "y": 50
+          },
+          {
+            "id": "sw-norte",
+            "type": "switch",
+            "label": "SW-Norte",
+            "ports": 24,
+            "mac": "02:AA:00:00:00:71",
+            "x": 24,
+            "y": 50
+          },
+          {
+            "id": "r-norte",
+            "type": "router",
+            "label": "R-Norte",
+            "mac": "02:AA:00:00:00:C1",
+            "x": 40,
+            "y": 50,
+            "interfaces": [
+              {
+                "id": "gi0",
+                "name": "Gi0/0",
+                "ip": "192.168.1.1",
+                "prefix": 24,
+                "up": true
+              },
+              {
+                "id": "gi1",
+                "name": "Gi0/1",
+                "ip": "10.0.0.1",
+                "prefix": 30,
+                "up": true
+              }
+            ],
+            "staticRoutes": []
+          },
+          {
+            "id": "r-sur",
+            "type": "router",
+            "label": "R-Sur",
+            "mac": "02:AA:00:00:00:C2",
+            "x": 60,
+            "y": 50,
+            "interfaces": [
+              {
+                "id": "gi0",
+                "name": "Gi0/0",
+                "ip": "192.168.2.1",
+                "prefix": 24,
+                "up": true
+              },
+              {
+                "id": "gi1",
+                "name": "Gi0/1",
+                "ip": "10.0.0.2",
+                "prefix": 30,
+                "up": false
+              }
+            ],
+            "staticRoutes": []
+          },
+          {
+            "id": "sw-sur",
+            "type": "switch",
+            "label": "SW-Sur",
+            "ports": 24,
+            "mac": "02:AA:00:00:00:72",
+            "x": 76,
+            "y": 50
+          },
+          {
+            "id": "pc-sur",
+            "type": "pc",
+            "label": "PC-Sur",
+            "ip": "192.168.2.10",
+            "prefix": 24,
+            "gateway": "192.168.2.1",
+            "mac": "02:AA:00:00:00:32",
+            "x": 90,
+            "y": 50
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "pc-norte",
+            "to": "sw-norte",
+            "fromPort": "Fa0/1",
+            "toPort": "Fa0/1",
+            "mode": "access",
+            "vlan": 1
+          },
+          {
+            "id": "l2",
+            "from": "sw-norte",
+            "to": "r-norte",
+            "fromPort": "Fa0/2",
+            "toPort": "Gi0/0",
+            "mode": "access",
+            "vlan": 1
+          },
+          {
+            "id": "l3",
+            "from": "r-norte",
+            "to": "r-sur",
+            "fromPort": "Gi0/1",
+            "toPort": "Gi0/1",
+            "mode": "access",
+            "vlan": 1
+          },
+          {
+            "id": "l4",
+            "from": "r-sur",
+            "to": "sw-sur",
+            "fromPort": "Gi0/0",
+            "toPort": "Fa0/2",
+            "mode": "access",
+            "vlan": 1
+          },
+          {
+            "id": "l5",
+            "from": "sw-sur",
+            "to": "pc-sur",
+            "fromPort": "Fa0/1",
+            "toPort": "Fa0/1",
+            "mode": "access",
+            "vlan": 1
+          }
+        ]
+      },
+      "capabilities": {
+        "addPc": false,
+        "addSwitch": false,
+        "addRouter": false,
+        "vlans": false,
+        "dhcpDns": false,
+        "ipv6": false
+      },
+      "evidencePrompts": [
+        {
+          "id": "m04-ev1",
+          "prompt": "¿Qué sucede si configuras la ruta estática solo en R-Norte y olvidas R-Sur?",
+          "options": [
+            {
+              "id": "a",
+              "text": "El ping se completa igual porque el router vecino adivina el retorno."
+            },
+            {
+              "id": "b",
+              "text": "La ida llega a PC-Sur, pero el retorno se descarta en R-Sur por falta de ruta."
+            },
+            {
+              "id": "c",
+              "text": "Se apaga automáticamente el switch de la sede Norte."
+            }
+          ],
+          "correct": "b",
+          "hint": "Prueba añadiendo únicamente la ruta de R-Norte y lee el evento."
+        },
+        {
+          "id": "m04-ev2",
+          "prompt": "¿Qué next-hop debe usar R-Sur para alcanzar 192.168.1.0/24?",
+          "options": [
+            {
+              "id": "a",
+              "text": "10.0.0.1"
+            },
+            {
+              "id": "b",
+              "text": "192.168.1.10"
+            },
+            {
+              "id": "c",
+              "text": "10.0.0.2"
+            }
+          ],
+          "correct": "a",
+          "hint": "Es la interfaz del enlace de tránsito perteneciente a R-Norte."
+        }
+      ],
+      "referenceSolution": {
+        "summary": "Activar Gi0/1 en R-Sur y añadir rutas estáticas recíprocas: R-Norte -> 192.168.2.0/24 vía 10.0.0.2; R-Sur -> 192.168.1.0/24 vía 10.0.0.1.",
+        "steps": [
+          "Selecciona R-Sur y pulsa Gi0/1 para cambiarla de DOWN a UP.",
+          "En R-Norte añade la ruta 192.168.2.0/24 vía 10.0.0.2.",
+          "En R-Sur añade la ruta 192.168.1.0/24 vía 10.0.0.1.",
+          "Prueba ping PC-Norte ↔ PC-Sur y revisa show ip route."
+        ],
+        "expectedOutput": "R-Norte> show ip route\n  S  192.168.2.0/24 vía 10.0.0.2\nR-Sur> show ip route\n  S  192.168.1.0/24 vía 10.0.0.1"
+      }
     }
   ]
 }
