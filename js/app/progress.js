@@ -109,15 +109,17 @@
     const tDone = new Set(PyBook.storage.get("pybook_tel335_progress_v1", []) || []);
     const tSum = document.getElementById("tel335-progress-summary");
     if (tSum) {
-      const tTot = ctx.tel335Lessons?.length || 1;
-      const tCnt = ctx.tel335Lessons?.length ? ctx.tel335Lessons.filter((l) => tDone.has(l.id)).length : +tDone.has("tel335-m01-l1");
-      tSum.textContent = `TEL-335: ${tCnt}/${tTot}`;
+      const tTot = ctx.tel335Lessons?.length || 56;
+      const tCnt = ctx.tel335Lessons
+        ? ctx.tel335Lessons.filter((l) => tDone.has(l.id)).length
+        : [...tDone].filter((id) => /^tel335-m\d+-l\d+$/.test(id)).length;
+      tSum.textContent = `Aplicación web: ${tCnt}/${tTot}`;
       document.getElementById("tel335-progress-bar").style.width = `${Math.round((tCnt * 100) / tTot)}%`;
     }
     const id = ctx.currentChapterId;
     const inglesMeta = englishLessons.find((l) => l.id === id);
     const isDone = inglesMeta ? getInglesCompletedSet(inglesMeta.track).has(inglesMeta.lessonId) : typeof id === "string" && id.startsWith("opt-") ? optDoneSet.has(id) : typeof id === "string" && id.startsWith("tel335-") ? tDone.has(id) : completed.has(id);
-    els.markCompleteBtn.hidden = ["ingles-anki", "ingles-certamenes", "optimizacion-bienvenida", "tel335-bienvenida"].includes(id);
+    els.markCompleteBtn.hidden = /^(ingles-(anki|certamenes)|optimizacion-bienvenida|tel335-(bienvenida|m\d+-certamen))$/.test(id);
     els.markCompleteBtn.classList.toggle("completed", isDone);
     els.markCompleteBtn.setAttribute("aria-pressed", String(isDone));
     setCompletionLabel(els.markCompleteBtn, isDone);

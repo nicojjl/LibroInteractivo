@@ -122,7 +122,7 @@
   async function ensureEvaluations(catalog) {
     if (evalsCache) return evalsCache;
     const res = await fetch(catalog.evaluationsFile || "tel335/data/evaluaciones.json");
-    if (!res.ok) throw new Error(`HTTP ${res.status} al cargar evaluaciones TEL-335`);
+    if (!res.ok) throw new Error(`HTTP ${res.status} al cargar evaluaciones Aplicación web`);
     const data = await res.json();
     evalsCache = Array.isArray(data.evaluations) ? data.evaluations : [];
     return evalsCache;
@@ -134,9 +134,8 @@
       for (const l of mod.lessons || []) {
         items.push({ kind: "lesson", id: l.id, title: `${l.code} · ${l.rawTitle}`, shortTitle: l.shortTitle, mod });
       }
-    }
-    for (const ev of catalog?.evaluations || []) {
-      items.push({ kind: "eval", id: ev.id, title: `${ev.code} · ${ev.rawTitle}`, shortTitle: ev.shortTitle, ev });
+      const ev = catalog.evaluations.find((entry) => entry.moduleId === mod.id);
+      if (ev) items.push({ kind: "eval", id: ev.id, title: ev.rawTitle, shortTitle: ev.shortTitle, ev });
     }
     return items;
   }
@@ -148,7 +147,7 @@
     const done = lessons.filter((l) => doneSet.has(l.id)).length;
     const summaryEl = document.getElementById("tel335-progress-summary");
     const barEl = document.getElementById("tel335-progress-bar");
-    if (summaryEl) summaryEl.textContent = `TEL-335: ${done}/${total}`;
+    if (summaryEl) summaryEl.textContent = `Aplicación web: ${done}/${total}`;
     if (barEl) barEl.style.width = `${total ? Math.round((done / total) * 100) : 0}%`;
   }
 
@@ -181,7 +180,7 @@
         <li>
           <div class="nav-row ${isWelcome ? "active" : ""}" data-chapter-row="${WELCOME_ID}">
             <span class="nav-caret-spacer" aria-hidden="true"></span>
-            <a href="#${WELCOME_ID}" class="nav-label" data-id="${WELCOME_ID}"${raw(isWelcome ? ' aria-current="page"' : "")}>Programa y calculadora</a>
+            <a href="#${WELCOME_ID}" class="nav-label" data-id="${WELCOME_ID}"${raw(isWelcome ? ' aria-current="page"' : "")}>Programa</a>
             <span class="nav-status-icon" aria-hidden="true"></span>
           </div>
         </li>
@@ -190,7 +189,9 @@
 
     for (const mod of catalog.modules || []) {
       const lessons = mod.lessons || [];
-      const modExpanded = expandedNodes.has(mod.id) || lessons.some((l) => l.id === ctx.currentChapterId);
+      const exam = catalog.evaluations.find((entry) => entry.moduleId === mod.id);
+      const examActive = exam?.id === ctx.currentChapterId;
+      const modExpanded = examActive || expandedNodes.has(mod.id) || lessons.some((l) => l.id === ctx.currentChapterId);
       const modDone = lessons.length > 0 && lessons.every((l) => doneSet.has(l.id));
       const rows = lessons.map((lesson) => {
         const isCurrent = lesson.id === ctx.currentChapterId;
@@ -205,6 +206,13 @@
           </li>
         `;
       });
+      if (exam) rows.push(html`
+        <li><div class="nav-row ${examActive ? "active" : ""}" data-chapter-row="${exam.id}">
+          <span class="nav-caret-spacer" aria-hidden="true"></span>
+          <a href="#${exam.id}" class="nav-label" data-id="${exam.id}"${raw(examActive ? ' aria-current="page"' : "")}>${exam.shortTitle}</a>
+          <span class="nav-status-icon" aria-hidden="true">${doneSet.has(exam.id) ? "✓" : ""}</span>
+        </div></li>
+      `);
       parts.push(html`
         <li class="nav-group ${modExpanded ? "is-expanded" : ""}" data-node-id="${mod.id}">
           <div class="nav-row is-module">
@@ -217,41 +225,12 @@
       `);
     }
 
-    const evals = catalog.evaluations || [];
-    if (evals.length) {
-      const evalsExpanded = expandedNodes.has("tel335-evals") || evals.some((e) => e.id === ctx.currentChapterId);
-      const evalsDone = evals.every((e) => doneSet.has(e.id));
-      const evalRows = evals.map((ev) => {
-        const isCurrent = ev.id === ctx.currentChapterId;
-        const mark = doneSet.has(ev.id) ? "✓" : "";
-        return html`
-          <li>
-            <div class="nav-row ${isCurrent ? "active" : ""}" data-chapter-row="${ev.id}">
-              <span class="nav-caret-spacer" aria-hidden="true"></span>
-              <a href="#${ev.id}" class="nav-label" data-id="${ev.id}"${raw(isCurrent ? ' aria-current="page"' : "")}>${ev.shortTitle}</a>
-              <span class="nav-status-icon" aria-hidden="true">${mark}</span>
-            </div>
-          </li>
-        `;
-      });
-      parts.push(html`
-        <li class="nav-group ${evalsExpanded ? "is-expanded" : ""}" data-node-id="tel335-evals">
-          <div class="nav-row is-module">
-            <button type="button" class="nav-toggle-caret" aria-expanded="${evalsExpanded ? "true" : "false"}" aria-controls="nav-children-tel335-evals" aria-label="Expandir o colapsar Certámenes y Proyecto">▸</button>
-            <button type="button" class="nav-module-btn" aria-expanded="${evalsExpanded ? "true" : "false"}" aria-controls="nav-children-tel335-evals">Certámenes y Proyecto</button>
-            <span class="nav-status-icon" aria-hidden="true">${evalsDone ? "✓" : ""}</span>
-          </div>
-          <ul id="nav-children-tel335-evals" class="nav-list nav-children">${evalRows}</ul>
-        </li>
-      `);
-    }
-
     return html`${parts}`;
   }
 
   function renderWelcome(catalog) {
     const els = PyBook._ctx?.els;
-    if (!els?.article) return "TEL-335";
+    if (!els?.article) return "Aplicación web";
     const { html } = PyBook;
     const doneSet = getCompletedSet();
     const totalLessons = (catalog.modules || []).reduce((acc, m) => acc + (m.lessons?.length || 0), 0);
@@ -281,24 +260,16 @@
             <span class="opt-badge opt-badge-official">${done}/${mod.lessons.length}</span>
           </summary>
           <ul class="opt-syllabus-list">${items}</ul>
+          <p><a class="code-btn" href="#${mod.id}-certamen">Preparar certamen de ${mod.code}</a></p>
         </details>
       `;
     });
-
-    const evalRows = (catalog.evaluations || []).map((e) => html`
-      <tr>
-        <td><a href="#${e.id}">${e.shortTitle}</a></td>
-        <td>${e.weightPercent}%</td>
-        <td>${e.scope}</td>
-      </tr>
-    `);
 
     PyBook.setSafeHtml(
       els.article,
       html`
         <section class="opt-welcome tel335-welcome">
           <header class="opt-hero">
-            <p class="opt-eyebrow">${catalog.course.code} · Curso completo</p>
             <h1>${catalog.course.title}</h1>
             <p class="opt-lead">${catalog.course.subtitle}</p>
             <div class="opt-stats-row">
@@ -306,34 +277,14 @@
               <span class="opt-stat-chip"><strong>Clases:</strong> ${totalLessons} (${catalog.course.totalMinutes} min)</span>
               <span class="opt-stat-chip"><strong>Progreso:</strong> ${doneLessons}/${totalLessons}</span>
             </div>
-            <p class="tel335-data-note">${catalog.course.syllabusRef}</p>
             <div class="opt-hero-actions">
               <a href="#tel335-m01-l1" class="code-btn opt-primary-btn">Comenzar M01 · C1</a>
               <a href="#tel335-m02-l4" class="code-btn">Petición web (7 pasos)</a>
               <a href="#tel335-m08-l4" class="code-btn">Reintentos e idempotencia</a>
-              <a href="#tel335-proyecto" class="code-btn">Proyecto (40%)</a>
             </div>
           </header>
 
-          <section class="callout" aria-labelledby="tel335-eval-heading">
-            <h2 id="tel335-eval-heading">Evaluación y calculadora de Promedio Semestral (UTFSM)</h2>
-            <p>Fórmula oficial: <code>PS = C1×0,10 + C2×0,15 + C3×0,20 + T×0,15 + P×0,40</code>. Requisito adicional: promedio de certámenes &gt; 55 y PS ≥ 55.</p>
-            <div class="tel335-table-wrap">
-              <table class="tel335-table">
-                <thead><tr><th scope="col">Instrumento</th><th scope="col">Peso</th><th scope="col">Alcance</th></tr></thead>
-                <tbody>${evalRows}</tbody>
-              </table>
-            </div>
-            <div class="tel335-action-row">
-              <label>C1 <input id="tel335-g-c1" type="number" min="0" max="100" value="65" class="tel335-grade-input" /></label>
-              <label>C2 <input id="tel335-g-c2" type="number" min="0" max="100" value="65" class="tel335-grade-input" /></label>
-              <label>C3 <input id="tel335-g-c3" type="number" min="0" max="100" value="65" class="tel335-grade-input" /></label>
-              <label>Talleres <input id="tel335-g-t" type="number" min="0" max="100" value="75" class="tel335-grade-input" /></label>
-              <label>Proyecto <input id="tel335-g-p" type="number" min="0" max="100" value="75" class="tel335-grade-input" /></label>
-              <button type="button" id="tel335-g-calc" class="code-btn opt-primary-btn">Calcular PS</button>
-            </div>
-            <p id="tel335-g-out" class="tel335-quiz-feedback" role="status" aria-live="polite"></p>
-          </section>
+          <p>Cada módulo termina con un certamen de 90 minutos. El temario enlaza a la preparación de cada evaluación.</p>
 
           <section aria-labelledby="tel335-mapa-heading">
             <h2 id="tel335-mapa-heading">Mapa de los 14 módulos (56 clases)</h2>
@@ -343,62 +294,180 @@
       `
     );
 
-    const calc = () => {
-      const val = (id) => Math.max(0, Math.min(100, Number(els.article.querySelector(`#${id}`)?.value || 0)));
-      const c1 = val("tel335-g-c1"), c2 = val("tel335-g-c2"), c3 = val("tel335-g-c3"), t = val("tel335-g-t"), p = val("tel335-g-p");
-      const ps = c1 * 0.1 + c2 * 0.15 + c3 * 0.2 + t * 0.15 + p * 0.4;
-      const exAvg = (c1 + c2 + c3) / 3;
-      const out = els.article.querySelector("#tel335-g-out");
-      if (!out) return;
-      const ok = ps >= 55 && exAvg > 55;
-      out.textContent = `PS = ${ps.toFixed(1)} · Promedio certámenes = ${exAvg.toFixed(1)} → ${ok ? "Cumple requisitos académicos (recordar asistencia > 80%)." : "No cumple requisito (PS >= 55 y promedio certámenes > 55)."}`;
-      out.className = `tel335-quiz-feedback ${ok ? "is-ok" : "is-err"}`;
-    };
-    els.article.querySelector("#tel335-g-calc")?.addEventListener("click", calc);
-    calc();
-
     setPrevNext(null, { id: "tel335-m01-l1", title: "M01 · C1 · Problema, usuarios y necesidades" });
-    return "TEL-335 · Diseño de Aplicaciones Web y Móviles";
+    return "Aplicación web";
   }
 
   function buildDiagramSvg(diagram) {
     const { html, raw } = PyBook;
     const steps = diagram.steps || [];
+    const kind = diagram.type || "flow";
     const n = Math.max(1, steps.length);
-    const boxW = n <= 5 ? 132 : 106;
-    const gap = n <= 5 ? 24 : 18;
-    const totalW = n * boxW + (n - 1) * gap + 40;
-    const nodes = steps.map((s, idx) => {
-      const x = 20 + idx * (boxW + gap);
-      const ax1 = x + boxW + 2;
-      const ax2 = x + boxW + gap - 4;
-      const arrow = idx < n - 1
-        ? html`
-            <line x1="${ax1}" y1="68" x2="${ax2}" y2="68" class="tel335-svg-arrow" />
-            <polygon points="${ax2 - 4},63 ${ax2 + 2},68 ${ax2 - 4},73" class="tel335-svg-arrowhead" />
-          `
-        : "";
-      return html`
-        <g class="tel335-svg-node${raw(idx === 0 ? " is-active" : "")}" data-step="${s.num}" role="button" tabindex="0" aria-label="Paso ${s.num}: ${s.title}">
-          <rect x="${x}" y="28" width="${boxW}" height="80" rx="10" />
-          <text x="${x + boxW / 2}" y="54" text-anchor="middle" class="tel335-svg-num">PASO ${s.num}</text>
-          <text x="${x + boxW / 2}" y="76" text-anchor="middle" class="tel335-svg-title">${s.short}</text>
-          <text x="${x + boxW / 2}" y="95" text-anchor="middle" class="tel335-svg-sub">${s.layer.length > 16 ? s.layer.slice(0, 15) + "…" : s.layer}</text>
-        </g>
-        ${arrow}
+
+    let svgBody;
+    let totalW = 780;
+    let totalH = 160;
+
+    if (kind === "sequence") {
+      // Diagrama de secuencia con líneas de vida y mensajes dirigidos
+      totalW = 760;
+      totalH = 88 + n * 48;
+      const laneX = [120, 380, 640];
+      const lanes = ["Cliente", "API / Red", "Servidor / DB"];
+      const laneHeaders = lanes.map((lbl, i) => html`
+        <rect x="${laneX[i] - 64}" y="14" width="128" height="32" rx="6" class="tel335-svg-badge" />
+        <text x="${laneX[i]}" y="34" text-anchor="middle" class="tel335-svg-title">${lbl}</text>
+        <line x1="${laneX[i]}" y1="46" x2="${laneX[i]}" y2="${totalH - 16}" class="tel335-svg-lifeline" />
+      `);
+      const rows = steps.map((s, idx) => {
+        const y = 76 + idx * 48;
+        const fromIdx = idx % 2 === 0 ? Math.min(1, Math.floor(idx / 2) % 2) : 2 - (Math.floor(idx / 2) % 2);
+        const toIdx = fromIdx === 0 ? 1 : fromIdx === 1 ? (idx % 3 === 0 ? 0 : 2) : 1;
+        const x1 = laneX[fromIdx];
+        const x2 = laneX[toIdx];
+        const dir = x2 > x1 ? 1 : -1;
+        const mid = (x1 + x2) / 2;
+        return html`
+          <g class="tel335-svg-node${raw(idx === 0 ? " is-active" : "")}" data-step="${s.num}" role="button" tabindex="0" aria-label="Paso ${s.num}: ${s.title}">
+            <rect x="${Math.min(x1, x2) - 4}" y="${y - 20}" width="${Math.abs(x2 - x1) + 8}" height="34" rx="6" fill="transparent" stroke="transparent" />
+            <line x1="${x1}" y1="${y}" x2="${x2 - dir * 6}" y2="${y}" class="tel335-svg-arrow" />
+            <polygon points="${x2 - dir * 8},${y - 5} ${x2},${y} ${x2 - dir * 8},${y + 5}" class="tel335-svg-arrowhead" />
+            <rect x="${mid - 78}" y="${y - 19}" width="156" height="19" rx="4" />
+            <text x="${mid}" y="${y - 6}" text-anchor="middle" class="tel335-svg-num">${s.num}. ${s.short}</text>
+          </g>
+        `;
+      });
+      svgBody = html`${laneHeaders}${rows}`;
+    } else if (kind === "state") {
+      // Máquina de estados con nodos circulares y transiciones
+      const gap = 36;
+      const r = 42;
+      totalW = n * (r * 2) + (n - 1) * gap + 48;
+      totalH = 152;
+      svgBody = steps.map((s, idx) => {
+        const cx = 24 + r + idx * (r * 2 + gap);
+        const cy = 78;
+        const arrow = idx < n - 1
+          ? html`
+              <line x1="${cx + r + 3}" y1="${cy}" x2="${cx + r + gap - 5}" y2="${cy}" class="tel335-svg-arrow" />
+              <polygon points="${cx + r + gap - 9},${cy - 5} ${cx + r + gap - 2},${cy} ${cx + r + gap - 9},${cy + 5}" class="tel335-svg-arrowhead" />
+            `
+          : html`<path d="M ${cx} ${cy + r} Q ${cx / 2} ${totalH - 6} ${24 + r} ${cy + r + 2}" fill="none" class="tel335-svg-lifeline" />`;
+        return html`
+          <g class="tel335-svg-node${raw(idx === 0 ? " is-active" : "")}" data-step="${s.num}" role="button" tabindex="0" aria-label="Estado ${s.num}: ${s.title}">
+            <circle cx="${cx}" cy="${cy}" r="${r}" class="tel335-svg-state-circle" />
+            <text x="${cx}" y="${cy - 8}" text-anchor="middle" class="tel335-svg-num">E${s.num}</text>
+            <text x="${cx}" y="${cy + 10}" text-anchor="middle" class="tel335-svg-title">${s.short.length > 11 ? s.short.slice(0, 10) + "…" : s.short}</text>
+          </g>
+          ${arrow}
+        `;
+      });
+    } else if (kind === "data-model") {
+      // Diagrama de entidades con encabezado y cardinalidad 1:N
+      const boxW = 136;
+      const gap = 30;
+      totalW = n * boxW + (n - 1) * gap + 40;
+      totalH = 152;
+      svgBody = steps.map((s, idx) => {
+        const x = 20 + idx * (boxW + gap);
+        const ax1 = x + boxW + 2;
+        const ax2 = x + boxW + gap - 2;
+        const rel = idx < n - 1
+          ? html`
+              <line x1="${ax1}" y1="78" x2="${ax2}" y2="78" class="tel335-svg-arrow" />
+              <text x="${(ax1 + ax2) / 2}" y="70" text-anchor="middle" class="tel335-svg-sub">1:N</text>
+            `
+          : "";
+        return html`
+          <g class="tel335-svg-node${raw(idx === 0 ? " is-active" : "")}" data-step="${s.num}" role="button" tabindex="0" aria-label="Entidad ${s.num}: ${s.title}">
+            <rect x="${x}" y="26" width="${boxW}" height="100" rx="6" />
+            <rect x="${x}" y="26" width="${boxW}" height="28" rx="6" class="tel335-svg-badge" />
+            <text x="${x + boxW / 2}" y="44" text-anchor="middle" class="tel335-svg-title">${s.short}</text>
+            <text x="${x + boxW / 2}" y="76" text-anchor="middle" class="tel335-svg-num">CLAVE ${s.num}</text>
+            <text x="${x + boxW / 2}" y="98" text-anchor="middle" class="tel335-svg-sub">${s.layer.length > 17 ? s.layer.slice(0, 16) + "…" : s.layer}</text>
+          </g>
+          ${rel}
+        `;
+      });
+    } else if (kind === "architecture" || kind === "deploy") {
+      // Capas agrupadas (arquitectura) o pipeline de entornos (despliegue)
+      const boxW = n <= 5 ? 132 : 108;
+      const gap = 24;
+      totalW = n * boxW + (n - 1) * gap + 48;
+      totalH = 166;
+      const bandLabel = kind === "deploy" ? "Pipeline de entrega continua" : "Fronteras y capas del sistema";
+      const band = html`
+        <rect x="10" y="10" width="${totalW - 20}" height="${totalH - 20}" rx="12" class="tel335-zone" />
+        <text x="24" y="28" class="tel335-zone-label">${bandLabel}</text>
       `;
-    });
+      const nodes = steps.map((s, idx) => {
+        const x = 24 + idx * (boxW + gap);
+        const ax1 = x + boxW + 2;
+        const ax2 = x + boxW + gap - 4;
+        const arrow = idx < n - 1
+          ? html`
+              <line x1="${ax1}" y1="90" x2="${ax2}" y2="90" class="tel335-svg-arrow" />
+              <polygon points="${ax2 - 4},85 ${ax2 + 2},90 ${ax2 - 4},95" class="tel335-svg-arrowhead" />
+            `
+          : "";
+        return html`
+          <g class="tel335-svg-node${raw(idx === 0 ? " is-active" : "")}" data-step="${s.num}" role="button" tabindex="0" aria-label="Componente ${s.num}: ${s.title}">
+            <rect x="${x}" y="44" width="${boxW}" height="92" rx="8" />
+            <text x="${x + boxW / 2}" y="68" text-anchor="middle" class="tel335-svg-num">${kind === "deploy" ? "ETAPA" : "CAPA"} ${s.num}</text>
+            <text x="${x + boxW / 2}" y="92" text-anchor="middle" class="tel335-svg-title">${s.short}</text>
+            <text x="${x + boxW / 2}" y="114" text-anchor="middle" class="tel335-svg-sub">${s.layer.length > 16 ? s.layer.slice(0, 15) + "…" : s.layer}</text>
+          </g>
+          ${arrow}
+        `;
+      });
+      svgBody = html`${band}${nodes}`;
+    } else {
+      // Flujo direccional clásico (flow)
+      const boxW = n <= 5 ? 132 : 106;
+      const gap = n <= 5 ? 24 : 18;
+      totalW = n * boxW + (n - 1) * gap + 40;
+      totalH = 136;
+      svgBody = steps.map((s, idx) => {
+        const x = 20 + idx * (boxW + gap);
+        const ax1 = x + boxW + 2;
+        const ax2 = x + boxW + gap - 4;
+        const arrow = idx < n - 1
+          ? html`
+              <line x1="${ax1}" y1="68" x2="${ax2}" y2="68" class="tel335-svg-arrow" />
+              <polygon points="${ax2 - 4},63 ${ax2 + 2},68 ${ax2 - 4},73" class="tel335-svg-arrowhead" />
+            `
+          : "";
+        return html`
+          <g class="tel335-svg-node${raw(idx === 0 ? " is-active" : "")}" data-step="${s.num}" role="button" tabindex="0" aria-label="Paso ${s.num}: ${s.title}">
+            <rect x="${x}" y="28" width="${boxW}" height="80" rx="10" />
+            <text x="${x + boxW / 2}" y="54" text-anchor="middle" class="tel335-svg-num">PASO ${s.num}</text>
+            <text x="${x + boxW / 2}" y="76" text-anchor="middle" class="tel335-svg-title">${s.short}</text>
+            <text x="${x + boxW / 2}" y="95" text-anchor="middle" class="tel335-svg-sub">${s.layer.length > 16 ? s.layer.slice(0, 15) + "…" : s.layer}</text>
+          </g>
+          ${arrow}
+        `;
+      });
+    }
+
+    const typeLabels = {
+      flow: "Flujo",
+      architecture: "Arquitectura",
+      sequence: "Secuencia",
+      state: "Máquina de estados",
+      "data-model": "Modelo de datos",
+      deploy: "Despliegue",
+    };
 
     return html`
-      <figure class="tel335-diagram-figure">
+      <figure class="tel335-diagram-figure" data-diagram-type="${kind}">
         <div class="tel335-diagram-scroll">
-          <svg class="tel335-diagram-svg" viewBox="0 0 ${totalW} 136" role="img" aria-labelledby="tel335-svg-title tel335-svg-desc">
+          <svg class="tel335-diagram-svg" viewBox="0 0 ${totalW} ${totalH}" role="img" aria-labelledby="tel335-svg-title tel335-svg-desc">
             <title id="tel335-svg-title">${diagram.title}</title>
             <desc id="tel335-svg-desc">${diagram.desc}</desc>
-            ${nodes}
+            ${svgBody}
           </svg>
         </div>
-        <figcaption>${diagram.title} — ${diagram.desc} Selecciona un nodo o botón para inspeccionar cada paso.</figcaption>
+        <figcaption><strong>${typeLabels[kind] || "Diagrama"}:</strong> ${diagram.title} — ${diagram.desc} Usa clic o Enter/Espacio en cada nodo o botón.</figcaption>
       </figure>
     `;
   }
@@ -430,17 +499,69 @@
         `
       : "";
 
+    const evidenceBlock = lesson.evidence
+      ? html`
+          <section class="callout">
+            <h3>Evidencia simulada · ${lesson.evidence.title}</h3>
+            <div class="tel335-io-grid">
+              <div class="tel335-io-card">
+                <p><strong>Entrada / contexto</strong></p>
+                <pre class="code-block"><code>${lesson.evidence.input}</code></pre>
+              </div>
+              <div class="tel335-io-card">
+                <p><strong>Resultado observado</strong></p>
+                <pre class="code-block"><code>${lesson.evidence.output}</code></pre>
+              </div>
+            </div>
+            <p>${lesson.evidence.note}</p>
+          </section>
+        `
+      : "";
+
+    const workedBlock = lesson.workedExample
+      ? html`
+          <section class="callout">
+            <h3>Ejemplo guiado paso a paso · ${lesson.workedExample.title}</h3>
+            <ol class="tel335-worked-steps">
+              ${(lesson.workedExample.steps || []).map((st) => html`<li>${st}</li>`)}
+            </ol>
+            <p><strong>Conclusión verificable:</strong> ${lesson.workedExample.takeaway}</p>
+          </section>
+        `
+      : "";
+
+    const transferBlock = lesson.transfer
+      ? html`
+          <section class="callout">
+            <h3>Ejercicio de transferencia · ${lesson.transfer.title}</h3>
+            <p>${lesson.transfer.scenario}</p>
+            <p><strong>Tu tarea:</strong> ${lesson.transfer.prompt}</p>
+            <details class="tel335-details">
+              <summary>Ver solución razonada</summary>
+              <p>${lesson.transfer.solution}</p>
+            </details>
+          </section>
+        `
+      : "";
+
+    const est = lesson.estimatedMinutes;
+    const estChips = est
+      ? html`
+          <span class="opt-stat-chip"><strong>Estudio activo:</strong> ${est.lectura + est.ejemplo + est.resolucion + est.correccion} min (Lect. ${est.lectura} + Ej. ${est.ejemplo} + Res. ${est.resolucion} + Corr. ${est.correccion})</span>
+        `
+      : html`<span class="opt-stat-chip"><strong>Meta:</strong> ${lesson.durationMinutes} min</span>`;
+
     const quizBlocks = (lesson.practice.quiz || []).map((q) => {
       const opts = q.options.map((o) => html`
-        <label class="tel335-quiz-option">
+        <label class="quiz-option">
           <input type="radio" name="tel335-${lesson.id}-${q.id}" value="${o.id}" data-quiz-id="${q.id}"${raw(state.answers[q.id] === o.id ? " checked" : "")} />
           <span>${o.text}</span>
         </label>
       `);
       return html`
-        <fieldset class="tel335-quiz-card">
-          <legend>${q.prompt}</legend>
-          <div class="tel335-quiz-options">${opts}</div>
+        <fieldset class="quiz-question">
+          <legend class="quiz-question-title">${q.prompt}</legend>
+          <div class="quiz-options">${opts}</div>
           <p id="tel335-fb-${q.id}" class="tel335-quiz-feedback" role="status" aria-live="polite"></p>
         </fieldset>
       `;
@@ -457,7 +578,7 @@
             <h1>${lesson.rawTitle}</h1>
             <p class="opt-lead">${lesson.summary}</p>
             <div class="opt-stats-row">
-              <span class="opt-stat-chip"><strong>Total:</strong> ${lesson.durationMinutes} min</span>
+              ${estChips}
               <span class="opt-stat-chip">Planteamiento ${ts.planteamiento} min</span>
               <span class="opt-stat-chip">Diagrama ${ts.explicacionVisual} min</span>
               <span class="opt-stat-chip">Análisis ${ts.analisisCaso} min</span>
@@ -470,6 +591,7 @@
             <h2>1 · Planteamiento del problema (${ts.planteamiento} min)</h2>
             <p><strong>${lesson.problem.title}.</strong> ${lesson.problem.body}</p>
           </section>
+          ${evidenceBlock}
 
           <section>
             <h2>2 · Explicación visual interactiva (${ts.explicacionVisual} min)</h2>
@@ -485,6 +607,7 @@
           <section>
             <h2>3 · Comparativa y ejemplo (${ts.analisisCaso} min)</h2>
             <h3>${lesson.analysis.title}</h3>
+            <p>Compara las alternativas del caso y explica qué evidencia usarías para decidir entre ellas.</p>
             <div class="tel335-table-wrap">
               <table class="tel335-table">
                 <thead><tr>${ths}</tr></thead>
@@ -492,10 +615,12 @@
               </table>
             </div>
             ${snippetBlock}
+            ${workedBlock}
           </section>
 
           <section>
-            <h2>4 · Práctica verificable (${ts.practica} min)</h2>
+            <h2>4 · Práctica y transferencia (${ts.practica} min)</h2>
+            ${transferBlock}
             <h3>Actividad A · ${lesson.practice.orderTitle}</h3>
             <p>Usa <strong>Subir</strong> y <strong>Bajar</strong> (compatible con teclado) para ordenar los pasos.</p>
             <ol id="tel335-order-list" class="tel335-order-list"></ol>
@@ -511,7 +636,7 @@
             <div id="tel335-practice-summary" class="callout tel335-summary" role="status" aria-live="polite"></div>
             <div class="tel335-action-row">
               <button type="button" id="tel335-finish-lesson" class="code-btn opt-primary-btn">${done ? "Clase completada ✓ (desmarcar)" : "Marcar clase como completada"}</button>
-              <a href="#${WELCOME_ID}" class="code-btn">Programa TEL-335</a>
+              <a href="#${WELCOME_ID}" class="code-btn">Programa</a>
             </div>
           </section>
         </div>
@@ -520,7 +645,7 @@
 
     wireLesson(lesson, state, catalog);
     setPrevNext(prevRoute, nextRoute);
-    return `TEL-335 · ${lesson.code} · ${lesson.rawTitle}`;
+    return `Aplicación web · ${lesson.code} · ${lesson.rawTitle}`;
   }
 
   function wireLesson(lesson, initialState, catalog) {
@@ -601,10 +726,10 @@
       }
       const wrongPos = state.order.findIndex((origIdx, pos) => origIdx !== pos);
       if (wrongPos === -1) {
-        orderFeedbackEl.textContent = "Orden correcto. Todos los pasos están en secuencia.";
+        orderFeedbackEl.textContent = "✓ Orden correcto. Todos los pasos están en secuencia.";
         orderFeedbackEl.className = "tel335-quiz-feedback is-ok";
       } else {
-        orderFeedbackEl.textContent = `Revisa la posición ${wrongPos + 1}: debería ir «${orderItems[wrongPos]}».`;
+        orderFeedbackEl.textContent = `✗ Revisa la posición ${wrongPos + 1}: debería ir «${orderItems[wrongPos]}».`;
         orderFeedbackEl.className = "tel335-quiz-feedback is-err";
       }
     };
@@ -672,7 +797,7 @@
       if (!q || !fbEl) return;
       const opt = q.options.find((o) => o.id === state.answers[qid]);
       if (!opt) { fbEl.textContent = ""; fbEl.className = "tel335-quiz-feedback"; return; }
-      fbEl.textContent = opt.fb;
+      fbEl.textContent = `${opt.ok ? "✓" : "✗"} ${opt.fb}`;
       fbEl.className = `tel335-quiz-feedback ${opt.ok ? "is-ok" : "is-err"}`;
     };
     quiz.forEach((q) => paintFb(q.id));
@@ -755,7 +880,19 @@
 
       const attemptBtns = attempts.map((a, i) => {
         const verLabel = a.revision === 2 ? "B" : "A";
-        const statusLabel = a.estado === "en_curso" ? "en curso" : `entregado · ${a.total ?? 0}/40 auto`;
+        const dateStr = a.inicio ? new Date(a.inicio).toLocaleDateString("es-CL") : "";
+        const selfMap = (allReviews && allReviews[a.id]) || {};
+        const aVer = ev.versions?.[verLabel] || ev.versions?.A || { devTasks: [] };
+        const aDevPts = (aVer.devTasks || []).reduce((sum, t) => {
+          if (Array.isArray(t.criteria) && t.criteria.length) {
+            return sum + t.criteria.reduce((cs, c) => cs + Number(selfMap[c.id] ?? 0), 0);
+          }
+          return sum + Number(selfMap[t.id] ?? 0);
+        }, 0);
+        const aTotal = Number(a.total ?? 0) + aDevPts;
+        const statusLabel = a.estado === "en_curso"
+          ? "en curso"
+          : `entregado · ${dateStr ? dateStr + " · " : ""}${a.total ?? 0}/40 auto + ${aDevPts}/60 autoeval = ${aTotal}/100`;
         return html`
           <button type="button" class="code-btn" data-t35-attempt="${a.id}" aria-pressed="${String(shownAttempt?.id === a.id)}">
             Intento ${i + 1} (Forma ${verLabel} · ${statusLabel})
@@ -767,18 +904,18 @@
         const draft = readDraft(qIdx);
         const picked = q.options.find((o) => o.id === draft.choice);
         const opts = q.options.map((o) => html`
-          <label class="tel335-quiz-option">
+          <label class="quiz-option">
             <input type="radio" name="t35-${ev.id}-${q.id}" value="${o.id}" data-t35-mc="${qIdx}"${raw(draft.choice === o.id ? " checked" : "")}${raw(!isRunning ? " disabled" : "")} />
             <span>${o.text}</span>
           </label>
         `);
         const fbHtml = isReviewed
-          ? html`<p class="tel335-quiz-feedback ${picked?.ok ? "is-ok" : "is-err"}">${picked ? `${picked.ok ? "+10 pts" : "0 pts"} · ${picked.fb}` : "0 pts · Sin respuesta seleccionada."}</p>`
+          ? html`<p class="tel335-quiz-feedback ${picked?.ok ? "is-ok" : "is-err"}">${picked ? `${picked.ok ? `✓ +${q.points} pts` : "✗ 0 pts"} · ${picked.fb}` : "✗ 0 pts · Sin respuesta seleccionada."}</p>`
           : "";
         return html`
-          <fieldset class="tel335-quiz-card">
-            <legend>${q.prompt} (${q.points || 10} pts)</legend>
-            <div class="tel335-quiz-options">${opts}</div>
+          <fieldset class="quiz-question">
+            <legend class="quiz-question-title">${q.prompt} (${q.points || 10} pts)</legend>
+            <div class="quiz-options">${opts}</div>
             ${fbHtml}
           </fieldset>
         `;
@@ -788,21 +925,44 @@
         const slotIdx = mcQs.length + dIdx;
         const draft = readDraft(slotIdx);
         const kwHits = countKeywordHits(draft.text, t.minKeywords);
-        const selectedPts = Number(selfScores[t.id] ?? 0);
+        const hasCriteria = Array.isArray(t.criteria) && t.criteria.length > 0;
+        const taskSelfPts = hasCriteria
+          ? t.criteria.reduce((cs, c) => cs + Number(selfScores[c.id] ?? 0), 0)
+          : Number(selfScores[t.id] ?? 0);
         const rubricHtml = isReviewed
           ? html`
               <details class="tel335-details" open>
-                <summary>Pauta de corrección y autoevaluación (${t.points} pts)</summary>
+                <summary>Autoevaluación (no automática) · Pauta de corrección (${taskSelfPts}/${t.points} pts)</summary>
                 <p><strong>Criterio completo:</strong> ${t.rubric}</p>
                 <p><em>${t.partialExample}</em></p>
                 <p><strong>Pista léxica automática (solo referencia):</strong> ${kwHits.length}/${(t.minKeywords || []).length} conceptos clave mencionados.</p>
-                <label>Puntaje autoevaluado:
-                  <select class="tel335-rubric-select" data-t35-self="${t.id}">
-                    <option value="0"${raw(selectedPts === 0 ? " selected" : "")}>0 pts · No logrado</option>
-                    <option value="${Math.round(t.points / 2)}"${raw(selectedPts === Math.round(t.points / 2) ? " selected" : "")}>${Math.round(t.points / 2)} pts · Parcial</option>
-                    <option value="${t.points}"${raw(selectedPts === t.points ? " selected" : "")}>${t.points} pts · Completo</option>
-                  </select>
-                </label>
+                ${hasCriteria
+                  ? html`
+                      <div class="tel335-rubric-grid">
+                        ${t.criteria.map((c) => {
+                          const cPts = Number(selfScores[c.id] ?? 0);
+                          return html`
+                            <div class="tel335-rubric-row">
+                              <label for="t35-sel-${c.id}"><strong>${c.label} (${c.points} pts)</strong></label>
+                              <select id="t35-sel-${c.id}" class="tel335-rubric-select" data-t35-self="${c.id}">
+                                <option value="0"${raw(cPts === 0 ? " selected" : "")}>0 pts · ${c.levels?.[0] || "No logrado"}</option>
+                                <option value="5"${raw(cPts === 5 ? " selected" : "")}>5 pts · ${c.levels?.[5] || "Parcial"}</option>
+                                <option value="10"${raw(cPts === 10 ? " selected" : "")}>10 pts · ${c.levels?.[10] || "Completo"}</option>
+                              </select>
+                            </div>
+                          `;
+                        })}
+                      </div>
+                    `
+                  : html`
+                      <label>Puntaje autoevaluado:
+                        <select class="tel335-rubric-select" data-t35-self="${t.id}">
+                          <option value="0"${raw(taskSelfPts === 0 ? " selected" : "")}>0 pts · No logrado</option>
+                          <option value="${Math.round(t.points / 2)}"${raw(taskSelfPts === Math.round(t.points / 2) ? " selected" : "")}>${Math.round(t.points / 2)} pts · Parcial</option>
+                          <option value="${t.points}"${raw(taskSelfPts === t.points ? " selected" : "")}>${t.points} pts · Completo</option>
+                        </select>
+                      </label>
+                    `}
               </details>
             `
           : "";
@@ -818,7 +978,12 @@
       });
 
       const autoPts = isReviewed ? Number(shownAttempt.total || 0) : 0;
-      const devPts = isReviewed ? devTs.reduce((sum, t) => sum + Number(selfScores[t.id] ?? 0), 0) : 0;
+      const devPts = isReviewed ? devTs.reduce((sum, t) => {
+        if (Array.isArray(t.criteria) && t.criteria.length) {
+          return sum + t.criteria.reduce((cs, c) => cs + Number(selfScores[c.id] ?? 0), 0);
+        }
+        return sum + Number(selfScores[t.id] ?? 0);
+      }, 0) : 0;
       const totalPts = autoPts + devPts;
       const passed = totalPts >= 55;
 
@@ -828,9 +993,9 @@
               <div class="callout-title">Resultado del intento · Forma ${effectiveVer}</div>
               <p>
                 <strong>Parte I (auto-corregida):</strong> ${autoPts}/40 pts ·
-                <strong>Parte II (rúbrica autoevaluada):</strong> ${devPts}/60 pts ·
+                <strong>Parte II (autoevaluación con rúbrica):</strong> ${devPts}/60 pts ·
                 <strong>Total:</strong> ${totalPts}/100 pts →
-                <strong class="${passed ? "tel335-quiz-feedback is-ok" : "tel335-quiz-feedback is-err"}">${passed ? "Sobre exigencia UTFSM (≥ 55)" : "Bajo exigencia UTFSM (< 55)"}</strong>
+                <strong class="${passed ? "tel335-quiz-feedback is-ok" : "tel335-quiz-feedback is-err"}">${passed ? "✓ Alcanza el criterio orientativo (≥ 55)" : "✗ Por debajo del criterio orientativo (< 55)"}</strong>
               </p>
             </section>
           `
@@ -854,7 +1019,7 @@
         html`
           <article class="opt-lesson-shell tel335-lesson" data-tel335-certamen="${ev.id}">
             <header class="opt-hero">
-              <p class="opt-eyebrow">TEL-335 · ${ev.code} (${ev.weightPercent}% del curso)</p>
+              <p class="opt-eyebrow">Aplicación web · ${ev.code}</p>
               <h1>${ev.rawTitle}</h1>
               <p class="opt-lead">${ev.scope}</p>
             </header>
@@ -883,6 +1048,27 @@
 
             ${timerBar}
             ${summaryHtml}
+            ${!shownAttempt ? html`
+              <section class="callout">
+                <h2>Preparación del certamen</h2>
+                <p>Repasa las cuatro clases del módulo. En la parte práctica se te pedirá justificar decisiones con evidencia y definir pruebas reproducibles.</p>
+                <ul>${(catalog.modules.find((mod) => mod.id === ev.moduleId)?.lessons || []).map((lesson) => {
+                  const lessonDone = getCompletedSet().has(lesson.id);
+                  return html`<li><span aria-hidden="true">${lessonDone ? "✓" : "○"}</span> <a href="#${lesson.id}">${lesson.rawTitle}</a> (${lessonDone ? "Completada" : "Pendiente"})</li>`;
+                })}</ul>
+                <h3>Ensayo guiado</h3>
+                <p>${ev.preparation.caseText} Escribe una decisión y cómo comprobarías su resultado antes de abrir el ejemplo.</p>
+                <details class="tel335-details">
+                  <summary>Ver una respuesta razonada</summary>
+                  <p>${ev.preparation.answer}</p>
+                </details>
+                <h3>Qué puedes usar</h3>
+                <p>Apuntes propios y las lecciones del módulo. Responde con tus propias explicaciones. Los problemas se resuelven por escrito y no requieren instalar herramientas ni entregar un proyecto.</p>
+                <h3>Cómo se corrige</h3>
+                <p>Las cuatro preguntas se corrigen automáticamente (40 puntos). Los dos problemas se autoevalúan con sus pautas (60 puntos). El objetivo orientativo es alcanzar 55 de 100.</p>
+                <p>El reloj empieza al iniciar. El borrador se guarda y puedes reanudar dentro del plazo. Las pautas aparecen después de entregar.</p>
+              </section>
+            ` : html`
 
             <section class="callout">
               <div class="callout-title">${verData.caseTitle}</div>
@@ -895,12 +1081,13 @@
             </section>
 
             <section>
-              <h2>Parte II · Desarrollo estructurado con rúbrica (60 pts · 65 min)</h2>
+              <h2>Parte II · Problemas de aplicación (60 pts · 65 min)</h2>
               ${devBlocks}
             </section>
+            `}
 
             <div class="tel335-action-row">
-              <a href="#${WELCOME_ID}" class="code-btn">Volver al programa TEL-335</a>
+              <a href="#${WELCOME_ID}" class="code-btn">Volver al programa</a>
             </div>
           </article>
         `
@@ -996,63 +1183,7 @@
 
     draw();
     setPrevNext(prevRoute, nextRoute);
-    return `TEL-335 · ${ev.code} · ${ev.rawTitle}`;
-  }
-
-  function renderEvaluationView(catalog, ev, prevRoute, nextRoute) {
-    if (ev.kind === "exam" && ev.versions) {
-      return renderExamView(catalog, ev, prevRoute, nextRoute);
-    }
-    const els = PyBook._ctx?.els;
-    if (!els?.article) return ev.rawTitle;
-    const { html } = PyBook;
-    const done = getCompletedSet().has(ev.id);
-
-    const blocks = (ev.tasks || []).map((t) => html`
-      <article class="callout">
-        <div class="callout-title">${t.title}</div>
-        <p>${t.prompt}</p>
-        <details class="tel335-details">
-          <summary>Pauta de corrección y ejemplo de respuesta parcial</summary>
-          <p><strong>Criterio completo:</strong> ${t.rubric}</p>
-          <p><em>${t.partialExample}</em></p>
-        </details>
-      </article>
-    `);
-
-    PyBook.setSafeHtml(
-      els.article,
-      html`
-        <div class="tel335-lesson">
-          <header class="opt-hero">
-            <p class="opt-eyebrow">TEL-335 · ${ev.code} (${ev.weightPercent}%)</p>
-            <h1>${ev.rawTitle}</h1>
-            <p class="opt-lead">${ev.scope}</p>
-          </header>
-          <section class="callout">
-            <div class="callout-title">${ev.caseTitle}</div>
-            <p>${ev.caseBrief}</p>
-          </section>
-          <section>
-            <h2>Consignas y rúbrica</h2>
-            ${blocks}
-          </section>
-          <div class="tel335-action-row">
-            <button type="button" id="tel335-finish-eval" class="code-btn opt-primary-btn">${done ? "Evaluación revisada ✓ (desmarcar)" : "Marcar como revisada"}</button>
-            <a href="#${WELCOME_ID}" class="code-btn">Volver al programa TEL-335</a>
-          </div>
-        </div>
-      `
-    );
-
-    els.article.querySelector("#tel335-finish-eval")?.addEventListener("click", () => {
-      toggleTel335Complete();
-      const btn = els.article.querySelector("#tel335-finish-eval");
-      if (btn) btn.textContent = getCompletedSet().has(ev.id) ? "Evaluación revisada ✓ (desmarcar)" : "Marcar como revisada";
-    });
-
-    setPrevNext(prevRoute, nextRoute);
-    return `TEL-335 · ${ev.code} · ${ev.rawTitle}`;
+    return `Aplicación web · ${ev.code} · ${ev.rawTitle}`;
   }
 
   async function renderTel335Route(chapterId, myToken) {
@@ -1070,12 +1201,12 @@
     document.body.dataset.course = "tel335";
     expandedNodes.add("course-tel335");
 
-    let pageTitle = "TEL-335";
+    let pageTitle = "Aplicación web";
     if (targetId === WELCOME_ID) {
       pageTitle = renderWelcome(catalog);
     } else {
       const entry = routes[idx];
-      const prev = idx > 0 ? { id: routes[idx - 1].id, title: routes[idx - 1].title } : { id: WELCOME_ID, title: "TEL-335 · Programa" };
+      const prev = idx > 0 ? { id: routes[idx - 1].id, title: routes[idx - 1].title } : { id: WELCOME_ID, title: "Aplicación web · Programa" };
       const next = idx < routes.length - 1 ? { id: routes[idx + 1].id, title: routes[idx + 1].title } : null;
       if (entry.kind === "lesson") {
         expandedNodes.add(entry.mod.id);
@@ -1084,14 +1215,14 @@
         const lessonData = (modData.lessons || []).find((l) => l.id === entry.id);
         if (lessonData) pageTitle = renderLessonView(catalog, modData, lessonData, prev, next);
       } else {
-        expandedNodes.add("tel335-evals");
+        expandedNodes.add(entry.ev.moduleId);
         if (typeof PyBook.ensureCertamen === "function" && !PyBook.certamenSession) {
           await PyBook.ensureCertamen();
         }
         const evals = await ensureEvaluations(catalog);
         if (myToken !== undefined && myToken !== ctx.activeRenderToken) return false;
         const evData = evals.find((e) => e.id === entry.id);
-        if (evData) pageTitle = renderEvaluationView(catalog, evData, prev, next);
+        if (evData) pageTitle = renderExamView(catalog, evData, prev, next);
       }
     }
 
@@ -1123,7 +1254,7 @@
     updateSidebarStats(ctx.tel335Catalog);
     PyBook.nav?.renderSidebar?.();
     PyBook.progress?.updateProgressUI?.();
-    PyBook.announce?.(willBeDone ? "Elemento de TEL-335 marcado como completado" : "Elemento de TEL-335 desmarcado");
+    PyBook.announce?.(willBeDone ? "Elemento de Aplicación web marcado como completado" : "Elemento de Aplicación web desmarcado");
     return true;
   }
 

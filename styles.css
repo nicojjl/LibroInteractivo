@@ -5432,6 +5432,66 @@ body[data-course="optimizacion"] math[display="block"] {
   font: inherit;
 }
 
+.tel335-rubric-grid {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0.75rem 0;
+}
+
+.tel335-rubric-row {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.tel335-io-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  margin: 0.75rem 0;
+}
+
+.tel335-io-card {
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--code-card-bg);
+}
+
+.tel335-svg-lifeline {
+  stroke: var(--border);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.tel335-svg-badge {
+  fill: var(--callout-bg);
+  stroke: var(--accent);
+  stroke-width: 1.2;
+}
+
+.tel335-svg-state-circle {
+  fill: var(--bg);
+  stroke: var(--border);
+  stroke-width: 2;
+}
+
+.tel335-svg-node.is-active .tel335-svg-state-circle,
+.tel335-svg-node:focus-visible .tel335-svg-state-circle {
+  stroke: var(--accent);
+  stroke-width: 3;
+  fill: var(--callout-bg);
+}
+
+.tel335-worked-steps {
+  margin: 0.5rem 0 0.75rem 1.25rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
 /* ==========================================================================
    Widgets interactivos del Módulo 2 (Listas)
    ========================================================================== */

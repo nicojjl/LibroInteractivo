@@ -306,7 +306,7 @@
 
     PyBook.setSafeHtml(
       els.nav,
-      html`<ul class="nav-list">${renderCourseRoot("course-python", "Python", sidebarIcon("python"), tracksHtml)}${renderCourseRoot("course-ingles", "Inglés", sidebarIcon("english"), inglesBody)}${renderCourseRoot("course-optimizacion", "Optimización", sidebarIcon("optimizacion"), optHtml.value ? optHtml : navMessage("Cargando temario..."))}${renderCourseRoot("course-tel335", "TEL-335", sidebarIcon("web"), telHtml.value ? telHtml : navMessage("Cargando temario..."))}</ul>`
+      html`<ul class="nav-list">${renderCourseRoot("course-python", "Python", sidebarIcon("python"), tracksHtml)}${renderCourseRoot("course-ingles", "Inglés", sidebarIcon("english"), inglesBody)}${renderCourseRoot("course-optimizacion", "Optimización", sidebarIcon("optimizacion"), optHtml.value ? optHtml : navMessage("Cargando temario..."))}${renderCourseRoot("course-tel335", "Aplicación web", sidebarIcon("web"), telHtml.value ? telHtml : navMessage("Cargando temario..."))}</ul>`
     );
     void escapeHtml;
   }
