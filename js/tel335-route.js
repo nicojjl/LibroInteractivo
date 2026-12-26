@@ -20,7 +20,9 @@
       activeExamTimerId = null;
     }
     if (activeExamStorageHandler) {
-      window.removeEventListener("storage", activeExamStorageHandler);
+      if (typeof window.removeEventListener === "function") {
+        window.removeEventListener("storage", activeExamStorageHandler);
+      }
       activeExamStorageHandler = null;
     }
   }
@@ -1260,7 +1262,9 @@
             syncFromOtherTab();
           }
         };
-        window.addEventListener("storage", activeExamStorageHandler);
+        if (typeof window.addEventListener === "function") {
+          window.addEventListener("storage", activeExamStorageHandler);
+        }
 
         const timerEl = els.article.querySelector("#t35-exam-timer");
         const warned = new Set();
@@ -1286,7 +1290,9 @@
             draw();
           }
         };
-        window.addEventListener("storage", activeExamStorageHandler);
+        if (typeof window.addEventListener === "function") {
+          window.addEventListener("storage", activeExamStorageHandler);
+        }
       }
 
       if (isReviewed && shownAttempt) {
