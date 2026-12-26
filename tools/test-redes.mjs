@@ -196,8 +196,9 @@ async function runBrowser() {
   const { server, base } = await startServer();
   const browser = await chromium.launch({ headless: true });
   const errors = [];
-  const shotDir = path.join(ROOT, "docs/capturas");
-  fs.mkdirSync(shotDir, { recursive: true });
+  const WRITE_SHOTS = process.argv.includes("--shots") || process.env.REDES_SHOTS === "1";
+  const shotDir = path.join(ROOT, "test-results", "redes-shots");
+  if (WRITE_SHOTS) fs.mkdirSync(shotDir, { recursive: true });
   try {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
     const page = await ctx.newPage();
@@ -214,19 +215,48 @@ async function runBrowser() {
     await page.click("#redes-mark-btn");
     assert.ok((await page.locator("#redes-progress-summary").innerText()).includes("1/32"));
 
-    // Visitar los 8 certámenes + laboratorio libre + boceto LAN existente
+    // Navegar normalmente desde la bienvenida a los 8 certámenes + laboratorio libre + boceto LAN
     for (const l of labs) {
-      await page.goto(`${base}/#${l.id}`, { waitUntil: "domcontentloaded" });
+      await page.goto(`${base}/#redes-bienvenida`, { waitUntil: "domcontentloaded" });
+      await page.waitForSelector(".redes-grid");
+      await page.click(`.redes-grid a[href="#${l.id}"]`);
       await page.waitForSelector(".rlab-card");
+      const h1 = await page.locator(".rlab-head h1").innerText();
+      assert.ok(h1.includes(l.title), `Certamen ${l.id} debe mostrar su título`);
     }
+
+    // Probar ambas variantes de M08 desde su ruta normal
+    await page.goto(`${base}/#redes-m08-lab`, { waitUntil: "domcontentloaded" });
+    await page.waitForSelector('button:has-text("Variante A")');
+    await page.click('button:has-text("Variante B")');
+    assert.equal(await page.locator('button:has-text("Variante B")').getAttribute("aria-pressed"), "true");
+    assert.ok((await page.locator(".rlab-node[data-node-id=\"pc-adm2\"]").innerText()).includes("192.168.10.99"));
+    await page.click('button:has-text("Variante A")');
+    assert.equal(await page.locator('button:has-text("Variante A")').getAttribute("aria-pressed"), "true");
+
+    // Laboratorio libre y boceto LAN existente
     await page.goto(`${base}/#redes-laboratorio`, { waitUntil: "domcontentloaded" });
     await page.waitForSelector(".rlab-card");
     await page.goto(`${base}/#tel335-simulador-red`, { waitUntil: "domcontentloaded" });
     await page.waitForSelector(".netsim-card");
 
-    // Flujo real completo en M01: resolver, calificar 100/100, desbloquear solución y comprobar persistencia tras recarga
+    // M01: entrega fallida inicial (sin reparar ni evidencia)
     await page.goto(`${base}/#redes-m01-lab`, { waitUntil: "domcontentloaded" });
+    await page.waitForSelector('button[data-rlab-tab="rubric"]');
+    await page.click('button[data-rlab-tab="rubric"]');
+    await page.click("#rlab-grade-btn");
+    const failTxt = await page.locator(".rlab-panel").first().innerText();
+    assert.ok(failTxt.includes("✗ Pendiente") && !failTxt.includes("100/100"), "Entrega inicial sin reparar debe fallar");
+
+    // Volver a topología, resolver, probar movimiento por teclado y ejecutar ambos pings
+    await page.click('button[data-rlab-tab="topology"]');
     await page.waitForSelector('.rlab-node[data-node-id="pc-2"]');
+    const origLeft = await page.locator('.rlab-node[data-node-id="pc-2"]').evaluate((el) => parseFloat(el.style.left));
+    await page.locator('.rlab-node[data-node-id="pc-2"]').focus();
+    await page.keyboard.press("ArrowLeft");
+    const movedLeft = await page.locator('.rlab-node[data-node-id="pc-2"]').evaluate((el) => parseFloat(el.style.left));
+    assert.ok(movedLeft < origLeft, `Teclado ArrowLeft debe mover PC-2 (${origLeft} -> ${movedLeft})`);
+
     await page.click('.rlab-node[data-node-id="pc-2"]');
     await page.fill("#rlab-f-ipv4", "192.168.10.20");
     await page.click('.rlab-panel button:has-text("Aplicar")');
@@ -235,53 +265,74 @@ async function runBrowser() {
     await page.click('.rlab-panel button:has-text("Aplicar")');
     await page.selectOption("#rlab-conn-sel", "sw-0");
     await page.click('.rlab-panel button:has-text("Conectar")');
-    // Ejecutar ambos pings requeridos (PC-1 -> PC-2 y PC-1 -> PC-3)
     const dstSel = page.locator('select[aria-label="Destino de prueba"]');
     await dstSel.selectOption("pc-2");
-    await page.click('#rlab-ping-btn');
+    await page.click("#rlab-ping-btn");
     await dstSel.selectOption("pc-3");
-    await page.click('#rlab-ping-btn');
-    await page.screenshot({ path: path.join(shotDir, "redes-m01-lab-1280.png"), fullPage: false });
+    await page.click("#rlab-ping-btn");
+
+    // Recargar a mitad de intento: verificar que la topología y evidencia registrada sobreviven
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.waitForSelector('button[data-rlab-tab="rubric"]');
     await page.click('button[data-rlab-tab="rubric"]');
+    assert.ok((await page.locator(".rlab-panel").first().innerText()).includes("Acciones registradas en el simulador (2)"), "La evidencia registrada debe sobrevivir a la recarga");
+
+    if (WRITE_SHOTS) {
+      await page.click('button[data-rlab-tab="topology"]');
+      await page.screenshot({ path: path.join(shotDir, "redes-m01-lab-1280.png"), fullPage: false });
+      await page.click('button[data-rlab-tab="rubric"]');
+    }
+
     await page.locator('input[name="rlab-ev-redes-m01-lab-m01-ev1"][value="a"]').check();
     await page.locator('input[name="rlab-ev-redes-m01-lab-m01-ev2"][value="b"]').check();
     await page.click("#rlab-grade-btn");
     assert.ok((await page.locator(".rlab-panel").first().innerText()).includes("100/100"));
     assert.ok((await page.locator(".rlab-panel").first().innerText()).includes("Solución de referencia"));
 
-    // Recargar y comprobar persistencia
+    // Recargar y comprobar persistencia del resultado 100/100
     await page.reload({ waitUntil: "domcontentloaded" });
     await page.waitForSelector('button[data-rlab-tab="rubric"]');
     await page.click('button[data-rlab-tab="rubric"]');
     assert.ok((await page.locator(".rlab-panel").first().innerText()).includes("100/100"), "El intento debe persistir al recargar");
 
-    // Tema oscuro
-    await page.evaluate(() => document.documentElement.setAttribute("data-theme", "coal"));
+    // Los 4 temas cambian la paleta --pt-arrow
+    const themeArrows = {};
+    for (const th of ["paper", "light", "coal", "ayu"]) {
+      await page.evaluate((t) => document.documentElement.setAttribute("data-theme", t), th);
+      themeArrows[th] = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--pt-arrow").trim());
+    }
+    assert.equal(new Set(Object.values(themeArrows)).size, 4, "Los 4 temas deben distinguir la paleta PT");
     await page.click('button[data-rlab-tab="topology"]');
     await page.keyboard.press("Tab");
     await ctx.close();
 
-    // Móvil 390 px
+    // Móvil 390 px: M01, M04 (multi-router), M08 y boceto LAN sin overflow
     const mCtx = await browser.newContext({ viewport: { width: 390, height: 844 } });
     const mPage = await mCtx.newPage();
     mPage.on("pageerror", (e) => errors.push(`[mobile pageerror] ${e.message}`));
     mPage.on("console", (m) => { if (m.type() === "error") errors.push(`[mobile console.error] ${m.text()}`); });
-    await mPage.goto(`${base}/#redes-m01-lab`, { waitUntil: "domcontentloaded" });
-    await mPage.waitForSelector(".rlab-card");
-    const overflow = await mPage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
-    assert.equal(overflow, false, "Móvil 390 px no debe tener overflow horizontal");
-    await mPage.screenshot({ path: path.join(shotDir, "redes-m01-lab-390.png"), fullPage: false });
+    for (const route of ["redes-m01-lab", "redes-m04-lab", "redes-m08-lab", "tel335-simulador-red"]) {
+      await mPage.goto(`${base}/#${route}`, { waitUntil: "domcontentloaded" });
+      await mPage.waitForSelector(route.startsWith("tel335") ? ".netsim-card" : ".rlab-card");
+      const overflow = await mPage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+      assert.equal(overflow, false, `Móvil 390 px en #${route} no debe tener overflow horizontal`);
+      if (WRITE_SHOTS && route === "redes-m01-lab") {
+        await mPage.screenshot({ path: path.join(shotDir, "redes-m01-lab-390.png"), fullPage: false });
+      }
+    }
     await mCtx.close();
 
     assert.equal(errors.length, 0, `Errores detectados:\n${errors.join("\n")}`);
-    console.log("  ✅ Chromium OK: portada, progreso 1/32, 8 certámenes, lab libre, boceto LAN, persistencia 100/100, tema oscuro y móvil 390 px");
+    console.log("  ✅ Chromium OK: 8 certámenes por navegación normal, M08 A/B, entrega fallida, teclado, recarga intermedia y final 100/100, 4 temas, móvil 390 px y boceto LAN");
   } finally {
     await browser.close();
     server.close();
   }
 }
 
-runBrowser().catch((e) => {
-  console.error("❌ test-redes FALLÓ:", e);
-  process.exit(1);
-});
+if (!process.argv.includes("--unit")) {
+  runBrowser().catch((e) => {
+    console.error("❌ test-redes FALLÓ:", e);
+    process.exit(1);
+  });
+}

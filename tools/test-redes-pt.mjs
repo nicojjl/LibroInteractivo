@@ -6,6 +6,9 @@ import { chromium } from "@playwright/test";
 
 const ROOT = path.resolve(process.cwd());
 const MIME = { ".html": "text/html;charset=utf-8", ".js": "text/javascript;charset=utf-8", ".css": "text/css;charset=utf-8", ".json": "application/json;charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2" };
+const WRITE_SHOTS = process.argv.includes("--shots") || process.env.REDES_SHOTS === "1";
+const SHOT_DIR = path.join(ROOT, "test-results", "redes-shots");
+if (WRITE_SHOTS) fs.mkdirSync(SHOT_DIR, { recursive: true });
 
 const srv = http.createServer((req, res) => {
   const u = decodeURIComponent((req.url || "/").split("?")[0]);
@@ -76,7 +79,7 @@ srv.listen(0, "127.0.0.1", async () => {
     // Verificar que los triángulos SVG existen (2 por enlace = 6)
     const triCount = await p.locator(".rlab-links-svg polygon[data-tri]").count();
     assert.equal(triCount, 6, `Se esperaban 6 triángulos de estado (2 por enlace), hay ${triCount}`);
-    await p.screenshot({ path: "docs/capturas/redes-libre-paper-1280.png" });
+    if (WRITE_SHOTS) await p.screenshot({ path: path.join(SHOT_DIR, "redes-libre-paper-1280.png") });
 
     // Confirmar que los 4 temas cambian la paleta --pt-arrow y capturar en Oscuro (coal)
     const colors = {};
@@ -88,7 +91,7 @@ srv.listen(0, "127.0.0.1", async () => {
     assert.equal(new Set(Object.values(colors)).size, 4, "Los 4 temas deben tener colores distintos");
 
     await p.evaluate(() => document.documentElement.setAttribute("data-theme", "coal"));
-    await p.screenshot({ path: "docs/capturas/redes-libre-coal-1280.png" });
+    if (WRITE_SHOTS) await p.screenshot({ path: path.join(SHOT_DIR, "redes-libre-coal-1280.png") });
 
     assert.equal(errs.length, 0, `Errores: ${errs.join(" | ")}`);
     console.log("✅ test-redes-pt OK (lienzo vacío, drag libre en vivo, menú clic derecho, 4 temas, 0 errores)");

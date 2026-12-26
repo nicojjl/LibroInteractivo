@@ -8,8 +8,9 @@ import { chromium } from "@playwright/test";
 const require = createRequire(import.meta.url);
 const engine = require("../js/net-sim-engine.js");
 const ROOT = path.resolve(process.cwd());
-const SHOT_DIR = process.env.NETSIM_SHOT_DIR || path.join(ROOT, "docs/capturas");
-fs.mkdirSync(SHOT_DIR, { recursive: true });
+const WRITE_SHOTS = process.argv.includes("--shots") || process.env.NETSIM_SHOTS === "1" || process.env.REDES_SHOTS === "1";
+const SHOT_DIR = process.env.NETSIM_SHOT_DIR || path.join(ROOT, "test-results", "redes-shots");
+if (WRITE_SHOTS) fs.mkdirSync(SHOT_DIR, { recursive: true });
 
 // =========================================================================
 // 1. Pruebas unitarias del motor puro (sin DOM, portable a Rust/WASM)
@@ -146,8 +147,8 @@ async function runBrowserTests() {
     assert.ok(midTxt.includes("ICMP Echo Request"), `Se esperaba ICMP Echo Request, salió: ${midTxt}`);
     await page.waitForTimeout(200);
 
-    // Captura de escritorio (1280 px) con ICMP Echo Request activo
-    await page.screenshot({ path: path.join(SHOT_DIR, "simulador-red-1280.png"), fullPage: false });
+    // Captura opcional de escritorio (1280 px) con ICMP Echo Request activo
+    if (WRITE_SHOTS) await page.screenshot({ path: path.join(SHOT_DIR, "simulador-red-1280.png"), fullPage: false });
 
     // Terminar la secuencia
     for (let i = 0; i < 3; i++) await page.click("#netsim-step-btn");
@@ -214,12 +215,12 @@ async function runBrowserTests() {
     await mPage.waitForTimeout(150);
     const hasOverflowMobile = await mPage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
     assert.equal(hasOverflowMobile, false, "Móvil 390 px no debe tener overflow horizontal");
-    await mPage.screenshot({ path: path.join(SHOT_DIR, "simulador-red-390.png"), fullPage: false });
+    if (WRITE_SHOTS) await mPage.screenshot({ path: path.join(SHOT_DIR, "simulador-red-390.png"), fullPage: false });
     await mCtx.close();
 
     assert.equal(errors.length, 0, `Errores detectados:\n${errors.join("\n")}`);
     console.log(`  ✅ Chromium 1280 px y 390 px OK (0 errores JS/consola, sin overflow, movimiento reducido OK)`);
-    console.log(`  ✅ Capturas guardadas en ${SHOT_DIR}`);
+    if (WRITE_SHOTS) console.log(`  ✅ Capturas guardadas en ${SHOT_DIR}`);
   } finally {
     await browser.close();
     server.close();
