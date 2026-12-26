@@ -13,25 +13,95 @@
       "initialTopology": {
         "version": 2,
         "nodes": [
-          { "id": "pc-1", "type": "pc", "label": "PC-1", "ip": "192.168.10.10", "prefix": 24, "gateway": "", "mac": "02:AA:00:00:00:01", "x": 18, "y": 50 },
-          { "id": "sw-0", "type": "switch", "label": "Switch-0", "ports": 24, "mac": "02:AA:00:00:00:64", "x": 50, "y": 50 },
-          { "id": "pc-2", "type": "pc", "label": "PC-2", "ip": "192.168.20.20", "prefix": 24, "gateway": "", "mac": "02:AA:00:00:00:02", "x": 82, "y": 28 },
-          { "id": "pc-3", "type": "pc", "label": "PC-3", "ip": "", "prefix": 24, "gateway": "", "mac": "02:AA:00:00:00:03", "x": 82, "y": 72 }
+          {
+            "id": "pc-1",
+            "type": "pc",
+            "label": "PC-1",
+            "ip": "192.168.10.10",
+            "prefix": 24,
+            "gateway": "",
+            "mac": "02:AA:00:00:00:01",
+            "x": 18,
+            "y": 50
+          },
+          {
+            "id": "sw-0",
+            "type": "switch",
+            "label": "Switch-0",
+            "ports": 24,
+            "mac": "02:AA:00:00:00:64",
+            "x": 50,
+            "y": 50
+          },
+          {
+            "id": "pc-2",
+            "type": "pc",
+            "label": "PC-2",
+            "ip": "192.168.20.20",
+            "prefix": 24,
+            "gateway": "",
+            "mac": "02:AA:00:00:00:02",
+            "x": 82,
+            "y": 28
+          },
+          {
+            "id": "pc-3",
+            "type": "pc",
+            "label": "PC-3",
+            "ip": "",
+            "prefix": 24,
+            "gateway": "",
+            "mac": "02:AA:00:00:00:03",
+            "x": 82,
+            "y": 72
+          }
         ],
         "links": [
-          { "id": "lnk-1", "from": "pc-1", "to": "sw-0", "fromPort": "Fa0/1", "toPort": "Fa0/1", "mode": "access", "vlan": 1 },
-          { "id": "lnk-2", "from": "sw-0", "to": "pc-2", "fromPort": "Fa0/2", "toPort": "Fa0/2", "mode": "access", "vlan": 1 }
+          {
+            "id": "lnk-1",
+            "from": "pc-1",
+            "to": "sw-0",
+            "fromPort": "Fa0/1",
+            "toPort": "Fa0/1",
+            "mode": "access",
+            "vlan": 1
+          },
+          {
+            "id": "lnk-2",
+            "from": "sw-0",
+            "to": "pc-2",
+            "fromPort": "Fa0/2",
+            "toPort": "Fa0/2",
+            "mode": "access",
+            "vlan": 1
+          }
         ]
       },
-      "capabilities": { "addPc": true, "addSwitch": true, "addRouter": false, "vlans": false, "dhcpDns": false, "ipv6": false },
+      "capabilities": {
+        "addPc": true,
+        "addSwitch": true,
+        "addRouter": false,
+        "vlans": false,
+        "dhcpDns": false,
+        "ipv6": false
+      },
       "evidencePrompts": [
         {
           "id": "m01-ev1",
           "prompt": "¿Por qué fallaba inicialmente el ping de PC-1 a PC-2 aunque había cable?",
           "options": [
-            { "id": "a", "text": "PC-2 estaba en la subred 192.168.20.0/24 distinta de 192.168.10.0/24." },
-            { "id": "b", "text": "Switch-0 solo admite un computador conectado." },
-            { "id": "c", "text": "Faltaba un servidor DNS público en la LAN." }
+            {
+              "id": "a",
+              "text": "PC-2 estaba en la subred 192.168.20.0/24 distinta de 192.168.10.0/24."
+            },
+            {
+              "id": "b",
+              "text": "Switch-0 solo admite un computador conectado."
+            },
+            {
+              "id": "c",
+              "text": "Faltaba un servidor DNS público en la LAN."
+            }
           ],
           "correct": "a",
           "hint": "Compara la dirección IP de PC-1 y PC-2 con prefijo /24."
@@ -40,9 +110,18 @@
           "id": "m01-ev2",
           "prompt": "¿Qué evidencia confirma en la consola que PC-1 y PC-3 ya se comunican?",
           "options": [
-            { "id": "a", "text": "El nombre PC-3 aparece en la barra superior." },
-            { "id": "b", "text": "Recibir ICMP Echo Reply desde la IP de PC-3 (TTL=64)." },
-            { "id": "c", "text": "Que Switch-0 tenga menos de 24 puertos usados." }
+            {
+              "id": "a",
+              "text": "El nombre PC-3 aparece en la barra superior."
+            },
+            {
+              "id": "b",
+              "text": "Recibir ICMP Echo Reply desde la IP de PC-3 (TTL=64)."
+            },
+            {
+              "id": "c",
+              "text": "Que Switch-0 tenga menos de 24 puertos usados."
+            }
           ],
           "correct": "b",
           "hint": "Ejecuta ping hacia la IP asignada a PC-3."
@@ -57,6 +136,123 @@
           "Ejecuta ping desde PC-1 hacia PC-2 y PC-3."
         ],
         "expectedOutput": "PC-1> ping 192.168.10.20\nRespuesta desde 192.168.10.20: tiempo=1ms TTL=64\nPC-1> ping 192.168.10.30\nRespuesta desde 192.168.10.30: tiempo=1ms TTL=64"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "redes-m02-lab",
+      "moduleId": "redes-m02",
+      "code": "M02 · Certamen",
+      "title": "Sigue un paquete",
+      "estimatedMinutes": 35,
+      "timeNote": "Planificación orientativa (pendiente de piloto humano)",
+      "brief": "Repara el enlace desconectado entre Switch-0 y PC-2. Ejecuta un primer ping con caché vacía, luego un segundo ping consecutivo y compara el registro de eventos y la tabla MAC del switch.",
+      "initialTopology": {
+        "version": 2,
+        "nodes": [
+          {
+            "id": "pc-1",
+            "type": "pc",
+            "label": "PC-1",
+            "ip": "192.168.1.10",
+            "prefix": 24,
+            "gateway": "",
+            "mac": "02:AA:00:00:00:01",
+            "x": 18,
+            "y": 50
+          },
+          {
+            "id": "sw-0",
+            "type": "switch",
+            "label": "Switch-0",
+            "ports": 24,
+            "mac": "02:AA:00:00:00:64",
+            "x": 50,
+            "y": 50
+          },
+          {
+            "id": "pc-2",
+            "type": "pc",
+            "label": "PC-2",
+            "ip": "192.168.1.20",
+            "prefix": 24,
+            "gateway": "",
+            "mac": "02:AA:00:00:00:02",
+            "x": 82,
+            "y": 50
+          }
+        ],
+        "links": [
+          {
+            "id": "lnk-1",
+            "from": "pc-1",
+            "to": "sw-0",
+            "fromPort": "Fa0/1",
+            "toPort": "Fa0/1",
+            "mode": "access",
+            "vlan": 1
+          }
+        ]
+      },
+      "capabilities": {
+        "addPc": false,
+        "addSwitch": false,
+        "addRouter": false,
+        "vlans": false,
+        "dhcpDns": false,
+        "ipv6": false
+      },
+      "evidencePrompts": [
+        {
+          "id": "m02-ev1",
+          "prompt": "¿Qué diferencia clave observaste entre el primer ping (caché vacía) y el segundo ping inmediato?",
+          "options": [
+            {
+              "id": "a",
+              "text": "El primer ping ejecutó ARP Request/Reply; el segundo omitió ARP y envió ICMP directo."
+            },
+            {
+              "id": "b",
+              "text": "El segundo ping cambió automáticamente las IP de ambos equipos."
+            },
+            {
+              "id": "c",
+              "text": "Ambos pings tuvieron exactamente el mismo número de tramas ARP."
+            }
+          ],
+          "correct": "a",
+          "hint": "Ejecuta ping dos veces sin pulsar Reiniciar ejecución."
+        },
+        {
+          "id": "m02-ev2",
+          "prompt": "¿Qué dirección usa Switch-0 para poblar su tabla MAC al recibir una trama en Fa0/1?",
+          "options": [
+            {
+              "id": "a",
+              "text": "La dirección IP destino del paquete."
+            },
+            {
+              "id": "b",
+              "text": "La dirección MAC de origen de la trama entrante."
+            },
+            {
+              "id": "c",
+              "text": "La dirección de broadcast FF:FF:FF:FF:FF:FF."
+            }
+          ],
+          "correct": "b",
+          "hint": "Revisa show mac address-table tras completar el ping."
+        }
+      ],
+      "referenceSolution": {
+        "summary": "Conectar Switch-0 con PC-2, ejecutar dos pings seguidos para contrastar caché ARP vacía vs. poblada y comprobar la tabla MAC del switch.",
+        "steps": [
+          "Conecta Switch-0 y PC-2 usando Cable o el selector del inspector.",
+          "Pulsa Enviar ping y avanza hasta completar los 8 eventos (4 ARP + 4 ICMP).",
+          "Sin reiniciar, vuelve a enviar ping: solo verás los 4 eventos ICMP.",
+          "En Consola, ejecuta arp -a y show mac address-table."
+        ],
+        "expectedOutput": "Switch-0> show mac address-table\n  VLAN 1  02:AA:00:00:00:01  DYNAMIC  Fa0/1\n  VLAN 1  02:AA:00:00:00:02  DYNAMIC  Fa0/2"
       }
     }
   ]
