@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "labs": [
+    {
+      "schemaVersion": 1,
+      "id": "redes-m01-lab",
+      "moduleId": "redes-m01",
+      "code": "M01 · Certamen",
+      "title": "Conecta una sala de clases",
+      "estimatedMinutes": 35,
+      "timeNote": "Planificación orientativa (pendiente de piloto humano)",
+      "brief": "Completa la LAN de la sala en la red 192.168.10.0/24: conecta PC-3 a cualquier puerto disponible de Switch-0, corrige la IP de PC-2 (quedó en otra subred) y asigna una IP única válida a PC-3. Verifica conectividad desde PC-1 hacia PC-2 y PC-3.",
+      "initialTopology": {
+        "version": 2,
+        "nodes": [
+          { "id": "pc-1", "type": "pc", "label": "PC-1", "ip": "192.168.10.10", "prefix": 24, "gateway": "", "mac": "02:AA:00:00:00:01", "x": 18, "y": 50 },
+          { "id": "sw-0", "type": "switch", "label": "Switch-0", "ports": 24, "mac": "02:AA:00:00:00:64", "x": 50, "y": 50 },
+          { "id": "pc-2", "type": "pc", "label": "PC-2", "ip": "192.168.20.20", "prefix": 24, "gateway": "", "mac": "02:AA:00:00:00:02", "x": 82, "y": 28 },
+          { "id": "pc-3", "type": "pc", "label": "PC-3", "ip": "", "prefix": 24, "gateway": "", "mac": "02:AA:00:00:00:03", "x": 82, "y": 72 }
+        ],
+        "links": [
+          { "id": "lnk-1", "from": "pc-1", "to": "sw-0", "fromPort": "Fa0/1", "toPort": "Fa0/1", "mode": "access", "vlan": 1 },
+          { "id": "lnk-2", "from": "sw-0", "to": "pc-2", "fromPort": "Fa0/2", "toPort": "Fa0/2", "mode": "access", "vlan": 1 }
+        ]
+      },
+      "capabilities": { "addPc": true, "addSwitch": true, "addRouter": false, "vlans": false, "dhcpDns": false, "ipv6": false },
+      "evidencePrompts": [
+        {
+          "id": "m01-ev1",
+          "prompt": "¿Por qué fallaba inicialmente el ping de PC-1 a PC-2 aunque había cable?",
+          "options": [
+            { "id": "a", "text": "PC-2 estaba en la subred 192.168.20.0/24 distinta de 192.168.10.0/24." },
+            { "id": "b", "text": "Switch-0 solo admite un computador conectado." },
+            { "id": "c", "text": "Faltaba un servidor DNS público en la LAN." }
+          ],
+          "correct": "a",
+          "hint": "Compara la dirección IP de PC-1 y PC-2 con prefijo /24."
+        },
+        {
+          "id": "m01-ev2",
+          "prompt": "¿Qué evidencia confirma en la consola que PC-1 y PC-3 ya se comunican?",
+          "options": [
+            { "id": "a", "text": "El nombre PC-3 aparece en la barra superior." },
+            { "id": "b", "text": "Recibir ICMP Echo Reply desde la IP de PC-3 (TTL=64)." },
+            { "id": "c", "text": "Que Switch-0 tenga menos de 24 puertos usados." }
+          ],
+          "correct": "b",
+          "hint": "Ejecuta ping hacia la IP asignada a PC-3."
+        }
+      ],
+      "referenceSolution": {
+        "summary": "Conectar PC-3 a Switch-0 (cualquier puerto libre) y dejar los tres equipos en 192.168.10.0/24 con IPs únicas.",
+        "steps": [
+          "Cambia PC-2 a 192.168.10.20/24.",
+          "Conecta PC-3 con Switch-0 usando Cable o el selector del inspector.",
+          "Asigna a PC-3 una IP libre en 192.168.10.0/24 (ej. 192.168.10.30/24).",
+          "Ejecuta ping desde PC-1 hacia PC-2 y PC-3."
+        ],
+        "expectedOutput": "PC-1> ping 192.168.10.20\nRespuesta desde 192.168.10.20: tiempo=1ms TTL=64\nPC-1> ping 192.168.10.30\nRespuesta desde 192.168.10.30: tiempo=1ms TTL=64"
+      }
+    }
+  ]
+}

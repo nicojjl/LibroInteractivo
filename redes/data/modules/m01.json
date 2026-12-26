@@ -1,0 +1,160 @@
+{
+  "id": "redes-m01",
+  "code": "M01",
+  "title": "M01 · Tu primera LAN",
+  "labId": "redes-m01-lab",
+  "lessons": [
+    {
+      "id": "redes-m01-l1",
+      "code": "M01 · C1",
+      "rawTitle": "Dispositivos y puertos",
+      "plannedMinutes": 25,
+      "summary": "Distingue equipos finales (PC) y conmutadores (Switch), e identifica para qué sirve cada puerto en una LAN.",
+      "situation": "Llegas a una sala con tres computadores y un Switch-0 de 24 puertos. Antes de conectar cables, necesitas saber qué equipo inicia tráfico y cuál solo reenvía tramas entre puertos.",
+      "visual": {
+        "title": "Roles básicos en una LAN",
+        "nodes": ["PC-1 (host)", "Switch-0 (24p)", "PC-2 (host)"],
+        "alt": "PC-1 y PC-2 son equipos finales que envían y reciben datos; Switch-0 concentra sus enlaces mediante puertos independientes Fa0/1 y Fa0/2."
+      },
+      "demo": {
+        "output": "Switch-0> show vlan brief\n  Fa0/1 -> PC-1  ACCESS VLAN 1\n  Fa0/2 -> PC-2  ACCESS VLAN 1\n  (Fa0/3..Fa0/24 disponibles)",
+        "lookFor": "Observa qué puertos están ocupados (Fa0/1 y Fa0/2) y cuáles quedan libres para conectar nuevos PCs."
+      },
+      "guided": [
+        "Abre el laboratorio del módulo y selecciona PC-1.",
+        "Identifica el puerto conectado en la fila de enlaces del inspector.",
+        "Agrega un nuevo equipo con el botón + PC sin conectar aún ningún cable."
+      ],
+      "challenge": {
+        "prompt": "Si la sala tiene 18 computadores y un Switch-0 de 24 puertos, ¿cuántos puertos quedan libres para impresoras o futuros equipos?",
+        "hint": "Resta los 18 puertos usados de la capacidad total de 24.",
+        "solution": "Quedan 6 puertos libres (24 − 18 = 6). No se requiere otro switch mientras la suma no supere 24."
+      },
+      "closing": {
+        "summary": "Un PC genera y consume información; un switch ofrece puertos para interconectar varios equipos en la misma red local.",
+        "check": {
+          "prompt": "¿Qué afirma correctamente la función de Switch-0 en PC-1 → Switch-0 → PC-2?",
+          "options": [
+            { "id": "a", "text": "Conecta ambos PCs en capa 2 mediante sus puertos.", "ok": true, "fb": "Exacto: el switch conmuta tramas dentro de la LAN." },
+            { "id": "b", "text": "Asigna direcciones IP públicas automáticamente.", "ok": false, "fb": "Eso no es función básica de un switch L2." },
+            { "id": "c", "text": "Enruta tráfico hacia otras redes de Internet.", "ok": false, "fb": "Enrutar entre subredes requiere un router (M04)." }
+          ]
+        }
+      }
+    },
+    {
+      "id": "redes-m01-l2",
+      "code": "M01 · C2",
+      "rawTitle": "Cableado y estado del enlace",
+      "plannedMinutes": 25,
+      "summary": "Aprende a conectar dos puertos, detectar cables desconectados y entender qué confirma realmente un enlace físico.",
+      "situation": "PC-3 ya está sobre el escritorio de la sala, pero no logra comunicarse con PC-1. Al revisar el mapa ves que el cable hacia Switch-0 nunca se conectó.",
+      "visual": {
+        "title": "Enlace físico activo vs. desconectado",
+        "nodes": ["PC-1 ● Fa0/1", "Switch-0 ●", "PC-3 ○ (sin cable)"],
+        "alt": "PC-1 mantiene enlace activo con Switch-0 en Fa0/1; PC-3 carece de conexión física, por lo que ningún paquete sale de su tarjeta."
+      },
+      "demo": {
+        "output": "PC-3> ping 192.168.1.10\nFallo (Sin enlace L2/VLAN): No existe ruta de capa 2 hacia PC-1.",
+        "lookFor": "Cuando un equipo no tiene cable, el fallo ocurre antes de enviar ICMP o recibir respuesta alguna."
+      },
+      "guided": [
+        "Usa la herramienta Cable (o el selector Conectar con del inspector) para unir PC-3 con Switch-0.",
+        "Comprueba que el cable aparezca en el resumen de enlaces.",
+        "Pulsa Reiniciar ejecución y verifica que tu cable nuevo no se borra."
+      ],
+      "challenge": {
+        "prompt": "Dos PCs tienen luz verde en sus cables hacia Switch-0, pero no se responden ping. ¿Qué puedes descartar y qué debes revisar ahora?",
+        "hint": "El enlace físico (capa 1) solo confirma conexión eléctrica/lógica con el switch.",
+        "solution": "Descartas un cable desconectado hasta el switch. Debes revisar capa 2 (VLAN) y capa 3 (direcciones IPv4 y máscaras)."
+      },
+      "closing": {
+        "summary": "Un cable conectado confirma alcance físico hasta el switch; no garantiza por sí solo compatibilidad IP.",
+        "check": {
+          "prompt": "¿Qué evidencia confirma únicamente que el cable entre PC-1 y Switch-0 está operativo?",
+          "options": [
+            { "id": "a", "text": "El enlace físico aparece conectado en ambos extremos.", "ok": true, "fb": "Correcto: confirma conectividad física, no configuración IP." },
+            { "id": "b", "text": "Que las páginas web resuelvan por nombre DNS.", "ok": false, "fb": "DNS depende de capas superiores (M06)." },
+            { "id": "c", "text": "Que ambos PCs compartan exactamente la misma IP.", "ok": false, "fb": "Dos PCs con la misma IP generan conflicto." }
+          ]
+        }
+      }
+    },
+    {
+      "id": "redes-m01-l3",
+      "code": "M01 · C3",
+      "rawTitle": "IPv4 y máscara de red",
+      "plannedMinutes": 28,
+      "summary": "Configura direcciones IPv4 y prefijos /24 para que los equipos se reconozcan dentro de la misma LAN.",
+      "situation": "La sala de clases usa la red 192.168.10.0/24. Alguien dejó PC-2 con 192.168.20.20/24 por error, y PC-1 ya no lo considera vecino local.",
+      "visual": {
+        "title": "Comparación de red con prefijo /24",
+        "nodes": ["192.168.10.10/24", "Red: 192.168.10.0", "192.168.10.20/24"],
+        "alt": "Con prefijo /24 los primeros tres octetos identifican la red (192.168.10) y el cuarto octeto identifica a cada equipo (.10, .20)."
+      },
+      "demo": {
+        "output": "PC-1> ipconfig\nPC-1: IPv4 192.168.10.10/24 (static) · GW — · DNS —",
+        "lookFor": "Revisa dos datos juntos: la IP completa y el prefijo (/24). Dos hosts solo son locales si coinciden en la porción de red."
+      },
+      "guided": [
+        "Selecciona PC-1 y revisa sus campos IPv4 y Prefijo.",
+        "Cambia PC-2 a 192.168.10.20 con prefijo 24 y pulsa Aplicar.",
+        "Asigna a PC-3 una IP libre dentro de 192.168.10.0/24 (por ejemplo 192.168.10.30/24)."
+      ],
+      "challenge": {
+        "prompt": "¿Por qué no puedes asignar la misma IP 192.168.10.10/24 tanto a PC-1 como a PC-2 en la sala?",
+        "hint": "Piensa qué ocurre cuando ambos intentan responder a una consulta por 192.168.10.10.",
+        "solution": "Se produce un conflicto de direcciones IP: el switch y los demás hosts no saben a qué MAC entregar los paquetes destinados a esa IP."
+      },
+      "closing": {
+        "summary": "IPv4 + máscara definen a qué red pertenece un equipo; cada host en la misma LAN debe usar una dirección única.",
+        "check": {
+          "prompt": "En 192.168.10.0/24, ¿qué par de direcciones puede comunicarse directamente sin router?",
+          "options": [
+            { "id": "a", "text": "192.168.10.10/24 y 192.168.20.10/24", "ok": false, "fb": "El tercer octeto difiere: son redes distintas." },
+            { "id": "b", "text": "192.168.10.10/24 y 192.168.10.30/24", "ok": true, "fb": "Exacto: comparten la porción de red 192.168.10." },
+            { "id": "c", "text": "10.0.0.10/24 y 192.168.10.10/24", "ok": false, "fb": "Son bloques completamente separados." }
+          ]
+        }
+      }
+    },
+    {
+      "id": "redes-m01-l4",
+      "code": "M01 · C4",
+      "rawTitle": "Tu primer ping y qué evidencia aporta",
+      "plannedMinutes": 27,
+      "summary": "Ejecuta ping extremo a extremo y lee qué confirma (y qué NO confirma) un ICMP Echo Reply.",
+      "situation": "Tras conectar los tres equipos en 192.168.10.0/24, el docente pide una prueba reproducible antes de dar la sala por entregada.",
+      "visual": {
+        "title": "Prueba básica de alcance",
+        "nodes": ["PC-1 (origen)", "ICMP Request →", "PC-2 (Echo Reply)"],
+        "alt": "PC-1 envía una solicitud ICMP hacia PC-2; recibir ICMP Echo Reply confirma ida, procesamiento en destino y vuelta."
+      },
+      "demo": {
+        "output": "PC-1> ping 192.168.10.20\nRespuesta desde 192.168.10.20: tiempo=1ms TTL=64",
+        "lookFor": "Busca la línea 'Respuesta desde ...' y el TTL=64 (sin saltos de router en una LAN local)."
+      },
+      "guided": [
+        "En el certamen M01, abre la pestaña Consola y ejecuta ipconfig.",
+        "Ejecuta ping 192.168.10.20 desde PC-1.",
+        "Revisa el registro de eventos en la pestaña Eventos y comprueba la secuencia."
+      ],
+      "challenge": {
+        "prompt": "Un ping desde PC-1 hacia PC-2 devuelve Echo Reply. ¿Qué prueba eso y qué todavía NO prueba?",
+        "hint": "Piensa en otros hosts y servicios que no fueron consultados.",
+        "solution": "Prueba que PC-1 y PC-2 se alcanzan bidireccionalmente en L1–L3 por IP. No prueba aún la conectividad de PC-3 ni la resolución de nombres DNS."
+      },
+      "closing": {
+        "summary": "Una prueba de ping exitosa valida conectividad bidireccional para ese par exacto de direcciones IP.",
+        "check": {
+          "prompt": "Si PC-1 responde ping a PC-2 pero PC-3 sigue desconectado, ¿qué conclusión es válida?",
+          "options": [
+            { "id": "a", "text": "Toda la sala está completamente operativa.", "ok": false, "fb": "Falta validar el enlace y la IP de PC-3." },
+            { "id": "b", "text": "Switch-0 está dañado en todos sus puertos.", "ok": false, "fb": "PC-1 y PC-2 sí se comunican por Switch-0." },
+            { "id": "c", "text": "Solo está verificada la comunicación PC-1 ↔ PC-2.", "ok": true, "fb": "Correcto: cada equipo debe probarse individualmente." }
+          ]
+        }
+      }
+    }
+  ]
+}
