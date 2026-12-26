@@ -5,11 +5,67 @@
   const PROGRESS_KEY = "pybook_tel335_progress_v1";
   const ATTEMPTS_KEY = "pybook_tel335_attempts_v1";
   const WELCOME_ID = "tel335-bienvenida";
+  const NET_SIM_ID = "tel335-simulador-red";
 
   const moduleCache = new Map();
   let evalsCache = null;
   let activeExamTimerId = null;
   let activeExamStorageHandler = null;
+  let activeNetSimUnmount = null;
+  let netSimAssetsPromise = null;
+
+  function assetUrl(rel) {
+    const h = window.BOOK_MANIFEST?.assetHashes?.[rel];
+    return h ? `${rel}?v=${encodeURIComponent(h)}` : rel;
+  }
+
+  function loadCssOnce(rel) {
+    return new Promise((resolve) => {
+      if (document.querySelector(`link[data-netsim-css="${rel}"]`)) return resolve();
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = assetUrl(rel);
+      link.dataset.netsimCss = rel;
+      link.onload = () => resolve();
+      link.onerror = () => resolve();
+      document.head.appendChild(link);
+    });
+  }
+
+  function loadScriptOnce(rel) {
+    return new Promise((resolve, reject) => {
+      if (document.querySelector(`script[data-netsim-js="${rel}"]`)) return resolve();
+      const sc = document.createElement("script");
+      sc.src = assetUrl(rel);
+      sc.async = false;
+      sc.dataset.netsimJs = rel;
+      sc.onload = () => resolve();
+      sc.onerror = () => reject(new Error(`No se pudo cargar ${rel}`));
+      document.head.appendChild(sc);
+    });
+  }
+
+  function ensureNetSimAssets() {
+    if (window.NetSimEngine && window.NetSimView) return Promise.resolve();
+    if (netSimAssetsPromise) return netSimAssetsPromise;
+    netSimAssetsPromise = Promise.all([
+      loadCssOnce("css/net-sim.css"),
+      loadScriptOnce("js/net-sim-engine.js"),
+    ])
+      .then(() => loadScriptOnce("js/net-sim-view.js"))
+      .catch((err) => {
+        netSimAssetsPromise = null;
+        throw err;
+      });
+    return netSimAssetsPromise;
+  }
+
+  function clearNetSim() {
+    if (typeof activeNetSimUnmount === "function") {
+      activeNetSimUnmount();
+      activeNetSimUnmount = null;
+    }
+  }
 
   const EXAM_ATTEMPTS_KEY = "pybook_tel335_certamen_v1";
   const EXAM_REVIEW_KEY = "pybook_tel335_self_review_v1";
@@ -190,6 +246,7 @@
     const { expandedNodes, html, raw } = ctx;
     const doneSet = getCompletedSet();
     const isWelcome = ctx.currentChapterId === WELCOME_ID;
+    const isNetSim = ctx.currentChapterId === NET_SIM_ID;
 
     const parts = [
       html`
@@ -197,6 +254,15 @@
           <div class="nav-row ${isWelcome ? "active" : ""}" data-chapter-row="${WELCOME_ID}">
             <span class="nav-caret-spacer" aria-hidden="true"></span>
             <a href="#${WELCOME_ID}" class="nav-label" data-id="${WELCOME_ID}"${raw(isWelcome ? ' aria-current="page"' : "")}>Programa</a>
+            <span class="nav-status-icon" aria-hidden="true"></span>
+          </div>
+        </li>
+      `,
+      html`
+        <li>
+          <div class="nav-row ${isNetSim ? "active" : ""}" data-chapter-row="${NET_SIM_ID}">
+            <span class="nav-caret-spacer" aria-hidden="true"></span>
+            <a href="#${NET_SIM_ID}" class="nav-label" data-id="${NET_SIM_ID}"${raw(isNetSim ? ' aria-current="page"' : "")}>Simulador de red</a>
             <span class="nav-status-icon" aria-hidden="true"></span>
           </div>
         </li>
@@ -295,6 +361,7 @@
             </div>
             <div class="opt-hero-actions">
               <a href="#tel335-m01-l1" class="code-btn opt-primary-btn">Comenzar M01 · C1</a>
+              <a href="#${NET_SIM_ID}" class="code-btn">Simulador de red</a>
               <a href="#tel335-m02-l4" class="code-btn">Petición web (7 pasos)</a>
               <a href="#tel335-m08-l4" class="code-btn">Reintentos e idempotencia</a>
             </div>
@@ -1316,9 +1383,42 @@
     const ctx = PyBook._ctx;
     if (!ctx) return false;
     clearExamTimer();
+    clearNetSim();
     const { els, expandedNodes } = ctx;
     const catalog = await ensureTel335Catalog();
     if (myToken !== undefined && myToken !== ctx.activeRenderToken) return false;
+
+    if (chapterId === NET_SIM_ID) {
+      ctx.currentChapterId = NET_SIM_ID;
+      document.body.dataset.course = "tel335";
+      expandedNodes.add("course-tel335");
+      const pageTitle = "Simulador de red · Nivel inicial";
+      if (els.topbarTitle) els.topbarTitle.textContent = pageTitle;
+      document.title = "Simulador de red — LibroInteractivo";
+      setPrevNext({ id: WELCOME_ID, title: "Aplicación web · Programa" }, null);
+      if (els.markCompleteBtn) els.markCompleteBtn.hidden = true;
+      if (els.article) {
+        els.article.textContent = "Cargando simulador de red…";
+        try {
+          await ensureNetSimAssets();
+          if (myToken !== undefined && myToken !== ctx.activeRenderToken) return false;
+          activeNetSimUnmount = window.NetSimView?.mount?.(els.article, { announce: PyBook.announce }) || null;
+        } catch {
+          els.article.textContent = "No se pudo cargar el simulador de red. Intenta recargar la página.";
+        }
+      }
+      updateSidebarStats(catalog);
+      PyBook.nav?.renderSidebar?.();
+      PyBook.progress?.updateProgressUI?.();
+      const wasInitial = ctx.isInitialPageLoad;
+      ctx.isInitialPageLoad = false;
+      if (!wasInitial) {
+        const h1 = els.article?.querySelector("h1");
+        if (h1) { h1.setAttribute("tabindex", "-1"); h1.focus({ preventScroll: true }); }
+        PyBook.announce?.(`Vista cargada: ${pageTitle}`);
+      }
+      return true;
+    }
 
     const routes = flatRoutes(catalog);
     const idx = routes.findIndex((r) => r.id === chapterId);
@@ -1371,7 +1471,7 @@
   function toggleTel335Complete() {
     const ctx = PyBook._ctx;
     if (!ctx || typeof ctx.currentChapterId !== "string" || !ctx.currentChapterId.startsWith("tel335-")) return false;
-    if (ctx.currentChapterId === WELCOME_ID) return false;
+    if (ctx.currentChapterId === WELCOME_ID || ctx.currentChapterId === NET_SIM_ID) return false;
     const done = getCompletedSet();
     const willBeDone = !done.has(ctx.currentChapterId);
     if (willBeDone) done.add(ctx.currentChapterId);
