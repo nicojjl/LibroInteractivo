@@ -1119,6 +1119,365 @@
         ],
         "expectedOutput": "PC-1> ping6 2001:db8:10::20 -> ICMPv6 Echo Reply (1 ms)\nPC-1> ping 192.168.10.20 -> Respuesta 1ms"
       }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "redes-m08-lab",
+      "moduleId": "redes-m08",
+      "code": "M08 · Certamen",
+      "title": "Recupera una oficina",
+      "estimatedMinutes": 45,
+      "timeNote": "Planificación orientativa (pendiente de piloto humano)",
+      "brief": "Restaura la oficina: Administración (PC-Adm1 y PC-Adm2 en VLAN 10) debe comunicarse entre switches, PC-Adm2 debe obtener IP válida por DHCP, Visitantes (VLAN 20) debe permanecer aislado y intranet.oficina.example debe resolver a 192.168.10.5. Puedes alternar entre dos variantes equivalentes (A y B) con fallos distintos.",
+      "variants": [
+        {
+          "id": "A",
+          "label": "Variante A (troncal + DHCP + DNS)",
+          "initialTopology": {
+            "version": 2,
+            "nodes": [
+              {
+                "id": "pc-adm1",
+                "type": "pc",
+                "label": "PC-Adm1",
+                "ip": "192.168.10.11",
+                "prefix": 24,
+                "gateway": "192.168.10.1",
+                "dns": "192.168.10.5",
+                "ipSource": "static",
+                "mac": "02:AA:00:00:00:71",
+                "x": 14,
+                "y": 26
+              },
+              {
+                "id": "pc-vis1",
+                "type": "pc",
+                "label": "PC-Vis1",
+                "ip": "192.168.20.11",
+                "prefix": 24,
+                "gateway": "",
+                "dns": "",
+                "ipSource": "static",
+                "mac": "02:AA:00:00:00:73",
+                "x": 14,
+                "y": 74
+              },
+              {
+                "id": "sw-1",
+                "type": "switch",
+                "label": "SW-Piso1",
+                "ports": 24,
+                "mac": "02:AA:00:00:00:96",
+                "x": 38,
+                "y": 50
+              },
+              {
+                "id": "sw-2",
+                "type": "switch",
+                "label": "SW-Piso2",
+                "ports": 24,
+                "mac": "02:AA:00:00:00:97",
+                "x": 62,
+                "y": 50
+              },
+              {
+                "id": "pc-adm2",
+                "type": "pc",
+                "label": "PC-Adm2",
+                "ip": "",
+                "prefix": 24,
+                "gateway": "",
+                "dns": "",
+                "ipSource": "static",
+                "mac": "02:AA:00:00:00:72",
+                "x": 86,
+                "y": 26
+              },
+              {
+                "id": "srv-ofi",
+                "type": "server",
+                "label": "SRV-Ofi",
+                "ip": "192.168.10.5",
+                "prefix": 24,
+                "gateway": "192.168.10.1",
+                "mac": "02:AA:00:00:00:98",
+                "x": 86,
+                "y": 74,
+                "dhcp": {
+                  "enabled": false,
+                  "poolStart": "192.168.10.100",
+                  "poolEnd": "192.168.10.120",
+                  "prefix": 24,
+                  "gateway": "192.168.10.1",
+                  "dns": "192.168.10.5",
+                  "leases": {}
+                },
+                "dns": {
+                  "enabled": true,
+                  "records": {}
+                }
+              }
+            ],
+            "links": [
+              {
+                "id": "l-a1",
+                "from": "pc-adm1",
+                "to": "sw-1",
+                "fromPort": "Fa0/1",
+                "toPort": "Fa0/1",
+                "mode": "access",
+                "vlan": 10
+              },
+              {
+                "id": "l-v1",
+                "from": "pc-vis1",
+                "to": "sw-1",
+                "fromPort": "Fa0/1",
+                "toPort": "Fa0/2",
+                "mode": "access",
+                "vlan": 20
+              },
+              {
+                "id": "lnk-trunk",
+                "from": "sw-1",
+                "to": "sw-2",
+                "fromPort": "Gi0/1",
+                "toPort": "Gi0/1",
+                "mode": "trunk",
+                "allowedVlans": [
+                  20
+                ]
+              },
+              {
+                "id": "l-a2",
+                "from": "sw-2",
+                "to": "pc-adm2",
+                "fromPort": "Fa0/1",
+                "toPort": "Fa0/1",
+                "mode": "access",
+                "vlan": 10
+              },
+              {
+                "id": "l-srv",
+                "from": "sw-2",
+                "to": "srv-ofi",
+                "fromPort": "Fa0/2",
+                "toPort": "Fa0/1",
+                "mode": "access",
+                "vlan": 10
+              }
+            ]
+          }
+        },
+        {
+          "id": "B",
+          "label": "Variante B (puerto acceso + DNS + DHCP)",
+          "initialTopology": {
+            "version": 2,
+            "nodes": [
+              {
+                "id": "pc-adm1",
+                "type": "pc",
+                "label": "PC-Adm1",
+                "ip": "192.168.10.11",
+                "prefix": 24,
+                "gateway": "192.168.10.1",
+                "dns": "192.168.99.99",
+                "ipSource": "static",
+                "mac": "02:AA:00:00:00:71",
+                "x": 14,
+                "y": 26
+              },
+              {
+                "id": "pc-vis1",
+                "type": "pc",
+                "label": "PC-Vis1",
+                "ip": "192.168.20.11",
+                "prefix": 24,
+                "gateway": "",
+                "dns": "",
+                "ipSource": "static",
+                "mac": "02:AA:00:00:00:73",
+                "x": 14,
+                "y": 74
+              },
+              {
+                "id": "sw-1",
+                "type": "switch",
+                "label": "SW-Piso1",
+                "ports": 24,
+                "mac": "02:AA:00:00:00:96",
+                "x": 38,
+                "y": 50
+              },
+              {
+                "id": "sw-2",
+                "type": "switch",
+                "label": "SW-Piso2",
+                "ports": 24,
+                "mac": "02:AA:00:00:00:97",
+                "x": 62,
+                "y": 50
+              },
+              {
+                "id": "pc-adm2",
+                "type": "pc",
+                "label": "PC-Adm2",
+                "ip": "192.168.10.99",
+                "prefix": 24,
+                "gateway": "",
+                "dns": "",
+                "ipSource": "static",
+                "mac": "02:AA:00:00:00:72",
+                "x": 86,
+                "y": 26
+              },
+              {
+                "id": "srv-ofi",
+                "type": "server",
+                "label": "SRV-Ofi",
+                "ip": "192.168.10.5",
+                "prefix": 24,
+                "gateway": "192.168.10.1",
+                "mac": "02:AA:00:00:00:98",
+                "x": 86,
+                "y": 74,
+                "dhcp": {
+                  "enabled": true,
+                  "poolStart": "192.168.10.100",
+                  "poolEnd": "192.168.10.120",
+                  "prefix": 24,
+                  "gateway": "192.168.10.1",
+                  "dns": "192.168.10.5",
+                  "leases": {}
+                },
+                "dns": {
+                  "enabled": true,
+                  "records": {}
+                }
+              }
+            ],
+            "links": [
+              {
+                "id": "l-a1",
+                "from": "pc-adm1",
+                "to": "sw-1",
+                "fromPort": "Fa0/1",
+                "toPort": "Fa0/1",
+                "mode": "access",
+                "vlan": 10
+              },
+              {
+                "id": "l-v1",
+                "from": "pc-vis1",
+                "to": "sw-1",
+                "fromPort": "Fa0/1",
+                "toPort": "Fa0/2",
+                "mode": "access",
+                "vlan": 20
+              },
+              {
+                "id": "lnk-trunk",
+                "from": "sw-1",
+                "to": "sw-2",
+                "fromPort": "Gi0/1",
+                "toPort": "Gi0/1",
+                "mode": "trunk",
+                "allowedVlans": [
+                  10,
+                  20
+                ]
+              },
+              {
+                "id": "l-a2",
+                "from": "sw-2",
+                "to": "pc-adm2",
+                "fromPort": "Fa0/1",
+                "toPort": "Fa0/1",
+                "mode": "access",
+                "vlan": 1
+              },
+              {
+                "id": "l-srv",
+                "from": "sw-2",
+                "to": "srv-ofi",
+                "fromPort": "Fa0/2",
+                "toPort": "Fa0/1",
+                "mode": "access",
+                "vlan": 10
+              }
+            ]
+          }
+        }
+      ],
+      "capabilities": {
+        "addPc": false,
+        "addSwitch": false,
+        "addRouter": false,
+        "vlans": true,
+        "dhcpDns": true,
+        "ipv6": false
+      },
+      "evidencePrompts": [
+        {
+          "id": "m08-ev1",
+          "prompt": "¿Qué orden de diagnóstico evita falsos negativos al reparar una oficina con múltiples fallos?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Capa 1/2 (cables, VLAN, troncal) → capa 3/DHCP → servicios (DNS)."
+            },
+            {
+              "id": "b",
+              "text": "Empezar cambiando registros DNS antes de revisar si hay enlace."
+            },
+            {
+              "id": "c",
+              "text": "Mover Visitantes a VLAN 10 para evitar revisar troncales."
+            }
+          ],
+          "correct": "a",
+          "hint": "Los servicios de capa superior dependen de las capas inferiores."
+        },
+        {
+          "id": "m08-ev2",
+          "prompt": "¿Qué conjunto mínimo acredita la regresión completa tras reparar la oficina?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Solo ver que los switches encienden."
+            },
+            {
+              "id": "b",
+              "text": "Adm1 ↔ Adm2 OK, Vis1 aislado de Adm1, IP DHCP en Adm2 y nslookup intranet.oficina.example OK."
+            },
+            {
+              "id": "c",
+              "text": "Que Visitantes alcance a Administración por ping."
+            }
+          ],
+          "correct": "b",
+          "hint": "Comprueba tanto lo permitido como el aislamiento y los servicios."
+        }
+      ],
+      "freeReportPrompt": "Informe técnico breve (opcional, pauta separada)",
+      "freeReportRubric": [
+        "Describe cada síntoma observado antes de editar.",
+        "Cita las salidas concretas que confirmaron cada causa (show vlan brief, ipconfig, nslookup).",
+        "Explica por qué los cambios mantienen el aislamiento de Visitantes (VLAN 20).",
+        "Registra las pruebas de regresión finales tras reparar."
+      ],
+      "referenceSolution": {
+        "summary": "Variante A: permitir VLAN 10,20 en el troncal, activar DHCP en SRV-Ofi, añadir registro DNS intranet.oficina.example -> 192.168.10.5 y pedir DHCP en PC-Adm2. Variante B: mover PC-Adm2 a VLAN 10, corregir DNS de PC-Adm1 a 192.168.10.5, añadir registro A y pedir DHCP en PC-Adm2.",
+        "steps": [
+          "Revisa show vlan brief, ipconfig y nslookup para inventariar los fallos.",
+          "Corrige primero capa 2 (troncal o puerto de acceso a VLAN 10).",
+          "Asegura DHCP activo y ejecuta Solicitar DHCP en PC-Adm2.",
+          "Configura DNS (192.168.10.5) y registro A intranet.oficina.example -> 192.168.10.5.",
+          "Valida las 4 pruebas de regresión."
+        ],
+        "expectedOutput": "Adm1 ↔ Adm2: OK | Adm1 ↔ Vis1: AISLADO | PC-Adm2: (dhcp) 192.168.10.100 | nslookup intranet.oficina.example -> 192.168.10.5"
+      }
     }
   ]
 }
