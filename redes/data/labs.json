@@ -254,6 +254,180 @@
         ],
         "expectedOutput": "Switch-0> show mac address-table\n  VLAN 1  02:AA:00:00:00:01  DYNAMIC  Fa0/1\n  VLAN 1  02:AA:00:00:00:02  DYNAMIC  Fa0/2"
       }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "redes-m03-lab",
+      "moduleId": "redes-m03",
+      "code": "M03 · Certamen",
+      "title": "Direcciona dos laboratorios",
+      "estimatedMinutes": 35,
+      "timeNote": "Planificación orientativa (pendiente de piloto humano)",
+      "brief": "Reparte el bloque 10.20.0.0/24 en dos subredes disjuntas: Laboratorio A (≥50 hosts utilizables) y Laboratorio B (≥25 hosts utilizables). Configura direcciones válidas en los cuatro PCs y verifica comunicación dentro de cada laboratorio.",
+      "initialTopology": {
+        "version": 2,
+        "nodes": [
+          {
+            "id": "pc-a1",
+            "type": "pc",
+            "label": "PC-A1",
+            "ip": "10.20.0.10",
+            "prefix": 24,
+            "gateway": "",
+            "mac": "02:AA:00:00:00:11",
+            "x": 14,
+            "y": 30
+          },
+          {
+            "id": "sw-a",
+            "type": "switch",
+            "label": "SW-LabA",
+            "ports": 24,
+            "mac": "02:AA:00:00:00:65",
+            "x": 34,
+            "y": 30
+          },
+          {
+            "id": "pc-a2",
+            "type": "pc",
+            "label": "PC-A2",
+            "ip": "10.20.0.20",
+            "prefix": 24,
+            "gateway": "",
+            "mac": "02:AA:00:00:00:12",
+            "x": 14,
+            "y": 70
+          },
+          {
+            "id": "pc-b1",
+            "type": "pc",
+            "label": "PC-B1",
+            "ip": "10.20.0.30",
+            "prefix": 24,
+            "gateway": "",
+            "mac": "02:AA:00:00:00:21",
+            "x": 86,
+            "y": 30
+          },
+          {
+            "id": "sw-b",
+            "type": "switch",
+            "label": "SW-LabB",
+            "ports": 24,
+            "mac": "02:AA:00:00:00:66",
+            "x": 66,
+            "y": 30
+          },
+          {
+            "id": "pc-b2",
+            "type": "pc",
+            "label": "PC-B2",
+            "ip": "10.20.0.40",
+            "prefix": 24,
+            "gateway": "",
+            "mac": "02:AA:00:00:00:22",
+            "x": 86,
+            "y": 70
+          }
+        ],
+        "links": [
+          {
+            "id": "lnk-a1",
+            "from": "pc-a1",
+            "to": "sw-a",
+            "fromPort": "Fa0/1",
+            "toPort": "Fa0/1",
+            "mode": "access",
+            "vlan": 1
+          },
+          {
+            "id": "lnk-a2",
+            "from": "pc-a2",
+            "to": "sw-a",
+            "fromPort": "Fa0/1",
+            "toPort": "Fa0/2",
+            "mode": "access",
+            "vlan": 1
+          },
+          {
+            "id": "lnk-b1",
+            "from": "pc-b1",
+            "to": "sw-b",
+            "fromPort": "Fa0/1",
+            "toPort": "Fa0/1",
+            "mode": "access",
+            "vlan": 1
+          },
+          {
+            "id": "lnk-b2",
+            "from": "pc-b2",
+            "to": "sw-b",
+            "fromPort": "Fa0/1",
+            "toPort": "Fa0/2",
+            "mode": "access",
+            "vlan": 1
+          }
+        ]
+      },
+      "capabilities": {
+        "addPc": false,
+        "addSwitch": false,
+        "addRouter": false,
+        "vlans": false,
+        "dhcpDns": false,
+        "ipv6": false
+      },
+      "evidencePrompts": [
+        {
+          "id": "m03-ev1",
+          "prompt": "¿Qué prefijos mínimos cubren Lab A (≥50 hosts) y Lab B (≥25 hosts) dentro de 10.20.0.0/24?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Lab A: /26 (62 útiles) y Lab B: /27 (30 útiles)."
+            },
+            {
+              "id": "b",
+              "text": "Lab A: /27 (30 útiles) y Lab B: /28 (14 útiles)."
+            },
+            {
+              "id": "c",
+              "text": "Ambos con /24 sin dividir el bloque."
+            }
+          ],
+          "correct": "a",
+          "hint": "Calcula 2^(32−prefijo) − 2."
+        },
+        {
+          "id": "m03-ev2",
+          "prompt": "Si Lab A usa 10.20.0.0/26 y Lab B usa 10.20.0.64/27, ¿cuál es el broadcast de Lab B?",
+          "options": [
+            {
+              "id": "a",
+              "text": "10.20.0.63"
+            },
+            {
+              "id": "b",
+              "text": "10.20.0.95"
+            },
+            {
+              "id": "c",
+              "text": "10.20.0.127"
+            }
+          ],
+          "correct": "b",
+          "hint": "64 + 32 − 1 = 95."
+        }
+      ],
+      "referenceSolution": {
+        "summary": "Ejemplo válido: Lab A = 10.20.0.0/26 (.10 y .20) y Lab B = 10.20.0.64/27 (.70 y .80). También se acepta cualquier partición disjunta válida dentro de 10.20.0.0/24 (ej. .0/26 y .128/26).",
+        "steps": [
+          "Asigna PC-A1=10.20.0.10/26 y PC-A2=10.20.0.20/26.",
+          "Asigna PC-B1=10.20.0.70/27 y PC-B2=10.20.0.80/27.",
+          "Verifica ping interno en ambos laboratorios."
+        ],
+        "expectedOutput": "Lab A: 10.20.0.0/26 (62 útiles, broadcast .63)\nLab B: 10.20.0.64/27 (30 útiles, broadcast .95)"
+      }
     }
   ]
 }

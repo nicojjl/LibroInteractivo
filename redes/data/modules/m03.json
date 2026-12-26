@@ -1,0 +1,160 @@
+{
+  "id": "redes-m03",
+  "code": "M03",
+  "title": "M03 · IPv4 y subredes",
+  "labId": "redes-m03-lab",
+  "lessons": [
+    {
+      "id": "redes-m03-l1",
+      "code": "M03 · C1",
+      "rawTitle": "Notación de prefijo y bits de red",
+      "plannedMinutes": 26,
+      "summary": "Lee el prefijo CIDR (/24, /25, /26, /27) como cantidad de bits de red y bits restantes para hosts.",
+      "situation": "Tu institución recibió el bloque 10.20.0.0/24 (256 direcciones) y debe dividirlo para dos laboratorios sin desperdiciar espacio.",
+      "visual": {
+        "title": "División de 32 bits en /26",
+        "nodes": ["26 bits de red", "6 bits de host", "64 direcciones (62 útiles)"],
+        "alt": "En un prefijo /26 quedan 32 − 26 = 6 bits de host, lo que entrega 2⁶ = 64 direcciones totales (62 utilizables)."
+      },
+      "demo": {
+        "output": "/24 -> 255.255.255.0   -> 2^8  = 256 (254 útiles)\n/25 -> 255.255.255.128 -> 2^7  = 128 (126 útiles)\n/26 -> 255.255.255.192 -> 2^6  =  64 ( 62 útiles)\n/27 -> 255.255.255.224 -> 2^5  =  32 ( 30 útiles)",
+        "lookFor": "Cada +1 en el prefijo divide el tamaño del bloque exactamente por 2."
+      },
+      "guided": [
+        "Antes de probar, predice cuántos hosts caben en un /26 y en un /27.",
+        "Compara con la tabla de demostración.",
+        "Calcula qué prefijo mínimo sirve para 50 hosts y cuál para 25 hosts."
+      ],
+      "challenge": {
+        "prompt": "¿Por qué un /27 (30 útiles) no alcanza para 50 computadores, pero sí alcanza para 25?",
+        "hint": "Compara 2^(32−27) − 2 frente a 50 y 25.",
+        "solution": "2^5 − 2 = 30 direcciones útiles. 30 ≥ 25 (alcanza para el laboratorio B) pero 30 < 50 (el laboratorio A requiere al menos /26, que da 62 útiles)."
+      },
+      "closing": {
+        "summary": "El prefijo indica cuántos bits son fijos de red; los bits restantes determinan la capacidad de hosts.",
+        "check": {
+          "prompt": "¿Cuántas direcciones utilizables tiene una subred /26?",
+          "options": [
+            { "id": "a", "text": "30 utilizables.", "ok": false, "fb": "30 corresponde a /27." },
+            { "id": "b", "text": "62 utilizables.", "ok": true, "fb": "Exacto: 64 totales menos red y broadcast." },
+            { "id": "c", "text": "126 utilizables.", "ok": false, "fb": "126 corresponde a /25." }
+          ]
+        }
+      }
+    },
+    {
+      "id": "redes-m03-l2",
+      "code": "M03 · C2",
+      "rawTitle": "Dirección de red y dirección de broadcast",
+      "plannedMinutes": 28,
+      "summary": "Deriva la primera dirección (red) y la última (broadcast) de un bloque antes de asignar IPs a equipos.",
+      "situation": "Alguien asignó 10.20.0.63/26 a un computador del laboratorio A. El host nunca responde correctamente porque esa dirección es el broadcast del bloque.",
+      "visual": {
+        "title": "Anatomía de 10.20.0.0/26",
+        "nodes": ["Red: 10.20.0.0", "Hosts: .1 .. .62", "Broadcast: 10.20.0.63"],
+        "alt": "En 10.20.0.0/26, .0 identifica la red, .63 es broadcast y los hosts válidos van de .1 a .62."
+      },
+      "demo": {
+        "output": "Bloque 10.20.0.64/27 (tamaño 32):\n  Red       : 10.20.0.64\n  Utilizable: 10.20.0.65 .. 10.20.0.94\n  Broadcast : 10.20.0.95",
+        "lookFor": "La siguiente subred siempre comienza en broadcast + 1 (en este caso, 10.20.0.96)."
+      },
+      "guided": [
+        "Predice la red y broadcast de 10.20.0.128/26 antes de mirar la solución.",
+        "Verifica: 128 + 64 − 1 = 191 → broadcast 10.20.0.191.",
+        "Comprueba que 10.20.0.64 y 10.20.0.95 no se asignen a PCs en el laboratorio M03."
+      ],
+      "challenge": {
+        "prompt": "Si asignas 10.20.0.64/27 a PC-B1, ¿por qué el evaluador lo rechaza?",
+        "hint": "64 es múltiplo de 32: todos los bits de host valen 0.",
+        "solution": "10.20.0.64/27 es la dirección de red del bloque, reservada para identificar la subred; la primera IP de host válida es 10.20.0.65."
+      },
+      "closing": {
+        "summary": "En toda subred clásica se reservan la primera dirección (red) y la última (broadcast); los hosts ocupan el rango intermedio.",
+        "check": {
+          "prompt": "¿Cuál es la dirección de broadcast de 10.20.0.0/26?",
+          "options": [
+            { "id": "a", "text": "10.20.0.62", "ok": false, "fb": "Esa es la última IP utilizable." },
+            { "id": "b", "text": "10.20.0.63", "ok": true, "fb": "Correcto: el bloque ocupa .0 a .63." },
+            { "id": "c", "text": "10.20.0.64", "ok": false, "fb": "Esa inicia la siguiente subred /26." }
+          ]
+        }
+      }
+    },
+    {
+      "id": "redes-m03-l3",
+      "code": "M03 · C3",
+      "rawTitle": "Rangos utilizables y capacidad de hosts",
+      "plannedMinutes": 28,
+      "summary": "Verifica si un par de hosts pertenece a la misma subred usando su dirección y máscara real.",
+      "situation": "PC-A1 (10.20.0.10/26) y PC-A2 (10.20.0.70/26) están en el mismo switch, pero no se responden ping aunque ambos son /26.",
+      "visual": {
+        "title": "Salto de subred en .64",
+        "nodes": ["10.20.0.10/26 (red .0)", "Frontera .63 | .64", "10.20.0.70/26 (red .64)"],
+        "alt": "10.20.0.10 cae en 10.20.0.0/26 (.0–.63), mientras que 10.20.0.70 cae en 10.20.0.64/26 (.64–.127)."
+      },
+      "demo": {
+        "output": "PC-A1 (10.20.0.10/26) -> ping 10.20.0.70\nFallo (Sin puerta de enlace alcanzable): destinos en subredes /26 distintas.",
+        "lookFor": "No basta que ambos usen /26: deben caer dentro del mismo rango de red."
+      },
+      "guided": [
+        "Antes de probar, clasifica .10, .60, .65 y .90 en bloques /26.",
+        "En el certamen M03, configura PC-A1 y PC-A2 dentro de 10.20.0.0/26.",
+        "Prueba ping PC-A1 → PC-A2 y confirma que responde con TTL=64."
+      ],
+      "challenge": {
+        "prompt": "Un alumno propone usar 10.20.0.10/26 para Lab A y 10.20.0.50/26 para Lab B porque ambos tienen ping interno OK. ¿Cuál es el fallo?",
+        "hint": "Ambos bloques comparten el mismo rango 10.20.0.0–10.20.0.63.",
+        "solution": "Las dos subredes están solapadas: .10 y .50 pertenecen al mismo bloque 10.20.0.0/26. Deben vivir en bloques disjuntos."
+      },
+      "closing": {
+        "summary": "Un ping exitoso dentro de un par no descarta un solapamiento de subredes; siempre revisa fronteras y rangos completos.",
+        "check": {
+          "prompt": "¿Pertenecen 10.20.0.10/26 y 10.20.0.50/26 a subredes distintas?",
+          "options": [
+            { "id": "a", "text": "No: ambas pertenecen a 10.20.0.0/26.", "ok": true, "fb": "Exacto: van de .0 a .63." },
+            { "id": "b", "text": "Sí: cualquier diferencia mayor a 10 crea otra red.", "ok": false, "fb": "La frontera /26 avanza de 64 en 64." },
+            { "id": "c", "text": "Sí: porque terminan en dígitos distintos.", "ok": false, "fb": "Eso solo distingue hosts dentro de la misma subred." }
+          ]
+        }
+      }
+    },
+    {
+      "id": "redes-m03-l4",
+      "code": "M03 · C4",
+      "rawTitle": "Reparto de un bloque en subredes disjuntas",
+      "plannedMinutes": 30,
+      "summary": "Divide 10.20.0.0/24 con VLSM para cubrir distintos requisitos de capacidad sin solapamientos.",
+      "situation": "Laboratorio A exige al menos 50 hosts y Laboratorio B exige al menos 25 hosts dentro de 10.20.0.0/24. Existe más de una partición válida.",
+      "visual": {
+        "title": "Ejemplo de partición VLSM válida",
+        "nodes": ["A: 10.20.0.0/26 (62 útiles)", "B: 10.20.0.64/27 (30 útiles)", "Libre: .96–.255"],
+        "alt": "Asignar primero la subred más grande (/26) y luego la más pequeña (/27) evita fragmentación y solapamientos."
+      },
+      "demo": {
+        "output": "Plan A (VLSM óptimo): Lab A = 10.20.0.0/26 | Lab B = 10.20.0.64/27\nPlan B (alternativo): Lab A = 10.20.0.0/26 | Lab B = 10.20.0.128/26",
+        "lookFor": "Ambos planes cumplen: dentro de 10.20.0.0/24, disjuntos y con capacidad ≥50 y ≥25."
+      },
+      "guided": [
+        "Ordena los requisitos de mayor a menor (50 hosts → /26; 25 hosts → /27).",
+        "Verifica en papel que los rangos no se crucen (.0–.63 y .64–.95).",
+        "Aplica tu plan en el certamen M03 y valida pings internos y restricciones."
+      ],
+      "challenge": {
+        "prompt": "¿Por qué conviene asignar primero el requisito más grande (50 hosts) antes que el pequeño (25 hosts)?",
+        "hint": "Piensa en el alineamiento de direcciones múltiplos de 64.",
+        "solution": "Al asignar /26 desde .0, queda perfectamente alineado en múltiplos de 64 (.0, .64, .128, .192). Empezar por /27 en .0 dejaría .32 libre sin poder ubicar un /26 hasta .64."
+      },
+      "closing": {
+        "summary": "Un buen plan VLSM empieza por la subred mayor, respeta alineación binaria y deja documentadas las subredes libres.",
+        "check": {
+          "prompt": "¿Cuál par divide 10.20.0.0/24 sin solaparse y cubriendo A≥50 y B≥25?",
+          "options": [
+            { "id": "a", "text": "A: 10.20.0.0/26 · B: 10.20.0.32/27", "ok": false, "fb": ".32/27 queda dentro de .0/26 (solapado)." },
+            { "id": "b", "text": "A: 10.20.0.0/26 · B: 10.20.0.64/27", "ok": true, "fb": "Exacto: .0–.63 (62 útiles) y .64–.95 (30 útiles)." },
+            { "id": "c", "text": "A: 10.20.0.0/27 · B: 10.20.0.32/27", "ok": false, "fb": "Un /27 solo da 30 útiles y no alcanza para A (≥50)." }
+          ]
+        }
+      }
+    }
+  ]
+}
