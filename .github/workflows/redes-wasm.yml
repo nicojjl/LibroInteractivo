@@ -23,7 +23,16 @@ jobs:
           targets: wasm32-unknown-unknown
 
       - name: Ejecutar pruebas unitarias Rust
-        run: cargo test --locked
+        run: cargo test
 
       - name: Compilar candidato WASM
         run: cargo build --release --target wasm32-unknown-unknown
+
+      - name: Publicar artefacto WASM y Cargo.lock
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: redes-wasm-artifact
+          path: |
+            rust/redes-wasm/target/wasm32-unknown-unknown/release/redes_wasm.wasm
+            rust/redes-wasm/Cargo.lock
+          retention-days: 14
