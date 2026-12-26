@@ -387,3 +387,163 @@
     display: none;
   }
 }
+
+/* Encargos 07–08: Ancho, zoom al 200%, tipografía legible y barras de desplazamiento consistentes */
+.content-area {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--fg-muted) 45%, transparent) transparent;
+}
+
+.chapter-nav,
+.ui-custom-panel,
+.rlab-log-list,
+.rlab-term {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--fg-muted) 45%, transparent) transparent;
+}
+
+/* Longitud de línea cómoda para prosa sin recortar tablas, código, editores ni lienzos */
+.chapter-article > p,
+.chapter-article > ul,
+.chapter-article > ol,
+.chapter-article .welcome-lead {
+  max-width: 72ch;
+}
+
+.table-wrap,
+.chapter-article pre,
+.redes-svg-wrap,
+.opt-viz-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Indicador de carga único y contenido estable sin saltos bruscos */
+.ui-loading-skeleton {
+  display: block;
+  min-height: 1.5rem;
+  border-radius: 6px;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.86rem;
+  color: var(--fg-muted);
+  background: color-mix(in srgb, var(--border) 42%, transparent);
+}
+
+/* Reorganización limpia de la barra superior y controles bajo zoom 200% o pantalla estrecha */
+.topbar {
+  flex-wrap: wrap;
+  row-gap: 0.35rem;
+}
+
+.topbar-right {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* Respeta animaciones desactivadas por usuario o sistema */
+[data-motion-off] *,
+[data-motion-off] *::before,
+[data-motion-off] *::after {
+  transition-duration: 0.001ms !important;
+  animation-duration: 0.001ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-progress-toggle,
+  .sidebar-progress-chevron,
+  .chapter-nav .nav-row {
+    transition: none;
+  }
+}
+
+/* Encargos 12, 15 y 23: Jerarquía de preguntas, filas clicables completas, foco visible y botones consistentes */
+.quiz-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.52rem 0.68rem;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--code-card-bg);
+  cursor: pointer;
+  line-height: 1.45;
+  box-sizing: border-box;
+  width: 100%;
+  margin-bottom: 0.38rem;
+}
+
+.quiz-option:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.quiz-option:has(input:focus-visible) {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.quiz-option:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.quiz-option input[type="radio"],
+.quiz-option input[type="checkbox"] {
+  margin-top: 0.22rem;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+}
+
+/* Encargo 24: Etiquetas de formularios claras, errores junto al campo y foco consistente */
+.chapter-article input:focus-visible,
+.chapter-article select:focus-visible,
+.chapter-article textarea:focus-visible,
+.chapter-article button:focus-visible,
+.chapter-article a:focus-visible,
+.search-inner input:focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.chapter-article select {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.chapter-article code,
+.chapter-article pre,
+.chapter-article kbd {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Encargos 16–21: Separación visual limpia en código/salida y controles de barra de herramientas */
+.chapter-actions {
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.welcome-course {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.welcome-course:focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Encargos 19 y 27: Respeta ancho en móvil 390 px incluso con texto grande */
+@media (max-width: 480px) {
+  .chapter-article {
+    overflow-wrap: break-word;
+  }
+  .ui-custom-panel {
+    right: 0.5rem;
+    width: calc(100vw - 1rem);
+  }
+  .chapter-actions .complete-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
