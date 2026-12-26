@@ -628,7 +628,7 @@
       "problem": {
         "title": "En una revisión técnica preguntan por concurrencia, seguridad, costo y retorno en 5 minutos",
         "body": "Entrenar respuestas directas, verificables y honestas sobre arquitectura, calidad, revisión de IA y sostenibilidad comercial (preparación directa para el certamen de cierre del módulo, sin proyecto evaluado).",
-        "ticket": "PRJ-1404 · Preguntas del jurado"
+        "ticket": "DEF-1404 · Preguntas de revisión"
       },
       "diagram": {
         "type": "architecture",
@@ -673,7 +673,7 @@
             "title": "Honestidad técnica",
             "layer": "Cierre",
             "detail": "Si algo quedó pendiente, decirlo con claridad y plan de solución.",
-            "failure": "Inventar respuestas ante el jurado."
+            "failure": "Inventar respuestas ante la revisión."
           }
         ]
       },

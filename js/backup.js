@@ -269,6 +269,22 @@
         payload.optimizacion = { completed: optCompleted || [], controls, attempts };
         jsonStr = JSON.stringify(payload, null, 2);
       }
+
+      const webKey = storage.KEYS.TEL335_PROGRESS?.key;
+      const webCompleted = webKey ? storage.get(webKey, null) : null;
+      const webAttempts = storage.KEYS.TEL335_ATTEMPTS?.key ? storage.get(storage.KEYS.TEL335_ATTEMPTS.key, null) : null;
+      const webCertamen = storage.KEYS.TEL335_CERTAMEN?.key ? storage.get(storage.KEYS.TEL335_CERTAMEN.key, null) : null;
+      const webSelfReview = storage.KEYS.TEL335_SELF_REVIEW?.key ? storage.get(storage.KEYS.TEL335_SELF_REVIEW.key, null) : null;
+      if (webCompleted?.length || webAttempts || webCertamen || webSelfReview) {
+        const payload = JSON.parse(jsonStr);
+        payload.aplicacionWeb = {
+          completed: webCompleted || [],
+          attempts: webAttempts,
+          certamenes: webCertamen,
+          selfReview: webSelfReview,
+        };
+        jsonStr = JSON.stringify(payload, null, 2);
+      }
       const dateTag = new Date().toISOString().slice(0, 10);
       downloadBlob(`python-book-respaldo-${dateTag}.json`, jsonStr, "application/json;charset=utf-8");
 
@@ -332,6 +348,49 @@
           return { ok: false, error: "El progreso de Optimización del respaldo es inválido." };
         }
       }
+      const webKey = storage.KEYS.TEL335_PROGRESS?.key;
+      const hasWeb = data?.schema === "pybook_progress_export_v1" &&
+        data.version === 1 && Object.hasOwn(data, "aplicacionWeb");
+      if (hasWeb) {
+        const aw = data.aplicacionWeb;
+        const isPlainObj = (v) => Boolean(v) && typeof v === "object" && !Array.isArray(v);
+        const validWebCertamen = (map) => {
+          if (!isPlainObj(map)) return false;
+          return Object.entries(map).every(([modId, list]) => {
+            if (!/^tel335-m\d{2}-certamen$/.test(modId) || !Array.isArray(list) || list.length > 3) return false;
+            const ids = new Set();
+            let active = 0;
+            return list.every((a) => {
+              if (!isPlainObj(a) || typeof a.id !== "string" || !a.id.trim() || ids.has(a.id)) return false;
+              ids.add(a.id);
+              if (!Number.isSafeInteger(a.inicio) || a.inicio < 0 || !Number.isSafeInteger(a.fin_absoluto) || a.fin_absoluto <= a.inicio) return false;
+              if (!Array.isArray(a.codigos) || !a.codigos.every((c) => typeof c === "string")) return false;
+              if (a.entrega_iniciada !== undefined && typeof a.entrega_iniciada !== "boolean") return false;
+              if (a.revision !== undefined && (!Number.isSafeInteger(a.revision) || a.revision < 1)) return false;
+              if (a.estado === "en_curso") return ++active <= 1 && a.puntajes === null && a.total === null;
+              return a.estado === "entregado" && Array.isArray(a.puntajes) &&
+                a.puntajes.every((n) => typeof n === "number" && Number.isFinite(n) && n >= 0 && n <= 40) &&
+                typeof a.total === "number" && Number.isFinite(a.total) &&
+                Math.abs(a.total - a.puntajes.reduce((s, n) => s + n, 0)) < 1e-6;
+            });
+          });
+        };
+        const validSelfReview = aw.selfReview == null || (
+          isPlainObj(aw.selfReview) &&
+          Object.values(aw.selfReview).every((entry) =>
+            isPlainObj(entry) && Object.values(entry).every((n) => typeof n === "number" && Number.isFinite(n) && n >= 0 && n <= 30)
+          )
+        );
+        const validWeb = isPlainObj(aw) &&
+          Array.isArray(aw.completed) &&
+          aw.completed.every((id) => typeof id === "string" && id.startsWith("tel335-")) &&
+          (aw.attempts == null || isPlainObj(aw.attempts)) &&
+          (aw.certamenes == null || validWebCertamen(aw.certamenes)) &&
+          validSelfReview;
+        if (!webKey || !validWeb) {
+          return { ok: false, error: "El progreso de Aplicación web del respaldo es inválido." };
+        }
+      }
       const res = evalMod.importProgressSnapshot(rawJson, buildStorageAdapterForEval());
       if (res.ok && hasCertamenes && !storage.set(certamenKey, data.certamenes)) {
         return { ok: false, error: "No se pudo guardar el historial de certámenes." };
@@ -344,6 +403,17 @@
         if ((controls != null && !storage.set(storage.KEYS.OPT_CONTROLS.key, controls)) ||
             (attempts != null && !storage.set(storage.KEYS.OPT_CERTAMEN.key, attempts))) {
           return { ok: false, error: "No se pudo guardar el historial de Optimización." };
+        }
+      }
+      if (res.ok && hasWeb) {
+        const aw = data.aplicacionWeb;
+        if (!storage.set(webKey, [...new Set(aw.completed)])) {
+          return { ok: false, error: "No se pudo guardar el progreso de Aplicación web." };
+        }
+        if ((aw.attempts != null && !storage.set(storage.KEYS.TEL335_ATTEMPTS.key, aw.attempts)) ||
+            (aw.certamenes != null && !storage.set(storage.KEYS.TEL335_CERTAMEN.key, aw.certamenes)) ||
+            (aw.selfReview != null && !storage.set(storage.KEYS.TEL335_SELF_REVIEW.key, aw.selfReview))) {
+          return { ok: false, error: "No se pudo guardar el historial de Aplicación web." };
         }
       }
       if (res.ok && englishWrites.size) {

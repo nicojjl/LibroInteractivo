@@ -5633,7 +5633,7 @@
         "A": {
           "label": "Forma A",
           "caseTitle": "Caso · Forma A",
-          "caseBrief": "Para cerrar el curso **Aplicación web** (cierre mediante este certamen de 90 min, sin proyecto evaluado), evalúas un caso de estudio ficticio (reservas.local.example) que debe pasar de encargo abierto a entrega defendible en 8 semanas. El borrador actual tiene: (1) un plan que solo dice «programar en mayo y probar en junio»; (2) una elección de MongoDB sin alternativas evaluadas ni limitaciones; (3) una demo que solo muestra capturas estáticas y evita probar doble reserva; (4) ante una pregunta sobre carga de 50 locales, el presentador improvisó afirmando «escala perfecto» sin haber medido.",
+          "caseBrief": "Para cerrar el curso Aplicación web (cierre mediante este certamen de 90 min, sin proyecto evaluado), evalúas un caso de estudio ficticio (reservas.local.example) que debe pasar de encargo abierto a entrega defendible en 8 semanas. El borrador actual tiene: (1) un plan que solo dice «programar en mayo y probar en junio»; (2) una elección de MongoDB sin alternativas evaluadas ni limitaciones; (3) una demo que solo muestra capturas estáticas y evita probar doble reserva; (4) ante una pregunta sobre carga de 50 locales, el presentador improvisó afirmando «escala perfecto» sin haber medido.",
           "mcQuestions": [
             {
               "id": "m14a-q1",

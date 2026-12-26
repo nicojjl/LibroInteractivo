@@ -5378,6 +5378,16 @@ body[data-course="optimizacion"] math[display="block"] {
   color: var(--err, #9b2226);
 }
 
+[data-theme="coal"] .tel335-quiz-feedback.is-ok,
+[data-theme="ayu"] .tel335-quiz-feedback.is-ok {
+  color: #6ee7b7;
+}
+
+[data-theme="coal"] .tel335-quiz-feedback.is-err,
+[data-theme="ayu"] .tel335-quiz-feedback.is-err {
+  color: #fca5a5;
+}
+
 .tel335-action-row {
   display: flex;
   flex-wrap: wrap;

@@ -8395,7 +8395,7 @@ window.BOOK_MANIFEST = {
     "data/solutions/mportafolio.js": "53a9baf8",
     "data/solutions/mweb.js": "91c1d8ae",
     "js/algo-sorter-logic.js": "6fc51e3c",
-    "js/backup.js": "59db9015",
+    "js/backup.js": "3afefc1b",
     "js/certamen-access.js": "83e34160",
     "js/certamen-grade.js": "909e1aea",
     "js/certamen-route.js": "44f838bc",

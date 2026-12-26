@@ -855,7 +855,24 @@
     function draw() {
       clearExamTimer();
       const { session } = getSession(activeVersion);
-      const attempts = session.attempts();
+      let attempts = session.attempts();
+      // Recuperar automáticamente entregas interrumpidas o vencidas antes de dibujar
+      for (const a of attempts) {
+        if (a.estado === "en_curso" && (a.entrega_iniciada || PyBook.certamenSession.remaining(a, Date.now()) <= 0)) {
+          const aVerLabel = a.revision === 2 ? "B" : "A";
+          const aMcQs = (ev.versions?.[aVerLabel] || ev.versions?.A)?.mcQuestions || [];
+          const frozen = a.entrega_iniciada ? a : session.freeze(a.id, a.codigos || []);
+          const scores = aMcQs.map((q, qIdx) => {
+            const d = parseExamDraft(frozen.codigos?.[qIdx]);
+            return q.options.find((o) => o.id === d.choice)?.ok ? (q.points || 10) : 0;
+          });
+          session.recordGrade(a.id, scores);
+          const doneSet = getCompletedSet();
+          doneSet.add(ev.id);
+          saveCompletedSet(doneSet);
+        }
+      }
+      attempts = session.attempts();
       const activeAttempt = attempts.find((a) => a.estado === "en_curso") || null;
       const shownAttempt = reviewAttemptId
         ? attempts.find((a) => a.id === reviewAttemptId) || activeAttempt
@@ -878,21 +895,34 @@
         (t) => html`<li><strong>${t.apartado}</strong>: ${t.minutos} min · ${t.puntaje} pts</li>`
       );
 
+      const calcTaskSelf = (t, selfMap) => {
+        if (Array.isArray(t.criteria) && t.criteria.length) {
+          const hasGranular = t.criteria.some((c) => Object.hasOwn(selfMap, c.id));
+          if (hasGranular) {
+            return { pts: t.criteria.reduce((cs, c) => cs + Number(selfMap[c.id] ?? 0), 0), legacy: false, graded: true };
+          }
+          if (Object.hasOwn(selfMap, t.id)) {
+            return { pts: Number(selfMap[t.id] ?? 0), legacy: true, graded: true };
+          }
+          return { pts: 0, legacy: false, graded: false };
+        }
+        return Object.hasOwn(selfMap, t.id)
+          ? { pts: Number(selfMap[t.id] ?? 0), legacy: false, graded: true }
+          : { pts: 0, legacy: false, graded: false };
+      };
+
       const attemptBtns = attempts.map((a, i) => {
         const verLabel = a.revision === 2 ? "B" : "A";
         const dateStr = a.inicio ? new Date(a.inicio).toLocaleDateString("es-CL") : "";
         const selfMap = (allReviews && allReviews[a.id]) || {};
         const aVer = ev.versions?.[verLabel] || ev.versions?.A || { devTasks: [] };
-        const aDevPts = (aVer.devTasks || []).reduce((sum, t) => {
-          if (Array.isArray(t.criteria) && t.criteria.length) {
-            return sum + t.criteria.reduce((cs, c) => cs + Number(selfMap[c.id] ?? 0), 0);
-          }
-          return sum + Number(selfMap[t.id] ?? 0);
-        }, 0);
+        const aTasks = (aVer.devTasks || []).map((t) => calcTaskSelf(t, selfMap));
+        const aDevPts = aTasks.reduce((sum, x) => sum + x.pts, 0);
+        const anyPending = aTasks.some((x) => !x.graded);
         const aTotal = Number(a.total ?? 0) + aDevPts;
         const statusLabel = a.estado === "en_curso"
           ? "en curso"
-          : `entregado · ${dateStr ? dateStr + " · " : ""}${a.total ?? 0}/40 auto + ${aDevPts}/60 autoeval = ${aTotal}/100`;
+          : `entregado · ${dateStr ? dateStr + " · " : ""}${a.total ?? 0}/40 auto + ${anyPending ? `${aDevPts}/60 (pendiente)` : `${aDevPts}/60 autoeval`} = ${aTotal}/100`;
         return html`
           <button type="button" class="code-btn" data-t35-attempt="${a.id}" aria-pressed="${String(shownAttempt?.id === a.id)}">
             Intento ${i + 1} (Forma ${verLabel} · ${statusLabel})
@@ -926,15 +956,22 @@
         const draft = readDraft(slotIdx);
         const kwHits = countKeywordHits(draft.text, t.minKeywords);
         const hasCriteria = Array.isArray(t.criteria) && t.criteria.length > 0;
-        const taskSelfPts = hasCriteria
-          ? t.criteria.reduce((cs, c) => cs + Number(selfScores[c.id] ?? 0), 0)
-          : Number(selfScores[t.id] ?? 0);
+        const taskEval = calcTaskSelf(t, selfScores);
+        const taskSelfPts = taskEval.pts;
+        const legacyNote = taskEval.legacy
+          ? html`<p class="tel335-data-note"><strong>Autoevaluación previa (formato 0/15/30):</strong> ${taskSelfPts}/${t.points} pts preservados. Seleccionar un criterio granular la reemplazará.</p>`
+          : "";
+        const pendingNote = !taskEval.graded
+          ? html`<p class="tel335-data-note">○ Pendiente de autoevaluación escrita.</p>`
+          : "";
         const rubricHtml = isReviewed
           ? html`
               <details class="tel335-details" open>
                 <summary>Autoevaluación (no automática) · Pauta de corrección (${taskSelfPts}/${t.points} pts)</summary>
                 <p><strong>Criterio completo:</strong> ${t.rubric}</p>
                 <p><em>${t.partialExample}</em></p>
+                ${legacyNote}
+                ${pendingNote}
                 <p><strong>Pista léxica automática (solo referencia):</strong> ${kwHits.length}/${(t.minKeywords || []).length} conceptos clave mencionados.</p>
                 ${hasCriteria
                   ? html`
@@ -978,14 +1015,15 @@
       });
 
       const autoPts = isReviewed ? Number(shownAttempt.total || 0) : 0;
-      const devPts = isReviewed ? devTs.reduce((sum, t) => {
-        if (Array.isArray(t.criteria) && t.criteria.length) {
-          return sum + t.criteria.reduce((cs, c) => cs + Number(selfScores[c.id] ?? 0), 0);
-        }
-        return sum + Number(selfScores[t.id] ?? 0);
-      }, 0) : 0;
+      const devEvalList = isReviewed ? devTs.map((t) => calcTaskSelf(t, selfScores)) : [];
+      const devPts = devEvalList.reduce((sum, x) => sum + x.pts, 0);
+      const anyDevPending = isReviewed && devEvalList.some((x) => !x.graded);
       const totalPts = autoPts + devPts;
       const passed = totalPts >= 55;
+
+      const returnToDraftBtn = activeAttempt && shownAttempt && shownAttempt.id !== activeAttempt.id
+        ? html`<button type="button" class="code-btn opt-primary-btn" data-t35-attempt="${activeAttempt.id}">Volver al borrador en curso</button>`
+        : "";
 
       const summaryHtml = isReviewed
         ? html`
@@ -993,10 +1031,11 @@
               <div class="callout-title">Resultado del intento · Forma ${effectiveVer}</div>
               <p>
                 <strong>Parte I (auto-corregida):</strong> ${autoPts}/40 pts ·
-                <strong>Parte II (autoevaluación con rúbrica):</strong> ${devPts}/60 pts ·
+                <strong>Parte II (autoevaluación con rúbrica):</strong> ${devPts}/60 pts${anyDevPending ? " (pendiente de completar)" : ""} ·
                 <strong>Total:</strong> ${totalPts}/100 pts →
                 <strong class="${passed ? "tel335-quiz-feedback is-ok" : "tel335-quiz-feedback is-err"}">${passed ? "✓ Alcanza el criterio orientativo (≥ 55)" : "✗ Por debajo del criterio orientativo (< 55)"}</strong>
               </p>
+              ${returnToDraftBtn}
             </section>
           `
         : "";

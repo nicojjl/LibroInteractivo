@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "b4d6665e1c";
+const CACHE_VERSION = "0bac886761";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -58,7 +58,7 @@ const PRECACHE_SHELL = [
   "data/certamenes/mportafolio.js",
   "data/certamenes/mweb.js",
   "data/glossary.json",
-  "data/manifest.js?v=68287ee2",
+  "data/manifest.js?v=b91c7f6b",
   "index.html",
   "js/app/certamen.js?v=6f159c1d",
   "js/app/html.js?v=0f1fdb13",
@@ -78,7 +78,7 @@ const PRECACHE_SHELL = [
   "optimizacion/data/caso-telematico.json",
   "optimizacion/data/encargos.json",
   "optimizacion/semiplano.svg",
-  "styles.css?v=9199cbb5",
+  "styles.css?v=0c313e87",
   "tel335/data/catalog.json"
 ];
 
@@ -630,7 +630,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/solutions/mportafolio.js?v=53a9baf8",
   "data/solutions/mweb.js?v=91c1d8ae",
   "js/algo-sorter-logic.js?v=6fc51e3c",
-  "js/backup.js?v=59db9015",
+  "js/backup.js?v=3afefc1b",
   "js/certamen-access.js?v=83e34160",
   "js/certamen-grade.js?v=909e1aea",
   "js/certamen-route.js?v=44f838bc",
