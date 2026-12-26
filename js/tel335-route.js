@@ -9,6 +9,7 @@
   const moduleCache = new Map();
   let evalsCache = null;
   let activeExamTimerId = null;
+  let activeExamStorageHandler = null;
 
   const EXAM_ATTEMPTS_KEY = "pybook_tel335_certamen_v1";
   const EXAM_REVIEW_KEY = "pybook_tel335_self_review_v1";
@@ -17,6 +18,10 @@
     if (activeExamTimerId) {
       clearInterval(activeExamTimerId);
       activeExamTimerId = null;
+    }
+    if (activeExamStorageHandler) {
+      window.removeEventListener("storage", activeExamStorageHandler);
+      activeExamStorageHandler = null;
     }
   }
 
@@ -38,11 +43,20 @@
     return {
       KEYS: { CERTAMEN_ATTEMPTS: { key: EXAM_ATTEMPTS_KEY } },
       get(key, fallback) {
+        try {
+          if (typeof window !== "undefined" && window.localStorage) {
+            const raw = window.localStorage.getItem(key);
+            if (raw === null) return fallback;
+            const parsed = JSON.parse(raw);
+            return parsed ?? fallback;
+          }
+        } catch {
+          // Si localStorage está bloqueado o corrupto, caer a PyBook.storage
+        }
         return PyBook.storage?.get(key, fallback) ?? fallback;
       },
       set(key, val) {
-        PyBook.storage?.set(key, val);
-        return true;
+        return PyBook.storage ? Boolean(PyBook.storage.set(key, val)) : false;
       },
     };
   }
@@ -1157,12 +1171,28 @@
       });
 
       if (isRunning && shownAttempt) {
-        const currentCodes = shownAttempt.codigos.slice();
         const statusEl = els.article.querySelector("#t35-save-status");
+        let isSubmitting = false;
+
+        const getLatestAttempt = () =>
+          session.attempts().find((a) => a.id === shownAttempt.id) || null;
+
         const persistCode = (slotIdx, patch) => {
-          const prev = parseExamDraft(currentCodes[slotIdx]);
-          currentCodes[slotIdx] = JSON.stringify({ ...prev, ...patch });
-          session.save(shownAttempt.id, currentCodes);
+          const latest = getLatestAttempt();
+          if (
+            !latest ||
+            latest.estado !== "en_curso" ||
+            latest.entrega_iniciada ||
+            PyBook.certamenSession.remaining(latest, Date.now()) <= 0
+          ) {
+            if (statusEl) statusEl.textContent = "Este intento ya no admite cambios (entregado o vencido).";
+            draw();
+            return;
+          }
+          const merged = (latest.codigos || []).slice();
+          const prev = parseExamDraft(merged[slotIdx]);
+          merged[slotIdx] = JSON.stringify({ ...prev, ...patch });
+          session.save(shownAttempt.id, merged);
           if (statusEl) statusEl.textContent = "Guardado ✓";
         };
 
@@ -1174,10 +1204,19 @@
         });
 
         const submitExam = () => {
+          if (isSubmitting) return;
+          isSubmitting = true;
           clearExamTimer();
-          const frozen = session.freeze(shownAttempt.id, currentCodes);
+          const latest = getLatestAttempt();
+          if (!latest || latest.estado === "entregado") {
+            reviewAttemptId = shownAttempt.id;
+            draw();
+            return;
+          }
+          const latestCodes = (latest.codigos || []).slice();
+          const frozen = latest.entrega_iniciada ? latest : session.freeze(shownAttempt.id, latestCodes);
           const scores = mcQs.map((q, qIdx) => {
-            const d = parseExamDraft(frozen.codigos[qIdx]);
+            const d = parseExamDraft(frozen.codigos?.[qIdx]);
             const ok = Boolean(q.options.find((o) => o.id === d.choice)?.ok);
             return ok ? (q.points || 10) : 0;
           });
@@ -1193,10 +1232,45 @@
 
         els.article.querySelector("#t35-submit-exam")?.addEventListener("click", submitExam);
 
+        const syncFromOtherTab = () => {
+          const latest = getLatestAttempt();
+          if (!latest || latest.estado !== "en_curso" || latest.entrega_iniciada) {
+            reviewAttemptId = shownAttempt.id;
+            draw();
+            return;
+          }
+          // Sincronizar campos no enfocados sin robar el cursor de la pestaña activa
+          const focused = document.activeElement;
+          els.article.querySelectorAll("input[data-t35-mc]").forEach((inp) => {
+            const slotIdx = Number(inp.dataset.t35Mc);
+            const d = parseExamDraft(latest.codigos?.[slotIdx]);
+            inp.checked = d.choice === inp.value;
+          });
+          els.article.querySelectorAll("textarea[data-t35-dev]").forEach((ta) => {
+            if (ta === focused) return;
+            const slotIdx = Number(ta.dataset.t35Dev);
+            const d = parseExamDraft(latest.codigos?.[slotIdx]);
+            if (ta.value !== (d.text || "")) ta.value = d.text || "";
+          });
+          if (statusEl) statusEl.textContent = "Sincronizado con otra pestaña ✓";
+        };
+
+        activeExamStorageHandler = (e) => {
+          if (!e.key || e.key === EXAM_ATTEMPTS_KEY || e.key === EXAM_REVIEW_KEY) {
+            syncFromOtherTab();
+          }
+        };
+        window.addEventListener("storage", activeExamStorageHandler);
+
         const timerEl = els.article.querySelector("#t35-exam-timer");
         const warned = new Set();
         activeExamTimerId = setInterval(() => {
-          const rem = PyBook.certamenSession.remaining(shownAttempt, Date.now());
+          const latest = getLatestAttempt();
+          if (!latest || latest.estado !== "en_curso" || latest.entrega_iniciada) {
+            submitExam();
+            return;
+          }
+          const rem = PyBook.certamenSession.remaining(latest, Date.now());
           if (timerEl) timerEl.textContent = formatMMSS(rem);
           for (const mark of [1800, 600, 300, 60]) {
             if (rem <= mark && rem > mark - 2 && !warned.has(mark)) {
@@ -1206,6 +1280,13 @@
           }
           if (rem <= 0) submitExam();
         }, 1000);
+      } else {
+        activeExamStorageHandler = (e) => {
+          if (!e.key || e.key === EXAM_ATTEMPTS_KEY || e.key === EXAM_REVIEW_KEY) {
+            draw();
+          }
+        };
+        window.addEventListener("storage", activeExamStorageHandler);
       }
 
       if (isReviewed && shownAttempt) {

@@ -30,7 +30,7 @@
     "test:contrast": "node tools/test-contrast.mjs",
     "test:stats": "node tools/sync-stats.mjs --check",
     "build:seo": "node tools/build-seo.mjs",
-    "test:aplicacion-web": "node tools/test-tel335.mjs",
+    "test:aplicacion-web": "node tools/test-tel335.mjs && node tools/check-tel335-bias.mjs --check",
     "test:seo": "node tools/test-seo.mjs",
     "test:baseline": "node tools/test-baseline.mjs",
     "test:pomodoro": "node tools/test-pomodoro.mjs",
