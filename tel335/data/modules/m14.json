@@ -112,7 +112,7 @@
             "options": [
               {
                 "id": "a",
-                "text": "Resultado observable, fecha estimada y criterio de prueba.",
+                "text": "Resultado, fecha y criterio de prueba.",
                 "ok": true,
                 "fb": "Permite evaluar avance real sin ambigüedad."
               },
@@ -142,7 +142,7 @@
               },
               {
                 "id": "b",
-                "text": "Para preparar mitigaciones antes de que bloqueen la entrega.",
+                "text": "Preparar mitigaciones antes del bloqueo.",
                 "ok": true,
                 "fb": "Reduce impacto de sorpresas previsibles."
               },
@@ -368,7 +368,7 @@
               },
               {
                 "id": "c",
-                "text": "Impactos positivos, costos asumidos y acciones de mitigación.",
+                "text": "Impactos, costos y mitigaciones.",
                 "ok": true,
                 "fb": "Hace explícitos los compromisos de la elección."
               }
@@ -544,7 +544,7 @@
               },
               {
                 "id": "b",
-                "text": "Guía de operación, variables (sin valores), backups y pendientes.",
+                "text": "Guía operativa, env, backups y pendientes.",
                 "ok": true,
                 "fb": "Facilita mantenimiento seguro y ordenado."
               },

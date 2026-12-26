@@ -112,13 +112,13 @@
             "options": [
               {
                 "id": "a",
-                "text": "Porque bloquearía dibujo y respuesta táctil causando ANR.",
+                "text": "Bloquearía el dibujo táctil causando ANR.",
                 "ok": true,
                 "fb": "Mantener UI fluida exige delegar I/O a segundo plano."
               },
               {
                 "id": "b",
-                "text": "Porque ese hilo no permite serializar cadenas JSON.",
+                "text": "Impide serializar cadenas en JSON.",
                 "ok": false,
                 "fb": "JSON funciona en cualquier hilo; el problema es el bloqueo."
               },
@@ -160,19 +160,19 @@
             "options": [
               {
                 "id": "a",
-                "text": "Que el método de la llamada haya sido únicamente POST.",
+                "text": "Que el método usado haya sido siempre POST.",
                 "ok": false,
                 "fb": "GET también devuelve JSON frecuentemente."
               },
               {
                 "id": "b",
-                "text": "Que la Activity tenga habilitado el modo oscuro.",
+                "text": "Que la pantalla tenga modo oscuro.",
                 "ok": false,
                 "fb": "El tema visual no afecta la respuesta HTTP."
               },
               {
                 "id": "c",
-                "text": "Código de estado HTTP y cabecera Content-Type esperada.",
+                "text": "Estado HTTP y cabecera Content-Type.",
                 "ok": true,
                 "fb": "Previene crashes ante páginas HTML de error 502/503."
               }
@@ -347,19 +347,19 @@
             "options": [
               {
                 "id": "a",
-                "text": "Vaciar el almacenamiento local hasta recuperar señal.",
+                "text": "Vaciar datos hasta recuperar señal.",
                 "ok": false,
                 "fb": "Quita información que seguía siendo consultable."
               },
               {
                 "id": "b",
-                "text": "Mantener los datos guardados con aviso claro de desconexión.",
+                "text": "Mantener datos locales y avisar desconexión.",
                 "ok": true,
                 "fb": "Aporta utilidad sin ocultar la falta de sincronía."
               },
               {
                 "id": "c",
-                "text": "Cerrar la sesión y redirigir a la pantalla de login.",
+                "text": "Cerrar sesión y redirigir a la pantalla de login.",
                 "ok": false,
                 "fb": "Un fallo de red no equivale a un error 401."
               }
@@ -529,13 +529,13 @@
             "options": [
               {
                 "id": "a",
-                "text": "Porque otro cliente podría ocupar el cupo antes de sincronizar.",
+                "text": "Otro cliente puede tomar el cupo antes.",
                 "ok": true,
                 "fb": "Solo el servidor autoriza la confirmación definitiva."
               },
               {
                 "id": "b",
-                "text": "Porque SQLite no admite almacenar cadenas UTF-8.",
+                "text": "SQLite no admite cadenas UTF-8.",
                 "ok": false,
                 "fb": "SQLite almacena texto sin inconvenientes."
               },
@@ -559,7 +559,7 @@
               },
               {
                 "id": "b",
-                "text": "Si la red falla en camino, el cambio se pierde en silencio.",
+                "text": "Si falla la red, se pierde en silencio.",
                 "ok": true,
                 "fb": "Mantén el ítem pendiente hasta confirmación real."
               },
@@ -735,7 +735,7 @@
             "options": [
               {
                 "id": "a",
-                "text": "Que el resultado es desconocido hasta verificar o reintentar.",
+                "text": "El resultado es desconocido hasta verificar.",
                 "ok": true,
                 "fb": "Un timeout no descarta que el servidor haya persistido."
               },

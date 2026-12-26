@@ -39,19 +39,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Tres canales escriben sin un estado único ni bloqueo de horario.",
+                  "text": "Tres canales escriben sin un estado único ni bloqueo.",
                   "ok": true,
                   "fb": "Explica directamente los choques y la demora de confirmación."
                 },
                 {
                   "id": "b",
-                  "text": "La ausencia de programa de puntos explica las siete colisiones.",
+                  "text": "La falta de programa de puntos explica las colisiones.",
                   "ok": false,
                   "fb": "La fidelización no impide que dos canales reserven la misma hora."
                 },
                 {
                   "id": "c",
-                  "text": "Faltan campañas en redes sociales para llenar los sábados.",
+                  "text": "Faltan campañas en redes para llenar los sábados.",
                   "ok": false,
                   "fb": "El problema observado es exceso de descoordinación, no falta de tráfico."
                 }
@@ -114,19 +114,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Calendario único de reservas, validación de choques y cancelación.",
+                  "text": "Calendario único con control de choques y cancelación.",
                   "ok": true,
                   "fb": "Entrega valor extremo-a-extremo atacando la causa raíz."
                 },
                 {
                   "id": "b",
-                  "text": "Tienda, fidelización y chat maquetados sin persistencia real.",
+                  "text": "Tienda, puntos y chat maquetados sin base real.",
                   "ok": false,
                   "fb": "Un cascarón visual no resuelve los choques de horario."
                 },
                 {
                   "id": "c",
-                  "text": "Aplicación completa omitiendo pruebas de conflicto y permisos.",
+                  "text": "App completa omitiendo pruebas de conflicto y permisos.",
                   "ok": false,
                   "fb": "Omitir invariantes críticas deja fallando el objetivo central."
                 }
@@ -240,19 +240,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Los clientes prefieren comprar repuestos fuera de la tienda.",
+                  "text": "Los clientes prefieren comprar repuestos fuera.",
                   "ok": false,
                   "fb": "El caso no presenta evidencia de demanda de marketplace."
                 },
                 {
                   "id": "b",
-                  "text": "Carecen de un registro centralizado que confirme disponibilidad.",
+                  "text": "Falta un registro único que confirme disponibilidad.",
                   "ok": true,
                   "fb": "Explica los 9 turnos extraviados y las confirmaciones tardías."
                 },
                 {
                   "id": "c",
-                  "text": "El taller necesita rediseñar su logotipo y colores de marca.",
+                  "text": "El taller necesita rediseñar su logotipo y sus colores.",
                   "ok": false,
                   "fb": "Un cambio estético no ordena los canales de agenda."
                 }
@@ -265,19 +265,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "La agenda tiene un aspecto profesional en todos los celulares.",
+                  "text": "La agenda luce profesional en todos los celulares.",
                   "ok": false,
                   "fb": "Es subjetivo y no se puede probar de forma reproducible."
                 },
                 {
                   "id": "b",
-                  "text": "Los mecánicos aprenden a usar el sistema en poco tiempo.",
+                  "text": "Los mecánicos aprenden a usar el sistema pronto.",
                   "ok": false,
                   "fb": "Carece de métrica de tiempo, tarea o umbral."
                 },
                 {
                   "id": "c",
-                  "text": "Dado un cupo libre en 390 px, se reserva en ≤3 pasos sin scroll horizontal.",
+                  "text": "En 390 px, se reserva en ≤3 pasos sin scroll.",
                   "ok": true,
                   "fb": "Combina viewport, flujo concreto y condición verificable."
                 }
@@ -290,19 +290,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Una petición HTTP directa puede enviar un descuento alterado.",
+                  "text": "Una petición HTTP directa puede alterar el monto.",
                   "ok": true,
                   "fb": "El cliente está fuera de la frontera de confianza del servidor."
                 },
                 {
                   "id": "b",
-                  "text": "JavaScript no soporta operaciones de resta ni porcentaje.",
+                  "text": "JavaScript no admite restas ni porcentajes.",
                   "ok": false,
                   "fb": "Sí las soporta; el fallo es de autoridad e integridad."
                 },
                 {
                   "id": "c",
-                  "text": "Las hojas CSS interfieren con los valores de formularios.",
+                  "text": "Las hojas CSS alteran los valores enviados por el form.",
                   "ok": false,
                   "fb": "CSS no altera los cálculos de negocio enviados en JSON."
                 }
@@ -545,19 +545,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "SameSite=Strict únicamente.",
+                  "text": "SameSite=Strict sin HttpOnly.",
                   "ok": false,
                   "fb": "SameSite mitiga envíos cross-site (CSRF), no lectura por JS."
                 },
                 {
                   "id": "b",
-                  "text": "Secure con Max-Age=3600.",
+                  "text": "Secure con Max-Age=3600 solo.",
                   "ok": false,
                   "fb": "Secure restringe a HTTPS, pero JS aún puede leerla."
                 },
                 {
                   "id": "c",
-                  "text": "HttpOnly (combinado además con Secure y SameSite).",
+                  "text": "HttpOnly junto con Secure.",
                   "ok": true,
                   "fb": "Impide acceso directo desde scripts ante un posible XSS."
                 }
@@ -746,19 +746,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Queda registrada en logs, historial y cabecera Referer.",
+                  "text": "Se filtra en logs, historial y cabecera Referer.",
                   "ok": true,
                   "fb": "Expone la sesión incluso cuando TLS cifra el transporte."
                 },
                 {
                   "id": "b",
-                  "text": "Impide al servidor responder con código 200 OK.",
+                  "text": "Impide que el servidor responda con 200 OK.",
                   "ok": false,
                   "fb": "El servidor responde normal; el problema es filtración."
                 },
                 {
                   "id": "c",
-                  "text": "Anula el funcionamiento de caché DNS en el router.",
+                  "text": "Anula la caché DNS almacenada dentro del enrutador.",
                   "ok": false,
                   "fb": "No afecta DNS."
                 }
@@ -901,19 +901,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Aplicar overflow: hidden al elemento body global.",
+                  "text": "Aplicar overflow: hidden a todo el body.",
                   "ok": false,
                   "fb": "Oculta controles importantes en lugar de adaptarlos."
                 },
                 {
                   "id": "b",
-                  "text": "Cambiar width: 920px por width: 100% y max-width fluido.",
+                  "text": "Usar width: 100% con max-width fluido.",
                   "ok": true,
                   "fb": "Permite que el contenedor se ajuste al ancho disponible."
                 },
                 {
                   "id": "c",
-                  "text": "Eliminar la metaetiqueta viewport de la cabecera HTML.",
+                  "text": "Eliminar la metaetiqueta viewport del encabezado.",
                   "ok": false,
                   "fb": "Reduce todo el texto haciendo la página ilegible."
                 }
@@ -951,13 +951,13 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Quita accesibilidad a personas con daltonismo o lectores.",
+                  "text": "Excluye a personas con daltonismo o lector.",
                   "ok": true,
                   "fb": "Falta texto o símbolo que comunique el estado."
                 },
                 {
                   "id": "b",
-                  "text": "Aumenta significativamente el tiempo de resolución DNS.",
+                  "text": "Eleva el tiempo necesario de consulta DNS.",
                   "ok": false,
                   "fb": "Es un problema de percepción visual, no de red."
                 },
@@ -1102,19 +1102,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Impide aplicar estilos de borde mediante Flexbox.",
+                  "text": "Impide aplicar estilos de borde con Flexbox.",
                   "ok": false,
                   "fb": "Flexbox opera igual; el problema es salto visual."
                 },
                 {
                   "id": "b",
-                  "text": "Desactiva las cookies de sesión del usuario.",
+                  "text": "Desactiva las cookies de sesión del navegador.",
                   "ok": false,
                   "fb": "No guarda relación con sesiones."
                 },
                 {
                   "id": "c",
-                  "text": "Provoca saltos de contenido (CLS) al terminar de cargar.",
+                  "text": "Causa saltos visibles de layout (CLS) al cargar.",
                   "ok": true,
                   "fb": "El navegador no reserva espacio previo antes de descargarla."
                 }
@@ -1127,19 +1127,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Aumentarla al menos a 44×44 px para uso cómodo en móvil.",
+                  "text": "Aumentarla al menos a 44×44 px.",
                   "ok": true,
                   "fb": "Reduce errores de toque según pautas WCAG/móviles."
                 },
                 {
                   "id": "b",
-                  "text": "Ocultar el botón cuando la pantalla es menor a 480 px.",
+                  "text": "Ocultarla si la pantalla mide menos de 480 px.",
                   "ok": false,
                   "fb": "Impide completar la tarea principal en celulares."
                 },
                 {
                   "id": "c",
-                  "text": "Cambiar el texto a mayúsculas con tamaño de 9 px.",
+                  "text": "Poner el texto en mayúsculas de 9 px.",
                   "ok": false,
                   "fb": "Reduce legibilidad y no amplía el área táctil."
                 }
@@ -1152,19 +1152,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "@media (color-gamut: p3).",
+                  "text": "@media (color-gamut: p3) en CSS.",
                   "ok": false,
                   "fb": "Detecta rango cromático, no preferencia de movimiento."
                 },
                 {
                   "id": "b",
-                  "text": "@media (prefers-reduced-motion: reduce).",
+                  "text": "prefers-reduced-motion: reduce.",
                   "ok": true,
                   "fb": "Permite atenuar o anular transiciones no esenciales."
                 },
                 {
                   "id": "c",
-                  "text": "@media (min-width: 1024px).",
+                  "text": "@media (min-width: 1024px) en CSS.",
                   "ok": false,
                   "fb": "Solo consulta el ancho de pantalla."
                 }
@@ -1332,19 +1332,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "splice() muta la lista original en vez de derivar una copia.",
+                  "text": "Muta el arreglo original en vez de copiarlo.",
                   "ok": true,
                   "fb": "Usa filter() para conservar intacta la fuente maestra."
                 },
                 {
                   "id": "b",
-                  "text": "splice() convierte cadenas de texto en valores nulos.",
+                  "text": "Convierte cadenas de texto en nulos.",
                   "ok": false,
                   "fb": "No altera tipos; extrae elementos del arreglo."
                 },
                 {
                   "id": "c",
-                  "text": "splice() bloquea el evento input del buscador.",
+                  "text": "Bloquea el evento input del buscador de la pantalla.",
                   "ok": false,
                   "fb": "El evento sigue ejecutándose sobre un arreglo truncado."
                 }
@@ -1382,19 +1382,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Porque await ignora respuestas JSON menores a 1 KB.",
+                  "text": "await ignora respuestas JSON bajo 1 KB.",
                   "ok": false,
                   "fb": "await espera cualquier tamaño de respuesta."
                 },
                 {
                   "id": "b",
-                  "text": "Porque AbortController solo funciona en peticiones POST.",
+                  "text": "AbortController solo opera en peticiones POST.",
                   "ok": false,
                   "fb": "AbortController funciona con cualquier método fetch."
                 },
                 {
                   "id": "c",
-                  "text": "Porque HTTP 500 no rechaza la promesa y faltó validar res.ok.",
+                  "text": "HTTP 500 no rechaza la promesa de fetch.",
                   "ok": true,
                   "fb": "Sin res.ok ni finally la excepción rompe el flujo visual."
                 }
@@ -1407,19 +1407,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "El peso, build y mantenimiento superan el beneficio real.",
+                  "text": "Peso y compilación superan el beneficio.",
                   "ok": true,
                   "fb": "La complejidad accidental no se justifica en 2 vistas."
                 },
                 {
                   "id": "b",
-                  "text": "Los módulos ES no soportan addEventListener.",
+                  "text": "Los módulos ES carecen de addEventListener.",
                   "ok": false,
                   "fb": "Sí lo soportan de forma nativa."
                 },
                 {
                   "id": "c",
-                  "text": "Un framework prohíbe usar fetch() con async/await.",
+                  "text": "Un framework impide usar async/await.",
                   "ok": false,
                   "fb": "Todos los frameworks usan APIs estándar web."
                 }
@@ -1533,19 +1533,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Llamar a list.sort(cmp) dentro de un bloque try/catch.",
+                  "text": "Llamar list.sort(cmp) dentro de try/catch.",
                   "ok": false,
                   "fb": "El try/catch no evita la mutación en sitio."
                 },
                 {
                   "id": "b",
-                  "text": "Usar [...list].sort(cmp) para ordenar una copia superficial.",
+                  "text": "Ordenar una copia con [...list].sort(cmp).",
                   "ok": true,
                   "fb": "Mantiene intacta la fuente original en memoria."
                 },
                 {
                   "id": "c",
-                  "text": "Ejecutar list.reverse() después de cada búsqueda.",
+                  "text": "Usar list.reverse() después de cada búsqueda.",
                   "ok": false,
                   "fb": "reverse() también muta y no restaura el orden inicial."
                 }
@@ -1558,19 +1558,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Conversión de fechas UTC a formato numérico inválido.",
+                  "text": "Convierte fechas UTC en enteros inválidos.",
                   "ok": false,
                   "fb": "No altera formato de fechas."
                 },
                 {
                   "id": "b",
-                  "text": "Rechazo automático del certificado TLS del servidor.",
+                  "text": "Provoca el rechazo del certificado TLS.",
                   "ok": false,
                   "fb": "Es un riesgo de DOM en cliente, no de TLS."
                 },
                 {
                   "id": "c",
-                  "text": "Ejecución de scripts maliciosos (XSS) desde comentarios.",
+                  "text": "Permite ejecutar scripts maliciosos (XSS).",
                   "ok": true,
                   "fb": "Cualquier etiqueta/evento inyectado se ejecuta en navegador."
                 }
@@ -1583,19 +1583,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Deshabilitar el botón al iniciar y restaurarlo en finally.",
+                  "text": "Bloquear el botón y restaurar en finally.",
                   "ok": true,
                   "fb": "Complementa (sin reemplazar) la idempotencia del servidor."
                 },
                 {
                   "id": "b",
-                  "text": "Quitar la promesa await para ejecutar más rápido.",
+                  "text": "Quitar await para enviar más rápido.",
                   "ok": false,
                   "fb": "Sin control de estado empeora las carreras."
                 },
                 {
                   "id": "c",
-                  "text": "Usar un catch vacío que ignore el segundo error.",
+                  "text": "Usar catch vacío que oculte errores de red.",
                   "ok": false,
                   "fb": "Oculta la duplicación en lugar de prevenirla."
                 }
@@ -1763,19 +1763,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Resolución DNS envenenada en cliente móvil.",
+                  "text": "Resolución DNS envenenada en el móvil.",
                   "ok": false,
                   "fb": "Ocurre dentro del controlador HTTP al persistir."
                 },
                 {
                   "id": "b",
-                  "text": "Expiración prematura de cookie SameSite.",
+                  "text": "Expiración temprana de cookie SameSite.",
                   "ok": false,
                   "fb": "No guarda relación con cookies."
                 },
                 {
                   "id": "c",
-                  "text": "Mass assignment por persistir campos sin lista blanca.",
+                  "text": "Mass assignment sin lista blanca de campos.",
                   "ok": true,
                   "fb": "El cliente controla atributos que solo debe fijar el servidor."
                 }
@@ -1813,19 +1813,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Borra índices compuestos de MongoDB automáticamente.",
+                  "text": "Borra índices compuestos de MongoDB.",
                   "ok": false,
                   "fb": "Solo afecta ejecución del proceso Node.js."
                 },
                 {
                   "id": "b",
-                  "text": "Bloquea el event loop e incrementa latencia de todas las rutas.",
+                  "text": "Bloquea el event loop para las demás rutas.",
                   "ok": true,
                   "fb": "Node.js comparte el hilo de eventos para peticiones I/O."
                 },
                 {
                   "id": "c",
-                  "text": "Cambia el formato JSON por texto plano.",
+                  "text": "Cambia la respuesta JSON por texto plano en la API.",
                   "ok": false,
                   "fb": "No modifica serialización."
                 }
@@ -1838,19 +1838,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "El stack trace completo con rutas de archivos del servidor.",
+                  "text": "El stack trace con rutas internas del servidor.",
                   "ok": false,
                   "fb": "Expone detalles internos útiles para un atacante."
                 },
                 {
                   "id": "b",
-                  "text": "HTTP 200 OK indicando que reintente más tarde.",
+                  "text": "HTTP 200 OK pidiendo reintentar luego.",
                   "ok": false,
                   "fb": "Oculta la caída a clientes y monitoreo."
                 },
                 {
                   "id": "c",
-                  "text": "Mensaje genérico con requestId; detalle solo en log privado.",
+                  "text": "Mensaje genérico con un requestId único.",
                   "ok": true,
                   "fb": "Facilita soporte sin filtrar arquitectura interna."
                 }
@@ -2014,19 +2014,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Bloqueo por límite de consultas DNS.",
+                  "text": "Bloqueo por límite de consultas DNS públicas.",
                   "ok": false,
                   "fb": "El cambio ocurrió en el esquema JSON."
                 },
                 {
                   "id": "b",
-                  "text": "Falta de CSS responsivo en Android.",
+                  "text": "Falta de reglas CSS responsivas en Android.",
                   "ok": false,
                   "fb": "No guarda relación."
                 },
                 {
                   "id": "c",
-                  "text": "Romper compatibilidad hacia atrás del contrato JSON.",
+                  "text": "Romper compatibilidad del contrato JSON.",
                   "ok": true,
                   "fb": "Los clientes instalados siguen buscando la clave anterior."
                 }
@@ -2039,19 +2039,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Permite que web y Android manejen errores de forma consistente.",
+                  "text": "Unifica el manejo de errores en clientes.",
                   "ok": true,
                   "fb": "Simplifica UX y pruebas de contrato."
                 },
                 {
                   "id": "b",
-                  "text": "Evita cifrar la conexión con HTTPS.",
+                  "text": "Evita cifrar el tráfico usando HTTPS.",
                   "ok": false,
                   "fb": "TLS sigue siendo necesario."
                 },
                 {
                   "id": "c",
-                  "text": "Impide registrar errores en logs internos.",
+                  "text": "Impide guardar errores en los logs privados.",
                   "ok": false,
                   "fb": "Los logs privados se mantienen."
                 }
@@ -2194,19 +2194,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Ejecutar dos veces findOne() antes de insertOne().",
+                  "text": "Ejecutar dos findOne() previos a insertOne().",
                   "ok": false,
                   "fb": "Sigue existiendo ventana de carrera bajo concurrencia."
                 },
                 {
                   "id": "b",
-                  "text": "Agregar un índice compuesto único parcial para CONFIRMED.",
+                  "text": "Usar índice compuesto único parcial en CONFIRMED.",
                   "ok": true,
                   "fb": "Cierra la ventana de carrera directamente en la base."
                 },
                 {
                   "id": "c",
-                  "text": "Guardar las reservas dentro de un arreglo en el User.",
+                  "text": "Guardar las reservas dentro del documento User.",
                   "ok": false,
                   "fb": "Crece sin límite y no resuelve unicidad de sala."
                 }
@@ -2250,13 +2250,13 @@
                 },
                 {
                   "id": "b",
-                  "text": "MongoDB sobreescribe los documentos antiguos al crear índices.",
+                  "text": "MongoDB borra datos al crear índices.",
                   "ok": false,
                   "fb": "Los índices no alteran valores de campos."
                 },
                 {
                   "id": "c",
-                  "text": "Faltaba usar strings en vez de números para precios.",
+                  "text": "Faltaba guardar precios como texto en lugar de entero.",
                   "ok": false,
                   "fb": "El problema es la ausencia de snapshot histórico."
                 }
@@ -2269,19 +2269,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Obliga a cambiar las consultas a SQL relacional.",
+                  "text": "Obliga a migrar consultas a SQL.",
                   "ok": false,
                   "fb": "No afecta el lenguaje de consulta."
                 },
                 {
                   "id": "b",
-                  "text": "Se pierden base y respaldo juntos si falla ese disco.",
+                  "text": "Se pierden base y copia juntas.",
                   "ok": true,
                   "fb": "Elimina la recuperación ante desastres de hardware."
                 },
                 {
                   "id": "c",
-                  "text": "Deshabilita la creación de índices compuestos.",
+                  "text": "Impide crear índices compuestos.",
                   "ok": false,
                   "fb": "No interviene en índices."
                 }
@@ -2395,19 +2395,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "El uso de CSS Grid en la interfaz web pública.",
+                  "text": "Uso intensivo de CSS Grid en la interfaz web.",
                   "ok": false,
                   "fb": "El motor de base no depende de CSS."
                 },
                 {
                   "id": "b",
-                  "text": "La ausencia total de usuarios concurrentes.",
+                  "text": "Ausencia total de usuarios concurrentes hoy.",
                   "ok": false,
                   "fb": "Ambos motores manejan concurrencia."
                 },
                 {
                   "id": "c",
-                  "text": "Cruce estricto entre facturas, pagos y reportes contables.",
+                  "text": "Cruce estricto entre facturas y pagos.",
                   "ok": true,
                   "fb": "Joins e integridad referencial nativa encajan mejor en SQL."
                 }
@@ -2445,19 +2445,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Se borra solo apenas termina la primera corrida.",
+                  "text": "Se borra solo tras la primera ejecución.",
                   "ok": false,
                   "fb": "No es el significado de idempotencia."
                 },
                 {
                   "id": "b",
-                  "text": "Ejecutarlo dos veces deja los mismos datos sin duplicar.",
+                  "text": "Reejecutarlo deja los mismos registros.",
                   "ok": true,
                   "fb": "Permite reintentar con seguridad tras un corte."
                 },
                 {
                   "id": "c",
-                  "text": "Solo funciona en tablas vacías sin documentos.",
+                  "text": "Solo funciona en colecciones vacías.",
                   "ok": false,
                   "fb": "Justo se ejecuta sobre datos existentes."
                 }
@@ -2470,19 +2470,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Indica compresión máxima sin pérdida de información.",
+                  "text": "Indica compresión sin pérdida de datos.",
                   "ok": false,
                   "fb": "Un archivo vacío no contiene ningún dato."
                 },
                 {
                   "id": "b",
-                  "text": "Solo afecta el entorno de desarrollo local.",
+                  "text": "Afecta solo al entorno local de pruebas.",
                   "ok": false,
                   "fb": "Pone en riesgo los datos de producción."
                 },
                 {
                   "id": "c",
-                  "text": "Deja al sistema sin recuperación real ante incidentes.",
+                  "text": "Deja sin recuperación ante incidentes.",
                   "ok": true,
                   "fb": "Solo probar restauración confirma que sirve."
                 }
@@ -2656,7 +2656,7 @@
                 },
                 {
                   "id": "b",
-                  "text": "dp para dimensiones y sp para tamaños de texto.",
+                  "text": "dp en dimensiones; sp en texto.",
                   "ok": true,
                   "fb": "sp también respeta la escala de fuente del usuario."
                 },
@@ -2687,7 +2687,7 @@
                 },
                 {
                   "id": "c",
-                  "text": "Android destruye y recrea la Activity invocando onCreate().",
+                  "text": "Android recrea la Activity y llama onCreate().",
                   "ok": true,
                   "fb": "No deben dispararse POST mutativos en onCreate()."
                 }
@@ -2700,19 +2700,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Continuar funcionando con alternativa manual sin crash.",
+                  "text": "Seguir con opción manual sin cerrar la app.",
                   "ok": true,
                   "fb": "Degrada con elegancia respetando privacidad."
                 },
                 {
                   "id": "b",
-                  "text": "Lanzar excepción fatal para forzar la aceptación.",
+                  "text": "Lanzar excepción fatal si se rechaza.",
                   "ok": false,
                   "fb": "Rompe la experiencia de usuario."
                 },
                 {
                   "id": "c",
-                  "text": "Pedirlo en bucle modal cada vez que toca la pantalla.",
+                  "text": "Pedirlo en bucle modal cada vez que toca pantalla.",
                   "ok": false,
                   "fb": "Viola guías de plataforma Android."
                 }
@@ -2901,19 +2901,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Aumentar el tamaño de fuente en strings.xml.",
+                  "text": "Agrandar la fuente en strings.xml.",
                   "ok": false,
                   "fb": "No afecta el parseo JSON."
                 },
                 {
                   "id": "b",
-                  "text": "Validar presencia/nulo en el mapper (ej. optString con default).",
+                  "text": "Validar nulos en el mapper.",
                   "ok": true,
                   "fb": "Protege el dominio antes de que el null alcance la UI."
                 },
                 {
                   "id": "c",
-                  "text": "Desactivar el modo vertical en AndroidManifest.xml.",
+                  "text": "Desactivar modo vertical en XML.",
                   "ok": false,
                   "fb": "No corrige referencias nulas."
                 }
@@ -3106,19 +3106,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Bloqueo del certificado TLS del dispositivo.",
+                  "text": "Bloqueo del certificado TLS del móvil.",
                   "ok": false,
                   "fb": "No guarda relación con TLS."
                 },
                 {
                   "id": "b",
-                  "text": "Pérdida silenciosa de la acción si falla la red en camino.",
+                  "text": "Pérdida silenciosa si falla la conexión.",
                   "ok": true,
                   "fb": "Elimina o marca SYNCED únicamente tras confirmación."
                 },
                 {
                   "id": "c",
-                  "text": "Aumento automático del límite de datos móviles.",
+                  "text": "Aumento automático del gasto de datos móviles.",
                   "ok": false,
                   "fb": "No altera consumo de red."
                 }
@@ -3131,19 +3131,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Pantalla blanca para evitar texto innecesario.",
+                  "text": "Pantalla blanca sin explicación al usuario.",
                   "ok": false,
                   "fb": "Confunde vacío con error o app rota."
                 },
                 {
                   "id": "b",
-                  "text": "El indicador circular de carga de forma permanente.",
+                  "text": "Indicador de carga girando sin fin.",
                   "ok": false,
                   "fb": "La solicitud ya finalizó correctamente."
                 },
                 {
                   "id": "c",
-                  "text": "Un estado vacío guiado con acción para crear la primera.",
+                  "text": "Estado vacío guiado con acción clara.",
                   "ok": true,
                   "fb": "Distingue claramente ausencia de datos de fallo."
                 }
@@ -3257,7 +3257,7 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Almacenar los borradores únicamente en memoria RAM.",
+                  "text": "Guardar borradores solo en RAM.",
                   "ok": true,
                   "fb": "Se requiere persistencia local (Room/SQLite) para sobrevivir."
                 },
@@ -3269,7 +3269,7 @@
                 },
                 {
                   "id": "c",
-                  "text": "Tener configurados timeouts de 15 segundos.",
+                  "text": "Tener configurados timeouts de quince segundos.",
                   "ok": false,
                   "fb": "Los timeouts no borran memoria local."
                 }
@@ -3282,19 +3282,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "El usuario no puede leer texto de color verde.",
+                  "text": "El usuario no distingue texto verde.",
                   "ok": false,
                   "fb": "El problema es veracidad de estado, no color."
                 },
                 {
                   "id": "b",
-                  "text": "Aún no existe confirmación 2xx ni validación de conflictos.",
+                  "text": "Falta confirmación 2xx del servidor.",
                   "ok": true,
                   "fb": "Debe decir 'Pendiente de envío' hasta recibir respuesta."
                 },
                 {
                   "id": "c",
-                  "text": "Las órdenes locales siempre son inválidas en SQLite.",
+                  "text": "Las órdenes locales no sirven en SQLite.",
                   "ok": false,
                   "fb": "Pueden ser borradores válidos pendientes de sincronía."
                 }
@@ -3307,7 +3307,7 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Omitir el uso de hilos de fondo en Android.",
+                  "text": "Evitar hilos de fondo dentro de Android.",
                   "ok": false,
                   "fb": "Empeora con ANR y no evita el crash de parseo."
                 },
@@ -3319,7 +3319,7 @@
                 },
                 {
                   "id": "c",
-                  "text": "Comprobar status HTTP 2xx y cabecera Content-Type JSON.",
+                  "text": "Validar código 2xx y Content-Type.",
                   "ok": true,
                   "fb": "Evita parsear páginas de error HTML como JSON."
                 }
@@ -3537,19 +3537,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Falta de tamaño pequeño y de Definition of Done estricta.",
+                  "text": "Historias grandes sin DoD clara.",
                   "ok": true,
                   "fb": "Sin DoD y tareas pequeñas se acumula trabajo sin terminar."
                 },
                 {
                   "id": "b",
-                  "text": "Exceso de pruebas unitarias automatizadas en CI.",
+                  "text": "Demasiadas pruebas unitarias en CI.",
                   "ok": false,
                   "fb": "Al contrario, faltan criterios de cierre verificables."
                 },
                 {
                   "id": "c",
-                  "text": "Uso correcto de ramas cortas por funcionalidad.",
+                  "text": "Uso de ramas cortas por cada tarea.",
                   "ok": false,
                   "fb": "Las ramas cortas ayudan a cerrar antes."
                 }
@@ -3562,19 +3562,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "El nombre del archivo terminaba en .js en lugar de .ts.",
+                  "text": "El archivo era .js en lugar de .ts.",
                   "ok": false,
                   "fb": "No explica la ausencia de control de acceso."
                 },
                 {
                   "id": "b",
-                  "text": "El prompt omitió restricciones de seguridad y pruebas exigidas.",
+                  "text": "Omitió seguridad y pruebas exigidas.",
                   "ok": true,
                   "fb": "Sin criterios verificables ni revisión del diff pasan omisiones."
                 },
                 {
                   "id": "c",
-                  "text": "No haber copiado un archivo completo en el chat.",
+                  "text": "Faltó copiar el archivo entero en el chat.",
                   "ok": false,
                   "fb": "Faltó especificación y verificación ejecutable."
                 }
@@ -3713,19 +3713,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Usar Intl.DateTimeFormat nativo de JavaScript (0 KB).",
+                  "text": "Intl.DateTimeFormat nativo (0 KB).",
                   "ok": true,
                   "fb": "Evita peso y mantenimiento de dependencias innecesarias."
                 },
                 {
                   "id": "b",
-                  "text": "Copiar la librería entera dentro de index.html.",
+                  "text": "Copiar la librería entera en index.html.",
                   "ok": false,
                   "fb": "Empeora la carga inicial y dificulta actualizaciones."
                 },
                 {
                   "id": "c",
-                  "text": "Devolver siempre fechas vacías desde la API.",
+                  "text": "Devolver fechas vacías desde la API.",
                   "ok": false,
                   "fb": "Rompe la funcionalidad requerida."
                 }
@@ -3763,19 +3763,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Porque Scrum exige estimar en semanas exactas.",
+                  "text": "Scrum obliga a estimar en semanas fijas.",
                   "ok": false,
                   "fb": "Scrum permite estimación relativa incluyendo todo el esfuerzo."
                 },
                 {
                   "id": "b",
-                  "text": "Porque Git tarda varios días en guardar un commit.",
+                  "text": "Git demora días en guardar un commit.",
                   "ok": false,
                   "fb": "No es el motivo real."
                 },
                 {
                   "id": "c",
-                  "text": "Omiten pruebas, revisión, integración y corrección de bordes.",
+                  "text": "Omiten pruebas, revisión y casos borde.",
                   "ok": true,
                   "fb": "Ese trabajo suele igualar o superar la escritura inicial."
                 }
@@ -3943,19 +3943,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Ejecutarla solamente los días 10 de cada mes.",
+                  "text": "Ejecutarla solo los días 10 del mes.",
                   "ok": false,
                   "fb": "Esconde el fallo temporal sin resolverlo."
                 },
                 {
                   "id": "b",
-                  "text": "Inyectar una fecha/reloj fijo para hacerla determinista.",
+                  "text": "Inyectar un reloj fijo determinista.",
                   "ok": true,
                   "fb": "Aísla la lógica respecto a la fecha real del sistema."
                 },
                 {
                   "id": "c",
-                  "text": "Reemplazar la aserción estricta por assert(true).",
+                  "text": "Cambiar la aserción por assert(true).",
                   "ok": false,
                   "fb": "Anula por completo la utilidad de la prueba."
                 }
@@ -3993,19 +3993,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Anotarlo como pendiente junto con la causa exacta.",
+                  "text": "Registrarlo pendiente con su causa.",
                   "ok": true,
                   "fb": "Permite decidir y completar verificación con honestidad."
                 },
                 {
                   "id": "b",
-                  "text": "Contarlo como aprobado para no atrasar el cierre.",
+                  "text": "Darle aprobado para cerrar rápido.",
                   "ok": false,
                   "fb": "Falsea la evidencia de calidad."
                 },
                 {
                   "id": "c",
-                  "text": "Borrar el archivo de prueba del repositorio.",
+                  "text": "Borrar el archivo de prueba del repo.",
                   "ok": false,
                   "fb": "Oculta riesgo técnico real."
                 }
@@ -4119,19 +4119,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Corrige automáticamente los números con coma decimal.",
+                  "text": "Corrige solo comas en decimales.",
                   "ok": false,
                   "fb": "Solo muestra evidencia; la corrección la hace el código."
                 },
                 {
                   "id": "b",
-                  "text": "Aísla de inmediato si el fallo está en payload, red o servidor.",
+                  "text": "Aísla fallo en payload, red o API.",
                   "ok": true,
                   "fb": "Evita adivinar y cambiar código irrelevante."
                 },
                 {
                   "id": "c",
-                  "text": "Desactiva temporalmente la validación 422 del backend.",
+                  "text": "Desactiva la validación 422 del backend.",
                   "ok": false,
                   "fb": "No altera reglas de servidor."
                 }
@@ -4144,19 +4144,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Impide guardar cambios mediante Git.",
+                  "text": "Impide guardar cambios en Git.",
                   "ok": false,
                   "fb": "Git los guarda, pero complica el diagnóstico."
                 },
                 {
                   "id": "b",
-                  "text": "Aumenta automáticamente la cobertura E2E.",
+                  "text": "Sube la cobertura E2E al instante.",
                   "ok": false,
                   "fb": "No guarda relación."
                 },
                 {
                   "id": "c",
-                  "text": "Impide identificar qué modificación causó o resolvió el bug.",
+                  "text": "Oculta qué cambio causó el fallo.",
                   "ok": true,
                   "fb": "Conviene probar una hipótesis por vez."
                 }
@@ -4169,19 +4169,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Un test de regresión que falle antes del fix y pase después.",
+                  "text": "Test de regresión que antes fallaba.",
                   "ok": true,
                   "fb": "Evita que el bug reaparezca en futuros cambios."
                 },
                 {
                   "id": "b",
-                  "text": "Un comentario largo pidiendo no escribir comas.",
+                  "text": "Comentario pidiendo evitar comas.",
                   "ok": false,
                   "fb": "Los usuarios igual ingresarán comas."
                 },
                 {
                   "id": "c",
-                  "text": "Silenciar las respuestas 422 dentro de un catch vacío.",
+                  "text": "Silenciar respuestas 422 en un catch.",
                   "ok": false,
                   "fb": "Oculta el rechazo sin arreglar la entrada."
                 }
@@ -4374,19 +4374,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Expone contraseñas en texto claro dentro de los logs.",
+                  "text": "Filtra contraseñas hacia los logs.",
                   "ok": true,
                   "fb": "Los logs suelen compartirse o almacenarse con menos protección."
                 },
                 {
                   "id": "b",
-                  "text": "Aumenta el tiempo de descarga de la hoja CSS.",
+                  "text": "Aumenta la descarga de los estilos.",
                   "ok": false,
                   "fb": "No afecta el tamaño de CSS."
                 },
                 {
                   "id": "c",
-                  "text": "Impide recibir cookies con atributo HttpOnly.",
+                  "text": "Impide usar cookies con HttpOnly.",
                   "ok": false,
                   "fb": "No interviene en cookies."
                 }
@@ -4550,19 +4550,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Es demasiado rápido y vulnerable a tablas y fuerza bruta.",
+                  "text": "Es muy rápido frente a fuerza bruta.",
                   "ok": true,
                   "fb": "Usa Argon2id, scrypt o bcrypt con salt único."
                 },
                 {
                   "id": "b",
-                  "text": "Solo acepta contraseñas mayores a 64 caracteres.",
+                  "text": "Solo acepta claves de 64 caracteres.",
                   "ok": false,
                   "fb": "Acepta cualquier longitud; el fallo es debilidad."
                 },
                 {
                   "id": "c",
-                  "text": "No puede almacenarse dentro de campos string.",
+                  "text": "No se puede guardar en tipo string.",
                   "ok": false,
                   "fb": "Sí se almacena como string."
                 }
@@ -4575,19 +4575,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Provoca errores de sintaxis en CSS Grid.",
+                  "text": "Provoca errores de sintaxis en Grid.",
                   "ok": false,
                   "fb": "No afecta estilos."
                 },
                 {
                   "id": "b",
-                  "text": "Se filtra en logs de proxy, historial y cabecera Referer.",
+                  "text": "Se filtra en logs, historial y Referer.",
                   "ok": true,
                   "fb": "Transmite sesiones en Authorization o cookie HttpOnly."
                 },
                 {
                   "id": "c",
-                  "text": "Anula los índices únicos en la base de datos.",
+                  "text": "Anula índices únicos en la base de datos.",
                   "ok": false,
                   "fb": "No interviene en índices."
                 }
@@ -4780,19 +4780,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "El 95% de usuarios tarda más de dos segundos y medio.",
+                  "text": "El 95% tarda más de dos segundos.",
                   "ok": false,
                   "fb": "El p95 indica que 5% supera ese valor."
                 },
                 {
                   "id": "b",
-                  "text": "El 5% más lento sufre esperas graves ocultas en el promedio.",
+                  "text": "El 5% más lento espera mucho más.",
                   "ok": true,
                   "fb": "Los percentiles muestran degradaciones reales de cola."
                 },
                 {
                   "id": "c",
-                  "text": "Los archivos CSS exceden el presupuesto de carga.",
+                  "text": "El CSS supera su presupuesto total.",
                   "ok": false,
                   "fb": "Mide latencia de respuesta, no tamaño CSS."
                 }
@@ -4805,19 +4805,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Evitar declarar variables de entorno separadas.",
+                  "text": "Evita declarar variables de entorno.",
                   "ok": false,
                   "fb": "No reemplaza la separación de entornos."
                 },
                 {
                   "id": "b",
-                  "text": "Eliminar la necesidad de respaldos externos.",
+                  "text": "Elimina los respaldos externos.",
                   "ok": false,
                   "fb": "No guarda relación con backups."
                 },
                 {
                   "id": "c",
-                  "text": "Correlacionar el reporte exacto del usuario con su traza.",
+                  "text": "Enlaza el reporte con su traza.",
                   "ok": true,
                   "fb": "Evita buscar a ciegas entre miles de líneas."
                 }
@@ -4855,19 +4855,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Costo anual total de los dominios web.",
+                  "text": "Costo anual de los dominios web.",
                   "ok": false,
                   "fb": "No es una métrica financiera."
                 },
                 {
                   "id": "b",
-                  "text": "Tiempo máximo aceptable para restaurar el servicio.",
+                  "text": "Plazo máx. para restaurar servicio.",
                   "ok": true,
                   "fb": "RPO mide pérdida de datos; RTO mide tiempo de caída."
                 },
                 {
                   "id": "c",
-                  "text": "Número de commits realizados por semana.",
+                  "text": "Total de commits hechos en una semana.",
                   "ok": false,
                   "fb": "No es una métrica operativa de continuidad."
                 }
@@ -4981,19 +4981,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Eliminar las etiquetas de título del archivo HTML.",
+                  "text": "Quitar las etiquetas title HTML.",
                   "ok": false,
                   "fb": "Perjudica accesibilidad y SEO sin ahorrar peso."
                 },
                 {
                   "id": "b",
-                  "text": "Desactivar los errores 404 en el balanceador.",
+                  "text": "Desactivar errores 404 en proxy.",
                   "ok": false,
                   "fb": "No afecta el tamaño del bundle JS."
                 },
                 {
                   "id": "c",
-                  "text": "Carga diferida (lazy) y un test automático de presupuesto.",
+                  "text": "Carga lazy y presupuesto fijo.",
                   "ok": true,
                   "fb": "Detecta regresiones de peso antes de mergear."
                 }
@@ -5031,19 +5031,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Git no permite guardar más de 100 commits.",
+                  "text": "Git impide pasar de 100 commits.",
                   "ok": false,
                   "fb": "Git soporta historiales mucho mayores."
                 },
                 {
                   "id": "b",
-                  "text": "La versión anterior aún dependía del campo eliminado.",
+                  "text": "El código previo leía ese campo.",
                   "ok": true,
                   "fb": "Expand–Migrate–Contract permite rollback seguro."
                 },
                 {
                   "id": "c",
-                  "text": "HTTPS bloquea despliegues de versiones previas.",
+                  "text": "HTTPS bloquea releases previos.",
                   "ok": false,
                   "fb": "No guarda relación con TLS."
                 }
@@ -5056,19 +5056,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Reescribir toda la aplicación en Java nativo.",
+                  "text": "Reescribir todo el sitio en Java.",
                   "ok": false,
                   "fb": "Costoso y sin diagnóstico."
                 },
                 {
                   "id": "b",
-                  "text": "Quitar las validaciones de seguridad del cliente.",
+                  "text": "Quitar controles del lado cliente.",
                   "ok": false,
                   "fb": "Nunca sacrifiques seguridad por unos bytes."
                 },
                 {
                   "id": "c",
-                  "text": "Medir qué módulos aportan la mayor parte del peso.",
+                  "text": "Medir qué módulos pesan más.",
                   "ok": true,
                   "fb": "Evita optimizar a ciegas en partes irrelevantes."
                 }
@@ -5211,19 +5211,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "-$3.000/mes: cada cliente nuevo genera pérdida neta.",
+                  "text": "Qué problema resuelve y qué beneficio aporta.",
                   "ok": true,
                   "fb": "$12.000 − ($3.000 infra + $12.000 soporte) = -$3.000."
                 },
                 {
                   "id": "b",
-                  "text": "+$9.000/mes porque solo se resta la infraestructura.",
+                  "text": "Qué versión de Node.js y npm usa el servidor.",
                   "ok": false,
                   "fb": "Ignorar el costo real de soporte esconde pérdidas."
                 },
                 {
                   "id": "c",
-                  "text": "+$12.000/mes hasta llegar a 50 clientes locales.",
+                  "text": "Cuántos archivos y carpetas tiene el repositorio.",
                   "ok": false,
                   "fb": "No descuenta ningún costo variable."
                 }
@@ -5236,19 +5236,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Necesidad urgente de doblar la inversión en anuncios.",
+                  "text": "Urge duplicar pauta pagada.",
                   "ok": false,
                   "fb": "Amplificaría el desperdicio de 88% sin activar."
                 },
                 {
                   "id": "b",
-                  "text": "Alta fricción de activación o desajuste inicial del flujo.",
+                  "text": "Fricción alta al iniciar flujo.",
                   "ok": true,
                   "fb": "Conviene corregir onboarding antes de pagar publicidad."
                 },
                 {
                   "id": "c",
-                  "text": "Que la base de datos alcanzó su límite físico.",
+                  "text": "La base llegó al límite físico.",
                   "ok": false,
                   "fb": "Con 12 activos el problema es de producto, no escala."
                 }
@@ -5286,19 +5286,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Locales que siguen registrando reservas activas al mes 2.",
+                  "text": "Locales activos al segundo mes.",
                   "ok": true,
                   "fb": "Refleja retención y entrega de valor real."
                 },
                 {
                   "id": "b",
-                  "text": "Número de descargas totales acumuladas del APK.",
+                  "text": "Descargas totales del APK.",
                   "ok": false,
                   "fb": "Métrica de vanidad sin uso ni ingresos."
                 },
                 {
                   "id": "c",
-                  "text": "Cantidad de visitas únicas a la portada mensual.",
+                  "text": "Visitas únicas a la portada mensual.",
                   "ok": false,
                   "fb": "No prueba adopción sostenida."
                 }
@@ -5437,19 +5437,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Los motores de búsqueda penalizan mencionar Node.js.",
+                  "text": "Google penaliza citar Node.js.",
                   "ok": false,
                   "fb": "No es un problema de SEO, sino de claridad comercial."
                 },
                 {
                   "id": "b",
-                  "text": "Impide cargar correctamente el favicon de la web.",
+                  "text": "Impide cargar el favicon web.",
                   "ok": false,
                   "fb": "No guarda relación."
                 },
                 {
                   "id": "c",
-                  "text": "El comprador prioriza el beneficio concreto sobre la tecnología.",
+                  "text": "El comprador prioriza beneficio.",
                   "ok": true,
                   "fb": "La propuesta debe hablar de menos pérdidas y menos tiempo."
                 }
@@ -5487,19 +5487,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "La velocidad promedio de resolución DNS del cliente.",
+                  "text": "Velocidad de consulta DNS.",
                   "ok": false,
                   "fb": "No está relacionado."
                 },
                 {
                   "id": "b",
-                  "text": "Si se fueron por precio, bugs, soporte o falta de adopción.",
+                  "text": "Causa real de baja o desuso.",
                   "ok": true,
                   "fb": "El churn es la señal más directa para priorizar mejoras."
                 },
                 {
                   "id": "c",
-                  "text": "El tamaño total del archivo styles.css.",
+                  "text": "Tamaño total del archivo CSS.",
                   "ok": false,
                   "fb": "Irrelevante para retención."
                 }
@@ -5667,19 +5667,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Alternativas evaluadas, trade-offs y condición de revisión.",
+                  "text": "Alternativas, riesgos y revisión.",
                   "ok": true,
                   "fb": "Demuestra criterio técnico consciente y mantenible."
                 },
                 {
                   "id": "b",
-                  "text": "Explicar solo sus ventajas ignorando sus limitaciones.",
+                  "text": "Solo ventajas sin limitaciones.",
                   "ok": false,
                   "fb": "Toda arquitectura asume compromisos reales."
                 },
                 {
                   "id": "c",
-                  "text": "Citar que es la base más popular en redes sociales.",
+                  "text": "Popularidad en redes sociales.",
                   "ok": false,
                   "fb": "La popularidad no sustituye criterios del dominio."
                 }
@@ -5692,19 +5692,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Sustituye todas las pruebas automatizadas de CI.",
+                  "text": "Sustituye pruebas de integración.",
                   "ok": false,
                   "fb": "Complementa, no reemplaza, las pruebas."
                 },
                 {
                   "id": "b",
-                  "text": "Demuestra que las reglas críticas realmente protegen datos.",
+                  "text": "Prueba que las reglas protegen.",
                   "ok": true,
                   "fb": "Aporta mucho más rigor que mostrar solo el camino feliz."
                 },
                 {
                   "id": "c",
-                  "text": "Permite ignorar el plan B si cae la conexión Wi-Fi.",
+                  "text": "Permite omitir plan B sin Wi-Fi.",
                   "ok": false,
                   "fb": "El plan B sigue siendo necesario."
                 }
@@ -5717,19 +5717,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Asegurar que soporta 100 veces más carga sin pruebas.",
+                  "text": "Prometer soporte 100× sin medir.",
                   "ok": false,
                   "fb": "Falsea evidencia y pierde credibilidad."
                 },
                 {
                   "id": "b",
-                  "text": "Evitar responder cambiando de tema hacia la interfaz.",
+                  "text": "Desviar el tema hacia la interfaz.",
                   "ok": false,
                   "fb": "No demuestra comprensión técnica."
                 },
                 {
                   "id": "c",
-                  "text": "Admitir el límite y describir qué prueba de carga correrías.",
+                  "text": "Admitir límite y sugerir prueba.",
                   "ok": true,
                   "fb": "Honestidad técnica acompañada de plan verificable."
                 }
@@ -5874,13 +5874,13 @@
                 },
                 {
                   "id": "b",
-                  "text": "Pesar complejidad de estado, equipo, peso y mantenimiento.",
+                  "text": "Pesar estado, equipo, peso y mantenimiento.",
                   "ok": true,
                   "fb": "La arquitectura se justifica por restricciones reales."
                 },
                 {
                   "id": "c",
-                  "text": "Evitar documentar los inconvenientes de la opción elegida.",
+                  "text": "Evitar documentar riesgos de la opción elegida.",
                   "ok": false,
                   "fb": "Oculta riesgos operativos."
                 }
@@ -5893,19 +5893,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Reescribir la conexión en vivo frente a la audiencia.",
+                  "text": "Reescribir la red frente a todos.",
                   "ok": false,
                   "fb": "Improvisación de alto riesgo."
                 },
                 {
                   "id": "b",
-                  "text": "Mostrar únicamente el logotipo del servicio.",
+                  "text": "Mostrar solo el logo del servicio.",
                   "ok": false,
                   "fb": "No demuestra funcionamiento real."
                 },
                 {
                   "id": "c",
-                  "text": "Datos semilla locales y una grabación breve del mismo commit.",
+                  "text": "Datos locales y video del commit.",
                   "ok": true,
                   "fb": "Asegura continuidad transparente ante fallos externos."
                 }
@@ -5918,19 +5918,19 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Falta revisión humana del diff y evidencia de pruebas reales.",
+                  "text": "Falta revisar diff y probar.",
                   "ok": true,
                   "fb": "La dirección técnica siempre es responsable del resultado."
                 },
                 {
                   "id": "b",
-                  "text": "No haber mencionado el nombre del proveedor del modelo.",
+                  "text": "No citar al proveedor de la IA.",
                   "ok": false,
                   "fb": "El problema es ausencia de verificación."
                 },
                 {
                   "id": "c",
-                  "text": "Usar frases demasiado cortas al responder.",
+                  "text": "Usar frases cortas al responder.",
                   "ok": false,
                   "fb": "La brevedad es buena si viene con evidencia."
                 }

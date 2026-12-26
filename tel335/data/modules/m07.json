@@ -136,19 +136,19 @@
             "options": [
               {
                 "id": "a",
-                "text": "Al necesitar compatibilidad instantánea también con iOS.",
+                "text": "Al necesitar compatibilidad instantánea con iOS.",
                 "ok": false,
                 "fb": "Android nativo requiere otro código para iOS."
               },
               {
                 "id": "b",
-                "text": "En operación frecuente con caché robusta e integración OS.",
+                "text": "Operación frecuente con caché e integración OS.",
                 "ok": true,
                 "fb": "Ofrece rendimiento y soporte offline nativos."
               },
               {
                 "id": "c",
-                "text": "Cuando no se quiere mantener una API en el servidor.",
+                "text": "Cuando no se quiere usar una API propia.",
                 "ok": false,
                 "fb": "La app sigue dependiendo de la API REST."
               }
@@ -318,13 +318,13 @@
             "options": [
               {
                 "id": "a",
-                "text": "Errores de tipeo silenciosos en tiempo de compilación.",
+                "text": "Errores de tipeo al compilar la app.",
                 "ok": true,
                 "fb": "Restringe estados posibles a un conjunto válido."
               },
               {
                 "id": "b",
-                "text": "Demoras de red causadas por resolución DNS lenta.",
+                "text": "Demoras causadas por DNS lento.",
                 "ok": false,
                 "fb": "Es un control de tipos en Java, no de red."
               },
@@ -548,7 +548,7 @@
             "options": [
               {
                 "id": "a",
-                "text": "android:elevation.",
+                "text": "android:backgroundTint en botones.",
                 "ok": false,
                 "fb": "Solo define la sombra de profundidad."
               },
@@ -572,19 +572,19 @@
             "options": [
               {
                 "id": "a",
-                "text": "Acelera las peticiones HTTP hacia la API REST.",
+                "text": "Acelera las peticiones hacia la API REST.",
                 "ok": false,
                 "fb": "No influye en red."
               },
               {
                 "id": "b",
-                "text": "Obliga a usar Kotlin en lugar de Java nativo.",
+                "text": "Obliga a usar Kotlin nativo.",
                 "ok": false,
                 "fb": "Aplica igual en Java y Kotlin."
               },
               {
                 "id": "c",
-                "text": "Centraliza redacción, consistencia y futura traducción.",
+                "text": "Centraliza textos y traducción.",
                 "ok": true,
                 "fb": "Evita cadenas duplicadas en Java y XML."
               }
@@ -730,7 +730,7 @@
             "options": [
               {
                 "id": "a",
-                "text": "Rotar el teléfono recrea la Activity y repite el envío.",
+                "text": "Rotar recrea la Activity y duplica el envío.",
                 "ok": true,
                 "fb": "Dispara mutaciones solo por acción explícita + idempotencia."
               },

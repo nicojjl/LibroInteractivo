@@ -117,7 +117,7 @@
             "options": [
               {
                 "id": "a",
-                "text": "Las cachés DNS retienen el registro previo hasta vencer su TTL.",
+                "text": "Las cachés DNS retienen el registro hasta su TTL.",
                 "ok": true,
                 "fb": "Cada resolver y cliente expira su copia en momentos distintos."
               },

@@ -172,7 +172,7 @@
               },
               {
                 "id": "c",
-                "text": "Separa estructura y lógica, y admite CSP más estricta.",
+                "text": "Separa lógica y HTML, admitiendo CSP estricta.",
                 "ok": true,
                 "fb": "Además permite componer y limpiar listeners ordenadamente."
               }
@@ -318,7 +318,7 @@
             "options": [
               {
                 "id": "a",
-                "text": "La inserta como texto literal sin interpretarla ni ejecutarla.",
+                "text": "La inserta como texto literal sin ejecutarla.",
                 "ok": true,
                 "fb": "Neutraliza inyección de etiquetas y manejadores onerror."
               },
@@ -348,7 +348,7 @@
               },
               {
                 "id": "b",
-                "text": "Contadores y listas que quedan desincronizados tras editar.",
+                "text": "Contadores y listas desincronizados tras editar.",
                 "ok": true,
                 "fb": "Cada componente refleja el mismo objeto de estado."
               },
@@ -524,7 +524,7 @@
             "options": [
               {
                 "id": "a",
-                "text": "Ante fallos de red, DNS o cancelación por AbortController.",
+                "text": "Fallo de red, DNS o cancelación por abort.",
                 "ok": true,
                 "fb": "Por eso es obligatorio comprobar res.ok explícitamente."
               },
@@ -730,7 +730,7 @@
             "options": [
               {
                 "id": "a",
-                "text": "Cuando el estado complejo y el equipo justifican su costo.",
+                "text": "Cuando estado y equipo justifican el costo.",
                 "ok": true,
                 "fb": "Es una decisión técnica basada en beneficios y carga real."
               },

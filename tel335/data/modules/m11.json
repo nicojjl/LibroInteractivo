@@ -318,7 +318,7 @@
             "options": [
               {
                 "id": "a",
-                "text": "Quedan registrados en logs, historiales y cabecera Referer.",
+                "text": "Quedan en logs, historial y Referer.",
                 "ok": true,
                 "fb": "Usa cookie HttpOnly o header Authorization."
               },
@@ -378,7 +378,7 @@
               },
               {
                 "id": "c",
-                "text": "Otorgar únicamente los permisos requeridos para la tarea.",
+                "text": "Solo los permisos necesarios para la tarea.",
                 "ok": true,
                 "fb": "Acota el daño si una cuenta o servicio se compromete."
               }
@@ -524,7 +524,7 @@
             "options": [
               {
                 "id": "a",
-                "text": "Recoger solo los datos necesarios para prestar el servicio.",
+                "text": "Recoger solo los datos necesarios.",
                 "ok": true,
                 "fb": "Base de la privacidad por diseño."
               },

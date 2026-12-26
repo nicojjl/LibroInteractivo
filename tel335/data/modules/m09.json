@@ -160,7 +160,7 @@
             "options": [
               {
                 "id": "a",
-                "text": "Archivos de pruebas automatizadas del repositorio.",
+                "text": "Archivos de pruebas automatizadas.",
                 "ok": false,
                 "fb": "Las pruebas sí deben versionarse junto al código."
               },
@@ -172,7 +172,7 @@
               },
               {
                 "id": "c",
-                "text": "Archivos .env con credenciales o salidas temporales locales.",
+                "text": "Archivos .env con claves o temporales.",
                 "ok": true,
                 "fb": "Deben figurar en .gitignore y nunca versionarse."
               }
@@ -343,7 +343,7 @@
               },
               {
                 "id": "b",
-                "text": "Archivo y línea, impacto concreto y prueba verificable.",
+                "text": "Archivo, línea, impacto y prueba.",
                 "ok": true,
                 "fb": "Permite corregir con precisión sin ambigüedad."
               },
@@ -361,7 +361,7 @@
             "options": [
               {
                 "id": "a",
-                "text": "Cuando supera las mil líneas de cambios acumulados.",
+                "text": "Superar mil líneas cambiadas.",
                 "ok": false,
                 "fb": "Los PR grandes son más propensos a ocultar errores."
               },
@@ -373,7 +373,7 @@
               },
               {
                 "id": "c",
-                "text": "Cuando los hallazgos críticos se resolvieron y hay pruebas verdes.",
+                "text": "Hallazgos críticos resueltos y pruebas verdes.",
                 "ok": true,
                 "fb": "Cierra el ciclo con evidencia objetiva."
               }
@@ -549,7 +549,7 @@
               },
               {
                 "id": "b",
-                "text": "Los criterios compartidos de calidad para cerrar una historia.",
+                "text": "Criterios de calidad para cerrar una historia.",
                 "ok": true,
                 "fb": "Asegura consistencia y evita entregas a medias."
               },

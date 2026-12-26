@@ -112,19 +112,19 @@
             "options": [
               {
                 "id": "a",
-                "text": "Una prueba unitaria aislada sobre la función de cálculo.",
+                "text": "Prueba unitaria sobre la función.",
                 "ok": true,
                 "fb": "Cubre decenas de bordes en pocos milisegundos."
               },
               {
                 "id": "b",
-                "text": "Un recorrido E2E abriendo el navegador completo.",
+                "text": "Recorrido E2E con navegador completo.",
                 "ok": false,
                 "fb": "Es más lento y difícil de diagnosticar por caso."
               },
               {
                 "id": "c",
-                "text": "Una captura manual de pantalla en un teléfono.",
+                "text": "Captura manual en un móvil.",
                 "ok": false,
                 "fb": "No verifica sistemáticamente casos borde."
               }
@@ -136,13 +136,13 @@
             "options": [
               {
                 "id": "a",
-                "text": "Impide ejecutar pruebas desde la línea de comandos.",
+                "text": "Impide correr tests en consola.",
                 "ok": false,
                 "fb": "Los mocks corren rápido en CLI; el límite es fidelidad."
               },
               {
                 "id": "b",
-                "text": "No detecta índices ausentes ni errores reales de consulta.",
+                "text": "No detecta índices ni consultas reales.",
                 "ok": true,
                 "fb": "Por eso se complementa con integración real."
               },
@@ -160,19 +160,19 @@
             "options": [
               {
                 "id": "a",
-                "text": "Usar aserciones estrictas con mensajes descriptivos.",
+                "text": "Aserciones estrictas con mensajes claros.",
                 "ok": false,
                 "fb": "Eso mejora precisión y diagnóstico."
               },
               {
                 "id": "b",
-                "text": "Ejecutarse en menos de un segundo en local.",
+                "text": "Ejecutarse en menos de un segundo.",
                 "ok": false,
                 "fb": "La velocidad es una ventaja, no un defecto."
               },
               {
                 "id": "c",
-                "text": "Depender de red externa, tiempos aleatorios o estado residual.",
+                "text": "Depender de red, azar o estado residual.",
                 "ok": true,
                 "fb": "Aislar reloj, datos y red asegura repetibilidad."
               }
@@ -318,13 +318,13 @@
             "options": [
               {
                 "id": "a",
-                "text": "Diferencias entre el JSON real emitido y el esperado.",
+                "text": "Diferencias entre el JSON real y esperado.",
                 "ok": true,
                 "fb": "Alinea backend, web y clientes móviles."
               },
               {
                 "id": "b",
-                "text": "El contraste de colores en modo oscuro de la web.",
+                "text": "Contraste de colores en modo oscuro.",
                 "ok": false,
                 "fb": "Eso corresponde a pruebas visuales/a11y."
               },
@@ -348,7 +348,7 @@
               },
               {
                 "id": "b",
-                "text": "Que no exista desbordamiento ni scroll horizontal indeseado.",
+                "text": "Ausencia de desbordamiento horizontal.",
                 "ok": true,
                 "fb": "Indicador básico esencial de diseño adaptable."
               },
@@ -378,7 +378,7 @@
               },
               {
                 "id": "c",
-                "text": "Atrapa excepciones ocultas aunque la página siga visible.",
+                "text": "Atrapa excepciones ocultas en la página.",
                 "ok": true,
                 "fb": "Evita que pasen fallos silenciosos en producción."
               }
@@ -524,7 +524,7 @@
             "options": [
               {
                 "id": "a",
-                "text": "Permite saber con certeza qué cambio explica el resultado.",
+                "text": "Aísla qué cambio explica el resultado.",
                 "ok": true,
                 "fb": "Evita introducir nuevos fallos mezclados."
               },

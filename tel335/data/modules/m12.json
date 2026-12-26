@@ -112,13 +112,13 @@
             "options": [
               {
                 "id": "a",
-                "text": "Impide que pruebas locales alteren o filtren datos reales.",
+                "text": "Evita alterar o filtrar datos reales.",
                 "ok": true,
                 "fb": "Separa experimentos de clientes reales."
               },
               {
                 "id": "b",
-                "text": "Permite omitir la autenticación en la API pública.",
+                "text": "Omite autenticación en la API.",
                 "ok": false,
                 "fb": "Producción siempre exige autenticación."
               },
@@ -172,7 +172,7 @@
               },
               {
                 "id": "c",
-                "text": "Permite reproducir y revertir con precisión una versión.",
+                "text": "Permite reproducir y revertir versiones.",
                 "ok": true,
                 "fb": "Trazabilidad directa entre producción y código."
               }
@@ -318,7 +318,7 @@
             "options": [
               {
                 "id": "a",
-                "text": "Las demoras reales sufridas por el 5% más lento.",
+                "text": "La demora del 5% más lento.",
                 "ok": true,
                 "fb": "El promedio oculta colas de latencia graves."
               },
@@ -348,7 +348,7 @@
               },
               {
                 "id": "b",
-                "text": "Detectar de inmediato si un cambio excede el límite fijado.",
+                "text": "Detectar si un cambio supera el límite.",
                 "ok": true,
                 "fb": "Mantiene el producto ágil a lo largo del tiempo."
               },
@@ -524,7 +524,7 @@
             "options": [
               {
                 "id": "a",
-                "text": "Para enlazar el reporte del usuario con su log exacto.",
+                "text": "Enlaza el reporte con su log exacto.",
                 "ok": true,
                 "fb": "Reduce drásticamente el tiempo de diagnóstico."
               },

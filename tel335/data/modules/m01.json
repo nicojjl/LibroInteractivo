@@ -142,13 +142,13 @@
               },
               {
                 "id": "b",
-                "text": "Quien gestiona cambios, cancelaciones y excepciones en recepción.",
+                "text": "Quien gestiona cambios y excepciones en recepción.",
                 "ok": true,
                 "fb": "Si recepción carece de estado actualizado, reaparecen dobles reservas."
               },
               {
                 "id": "c",
-                "text": "Quien solicita el presupuesto inicial y define la fecha límite.",
+                "text": "Quien pide el presupuesto y fija la fecha.",
                 "ok": false,
                 "fb": "El patrocinador del proyecto participa habitualmente en el alcance."
               }
@@ -160,19 +160,19 @@
             "options": [
               {
                 "id": "a",
-                "text": "Escribir pruebas de integración demasiado detalladas para el MVP.",
+                "text": "Escribir pruebas demasiado detalladas.",
                 "ok": false,
                 "fb": "Las pruebas verifican comportamiento; el riesgo es construir lo equivocado."
               },
               {
                 "id": "b",
-                "text": "Elegir un modelo de datos normalizado desde el inicio del curso.",
+                "text": "Elegir un modelo normalizado desde el inicio.",
                 "ok": false,
                 "fb": "Normalizar suele ayudar; el problema es desconocer la necesidad real."
               },
               {
                 "id": "c",
-                "text": "Automatizar pasos innecesarios sin resolver la causa raíz del fallo.",
+                "text": "Automatizar pasos sin atacar la causa raíz.",
                 "ok": true,
                 "fb": "Digitalizar un flujo confuso mantiene los errores y añade retrabajo."
               }
@@ -318,13 +318,13 @@
             "options": [
               {
                 "id": "a",
-                "text": "Cualidades medibles como latencia, disponibilidad o accesibilidad.",
+                "text": "Cualidades medibles: latencia o accesibilidad.",
                 "ok": true,
                 "fb": "Los RNF acotan el desempeño, seguridad y experiencia del sistema."
               },
               {
                 "id": "b",
-                "text": "Las entidades y relaciones exactas de la base de datos.",
+                "text": "Las entidades y relaciones de la base.",
                 "ok": false,
                 "fb": "Eso corresponde al modelado de datos, no a un atributo de calidad."
               },
@@ -366,19 +366,19 @@
             "options": [
               {
                 "id": "a",
-                "text": "Para congelar el backlog e impedir futuras repriorizaciones.",
+                "text": "Congelar el backlog e impedir futuras repriorizaciones.",
                 "ok": false,
                 "fb": "El backlog puede evolucionar; cada ítem requiere claridad al iniciarlo."
               },
               {
                 "id": "b",
-                "text": "Para reemplazar completamente las pruebas de integración.",
+                "text": "Reemplazar pruebas de integración.",
                 "ok": false,
                 "fb": "Los criterios guían las pruebas, no las sustituyen."
               },
               {
                 "id": "c",
-                "text": "Para compartir una definición verificable de tarea terminada.",
+                "text": "Compartir una definición verificable de terminado.",
                 "ok": true,
                 "fb": "Reduce ambigüedad entre quien pide, quien implementa y quien prueba."
               }

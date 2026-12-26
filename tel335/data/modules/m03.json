@@ -112,7 +112,7 @@
             "options": [
               {
                 "id": "a",
-                "text": "Desaparece al escribir y no nombra de forma estable el campo.",
+                "text": "Desaparece al escribir y no nombra el campo.",
                 "ok": true,
                 "fb": "Reduce memoria de contexto y compatibilidad con lectores."
               },
@@ -572,13 +572,13 @@
             "options": [
               {
                 "id": "a",
-                "text": "@media (hover: none).",
+                "text": "@media (prefers-color-scheme: dark).",
                 "ok": false,
                 "fb": "Detecta capacidad de hover en pantallas táctiles."
               },
               {
                 "id": "b",
-                "text": "@media (max-width: 600px).",
+                "text": "@media (min-width: 768px) and (hover: hover).",
                 "ok": false,
                 "fb": "Adapta diseño por ancho de viewport, no por movimiento."
               },

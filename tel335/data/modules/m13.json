@@ -107,13 +107,13 @@
             "options": [
               {
                 "id": "a",
-                "text": "Por cortesía se responde sí sin reflejar dolor real.",
+                "text": "Por cortesía dicen sí sin dolor real.",
                 "ok": true,
                 "fb": "Prefiere hechos pasados y pérdidas observables."
               },
               {
                 "id": "b",
-                "text": "Porque incumple políticas de privacidad de datos.",
+                "text": "Incumple privacidad de datos.",
                 "ok": false,
                 "fb": "Es un sesgo metodológico, no un tema legal."
               },
@@ -137,13 +137,13 @@
               },
               {
                 "id": "b",
-                "text": "Que el negocio ya pierda tiempo o dinero intentando resolverlo.",
+                "text": "Que ya pierdan tiempo o dinero en ello.",
                 "ok": true,
                 "fb": "Indica dolor activo y medible."
               },
               {
                 "id": "c",
-                "text": "Que el equipo encuentre entretenido programarlo.",
+                "text": "Que al equipo le guste programarlo.",
                 "ok": false,
                 "fb": "El entusiasmo interno no prueba demanda."
               }
@@ -308,13 +308,13 @@
             "options": [
               {
                 "id": "a",
-                "text": "Qué problema resuelve y qué resultado gana el cliente.",
+                "text": "Qué problema resuelve y qué se gana.",
                 "ok": true,
                 "fb": "La tecnología es el medio para entregar ese beneficio."
               },
               {
                 "id": "b",
-                "text": "La lista de librerías npm y versión del lenguaje.",
+                "text": "Lista de librerías npm y versión.",
                 "ok": false,
                 "fb": "No responde a las prioridades del comprador."
               },
@@ -338,7 +338,7 @@
               },
               {
                 "id": "b",
-                "text": "Ignorar el hábito manual o prometer funciones inexistentes.",
+                "text": "Ignorar el hábito manual o prometer humo.",
                 "ok": true,
                 "fb": "Erosiona confianza al contrastar con la realidad."
               },
@@ -519,7 +519,7 @@
             "options": [
               {
                 "id": "a",
-                "text": "Las horas reales de soporte, mantención y actualizaciones.",
+                "text": "Horas de soporte y mantención real.",
                 "ok": true,
                 "fb": "El tiempo humano suele superar el costo del servidor."
               },
@@ -725,7 +725,7 @@
             "options": [
               {
                 "id": "a",
-                "text": "Porcentaje de locales activos gestionando turnos al mes 2.",
+                "text": "Locales activos usando turnos al mes 2.",
                 "ok": true,
                 "fb": "Refleja adopción sostenida y utilidad real."
               },

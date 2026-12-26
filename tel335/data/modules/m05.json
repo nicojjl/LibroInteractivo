@@ -142,7 +142,7 @@
               },
               {
                 "id": "b",
-                "text": "Probar reglas de dominio sin simular objetos req y res.",
+                "text": "Probar reglas sin simular req y res.",
                 "ok": true,
                 "fb": "Acelera pruebas unitarias y reduce acoplamiento."
               },
@@ -160,7 +160,7 @@
             "options": [
               {
                 "id": "a",
-                "text": "El stack trace completo para facilitar ayuda de usuarios.",
+                "text": "El stack trace completo del servidor.",
                 "ok": false,
                 "fb": "Expone rutas internas, versiones y posibles secretos."
               },
@@ -172,7 +172,7 @@
               },
               {
                 "id": "c",
-                "text": "Mensaje genérico con requestId; detalle solo en log privado.",
+                "text": "Mensaje genérico con un requestId único.",
                 "ok": true,
                 "fb": "Permite soporte sin filtrar arquitectura interna."
               }
@@ -378,7 +378,7 @@
               },
               {
                 "id": "c",
-                "text": "Rompe clientes ya instalados que esperan la clave anterior.",
+                "text": "Rompe clientes que esperan la clave previa.",
                 "ok": true,
                 "fb": "Muchos usuarios no actualizan la app de inmediato."
               }
@@ -524,13 +524,13 @@
             "options": [
               {
                 "id": "a",
-                "text": "Permite inyectar campos no autorizados y datos inválidos.",
+                "text": "Permite inyectar campos no autorizados.",
                 "ok": true,
                 "fb": "Exposición directa a mass assignment y corrupción."
               },
               {
                 "id": "b",
-                "text": "Hace que MongoDB rechace cualquier objeto JSON válido.",
+                "text": "Rechaza cualquier objeto JSON válido.",
                 "ok": false,
                 "fb": "El problema es justamente que los acepta sin filtro."
               },
