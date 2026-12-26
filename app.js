@@ -182,7 +182,7 @@
     initPomodoroLazy();
     const baseRenderChapter = PyBook.render.renderChapter;
     PyBook.render.renderChapter = async function (id, ...rest) {
-      const k = typeof id === "string" && (/^(optimizacion-bienvenida|opt-)/.test(id) ? "Optimizacion" : /^tel335-/.test(id) ? "Tel335" : "");
+      const k = typeof id === "string" && (/^(optimizacion-bienvenida|opt-)/.test(id) ? "Optimizacion" : /^tel335-/.test(id) ? "Tel335" : /^redes-/.test(id) ? "Redes" : "");
       if (k) {
         const t = ++ctx.activeRenderToken;
         ctx.activeRenderController?.abort();
@@ -214,7 +214,7 @@
           PyBook.announce(willBeDone ? "Lección de inglés marcada como completada" : "Lección de inglés desmarcada");
           return;
         }
-        if (PyBook._toggleOptComplete?.() || PyBook._toggleTel335Complete?.()) return;
+        if (PyBook._toggleOptComplete?.() || PyBook._toggleTel335Complete?.() || PyBook._toggleRedesComplete?.()) return;
         const completed = PyBook.progress.getCompletedSet();
         const willBeDone = !completed.has(ctx.currentChapterId);
         if (willBeDone) completed.add(ctx.currentChapterId);

@@ -43,6 +43,8 @@
     TEL335_ATTEMPTS: exportableProgress("pybook_tel335_attempts_v1"),
     TEL335_CERTAMEN: exportableProgress("pybook_tel335_certamen_v1"),
     TEL335_SELF_REVIEW: exportableProgress("pybook_tel335_self_review_v1"),
+    REDES_PROGRESS: exportableProgress("pybook_redes_progress_v1"),
+    REDES_LABS: exportableProgress("pybook_redes_labs_v1"),
     SCHEMA_VERSION: { key: "pybook_schema_version", group: "misc", exportable: false },
     BACKUP_META: { key: "pybook_backup_meta_v1", group: "misc", exportable: false },
   };

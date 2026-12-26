@@ -20,6 +20,8 @@ const optimization = JSON.parse(fs.readFileSync(path.join(ROOT, "optimizacion/da
 validIds.add(optimization.welcomeId);
 const tel335 = JSON.parse(fs.readFileSync(path.join(ROOT, "tel335/data/catalog.json"), "utf8"));
 validIds.add(tel335.welcomeId);
+const redes = JSON.parse(fs.readFileSync(path.join(ROOT, "redes/data/catalog.json"), "utf8"));
+validIds.add(redes.welcomeId);
 const broken = [];
 
 for (const ch of chapters) {

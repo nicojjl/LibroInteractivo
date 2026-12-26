@@ -107,19 +107,23 @@
       els.optProgressBar.style.width = `${Math.round((optCount * 100) / optTotal)}%`;
     }
     const tDone = new Set(PyBook.storage.get("pybook_tel335_progress_v1", []) || []);
-    const tSum = document.getElementById("tel335-progress-summary");
-    if (tSum) {
-      const tTot = ctx.tel335Lessons?.length || 56;
-      const tCnt = ctx.tel335Lessons
-        ? ctx.tel335Lessons.filter((l) => tDone.has(l.id)).length
-        : [...tDone].filter((id) => /^tel335-m\d+-l\d+$/.test(id)).length;
-      tSum.textContent = `Aplicación web: ${tCnt}/${tTot}`;
-      document.getElementById("tel335-progress-bar").style.width = `${Math.round((tCnt * 100) / tTot)}%`;
+    const rDone = new Set(PyBook.storage.get("pybook_redes_progress_v1", []) || []);
+    for (const [pfx, lbl, dSet, list, defTot, re] of [
+      ["tel335", "Aplicación web", tDone, ctx.tel335Lessons, 56, /^tel335-m\d+-l\d+$/],
+      ["redes", "Redes", rDone, ctx.redesLessons, 32, /^redes-m\d+-l\d+$/],
+    ]) {
+      const elS = document.getElementById(`${pfx}-progress-summary`);
+      if (elS) {
+        const tot = list?.length || defTot;
+        const cnt = list ? list.filter((l) => dSet.has(l.id)).length : [...dSet].filter((x) => re.test(x)).length;
+        elS.textContent = `${lbl}: ${cnt}/${tot}`;
+        document.getElementById(`${pfx}-progress-bar`).style.width = `${Math.round((cnt * 100) / tot)}%`;
+      }
     }
     const id = ctx.currentChapterId;
     const inglesMeta = englishLessons.find((l) => l.id === id);
-    const isDone = inglesMeta ? getInglesCompletedSet(inglesMeta.track).has(inglesMeta.lessonId) : typeof id === "string" && id.startsWith("opt-") ? optDoneSet.has(id) : typeof id === "string" && id.startsWith("tel335-") ? tDone.has(id) : completed.has(id);
-    els.markCompleteBtn.hidden = /^(ingles-(anki|certamenes)|optimizacion-bienvenida|tel335-(bienvenida|m\d+-certamen))$/.test(id);
+    const isDone = inglesMeta ? getInglesCompletedSet(inglesMeta.track).has(inglesMeta.lessonId) : typeof id === "string" && id.startsWith("opt-") ? optDoneSet.has(id) : typeof id === "string" && id.startsWith("tel335-") ? tDone.has(id) : typeof id === "string" && id.startsWith("redes-") ? rDone.has(id) : completed.has(id);
+    els.markCompleteBtn.hidden = /^(ingles-(anki|certamenes)|optimizacion-bienvenida|tel335-(bienvenida|simulador-red|m\d+-certamen)|redes-(bienvenida|laboratorio|m\d+-lab))$/.test(id);
     els.markCompleteBtn.classList.toggle("completed", isDone);
     els.markCompleteBtn.setAttribute("aria-pressed", String(isDone));
     setCompletionLabel(els.markCompleteBtn, isDone);

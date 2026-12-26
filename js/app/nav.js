@@ -156,7 +156,6 @@
     const ctx = PyBook._ctx;
     if (!ctx) return;
     const { els, chapters, modules, expandedNodes, html, raw } = ctx;
-    const escapeHtml = PyBook.escapeHtml;
 
     const activeChapter = chapters.find((c) => c.id === ctx.currentChapterId) || chapters[0];
     const certamenMod = PyBook.certamen?.moduleForRoute?.(ctx.currentChapterId);
@@ -185,31 +184,11 @@
     expandedNodes.add(activeTrack);
 
     const tracks = [
-      {
-        id: "track-basico",
-        title: "Python - Básico",
-        mods: modules.filter((m) => !isIntermediateMod(m.id) && !isProMod(m.id) && !isSpecialtyRoute(m.id) && !isPortafolioMod(m.id) && !isEvalMod(m.id))
-      },
-      {
-        id: "track-intermedio",
-        title: "Python - Intermedio",
-        mods: modules.filter((m) => isIntermediateMod(m.id))
-      },
-      {
-        id: "track-profesional",
-        title: "Python - Profesional y Experto",
-        mods: modules.filter((m) => isProMod(m.id))
-      },
-      {
-        id: "track-rutas",
-        title: "Rutas de Especialización",
-        mods: modules.filter((m) => isSpecialtyRoute(m.id))
-      },
-      {
-        id: "track-portafolio",
-        title: "Proyecto Final de Portafolio",
-        mods: modules.filter((m) => isPortafolioMod(m.id))
-      }
+      { id: "track-basico", title: "Python - Básico", mods: modules.filter((m) => !isIntermediateMod(m.id) && !isProMod(m.id) && !isSpecialtyRoute(m.id) && !isPortafolioMod(m.id) && !isEvalMod(m.id)) },
+      { id: "track-intermedio", title: "Python - Intermedio", mods: modules.filter((m) => isIntermediateMod(m.id)) },
+      { id: "track-profesional", title: "Python - Profesional y Experto", mods: modules.filter((m) => isProMod(m.id)) },
+      { id: "track-rutas", title: "Rutas de Especialización", mods: modules.filter((m) => isSpecialtyRoute(m.id)) },
+      { id: "track-portafolio", title: "Proyecto Final de Portafolio", mods: modules.filter((m) => isPortafolioMod(m.id)) }
     ].filter((t) => t.mods.length > 0);
 
     const prepIcon = raw('<svg class="nav-entry-icon" aria-hidden="true" focusable="false"><use href="assets/sidebar-icons.svg#certamen-prep"></use></svg>');
@@ -225,90 +204,39 @@
           const hasChildren = headings.length > 0;
           const chExpanded = expandedNodes.has(ch.id);
           const chListId = `nav-children-${ch.id}`;
-          const subHtml = hasChildren
-            ? html`<ul id="${chListId}" class="nav-list nav-children">${headings.map(
-                (h) =>
-                  html`<li><a href="#${ch.id}" class="nav-sub-link" data-chapter-id="${ch.id}" data-section-id="${h.id}">${h.text}</a></li>`
-              )}</ul>`
-            : raw("");
-
+          const subHtml = hasChildren ? html`<ul id="${chListId}" class="nav-list nav-children">${headings.map((h) => html`<li><a href="#${ch.id}" class="nav-sub-link" data-chapter-id="${ch.id}" data-section-id="${h.id}">${h.text}</a></li>`)}</ul>` : raw("");
           const isCurrent = ch.id === ctx.currentChapterId;
-          return html`
-            <li class="nav-group ${chExpanded ? "is-expanded" : ""}" data-node-id="${ch.id}">
-              <div class="nav-row ${isCurrent ? "active" : ""}" data-chapter-row="${ch.id}">
-                ${
-                  hasChildren
-                    ? html`<button type="button" class="nav-toggle-caret" aria-expanded="${chExpanded ? "true" : "false"}" aria-controls="${chListId}" aria-label="Expandir o colapsar lección">▸</button>`
-                    : raw(`<span class="nav-caret-spacer" aria-hidden="true"></span>`)
-                }
-                <a href="#${ch.id}" class="nav-label" data-id="${ch.id}"${raw(isCurrent ? ' aria-current="page"' : "")}>${ch.title}</a>
-                <span class="nav-status-icon" data-chapter-status="${ch.id}" aria-hidden="true"></span>
-              </div>
-              ${subHtml}
-            </li>
-          `;
+          return html`<li class="nav-group ${chExpanded ? "is-expanded" : ""}" data-node-id="${ch.id}"><div class="nav-row ${isCurrent ? "active" : ""}" data-chapter-row="${ch.id}">${hasChildren ? html`<button type="button" class="nav-toggle-caret" aria-expanded="${chExpanded ? "true" : "false"}" aria-controls="${chListId}" aria-label="Expandir o colapsar lección">▸</button>` : raw(`<span class="nav-caret-spacer" aria-hidden="true"></span>`)}<a href="#${ch.id}" class="nav-label" data-id="${ch.id}"${raw(isCurrent ? ' aria-current="page"' : "")}>${ch.title}</a><span class="nav-status-icon" data-chapter-status="${ch.id}" aria-hidden="true"></span></div>${subHtml}</li>`;
         });
 
-        const extraTag = isSpecialtyRoute(mod.id)
-          ? raw(`<span class="nav-extra-badge">Ruta opcional</span>`)
-          : mod.id === "mod-18"
-            ? raw(`<span class="nav-extra-badge">Extra / Experto</span>`)
-            : isProMod(mod.id)
-              ? raw(`<span class="nav-extra-badge">Extra / Profesional</span>`)
-              : isIntermediateMod(mod.id)
-                ? raw(`<span class="nav-extra-badge">Extra / Intermedio</span>`)
-                : raw("");
-
-        return html`
-          <li class="nav-group ${modExpanded ? "is-expanded" : ""}" data-node-id="${mod.id}">
-            ${navRowBtns(mod.id, modExpanded, "módulo", html`${mod.title} ${extraTag}`, "is-module", html`<span class="nav-status-icon" data-module-status="${mod.id}" aria-hidden="true"></span>`)}
-            <ul id="${modListId}" class="nav-list nav-children">
-              ${chaptersHtml}
-              ${mod.id === "mod-0" ? html`<li><a href="#mdiag-inicial" class="nav-label">Evaluación diagnóstica</a></li>` : raw("")}
-              ${(() => {
-                const certRoute = PyBook.certamen?.routeFor(mod.id);
-                const prepRoute = PyBook.certamen?.prepRouteFor?.(mod.id);
-                if (!certRoute || !prepRoute) return raw("");
-                const entry = (r, txt, cls, ico, st) => {
-                  const cur = r === ctx.currentChapterId;
-                  return html`<li class="nav-group" data-node-id="${r}"><div class="nav-row is-certamen-entry ${cls} ${cur ? "active" : ""}" data-chapter-row="${r}"><span class="nav-caret-spacer" aria-hidden="true"></span><a href="#${r}" class="nav-label" data-id="${r}"${raw(cur ? ' aria-current="page"' : "")}>${txt}${ico || ""}</a><span class="nav-status-icon"${raw(st ? ` data-certamen-status="${st}"` : "")} aria-hidden="true"></span></div></li>`;
-                };
-                return html`${entry(prepRoute, html`<span>Preparación del certamen</span>`, "is-certamen-prep", prepIcon)}${entry(certRoute, PyBook.certamen.navTitleFor(mod), "", sidebarIcon("certamen"), mod.id)}`;
-              })()}
-            </ul>
-          </li>
-        `;
+        const extraTag = isSpecialtyRoute(mod.id) ? raw(`<span class="nav-extra-badge">Ruta opcional</span>`) : mod.id === "mod-18" ? raw(`<span class="nav-extra-badge">Extra / Experto</span>`) : isProMod(mod.id) ? raw(`<span class="nav-extra-badge">Extra / Profesional</span>`) : isIntermediateMod(mod.id) ? raw(`<span class="nav-extra-badge">Extra / Intermedio</span>`) : raw("");
+        return html`<li class="nav-group ${modExpanded ? "is-expanded" : ""}" data-node-id="${mod.id}">${navRowBtns(mod.id, modExpanded, "módulo", html`${mod.title} ${extraTag}`, "is-module", html`<span class="nav-status-icon" data-module-status="${mod.id}" aria-hidden="true"></span>`)}<ul id="${modListId}" class="nav-list nav-children">${chaptersHtml}${mod.id === "mod-0" ? html`<li><a href="#mdiag-inicial" class="nav-label">Evaluación diagnóstica</a></li>` : raw("")}${(() => {
+          const certRoute = PyBook.certamen?.routeFor(mod.id);
+          const prepRoute = PyBook.certamen?.prepRouteFor?.(mod.id);
+          if (!certRoute || !prepRoute) return raw("");
+          const entry = (r, txt, cls, ico, st) => {
+            const cur = r === ctx.currentChapterId;
+            return html`<li class="nav-group" data-node-id="${r}"><div class="nav-row is-certamen-entry ${cls} ${cur ? "active" : ""}" data-chapter-row="${r}"><span class="nav-caret-spacer" aria-hidden="true"></span><a href="#${r}" class="nav-label" data-id="${r}"${raw(cur ? ' aria-current="page"' : "")}>${txt}${ico || ""}</a><span class="nav-status-icon"${raw(st ? ` data-certamen-status="${st}"` : "")} aria-hidden="true"></span></div></li>`;
+          };
+          return html`${entry(prepRoute, html`<span>Preparación del certamen</span>`, "is-certamen-prep", prepIcon)}${entry(certRoute, PyBook.certamen.navTitleFor(mod), "", sidebarIcon("certamen"), mod.id)}`;
+        })()}</ul></li>`;
       });
 
       return html`<li class="nav-group ${trackExpanded ? "is-expanded" : ""}" data-node-id="${track.id}">${navRowBtns(track.id, trackExpanded, "bloque", html`${sidebarIcon("folder")}<span>${track.title}</span>`, "is-module nav-track-row")}<ul id="${trackListId}" class="nav-list nav-children">${modsHtml}</ul></li>`;
     });
 
-    const navMessage = (msg) =>
-      html`<li><div class="nav-row"><span class="nav-caret-spacer" aria-hidden="true"></span><span class="nav-label">${msg}</span></div></li>`;
+    const navMessage = (m) => html`<li><div class="nav-row"><span class="nav-caret-spacer" aria-hidden="true"></span><span class="nav-label">${m}</span></div></li>`;
     const renderCourseRoot = (id, label, icon, body) => html`<li class="nav-group ${expandedNodes.has(id) ? "is-expanded" : ""}" data-node-id="${id}">${navRowBtns(id, expandedNodes.has(id), `curso ${label}`, html`${icon}<span>${label}</span>`, "is-module nav-track-row nav-course-root", "", "nav-module-btn nav-course-btn")}<ul id="nav-children-${id}" class="nav-list nav-children">${body}</ul></li>`;
-
-    const syllabusMessage = (key, emptyMessage) => navMessage(
-      ctx[`${key}ManifestFailed`] ? "No se pudo cargar el temario. Cierra y vuelve a abrir para reintentar." :
-        ctx[`${key}Manifest`] ? emptyMessage : "Cargando temario..."
-    );
+    const syllabusMessage = (k, e) => navMessage(ctx[`${k}ManifestFailed`] ? "No se pudo cargar el temario. Reabre para reintentar." : ctx[`${k}Manifest`] ? e : "Cargando temario...");
     const textoHtml = renderInglesOutline(ctx.inglesManifest, "ingles");
     const listeningHtml = renderInglesOutline(ctx.listeningManifest, "ingles-listening");
     const speakingHtml = renderInglesOutline(ctx.speakingManifest, "ingles-speaking");
-    const optHtml = PyBook._renderOptimizacionOutline ? PyBook._renderOptimizacionOutline(ctx.optCatalog) : raw("");
-    const telHtml = PyBook._renderTel335Outline ? PyBook._renderTel335Outline(ctx.tel335Catalog) : raw("");
-    const inglesBody = html`
-      ${renderInglesTrack("ingles-track-texto", "Inglés · Texto (A1–C2)", textoHtml.value ? textoHtml : syllabusMessage("ingles", "Todavía no hay lecciones de Texto."), { icon: "book" })}
-      ${renderInglesTrack("ingles-track-listening", "Inglés · Listening (A1–C2)", listeningHtml.value ? listeningHtml : syllabusMessage("listening", "Las lecciones de Listening estarán disponibles próximamente."), { icon: "speaker" })}
-      ${renderInglesTrack("ingles-track-speaking", "Inglés · Speaking (A1–C2)", speakingHtml.value ? speakingHtml : syllabusMessage("speaking", "Las lecciones de Speaking estarán disponibles próximamente."), { icon: "microphone" })}
-      ${renderInglesTrack("ingles-track-examenes", "Certámenes por destreza (MCER A1–C2)", html`<li><div class="nav-row"><a href="#ingles-certamenes" class="nav-label" data-id="ingles-certamenes">Elegir destreza o simulacro</a></div></li>`, { icon: "certamen" })}
-      ${renderInglesTrack("ingles-track-anki", "Anki · Tarjetas de repaso (A1–C2)", html`<li><div class="nav-row"><a href="#ingles-anki" class="nav-label" data-id="ingles-anki">Abrir mazos y repaso</a></div></li>`, { icon: "review" })}
-    `;
-
-    PyBook.setSafeHtml(
-      els.nav,
-      html`<ul class="nav-list">${renderCourseRoot("course-python", "Python", sidebarIcon("python"), tracksHtml)}${renderCourseRoot("course-ingles", "Inglés", sidebarIcon("english"), inglesBody)}${renderCourseRoot("course-optimizacion", "Optimización", sidebarIcon("optimizacion"), optHtml.value ? optHtml : navMessage("Cargando temario..."))}${renderCourseRoot("course-tel335", "Aplicación web", sidebarIcon("web"), telHtml.value ? telHtml : navMessage("Cargando temario..."))}</ul>`
-    );
-    void escapeHtml;
+    const optHtml = PyBook._renderOptimizacionOutline?.(ctx.optCatalog) || raw("");
+    const telHtml = PyBook._renderTel335Outline?.(ctx.tel335Catalog) || raw("");
+    const rdHtml = PyBook._renderRedesOutline?.(ctx.redesCatalog) || raw("");
+    const inglesBody = html`${renderInglesTrack("ingles-track-texto", "Inglés · Texto (A1–C2)", textoHtml.value ? textoHtml : syllabusMessage("ingles", "Sin lecciones de Texto."), { icon: "book" })}${renderInglesTrack("ingles-track-listening", "Inglés · Listening (A1–C2)", listeningHtml.value ? listeningHtml : syllabusMessage("listening", "Próximamente."), { icon: "speaker" })}${renderInglesTrack("ingles-track-speaking", "Inglés · Speaking (A1–C2)", speakingHtml.value ? speakingHtml : syllabusMessage("speaking", "Próximamente."), { icon: "microphone" })}${renderInglesTrack("ingles-track-examenes", "Certámenes por destreza (MCER A1–C2)", html`<li><div class="nav-row"><a href="#ingles-certamenes" class="nav-label" data-id="ingles-certamenes">Elegir destreza o simulacro</a></div></li>`, { icon: "certamen" })}${renderInglesTrack("ingles-track-anki", "Anki · Tarjetas de repaso (A1–C2)", html`<li><div class="nav-row"><a href="#ingles-anki" class="nav-label" data-id="ingles-anki">Abrir mazos y repaso</a></div></li>`, { icon: "review" })}`;
+    const loadMsg = navMessage("Cargando temario...");
+    PyBook.setSafeHtml(els.nav, html`<ul class="nav-list">${renderCourseRoot("course-python", "Python", sidebarIcon("python"), tracksHtml)}${renderCourseRoot("course-ingles", "Inglés", sidebarIcon("english"), inglesBody)}${renderCourseRoot("course-optimizacion", "Optimización", sidebarIcon("optimizacion"), optHtml.value ? optHtml : loadMsg)}${renderCourseRoot("course-tel335", "Aplicación web", sidebarIcon("web"), telHtml.value ? telHtml : loadMsg)}${renderCourseRoot("course-redes", "Redes de computadoras", sidebarIcon("redes"), rdHtml.value ? rdHtml : loadMsg)}</ul>`);
   }
 
   function setMainInert(state) {
@@ -369,7 +297,7 @@
                 ensureManifest(track).then(refreshSidebar, refreshSidebar);
               }
             }
-            for (const [nid, ck, fn] of [["course-optimizacion","optCatalog","Optimizacion"],["course-tel335","tel335Catalog","Tel335"]]) {
+            for (const [nid, ck, fn] of [["course-optimizacion","optCatalog","Optimizacion"],["course-tel335","tel335Catalog","Tel335"],["course-redes","redesCatalog","Redes"]]) {
               if (nodeId === nid && !ctx[ck]) PyBook[`ensure${fn}Route`]?.().then(() => PyBook[`_ensure${fn}Catalog`]?.()).then(refreshSidebar);
             }
             expandedNodes.add(nodeId);

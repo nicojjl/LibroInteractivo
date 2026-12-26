@@ -1,0 +1,136 @@
+{
+  "course": {
+    "id": "redes",
+    "title": "Redes de computadoras",
+    "subtitle": "Comprende, construye y diagnostica redes desde una primera LAN hasta IPv6 y diagnóstico integrado mediante laboratorios deterministas.",
+    "totalModules": 8,
+    "totalLessons": 32,
+    "totalLabs": 8,
+    "plannedMinutesPerLesson": "25–30 min (planificación; pendiente de piloto humano)"
+  },
+  "welcomeId": "redes-bienvenida",
+  "freeLabId": "redes-laboratorio",
+  "labsFile": "redes/data/labs.json",
+  "modules": [
+    {
+      "id": "redes-m01",
+      "code": "M01",
+      "title": "M01 · Tu primera LAN",
+      "description": "Dispositivos, puertos, cableado, IPv4 con máscara y primer ping.",
+      "dataFile": "redes/data/modules/m01.json",
+      "labId": "redes-m01-lab",
+      "labTitle": "Certamen M01 · Conecta una sala de clases",
+      "lessons": [
+        { "id": "redes-m01-l1", "code": "M01 · C1", "rawTitle": "Dispositivos y puertos", "shortTitle": "C1 · Dispositivos y puertos", "plannedMinutes": 25 },
+        { "id": "redes-m01-l2", "code": "M01 · C2", "rawTitle": "Cableado y estado del enlace", "shortTitle": "C2 · Cableado y enlace", "plannedMinutes": 25 },
+        { "id": "redes-m01-l3", "code": "M01 · C3", "rawTitle": "IPv4 y máscara de red", "shortTitle": "C3 · IPv4 y máscara", "plannedMinutes": 28 },
+        { "id": "redes-m01-l4", "code": "M01 · C4", "rawTitle": "Tu primer ping y qué evidencia aporta", "shortTitle": "C4 · Primer ping", "plannedMinutes": 27 }
+      ]
+    },
+    {
+      "id": "redes-m02",
+      "code": "M02",
+      "title": "M02 · Qué ocurre al enviar un ping",
+      "description": "Tramas y MAC, aprendizaje del switch, ARP e ICMP paso a paso.",
+      "dataFile": "redes/data/modules/m02.json",
+      "labId": "redes-m02-lab",
+      "labTitle": "Certamen M02 · Sigue un paquete",
+      "lessons": [
+        { "id": "redes-m02-l1", "code": "M02 · C1", "rawTitle": "Tramas Ethernet y direcciones MAC", "shortTitle": "C1 · Tramas y MAC", "plannedMinutes": 25 },
+        { "id": "redes-m02-l2", "code": "M02 · C2", "rawTitle": "Aprendizaje del switch por MAC de origen", "shortTitle": "C2 · Aprendizaje del switch", "plannedMinutes": 28 },
+        { "id": "redes-m02-l3", "code": "M02 · C3", "rawTitle": "ARP, difusión y caché local", "shortTitle": "C3 · ARP y caché", "plannedMinutes": 30 },
+        { "id": "redes-m02-l4", "code": "M02 · C4", "rawTitle": "ICMP Echo Request y Reply", "shortTitle": "C4 · ICMP", "plannedMinutes": 25 }
+      ]
+    },
+    {
+      "id": "redes-m03",
+      "code": "M03",
+      "title": "M03 · IPv4 y subredes",
+      "description": "Prefijos, red, broadcast, rangos utilizables y reparto de un bloque sin solapamientos.",
+      "dataFile": "redes/data/modules/m03.json",
+      "labId": "redes-m03-lab",
+      "labTitle": "Certamen M03 · Direcciona dos laboratorios",
+      "lessons": [
+        { "id": "redes-m03-l1", "code": "M03 · C1", "rawTitle": "Notación de prefijo y bits de red", "shortTitle": "C1 · Prefijo y bits", "plannedMinutes": 26 },
+        { "id": "redes-m03-l2", "code": "M03 · C2", "rawTitle": "Dirección de red y dirección de broadcast", "shortTitle": "C2 · Red y broadcast", "plannedMinutes": 28 },
+        { "id": "redes-m03-l3", "code": "M03 · C3", "rawTitle": "Rangos utilizables y capacidad de hosts", "shortTitle": "C3 · Rangos utilizables", "plannedMinutes": 28 },
+        { "id": "redes-m03-l4", "code": "M03 · C4", "rawTitle": "Reparto de un bloque en subredes disjuntas", "shortTitle": "C4 · Reparto de un bloque", "plannedMinutes": 30 }
+      ]
+    },
+    {
+      "id": "redes-m04",
+      "code": "M04",
+      "title": "M04 · Puerta de enlace y rutas",
+      "description": "Decisión local/remota, interfaces de router, rutas conectadas/estáticas y retorno.",
+      "dataFile": "redes/data/modules/m04.json",
+      "labId": "redes-m04-lab",
+      "labTitle": "Certamen M04 · Une dos sedes",
+      "lessons": [
+        { "id": "redes-m04-l1", "code": "M04 · C1", "rawTitle": "Decisión local o remota y puerta de enlace", "shortTitle": "C1 · Local vs. remoto", "plannedMinutes": 26 },
+        { "id": "redes-m04-l2", "code": "M04 · C2", "rawTitle": "Interfaces de router y estado up/down", "shortTitle": "C2 · Interfaces del router", "plannedMinutes": 28 },
+        { "id": "redes-m04-l3", "code": "M04 · C3", "rawTitle": "Rutas conectadas y rutas estáticas", "shortTitle": "C3 · Rutas estáticas", "plannedMinutes": 30 },
+        { "id": "redes-m04-l4", "code": "M04 · C4", "rawTitle": "Diagnóstico de la ruta de retorno", "shortTitle": "C4 · Diagnóstico de retorno", "plannedMinutes": 28 }
+      ]
+    },
+    {
+      "id": "redes-m05",
+      "code": "M05",
+      "title": "M05 · VLAN y enlaces troncales",
+      "description": "Segmentación de capa 2 con dos switches, puertos de acceso y troncales.",
+      "dataFile": "redes/data/modules/m05.json",
+      "labId": "redes-m05-lab",
+      "labTitle": "Certamen M05 · Separa dos departamentos",
+      "lessons": [
+        { "id": "redes-m05-l1", "code": "M05 · C1", "rawTitle": "Dominios de broadcast y por qué segmentar", "shortTitle": "C1 · Dominios de broadcast", "plannedMinutes": 25 },
+        { "id": "redes-m05-l2", "code": "M05 · C2", "rawTitle": "Puertos de acceso y pertenencia a VLAN", "shortTitle": "C2 · Puertos de acceso", "plannedMinutes": 28 },
+        { "id": "redes-m05-l3", "code": "M05 · C3", "rawTitle": "Enlaces troncales y VLAN permitidas", "shortTitle": "C3 · Enlaces troncales", "plannedMinutes": 30 },
+        { "id": "redes-m05-l4", "code": "M05 · C4", "rawTitle": "Diagnóstico de VLAN y aislamiento", "shortTitle": "C4 · Diagnóstico VLAN", "plannedMinutes": 27 }
+      ]
+    },
+    {
+      "id": "redes-m06",
+      "code": "M06",
+      "title": "M06 · DHCP y DNS",
+      "description": "Ámbitos DHCP, registros DNS y diagnóstico separado por IP y por nombre.",
+      "dataFile": "redes/data/modules/m06.json",
+      "labId": "redes-m06-lab",
+      "labTitle": "Certamen M06 · Habilita una sala nueva",
+      "lessons": [
+        { "id": "redes-m06-l1", "code": "M06 · C1", "rawTitle": "Configuración manual frente a automática", "shortTitle": "C1 · Manual vs. automática", "plannedMinutes": 25 },
+        { "id": "redes-m06-l2", "code": "M06 · C2", "rawTitle": "DHCP local: proceso DORA y parámetros", "shortTitle": "C2 · DHCP local", "plannedMinutes": 28 },
+        { "id": "redes-m06-l3", "code": "M06 · C3", "rawTitle": "DNS básico y resolución de nombres", "shortTitle": "C3 · DNS básico", "plannedMinutes": 28 },
+        { "id": "redes-m06-l4", "code": "M06 · C4", "rawTitle": "Diagnóstico por capas: concesión, IP y nombre", "shortTitle": "C4 · Diagnóstico por capas", "plannedMinutes": 28 }
+      ]
+    },
+    {
+      "id": "redes-m07",
+      "code": "M07",
+      "title": "M07 · IPv6 en una LAN",
+      "description": "Formato, compresión, prefijos /64, link-local, vecinos NDP y doble pila.",
+      "dataFile": "redes/data/modules/m07.json",
+      "labId": "redes-m07-lab",
+      "labTitle": "Certamen M07 · Activa IPv6 en una LAN existente",
+      "lessons": [
+        { "id": "redes-m07-l1", "code": "M07 · C1", "rawTitle": "Formato IPv6 y reglas de compresión", "shortTitle": "C1 · Formato y compresión", "plannedMinutes": 26 },
+        { "id": "redes-m07-l2", "code": "M07 · C2", "rawTitle": "Prefijos /64 y direcciones link-local", "shortTitle": "C2 · /64 y link-local", "plannedMinutes": 28 },
+        { "id": "redes-m07-l3", "code": "M07 · C3", "rawTitle": "Descubrimiento de vecinos (NDP) y DAD", "shortTitle": "C3 · Vecinos NDP y DAD", "plannedMinutes": 30 },
+        { "id": "redes-m07-l4", "code": "M07 · C4", "rawTitle": "Diagnóstico en doble pila (IPv4 + IPv6)", "shortTitle": "C4 · Doble pila", "plannedMinutes": 27 }
+      ]
+    },
+    {
+      "id": "redes-m08",
+      "code": "M08",
+      "title": "M08 · Diagnóstico integrado",
+      "description": "Inventario, hipótesis, reparación ordenada por capas y pruebas de regresión.",
+      "dataFile": "redes/data/modules/m08.json",
+      "labId": "redes-m08-lab",
+      "labTitle": "Certamen M08 · Recupera una oficina",
+      "lessons": [
+        { "id": "redes-m08-l1", "code": "M08 · C1", "rawTitle": "Inventario y mapa real frente a lo documentado", "shortTitle": "C1 · Inventario", "plannedMinutes": 25 },
+        { "id": "redes-m08-l2", "code": "M08 · C2", "rawTitle": "Formulación de hipótesis verificables", "shortTitle": "C2 · Hipótesis", "plannedMinutes": 26 },
+        { "id": "redes-m08-l3", "code": "M08 · C3", "rawTitle": "Reparación ordenada por capas", "shortTitle": "C3 · Reparación por capas", "plannedMinutes": 28 },
+        { "id": "redes-m08-l4", "code": "M08 · C4", "rawTitle": "Pruebas de regresión e informe técnico", "shortTitle": "C4 · Regresión e informe", "plannedMinutes": 28 }
+      ]
+    }
+  ]
+}
