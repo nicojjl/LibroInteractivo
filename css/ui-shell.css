@@ -99,9 +99,28 @@
   opacity: 1;
 }
 
-/* Mantener altura/ancho estable al abrir/cerrar en móvil y escritorio */
+/* Mantener encabezado apilado limpio debajo del nombre del libro en escritorio y móvil */
 .sidebar-header {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
   gap: 0.2rem;
+  position: relative;
+}
+
+.sidebar-header .brand-link {
+  padding-right: 2rem;
+}
+
+.sidebar-header #sidebar-close {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.75rem;
+}
+
+.ui-custom-panel input[type="range"],
+.ui-custom-panel input[type="checkbox"] {
+  accent-color: var(--accent);
 }
 
 /* Encargo 04: Navegación del índice con jerarquía, fila clicable completa y cero salto al seleccionar */

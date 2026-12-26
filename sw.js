@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "143579f03f";
+const CACHE_VERSION = "51a881b82a";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -34,6 +34,7 @@ const PRECACHE_SHELL = [
   "blood/optimizacion/kernels.mjs",
   "css/lenguajes.css?v=67dd423f",
   "css/pasos-idea.css?v=1ff09ce1",
+  "css/ui-shell.css",
   "data/certamenes/m1.js",
   "data/certamenes/m10.js",
   "data/certamenes/m11.js",
@@ -74,6 +75,7 @@ const PRECACHE_SHELL = [
   "js/seo-redirect.js",
   "js/storage.js?v=43b3a06a",
   "js/tel335-route.js",
+  "js/ui-shell.js",
   "manifest.webmanifest?v=062ac110",
   "optimizacion/data/caso-telematico.json",
   "optimizacion/data/encargos.json",
