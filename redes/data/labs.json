@@ -640,6 +640,191 @@
         ],
         "expectedOutput": "R-Norte> show ip route\n  S  192.168.2.0/24 vía 10.0.0.2\nR-Sur> show ip route\n  S  192.168.1.0/24 vía 10.0.0.1"
       }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "redes-m05-lab",
+      "moduleId": "redes-m05",
+      "code": "M05 · Certamen",
+      "title": "Separa dos departamentos",
+      "estimatedMinutes": 40,
+      "timeNote": "Planificación orientativa (pendiente de piloto humano)",
+      "brief": "Conecta dos switches con un enlace troncal que permita VLAN 10 (Finanzas) y VLAN 20 (Soporte). Corrige el puerto de acceso erróneo de PC-V10-B y la lista de VLAN permitidas del troncal para lograr comunicación intra-VLAN y aislamiento entre departamentos.",
+      "initialTopology": {
+        "version": 2,
+        "nodes": [
+          {
+            "id": "pc-v10-a",
+            "type": "pc",
+            "label": "PC-V10-A",
+            "ip": "192.168.50.10",
+            "prefix": 24,
+            "gateway": "",
+            "mac": "02:AA:00:00:00:41",
+            "x": 14,
+            "y": 28
+          },
+          {
+            "id": "pc-v20-a",
+            "type": "pc",
+            "label": "PC-V20-A",
+            "ip": "192.168.50.20",
+            "prefix": 24,
+            "gateway": "",
+            "mac": "02:AA:00:00:00:42",
+            "x": 14,
+            "y": 72
+          },
+          {
+            "id": "sw-1",
+            "type": "switch",
+            "label": "Switch-1",
+            "ports": 24,
+            "mac": "02:AA:00:00:00:81",
+            "x": 38,
+            "y": 50
+          },
+          {
+            "id": "sw-2",
+            "type": "switch",
+            "label": "Switch-2",
+            "ports": 24,
+            "mac": "02:AA:00:00:00:82",
+            "x": 62,
+            "y": 50
+          },
+          {
+            "id": "pc-v10-b",
+            "type": "pc",
+            "label": "PC-V10-B",
+            "ip": "192.168.50.11",
+            "prefix": 24,
+            "gateway": "",
+            "mac": "02:AA:00:00:00:43",
+            "x": 86,
+            "y": 28
+          },
+          {
+            "id": "pc-v20-b",
+            "type": "pc",
+            "label": "PC-V20-B",
+            "ip": "192.168.50.21",
+            "prefix": 24,
+            "gateway": "",
+            "mac": "02:AA:00:00:00:44",
+            "x": 86,
+            "y": 72
+          }
+        ],
+        "links": [
+          {
+            "id": "l-v10-a",
+            "from": "pc-v10-a",
+            "to": "sw-1",
+            "fromPort": "Fa0/1",
+            "toPort": "Fa0/1",
+            "mode": "access",
+            "vlan": 10
+          },
+          {
+            "id": "l-v20-a",
+            "from": "pc-v20-a",
+            "to": "sw-1",
+            "fromPort": "Fa0/1",
+            "toPort": "Fa0/2",
+            "mode": "access",
+            "vlan": 20
+          },
+          {
+            "id": "lnk-trunk",
+            "from": "sw-1",
+            "to": "sw-2",
+            "fromPort": "Gi0/1",
+            "toPort": "Gi0/1",
+            "mode": "trunk",
+            "allowedVlans": [
+              10
+            ]
+          },
+          {
+            "id": "l-v10-b",
+            "from": "sw-2",
+            "to": "pc-v10-b",
+            "fromPort": "Fa0/1",
+            "toPort": "Fa0/1",
+            "mode": "access",
+            "vlan": 1
+          },
+          {
+            "id": "l-v20-b",
+            "from": "sw-2",
+            "to": "pc-v20-b",
+            "fromPort": "Fa0/2",
+            "toPort": "Fa0/1",
+            "mode": "access",
+            "vlan": 20
+          }
+        ]
+      },
+      "capabilities": {
+        "addPc": false,
+        "addSwitch": false,
+        "addRouter": false,
+        "vlans": true,
+        "dhcpDns": false,
+        "ipv6": false
+      },
+      "evidencePrompts": [
+        {
+          "id": "m05-ev1",
+          "prompt": "¿Qué ocurría cuando el troncal tenía allowed=10 y faltaba 20?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Solo VLAN 20 quedaba cortada entre los switches; VLAN 10 seguía cruzando."
+            },
+            {
+              "id": "b",
+              "text": "Ambos switches se apagaban por completo."
+            },
+            {
+              "id": "c",
+              "text": "VLAN 10 y VLAN 20 se mezclaban en un solo broadcast."
+            }
+          ],
+          "correct": "a",
+          "hint": "El filtro del troncal afecta únicamente a las VLAN omitidas."
+        },
+        {
+          "id": "m05-ev2",
+          "prompt": "¿Por qué debe fallar el ping de PC-V10-A a PC-V20-B tras reparar la topología?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Porque pertenecen a VLANs distintas y no existe router en esta red L2."
+            },
+            {
+              "id": "b",
+              "text": "Porque sus IPs están mal escritas."
+            },
+            {
+              "id": "c",
+              "text": "Porque falta el cable entre Switch-1 y Switch-2."
+            }
+          ],
+          "correct": "a",
+          "hint": "El aislamiento entre departamentos es un requisito de capa 2."
+        }
+      ],
+      "referenceSolution": {
+        "summary": "Mover PC-V10-B a VLAN 10 y permitir VLAN 10 y 20 en el enlace troncal entre Switch-1 y Switch-2.",
+        "steps": [
+          "Selecciona PC-V10-B y cambia su enlace de acceso a VLAN 10.",
+          "Selecciona Switch-1, edita el troncal hacia Switch-2 a 10,20 y pulsa OK.",
+          "Comprueba ping intra-VLAN (V10 OK, V20 OK) y aislamiento (V10 ↔ V20 falla)."
+        ],
+        "expectedOutput": "Switch-1> show vlan brief\n  Gi0/1 -> Switch-2  TRUNK  allowed=10,20\nPC-V10-A -> PC-V10-B: OK\nPC-V20-A -> PC-V20-B: OK\nPC-V10-A -> PC-V20-B: Fallo (aislado)"
+      }
     }
   ]
 }
