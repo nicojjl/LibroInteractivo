@@ -615,7 +615,7 @@ impl LabEngineV2 {
         let mut step = 1u32;
 
         let (Some(src), Some(dst)) = (self.find_node(src_id).cloned(), self.find_node(dst_id).cloned()) else {
-            let msg = "Equipo de origen o destino no encontrado.".into();
+            let msg: String = "Equipo de origen o destino no encontrado.".into();
             self.events.push(EvEvent { step, proto: "ERROR".into(), kind: "NODE_NOT_FOUND".into(), from: src_id.into(), to: dst_id.into(), link_id: String::new(), reason: msg.clone(), vlan: 0, ttl: 0 });
             self.last_status = "error".into();
             self.last_summary = msg.clone();
@@ -794,7 +794,7 @@ impl LabEngineV2 {
             return (false, "Equipo no encontrado.".into());
         };
         if expand_ipv6(&src.ipv6).is_none() || expand_ipv6(&dst.ipv6).is_none() {
-            let msg = "Ping6 fallido: dirección IPv6 faltante o inválida.".into();
+            let msg: String = "Ping6 fallido: dirección IPv6 faltante o inválida.".into();
             self.events.push(EvEvent { step, proto: "ERROR".into(), kind: "INVALID_IPV6".into(), from: src.id.clone(), to: dst.id.clone(), link_id: String::new(), reason: msg.clone(), vlan: 0, ttl: 0 });
             self.last_status = "error".into();
             self.last_summary = msg.clone();
@@ -1223,7 +1223,7 @@ impl LabEngineV2 {
                 });
                 checks.push(if v4_ok { chk_ok("m07-f-v4", "functioning", "IPv4", 15, "Continuidad del servicio IPv4 (doble pila)", "IPv4 sigue operativo.", "pc-1") } else { chk_pend("m07-f-v4", "functioning", "IPv4", 15, "Continuidad del servicio IPv4 (doble pila)", &v4_msg, "pc-1", "No rompas la configuración IPv4 existente.") });
                 checks.push(if valid { chk_ok("m07-c-v6", "constraints", "IPv6", 15, "Direcciones IPv6 válidas dentro de 2001:db8:10::/64", "Prefijo /64 válido (se aceptan formas equivalentes).", "pc-2") } else { chk_pend("m07-c-v6", "constraints", "IPv6", 15, "Direcciones IPv6 válidas dentro de 2001:db8:10::/64", "Configura direcciones en 2001:db8:10::/64.", "pc-2", "Ejemplo: 2001:db8:10::20.") });
-                checks.push(if dup.is_none() { chk_ok("m07-c-dad", "constraints", "IPv6", 15, "Sin direcciones IPv6 duplicadas (DAD limpio)", "Sin conflictos DAD.", "pc-2") } else { chk_pend("m07-c-dad", "constraints", "IPv6", 15, "Sin direcciones IPv6 duplicadas (DAD limpio)", &format!("Conflicto DAD en {} (equivalente expandida/comprimida).", dup.unwrap()), "pc-2", "Asigna una IPv6 distinta a PC-2.") });
+                checks.push(if dup.is_none() { chk_ok("m07-c-dad", "constraints", "IPv6", 15, "Sin direcciones IPv6 duplicadas (DAD limpio)", "Sin conflictos DAD.", "pc-2") } else { chk_pend("m07-c-dad", "constraints", "IPv6", 15, "Sin direcciones IPv6 duplicadas (DAD limpio)", &format!("Conflicto DAD en {} (equivalente expandida/comprimida).", dup.as_deref().unwrap_or("")), "pc-2", "Asigna una IPv6 distinta a PC-2.") });
                 checks.push(self.check_ev("m07-e-v6", "Evidencias", 10, "Evidencia práctica: ping6 exitoso PC-1 ↔ PC-2", |e| pair(e, "ping6", "pc-1", "pc-2", true), "Ejecuta Enviar ping6 entre PC-1 y PC-2.", "pc-1", if dup.is_some() { "Resuelve primero el duplicado IPv6." } else { "" }));
                 checks.push(self.check_ev("m07-e-v4", "Evidencias", 10, "Evidencia práctica: ping IPv4 exitoso PC-1 ↔ PC-2", |e| pair(e, "ping", "pc-1", "pc-2", true), "Ejecuta Enviar ping (IPv4) entre PC-1 y PC-2.", "pc-1", ""));
             }
@@ -1756,6 +1756,11 @@ impl LabEngineV2 {
 mod tests {
     use super::*;
 
+    fn node_mut<'a>(e: &'a mut LabEngineV2, id: &str) -> &'a mut DeviceV2 {
+        let idx = e.node_idx(id).unwrap();
+        &mut e.nodes[idx]
+    }
+
     #[test]
     fn m01_partial_blocked_complete_and_disconnect() {
         let mut e = LabEngineV2::new();
@@ -1765,8 +1770,8 @@ mod tests {
         assert!(ev0.contains("Revisa la dirección o el prefijo de PC-2"));
         assert!(ev0.contains("\"status\":\"blocked\""));
         // Reparar IP PC-2 + conectar y configurar PC-3 en puerto equivalente Fa0/7
-        e.nodes[e.node_idx("pc-2").unwrap()].ip = "192.168.10.20".into();
-        e.nodes[e.node_idx("pc-3").unwrap()].ip = "192.168.10.30".into();
+        node_mut(&mut e, "pc-2").ip = "192.168.10.20".into();
+        node_mut(&mut e, "pc-3").ip = "192.168.10.30".into();
         e.links.push(make_link("lnk-3", "pc-3", "sw-0", "Fa0/1", "Fa0/7", "access", 1, vec![]));
         e.bump_rev();
         assert!(e.ping_ipv4("pc-1", "pc-2", true).0);
@@ -1805,7 +1810,7 @@ mod tests {
         let mut e = LabEngineV2::new();
         e.load_lab("redes-m03", "A").unwrap();
         for (id, ip, p) in [("pc-a1", "10.20.0.10", 26), ("pc-a2", "10.20.0.11", 26), ("pc-b1", "10.20.0.30", 27), ("pc-b2", "10.20.0.31", 27)] {
-            let n = &mut e.nodes[e.node_idx(id).unwrap()];
+            let n = node_mut(&mut e, id);
             n.ip = ip.into(); n.prefix = p;
         }
         e.bump_rev();
@@ -1813,7 +1818,7 @@ mod tests {
         assert!(ev.contains("Solapamiento de subredes"));
         // Plan válido equivalente (/26 + /27 en 10.20.0.128)
         for (id, ip, p) in [("pc-b1", "10.20.0.130", 27), ("pc-b2", "10.20.0.131", 27)] {
-            let n = &mut e.nodes[e.node_idx(id).unwrap()];
+            let n = node_mut(&mut e, id);
             n.ip = ip.into(); n.prefix = p;
         }
         e.bump_rev();
@@ -1826,12 +1831,12 @@ mod tests {
     fn m04_missing_return_route_detected() {
         let mut e = LabEngineV2::new();
         e.load_lab("redes-m04", "A").unwrap();
-        e.nodes[e.node_idx("r-sur").unwrap()].interfaces[1].up = true;
-        e.nodes[e.node_idx("r-norte").unwrap()].static_routes.push(StaticRoute { dst: "192.168.2.0".into(), prefix: 24, next_hop: "10.0.0.2".into() });
+        node_mut(&mut e, "r-sur").interfaces[1].up = true;
+        node_mut(&mut e, "r-norte").static_routes.push(StaticRoute { dst: "192.168.2.0".into(), prefix: 24, next_hop: "10.0.0.2".into() });
         e.bump_rev();
         let (ok, msg) = e.ping_ipv4("pc-norte", "pc-sur", true);
         assert!(!ok && msg.contains("NO_RETURN"), "got {}", msg);
-        e.nodes[e.node_idx("r-sur").unwrap()].static_routes.push(StaticRoute { dst: "192.168.1.0".into(), prefix: 24, next_hop: "10.0.0.1".into() });
+        node_mut(&mut e, "r-sur").static_routes.push(StaticRoute { dst: "192.168.1.0".into(), prefix: 24, next_hop: "10.0.0.1".into() });
         e.bump_rev();
         assert!(e.ping_ipv4("pc-norte", "pc-sur", true).0);
         assert!(e.ping_ipv4("pc-sur", "pc-norte", true).0);
@@ -1860,18 +1865,18 @@ mod tests {
     fn m06_manual_ip_rejected_and_dns_states_distinct() {
         let mut e = LabEngineV2::new();
         e.load_lab("redes-m06", "A").unwrap();
-        e.nodes[e.node_idx("pc-c1").unwrap()].ip = "192.168.30.50".into();
-        e.nodes[e.node_idx("pc-c1").unwrap()].ip_source = "static".into();
+        node_mut(&mut e, "pc-c1").ip = "192.168.30.50".into();
+        node_mut(&mut e, "pc-c1").ip_source = "static".into();
         assert!(e.evaluate_json("a", "b").contains("no acredita DHCP"));
-        e.nodes[e.node_idx("srv-1").unwrap()].dhcp.as_mut().unwrap().enabled = true;
+        node_mut(&mut e, "srv-1").dhcp.as_mut().unwrap().enabled = true;
         e.bump_rev();
         assert!(e.dhcp_renew("pc-c1", true).is_ok());
         assert!(e.dhcp_renew("pc-c2", true).is_ok());
         assert!(e.ping_ipv4("pc-c1", "srv-1", true).0);
         assert!(e.evaluate_json("a", "b").contains("La IP responde pero el nombre no se resuelve"));
-        e.nodes[e.node_idx("srv-1").unwrap()].dns_cfg.as_mut().unwrap().records.insert("portal.sala.example".into(), "192.168.30.99".into());
+        node_mut(&mut e, "srv-1").dns_cfg.as_mut().unwrap().records.insert("portal.sala.example".into(), "192.168.30.99".into());
         assert!(e.evaluate_json("a", "b").contains("dirección incorrecta"));
-        e.nodes[e.node_idx("srv-1").unwrap()].dns_cfg.as_mut().unwrap().records.insert("portal.sala.example".into(), "192.168.30.10".into());
+        node_mut(&mut e, "srv-1").dns_cfg.as_mut().unwrap().records.insert("portal.sala.example".into(), "192.168.30.10".into());
         assert!(e.resolve_dns("pc-c1", "portal.sala.example", true).is_ok());
         assert!(e.evaluate_json("a", "b").contains("\"total\":100"));
     }
@@ -1882,7 +1887,7 @@ mod tests {
         e.load_lab("redes-m07", "A").unwrap();
         assert!(e.duplicate_ipv6().is_some());
         assert!(e.evaluate_json("a", "b").contains("DAD"));
-        e.nodes[e.node_idx("pc-2").unwrap()].ipv6 = "2001:0db8:0010:0000:0000:0000:0000:0020".into();
+        node_mut(&mut e, "pc-2").ipv6 = "2001:0db8:0010:0000:0000:0000:0000:0020".into();
         e.bump_rev();
         assert!(e.duplicate_ipv6().is_none());
         assert!(e.ping_ipv6("pc-1", "pc-2", true).0);
@@ -1911,7 +1916,7 @@ mod tests {
         b.links.iter_mut().find(|l| l.id == "l-a2").unwrap().vlan = 10;
         let sb = b.node_idx("srv-ofi").unwrap();
         b.nodes[sb].dns_cfg.as_mut().unwrap().records.insert("intranet.oficina.example".into(), "192.168.10.5".into());
-        b.nodes[b.node_idx("pc-adm1").unwrap()].dns = "192.168.10.5".into();
+        node_mut(&mut b, "pc-adm1").dns = "192.168.10.5".into();
         b.bump_rev();
         assert!(b.dhcp_renew("pc-adm2", true).is_ok());
         assert!(b.ping_ipv4("pc-adm1", "pc-adm2", true).0);
