@@ -1163,32 +1163,13 @@
       }
 
       if (inspectorTab === "console" && n.type !== "cloud") {
-        const term = el("div", "rlab-term pt-insp-term");
-        term.setAttribute("role", "log");
-        term.setAttribute("aria-live", "polite");
-        const lines = state.consoleHistory[n.id] || [];
-        if (!lines.length) term.appendChild(el("p", "", "Escribe un comando (ej. help, ipconfig, show ip route)."));
-        lines.forEach((item) => term.appendChild(el("p", `is-${item.kind}`, item.text)));
-
-        const cForm = el("form", "rlab-fields");
-        const cInp = el("input");
-        cInp.type = "text";
-        cInp.id = "pt-insp-con-input";
-        cInp.placeholder = "ipconfig / ping / help";
-        cInp.style.flex = "1";
-        cInp.style.minWidth = "120px";
-        cInp.setAttribute("aria-label", `Comando en ${n.label}`);
-        const cBtn = el("button", "rlab-btn rlab-btn-primary", "Ejecutar");
-        cBtn.type = "submit";
-        cForm.append(cInp, cBtn);
-        cForm.addEventListener("submit", (e) => {
-          e.preventDefault();
-          state = E.runCommand(state, n.id, cInp.value).state;
-          persist();
-          render();
-          container.querySelector("#pt-insp-con-input")?.focus();
+        const cmdBox = buildCmdPrompt(n, {
+          inputId: "pt-insp-con-input",
+          showPicker: false,
+          extraTermCls: "pt-insp-term",
+          onClose: () => { inspectorTab = "config"; render(); },
         });
-        panel.append(term, cForm);
+        panel.appendChild(cmdBox);
         return panel;
       }
 
@@ -1560,55 +1541,51 @@
       return box;
     }
 
-    function buildConsole() {
-      const wrap = el("div", "rlab-panel pt-con-card");
-      const nodes = state.nodes.filter((n) => n.type !== "cloud");
-      if (!nodes.length) {
-        wrap.appendChild(el("p", "", "Agrega al menos un equipo en Topología para usar la consola."));
-        return wrap;
-      }
-      if (!nodes.some((n) => n.id === consoleNodeId)) consoleNodeId = nodes[0].id;
-      const curNode = nodes.find((n) => n.id === consoleNodeId) || nodes[0];
+    function buildCmdPrompt(curNode, { inputId = "rlab-con-input", showPicker = true, extraTermCls = "", onClose = null } = {}) {
+      const wrap = el("div", "pt-cmd-wrap");
+      const nodes = state.nodes.filter((x) => x.type !== "cloud");
       const promptName = curNode.label || "PC-1";
 
       const top = el("div", "pt-con-toolbar");
-      const fNode = el("div", "pt-con-node-wrap");
-      const lNode = el("label", "pt-con-lbl", "Equipo:");
-      lNode.htmlFor = "rlab-con-node";
-      const sel = el("select", "pt-con-select");
-      sel.id = "rlab-con-node";
-      nodes.forEach((n) => {
-        const opt = el("option", "", n.label);
-        opt.value = n.id;
-        if (n.id === consoleNodeId) opt.selected = true;
-        sel.appendChild(opt);
-      });
-      sel.addEventListener("change", () => { consoleNodeId = sel.value; render(); });
-      fNode.append(lNode, sel);
-      top.appendChild(fNode);
+      if (showPicker) {
+        const fNode = el("div", "pt-con-node-wrap");
+        const lNode = el("label", "pt-con-lbl", "Equipo:");
+        lNode.htmlFor = "rlab-con-node";
+        const sel = el("select", "pt-con-select");
+        sel.id = "rlab-con-node";
+        nodes.forEach((n) => {
+          const opt = el("option", "", n.label);
+          opt.value = n.id;
+          if (n.id === curNode.id) opt.selected = true;
+          sel.appendChild(opt);
+        });
+        sel.addEventListener("change", () => { consoleNodeId = sel.value; render(); });
+        fNode.append(lNode, sel);
+        top.appendChild(fNode);
+      }
 
       ["ipconfig", "ping", "arp -a", "show mac address-table", "show ip route", "help"].forEach((q) => {
         const qb = el("button", "rlab-btn pt-con-chip", q);
         qb.type = "button";
         qb.addEventListener("click", () => {
           if (q === "ping") {
-            const peer = state.nodes.find((o) => o.id !== consoleNodeId && o.ip);
-            const inpEl = container.querySelector("#rlab-con-input");
+            const peer = state.nodes.find((o) => o.id !== curNode.id && o.ip);
+            const inpEl = container.querySelector(`#${inputId}`);
             if (peer) {
-              state = E.runCommand(state, consoleNodeId, `ping ${peer.ip}`).state;
+              state = E.runCommand(state, curNode.id, `ping ${peer.ip}`).state;
               persist();
               render();
-              container.querySelector("#rlab-con-input")?.focus();
+              container.querySelector(`#${inputId}`)?.focus();
             } else if (inpEl) {
               inpEl.value = "ping ";
               inpEl.focus();
             }
             return;
           }
-          state = E.runCommand(state, consoleNodeId, q).state;
+          state = E.runCommand(state, curNode.id, q).state;
           persist();
           render();
-          container.querySelector("#rlab-con-input")?.focus();
+          container.querySelector(`#${inputId}`)?.focus();
         });
         top.appendChild(qb);
       });
@@ -1618,15 +1595,18 @@
       const barTitle = el("span", "pt-cmd-title", curNode.type === "pc" || curNode.type === "server" ? `Command Prompt — ${promptName}` : `CLI — ${promptName}`);
       const barClose = el("button", "pt-cmd-close", "X");
       barClose.type = "button";
-      barClose.setAttribute("aria-label", "Volver a Topología");
-      barClose.title = "Volver a Topología";
-      barClose.addEventListener("click", () => { activeTab = "topology"; render(); });
+      barClose.setAttribute("aria-label", "Cerrar consola");
+      barClose.title = "Cerrar consola";
+      barClose.addEventListener("click", () => {
+        if (typeof onClose === "function") onClose();
+        else { activeTab = "topology"; render(); }
+      });
       bar.append(barTitle, barClose);
 
-      const term = el("div", "rlab-term pt-cmd-body");
+      const term = el("div", `rlab-term pt-cmd-body ${extraTermCls}`.trim());
       term.setAttribute("role", "log");
       term.setAttribute("aria-live", "polite");
-      const lines = state.consoleHistory[consoleNodeId] || [];
+      const lines = state.consoleHistory[curNode.id] || [];
       if (!lines.length) {
         term.appendChild(el("p", "pt-cmd-hint", `Escribe un comando (ej. help, ping 192.168.1.20).`));
       }
@@ -1644,24 +1624,37 @@
 
       const form = el("form", "pt-cmd-form");
       const pLbl = el("label", "pt-cmd-prompt", `${promptName}>`);
-      pLbl.htmlFor = "rlab-con-input";
+      pLbl.htmlFor = inputId;
       const inp = el("input", "pt-cmd-input");
       inp.type = "text";
-      inp.id = "rlab-con-input";
+      inp.id = inputId;
       inp.placeholder = "escribe un comando (ej. help, ping 192.168.1.20)";
-      inp.setAttribute("aria-label", "Comando de consola");
+      inp.setAttribute("aria-label", `Comando en ${promptName}`);
       const sub = el("button", "rlab-btn rlab-btn-primary pt-cmd-run", "Ejecutar");
       sub.type = "submit";
       form.append(pLbl, inp, sub);
       form.addEventListener("submit", (e) => {
         e.preventDefault();
-        state = E.runCommand(state, consoleNodeId, inp.value).state;
+        state = E.runCommand(state, curNode.id, inp.value).state;
         persist();
         render();
-        container.querySelector("#rlab-con-input")?.focus();
+        container.querySelector(`#${inputId}`)?.focus();
       });
 
       wrap.append(top, win, form);
+      return wrap;
+    }
+
+    function buildConsole() {
+      const wrap = el("div", "rlab-panel pt-con-card");
+      const nodes = state.nodes.filter((n) => n.type !== "cloud");
+      if (!nodes.length) {
+        wrap.appendChild(el("p", "", "Agrega al menos un equipo en Topología para usar la consola."));
+        return wrap;
+      }
+      if (!nodes.some((n) => n.id === consoleNodeId)) consoleNodeId = nodes[0].id;
+      const curNode = nodes.find((n) => n.id === consoleNodeId) || nodes[0];
+      wrap.appendChild(buildCmdPrompt(curNode, { inputId: "rlab-con-input", showPicker: true }));
       return wrap;
     }
 

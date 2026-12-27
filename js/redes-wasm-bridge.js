@@ -331,7 +331,19 @@
         }
         if (cmd.toLowerCase() === "ipconfig") {
           const n = findNode(state, nodeId);
-          log.push(n ? `${n.label}: IPv4 ${n.ip || "sin asignar"}/${n.prefix ?? 24} MAC ${n.mac}` : "Sin equipo seleccionado.");
+          if (!n) {
+            log.push("Sin equipo seleccionado.");
+          } else {
+            const p = Number(n.prefix ?? 24);
+            const maskInt = p <= 0 ? 0 : (p >= 32 ? 0xffffffff : (0xffffffff << (32 - p)) >>> 0);
+            const mask = [(maskInt >>> 24) & 255, (maskInt >>> 16) & 255, (maskInt >>> 8) & 255, maskInt & 255].join(".");
+            log.push(
+              `FastEthernet0 IPv4 Address......: ${n.ip || "sin asignar"}\n` +
+              `Subnet Mask.....................: ${n.ip ? mask : "-"}\n` +
+              `Default Gateway.................: ${n.gateway || "-"}\n` +
+              `MAC Address.....................: ${n.mac || "-"}`
+            );
+          }
           return { ok: true, state: { ...state, consoleHistory: { ...state.consoleHistory, [nodeId]: log.map((t) => ({ kind: t.startsWith("> ") ? "cmd" : "out", text: t })) } } };
         }
         log.push("Subconjunto Rust/WASM: ping <ip|nombre>, ipconfig.");
