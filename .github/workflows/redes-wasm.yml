@@ -80,5 +80,5 @@ jobs:
           npm run test:sw
           npm run test:stamp
 
-      - name: Ejecutar recorrido E2E Chromium + benchmark JS vs WASM
-        run: node tools/test-redes-wasm-e2e.mjs
+      - name: Ejecutar recorrido E2E Chromium + benchmark JS vs WASM (prefijo Pages /LibroInteractivo/)
+        run: REDES_BASE_PREFIX=/LibroInteractivo/ node tools/test-redes-wasm-e2e.mjs

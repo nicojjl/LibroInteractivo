@@ -336,7 +336,10 @@
   async function init(customUrl) {
     if (activeAdapter) return activeAdapter;
     if (initPromise) return initPromise;
-    const url = customUrl || window.REDES_WASM_URL || "assets/redes_wasm.wasm";
+    const defaultUrl = typeof document !== "undefined" && document.baseURI
+      ? new URL("assets/redes_wasm.wasm", document.baseURI).href
+      : "assets/redes_wasm.wasm";
+    const url = customUrl || window.REDES_WASM_URL || defaultUrl;
     calls.wasmUrl = url;
     initPromise = (async () => {
       const res = await fetch(url);

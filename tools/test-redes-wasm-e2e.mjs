@@ -6,6 +6,8 @@ import path from "node:path";
 import { chromium } from "@playwright/test";
 
 const ROOT = path.resolve(process.cwd());
+const RAW_PREFIX = process.env.REDES_BASE_PREFIX || "/";
+const BASE_PREFIX = ("/" + RAW_PREFIX.replace(/^\/+|\/+$/g, "") + "/").replace(/\/\/+/g, "/");
 const WASM_PATH = process.env.REDES_WASM_PATH
   ? path.resolve(process.env.REDES_WASM_PATH)
   : path.join(ROOT, "assets", "redes_wasm.wasm");
@@ -31,7 +33,20 @@ const MIME = {
 function startServer() {
   return new Promise((resolve) => {
     const server = http.createServer((req, res) => {
-      const u = decodeURIComponent((req.url || "/").split("?")[0]);
+      let u = decodeURIComponent((req.url || "/").split("?")[0]);
+      if (BASE_PREFIX !== "/") {
+        if (u === BASE_PREFIX.slice(0, -1)) {
+          res.writeHead(302, { Location: BASE_PREFIX });
+          res.end();
+          return;
+        }
+        if (!u.startsWith(BASE_PREFIX)) {
+          res.writeHead(404);
+          res.end("Outside Pages prefix");
+          return;
+        }
+        u = "/" + u.slice(BASE_PREFIX.length);
+      }
       if (u === "/assets/redes_wasm.wasm") {
         res.writeHead(200, { "Content-Type": "application/wasm" });
         fs.createReadStream(WASM_PATH).pipe(res);
@@ -46,7 +61,7 @@ function startServer() {
       res.writeHead(200, { "Content-Type": MIME[path.extname(fp).toLowerCase()] || "application/octet-stream" });
       fs.createReadStream(fp).pipe(res);
     });
-    server.listen(0, "127.0.0.1", () => resolve({ server, base: `http://127.0.0.1:${server.address().port}` }));
+    server.listen(0, "127.0.0.1", () => resolve({ server, base: `http://127.0.0.1:${server.address().port}${BASE_PREFIX}` }));
   });
 }
 
@@ -95,10 +110,24 @@ try {
 
   const page = await ctx.newPage();
   const pageErrors = [];
+  const wasmResponses = [];
   page.on("pageerror", (e) => pageErrors.push(e.message));
+  page.on("response", (res) => {
+    if (res.url().includes("redes_wasm.wasm")) wasmResponses.push({ url: res.url(), status: res.status(), type: res.headers()["content-type"] || "" });
+  });
 
-  await page.goto(`${base}/#redes-laboratorio`, { waitUntil: "domcontentloaded" });
+  // 1a) Carga bajo demanda: portada NO debe descargar el .wasm
+  await page.goto(`${base}#portada`, { waitUntil: "domcontentloaded" });
+  await page.waitForTimeout(250);
+  assert.equal(wasmResponses.length, 0, `El .wasm NO debe descargarse en #portada (descargas: ${JSON.stringify(wasmResponses)})`);
+  console.log(`  ✅ Carga bajo demanda verificada en ${BASE_PREFIX}#portada (0 descargas .wasm)`);
+
+  // 1b) Abrir #redes-laboratorio bajo el mismo prefijo (ej. /LibroInteractivo/)
+  await page.goto(`${base}#redes-laboratorio`, { waitUntil: "domcontentloaded" });
   await page.waitForSelector("#rlab-engine-badge");
+  assert.ok(wasmResponses.length === 1 && wasmResponses[0].status === 200, `Se esperaba 1 descarga 200 de redes_wasm.wasm, recibido: ${JSON.stringify(wasmResponses)}`);
+  assert.ok(wasmResponses[0].url.includes(`${BASE_PREFIX}assets/redes_wasm.wasm`), `URL WASM debe respetar prefijo ${BASE_PREFIX}: ${wasmResponses[0].url}`);
+  console.log(`  ✅ Descarga WASM confirmada: ${wasmResponses[0].url} (${wasmResponses[0].status} ${wasmResponses[0].type})`);
 
   // Confirmar que WASM cargó y es el motor activo
   const badgeBackend = await page.locator("#rlab-engine-badge").getAttribute("data-engine-backend");
@@ -235,7 +264,7 @@ try {
 
   const jsCtx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   const jsPage = await jsCtx.newPage();
-  await jsPage.goto(`${base}/#redes-bienvenida`, { waitUntil: "domcontentloaded" });
+  await jsPage.goto(`${base}#redes-bienvenida`, { waitUntil: "domcontentloaded" });
   await jsPage.waitForFunction(() => Boolean(window.RedesEngine));
   const benchJs = await jsPage.evaluate(() => {
     const E = window.RedesEngine;
