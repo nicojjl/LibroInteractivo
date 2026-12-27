@@ -402,7 +402,87 @@ try {
     await ctx.close();
   }
 
-  console.log("✅ test-redes-labs-wasm OK (M01–M07)");
+  // ── M08 · Recupera una oficina (Variantes A y B, DNS bloqueado, regresión) ─
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 } });
+    await poisonJsEngines(ctx);
+    const page = await ctx.newPage();
+    await openLab(page, base, "redes-m08-lab");
+
+    // Variante A: DNS debe estar BLOQUEADO por falta de conectividad VLAN 10
+    const blkA = await checkProgress(page);
+    assert.match(blkA.text, /Bloqueado/i);
+    assert.match(blkA.text, /SRV-Oficina/i);
+    await page.screenshot({ path: path.join(SHOTS_DIR, "panel-blocked-m08.png"), fullPage: false });
+
+    // Reparar Variante A
+    await page.locator(".rlab-node", { hasText: "SW-1" }).click({ force: true });
+    await page.locator('.pt-inspector input[aria-label*="VLAN permitidas"]').fill("10,20");
+    await page.locator(".pt-inspector button", { hasText: "OK" }).click();
+    await page.locator(".rlab-node", { hasText: "SRV-Oficina" }).click({ force: true });
+    await page.locator(".pt-inspector button", { hasText: "DHCP:" }).click();
+    await page.locator(".pt-inspector .rlab-field", { hasText: "Registro DNS" }).locator("input").fill("intranet.oficina.example");
+    await page.locator(".pt-inspector .rlab-field", { hasText: "IP destino" }).locator("input").fill("192.168.10.5");
+    await page.locator(".pt-inspector button", { hasText: "Guardar registro A" }).click();
+    await page.locator(".rlab-node", { hasText: "PC-Adm2" }).click({ force: true });
+    await page.locator(".pt-inspector button", { hasText: "Solicitar DHCP" }).click();
+    await runPing(page, "PC-Adm1", "PC-Adm2");
+    await runPing(page, "PC-Adm1", "PC-Vis1");
+    await runConsole(page, "PC-Adm1", "nslookup intranet.oficina.example");
+    const rubA = await submitAndRead(page, { "m08-ev1": "a", "m08-ev2": "b" });
+    assert.match(rubA, /100\/100/);
+    assert.match(rubA, /Pauta de revisión del informe libre/i);
+
+    // Regresión tras 100%: quitar VLAN 10 del troncal baja puntos pero mantiene aislamiento
+    await page.locator('button[data-rlab-tab="topology"]').click();
+    await page.locator(".rlab-node", { hasText: "SW-1" }).click({ force: true });
+    await page.locator('.pt-inspector input[aria-label*="VLAN permitidas"]').fill("20");
+    await page.locator(".pt-inspector button", { hasText: "OK" }).click();
+    const reg = await checkProgress(page);
+    assert.doesNotMatch(reg.pct, /100%/);
+    assert.match(reg.text, /Aislamiento.*Completado|Visitantes.*aislado/i);
+
+    // Cambiar a Variante B, recargar y confirmar persistencia de variante B
+    await page.locator("button", { hasText: "Variante B" }).click();
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.waitForSelector("#rlab-engine-badge");
+    assert.equal(await page.locator("button", { hasText: "Variante B" }).getAttribute("aria-pressed"), "true");
+
+    // Reparar Variante B -> 100/100
+    await page.locator(".rlab-node", { hasText: "PC-Adm2" }).click({ force: true });
+    await page.locator('.pt-inspector select[aria-label*="VLAN de acceso"]').selectOption("10");
+    await setDeviceCfg(page, "PC-Adm1", { DNS: "192.168.10.5" });
+    await page.locator(".rlab-node", { hasText: "SRV-Oficina" }).click({ force: true });
+    await page.locator(".pt-inspector .rlab-field", { hasText: "Registro DNS" }).locator("input").fill("intranet.oficina.example");
+    await page.locator(".pt-inspector .rlab-field", { hasText: "IP destino" }).locator("input").fill("192.168.10.5");
+    await page.locator(".pt-inspector button", { hasText: "Guardar registro A" }).click();
+    await page.locator(".rlab-node", { hasText: "PC-Adm2" }).click({ force: true });
+    await page.locator(".pt-inspector button", { hasText: "Solicitar DHCP" }).click();
+    await runPing(page, "PC-Adm1", "PC-Adm2");
+    await runPing(page, "PC-Adm1", "PC-Vis1");
+    await runConsole(page, "PC-Adm1", "nslookup intranet.oficina.example");
+    const rubB = await submitAndRead(page, { "m08-ev1": "a", "m08-ev2": "b" });
+    assert.match(rubB, /100\/100/);
+    assert.equal(await page.evaluate(() => window.__JS_FALLBACK_CALLS__.length), 0);
+    console.log("  ✅ M08 (Variante A, DNS bloqueado, regresión, Variante B persistente 100/100) OK");
+    await ctx.close();
+  }
+
+  // Comprobación móvil 390 px del panel compartido
+  {
+    const mCtx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await poisonJsEngines(mCtx);
+    const mPage = await mCtx.newPage();
+    await openLab(mPage, base, "redes-m01-lab");
+    await checkProgress(mPage);
+    const overflow = await mPage.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    assert.ok(overflow <= 2, `Overflow horizontal en móvil 390px: ${overflow}px`);
+    await mPage.screenshot({ path: path.join(SHOTS_DIR, "panel-mobile-390.png"), fullPage: false });
+    console.log(`  ✅ Móvil 390px sin overflow (${overflow}px)`);
+    await mCtx.close();
+  }
+
+  console.log("✅ test-redes-labs-wasm OK (M01–M08 + A/B + móvil 390px)");
 } finally {
   await browser.close();
   server.close();
