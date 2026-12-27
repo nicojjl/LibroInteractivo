@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "05f8b3548f";
+const CACHE_VERSION = "c27af133d2";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -80,7 +80,7 @@ const PRECACHE_SHELL = [
   "optimizacion/data/caso-telematico.json",
   "optimizacion/data/encargos.json",
   "optimizacion/semiplano.svg",
-  "styles.css?v=03f8fee0",
+  "styles.css?v=2699cbbf",
   "tel335/data/catalog.json"
 ];
 

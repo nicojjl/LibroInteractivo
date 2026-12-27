@@ -166,13 +166,19 @@
               </div>
               <div class="opt-meta-card">
                 <h2>Control del simulacro (${attempts.length}/3 intentos)</h2>
-                <div class="opt-guided-actions">
+                <div class="opt-cf-controls">
                   ${!activeAttempt
                     ? html`
-                        <button type="button" class="code-btn" data-cf-mode="desarrollo" aria-pressed="${String(selectedMode === "desarrollo")}">Desarrollo</button>
-                        <button type="button" class="code-btn" data-cf-mode="rapida" aria-pressed="${String(selectedMode === "rapida")}">Práctica rápida</button>
-                        <button type="button" class="code-btn ${activeVersion === "A" ? "opt-primary-btn" : ""}" data-cf-ver="A" aria-pressed="${activeVersion === "A"}">Forma A</button>
-                        <button type="button" class="code-btn ${activeVersion === "B" ? "opt-primary-btn" : ""}" data-cf-ver="B" aria-pressed="${activeVersion === "B"}">Forma B</button>
+                        <div class="opt-guided-actions" role="group" aria-label="Modalidad">
+                          <span class="opt-cf-label">Modo:</span>
+                          <button type="button" class="code-btn" data-cf-mode="desarrollo" aria-pressed="${String(selectedMode === "desarrollo")}">Desarrollo</button>
+                          <button type="button" class="code-btn" data-cf-mode="rapida" aria-pressed="${String(selectedMode === "rapida")}">Práctica rápida</button>
+                        </div>
+                        <div class="opt-guided-actions" role="group" aria-label="Forma del simulacro">
+                          <span class="opt-cf-label">Forma:</span>
+                          <button type="button" class="code-btn ${activeVersion === "A" ? "opt-primary-btn" : ""}" data-cf-ver="A" aria-pressed="${activeVersion === "A"}">Forma A</button>
+                          <button type="button" class="code-btn ${activeVersion === "B" ? "opt-primary-btn" : ""}" data-cf-ver="B" aria-pressed="${activeVersion === "B"}">Forma B</button>
+                        </div>
                       `
                     : ""}
                   <button type="button" class="code-btn opt-primary-btn" id="opt-cf-start-btn" ${attempts.length >= 3 && !activeAttempt ? "disabled" : ""}>

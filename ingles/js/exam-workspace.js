@@ -845,6 +845,11 @@
       save();
       render();
     }, "exam-primary");
+    const audioNote = mode === "Listening" || mode === "complete"
+      ? ` · Máximo ${maxAudioPlays(level)} reproducciones de audio`
+      : "";
+    const startBar = element("div", "", "exam-start-bar");
+    startBar.append(label, duration, button("Volver al catálogo", catalog), start);
     app.replaceChildren(title, element("p", selection.spec.title),
       element("p", isFull
         ? "Simulacro completo alineado a especificaciones oficiales (formato íntegro por destreza). El reloj sigue corriendo al salir."
@@ -853,9 +858,9 @@
           : mode === "complete"
             ? "Todas las destrezas son obligatorias en esta práctica abreviada. El reloj sigue corriendo al salir."
             : `Práctica abreviada de ${mode}. Puedes elegir el tiempo o trabajar a tu ritmo. El avance se guarda por separado.`),
-      element("p", `Tiempo de referencia según especificaciones (${level}): ${defaultMins} min · Máximo ${maxAudioPlays(level)} reproducciones de audio.`),
+      element("p", `Tiempo de referencia (${level}): ${defaultMins} min${audioNote}.`),
       element("p", "Material 100 % original alineado al MCER, sin afiliación ni equivalencia de puntaje oficial."),
-      label, duration, button("Volver al catálogo", catalog), start);
+      startBar);
     title.focus();
   }
 

@@ -3236,6 +3236,18 @@ body[data-course="optimizacion"] math[display="block"] {
   }
 }
 
+.opt-cf-controls {
+  display: grid;
+  gap: 0.55rem;
+  justify-items: start;
+}
+
+.opt-cf-label {
+  font: 600 0.84rem/1.4 system-ui, sans-serif;
+  color: var(--fg-muted);
+  min-inline-size: 3.6rem;
+}
+
 .opt-header-meta {
   align-items: center;
   gap: 0.45rem;
