@@ -1795,11 +1795,13 @@ mod tests {
         // La evaluación NO llena la caché ARP visible
         let _ = e.evaluate_json("a", "b");
         assert!(e.find_node("pc-1").unwrap().arp_cache.is_empty());
-        // Primer ping: ARP; segundo: cache hit -> 100%
+        // Primer ping: ARP (90: falta 2.º ping de 10 pts con caché); segundo: cache hit -> 100%
         assert!(e.ping_ipv4("pc-1", "pc-2", true).0);
-        assert!(e.evaluate_json("a", "b").contains("\"total\":80")); // falta 2.º ping con caché
+        let ev1 = e.evaluate_json("a", "b");
+        assert!(ev1.contains("\"total\":90"), "expected 90 after 1st ping got {}", ev1);
         assert!(e.ping_ipv4("pc-1", "pc-2", true).0);
-        assert!(e.evaluate_json("a", "b").contains("\"total\":100"));
+        let ev2 = e.evaluate_json("a", "b");
+        assert!(ev2.contains("\"total\":100"), "expected 100 after 2nd ping got {}", ev2);
         // Mutación invalida evidencia
         e.bump_rev();
         assert!(e.evaluate_json("a", "b").contains("Obsoleta"));

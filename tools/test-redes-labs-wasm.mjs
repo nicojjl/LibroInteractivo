@@ -216,10 +216,10 @@ try {
     await page.waitForTimeout(80);
     await checkProgress(page);
 
-    // 1.º ping (ARP) -> parcial (80/100, falta caché hit)
+    // 1.º ping (ARP) -> parcial (80%: falta 2.º ping con caché; quiz ya marcado = 90%)
     await runPing(page, "PC-1", "PC-2");
     const after1 = await checkProgress(page);
-    assert.match(after1.pct, /80%/, `M02 tras 1.º ping esperaba 80%, obtenido ${after1.pct}`);
+    assert.match(after1.pct, /90%/, `M02 tras 1.º ping (con quiz) esperaba 90%, obtenido ${after1.pct}`);
 
     // 2.º ping (cache hit) -> 100%
     await runPing(page, "PC-1", "PC-2");
