@@ -188,26 +188,58 @@
     return svg;
   }
 
-  function mount(container, { lab, savedAttempt, onSave, onComplete, announce, isFreeLab = false, isPractice = false, engineOverride = null } = {}) {
+  function mount(container, { lab, savedAttempt, onSave, onComplete, announce, isFreeLab = false, isPractice = false, engineOverride = null, wasmError = "", onRetryWasm = null } = {}) {
+    if (wasmError && !isFreeLab && !isPractice) {
+      const card = el("section", "rlab-card");
+      card.setAttribute("aria-label", lab?.title || "Laboratorio Redes");
+      const box = el("div", "rlab-wasm-error");
+      box.setAttribute("role", "alert");
+      box.append(
+        el("strong", "", `No se pudo iniciar el evaluador Rust/WASM para ${lab?.title || "este certamen"}`),
+        el("p", "", `Motivo: ${wasmError}`),
+        el("p", "", "Por contrato de verificación, no se calcula ni guarda una calificación usando el motor JavaScript como respaldo.")
+      );
+      if (typeof onRetryWasm === "function") {
+        const retry = el("button", "rlab-btn rlab-btn-primary", "Reintentar carga");
+        retry.type = "button";
+        retry.id = "rlab-retry-wasm";
+        retry.addEventListener("click", () => onRetryWasm());
+        box.appendChild(retry);
+      }
+      if (savedAttempt?.lastResult) {
+        const hist = el("p", "rlab-delivered-note", `Último intento guardado en historial: ${savedAttempt.lastResult.total}/100 (solo lectura).`);
+        box.appendChild(hist);
+      }
+      card.appendChild(box);
+      container.replaceChildren(card);
+      return () => {};
+    }
+
     const E = engineOverride || window.RedesEngine;
     const G = window.RedesGrader;
-    if (!E || !G) {
+    if (!E || (!G && !E.isV2)) {
       container.replaceChildren(el("p", "", "No se pudo cargar el motor de Redes."));
       return () => {};
     }
 
     const variants = Array.isArray(lab.variants) && lab.variants.length ? lab.variants : null;
     let variantId = savedAttempt?.variantId || variants?.[0]?.id || "A";
+    const activityVersion = savedAttempt?.activityVersion || `${lab.id}-v2`;
+    const isLegacyAttempt = Boolean(savedAttempt && !savedAttempt.activityVersion && !savedAttempt.contractVersion);
     const pickInitialTopo = () => {
       if (variants) return variants.find((v) => v.id === variantId)?.initialTopology || lab.initialTopology;
       return lab.initialTopology || E.createState({ nodes: [], links: [] });
     };
 
-    let state = savedAttempt?.topology ? E.createState(savedAttempt.topology) : E.createState(pickInitialTopo());
+    let state = E.isV2 && typeof E.loadLab === "function"
+      ? E.loadLab(lab, variantId, savedAttempt)
+      : (savedAttempt?.topology ? E.createState(savedAttempt.topology) : E.createState(pickInitialTopo()));
     let evidence = savedAttempt?.evidence ? { ...savedAttempt.evidence } : {};
     let freeReport = savedAttempt?.freeReport || "";
     let lastResult = savedAttempt?.lastResult || null;
+    let progressResult = E.isV2 && typeof E.evaluateLab === "function" ? E.evaluateLab(evidence) : null;
     let submitted = Boolean(savedAttempt?.submitted);
+    let progressExpanded = false;
 
     let activeTab = "topology";
     let inspectorTab = "config";
@@ -449,9 +481,28 @@
       firstFocus?.focus();
     }
 
+    function refreshProgress(expand = false) {
+      if (!E.isV2 || typeof E.evaluateLab !== "function" || isFreeLab || isPractice) return;
+      progressResult = E.evaluateLab(evidence);
+      if (expand) progressExpanded = true;
+    }
+
     function persist() {
       if (isFreeLab || isPractice) return;
-      onSave?.({ variantId, topology: state, evidence, freeReport, submitted, lastResult, updatedAt: Date.now() });
+      refreshProgress(false);
+      onSave?.({
+        activityVersion,
+        contractVersion: E.isV2 ? 2 : 1,
+        variantId,
+        topologyRev: Number.isInteger(state.topologyRev) ? state.topologyRev : 1,
+        topology: state,
+        evidenceLog: Array.isArray(state.evidenceLog) ? state.evidenceLog : [],
+        evidence,
+        freeReport,
+        submitted,
+        lastResult,
+        updatedAt: Date.now(),
+      });
     }
 
     function activeEvent() {
@@ -1152,7 +1203,7 @@
           fDns = mkInput("DNS", typeof n.dns === "string" ? n.dns : "", "text", "120px");
           fields.appendChild(fDns.f);
         }
-        if (caps.ipv6 && !E.isWasm) {
+        if (caps.ipv6 && (!E.isWasm || E.isV2)) {
           fV6 = mkInput("IPv6 (/64)", n.ipv6, "text", "180px");
           fields.appendChild(fV6.f);
         }
@@ -1433,7 +1484,7 @@
 
       row.append(selSrc, el("span", "", "→"), selDst, pingBtn, stepBtn, resetBtn);
 
-      if (caps.ipv6 && !E.isWasm) {
+      if (caps.ipv6 && (!E.isWasm || E.isV2)) {
         const p6Btn = el("button", "rlab-btn", "Enviar ping6");
         p6Btn.type = "button";
         p6Btn.id = "rlab-ping6-btn";
@@ -1611,7 +1662,12 @@
       evalBtn.type = "button";
       evalBtn.id = "rlab-grade-btn";
       evalBtn.addEventListener("click", () => {
-        lastResult = G.gradeLab(lab, state, evidence);
+        if (E.isV2 && typeof E.evaluateLab === "function") {
+          lastResult = E.evaluateLab(evidence);
+          progressResult = lastResult;
+        } else {
+          lastResult = G.gradeLab(lab, state, evidence);
+        }
         submitted = true;
         persist();
         if (lastResult.passed) onComplete?.();
@@ -1626,15 +1682,21 @@
         const evDetail = s.evidence.practical !== undefined
           ? ` (práctica ${s.evidence.practical}/${s.evidence.practicalMax ?? 20} + interpretación ${s.evidence.interpretive ?? 0}/${s.evidence.interpretiveMax ?? 10})`
           : " (intento previo)";
-        wrap.appendChild(el("p", lastResult.passed ? "rlab-ok" : "rlab-err", `Resultado automático: ${lastResult.total}/100 · Funcionamiento ${s.functioning.points}/40 · Restricciones ${s.constraints.points}/30 · Evidencias ${s.evidence.points}/30${evDetail}`));
+        const engineTag = lastResult.engine === "rust-wasm" ? " [Rust/WASM v2]" : " [intento previo]";
+        wrap.appendChild(el("p", lastResult.passed ? "rlab-ok" : "rlab-err", `Nota entregada${engineTag}: ${lastResult.total}/100 · Funcionamiento ${s.functioning.points}/40 · Restricciones ${s.constraints.points}/30 · Evidencias ${s.evidence.points}/30${evDetail}`));
+        if (isLegacyAttempt) {
+          wrap.appendChild(el("p", "rlab-delivered-note", "Intento legado conservado: no se acreditan operaciones cuya evidencia no quedó registrada."));
+        }
         const tbl = el("table", "rlab-rubric-table");
         const thead = el("thead"); const htr = el("tr");
         ["Criterio", "Estado", "Puntaje", "Detalle"].forEach((h) => htr.appendChild(el("th", "", h)));
         thead.appendChild(htr); tbl.appendChild(thead);
         const tb = el("tbody");
         lastResult.checks.forEach((c) => {
+          const stText = c.statusLabel || (c.ok ? "Completado" : "Pendiente");
+          const stCls = c.status === "completed" || c.ok ? "rlab-ok" : "rlab-err";
           const tr = el("tr");
-          tr.append(el("td", "", c.label), el("td", c.ok ? "rlab-ok" : "rlab-err", c.ok ? "✓ Cumple" : "✗ Pendiente"), el("td", "", `${c.points}/${c.max}`), el("td", "", c.detail));
+          tr.append(el("td", "", c.label), el("td", stCls, stText), el("td", "", `${c.points}/${c.max}`), el("td", "", c.reason || c.detail));
           tb.appendChild(tr);
         });
         tbl.appendChild(tb);
@@ -1663,6 +1725,106 @@
       return wrap;
     }
 
+    function buildProgressBar() {
+      if (isFreeLab || isPractice || !E.isV2 || !progressResult) return null;
+      const pct = Number(progressResult.percent ?? progressResult.total ?? 0);
+      const blockedCount = (progressResult.checks || []).filter((c) => c.status === "blocked").length;
+      const pendingCount = (progressResult.checks || []).filter((c) => c.status === "pending").length;
+
+      const wrap = el("div", "rlab-eval-wrap");
+      const bar = el("div", "rlab-progress-bar");
+      bar.setAttribute("role", "region");
+      bar.setAttribute("aria-label", "Avance del laboratorio");
+
+      const meta = el("div", "rlab-progress-meta");
+      const pillCls = pct >= 100 ? "rlab-progress-pill is-done" : (blockedCount > 0 ? "rlab-progress-pill is-blocked" : "rlab-progress-pill");
+      const pill = el("span", pillCls, `Avance: ${pct}%`);
+      pill.id = "rlab-progress-pct";
+      meta.appendChild(pill);
+
+      if (blockedCount > 0) meta.appendChild(el("span", "rlab-status-chip is-blocked", `${blockedCount} bloqueado${blockedCount === 1 ? "" : "s"}`));
+      if (pendingCount > 0) meta.appendChild(el("span", "rlab-status-chip is-pending", `${pendingCount} pendiente${pendingCount === 1 ? "" : "s"}`));
+      if (submitted && lastResult) {
+        meta.appendChild(el("span", "rlab-delivered-note", `Nota entregada: ${lastResult.total}/100`));
+      }
+
+      const btns = el("div", "rlab-actions");
+      const chkBtn = el("button", "rlab-btn rlab-btn-primary", "Comprobar avance");
+      chkBtn.type = "button";
+      chkBtn.id = "rlab-check-progress-btn";
+      chkBtn.addEventListener("click", () => {
+        refreshProgress(true);
+        announce?.(`Avance comprobado: ${progressResult.percent}% (${progressResult.total}/100).`);
+        render();
+      });
+      btns.appendChild(chkBtn);
+      if (progressExpanded) {
+        const hideBtn = el("button", "rlab-btn", "Ocultar detalle");
+        hideBtn.type = "button";
+        hideBtn.addEventListener("click", () => { progressExpanded = false; render(); });
+        btns.appendChild(hideBtn);
+      }
+      bar.append(meta, btns);
+      wrap.appendChild(bar);
+
+      if (progressExpanded) {
+        const panel = el("section", "rlab-eval-panel");
+        panel.id = "rlab-eval-panel";
+        panel.setAttribute("aria-label", "Detalle de criterios");
+
+        // En M05 agrupamos por Acceso / Troncal / Pruebas; en los demás: Bloqueado / Pendiente / Completado
+        const checks = progressResult.checks || [];
+        const hasM05Groups = lab.moduleId === "redes-m05" || checks.some((c) => c.group === "Troncal");
+        const buckets = hasM05Groups
+          ? [
+              ["Acceso", checks.filter((c) => c.group === "Acceso")],
+              ["Troncal", checks.filter((c) => c.group === "Troncal")],
+              ["Pruebas", checks.filter((c) => c.group !== "Acceso" && c.group !== "Troncal")],
+            ]
+          : [
+              ["Bloqueado", checks.filter((c) => c.status === "blocked")],
+              ["Pendiente", checks.filter((c) => c.status === "pending")],
+              ["Completado", checks.filter((c) => c.status === "completed")],
+            ];
+
+        buckets.forEach(([title, list]) => {
+          if (!list.length) return;
+          const grp = el("div", "rlab-eval-group");
+          grp.appendChild(el("h2", "rlab-eval-group-title", `${title} (${list.length})`));
+          const ul = el("ul", "rlab-crit-list");
+          list.forEach((c) => {
+            const st = c.status || (c.ok ? "completed" : "pending");
+            const li = el("li", `rlab-crit-item is-${st}`);
+            li.dataset.criterionId = c.id;
+            li.dataset.criterionStatus = st;
+            const head = el("div", "rlab-crit-head");
+            head.append(
+              el("strong", "", c.label),
+              el("span", `rlab-status-chip is-${st}`, `${c.statusLabel || st} · ${c.points}/${c.max}`)
+            );
+            li.appendChild(head);
+            if (c.blockedBy) {
+              li.appendChild(el("div", "", `Causa que bloquea: ${c.blockedBy}`));
+            }
+            li.appendChild(el("div", "", c.reason || c.detail || ""));
+            if (c.target) {
+              const tRow = el("div");
+              tRow.appendChild(el("span", "rlab-target-chip", `Equipo/enlace: ${c.target}`));
+              li.appendChild(tRow);
+            }
+            if (isPractice && c.hint && st !== "completed") {
+              li.appendChild(el("div", "rlab-delivered-note", `Pista: ${c.hint}`));
+            }
+            ul.appendChild(li);
+          });
+          grp.appendChild(ul);
+          panel.appendChild(grp);
+        });
+        wrap.appendChild(panel);
+      }
+      return wrap;
+    }
+
     function render() {
       closeCtxMenu();
       const card = el("section", "rlab-card");
@@ -1670,8 +1832,8 @@
 
       const head = el("header", "rlab-head");
       head.appendChild(el("h1", "", `${lab.code || "Laboratorio"} · ${lab.title}`));
-      if (isFreeLab) {
-        const badge = el("span", "rlab-badge", E.isWasm ? `Motor: Rust/WASM (v${E.schemaVersion || 1})` : "Motor: JavaScript");
+      if (isFreeLab || E.isV2) {
+        const badge = el("span", "rlab-badge", E.isWasm ? `Motor: Rust/WASM (v${E.contractVersion || E.schemaVersion || 1})` : "Motor: JavaScript");
         badge.id = "rlab-engine-badge";
         badge.dataset.engineBackend = E.isWasm ? "rust-wasm" : "js";
         head.appendChild(badge);
@@ -1706,8 +1868,11 @@
           vb.setAttribute("aria-pressed", String(variantId === v.id));
           vb.addEventListener("click", () => {
             variantId = v.id;
-            state = E.createState(v.initialTopology);
+            state = E.isV2 && typeof E.loadLab === "function"
+              ? E.loadLab(lab, variantId, null)
+              : E.createState(v.initialTopology);
             selectedId = null; submitted = false; lastResult = null;
+            refreshProgress(false);
             persist();
             render();
           });
@@ -1717,6 +1882,8 @@
       }
 
       if (lab.brief && !isFreeLab) card.appendChild(el("p", "", lab.brief));
+      const pBar = buildProgressBar();
+      if (pBar) card.appendChild(pBar);
       if (feedbackBanner) card.appendChild(el("p", "netsim-mode-hint", feedbackBanner));
 
       if (activeTab === "topology") {

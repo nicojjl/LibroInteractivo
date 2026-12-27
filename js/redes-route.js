@@ -463,9 +463,24 @@
           const lab = labs.find((x) => x.id === entry.id);
           if (lab) {
             const saved = getLabAttempts()[lab.id] || null;
+            let wasmV2 = null;
+            let wasmError = "";
+            try {
+              await loadJs("js/redes-wasm-bridge.js");
+              if (!window.RedesWasmBridge?.initV2) {
+                throw new Error("El adaptador Rust/WASM v2 no está disponible.");
+              }
+              wasmV2 = await window.RedesWasmBridge.initV2();
+            } catch (err) {
+              wasmError = err?.message || String(err);
+              console.warn(`[redes-wasm-v2] ${lab.id} sin fallback JS:`, wasmError);
+            }
             activeUnmount = window.RedesLabView.mount(els.article, {
               lab,
               savedAttempt: saved,
+              engineOverride: wasmV2,
+              wasmError,
+              onRetryWasm: () => renderRedesRoute(chapterId, ctx.activeRenderToken),
               onSave: (data) => saveLabAttempt(lab.id, data),
               onComplete: () => {
                 const s = getDoneSet();

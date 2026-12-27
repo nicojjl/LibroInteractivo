@@ -13,6 +13,8 @@ use std::collections::{BTreeMap, VecDeque};
 use std::slice;
 use std::str;
 
+mod engine_v2;
+
 pub const SCHEMA_VERSION: u32 = 1;
 
 // ---------------------------------------------------------------------------
@@ -159,7 +161,7 @@ pub fn same_ipv6_prefix64(a: &str, b: &str) -> bool {
 // Serializador JSON mínimo (cero dependencias externas)
 // ---------------------------------------------------------------------------
 
-fn json_escape(s: &str) -> String {
+pub(crate) fn json_escape(s: &str) -> String {
     let mut out = String::with_capacity(s.len() + 2);
     out.push('"');
     for ch in s.chars() {
@@ -1269,6 +1271,483 @@ pub extern "C" fn redes_simulate_ping(
     let src = unsafe { read_str(src_ptr, src_len) };
     let dst = unsafe { read_str(dst_ptr, dst_len) };
     let json = with_engine(|e| e.simulate_ping(src, dst));
+    set_last(json)
+}
+
+// ---------------------------------------------------------------------------
+// Estado global y exportaciones C ABI v2 (laboratorios M01–M08 + evaluador)
+// ---------------------------------------------------------------------------
+
+static mut ENGINE_V2: Option<engine_v2::LabEngineV2> = None;
+
+fn with_v2<F, R>(f: F) -> R
+where
+    F: FnOnce(&mut engine_v2::LabEngineV2) -> R,
+{
+    unsafe {
+        if ENGINE_V2.is_none() {
+            ENGINE_V2 = Some(engine_v2::LabEngineV2::new());
+        }
+        f(ENGINE_V2.as_mut().unwrap())
+    }
+}
+
+fn v2_err(msg: &str) -> String {
+    format!(
+        "{{\"ok\":false,\"engine\":\"rust-wasm\",\"contractVersion\":{},\"error\":{}}}",
+        engine_v2::CONTRACT_VERSION,
+        json_escape(msg)
+    )
+}
+
+#[no_mangle]
+pub extern "C" fn redes_contract_version() -> u32 {
+    engine_v2::CONTRACT_VERSION
+}
+
+#[no_mangle]
+pub extern "C" fn redes_load_lab(
+    mod_ptr: *const u8,
+    mod_len: usize,
+    var_ptr: *const u8,
+    var_len: usize,
+) -> i32 {
+    let mod_id = unsafe { read_str(mod_ptr, mod_len) };
+    let var_id = unsafe { read_str(var_ptr, var_len) };
+    let json = with_v2(|e| match e.load_lab(mod_id, var_id) {
+        Ok(()) => e.state_json(),
+        Err(msg) => v2_err(&msg),
+    });
+    set_last(json)
+}
+
+#[no_mangle]
+pub extern "C" fn redes_v2_get_state() -> i32 {
+    let json = with_v2(|e| e.state_json());
+    set_last(json)
+}
+
+#[no_mangle]
+pub extern "C" fn redes_v2_set_rev(rev: u32) -> i32 {
+    let json = with_v2(|e| {
+        e.set_rev(rev);
+        e.state_json()
+    });
+    set_last(json)
+}
+
+#[no_mangle]
+pub extern "C" fn redes_v2_add_node(
+    kind_ptr: *const u8,
+    kind_len: usize,
+    lbl_ptr: *const u8,
+    lbl_len: usize,
+    x: i32,
+    y: i32,
+) -> i32 {
+    let kind = unsafe { read_str(kind_ptr, kind_len) };
+    let lbl = unsafe { read_str(lbl_ptr, lbl_len) };
+    let json = with_v2(|e| match e.add_node(kind, lbl, x, y) {
+        Ok(id) => format!(
+            "{{\"ok\":true,\"engine\":\"rust-wasm\",\"contractVersion\":{},\"nodeId\":{},\"state\":{}}}",
+            engine_v2::CONTRACT_VERSION,
+            json_escape(&id),
+            e.state_json()
+        ),
+        Err(msg) => v2_err(&msg),
+    });
+    set_last(json)
+}
+
+#[no_mangle]
+pub extern "C" fn redes_v2_remove_node(id_ptr: *const u8, id_len: usize) -> i32 {
+    let id = unsafe { read_str(id_ptr, id_len) };
+    let json = with_v2(|e| match e.remove_node(id) {
+        Ok(()) => e.state_json(),
+        Err(msg) => v2_err(&msg),
+    });
+    set_last(json)
+}
+
+#[no_mangle]
+pub extern "C" fn redes_v2_move_node(id_ptr: *const u8, id_len: usize, x: i32, y: i32) -> i32 {
+    let id = unsafe { read_str(id_ptr, id_len) };
+    let json = with_v2(|e| match e.move_node(id, x, y) {
+        Ok(()) => e.state_json(),
+        Err(msg) => v2_err(&msg),
+    });
+    set_last(json)
+}
+
+#[no_mangle]
+pub extern "C" fn redes_v2_set_node_cfg(
+    id_ptr: *const u8, id_len: usize,
+    lbl_ptr: *const u8, lbl_len: usize,
+    ip_ptr: *const u8, ip_len: usize,
+    prefix: u8,
+    gw_ptr: *const u8, gw_len: usize,
+    dns_ptr: *const u8, dns_len: usize,
+    src_ptr: *const u8, src_len: usize,
+    v6_ptr: *const u8, v6_len: usize,
+    vlan: u16,
+) -> i32 {
+    let id = unsafe { read_str(id_ptr, id_len) };
+    let lbl = unsafe { read_str(lbl_ptr, lbl_len) };
+    let ip = unsafe { read_str(ip_ptr, ip_len) };
+    let gw = unsafe { read_str(gw_ptr, gw_len) };
+    let dns = unsafe { read_str(dns_ptr, dns_len) };
+    let ip_src = unsafe { read_str(src_ptr, src_len) };
+    let v6 = unsafe { read_str(v6_ptr, v6_len) };
+    let json = with_v2(|e| match e.set_node_cfg(id, lbl, ip, prefix, gw, dns, ip_src, v6, vlan) {
+        Ok(()) => e.state_json(),
+        Err(msg) => v2_err(&msg),
+    });
+    set_last(json)
+}
+
+#[no_mangle]
+pub extern "C" fn redes_v2_connect_ports(
+    from_ptr: *const u8, from_len: usize,
+    fp_ptr: *const u8, fp_len: usize,
+    to_ptr: *const u8, to_len: usize,
+    tp_ptr: *const u8, tp_len: usize,
+    mode_ptr: *const u8, mode_len: usize,
+    vlan: u16,
+    all_ptr: *const u8, all_len: usize,
+) -> i32 {
+    let from = unsafe { read_str(from_ptr, from_len) };
+    let fp = unsafe { read_str(fp_ptr, fp_len) };
+    let to = unsafe { read_str(to_ptr, to_len) };
+    let tp = unsafe { read_str(tp_ptr, tp_len) };
+    let mode = unsafe { read_str(mode_ptr, mode_len) };
+    let allowed = unsafe { read_str(all_ptr, all_len) };
+    let json = with_v2(|e| match e.connect_ports(from, fp, to, tp, mode, vlan, allowed) {
+        Ok(id) => format!(
+            "{{\"ok\":true,\"engine\":\"rust-wasm\",\"contractVersion\":{},\"linkId\":{},\"state\":{}}}",
+            engine_v2::CONTRACT_VERSION,
+            json_escape(&id),
+            e.state_json()
+        ),
+        Err(msg) => v2_err(&msg),
+    });
+    set_last(json)
+}
+
+#[no_mangle]
+pub extern "C" fn redes_v2_set_link_cfg(
+    id_ptr: *const u8, id_len: usize,
+    mode_ptr: *const u8, mode_len: usize,
+    vlan: u16,
+    all_ptr: *const u8, all_len: usize,
+    up: u32,
+) -> i32 {
+    let id = unsafe { read_str(id_ptr, id_len) };
+    let mode = unsafe { read_str(mode_ptr, mode_len) };
+    let allowed = unsafe { read_str(all_ptr, all_len) };
+    let json = with_v2(|e| match e.set_link_cfg(id, mode, vlan, allowed, up != 0) {
+        Ok(()) => e.state_json(),
+        Err(msg) => v2_err(&msg),
+    });
+    set_last(json)
+}
+
+#[no_mangle]
+pub extern "C" fn redes_v2_disconnect_link(id_ptr: *const u8, id_len: usize) -> i32 {
+    let id = unsafe { read_str(id_ptr, id_len) };
+    let json = with_v2(|e| match e.disconnect_link(id) {
+        Ok(()) => e.state_json(),
+        Err(msg) => v2_err(&msg),
+    });
+    set_last(json)
+}
+
+#[no_mangle]
+pub extern "C" fn redes_v2_set_router_iface(
+    node_ptr: *const u8, node_len: usize,
+    if_ptr: *const u8, if_len: usize,
+    ip_ptr: *const u8, ip_len: usize,
+    prefix: u8,
+    up: u32,
+) -> i32 {
+    let node_id = unsafe { read_str(node_ptr, node_len) };
+    let iface_id = unsafe { read_str(if_ptr, if_len) };
+    let ip = unsafe { read_str(ip_ptr, ip_len) };
+    let json = with_v2(|e| match e.set_router_iface(node_id, iface_id, ip, prefix, up != 0) {
+        Ok(()) => e.state_json(),
+        Err(msg) => v2_err(&msg),
+    });
+    set_last(json)
+}
+
+#[no_mangle]
+pub extern "C" fn redes_v2_add_static_route(
+    node_ptr: *const u8, node_len: usize,
+    dst_ptr: *const u8, dst_len: usize,
+    prefix: u8,
+    nh_ptr: *const u8, nh_len: usize,
+) -> i32 {
+    let node_id = unsafe { read_str(node_ptr, node_len) };
+    let dst = unsafe { read_str(dst_ptr, dst_len) };
+    let nh = unsafe { read_str(nh_ptr, nh_len) };
+    let json = with_v2(|e| match e.add_static_route(node_id, dst, prefix, nh) {
+        Ok(()) => e.state_json(),
+        Err(msg) => v2_err(&msg),
+    });
+    set_last(json)
+}
+
+#[no_mangle]
+pub extern "C" fn redes_v2_remove_static_route(
+    node_ptr: *const u8, node_len: usize,
+    route_idx: u32,
+) -> i32 {
+    let node_id = unsafe { read_str(node_ptr, node_len) };
+    let json = with_v2(|e| match e.remove_static_route(node_id, route_idx as usize) {
+        Ok(()) => e.state_json(),
+        Err(msg) => v2_err(&msg),
+    });
+    set_last(json)
+}
+
+#[no_mangle]
+pub extern "C" fn redes_v2_clear_router_routes(node_ptr: *const u8, node_len: usize) -> i32 {
+    let node_id = unsafe { read_str(node_ptr, node_len) };
+    let json = with_v2(|e| {
+        e.clear_router_routes(node_id);
+        e.state_json()
+    });
+    set_last(json)
+}
+
+#[no_mangle]
+pub extern "C" fn redes_v2_set_dhcp(
+    node_ptr: *const u8, node_len: usize,
+    enabled: u32,
+    ps_ptr: *const u8, ps_len: usize,
+    pe_ptr: *const u8, pe_len: usize,
+    prefix: u8,
+    gw_ptr: *const u8, gw_len: usize,
+    dns_ptr: *const u8, dns_len: usize,
+) -> i32 {
+    let node_id = unsafe { read_str(node_ptr, node_len) };
+    let ps = unsafe { read_str(ps_ptr, ps_len) };
+    let pe = unsafe { read_str(pe_ptr, pe_len) };
+    let gw = unsafe { read_str(gw_ptr, gw_len) };
+    let dns = unsafe { read_str(dns_ptr, dns_len) };
+    let json = with_v2(|e| match e.set_dhcp(node_id, enabled != 0, ps, pe, prefix, gw, dns) {
+        Ok(()) => e.state_json(),
+        Err(msg) => v2_err(&msg),
+    });
+    set_last(json)
+}
+
+#[no_mangle]
+pub extern "C" fn redes_v2_set_dns_record(
+    node_ptr: *const u8, node_len: usize,
+    host_ptr: *const u8, host_len: usize,
+    ip_ptr: *const u8, ip_len: usize,
+) -> i32 {
+    let node_id = unsafe { read_str(node_ptr, node_len) };
+    let host = unsafe { read_str(host_ptr, host_len) };
+    let ip = unsafe { read_str(ip_ptr, ip_len) };
+    let json = with_v2(|e| match e.set_dns_record(node_id, host, ip) {
+        Ok(()) => e.state_json(),
+        Err(msg) => v2_err(&msg),
+    });
+    set_last(json)
+}
+
+#[no_mangle]
+pub extern "C" fn redes_v2_ping(
+    src_ptr: *const u8, src_len: usize,
+    dst_ptr: *const u8, dst_len: usize,
+    record_ev: u32,
+) -> i32 {
+    let src = unsafe { read_str(src_ptr, src_len) };
+    let dst = unsafe { read_str(dst_ptr, dst_len) };
+    let json = with_v2(|e| {
+        let (reached, summary) = e.ping_ipv4(src, dst, record_ev != 0);
+        format!(
+            "{{\"ok\":{},\"reached\":{},\"engine\":\"rust-wasm\",\"contractVersion\":{},\"summary\":{},\"state\":{}}}",
+            if reached { "true" } else { "false" },
+            if reached { "true" } else { "false" },
+            engine_v2::CONTRACT_VERSION,
+            json_escape(&summary),
+            e.state_json()
+        )
+    });
+    set_last(json)
+}
+
+#[no_mangle]
+pub extern "C" fn redes_v2_ping6(
+    src_ptr: *const u8, src_len: usize,
+    dst_ptr: *const u8, dst_len: usize,
+    record_ev: u32,
+) -> i32 {
+    let src = unsafe { read_str(src_ptr, src_len) };
+    let dst = unsafe { read_str(dst_ptr, dst_len) };
+    let json = with_v2(|e| {
+        let (reached, summary) = e.ping_ipv6(src, dst, record_ev != 0);
+        format!(
+            "{{\"ok\":{},\"reached\":{},\"engine\":\"rust-wasm\",\"contractVersion\":{},\"summary\":{},\"state\":{}}}",
+            if reached { "true" } else { "false" },
+            if reached { "true" } else { "false" },
+            engine_v2::CONTRACT_VERSION,
+            json_escape(&summary),
+            e.state_json()
+        )
+    });
+    set_last(json)
+}
+
+#[no_mangle]
+pub extern "C" fn redes_v2_dhcp_renew(
+    cli_ptr: *const u8, cli_len: usize,
+    record_ev: u32,
+) -> i32 {
+    let cli = unsafe { read_str(cli_ptr, cli_len) };
+    let json = with_v2(|e| match e.dhcp_renew(cli, record_ev != 0) {
+        Ok(ip) => format!(
+            "{{\"ok\":true,\"engine\":\"rust-wasm\",\"contractVersion\":{},\"ip\":{},\"state\":{}}}",
+            engine_v2::CONTRACT_VERSION,
+            json_escape(&ip),
+            e.state_json()
+        ),
+        Err(msg) => format!(
+            "{{\"ok\":false,\"engine\":\"rust-wasm\",\"contractVersion\":{},\"error\":{},\"state\":{}}}",
+            engine_v2::CONTRACT_VERSION,
+            json_escape(&msg),
+            e.state_json()
+        ),
+    });
+    set_last(json)
+}
+
+#[no_mangle]
+pub extern "C" fn redes_v2_resolve_dns(
+    cli_ptr: *const u8, cli_len: usize,
+    host_ptr: *const u8, host_len: usize,
+    record_ev: u32,
+) -> i32 {
+    let cli = unsafe { read_str(cli_ptr, cli_len) };
+    let host = unsafe { read_str(host_ptr, host_len) };
+    let json = with_v2(|e| match e.resolve_dns(cli, host, record_ev != 0) {
+        Ok(ip) => format!(
+            "{{\"ok\":true,\"engine\":\"rust-wasm\",\"contractVersion\":{},\"ip\":{},\"state\":{}}}",
+            engine_v2::CONTRACT_VERSION,
+            json_escape(&ip),
+            e.state_json()
+        ),
+        Err((code, msg)) => format!(
+            "{{\"ok\":false,\"engine\":\"rust-wasm\",\"contractVersion\":{},\"code\":{},\"error\":{},\"state\":{}}}",
+            engine_v2::CONTRACT_VERSION,
+            json_escape(code),
+            json_escape(&msg),
+            e.state_json()
+        ),
+    });
+    set_last(json)
+}
+
+#[no_mangle]
+pub extern "C" fn redes_v2_reset_sim(clear_caches: u32) -> i32 {
+    let json = with_v2(|e| {
+        e.reset_sim(clear_caches != 0);
+        e.state_json()
+    });
+    set_last(json)
+}
+
+#[no_mangle]
+pub extern "C" fn redes_v2_clear_links() -> i32 {
+    let json = with_v2(|e| {
+        e.clear_links();
+        e.state_json()
+    });
+    set_last(json)
+}
+
+#[no_mangle]
+pub extern "C" fn redes_v2_restore_node(
+    id_ptr: *const u8, id_len: usize,
+    kind_ptr: *const u8, kind_len: usize,
+    lbl_ptr: *const u8, lbl_len: usize,
+    ip_ptr: *const u8, ip_len: usize,
+    prefix: u8,
+    gw_ptr: *const u8, gw_len: usize,
+    dns_ptr: *const u8, dns_len: usize,
+    src_ptr: *const u8, src_len: usize,
+    v6_ptr: *const u8, v6_len: usize,
+    vlan: u16, x: i32, y: i32,
+) -> i32 {
+    let id = unsafe { read_str(id_ptr, id_len) };
+    let kind = unsafe { read_str(kind_ptr, kind_len) };
+    let lbl = unsafe { read_str(lbl_ptr, lbl_len) };
+    let ip = unsafe { read_str(ip_ptr, ip_len) };
+    let gw = unsafe { read_str(gw_ptr, gw_len) };
+    let dns = unsafe { read_str(dns_ptr, dns_len) };
+    let ip_src = unsafe { read_str(src_ptr, src_len) };
+    let v6 = unsafe { read_str(v6_ptr, v6_len) };
+    with_v2(|e| e.restore_node(id, kind, lbl, ip, prefix, gw, dns, ip_src, v6, vlan, x, y));
+    set_last("{\"ok\":true}".into())
+}
+
+#[no_mangle]
+pub extern "C" fn redes_v2_restore_link(
+    id_ptr: *const u8, id_len: usize,
+    from_ptr: *const u8, from_len: usize,
+    to_ptr: *const u8, to_len: usize,
+    fp_ptr: *const u8, fp_len: usize,
+    tp_ptr: *const u8, tp_len: usize,
+    mode_ptr: *const u8, mode_len: usize,
+    vlan: u16,
+    all_ptr: *const u8, all_len: usize,
+    up: u32,
+) -> i32 {
+    let id = unsafe { read_str(id_ptr, id_len) };
+    let from = unsafe { read_str(from_ptr, from_len) };
+    let to = unsafe { read_str(to_ptr, to_len) };
+    let fp = unsafe { read_str(fp_ptr, fp_len) };
+    let tp = unsafe { read_str(tp_ptr, tp_len) };
+    let mode = unsafe { read_str(mode_ptr, mode_len) };
+    let allowed = unsafe { read_str(all_ptr, all_len) };
+    with_v2(|e| e.restore_link(id, from, to, fp, tp, mode, vlan, allowed, up != 0));
+    set_last("{\"ok\":true}".into())
+}
+
+#[no_mangle]
+pub extern "C" fn redes_v2_clear_evidence() -> i32 {
+    with_v2(|e| e.clear_evidence());
+    set_last("{\"ok\":true}".into())
+}
+
+#[no_mangle]
+pub extern "C" fn redes_v2_restore_evidence(
+    kind_ptr: *const u8, kind_len: usize,
+    src_ptr: *const u8, src_len: usize,
+    dst_ptr: *const u8, dst_len: usize,
+    host_ptr: *const u8, host_len: usize,
+    ok: u32, has_arp: u32, cache_hit: u32, topology_rev: u32,
+    cmd_ptr: *const u8, cmd_len: usize,
+) -> i32 {
+    let kind = unsafe { read_str(kind_ptr, kind_len) };
+    let src = unsafe { read_str(src_ptr, src_len) };
+    let dst = unsafe { read_str(dst_ptr, dst_len) };
+    let host = unsafe { read_str(host_ptr, host_len) };
+    let cmd = unsafe { read_str(cmd_ptr, cmd_len) };
+    with_v2(|e| e.restore_evidence(kind, src, dst, host, ok != 0, has_arp != 0, cache_hit != 0, topology_rev, cmd));
+    set_last("{\"ok\":true}".into())
+}
+
+#[no_mangle]
+pub extern "C" fn redes_v2_evaluate(
+    ia_ptr: *const u8, ia_len: usize,
+    ib_ptr: *const u8, ib_len: usize,
+) -> i32 {
+    let ia = unsafe { read_str(ia_ptr, ia_len) };
+    let ib = unsafe { read_str(ib_ptr, ib_len) };
+    let json = with_v2(|e| e.evaluate_json(ia, ib));
     set_last(json)
 }
 

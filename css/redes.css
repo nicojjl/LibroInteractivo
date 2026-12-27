@@ -807,6 +807,171 @@ button.pt-iface-row:focus-visible,
   line-height: 1.48;
 }
 
+/* Panel compartido de avance y evaluación v2 (Rust/WASM) */
+.rlab-progress-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 0.84rem;
+}
+
+.rlab-progress-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.rlab-progress-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.62rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  border: 1px solid var(--border);
+  background: var(--code-card-bg);
+  color: var(--fg);
+}
+
+.rlab-progress-pill.is-done {
+  border-color: var(--viz-add);
+  color: var(--viz-add);
+}
+
+.rlab-progress-pill.is-blocked {
+  border-color: var(--viz-del);
+  color: var(--viz-del);
+}
+
+.rlab-delivered-note {
+  font-size: 0.78rem;
+  color: var(--fg-muted);
+}
+
+.rlab-eval-panel {
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg);
+  padding: 0.7rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.rlab-eval-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.rlab-eval-group-title {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.rlab-crit-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.rlab-crit-item {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border);
+  border-radius: 7px;
+  padding: 0.45rem 0.65rem;
+  background: var(--code-card-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  font-size: 0.82rem;
+}
+
+.rlab-crit-item.is-completed { border-left-color: var(--viz-add); }
+.rlab-crit-item.is-pending { border-left-color: #b45309; }
+.rlab-crit-item.is-blocked { border-left-color: var(--viz-del); }
+
+.rlab-crit-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+.rlab-status-chip {
+  font-size: 0.69rem;
+  font-weight: 700;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+.rlab-status-chip.is-completed {
+  color: var(--viz-add);
+  border-color: color-mix(in srgb, var(--viz-add) 45%, transparent);
+  background: color-mix(in srgb, var(--viz-add) 12%, transparent);
+}
+
+.rlab-status-chip.is-pending {
+  color: #9a5200;
+  border-color: color-mix(in srgb, #b45309 45%, transparent);
+  background: color-mix(in srgb, #b45309 12%, transparent);
+}
+
+.rlab-status-chip.is-blocked {
+  color: var(--viz-del);
+  border-color: color-mix(in srgb, var(--viz-del) 45%, transparent);
+  background: color-mix(in srgb, var(--viz-del) 12%, transparent);
+}
+
+.rlab-target-chip {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.7rem;
+  padding: 0.08rem 0.4rem;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg-muted);
+}
+
+.rlab-wasm-error {
+  border: 1px solid var(--viz-del);
+  border-left: 4px solid var(--viz-del);
+  border-radius: 10px;
+  padding: 0.9rem 1.1rem;
+  background: color-mix(in srgb, var(--viz-del) 7%, var(--code-card-bg));
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+@media (max-width: 680px) {
+  .rlab-progress-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .rlab-progress-bar .rlab-btn {
+    justify-content: center;
+  }
+}
+
 .rlab-term p { margin: 0 0 0.2rem; white-space: pre-wrap; word-break: break-word; }
 .rlab-term .is-cmd { color: #f0a474; font-weight: 600; }
 .rlab-term .is-ok { color: #86efac; }
