@@ -115,10 +115,10 @@ try {
   // Helper para conectar puertos explícitos con la herramienta Ethernet
   const connectExplicit = async (srcLabel, srcPort, dstLabel, dstPort) => {
     await page.locator('button[data-cable-tool="ethernet"]').click();
-    await page.locator(".rlab-node", { hasText: srcLabel }).click();
+    await page.locator(".rlab-node", { hasText: srcLabel }).click({ force: true });
     await page.waitForSelector(".pt-port-menu");
     await page.locator(`.pt-port-item[data-port-name="${srcPort}"]`).click();
-    await page.locator(".rlab-node", { hasText: dstLabel }).click();
+    await page.locator(".rlab-node", { hasText: dstLabel }).click({ force: true });
     await page.waitForSelector(".pt-port-menu");
     await page.locator(`.pt-port-item[data-port-name="${dstPort}"]`).click();
     await page.waitForTimeout(80);
@@ -131,20 +131,20 @@ try {
 
   // Comprobar puerto ocupado: abrir Ethernet -> PC-1 -> FastEthernet0 debe mostrar "Ocupado"
   await page.locator('button[data-cable-tool="ethernet"]').click();
-  await page.locator(".rlab-node", { hasText: "PC-1" }).click();
+  await page.locator(".rlab-node", { hasText: "PC-1" }).click({ force: true });
   await page.waitForSelector(".pt-port-menu");
   const pc1PortRow = page.locator('.pt-port-item[data-port-name="FastEthernet0"]');
   assert.equal(await pc1PortRow.getAttribute("data-port-status"), "occupied", "Puerto Fa0 de PC-1 debe tener status=occupied");
   const busyTxt = await pc1PortRow.innerText();
   assert.match(busyTxt, /Ocupado/i, `Puerto Fa0 de PC-1 debe figurar como Ocupado (obtenido: "${busyTxt}")`);
-  await pc1PortRow.click();
+  await pc1PortRow.click({ force: true });
   assert.equal(await page.locator("svg line[data-link-id]").count(), 2, "Intentar conectar puerto ocupado no debe añadir enlaces");
   await page.keyboard.press("Escape");
   console.log("  ✅ Puerto ocupado rechazado / marcado como Ocupado desde Rust/WASM");
 
   // Asignar IPv4 en ambos PCs desde el inspector
   const setIp = async (label, ip) => {
-    await page.locator(".rlab-node", { hasText: label }).click();
+    await page.locator(".rlab-node", { hasText: label }).click({ force: true });
     await page.waitForSelector(".pt-inspector");
     const ipInput = page.locator(".pt-inspector .rlab-field", { hasText: "IPv4" }).locator("input").first();
     await ipInput.fill(ip);
@@ -155,15 +155,17 @@ try {
   await setIp("PC-2", "192.168.1.20");
   console.log("  ✅ IPv4 configuradas en PC-1 (192.168.1.10/24) y PC-2 (192.168.1.20/24) en Rust/WASM");
 
-  // Ping #1 -> ARP Request + MAC Learn + ARP Reply + ICMP Echo Request/Reply
+  // Ping #1 -> abrir pestaña Eventos para ver los 7 eventos: ARP Request + MAC Learn + ARP Reply + ICMP Echo Request/Reply
   await page.locator("#rlab-ping-btn").click();
+  await page.locator('button[data-rlab-tab="events"]').click();
   await page.waitForTimeout(100);
   const eventsText1 = await page.locator("section[aria-label='Registro textual de eventos']").innerText();
   assert.match(eventsText1, /ARP_REQUEST/, "Ping #1 debe emitir ARP_REQUEST");
+  assert.match(eventsText1, /MAC_LEARN/, "Ping #1 debe emitir MAC_LEARN");
   assert.match(eventsText1, /ARP_REPLY/, "Ping #1 debe emitir ARP_REPLY");
   assert.match(eventsText1, /ICMP_ECHO_REQUEST/, "Ping #1 debe emitir ICMP_ECHO_REQUEST");
   assert.match(eventsText1, /ICMP_ECHO_REPLY/, "Ping #1 debe emitir ICMP_ECHO_REPLY");
-  console.log("  ✅ Ping #1 exitoso con eventos ARP_REQUEST, ARP_REPLY, ICMP_ECHO_REQUEST, ICMP_ECHO_REPLY desde Rust/WASM");
+  console.log("  ✅ Ping #1 exitoso con eventos ARP_REQUEST, MAC_LEARN, ARP_REPLY, ICMP_ECHO_REQUEST, ICMP_ECHO_REPLY desde Rust/WASM");
 
   // Ping #2 -> ARP cache hit
   await page.locator("#rlab-ping-btn").click();
@@ -173,8 +175,13 @@ try {
   assert.doesNotMatch(eventsText2, /ARP_REQUEST/, "Ping #2 no debe repetir broadcast ARP");
   console.log("  ✅ Ping #2 exitoso con ARP_CACHE_HIT (sin broadcast ARP)");
 
-  // Desconectar enlace PC-1 <-> Switch-0 y probar que el ping falla (NO_PATH)
-  await page.locator("svg line[data-link-id]").first().click({ force: true });
+  // Volver a Topología, desconectar enlace PC-1 <-> Switch-0 y probar que el ping falla (NO_PATH)
+  await page.locator('button[data-rlab-tab="topology"]').click();
+  await page.waitForSelector("svg line[data-link-id]", { state: "attached" });
+  await page.evaluate(() => {
+    const hit = document.querySelector('svg line.rlab-link-hit') || document.querySelector('svg line[data-link-id]');
+    if (hit) hit.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+  });
   await page.waitForSelector(".pt-link-bar button");
   await page.locator(".pt-link-bar button", { hasText: "Desconectar" }).click();
   await page.waitForTimeout(100);

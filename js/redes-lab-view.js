@@ -1726,7 +1726,7 @@
           b.type = "button";
           b.addEventListener("click", () => {
             const count = state.nodes.length;
-            const opts = isFreeLab ? { x: 22 + ((count * 36) % 60), y: 28 + ((count * 26) % 42) } : {};
+            const opts = isFreeLab ? { x: 18 + ((count % 3) * 32), y: 34 + (Math.floor(count / 3) * 30) } : {};
             const r = E.addNode(state, type, opts);
             if (r.ok) {
               state = r.state;
