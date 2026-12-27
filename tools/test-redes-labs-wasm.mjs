@@ -334,7 +334,50 @@ try {
     await ctx.close();
   }
 
-  console.log("✅ test-redes-labs-wasm OK (M01–M05)");
+  // ── M06 · Habilita una sala nueva (DHCP vs manual, DNS roto/incorrecto/OK) ─
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 } });
+    await poisonJsEngines(ctx);
+    const page = await ctx.newPage();
+    await openLab(page, base, "redes-m06-lab");
+
+    // IP manual no acredita DHCP
+    await setDeviceCfg(page, "PC-C1", { IPv4: "192.168.30.50" });
+    const manualChk = await checkProgress(page);
+    assert.match(manualChk.text, /El cliente aún no obtiene una concesión/);
+
+    // Activar DHCP en SRV-1 y renovar clientes -> DNS sin registro aún
+    await page.locator(".rlab-node", { hasText: "SRV-1" }).click({ force: true });
+    await page.locator(".pt-inspector button", { hasText: "DHCP:" }).click();
+    for (const pc of ["PC-C1", "PC-C2"]) {
+      await page.locator(".rlab-node", { hasText: pc }).click({ force: true });
+      await page.locator(".pt-inspector button", { hasText: "Solicitar DHCP" }).click();
+    }
+    const noDns = await checkProgress(page);
+    assert.match(noDns.text, /La IP responde pero el nombre no se resuelve/);
+
+    // Registro DNS apuntando a IP errónea
+    await page.locator(".rlab-node", { hasText: "SRV-1" }).click({ force: true });
+    await page.locator(".pt-inspector .rlab-field", { hasText: "IP destino" }).locator("input").fill("192.168.30.99");
+    await page.locator(".pt-inspector button", { hasText: "Guardar registro A" }).click();
+    const wrongDns = await checkProgress(page);
+    assert.match(wrongDns.text, /dirección incorrecta/);
+
+    // Corregir DNS y evidenciar ping + nslookup -> 100/100
+    await page.locator(".rlab-node", { hasText: "SRV-1" }).click({ force: true });
+    await page.locator(".pt-inspector .rlab-field", { hasText: "IP destino" }).locator("input").fill("192.168.30.10");
+    await page.locator(".pt-inspector button", { hasText: "Guardar registro A" }).click();
+    await runPing(page, "PC-C1", "SRV-1");
+    const nsOut = await runConsole(page, "PC-C1", "nslookup portal.sala.example");
+    assert.match(nsOut, /192\.168\.30\.10/);
+    const rubric = await submitAndRead(page, { "m06-ev1": "a", "m06-ev2": "b" });
+    assert.match(rubric, /100\/100/);
+    assert.equal(await page.evaluate(() => window.__JS_FALLBACK_CALLS__.length), 0);
+    console.log("  ✅ M06 (manual rechazado, DNS ausente/incorrecto/OK, 100/100) OK");
+    await ctx.close();
+  }
+
+  console.log("✅ test-redes-labs-wasm OK (M01–M06)");
 } finally {
   await browser.close();
   server.close();

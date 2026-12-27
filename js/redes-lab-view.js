@@ -1404,7 +1404,7 @@
         saveDns.type = "button";
         saveDns.addEventListener("click", () => {
           if (!E.parseIpv4(recIp.inp.value)) { errP.textContent = "IP DNS inválida."; errP.hidden = false; return; }
-          const cur = n.dns || { enabled: true, records: {} };
+          const cur = n.dnsConfig || (n.dns && typeof n.dns === "object" ? n.dns : { enabled: true, records: {} });
           const recs = { ...(cur.records || {}), [recName.inp.value.trim().toLowerCase()]: recIp.inp.value.trim() };
           state = E.updateNode(state, n.id, { dnsConfig: { enabled: true, records: recs } }).state;
           feedbackBanner = `Registro DNS ${recName.inp.value.trim()} → ${recIp.inp.value.trim()} guardado.`;
