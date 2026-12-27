@@ -1561,18 +1561,21 @@
     }
 
     function buildConsole() {
-      const wrap = el("div", "rlab-panel");
+      const wrap = el("div", "rlab-panel pt-con-card");
       const nodes = state.nodes.filter((n) => n.type !== "cloud");
       if (!nodes.length) {
         wrap.appendChild(el("p", "", "Agrega al menos un equipo en Topología para usar la consola."));
         return wrap;
       }
       if (!nodes.some((n) => n.id === consoleNodeId)) consoleNodeId = nodes[0].id;
-      const top = el("div", "rlab-fields");
-      const fNode = el("div", "rlab-field");
-      const lNode = el("label", "", "Equipo");
+      const curNode = nodes.find((n) => n.id === consoleNodeId) || nodes[0];
+      const promptName = curNode.label || "PC-1";
+
+      const top = el("div", "pt-con-toolbar");
+      const fNode = el("div", "pt-con-node-wrap");
+      const lNode = el("label", "pt-con-lbl", "Equipo:");
       lNode.htmlFor = "rlab-con-node";
-      const sel = el("select");
+      const sel = el("select", "pt-con-select");
       sel.id = "rlab-con-node";
       nodes.forEach((n) => {
         const opt = el("option", "", n.label);
@@ -1584,35 +1587,72 @@
       fNode.append(lNode, sel);
       top.appendChild(fNode);
 
-      ["ipconfig", "arp -a", "show mac address-table", "show vlan brief", "show ip interface brief", "show ip route", "help"].forEach((q) => {
-        const qb = el("button", "rlab-btn", q);
+      ["ipconfig", "ping", "arp -a", "show mac address-table", "show ip route", "help"].forEach((q) => {
+        const qb = el("button", "rlab-btn pt-con-chip", q);
         qb.type = "button";
         qb.addEventListener("click", () => {
+          if (q === "ping") {
+            const peer = state.nodes.find((o) => o.id !== consoleNodeId && o.ip);
+            const inpEl = container.querySelector("#rlab-con-input");
+            if (peer) {
+              state = E.runCommand(state, consoleNodeId, `ping ${peer.ip}`).state;
+              persist();
+              render();
+              container.querySelector("#rlab-con-input")?.focus();
+            } else if (inpEl) {
+              inpEl.value = "ping ";
+              inpEl.focus();
+            }
+            return;
+          }
           state = E.runCommand(state, consoleNodeId, q).state;
           persist();
           render();
+          container.querySelector("#rlab-con-input")?.focus();
         });
         top.appendChild(qb);
       });
 
-      const term = el("div", "rlab-term");
+      const win = el("div", "pt-cmd-win");
+      const bar = el("div", "pt-cmd-bar");
+      const barTitle = el("span", "pt-cmd-title", curNode.type === "pc" || curNode.type === "server" ? `Command Prompt — ${promptName}` : `CLI — ${promptName}`);
+      const barClose = el("button", "pt-cmd-close", "X");
+      barClose.type = "button";
+      barClose.setAttribute("aria-label", "Volver a Topología");
+      barClose.title = "Volver a Topología";
+      barClose.addEventListener("click", () => { activeTab = "topology"; render(); });
+      bar.append(barTitle, barClose);
+
+      const term = el("div", "rlab-term pt-cmd-body");
       term.setAttribute("role", "log");
       term.setAttribute("aria-live", "polite");
       const lines = state.consoleHistory[consoleNodeId] || [];
-      if (!lines.length) term.appendChild(el("p", "", "Escribe un comando (ej. help, ping 192.168.1.20)."));
-      lines.forEach((item) => term.appendChild(el("p", `is-${item.kind}`, item.text)));
+      if (!lines.length) {
+        term.appendChild(el("p", "pt-cmd-hint", `Escribe un comando (ej. help, ping 192.168.1.20).`));
+      }
+      lines.forEach((item) => {
+        const text = item.kind === "cmd" && item.text.startsWith("> ")
+          ? `${promptName}> ${item.text.slice(2)}`
+          : item.text;
+        term.appendChild(el("p", `is-${item.kind}`, text));
+      });
+      const caretLine = el("p", "pt-cmd-caret-line");
+      caretLine.setAttribute("aria-hidden", "true");
+      caretLine.append(el("span", "", `${promptName}> `), el("span", "pt-cmd-cursor", "_"));
+      term.appendChild(caretLine);
+      win.append(bar, term);
 
-      const form = el("form", "rlab-fields");
-      const inp = el("input");
+      const form = el("form", "pt-cmd-form");
+      const pLbl = el("label", "pt-cmd-prompt", `${promptName}>`);
+      pLbl.htmlFor = "rlab-con-input";
+      const inp = el("input", "pt-cmd-input");
       inp.type = "text";
       inp.id = "rlab-con-input";
-      inp.placeholder = "ping ... / show ip route / dhcp renew";
-      inp.style.flex = "1";
-      inp.style.minWidth = "200px";
+      inp.placeholder = "escribe un comando (ej. help, ping 192.168.1.20)";
       inp.setAttribute("aria-label", "Comando de consola");
-      const sub = el("button", "rlab-btn rlab-btn-primary", "Ejecutar");
+      const sub = el("button", "rlab-btn rlab-btn-primary pt-cmd-run", "Ejecutar");
       sub.type = "submit";
-      form.append(inp, sub);
+      form.append(pLbl, inp, sub);
       form.addEventListener("submit", (e) => {
         e.preventDefault();
         state = E.runCommand(state, consoleNodeId, inp.value).state;
@@ -1621,7 +1661,7 @@
         container.querySelector("#rlab-con-input")?.focus();
       });
 
-      wrap.append(top, term, form);
+      wrap.append(top, win, form);
       return wrap;
     }
 
@@ -2033,7 +2073,7 @@
       } else if (activeTab === "events") {
         card.append(buildCanvas(), buildActions(), buildEventsPanel(true));
       } else if (activeTab === "console") {
-        card.append(buildConsole(), buildEventsPanel(false));
+        card.appendChild(buildConsole());
       } else {
         card.appendChild(buildEvidenceAndSubmit());
       }
