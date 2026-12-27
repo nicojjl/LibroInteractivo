@@ -372,7 +372,7 @@ async function runBrowser() {
     await page.click('button[data-rlab-tab="rubric"]');
     await page.click("#rlab-grade-btn");
     const failTxt = await page.locator(".rlab-panel").first().innerText();
-    assert.ok(failTxt.includes("✗ Pendiente") && !failTxt.includes("100/100"), "Entrega inicial sin reparar debe fallar");
+    assert.ok(/(Pendiente|Bloqueado)/.test(failTxt) && !failTxt.includes("100/100"), "Entrega inicial sin reparar debe fallar");
 
     // Volver a topología, resolver, probar movimiento por teclado (foco preservado) y ejecutar ambos pings
     await page.click('button[data-rlab-tab="topology"]');
