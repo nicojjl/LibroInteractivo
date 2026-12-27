@@ -202,8 +202,36 @@
       if (returnFocus) trigger.focus();
     };
 
-    const applyProfile = (name) => {
+    const captureAnchor = () => {
       const scrollY = window.scrollY;
+      if (scrollY < 300) return { scrollY, el: null, top: 0 };
+      const cands = document.querySelectorAll("#chapter-article h2, #chapter-article h3, #chapter-article p, #chapter-article details");
+      let best = null;
+      for (const node of cands) {
+        const r = node.getBoundingClientRect();
+        if (r.height > 0 && r.bottom > 0 && r.top >= -8) {
+          best = { scrollY, el: node, top: r.top };
+          break;
+        }
+      }
+      return best || { scrollY, el: null, top: 0 };
+    };
+
+    const restoreAnchor = (anchor) => {
+      const run = () => {
+        if (anchor.el && anchor.el.isConnected) {
+          const delta = anchor.el.getBoundingClientRect().top - anchor.top;
+          window.scrollTo({ top: Math.max(0, window.scrollY + delta), behavior: "instant" });
+        } else {
+          window.scrollTo({ top: anchor.scrollY, behavior: "instant" });
+        }
+      };
+      run();
+      requestAnimationFrame(run);
+    };
+
+    const applyProfile = (name) => {
+      const anchor = captureAnchor();
       const th = window.PyBook?.theme;
       if (name === "lectura") {
         th?.applyReadingFov?.(0.95);
@@ -217,11 +245,11 @@
         setProgressOpen(false);
       }
       renderPanel();
-      requestAnimationFrame(() => window.scrollTo(0, scrollY));
+      restoreAnchor(anchor);
     };
 
     const restoreAppearance = () => {
-      const scrollY = window.scrollY;
+      const anchor = captureAnchor();
       const th = window.PyBook?.theme;
       th?.applyTheme?.("paper");
       th?.applyReadingFov?.(1.0);
@@ -237,7 +265,7 @@
       applyShellPrefs(DEFAULT_SHELL_PREFS);
       setProgressOpen(false);
       renderPanel();
-      requestAnimationFrame(() => window.scrollTo(0, scrollY));
+      restoreAnchor(anchor);
       window.PyBook?.announce?.("Apariencia restaurada. Tu progreso e intentos siguen intactos.");
     };
 

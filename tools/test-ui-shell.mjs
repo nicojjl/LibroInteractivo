@@ -75,8 +75,8 @@ try {
   assert.equal(await page.locator("#ui-custom-panel").isVisible(), false);
   assert.equal(await page.evaluate(() => document.activeElement?.id), "ui-custom-trigger", "Esc debe devolver el foco al botón Personalizar");
 
-  // 6. Perfil Compacto: cambia densidad, oculta herramientas secundarias, preserva scroll
-  await page.evaluate(() => window.scrollTo(0, 220));
+  // 6. Perfil Compacto: cambia densidad, oculta herramientas secundarias, preserva scroll y sección al alternar Lectura/Compacto
+  await page.evaluate(() => window.scrollTo({ top: 220, behavior: "instant" }));
   const scrollBefore = await page.evaluate(() => window.scrollY);
   await page.click("#ui-custom-trigger");
   await page.click('button[data-ui-profile="compacto"]');
@@ -85,6 +85,21 @@ try {
   assert.equal(await page.evaluate(() => document.documentElement.getAttribute("data-hide-pomodoro")), "1");
   assert.equal(await page.evaluate(() => document.documentElement.getAttribute("data-hide-github")), "1");
   assert.equal(await page.evaluate((sb) => Math.abs(window.scrollY - sb) <= 2, scrollBefore), true, "Cambiar perfil no debe perder el lugar de lectura");
+
+  // Comprobar anclaje a la misma sección incluso al cambiar ancho/tipografía entre Compacto y Lectura
+  const h2TopBefore = await page.evaluate(() => {
+    const h2 = [...document.querySelectorAll("#chapter-article h2")][1];
+    h2.scrollIntoView({ block: "start", behavior: "instant" });
+    return h2.getBoundingClientRect().top;
+  });
+  await page.click('button[data-ui-profile="lectura"]');
+  await page.waitForTimeout(100);
+  const h2TopLectura = await page.evaluate(() => [...document.querySelectorAll("#chapter-article h2")][1].getBoundingClientRect().top);
+  assert.ok(Math.abs(h2TopLectura - h2TopBefore) <= 4, `Alternar a Lectura desplazó la sección: ${h2TopBefore} -> ${h2TopLectura}`);
+  await page.click('button[data-ui-profile="compacto"]');
+  await page.waitForTimeout(100);
+  const h2TopCompacto = await page.evaluate(() => [...document.querySelectorAll("#chapter-article h2")][1].getBoundingClientRect().top);
+  assert.ok(Math.abs(h2TopCompacto - h2TopBefore) <= 4, `Alternar a Compacto desplazó la sección: ${h2TopBefore} -> ${h2TopCompacto}`);
   await page.reload({ waitUntil: "domcontentloaded" });
   await page.waitForSelector("#ui-custom-trigger");
   assert.equal(await page.evaluate(() => document.documentElement.getAttribute("data-sidebar-density")), "compact", "Densidad compacta debe persistir tras recargar");
