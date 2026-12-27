@@ -41,30 +41,31 @@
       const svg = svgEl("svg", { viewBox: "0 0 140 72", width: "96", height: "49", class: "pt-dev-svg", "aria-hidden": "true", focusable: "false" });
       svg.appendChild(svgEl("polygon", { points: "22,9 118,9 132,33 8,33", fill: "var(--pt-fill-top)", ...st }));
       svg.appendChild(svgEl("rect", { x: "8", y: "33", width: "124", height: "31", rx: "4", fill: "var(--pt-fill-top)", ...st }));
+      svg.appendChild(svgEl("rect", { x: "11", y: "36", width: "118", height: "25", rx: "2.5", fill: "none", stroke: "var(--pt-stroke)", "stroke-width": "1.3" }));
       const swArrow = (pts) => svg.appendChild(svgEl("polygon", { points: pts, fill: "none", stroke: "var(--pt-stroke)", "stroke-width": "1.6", "stroke-linejoin": "round" }));
-      swArrow("67,17 44,17 46,13.5 34,18.2 44,22.5 42,19.4 67,19.4");
-      swArrow("73,16.4 96,16.4 94,13 106,17.6 96,22 98,18.8 73,18.8");
+      swArrow("67,16.5 44,16.5 46,13 34,17.8 44,22 42,19 67,19");
+      swArrow("73,16 96,16 94,12.5 106,17.2 96,21.5 98,18.4 73,18.4");
       swArrow("62,25.5 38,25.5 40,22.2 27,26.8 38,31.2 36,28 62,28");
       swArrow("74,25.5 99,25.5 97,22.2 110,26.8 99,31.2 101,28 74,28");
-      svg.appendChild(svgEl("rect", { x: "13", y: "38", width: "92", height: "21", rx: "2", fill: "none", stroke: "var(--pt-stroke)", "stroke-width": "1.6" }));
+      svg.appendChild(svgEl("rect", { x: "14", y: "39", width: "90", height: "19.2", rx: "1.6", fill: "none", stroke: "var(--pt-stroke)", "stroke-width": "1.4" }));
       for (let r = 0; r < 2; r++) {
         for (let c = 0; c < 8; c++) {
           const px = 16.5 + c * 10.8;
-          const py = 40.5 + r * 9;
+          const py = r === 0 ? 41.2 : 49.8;
           svg.appendChild(svgEl("path", {
-            d: `M${px},${py} h8.4 v5.4 h-1.9 v1.8 h-4.6 v-1.8 h-1.9 z`,
+            d: `M${px},${py + 1.6} h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z`,
             fill: "none",
             stroke: "var(--pt-stroke)",
-            "stroke-width": "1.2",
+            "stroke-width": "1.15",
             "stroke-linejoin": "round",
           }));
         }
       }
-      svg.appendChild(svgEl("circle", { cx: "112", cy: "43", r: "1.9", fill: "none", stroke: "var(--pt-stroke)", "stroke-width": "1.4" }));
-      svg.appendChild(svgEl("circle", { cx: "118.5", cy: "43", r: "1.9", fill: "none", stroke: "var(--pt-stroke)", "stroke-width": "1.4" }));
-      svg.appendChild(svgEl("rect", { x: "123", y: "40", width: "6", height: "6", rx: "0.8", fill: "none", stroke: "var(--pt-stroke)", "stroke-width": "1.4" }));
-      svg.appendChild(svgEl("rect", { x: "110.5", y: "51", width: "7", height: "5", rx: "0.8", fill: "none", stroke: "var(--pt-stroke)", "stroke-width": "1.4" }));
-      svg.appendChild(svgEl("rect", { x: "122", y: "51", width: "7", height: "5", rx: "0.8", fill: "none", stroke: "var(--pt-stroke)", "stroke-width": "1.4" }));
+      svg.appendChild(svgEl("circle", { cx: "110.5", cy: "43.5", r: "1.6", fill: "none", stroke: "var(--pt-stroke)", "stroke-width": "1.35" }));
+      svg.appendChild(svgEl("circle", { cx: "116.5", cy: "43.5", r: "1.6", fill: "none", stroke: "var(--pt-stroke)", "stroke-width": "1.35" }));
+      svg.appendChild(svgEl("rect", { x: "120.5", y: "40.5", width: "5.8", height: "5.6", rx: "0.7", fill: "none", stroke: "var(--pt-stroke)", "stroke-width": "1.35" }));
+      svg.appendChild(svgEl("rect", { x: "109", y: "50.5", width: "6.8", height: "4.8", rx: "0.7", fill: "none", stroke: "var(--pt-stroke)", "stroke-width": "1.35" }));
+      svg.appendChild(svgEl("rect", { x: "120", y: "50.5", width: "6.8", height: "4.8", rx: "0.7", fill: "none", stroke: "var(--pt-stroke)", "stroke-width": "1.35" }));
       return svg;
     }
 

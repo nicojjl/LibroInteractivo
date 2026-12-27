@@ -1,58 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 342" width="600" height="342" role="img" aria-labelledby="ap-t ap-d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 356" width="600" height="356" role="img" aria-labelledby="ap-t ap-d">
   <title id="ap-t">ARP y ping en tres viñetas</title>
   <desc id="ap-d">Viñeta 1: Est-A envía ARP Request en difusión (FF:FF:FF:FF:FF:FF); lo reciben Switch-0 y todos los puertos, incluido Est-B. Viñeta 2: Est-B responde ARP Reply en unicast; lo recibe solo Est-A y guarda la MAC en caché. Viñeta 3: Est-A y Est-B intercambian ICMP Echo Request y Reply en unicast.</desc>
   <style>
     .bg{fill:#fcf7f1}.box{fill:#f6ede2;stroke:#d6c7b4;stroke-width:1.2}
-    .st{stroke:#34261f;fill:#fcf7f1;stroke-width:1.8;stroke-linejoin:round}
+    .st{stroke:#34261f;fill:#fcf7f1;stroke-width:1.9;stroke-linejoin:round}
+    .ln{stroke:#34261f;fill:none;stroke-width:1.2;stroke-linejoin:round}
     .cab{stroke:#34261f;stroke-opacity:.38;stroke-width:1.8;fill:none}
     .tr{stroke:#963f0e;stroke-width:2.2;fill:none}.trd{stroke:#963f0e;stroke-width:2.2;stroke-dasharray:6 4;fill:none}
     .ah{fill:#963f0e}.tx{fill:#34261f;font-family:system-ui,sans-serif;font-size:11.5px}
     .hd{fill:#963f0e;font-family:system-ui,sans-serif;font-size:12px;font-weight:700}
     .mu{fill:#5f5146;font-family:ui-monospace,monospace;font-size:10px}
     @media (prefers-color-scheme:dark){
-      .bg{fill:#1a1e24}.box{fill:#232830;stroke:#3d4654}.st{stroke:#cbd5e1;fill:#1a1e24}
+      .bg{fill:#1a1e24}.box{fill:#232830;stroke:#3d4654}.st{stroke:#cbd5e1;fill:#1a1e24}.ln{stroke:#cbd5e1}
       .cab{stroke:#94a3b8;stroke-opacity:.45}.tr,.trd{stroke:#60a5fa}.ah,.hd{fill:#60a5fa}
       .tx{fill:#e2e8f0}.mu{fill:#94a3b8}
     }
   </style>
-  <rect class="bg" width="600" height="342" rx="10"/>
+  <rect class="bg" width="600" height="356" rx="10"/>
 
   <!-- Viñeta 1: ARP Request (broadcast) -->
-  <rect class="box" x="14" y="14" width="572" height="96" rx="8"/>
+  <rect class="box" x="14" y="14" width="572" height="104" rx="8"/>
   <text class="hd" x="28" y="34">1. Solicitud ARP (difusión / broadcast · trazo discontinuo)</text>
-  <text class="mu" x="28" y="99">Reciben: Switch-0 (reparte a todo puerto) y Est-B (responde porque tiene .40.20).</text>
-  <line class="cab" x1="120" y1="62" x2="262" y2="62"/><line class="cab" x1="338" y1="62" x2="480" y2="62"/>
-  <line class="trd" x1="124" y1="62" x2="256" y2="62"/><polygon class="ah" points="252,57 262,62 252,67"/>
-  <line class="trd" x1="340" y1="62" x2="474" y2="62"/><polygon class="ah" points="470,57 480,62 470,67"/>
-  <text class="mu" x="190" y="53" text-anchor="middle">FF:FF:FF:FF:FF:FF</text>
-  <text class="mu" x="410" y="53" text-anchor="middle">¿Quién es .40.20?</text>
-  <rect class="st" x="42" y="45" width="76" height="34" rx="5"/><text class="tx" x="80" y="66" text-anchor="middle" font-weight="700">Est-A</text>
-  <rect class="st" x="262" y="45" width="76" height="34" rx="5"/><text class="tx" x="300" y="66" text-anchor="middle" font-weight="700">Switch-0</text>
-  <rect class="st" x="482" y="45" width="76" height="34" rx="5"/><text class="tx" x="520" y="66" text-anchor="middle" font-weight="700">Est-B</text>
+  <text class="mu" x="28" y="108">Reciben: Switch-0 (reparte a todo puerto) y Est-B (responde porque tiene .40.20).</text>
+  <line class="cab" x1="120" y1="68" x2="262" y2="68"/><line class="cab" x1="338" y1="68" x2="480" y2="68"/>
+  <line class="trd" x1="124" y1="68" x2="255" y2="68"/><polygon class="ah" points="251,63 261,68 251,73"/>
+  <line class="trd" x1="341" y1="68" x2="474" y2="68"/><polygon class="ah" points="470,63 480,68 470,73"/>
+  <text class="mu" x="190" y="59" text-anchor="middle">FF:FF:FF:FF:FF:FF</text>
+  <text class="mu" x="410" y="59" text-anchor="middle">¿Quién es .40.20?</text>
+  <rect class="st" x="42" y="51" width="76" height="34" rx="5"/><text class="tx" x="80" y="72" text-anchor="middle" font-weight="700">Est-A</text>
+  <g transform="translate(261,44) scale(0.56)"><polygon class="st" points="22,9 118,9 132,33 8,33"/><rect class="st" x="8" y="33" width="124" height="31" rx="4"/><rect class="ln" x="11" y="36" width="118" height="25" rx="2.5"/><g class="ln" stroke-width="1.5" stroke-linejoin="round"><polygon points="67,16.5 44,16.5 46,13 34,17.8 44,22 42,19 67,19"/><polygon points="73,16 96,16 94,12.5 106,17.2 96,21.5 98,18.4 73,18.4"/><polygon points="62,25.5 38,25.5 40,22.2 27,26.8 38,31.2 36,28 62,28"/><polygon points="74,25.5 99,25.5 97,22.2 110,26.8 99,31.2 101,28 74,28"/></g><rect class="ln" x="14" y="39" width="90" height="19.2" rx="1.6"/><path class="ln" stroke-width="1.15" d="M16.5,42.800000000000004 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M27.3,42.800000000000004 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M38.1,42.800000000000004 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M48.9,42.800000000000004 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M59.7,42.800000000000004 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M70.5,42.800000000000004 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M81.3,42.800000000000004 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M92.1,42.800000000000004 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M16.5,51.4 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M27.3,51.4 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M38.1,51.4 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M48.9,51.4 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M59.7,51.4 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M70.5,51.4 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M81.3,51.4 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M92.1,51.4 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><circle class="ln" cx="110.5" cy="43.5" r="1.6"/><circle class="ln" cx="116.5" cy="43.5" r="1.6"/><rect class="ln" x="120.5" y="40.5" width="5.8" height="5.6" rx="0.7"/><rect class="ln" x="109" y="50.5" width="6.8" height="4.8" rx="0.7"/><rect class="ln" x="120" y="50.5" width="6.8" height="4.8" rx="0.7"/></g>
+  <text class="mu" x="300" y="92" text-anchor="middle">Switch-0</text>
+  <rect class="st" x="482" y="51" width="76" height="34" rx="5"/><text class="tx" x="520" y="72" text-anchor="middle" font-weight="700">Est-B</text>
 
   <!-- Viñeta 2: ARP Reply (unicast) -->
-  <rect class="box" x="14" y="122" width="572" height="96" rx="8"/>
-  <text class="hd" x="28" y="142">2. Respuesta ARP (unicast · trazo continuo)</text>
-  <text class="mu" x="28" y="207">Recibe: solo Est-A (guarda MAC de Est-B en caché ARP; no se difunde).</text>
-  <line class="cab" x1="120" y1="170" x2="262" y2="170"/><line class="cab" x1="338" y1="170" x2="480" y2="170"/>
-  <line class="tr" x1="480" y1="170" x2="344" y2="170"/><polygon class="ah" points="348,165 338,170 348,175"/>
-  <line class="tr" x1="260" y1="170" x2="126" y2="170"/><polygon class="ah" points="130,165 120,170 130,175"/>
-  <text class="mu" x="410" y="161" text-anchor="middle">Soy .40.20 (02:BB)</text>
-  <text class="mu" x="190" y="161" text-anchor="middle">Solo hacia Est-A</text>
-  <rect class="st" x="42" y="153" width="76" height="34" rx="5"/><text class="tx" x="80" y="174" text-anchor="middle" font-weight="700">Est-A</text>
-  <rect class="st" x="262" y="153" width="76" height="34" rx="5"/><text class="tx" x="300" y="174" text-anchor="middle" font-weight="700">Switch-0</text>
-  <rect class="st" x="482" y="153" width="76" height="34" rx="5"/><text class="tx" x="520" y="174" text-anchor="middle" font-weight="700">Est-B</text>
+  <rect class="box" x="14" y="130" width="572" height="104" rx="8"/>
+  <text class="hd" x="28" y="150">2. Respuesta ARP (unicast · trazo continuo)</text>
+  <text class="mu" x="28" y="224">Recibe: solo Est-A (guarda MAC de Est-B en caché ARP; no se difunde).</text>
+  <line class="cab" x1="120" y1="184" x2="262" y2="184"/><line class="cab" x1="338" y1="184" x2="480" y2="184"/>
+  <line class="tr" x1="480" y1="184" x2="345" y2="184"/><polygon class="ah" points="349,179 339,184 349,189"/>
+  <line class="tr" x1="259" y1="184" x2="126" y2="184"/><polygon class="ah" points="130,179 120,184 130,189"/>
+  <text class="mu" x="410" y="175" text-anchor="middle">Soy .40.20 (02:BB)</text>
+  <text class="mu" x="190" y="175" text-anchor="middle">Solo hacia Est-A</text>
+  <rect class="st" x="42" y="167" width="76" height="34" rx="5"/><text class="tx" x="80" y="188" text-anchor="middle" font-weight="700">Est-A</text>
+  <g transform="translate(261,160) scale(0.56)"><polygon class="st" points="22,9 118,9 132,33 8,33"/><rect class="st" x="8" y="33" width="124" height="31" rx="4"/><rect class="ln" x="11" y="36" width="118" height="25" rx="2.5"/><g class="ln" stroke-width="1.5" stroke-linejoin="round"><polygon points="67,16.5 44,16.5 46,13 34,17.8 44,22 42,19 67,19"/><polygon points="73,16 96,16 94,12.5 106,17.2 96,21.5 98,18.4 73,18.4"/><polygon points="62,25.5 38,25.5 40,22.2 27,26.8 38,31.2 36,28 62,28"/><polygon points="74,25.5 99,25.5 97,22.2 110,26.8 99,31.2 101,28 74,28"/></g><rect class="ln" x="14" y="39" width="90" height="19.2" rx="1.6"/><path class="ln" stroke-width="1.15" d="M16.5,42.800000000000004 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M27.3,42.800000000000004 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M38.1,42.800000000000004 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M48.9,42.800000000000004 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M59.7,42.800000000000004 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M70.5,42.800000000000004 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M81.3,42.800000000000004 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M92.1,42.800000000000004 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M16.5,51.4 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M27.3,51.4 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M38.1,51.4 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M48.9,51.4 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M59.7,51.4 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M70.5,51.4 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M81.3,51.4 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M92.1,51.4 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><circle class="ln" cx="110.5" cy="43.5" r="1.6"/><circle class="ln" cx="116.5" cy="43.5" r="1.6"/><rect class="ln" x="120.5" y="40.5" width="5.8" height="5.6" rx="0.7"/><rect class="ln" x="109" y="50.5" width="6.8" height="4.8" rx="0.7"/><rect class="ln" x="120" y="50.5" width="6.8" height="4.8" rx="0.7"/></g>
+  <text class="mu" x="300" y="208" text-anchor="middle">Switch-0</text>
+  <rect class="st" x="482" y="167" width="76" height="34" rx="5"/><text class="tx" x="520" y="188" text-anchor="middle" font-weight="700">Est-B</text>
 
   <!-- Viñeta 3: ICMP Echo Request / Reply -->
-  <rect class="box" x="14" y="230" width="572" height="98" rx="8"/>
-  <text class="hd" x="28" y="250">3. Intercambio ICMP (ping en unicast)</text>
-  <text class="mu" x="28" y="317">Reciben: Est-B recibe Echo Request; solo Est-A recibe Echo Reply (TTL=64).</text>
-  <line class="tr" x1="120" y1="274" x2="474" y2="274"/><polygon class="ah" points="470,269 480,274 470,279"/>
-  <line class="tr" x1="480" y1="292" x2="126" y2="292"/><polygon class="ah" points="130,287 120,292 130,297"/>
-  <rect class="bg" x="220" y="261" width="160" height="16" rx="4"/>
-  <text class="mu" x="300" y="273" text-anchor="middle">Echo Request →</text>
-  <rect class="bg" x="220" y="284" width="160" height="16" rx="4"/>
-  <text class="mu" x="300" y="296" text-anchor="middle">← Echo Reply (TTL=64)</text>
-  <rect class="st" x="42" y="264" width="76" height="34" rx="5"/><text class="tx" x="80" y="285" text-anchor="middle" font-weight="700">Est-A</text>
-  <rect class="st" x="482" y="264" width="76" height="34" rx="5"/><text class="tx" x="520" y="285" text-anchor="middle" font-weight="700">Est-B</text>
+  <rect class="box" x="14" y="246" width="572" height="96" rx="8"/>
+  <text class="hd" x="28" y="266">3. Intercambio ICMP (ping en unicast)</text>
+  <text class="mu" x="28" y="331">Reciben: Est-B recibe Echo Request; solo Est-A recibe Echo Reply (TTL=64).</text>
+  <line class="tr" x1="120" y1="289" x2="474" y2="289"/><polygon class="ah" points="470,284 480,289 470,294"/>
+  <line class="tr" x1="480" y1="307" x2="126" y2="307"/><polygon class="ah" points="130,302 120,307 130,312"/>
+  <rect class="bg" x="220" y="276" width="160" height="16" rx="4"/>
+  <text class="mu" x="300" y="288" text-anchor="middle">Echo Request →</text>
+  <rect class="bg" x="220" y="299" width="160" height="16" rx="4"/>
+  <text class="mu" x="300" y="311" text-anchor="middle">← Echo Reply (TTL=64)</text>
+  <rect class="st" x="42" y="279" width="76" height="34" rx="5"/><text class="tx" x="80" y="300" text-anchor="middle" font-weight="700">Est-A</text>
+  <rect class="st" x="482" y="279" width="76" height="34" rx="5"/><text class="tx" x="520" y="300" text-anchor="middle" font-weight="700">Est-B</text>
 </svg>

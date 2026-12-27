@@ -1,9 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 296" width="600" height="296" role="img" aria-labelledby="vt-t vt-d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 304" width="600" height="304" role="img" aria-labelledby="vt-t vt-d">
   <title id="vt-t">VLAN y enlace troncal entre dos switches</title>
   <desc id="vt-d">SW-1 y SW-2 unidos por un enlace troncal Gi0/1. Cada switch tiene un puerto de acceso VLAN 10 (línea continua) y un puerto de acceso VLAN 20 (línea discontinua). Abajo se compara allowed=10,20 (pasan ambas) frente a allowed=10 (VLAN 20 bloqueada).</desc>
   <style>
     .bg{fill:#fcf7f1}.box{fill:#f6ede2;stroke:#d6c7b4;stroke-width:1.2}
     .st{stroke:#34261f;fill:#fcf7f1;stroke-width:2;stroke-linejoin:round}
+    .ln{stroke:#34261f;fill:none;stroke-width:1.25;stroke-linejoin:round}
     .v10{stroke:#34261f;stroke-width:2.3;fill:none}
     .v20{stroke:#963f0e;stroke-width:2.3;stroke-dasharray:6 4;fill:none}
     .trunk{stroke:#34261f;stroke-width:4;fill:none}
@@ -13,37 +14,38 @@
     .ok{fill:#1f6f50;font-family:system-ui,sans-serif;font-size:11px;font-weight:700}
     .blk{fill:#963f0e;font-family:system-ui,sans-serif;font-size:11px;font-weight:700}
     @media (prefers-color-scheme:dark){
-      .bg{fill:#1a1e24}.box{fill:#232830;stroke:#3d4654}.st{stroke:#cbd5e1;fill:#1a1e24}
+      .bg{fill:#1a1e24}.box{fill:#232830;stroke:#3d4654}.st{stroke:#cbd5e1;fill:#1a1e24}.ln{stroke:#cbd5e1}
       .v10,.trunk{stroke:#e2e8f0}.v20{stroke:#60a5fa}.tx,.hd{fill:#e2e8f0}.mu{fill:#94a3b8}
       .ok{fill:#34d399}.blk{fill:#f87171}
     }
   </style>
-  <rect class="bg" width="600" height="296" rx="10"/>
+  <rect class="bg" width="600" height="304" rx="10"/>
 
   <!-- Topología (sin flechas: cableado simple) -->
-  <line class="v10" x1="112" y1="68" x2="188" y2="94"/>
-  <line class="v20" x1="112" y1="146" x2="188" y2="120"/>
-  <line class="v10" x1="412" y1="94" x2="488" y2="68"/>
-  <line class="v20" x1="412" y1="120" x2="488" y2="146"/>
+  <line class="v10" x1="112" y1="68" x2="178" y2="96"/>
+  <line class="v20" x1="112" y1="146" x2="178" y2="118"/>
+  <line class="v10" x1="422" y1="96" x2="488" y2="68"/>
+  <line class="v20" x1="422" y1="118" x2="488" y2="146"/>
   <!-- Enlace troncal -->
   <line class="trunk" x1="258" y1="107" x2="342" y2="107"/>
-  <text class="hd" x="300" y="64" text-anchor="middle">TRUNK (802.1Q)</text>
-  <line class="mu" x1="300" y1="70" x2="300" y2="101" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="2 2"/>
+  <text class="hd" x="300" y="60" text-anchor="middle">TRUNK (802.1Q)</text>
+  <line class="ln" x1="300" y1="66" x2="300" y2="101" stroke-opacity="0.4" stroke-dasharray="2 2"/>
   <text class="mu" x="300" y="126" text-anchor="middle">Gi0/1 — Gi0/1</text>
 
-  <!-- Etiquetas de acceso separadas de las diagonales -->
-  <text class="mu" x="150" y="54" text-anchor="middle">Fa0/1 · V10</text>
-  <text class="mu" x="150" y="160" text-anchor="middle">Fa0/2 · V20</text>
-  <text class="mu" x="450" y="54" text-anchor="middle">Fa0/1 · V10</text>
-  <text class="mu" x="450" y="160" text-anchor="middle">Fa0/2 · V20</text>
+  <!-- Etiquetas de acceso -->
+  <text class="mu" x="145" y="54" text-anchor="middle">Fa0/1 · V10</text>
+  <text class="mu" x="145" y="160" text-anchor="middle">Fa0/2 · V20</text>
+  <text class="mu" x="455" y="54" text-anchor="middle">Fa0/1 · V10</text>
+  <text class="mu" x="455" y="160" text-anchor="middle">Fa0/2 · V20</text>
 
-  <!-- Switches -->
-  <rect class="st" x="188" y="80" width="70" height="54" rx="7"/>
-  <text class="hd" x="223" y="108" text-anchor="middle">SW-1</text>
-  <text class="mu" x="223" y="124" text-anchor="middle">Capa 2</text>
-  <rect class="st" x="342" y="80" width="70" height="54" rx="7"/>
-  <text class="hd" x="377" y="108" text-anchor="middle">SW-2</text>
-  <text class="mu" x="377" y="124" text-anchor="middle">Capa 2</text>
+  <!-- Switches con el dibujo exacto del usuario -->
+  <g transform="translate(173,83) scale(0.64)"><polygon class="st" points="22,9 118,9 132,33 8,33"/><rect class="st" x="8" y="33" width="124" height="31" rx="4"/><rect class="ln" x="11" y="36" width="118" height="25" rx="2.5"/><g class="ln" stroke-width="1.5" stroke-linejoin="round"><polygon points="67,16.5 44,16.5 46,13 34,17.8 44,22 42,19 67,19"/><polygon points="73,16 96,16 94,12.5 106,17.2 96,21.5 98,18.4 73,18.4"/><polygon points="62,25.5 38,25.5 40,22.2 27,26.8 38,31.2 36,28 62,28"/><polygon points="74,25.5 99,25.5 97,22.2 110,26.8 99,31.2 101,28 74,28"/></g><rect class="ln" x="14" y="39" width="90" height="19.2" rx="1.6"/><path class="ln" stroke-width="1.15" d="M16.5,42.800000000000004 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M27.3,42.800000000000004 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M38.1,42.800000000000004 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M48.9,42.800000000000004 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M59.7,42.800000000000004 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M70.5,42.800000000000004 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M81.3,42.800000000000004 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M92.1,42.800000000000004 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M16.5,51.4 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M27.3,51.4 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M38.1,51.4 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M48.9,51.4 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M59.7,51.4 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M70.5,51.4 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M81.3,51.4 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M92.1,51.4 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><circle class="ln" cx="110.5" cy="43.5" r="1.6"/><circle class="ln" cx="116.5" cy="43.5" r="1.6"/><rect class="ln" x="120.5" y="40.5" width="5.8" height="5.6" rx="0.7"/><rect class="ln" x="109" y="50.5" width="6.8" height="4.8" rx="0.7"/><rect class="ln" x="120" y="50.5" width="6.8" height="4.8" rx="0.7"/></g>
+  <text class="hd" x="218" y="142" text-anchor="middle">SW-1</text>
+  <text class="mu" x="218" y="155" text-anchor="middle">Capa 2</text>
+
+  <g transform="translate(338,83) scale(0.64)"><polygon class="st" points="22,9 118,9 132,33 8,33"/><rect class="st" x="8" y="33" width="124" height="31" rx="4"/><rect class="ln" x="11" y="36" width="118" height="25" rx="2.5"/><g class="ln" stroke-width="1.5" stroke-linejoin="round"><polygon points="67,16.5 44,16.5 46,13 34,17.8 44,22 42,19 67,19"/><polygon points="73,16 96,16 94,12.5 106,17.2 96,21.5 98,18.4 73,18.4"/><polygon points="62,25.5 38,25.5 40,22.2 27,26.8 38,31.2 36,28 62,28"/><polygon points="74,25.5 99,25.5 97,22.2 110,26.8 99,31.2 101,28 74,28"/></g><rect class="ln" x="14" y="39" width="90" height="19.2" rx="1.6"/><path class="ln" stroke-width="1.15" d="M16.5,42.800000000000004 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M27.3,42.800000000000004 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M38.1,42.800000000000004 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M48.9,42.800000000000004 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M59.7,42.800000000000004 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M70.5,42.800000000000004 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M81.3,42.800000000000004 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M92.1,42.800000000000004 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M16.5,51.4 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M27.3,51.4 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M38.1,51.4 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M48.9,51.4 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M59.7,51.4 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M70.5,51.4 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M81.3,51.4 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><path class="ln" stroke-width="1.15" d="M92.1,51.4 h1.9 v-1.4 h4.4 v1.4 h1.9 v5.2 h-8.2 z"/><circle class="ln" cx="110.5" cy="43.5" r="1.6"/><circle class="ln" cx="116.5" cy="43.5" r="1.6"/><rect class="ln" x="120.5" y="40.5" width="5.8" height="5.6" rx="0.7"/><rect class="ln" x="109" y="50.5" width="6.8" height="4.8" rx="0.7"/><rect class="ln" x="120" y="50.5" width="6.8" height="4.8" rx="0.7"/></g>
+  <text class="hd" x="383" y="142" text-anchor="middle">SW-2</text>
+  <text class="mu" x="383" y="155" text-anchor="middle">Capa 2</text>
 
   <!-- Equipos VLAN 10 (continuo) -->
   <rect class="st" x="28" y="48" width="84" height="36" rx="6"/>
@@ -62,19 +64,19 @@
   <text class="mu" x="530" y="158" text-anchor="middle">Acceso V20</text>
 
   <!-- Comparación inferior -->
-  <rect class="box" x="18" y="186" width="274" height="94" rx="8"/>
-  <text class="hd" x="32" y="207">Caso A · Troncal allowed=10,20</text>
-  <line class="v10" x1="32" y1="227" x2="80" y2="227"/>
-  <text class="ok" x="90" y="231">VLAN 10 (A1 ↔ A2): pasa ✓</text>
-  <line class="v20" x1="32" y1="252" x2="80" y2="252"/>
-  <text class="ok" x="90" y="256">VLAN 20 (B1 ↔ B2): pasa ✓</text>
-  <text class="mu" x="32" y="272">A1 ↔ B2 sigue aislado (sin router L3).</text>
+  <rect class="box" x="18" y="192" width="274" height="96" rx="8"/>
+  <text class="hd" x="32" y="213">Caso A · Troncal allowed=10,20</text>
+  <line class="v10" x1="32" y1="233" x2="80" y2="233"/>
+  <text class="ok" x="90" y="237">VLAN 10 (A1 ↔ A2): pasa ✓</text>
+  <line class="v20" x1="32" y1="258" x2="80" y2="258"/>
+  <text class="ok" x="90" y="262">VLAN 20 (B1 ↔ B2): pasa ✓</text>
+  <text class="mu" x="32" y="278">A1 ↔ B2 sigue aislado (sin router L3).</text>
 
-  <rect class="box" x="308" y="186" width="274" height="94" rx="8"/>
-  <text class="hd" x="322" y="207">Caso B · Se quita VLAN 20 (allowed=10)</text>
-  <line class="v10" x1="322" y1="227" x2="370" y2="227"/>
-  <text class="ok" x="380" y="231">VLAN 10 (A1 ↔ A2): pasa ✓</text>
-  <line class="v20" x1="322" y1="252" x2="370" y2="252"/>
-  <text class="blk" x="380" y="256">VLAN 20 (B1 ↔ B2): bloqueada ×</text>
-  <text class="mu" x="322" y="272">Solo se corta el segmento omitido en Gi0/1.</text>
+  <rect class="box" x="308" y="192" width="274" height="96" rx="8"/>
+  <text class="hd" x="322" y="213">Caso B · Se quita VLAN 20 (allowed=10)</text>
+  <line class="v10" x1="322" y1="233" x2="370" y2="233"/>
+  <text class="ok" x="380" y="237">VLAN 10 (A1 ↔ A2): pasa ✓</text>
+  <line class="v20" x1="322" y1="258" x2="370" y2="258"/>
+  <text class="blk" x="380" y="262">VLAN 20 (B1 ↔ B2): bloqueada ×</text>
+  <text class="mu" x="322" y="278">Solo se corta el segmento omitido en Gi0/1.</text>
 </svg>
