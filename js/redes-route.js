@@ -11,13 +11,22 @@
   const FREE_LAB_ID = "redes-laboratorio";
   const GUIAS_INDEX_ID = "redes-guias";
   let guiasCache = null;
+  let guiasAdvCache = null;
+
+  async function ensureGuiasAdv() {
+    if (guiasAdvCache) return guiasAdvCache;
+    const res = await fetch("redes/data/guias-avanzadas.json");
+    if (!res.ok) throw new Error(`HTTP ${res.status} al cargar redes/data/guias-avanzadas.json`);
+    guiasAdvCache = await res.json();
+    return guiasAdvCache;
+  }
 
   async function ensureGuias() {
     if (guiasCache) return guiasCache;
-    const res = await fetch("redes/data/guias.json");
-    if (!res.ok) throw new Error(`HTTP ${res.status} al cargar redes/data/guias.json`);
-    const data = await res.json();
-    guiasCache = Array.isArray(data.guias) ? data.guias : [];
+    const [res1, adv] = await Promise.all([fetch("redes/data/guias.json"), ensureGuiasAdv()]);
+    if (!res1.ok) throw new Error(`HTTP ${res1.status} al cargar redes/data/guias.json`);
+    const data = await res1.json();
+    guiasCache = [...(Array.isArray(data.guias) ? data.guias : []), ...(Array.isArray(adv.guias) ? adv.guias : [])];
     return guiasCache;
   }
 
@@ -179,7 +188,7 @@
     const parts = [
       html`<li><div class="nav-row ${cur === WELCOME_ID ? "active" : ""}" data-chapter-row="${WELCOME_ID}"><span class="nav-caret-spacer" aria-hidden="true"></span><a href="#${WELCOME_ID}" class="nav-label" data-id="${WELCOME_ID}"${raw(cur === WELCOME_ID ? ' aria-current="page"' : "")}>Programa</a></div></li>`,
       html`<li><div class="nav-row ${cur === FREE_LAB_ID ? "active" : ""}" data-chapter-row="${FREE_LAB_ID}"><span class="nav-caret-spacer" aria-hidden="true"></span><a href="#${FREE_LAB_ID}" class="nav-label" data-id="${FREE_LAB_ID}"${raw(cur === FREE_LAB_ID ? ' aria-current="page"' : "")}>Laboratorio libre</a></div></li>`,
-      html`<li><div class="nav-row ${cur === GUIAS_INDEX_ID || /^redes-guia-\d+$/.test(cur || "") ? "active" : ""}" data-chapter-row="${GUIAS_INDEX_ID}"><span class="nav-caret-spacer" aria-hidden="true"></span><a href="#${GUIAS_INDEX_ID}" class="nav-label" data-id="${GUIAS_INDEX_ID}"${raw(cur === GUIAS_INDEX_ID ? ' aria-current="page"' : "")}>Guías prácticas (19–37)</a></div></li>`,
+      html`<li><div class="nav-row ${cur === GUIAS_INDEX_ID || /^redes-(guia-\d+|casos-mesa|ayuda-graduada|errores|integradores|certamen-diagnostico)$/.test(cur || "") ? "active" : ""}" data-chapter-row="${GUIAS_INDEX_ID}"><span class="nav-caret-spacer" aria-hidden="true"></span><a href="#${GUIAS_INDEX_ID}" class="nav-label" data-id="${GUIAS_INDEX_ID}"${raw(cur === GUIAS_INDEX_ID ? ' aria-current="page"' : "")}>Guías y casos (19–52)</a></div></li>`,
     ];
 
     for (const mod of catalog.modules || []) {
@@ -237,7 +246,7 @@
             </div>
             <p style="margin-top:0.8rem">
               <a class="code-btn opt-primary-btn" href="#redes-m01-l1">Comenzar M01 · C1</a>
-              <a class="code-btn" href="#${GUIAS_INDEX_ID}">Guías prácticas (19–37)</a>
+              <a class="code-btn" href="#${GUIAS_INDEX_ID}">Guías y casos (19–52)</a>
               <a class="code-btn" href="#${FREE_LAB_ID}">Abrir laboratorio libre</a>
               <a class="code-btn" href="#tel335-simulador-red">Ver boceto LAN inicial</a>
             </p>
@@ -250,7 +259,7 @@
     return "Redes de computadoras";
   }
 
-  const PILOT_FIGURES = new Set(["primera-lan", "arp-y-ping", "vlan-y-troncal", "rutas-retorno", "dhcp-dora", "vpn-comparacion"]);
+  const PILOT_FIGURES = new Set(["primera-lan", "arp-y-ping", "vlan-y-troncal", "rutas-retorno", "dhcp-dora", "vpn-comparacion", "ndp-ipv6"]);
 
   function hydratePilotFigures(root) {
     if (!root) return;
@@ -482,8 +491,8 @@
         <div class="redes-shell">
           <header class="redes-hero">
             <p class="redes-eyebrow">Redes de computadoras · Recursos independientes (sin motor ni WASM)</p>
-            <h1>Guías prácticas de estudio (19–37)</h1>
-            <p class="redes-lead">IPv4 y subredes, enrutamiento, VLAN y servicios, y seguridad de la conectividad con marco chileno vigente.</p>
+            <h1>Guías y casos de estudio (19–52)</h1>
+            <p class="redes-lead">IPv4, enrutamiento, VLAN y servicios, seguridad con marco chileno, IPv6, diagnóstico por capas y evaluación integradora.</p>
           </header>
           <section class="redes-grid" aria-label="Bloques de guías">
             ${groups.map((grp) => html`
@@ -494,6 +503,16 @@
                 </ul>
               </article>
             `)}
+            <article class="redes-mod-card">
+              <h3>Práctica y evaluación (45–52)</h3>
+              <ul>
+                <li><a href="#redes-casos-mesa">45 · Casos de mesa e intercalados (48)</a></li>
+                <li><a href="#redes-ayuda-graduada">46 · Ayuda graduada: subredes, rutas y VLAN</a></li>
+                <li><a href="#redes-errores">47 · Banco de errores frecuentes</a></li>
+                <li><a href="#redes-integradores">50 · Casos integradores M01–M08</a></li>
+                <li><a href="#redes-certamen-diagnostico">51 · Certamen final de diagnóstico (A/B)</a></li>
+              </ul>
+            </article>
           </section>
         </div>
       `
@@ -579,20 +598,124 @@
     return `Redes · Guía ${guia.num} · ${guia.title}`;
   }
 
+  function renderAdvSection(chapterId, adv) {
+    const { els, html } = PyBook._ctx;
+    let title = "Redes · Práctica y evaluación";
+    let body = "";
+    if (chapterId === "redes-casos-mesa") {
+      title = "Redes · Casos de mesa (45 y 48)";
+      body = html`
+        <header class="redes-hero">
+          <p class="redes-eyebrow"><a href="#${GUIAS_INDEX_ID}">Guías y casos</a> · Sin simulador</p>
+          <h1>45. Casos de mesa e intercalados</h1>
+          <p class="redes-lead">Predice, identifica la prueba correcta y revisa la solución razonada usando únicamente la topología y los registros.</p>
+        </header>
+        ${(adv.casosMesa || []).map((c) => html`
+          <section class="redes-block">
+            <h2>${c.title}</h2>
+            <p><strong>Topología:</strong> ${c.topology}</p>
+            <pre class="redes-pre"><code>${c.record}</code></pre>
+            <p><strong>Predice:</strong> ${c.predict}</p>
+            <details class="redes-details"><summary>Ver explicación y corrección</summary><p>${c.solution}</p></details>
+          </section>
+        `)}
+      `;
+    } else if (chapterId === "redes-ayuda-graduada") {
+      title = "Redes · Ayuda graduada (46)";
+      body = html`
+        <header class="redes-hero">
+          <p class="redes-eyebrow"><a href="#${GUIAS_INDEX_ID}">Guías y casos</a> · Progresión guiada</p>
+          <h1>46. Ayuda graduada: subredes, rutas y VLAN</h1>
+          <p class="redes-lead">Primero un ejemplo completo, luego uno incompleto con pista y finalmente uno autónomo.</p>
+        </header>
+        ${(adv.ayudaGraduada || []).map((a) => html`
+          <section class="redes-block">
+            <h2>${a.topic}</h2>
+            <p>${a.worked}</p>
+            <p>${a.fadedPrompt}</p>
+            <details class="redes-details"><summary>Ver pista</summary><p>${a.fadedHint}</p></details>
+            <p style="margin-top:0.5rem">${a.autonomous}</p>
+          </section>
+        `)}
+      `;
+    } else if (chapterId === "redes-errores") {
+      title = "Redes · Banco de errores frecuentes (47)";
+      body = html`
+        <header class="redes-hero">
+          <p class="redes-eyebrow"><a href="#${GUIAS_INDEX_ID}">Guías y casos</a> · Diagnóstico rápido</p>
+          <h1>47. Banco de errores frecuentes</h1>
+          <p class="redes-lead">Síntoma, prueba discriminante e indicio engañoso para los seis fallos más habituales.</p>
+        </header>
+        <section class="redes-block">
+          <div class="redes-table-wrap">
+            <table class="redes-table">
+              <thead><tr><th scope="col">Error</th><th scope="col">Síntoma</th><th scope="col">Prueba discriminante</th><th scope="col">Indicio engañoso</th></tr></thead>
+              <tbody>${(adv.bancoErrores || []).map((e) => html`<tr><td><strong>${e.error}</strong></td><td>${e.symptom}</td><td>${e.test}</td><td>${e.decoy}</td></tr>`)}</tbody>
+            </table>
+          </div>
+        </section>
+      `;
+    } else if (chapterId === "redes-integradores") {
+      title = "Redes · Casos integradores M01–M08 (50)";
+      body = html`
+        <header class="redes-hero">
+          <p class="redes-eyebrow"><a href="#${GUIAS_INDEX_ID}">Guías y casos</a> · Rúbricas y alternativas</p>
+          <h1>50. Casos integradores por módulo (M01–M08)</h1>
+          <p class="redes-lead">Cada caso define requisitos explícitos, rúbrica por criterio y acepta alternativas equivalentes válidas.</p>
+        </header>
+        <section class="redes-block">
+          <div class="redes-table-wrap">
+            <table class="redes-table">
+              <thead><tr><th scope="col">Módulo</th><th scope="col">Caso y requisitos</th><th scope="col">Rúbrica</th><th scope="col">Alternativas aceptadas</th></tr></thead>
+              <tbody>${(adv.integradores || []).map((i) => html`<tr><td><strong>${i.mod}</strong></td><td>${i.case}</td><td>${i.rubric}</td><td>${i.alt}</td></tr>`)}</tbody>
+            </table>
+          </div>
+        </section>
+      `;
+    } else if (chapterId === "redes-certamen-diagnostico") {
+      title = "Redes · Certamen final de diagnóstico (51)";
+      const cf = adv.certamenFinal || { variants: [], rubric: "" };
+      body = html`
+        <header class="redes-hero">
+          <p class="redes-eyebrow"><a href="#${GUIAS_INDEX_ID}">Guías y casos</a> · Evaluación final A/B</p>
+          <h1>51. Certamen final de diagnóstico</h1>
+          <p class="redes-lead">Dos variantes equivalentes con cuatro fallos independientes: direccionamiento, VLAN, enrutamiento y DNS.</p>
+          <p><strong>Rúbrica:</strong> ${cf.rubric}</p>
+        </header>
+        ${(cf.variants || []).map((v) => html`
+          <section class="redes-block">
+            <h2>${v.title}</h2>
+            <pre class="redes-pre"><code>${v.inventory}</code></pre>
+            <details class="redes-details">
+              <summary>Ver pauta de los 4 fallos (${v.id})</summary>
+              <ul>${v.faults.map((f) => html`<li>${f}</li>`)}</ul>
+            </details>
+          </section>
+        `)}
+      `;
+    }
+    PyBook.setSafeHtml(els.article, html`<div class="redes-shell">${body}</div>`);
+    setPrevNext({ id: GUIAS_INDEX_ID, title: "Guías y casos (19–52)" }, null);
+    return title;
+  }
+
   async function renderRedesRoute(chapterId, myToken) {
     const ctx = PyBook._ctx;
     if (!ctx) return false;
     clearActive();
     const { els, expandedNodes } = ctx;
-    if (chapterId === GUIAS_INDEX_ID || /^redes-guia-\d+$/.test(chapterId)) {
+    const isAdv = /^redes-(casos-mesa|ayuda-graduada|errores|integradores|certamen-diagnostico)$/.test(chapterId);
+    if (chapterId === GUIAS_INDEX_ID || /^redes-guia-\d+$/.test(chapterId) || isAdv) {
       loadCss("css/redes.css");
-      const [catalog, guias] = await Promise.all([ensureRedesCatalog(), ensureGuias()]);
+      const [catalog, guias, adv] = await Promise.all([ensureRedesCatalog(), ensureGuias(), ensureGuiasAdv()]);
       if (myToken !== undefined && myToken !== ctx.activeRenderToken) return false;
       ctx.currentChapterId = chapterId;
       document.body.dataset.course = "redes";
       expandedNodes.add("course-redes");
       let pageTitle;
-      if (chapterId === GUIAS_INDEX_ID) {
+      if (isAdv) {
+        pageTitle = renderAdvSection(chapterId, adv);
+      } else if (chapterId === GUIAS_INDEX_ID) {
         pageTitle = renderGuiasIndex(guias);
       } else {
         const guia = guias.find((g) => g.id === chapterId);

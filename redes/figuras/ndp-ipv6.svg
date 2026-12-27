@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 326" width="600" height="326" role="img" aria-labelledby="ndp-t ndp-d">
+  <title id="ndp-t">Descubrimiento de vecinos IPv6 (NDP) y DAD</title>
+  <desc id="ndp-d">Tres etapas antes de un ping IPv6 en la LAN: 1. DAD verifica que la IP propia no esté duplicada con Neighbor Solicitation desde :: hacia solicited-node multicast. 2. Host A envía Neighbor Solicitation multicast para resolver la MAC de Host B. 3. Host B responde Neighbor Advertisement unicast. Luego circulan ICMPv6 Echo Request y Reply.</desc>
+  <style>
+    .bg{fill:#fcf7f1}.box{fill:#f6ede2;stroke:#d6c7b4;stroke-width:1.2}
+    .st{stroke:#34261f;fill:#fcf7f1;stroke-width:1.9;stroke-linejoin:round}
+    .ll{stroke:#34261f;stroke-opacity:.35;stroke-dasharray:4 4;stroke-width:1.5}
+    .tr{stroke:#963f0e;stroke-width:2.2;fill:none}.trd{stroke:#963f0e;stroke-width:2.2;stroke-dasharray:6 4;fill:none}
+    .ah{fill:#963f0e}.tx{fill:#34261f;font-family:system-ui,sans-serif;font-size:11.5px;font-weight:700}
+    .hd{fill:#963f0e;font-family:system-ui,sans-serif;font-size:11px;font-weight:700}
+    .mu{fill:#5f5146;font-family:ui-monospace,monospace;font-size:10px}
+    @media (prefers-color-scheme:dark){
+      .bg{fill:#1a1e24}.box{fill:#232830;stroke:#3d4654}.st{stroke:#cbd5e1;fill:#1a1e24}
+      .ll{stroke:#94a3b8}.tr,.trd{stroke:#60a5fa}.ah,.hd{fill:#60a5fa}.tx{fill:#e2e8f0}.mu{fill:#94a3b8}
+    }
+  </style>
+  <rect class="bg" width="600" height="326" rx="10"/>
+
+  <!-- Encabezados y líneas de vida -->
+  <rect class="st" x="44" y="14" width="136" height="34" rx="6"/>
+  <text class="tx" x="112" y="30" text-anchor="middle">Host A</text>
+  <text class="mu" x="112" y="42" text-anchor="middle">2001:db8:1::10</text>
+  <line class="ll" x1="112" y1="48" x2="112" y2="254"/>
+
+  <rect class="st" x="420" y="14" width="136" height="34" rx="6"/>
+  <text class="tx" x="488" y="30" text-anchor="middle">Host B</text>
+  <text class="mu" x="488" y="42" text-anchor="middle">2001:db8:1::20</text>
+  <line class="ll" x1="488" y1="48" x2="488" y2="254"/>
+
+  <!-- 1 DAD -->
+  <line class="trd" x1="112" y1="84" x2="296" y2="84"/><polygon class="ah" points="292,79 302,84 292,89"/>
+  <text class="hd" x="300" y="72" text-anchor="middle">1 · DAD (NS multicast · origen :: → ff02::1:ff00:10)</text>
+  <text class="mu" x="300" y="99" text-anchor="middle">Si nadie responde NA, la dirección es única en el enlace.</text>
+
+  <!-- 2 NS -->
+  <line class="trd" x1="112" y1="138" x2="480" y2="138"/><polygon class="ah" points="476,133 486,138 476,143"/>
+  <text class="hd" x="300" y="129" text-anchor="middle">2 · Neighbor Solicitation (multicast · ff02::1:ff00:20)</text>
+
+  <!-- 3 NA -->
+  <line class="tr" x1="488" y1="184" x2="120" y2="184"/><polygon class="ah" points="124,179 114,184 124,189"/>
+  <text class="hd" x="300" y="175" text-anchor="middle">3 · Neighbor Advertisement (unicast · MAC de Host B)</text>
+
+  <!-- 4 ICMPv6 -->
+  <line class="tr" x1="112" y1="224" x2="480" y2="224"/><polygon class="ah" points="476,219 486,224 476,229"/>
+  <line class="tr" x1="488" y1="242" x2="120" y2="242"/><polygon class="ah" points="124,237 114,242 124,247"/>
+  <text class="mu" x="300" y="218" text-anchor="middle">4 · ICMPv6 Echo Request → / ← Echo Reply</text>
+
+  <!-- Comparación inferior -->
+  <rect class="box" x="24" y="266" width="552" height="46" rx="8"/>
+  <text class="tx" x="38" y="285">Diferencia clave frente a ARP (IPv4):</text>
+  <text class="mu" x="38" y="301">ARP usa broadcast (molesta a todos) · NDP usa multicast solicited-node sobre ICMPv6.</text>
+</svg>
