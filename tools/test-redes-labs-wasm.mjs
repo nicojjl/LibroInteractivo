@@ -196,7 +196,46 @@ try {
     await ctx.close();
   }
 
-  console.log("✅ test-redes-labs-wasm OK (M01)");
+  // ── M02 · Sigue un paquete (ARP vacío + caché activa, no destructivo) ─────
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 } });
+    await poisonJsEngines(ctx);
+    const page = await ctx.newPage();
+    await openLab(page, base, "redes-m02-lab");
+    // Contestar quiz sin reparar ni ejecutar pruebas NO acredita la práctica
+    const quizOnly = await submitAndRead(page, { "m02-ev1": "a", "m02-ev2": "b" });
+    assert.doesNotMatch(quizOnly, /100\/100/);
+    await page.locator('button[data-rlab-tab="topology"]').click();
+
+    // Conectar Switch-0 <-> PC-2 y comprobar avance ANTES de ping (no debe llenar caché ARP)
+    await page.locator('button[data-cable-tool="auto"]').click();
+    await page.locator(".rlab-node", { hasText: "Switch-0" }).click({ force: true });
+    await page.locator('.pt-port-item[data-port-name="FastEthernet0/2"]').click();
+    await page.locator(".rlab-node", { hasText: "PC-2" }).click({ force: true });
+    await page.locator('.pt-port-item[data-port-name="FastEthernet0/1"]').click();
+    await page.waitForTimeout(80);
+    await checkProgress(page);
+
+    // 1.º ping (ARP) -> parcial (80/100, falta caché hit)
+    await runPing(page, "PC-1", "PC-2");
+    const after1 = await checkProgress(page);
+    assert.match(after1.pct, /80%/, `M02 tras 1.º ping esperaba 80%, obtenido ${after1.pct}`);
+
+    // 2.º ping (cache hit) -> 100%
+    await runPing(page, "PC-1", "PC-2");
+    const after2 = await checkProgress(page);
+    assert.match(after2.pct, /100%/, `M02 tras 2.º ping esperaba 100%, obtenido ${after2.pct}`);
+
+    // Mutar topología invalida evidencia (Obsoleta)
+    await setDeviceCfg(page, "PC-2", { IPv4: "192.168.1.25" });
+    const afterMut = await checkProgress(page);
+    assert.match(afterMut.text, /Obsoleta/);
+    assert.equal(await page.evaluate(() => window.__JS_FALLBACK_CALLS__.length), 0);
+    console.log("  ✅ M02 (quiz-only rechazado, ARP no destructivo, 80%→100%, invalidación por rev) OK");
+    await ctx.close();
+  }
+
+  console.log("✅ test-redes-labs-wasm OK (M01–M02)");
 } finally {
   await browser.close();
   server.close();

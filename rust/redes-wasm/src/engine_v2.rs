@@ -1287,12 +1287,14 @@ impl LabEngineV2 {
                 }
                 None => "null".into(),
             };
+            let arp_j = n.arp_cache.iter().map(|(k, v)| format!("{}:{}", json_escape(k), json_escape(v))).collect::<Vec<_>>().join(",");
+            let mac_j = n.mac_table.iter().map(|(k, v)| format!("{}:{}", json_escape(k), json_escape(v))).collect::<Vec<_>>().join(",");
             format!(
-                "{{\"id\":{},\"type\":{},\"label\":{},\"mac\":{},\"ip\":{},\"prefix\":{},\"gateway\":{},\"dns\":{},\"ipSource\":{},\"ipv6\":{},\"vlan\":{},\"x\":{},\"y\":{},\"interfaces\":[{}],\"staticRoutes\":[{}],\"dhcp\":{},\"dnsConfig\":{}}}",
+                "{{\"id\":{},\"type\":{},\"label\":{},\"mac\":{},\"ip\":{},\"prefix\":{},\"gateway\":{},\"dns\":{},\"ipSource\":{},\"ipv6\":{},\"vlan\":{},\"x\":{},\"y\":{},\"interfaces\":[{}],\"staticRoutes\":[{}],\"dhcp\":{},\"dnsConfig\":{},\"arpCache\":{{{}}},\"macTable\":{{{}}}}}",
                 json_escape(&n.id), json_escape(&n.kind), json_escape(&n.label), json_escape(&n.mac),
                 json_escape(&n.ip), n.prefix, json_escape(&n.gateway), json_escape(&n.dns),
                 json_escape(&n.ip_source), json_escape(&n.ipv6), n.vlan, n.x, n.y,
-                ifs, rts, dhcp_j, dns_j
+                ifs, rts, dhcp_j, dns_j, arp_j, mac_j
             )
         }).collect::<Vec<_>>().join(",");
 

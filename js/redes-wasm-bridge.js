@@ -838,6 +838,16 @@
           log.push(n ? `${n.label}: IPv4 ${n.ip || "sin asignar"}/${n.prefix ?? 24} (${n.ipSource || "static"}) GW ${n.gateway || "-"} DNS ${typeof n.dns === "string" && n.dns ? n.dns : "-"} IPv6 ${n.ipv6 || "-"}` : "Sin equipo.");
           return { ok: true, state: readV2State(null) };
         }
+        if (cmd.toLowerCase() === "arp -a") {
+          const entries = Object.entries(n?.arpCache || {});
+          log.push(entries.length ? entries.map(([ip, mac]) => `  ${ip}  ${mac}  dinámica`).join("\n") : "  (Caché ARP vacía)");
+          return { ok: true, state: readV2State(null) };
+        }
+        if (cmd.toLowerCase() === "show mac address-table" && n?.type === "switch") {
+          const entries = Object.entries(n?.macTable || {});
+          log.push(entries.length ? entries.map(([mac, port]) => `  ${mac}  DYNAMIC  ${port}`).join("\n") : "  (Tabla MAC vacía)");
+          return { ok: true, state: readV2State(null) };
+        }
         if (cmd.toLowerCase() === "show ip route" && n?.type === "router") {
           (n.interfaces || []).filter((i) => i.up).forEach((i) => log.push(`  C  ${i.ip}/${i.prefix} conectado (${i.name})`));
           (n.staticRoutes || []).forEach((r) => log.push(`  S  ${r.dst}/${r.prefix} vía ${r.nextHop}`));
