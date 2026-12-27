@@ -377,7 +377,32 @@ try {
     await ctx.close();
   }
 
-  console.log("✅ test-redes-labs-wasm OK (M01–M06)");
+  // ── M07 · Activa IPv6 en una LAN existente (DAD, NDP, doble pila) ─────────
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 } });
+    await poisonJsEngines(ctx);
+    const page = await ctx.newPage();
+    await openLab(page, base, "redes-m07-lab");
+
+    const initCheck = await checkProgress(page);
+    assert.match(initCheck.text, /DAD/);
+
+    // Asignar dirección expandida equivalente a 2001:db8:10::20 (no duplicada)
+    await setDeviceCfg(page, "PC-2", { "IPv6 (/64)": "2001:0db8:0010:0000:0000:0000:0000:0020" });
+    await page.locator("#rlab-ping6-btn").click();
+    await page.locator('button[data-rlab-tab="events"]').click();
+    const ev6 = await page.locator("section[aria-label='Registro textual de eventos']").innerText();
+    assert.match(ev6, /ICMPV6_ECHO_REPLY|ICMPv6/i);
+    await page.locator('button[data-rlab-tab="topology"]').click();
+    await runPing(page, "PC-1", "PC-2");
+    const rubric = await submitAndRead(page, { "m07-ev1": "a", "m07-ev2": "b" });
+    assert.match(rubric, /100\/100/);
+    assert.equal(await page.evaluate(() => window.__JS_FALLBACK_CALLS__.length), 0);
+    console.log("  ✅ M07 (DAD comprimida/expandida, NDP+ICMPv6, doble pila 100/100) OK");
+    await ctx.close();
+  }
+
+  console.log("✅ test-redes-labs-wasm OK (M01–M07)");
 } finally {
   await browser.close();
   server.close();
