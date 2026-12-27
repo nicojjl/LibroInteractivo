@@ -1090,7 +1090,15 @@ impl LabEngineV2 {
                 let (pa, ra) = probe.ping_ipv4("pc-a1", "pc-a2", false);
                 let (pb, rb) = probe.ping_ipv4("pc-b1", "pc-b2", false);
                 let inside = match (&ia, &ib) {
-                    (Some(x), Some(y)) => subnet_inside(&format_ipv4(x.network), x.prefix, "10.20.0.0", 24) && subnet_inside(&format_ipv4(y.network), y.prefix, "10.20.0.0", 24),
+                    (Some(x), Some(y)) => {
+                        subnet_inside(&format_ipv4(x.network), x.prefix, "10.20.0.0", 24)
+                            && subnet_inside(&format_ipv4(y.network), y.prefix, "10.20.0.0", 24)
+                            && [a1, a2, b1, b2].iter().all(|o| {
+                                o.and_then(|p| ipv4_info(&p.ip, p.prefix))
+                                    .map(|inf| subnet_inside(&format_ipv4(inf.network), inf.prefix, "10.20.0.0", 24))
+                                    .unwrap_or(false)
+                            })
+                    }
                     _ => false,
                 };
                 let disjoint = match (&ia, &ib) {

@@ -235,7 +235,37 @@ try {
     await ctx.close();
   }
 
-  console.log("✅ test-redes-labs-wasm OK (M01–M02)");
+  // ── M03 · Direcciona dos laboratorios (VLSM, solape, equivalentes) ────────
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 } });
+    await poisonJsEngines(ctx);
+    const page = await ctx.newPage();
+    await openLab(page, base, "redes-m03-lab");
+
+    // Solape: Lab A .0/26 y Lab B .30/27 (comparten bloque aunque pings internos pasen)
+    await setDeviceCfg(page, "PC-A1", { IPv4: "10.20.0.10", Prefijo: "26" });
+    await setDeviceCfg(page, "PC-A2", { IPv4: "10.20.0.20", Prefijo: "26" });
+    await setDeviceCfg(page, "PC-B1", { IPv4: "10.20.0.35", Prefijo: "27" });
+    await setDeviceCfg(page, "PC-B2", { IPv4: "10.20.0.40", Prefijo: "27" });
+    const ov = await checkProgress(page);
+    assert.match(ov.text, /Solapamiento de subredes/);
+
+    // Plan válido equivalente: .0/26 + .128/27 sin evidencia -> parcial (80%)
+    await setDeviceCfg(page, "PC-B1", { IPv4: "10.20.0.130", Prefijo: "27" });
+    await setDeviceCfg(page, "PC-B2", { IPv4: "10.20.0.140", Prefijo: "27" });
+    const noEv = await checkProgress(page);
+    assert.match(noEv.pct, /70%|80%/, `M03 sin pings ni quiz esperaba parcial, obtenido ${noEv.pct}`);
+
+    await runPing(page, "PC-A1", "PC-A2");
+    await runPing(page, "PC-B1", "PC-B2");
+    const rubric = await submitAndRead(page, { "m03-ev1": "a", "m03-ev2": "b" });
+    assert.match(rubric, /100\/100/);
+    assert.equal(await page.evaluate(() => window.__JS_FALLBACK_CALLS__.length), 0);
+    console.log("  ✅ M03 (solape rechazado, plan equivalente .128/27, parcial→100/100) OK");
+    await ctx.close();
+  }
+
+  console.log("✅ test-redes-labs-wasm OK (M01–M03)");
 } finally {
   await browser.close();
   server.close();
