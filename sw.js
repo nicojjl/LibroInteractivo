@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "ddd1124f68";
+const CACHE_VERSION = "2c9b3f60e0";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -34,7 +34,7 @@ const PRECACHE_SHELL = [
   "blood/optimizacion/kernels.mjs",
   "css/lenguajes.css?v=67dd423f",
   "css/pasos-idea.css?v=1ff09ce1",
-  "css/ui-shell.css?v=2f3a2097",
+  "css/ui-shell.css?v=aa68373c",
   "data/certamenes/m1.js",
   "data/certamenes/m10.js",
   "data/certamenes/m11.js",
@@ -59,7 +59,7 @@ const PRECACHE_SHELL = [
   "data/certamenes/mportafolio.js",
   "data/certamenes/mweb.js",
   "data/glossary.json",
-  "data/manifest.js?v=41e01636",
+  "data/manifest.js?v=ed61f2ac",
   "index.html",
   "js/app/certamen.js?v=6f159c1d",
   "js/app/html.js?v=0f1fdb13",
@@ -605,7 +605,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod_evaluacion.js?v=3b0cfb46",
   "data/mod_portafolio.js?v=4ff98032",
   "data/mod_web.js?v=b01fa03f",
-  "data/search-index.json?v=8dcfc07c",
+  "data/search-index.json?v=df268fb0",
   "data/solutions/mauto.js?v=fbfe1094",
   "data/solutions/mdatos.js?v=0f583876",
   "data/solutions/mdb.js?v=db6491f0",

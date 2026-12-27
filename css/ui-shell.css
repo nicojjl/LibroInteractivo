@@ -477,9 +477,7 @@ padding-inline: 0.5rem;
 }
 }
 #study-goal-root:empty,.stage-card:empty{display:none;}
-#chapter-article .tldr-box:has(+ .lesson-meta) {
-display: none;
-}
+#chapter-article .tldr-box[aria-label="En 30 segundos"]:has(+ .lesson-meta){display:none;}
 .tel335-syllabus-header {
 display: flex;
 flex-wrap: wrap;

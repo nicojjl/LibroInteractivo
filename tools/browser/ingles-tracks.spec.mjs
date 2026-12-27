@@ -20,7 +20,7 @@ test("El catálogo separa Texto, Listening, Speaking, Certámenes y Anki", async
   ]);
   const listening = group(page, "ingles-track-listening");
   await listening.getByRole("button", { name: "Inglés · Listening (A1–C2)", exact: true }).click();
-  await expect(listening.getByText("Las lecciones de Listening estarán disponibles próximamente.")).toBeVisible();
+  await expect(listening.getByText("Próximamente.")).toBeVisible();
 
   const speaking = group(page, "ingles-track-speaking");
   await speaking.getByRole("button", { name: "Inglés · Speaking (A1–C2)", exact: true }).click();
