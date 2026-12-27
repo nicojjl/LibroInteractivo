@@ -417,17 +417,27 @@
     if (chapterId === WELCOME_ID) {
       pageTitle = renderWelcome(catalog);
     } else if (chapterId === FREE_LAB_ID) {
+      let wasmEngine = null;
+      try {
+        await loadJs("js/redes-wasm-bridge.js");
+        if (window.RedesWasmBridge) wasmEngine = await window.RedesWasmBridge.init();
+      } catch (err) {
+        console.warn("[redes-wasm] fallback a JS:", err?.message || err);
+        wasmEngine = null;
+      }
+      const activeEng = wasmEngine || window.RedesEngine;
       const freeLab = {
         id: FREE_LAB_ID,
         code: "Laboratorio libre",
         title: "Modo libre estilo Packet Tracer",
         brief: "",
-        initialTopology: window.RedesEngine.createState({ nodes: [], links: [] }),
+        initialTopology: activeEng.createState({ nodes: [], links: [] }),
         capabilities: { addPc: true, addSwitch: true, addRouter: true, addServer: true, addCloud: true, vlans: true, dhcpDns: true, ipv6: true },
       };
       activeUnmount = window.RedesLabView.mount(els.article, {
         lab: freeLab,
         isFreeLab: true,
+        engineOverride: wasmEngine,
         announce: PyBook.announce,
       });
       setPrevNext({ id: WELCOME_ID, title: "Redes · Programa" }, null);

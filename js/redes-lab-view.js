@@ -188,8 +188,8 @@
     return svg;
   }
 
-  function mount(container, { lab, savedAttempt, onSave, onComplete, announce, isFreeLab = false, isPractice = false } = {}) {
-    const E = window.RedesEngine;
+  function mount(container, { lab, savedAttempt, onSave, onComplete, announce, isFreeLab = false, isPractice = false, engineOverride = null } = {}) {
+    const E = engineOverride || window.RedesEngine;
     const G = window.RedesGrader;
     if (!E || !G) {
       container.replaceChildren(el("p", "", "No se pudo cargar el motor de Redes."));
@@ -1152,7 +1152,7 @@
           fDns = mkInput("DNS", typeof n.dns === "string" ? n.dns : "", "text", "120px");
           fields.appendChild(fDns.f);
         }
-        if (caps.ipv6) {
+        if (caps.ipv6 && !E.isWasm) {
           fV6 = mkInput("IPv6 (/64)", n.ipv6, "text", "180px");
           fields.appendChild(fV6.f);
         }
@@ -1433,7 +1433,7 @@
 
       row.append(selSrc, el("span", "", "→"), selDst, pingBtn, stepBtn, resetBtn);
 
-      if (caps.ipv6) {
+      if (caps.ipv6 && !E.isWasm) {
         const p6Btn = el("button", "rlab-btn", "Enviar ping6");
         p6Btn.type = "button";
         p6Btn.id = "rlab-ping6-btn";
@@ -1670,6 +1670,12 @@
 
       const head = el("header", "rlab-head");
       head.appendChild(el("h1", "", `${lab.code || "Laboratorio"} · ${lab.title}`));
+      if (isFreeLab) {
+        const badge = el("span", "rlab-badge", E.isWasm ? `Motor: Rust/WASM (v${E.schemaVersion || 1})` : "Motor: JavaScript");
+        badge.id = "rlab-engine-badge";
+        badge.dataset.engineBackend = E.isWasm ? "rust-wasm" : "js";
+        head.appendChild(badge);
+      }
 
       const tabs = el("div", "rlab-tabs");
       tabs.setAttribute("role", "tablist");
@@ -1720,7 +1726,7 @@
           b.type = "button";
           b.addEventListener("click", () => {
             const count = state.nodes.length;
-            const opts = isFreeLab ? { x: 22 + ((count * 36) % 60), y: 28 + ((count * 26) % 42) } : {};
+            const opts = isFreeLab ? { x: 18 + ((count % 3) * 32), y: 34 + (Math.floor(count / 3) * 30) } : {};
             const r = E.addNode(state, type, opts);
             if (r.ok) {
               state = r.state;
