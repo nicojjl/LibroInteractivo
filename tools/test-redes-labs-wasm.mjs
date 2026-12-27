@@ -111,8 +111,19 @@ async function checkProgress(page) {
   return { pct, text };
 }
 
+async function clickNode(page, label) {
+  await page.evaluate((lbl) => {
+    const cur = document.querySelector(".pt-inspector .pt-insp-title strong")?.textContent?.trim();
+    if (cur === lbl) return;
+    const btn = [...document.querySelectorAll(".rlab-node")].find((b) => b.querySelector(".pt-name-label")?.textContent?.trim() === lbl || b.textContent.trim() === lbl);
+    if (!btn) throw new Error(`Nodo no encontrado: ${lbl}`);
+    btn.click();
+  }, label);
+  await page.waitForTimeout(60);
+}
+
 async function setDeviceCfg(page, label, fields) {
-  await page.locator(".rlab-node", { hasText: label }).click({ force: true });
+  await clickNode(page, label);
   await page.waitForSelector(".pt-inspector");
   for (const [k, v] of Object.entries(fields)) {
     const inp = page.locator(".pt-inspector .rlab-field", { hasText: k }).locator("input").first();
@@ -123,9 +134,8 @@ async function setDeviceCfg(page, label, fields) {
 }
 
 async function runPing(page, srcLabel, dstLabel) {
-  const selects = page.locator(".rlab-actions select");
-  await selects.nth(0).selectOption({ label: srcLabel });
-  await selects.nth(1).selectOption({ label: dstLabel });
+  await page.locator('select[aria-label="Origen de prueba"]').selectOption({ label: srcLabel });
+  await page.locator('select[aria-label="Destino de prueba"]').selectOption({ label: dstLabel });
   await page.locator("#rlab-ping-btn").click();
   await page.waitForTimeout(80);
 }
@@ -273,9 +283,9 @@ try {
     await openLab(page, base, "redes-m04-lab");
 
     // Activar Gi0/1 en R-Sur y añadir ruta SOLO en R-Norte -> NO_RETURN
-    await page.locator(".rlab-node", { hasText: "R-Sur" }).click({ force: true });
+    await clickNode(page, "R-Sur");
     await page.locator(".pt-inspector button", { hasText: "Gi0/1" }).click();
-    await page.locator(".rlab-node", { hasText: "R-Norte" }).click({ force: true });
+    await clickNode(page, "R-Norte");
     await page.locator(".pt-inspector .rlab-field", { hasText: "Red destino" }).locator("input").fill("192.168.2.0");
     await page.locator(".pt-inspector .rlab-field", { hasText: "Vía (next-hop)" }).locator("input").fill("10.0.0.2");
     await page.locator(".pt-inspector button", { hasText: "Añadir ruta" }).click();
@@ -283,7 +293,7 @@ try {
     assert.match(outNoRet, /NO_RETURN/);
 
     // Añadir retorno en R-Sur y verificar show ip route + ambos sentidos
-    await page.locator(".rlab-node", { hasText: "R-Sur" }).click({ force: true });
+    await clickNode(page, "R-Sur");
     await page.locator(".pt-inspector .rlab-field", { hasText: "Red destino" }).locator("input").fill("192.168.1.0");
     await page.locator(".pt-inspector .rlab-field", { hasText: "Vía (next-hop)" }).locator("input").fill("10.0.0.1");
     await page.locator(".pt-inspector button", { hasText: "Añadir ruta" }).click();
@@ -312,7 +322,7 @@ try {
     assert.match(initCheck.text, /lnk-trunk/);
 
     // Mover puerto de acceso PC-V10-B a VLAN 10 -> VLAN 10 OK, VLAN 20 sigue fallando por troncal
-    await page.locator(".rlab-node", { hasText: "PC-V10-B" }).click({ force: true });
+    await clickNode(page, "PC-V10-B");
     await page.locator('.pt-inspector select[aria-label*="VLAN de acceso"]').selectOption("10");
     await runPing(page, "PC-V10-A", "PC-V10-B");
     await runPing(page, "PC-V20-A", "PC-V20-B");
@@ -320,7 +330,7 @@ try {
     assert.match(mid.text, /Falta.*VLAN 20.*lnk-trunk/i);
 
     // Permitir 10,20 en troncal + comprobar aislamiento -> 100/100
-    await page.locator(".rlab-node", { hasText: "SW-1" }).click({ force: true });
+    await clickNode(page, "SW-1");
     const trkInp = page.locator('.pt-inspector input[aria-label*="VLAN permitidas"]');
     await trkInp.fill("10,20");
     await page.locator(".pt-inspector button", { hasText: "OK" }).click();
@@ -347,26 +357,28 @@ try {
     assert.match(manualChk.text, /El cliente aún no obtiene una concesión/);
 
     // Activar DHCP en SRV-1 y renovar clientes -> DNS sin registro aún
-    await page.locator(".rlab-node", { hasText: "SRV-1" }).click({ force: true });
+    await clickNode(page, "SRV-1");
     await page.locator(".pt-inspector button", { hasText: "DHCP:" }).click();
     for (const pc of ["PC-C1", "PC-C2"]) {
-      await page.locator(".rlab-node", { hasText: pc }).click({ force: true });
+      await clickNode(page, pc);
       await page.locator(".pt-inspector button", { hasText: "Solicitar DHCP" }).click();
     }
     const noDns = await checkProgress(page);
     assert.match(noDns.text, /La IP responde pero el nombre no se resuelve/);
 
     // Registro DNS apuntando a IP errónea
-    await page.locator(".rlab-node", { hasText: "SRV-1" }).click({ force: true });
+    await clickNode(page, "SRV-1");
     await page.locator(".pt-inspector .rlab-field", { hasText: "IP destino" }).locator("input").fill("192.168.30.99");
     await page.locator(".pt-inspector button", { hasText: "Guardar registro A" }).click();
     const wrongDns = await checkProgress(page);
     assert.match(wrongDns.text, /dirección incorrecta/);
 
-    // Corregir DNS y evidenciar ping + nslookup -> 100/100
-    await page.locator(".rlab-node", { hasText: "SRV-1" }).click({ force: true });
+    // Corregir DNS y evidenciar DHCP vigente + ping + nslookup -> 100/100
+    await clickNode(page, "SRV-1");
     await page.locator(".pt-inspector .rlab-field", { hasText: "IP destino" }).locator("input").fill("192.168.30.10");
     await page.locator(".pt-inspector button", { hasText: "Guardar registro A" }).click();
+    await clickNode(page, "PC-C1");
+    await page.locator(".pt-inspector button", { hasText: "Solicitar DHCP" }).click();
     await runPing(page, "PC-C1", "SRV-1");
     const nsOut = await runConsole(page, "PC-C1", "nslookup portal.sala.example");
     assert.match(nsOut, /192\.168\.30\.10/);
@@ -416,15 +428,15 @@ try {
     await page.screenshot({ path: path.join(SHOTS_DIR, "panel-blocked-m08.png"), fullPage: false });
 
     // Reparar Variante A
-    await page.locator(".rlab-node", { hasText: "SW-1" }).click({ force: true });
+    await clickNode(page, "SW-1");
     await page.locator('.pt-inspector input[aria-label*="VLAN permitidas"]').fill("10,20");
     await page.locator(".pt-inspector button", { hasText: "OK" }).click();
-    await page.locator(".rlab-node", { hasText: "SRV-Oficina" }).click({ force: true });
+    await clickNode(page, "SRV-Oficina");
     await page.locator(".pt-inspector button", { hasText: "DHCP:" }).click();
     await page.locator(".pt-inspector .rlab-field", { hasText: "Registro DNS" }).locator("input").fill("intranet.oficina.example");
     await page.locator(".pt-inspector .rlab-field", { hasText: "IP destino" }).locator("input").fill("192.168.10.5");
     await page.locator(".pt-inspector button", { hasText: "Guardar registro A" }).click();
-    await page.locator(".rlab-node", { hasText: "PC-Adm2" }).click({ force: true });
+    await clickNode(page, "PC-Adm2");
     await page.locator(".pt-inspector button", { hasText: "Solicitar DHCP" }).click();
     await runPing(page, "PC-Adm1", "PC-Adm2");
     await runPing(page, "PC-Adm1", "PC-Vis1");
@@ -435,7 +447,7 @@ try {
 
     // Regresión tras 100%: quitar VLAN 10 del troncal baja puntos pero mantiene aislamiento
     await page.locator('button[data-rlab-tab="topology"]').click();
-    await page.locator(".rlab-node", { hasText: "SW-1" }).click({ force: true });
+    await clickNode(page, "SW-1");
     await page.locator('.pt-inspector input[aria-label*="VLAN permitidas"]').fill("20");
     await page.locator(".pt-inspector button", { hasText: "OK" }).click();
     const reg = await checkProgress(page);
@@ -449,14 +461,14 @@ try {
     assert.equal(await page.locator("button", { hasText: "Variante B" }).getAttribute("aria-pressed"), "true");
 
     // Reparar Variante B -> 100/100
-    await page.locator(".rlab-node", { hasText: "PC-Adm2" }).click({ force: true });
+    await clickNode(page, "PC-Adm2");
     await page.locator('.pt-inspector select[aria-label*="VLAN de acceso"]').selectOption("10");
     await setDeviceCfg(page, "PC-Adm1", { DNS: "192.168.10.5" });
-    await page.locator(".rlab-node", { hasText: "SRV-Oficina" }).click({ force: true });
+    await clickNode(page, "SRV-Oficina");
     await page.locator(".pt-inspector .rlab-field", { hasText: "Registro DNS" }).locator("input").fill("intranet.oficina.example");
     await page.locator(".pt-inspector .rlab-field", { hasText: "IP destino" }).locator("input").fill("192.168.10.5");
     await page.locator(".pt-inspector button", { hasText: "Guardar registro A" }).click();
-    await page.locator(".rlab-node", { hasText: "PC-Adm2" }).click({ force: true });
+    await clickNode(page, "PC-Adm2");
     await page.locator(".pt-inspector button", { hasText: "Solicitar DHCP" }).click();
     await runPing(page, "PC-Adm1", "PC-Adm2");
     await runPing(page, "PC-Adm1", "PC-Vis1");
