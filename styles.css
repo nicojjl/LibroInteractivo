@@ -1987,6 +1987,48 @@ legend.quiz-question-title,
 }
 
 /* Tarjetas de ejercicios */
+.code-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.65rem;
+}
+
+.code-actions-util,
+.code-actions-primary {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.code-actions-primary {
+  margin-inline-start: auto;
+}
+
+.exercise-help-bar {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--border);
+}
+
+.exercise-help-bar .hints-section {
+  margin-top: 0;
+}
+
+.m2l1-anim-lead {
+  margin: 1.1rem 0 0.4rem;
+  font-size: 0.94rem;
+  color: var(--fg-muted);
+}
+
+.exercise-box .code-actions {
+  width: 100%;
+  justify-content: space-between;
+}
+
 .exercise-box {
   margin: 1.35rem 0;
   padding: 14px 18px;

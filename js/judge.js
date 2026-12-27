@@ -431,11 +431,15 @@
                   : `<span class="code-filename">${escapeHtml(mainFile)}</span>`
               }
               <div class="code-actions">
-                <button type="button" class="code-btn copy-btn">Copiar</button>
-                <button type="button" class="code-btn reset-btn">Restablecer</button>
-                <button type="button" class="code-btn debug-btn" title="Ver ejecución línea por línea">🔍 Paso a paso</button>
-                <button type="button" class="code-btn run-btn">▶ Ejecutar</button>
-                <button type="button" class="code-btn check-btn">✓ Comprobar</button>
+                <div class="code-actions-util">
+                  <button type="button" class="code-btn copy-btn">Copiar</button>
+                  <button type="button" class="code-btn reset-btn">Restablecer</button>
+                  <button type="button" class="code-btn debug-btn" title="Ver ejecución línea por línea">Paso a paso</button>
+                </div>
+                <div class="code-actions-primary">
+                  <button type="button" class="code-btn run-btn">▶ Ejecutar</button>
+                  <button type="button" class="code-btn check-btn">✓ Comprobar</button>
+                </div>
               </div>
             </div>
             ${
@@ -457,6 +461,9 @@
             <div class="judge-error-alert sr-only" role="alert"></div>
             <div class="judge-report hidden"></div>
           </div>
+          ${
+            hasHints || solutionText
+              ? `<div class="exercise-help-bar" aria-label="Pistas y ayudas">
           ${
             hasHints
               ? `<div class="hints-section" aria-label="Pistas progresivas">
@@ -497,6 +504,9 @@
                   </details>`
               : ""
           }
+          </div>`
+              : ""
+          }
         </div>
       `;
 
@@ -527,7 +537,7 @@
             debugPanel.innerHTML = `<div class="debug-empty" role="alert">Error al trazar: ${escapeHtml(err.message || String(err))}</div>`;
           } finally {
             debugBtn.disabled = false;
-            debugBtn.textContent = "🔍 Paso a paso";
+            debugBtn.textContent = "Paso a paso";
           }
         });
       }
