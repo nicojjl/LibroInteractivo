@@ -105,6 +105,14 @@
   margin: 0.4rem 0 0.6rem;
 }
 
+.redes-pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  border: 0;
+  font: inherit;
+}
+
 .redes-details {
   margin-top: 0.5rem;
   border: 1px solid var(--border);

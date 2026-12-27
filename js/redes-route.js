@@ -294,8 +294,9 @@
           </section>
 
           <section class="redes-block">
-            <h2>2 · Esquema visual</h2>
+            <h2>2 · Esquema previo para predecir</h2>
             ${buildLessonSvg(lesson)}
+            <p class="redes-practice-note">Usa este esquema para predecir antes de abrir el escenario guiado en el paso 4.</p>
             <details class="redes-details">
               <summary>Alternativa textual equivalente</summary>
               <p>${lesson.visual?.alt}</p>
