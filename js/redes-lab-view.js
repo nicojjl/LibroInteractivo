@@ -33,60 +33,53 @@
     }
   }
 
-  // Familia original de iconos vectoriales fieles a los bocetos del usuario y adaptables a los 4 temas (--pt-*).
+  // Familia original monocromática fiel a los bocetos del usuario (usa solo el color del tema activo).
   function deviceIcon(type) {
     const st = { stroke: "var(--pt-stroke)", "stroke-width": "2.4", "stroke-linejoin": "round", "stroke-linecap": "round" };
 
     if (type === "switch") {
       const svg = svgEl("svg", { viewBox: "0 0 140 72", width: "96", height: "49", class: "pt-dev-svg", "aria-hidden": "true", focusable: "false" });
-      // Chasis superior en perspectiva + frontal
       svg.appendChild(svgEl("polygon", { points: "22,9 118,9 132,33 8,33", fill: "var(--pt-fill-top)", ...st }));
-      svg.appendChild(svgEl("rect", { x: "8", y: "33", width: "124", height: "31", rx: "4", fill: "var(--pt-fill-side)", ...st }));
-      // 4 flechas huecas escalonadas (izq/izq, der/der)
-      const swArrow = (pts) => svg.appendChild(svgEl("polygon", { points: pts, fill: "var(--pt-arrow-fill)", stroke: "var(--pt-stroke)", "stroke-width": "1.6", "stroke-linejoin": "round" }));
+      svg.appendChild(svgEl("rect", { x: "8", y: "33", width: "124", height: "31", rx: "4", fill: "var(--pt-fill-top)", ...st }));
+      const swArrow = (pts) => svg.appendChild(svgEl("polygon", { points: pts, fill: "none", stroke: "var(--pt-stroke)", "stroke-width": "1.6", "stroke-linejoin": "round" }));
       swArrow("67,17 44,17 46,13.5 34,18.2 44,22.5 42,19.4 67,19.4");
       swArrow("73,16.4 96,16.4 94,13 106,17.6 96,22 98,18.8 73,18.8");
       swArrow("62,25.5 38,25.5 40,22.2 27,26.8 38,31.2 36,28 62,28");
       swArrow("74,25.5 99,25.5 97,22.2 110,26.8 99,31.2 101,28 74,28");
-      // Bahía de puertos 2x8 RJ-45 muescados
-      svg.appendChild(svgEl("rect", { x: "13", y: "38", width: "92", height: "21", rx: "2", fill: "var(--pt-port-bg)", stroke: "var(--pt-stroke)", "stroke-width": "1.6" }));
+      svg.appendChild(svgEl("rect", { x: "13", y: "38", width: "92", height: "21", rx: "2", fill: "none", stroke: "var(--pt-stroke)", "stroke-width": "1.6" }));
       for (let r = 0; r < 2; r++) {
         for (let c = 0; c < 8; c++) {
           const px = 16.5 + c * 10.8;
           const py = 40.5 + r * 9;
           svg.appendChild(svgEl("path", {
             d: `M${px},${py} h8.4 v5.4 h-1.9 v1.8 h-4.6 v-1.8 h-1.9 z`,
-            fill: "var(--pt-fill-top)",
+            fill: "none",
             stroke: "var(--pt-stroke)",
             "stroke-width": "1.2",
             "stroke-linejoin": "round",
           }));
         }
       }
-      // 2 LEDs redondos + 3 ranuras SFP/consola a la derecha
-      svg.appendChild(svgEl("circle", { cx: "112", cy: "43", r: "1.9", fill: "var(--pt-port-up)", stroke: "var(--pt-stroke)", "stroke-width": "1.1" }));
-      svg.appendChild(svgEl("circle", { cx: "118.5", cy: "43", r: "1.9", fill: "var(--pt-port-up)", stroke: "var(--pt-stroke)", "stroke-width": "1.1" }));
-      svg.appendChild(svgEl("rect", { x: "123", y: "40", width: "6", height: "6", rx: "0.8", fill: "var(--pt-fill-top)", stroke: "var(--pt-stroke)", "stroke-width": "1.3" }));
-      svg.appendChild(svgEl("rect", { x: "110.5", y: "51", width: "7", height: "5", rx: "0.8", fill: "var(--pt-fill-top)", stroke: "var(--pt-stroke)", "stroke-width": "1.3" }));
-      svg.appendChild(svgEl("rect", { x: "122", y: "51", width: "7", height: "5", rx: "0.8", fill: "var(--pt-fill-top)", stroke: "var(--pt-stroke)", "stroke-width": "1.3" }));
+      svg.appendChild(svgEl("circle", { cx: "112", cy: "43", r: "1.9", fill: "none", stroke: "var(--pt-stroke)", "stroke-width": "1.4" }));
+      svg.appendChild(svgEl("circle", { cx: "118.5", cy: "43", r: "1.9", fill: "none", stroke: "var(--pt-stroke)", "stroke-width": "1.4" }));
+      svg.appendChild(svgEl("rect", { x: "123", y: "40", width: "6", height: "6", rx: "0.8", fill: "none", stroke: "var(--pt-stroke)", "stroke-width": "1.4" }));
+      svg.appendChild(svgEl("rect", { x: "110.5", y: "51", width: "7", height: "5", rx: "0.8", fill: "none", stroke: "var(--pt-stroke)", "stroke-width": "1.4" }));
+      svg.appendChild(svgEl("rect", { x: "122", y: "51", width: "7", height: "5", rx: "0.8", fill: "none", stroke: "var(--pt-stroke)", "stroke-width": "1.4" }));
       return svg;
     }
 
     if (type === "router") {
       const svg = svgEl("svg", { viewBox: "0 0 124 80", width: "86", height: "55", class: "pt-dev-svg", "aria-hidden": "true", focusable: "false" });
-      // Cilindro 3D: lateral + tapa elíptica
-      svg.appendChild(svgEl("path", { d: "M12 29 v23 c0 11.5 22.4 20.5 50 20.5 s50 -9 50 -20.5 v-23 z", fill: "var(--pt-fill-side)", ...st }));
+      svg.appendChild(svgEl("path", { d: "M12 29 v23 c0 11.5 22.4 20.5 50 20.5 s50 -9 50 -20.5 v-23 z", fill: "var(--pt-fill-top)", ...st }));
       svg.appendChild(svgEl("ellipse", { cx: "62", cy: "29", rx: "50", ry: "20.5", fill: "var(--pt-fill-top)", ...st }));
-      // 4 flechas gruesas en ángulo (2 entrantes + 2 salientes)
-      const rArrow = (pts) => svg.appendChild(svgEl("polygon", { points: pts, fill: "var(--pt-arrow-fill)", stroke: "var(--pt-stroke)", "stroke-width": "1.8", "stroke-linejoin": "round" }));
+      const rArrow = (pts) => svg.appendChild(svgEl("polygon", { points: pts, fill: "none", stroke: "var(--pt-stroke)", "stroke-width": "1.9", "stroke-linejoin": "round" }));
       rArrow("31,18 37,15 51,22 55,19 58,27 45,28 49,25");
       rArrow("66,22 81,16 77,13 92,15 86,23 83,20 71,26");
       rArrow("55,33 43,39 46,42 32,43 37,34 40,37 51,31");
       rArrow("92,41 86,44 72,36 68,39 65,31 78,30 74,33");
-      // 3 indicadores ovalados en el frente derecho
-      svg.appendChild(svgEl("ellipse", { cx: "84", cy: "59", rx: "2.3", ry: "3.4", fill: "var(--pt-port-up)", stroke: "var(--pt-stroke)", "stroke-width": "1.3" }));
-      svg.appendChild(svgEl("ellipse", { cx: "93", cy: "56.5", rx: "2.3", ry: "3.4", fill: "var(--pt-arrow)", stroke: "var(--pt-stroke)", "stroke-width": "1.3" }));
-      svg.appendChild(svgEl("ellipse", { cx: "102", cy: "53", rx: "2.3", ry: "3.4", fill: "var(--pt-arrow-fill)", stroke: "var(--pt-stroke)", "stroke-width": "1.3" }));
+      svg.appendChild(svgEl("ellipse", { cx: "84", cy: "59", rx: "2.3", ry: "3.4", fill: "none", stroke: "var(--pt-stroke)", "stroke-width": "1.6" }));
+      svg.appendChild(svgEl("ellipse", { cx: "93", cy: "56.5", rx: "2.3", ry: "3.4", fill: "none", stroke: "var(--pt-stroke)", "stroke-width": "1.6" }));
+      svg.appendChild(svgEl("ellipse", { cx: "102", cy: "53", rx: "2.3", ry: "3.4", fill: "none", stroke: "var(--pt-stroke)", "stroke-width": "1.6" }));
       return svg;
     }
 
@@ -97,38 +90,33 @@
         fill: "var(--pt-fill-top)",
         ...st,
       }));
-      // Arcos internos suaves de brillo
-      svg.appendChild(svgEl("path", { d: "M73 11 c9.6 1 16.6 6.8 18 14.5", fill: "none", stroke: "var(--pt-arrow)", "stroke-width": "1.7", "stroke-linecap": "round", opacity: "0.7" }));
-      svg.appendChild(svgEl("path", { d: "M108 38 c1.6 7 -3.2 14.5 -12.2 16.2 h-16", fill: "none", stroke: "var(--pt-arrow)", "stroke-width": "1.7", "stroke-linecap": "round", opacity: "0.7" }));
-      svg.appendChild(svgEl("line", { x1: "64", y1: "54.2", x2: "73", y2: "54.2", stroke: "var(--pt-arrow)", "stroke-width": "1.7", "stroke-linecap": "round", opacity: "0.7" }));
+      svg.appendChild(svgEl("path", { d: "M73 11 c9.6 1 16.6 6.8 18 14.5", fill: "none", stroke: "var(--pt-stroke)", "stroke-width": "1.6", "stroke-linecap": "round" }));
+      svg.appendChild(svgEl("path", { d: "M108 38 c1.6 7 -3.2 14.5 -12.2 16.2 h-16", fill: "none", stroke: "var(--pt-stroke)", "stroke-width": "1.6", "stroke-linecap": "round" }));
+      svg.appendChild(svgEl("line", { x1: "64", y1: "54.2", x2: "73", y2: "54.2", stroke: "var(--pt-stroke)", "stroke-width": "1.6", "stroke-linecap": "round" }));
       return svg;
     }
 
     if (type === "server") {
       const svg = svgEl("svg", { viewBox: "0 0 80 92", width: "56", height: "64", class: "pt-dev-svg", "aria-hidden": "true", focusable: "false" });
-      // Chasis vertical redondeado
-      svg.appendChild(svgEl("rect", { x: "10", y: "6", width: "60", height: "80", rx: "8", fill: "var(--pt-fill-side)", ...st }));
-      // Bisel frontal interior
-      svg.appendChild(svgEl("rect", { x: "16", y: "12", width: "48", height: "52", rx: "5", fill: "var(--pt-fill-top)", stroke: "var(--pt-stroke)", "stroke-width": "1.9" }));
-      // 3 bahías horizontales
+      svg.appendChild(svgEl("rect", { x: "10", y: "6", width: "60", height: "80", rx: "8", fill: "var(--pt-fill-top)", ...st }));
+      svg.appendChild(svgEl("rect", { x: "16", y: "12", width: "48", height: "52", rx: "5", fill: "none", stroke: "var(--pt-stroke)", "stroke-width": "1.9" }));
       [20, 33, 46].forEach((y) => {
-        svg.appendChild(svgEl("rect", { x: "22", y: String(y), width: "36", height: "7.8", rx: "1.6", fill: "var(--pt-fill-side)", stroke: "var(--pt-stroke)", "stroke-width": "1.7" }));
+        svg.appendChild(svgEl("rect", { x: "22", y: String(y), width: "36", height: "7.8", rx: "1.6", fill: "none", stroke: "var(--pt-stroke)", "stroke-width": "1.8" }));
       });
-      // Ranura óptica inferior izquierda + LED circular inferior derecho
-      svg.appendChild(svgEl("rect", { x: "21", y: "71", width: "19", height: "5.2", rx: "1.2", fill: "var(--pt-fill-top)", stroke: "var(--pt-stroke)", "stroke-width": "1.7" }));
-      svg.appendChild(svgEl("circle", { cx: "56", cy: "73.6", r: "3.2", fill: "var(--pt-port-up)", stroke: "var(--pt-stroke)", "stroke-width": "1.7" }));
+      svg.appendChild(svgEl("rect", { x: "21", y: "71", width: "19", height: "5.2", rx: "1.2", fill: "none", stroke: "var(--pt-stroke)", "stroke-width": "1.8" }));
+      svg.appendChild(svgEl("circle", { cx: "56", cy: "73.6", r: "3.2", fill: "none", stroke: "var(--pt-stroke)", "stroke-width": "1.8" }));
       return svg;
     }
 
-    // PC: monitor widescreen + base + teclado + ratón (sin torre, silueta limpia)
+    // PC: monitor widescreen + base + teclado + ratón (sin torre, monocromático)
     const svg = svgEl("svg", { viewBox: "0 0 100 68", width: "78", height: "53", class: "pt-dev-svg", "aria-hidden": "true", focusable: "false" });
-    svg.appendChild(svgEl("rect", { x: "14", y: "6", width: "68", height: "40", rx: "4.5", fill: "var(--pt-fill)", ...st }));
-    svg.appendChild(svgEl("rect", { x: "20", y: "11", width: "56", height: "29", rx: "2", fill: "var(--pt-screen)", stroke: "var(--pt-stroke)", "stroke-width": "1.3" }));
-    svg.appendChild(svgEl("line", { x1: "28", y1: "20", x2: "48", y2: "20", stroke: "var(--pt-arrow)", "stroke-width": "1.8", opacity: "0.45", "stroke-linecap": "round" }));
-    svg.appendChild(svgEl("line", { x1: "28", y1: "27", x2: "60", y2: "27", stroke: "var(--pt-stroke)", "stroke-width": "1.5", opacity: "0.28", "stroke-linecap": "round" }));
+    svg.appendChild(svgEl("rect", { x: "14", y: "6", width: "68", height: "40", rx: "4.5", fill: "var(--pt-fill-top)", ...st }));
+    svg.appendChild(svgEl("rect", { x: "20", y: "11", width: "56", height: "29", rx: "2", fill: "none", stroke: "var(--pt-stroke)", "stroke-width": "1.5" }));
+    svg.appendChild(svgEl("line", { x1: "28", y1: "20", x2: "48", y2: "20", stroke: "var(--pt-stroke)", "stroke-width": "1.6", opacity: "0.45", "stroke-linecap": "round" }));
+    svg.appendChild(svgEl("line", { x1: "28", y1: "27", x2: "60", y2: "27", stroke: "var(--pt-stroke)", "stroke-width": "1.5", opacity: "0.35", "stroke-linecap": "round" }));
     svg.appendChild(svgEl("path", { d: "M42 46 l-2 6 h16 l-2 -6 M33 52 h30", fill: "none", ...st }));
-    svg.appendChild(svgEl("polygon", { points: "16,56 72,56 78,64 10,64", fill: "var(--pt-fill-top)", ...st, "stroke-width": "1.8" }));
-    svg.appendChild(svgEl("ellipse", { cx: "88", cy: "60", rx: "6.5", ry: "4.2", fill: "var(--pt-fill-top)", ...st, "stroke-width": "1.8" }));
+    svg.appendChild(svgEl("polygon", { points: "16,56 72,56 78,64 10,64", fill: "var(--pt-fill-top)", ...st, "stroke-width": "1.9" }));
+    svg.appendChild(svgEl("ellipse", { cx: "88", cy: "60", rx: "6.5", ry: "4.2", fill: "var(--pt-fill-top)", ...st, "stroke-width": "1.9" }));
     return svg;
   }
 
