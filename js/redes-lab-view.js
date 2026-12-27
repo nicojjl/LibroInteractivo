@@ -243,6 +243,8 @@
 
     let activeTab = "topology";
     let inspectorTab = "config";
+    let showDeviceBar = true;
+    let showCanvasDevices = true;
     let tool = "select";
     let cableType = null;
     let selectedId = null;
@@ -332,8 +334,12 @@
       menu.setAttribute("aria-label", `${isDest ? "Puerto de destino" : "Puerto de origen"} en ${node.label}`);
 
       const head = el("div", "pt-port-head");
+      const titleRow = el("div", "pt-port-title-row");
+      const cIco = svgEl("svg", { viewBox: "0 0 24 24", width: "18", height: "18", fill: "none", stroke: "var(--accent)", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" });
+      cIco.appendChild(svgEl("path", { d: "M7 7h10v4H7zM9 11v6M15 11v6M5 17h14" }));
+      titleRow.append(cIco, el("strong", "pt-port-title", `${isDest ? "Destino" : "Origen"} · ${node.label}`));
       head.append(
-        el("strong", "", `${isDest ? "Destino" : "Origen"} · ${node.label}`),
+        titleRow,
         el("span", "pt-port-sub", `${modelForType(node.type)} · Cable ${cType === "auto" ? "Automático" : "Ethernet"}`)
       );
       menu.appendChild(head);
@@ -394,10 +400,12 @@
           const autoBtn = el("button", "pt-port-item is-auto");
           autoBtn.type = "button";
           autoBtn.setAttribute("role", "menuitem");
-          autoBtn.append(
+          const topAuto = el("span", "pt-port-row");
+          topAuto.append(
             el("span", "pt-port-name", `Automático (${firstFree.name})`),
-            el("span", "pt-port-badge is-free", "Libre")
+            el("span", "pt-port-badge is-free", "● Libre")
           );
+          autoBtn.appendChild(topAuto);
           autoBtn.addEventListener("click", (e) => { e.stopPropagation(); pickPort(firstFree); });
           list.appendChild(autoBtn);
         }
@@ -413,10 +421,11 @@
         if (p.status !== "free") btn.setAttribute("aria-disabled", "true");
         const reasonId = `pt-pr-${node.id}-${idx}`;
         btn.setAttribute("aria-describedby", reasonId);
+        const badgeTxt = p.status === "free" ? `● ${p.statusLabel}` : (p.status === "incompatible" ? `× ${p.statusLabel}` : `● ${p.statusLabel}`);
         const top = el("span", "pt-port-row");
         top.append(
           el("span", "pt-port-name", p.name),
-          el("span", `pt-port-badge is-${p.status}`, p.statusLabel)
+          el("span", `pt-port-badge is-${p.status}`, badgeTxt)
         );
         const rsn = el("span", "pt-port-reason", p.reason);
         rsn.id = reasonId;
@@ -881,7 +890,7 @@
     }
 
     function buildCanvas() {
-      const canvas = el("div", "rlab-canvas");
+      const canvas = el("div", `rlab-canvas${showCanvasDevices ? "" : " is-hide-devices"}`);
       canvas.setAttribute("role", "region");
       canvas.setAttribute("aria-label", `Topología de ${lab.title}`);
 
@@ -923,6 +932,9 @@
           deviceIcon(n.type),
           el("span", "pt-name-label", n.label)
         );
+        if ((n.type === "pc" || n.type === "server") && n.ip) {
+          btn.appendChild(el("span", "pt-ip-pill", n.ip));
+        }
 
         // Arrastre libre con actualización instantánea de cables y etiquetas
         btn.addEventListener("pointerdown", (e) => {
@@ -1090,16 +1102,16 @@
 
       const head = el("div", "pt-insp-head");
       const titleBox = el("div", "pt-insp-title");
-      titleBox.append(
+      const wIco = svgEl("svg", { viewBox: "0 0 24 24", width: "16", height: "16", fill: "none", stroke: "var(--accent)", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" });
+      wIco.appendChild(svgEl("path", { d: "M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" }));
+      const titleLine = el("div", "pt-insp-title-line");
+      titleLine.append(
+        wIco,
+        el("span", "pt-insp-prefix", "Propiedades de"),
         el("strong", "", n.label),
-        el("span", "pt-port-sub", `${modelForType(n.type)}${n.ip ? ` · ${n.ip}/${n.prefix ?? 24}` : ""}`)
+        el("span", "pt-port-sub", `(${modelForType(n.type)}${n.ip ? ` · ${n.ip}/${n.prefix ?? 24}` : ""})`)
       );
-      const closeBtn = el("button", "rlab-btn pt-insp-close", "× Cerrar");
-      closeBtn.type = "button";
-      closeBtn.setAttribute("aria-label", "Cerrar inspector");
-      closeBtn.addEventListener("click", () => { selectedId = null; refreshInspectorOnly(); });
-      head.append(titleBox, closeBtn);
-      panel.append(head, deviceHardwareSvg(n, portStatuses));
+      titleBox.appendChild(titleLine);
 
       const iTabs = el("div", "pt-insp-tabs");
       iTabs.setAttribute("role", "tablist");
@@ -1113,9 +1125,16 @@
         tb.addEventListener("click", () => { inspectorTab = id; render(); });
         iTabs.appendChild(tb);
       });
-      panel.appendChild(iTabs);
+
+      const closeBtn = el("button", "rlab-btn pt-insp-close", "Cerrar");
+      closeBtn.type = "button";
+      closeBtn.setAttribute("aria-label", "Cerrar inspector");
+      closeBtn.addEventListener("click", () => { selectedId = null; refreshInspectorOnly(); });
+      head.append(titleBox, iTabs, closeBtn);
+      panel.appendChild(head);
 
       if (inspectorTab === "interfaces") {
+        panel.appendChild(deviceHardwareSvg(n, portStatuses));
         const list = el("div", "pt-iface-list");
         portStatuses.forEach((p) => {
           const isLinked = p.status === "occupied";
@@ -1831,12 +1850,13 @@
       card.setAttribute("aria-label", lab.title);
 
       const head = el("header", "rlab-head");
-      head.appendChild(el("h1", "", `${lab.code || "Laboratorio"} · ${lab.title}`));
+      const headTop = el("div", "rlab-head-top");
+      headTop.appendChild(el("h1", "", `${lab.code || "Laboratorio"} · ${lab.title}`));
       if (isFreeLab || E.isV2) {
         const badge = el("span", "rlab-badge", E.isWasm ? `Motor: Rust/WASM (v${E.contractVersion || E.schemaVersion || 1})` : "Motor: JavaScript");
         badge.id = "rlab-engine-badge";
         badge.dataset.engineBackend = E.isWasm ? "rust-wasm" : "js";
-        head.appendChild(badge);
+        headTop.appendChild(badge);
       }
 
       const tabs = el("div", "rlab-tabs");
@@ -1856,7 +1876,7 @@
         t.addEventListener("click", () => { activeTab = id; tool = "select"; cableSrcId = null; render(); });
         tabs.appendChild(t);
       });
-      head.appendChild(tabs);
+      head.append(headTop, tabs);
       card.appendChild(head);
 
       if (variants) {
@@ -1884,9 +1904,25 @@
       if (lab.brief && !isFreeLab) card.appendChild(el("p", "", lab.brief));
       const pBar = buildProgressBar();
       if (pBar) card.appendChild(pBar);
-      if (feedbackBanner) card.appendChild(el("p", "netsim-mode-hint", feedbackBanner));
+      if (feedbackBanner) card.appendChild(el("p", "pt-feedback-banner", feedbackBanner));
 
       if (activeTab === "topology") {
+        // Barra superior compacta para mostrar/ocultar la paleta de dispositivos y los equipos del diagrama
+        const diagBar = el("div", "pt-diagram-bar");
+        const barToggle = el("button", "rlab-btn pt-diagram-toggle", showDeviceBar ? "▾ Ocultar dispositivos" : "▸ Mostrar dispositivos");
+        barToggle.type = "button";
+        barToggle.id = "rlab-toggle-devices";
+        barToggle.setAttribute("aria-expanded", String(showDeviceBar));
+        barToggle.addEventListener("click", () => { showDeviceBar = !showDeviceBar; render(); });
+
+        const visToggle = el("button", "rlab-btn pt-diagram-toggle", showCanvasDevices ? `Ver equipos en diagrama (${state.nodes.length})` : `Equipos ocultos (${state.nodes.length})`);
+        visToggle.type = "button";
+        visToggle.id = "rlab-toggle-canvas-devices";
+        visToggle.setAttribute("aria-pressed", String(showCanvasDevices));
+        visToggle.addEventListener("click", () => { showCanvasDevices = !showCanvasDevices; render(); });
+        diagBar.append(barToggle, visToggle);
+        card.appendChild(diagBar);
+
         const tb = el("div", "rlab-toolbar");
         const addBtn = (lbl, type) => {
           const b = el("button", "rlab-btn", lbl);
@@ -1961,7 +1997,8 @@
         activeWorkspaceRef = ws;
         ws.appendChild(buildCanvas());
         if (insp) ws.appendChild(insp);
-        card.append(tb, cablePalette, ws);
+        if (showDeviceBar) card.append(tb, cablePalette);
+        card.appendChild(ws);
         if (selectedLinkId) {
           const lnk = E.findLink(state, selectedLinkId);
           if (lnk) {
