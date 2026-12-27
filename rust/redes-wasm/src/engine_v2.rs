@@ -811,7 +811,7 @@ impl LabEngineV2 {
             return (false, msg);
         }
         if !same_ipv6_prefix64(&src.ipv6, &dst.ipv6) {
-            let msg = "Ping6 fallido: prefijos /64 distintos.".into();
+            let msg: String = "Ping6 fallido: prefijos /64 distintos.".into();
             self.events.push(EvEvent { step, proto: "ERROR".into(), kind: "DIFF_PREFIX64".into(), from: src.id.clone(), to: dst.id.clone(), link_id: String::new(), reason: msg.clone(), vlan: 0, ttl: 0 });
             self.last_status = "error".into();
             self.last_summary = msg.clone();
@@ -819,7 +819,7 @@ impl LabEngineV2 {
         }
         let vlan = self.node_vlan(&src.id);
         if self.find_l2_path(&src.id, &dst.id, vlan).is_none() {
-            let msg = "Ping6 fallido: sin conectividad Ethernet L2.".into();
+            let msg: String = "Ping6 fallido: sin conectividad Ethernet L2.".into();
             self.events.push(EvEvent { step, proto: "ERROR".into(), kind: "NO_PATH".into(), from: src.id.clone(), to: dst.id.clone(), link_id: String::new(), reason: msg.clone(), vlan, ttl: 0 });
             self.last_status = "error".into();
             self.last_summary = msg.clone();
