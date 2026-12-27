@@ -1025,11 +1025,21 @@ impl LabEngineV2 {
                     chk_pend("m01-c-ip", "constraints", "Direccionamiento", 15, "Los 3 PCs están en 192.168.10.0/24 con IP única", "Revisa que PC-3 tenga IP única en 192.168.10.0/24.", "pc-3", "Configura una IP libre /24 en PC-3.")
                 });
 
-                let all_conn = ["pc-1", "pc-2", "pc-3"].iter().all(|id| self.links.iter().any(|l| l.up && (l.from == *id || l.to == *id)));
-                checks.push(if all_conn {
-                    chk_ok("m01-c-cab", "constraints", "Cableado", 15, "Los 3 PCs están cableados al switch (cualquier puerto válido)", "Enlaces activos en PC-1, PC-2 y PC-3.", "sw-0")
+                let missing_pcs: Vec<&str> = ["pc-1", "pc-2", "pc-3"]
+                    .into_iter()
+                    .filter(|id| !self.links.iter().any(|l| l.up && (l.from == *id || l.to == *id)))
+                    .collect();
+                let all_conn = missing_pcs.is_empty();
+                let cab_msg = if all_conn {
+                    "Enlaces activos en PC-1, PC-2 y PC-3.".to_string()
                 } else {
-                    chk_pend("m01-c-cab", "constraints", "Cableado", 15, "Los 3 PCs están cableados al switch (cualquier puerto válido)", "Falta conectar PC-3.", "pc-3", "Conecta el equipo faltante a cualquier puerto libre del switch.")
+                    format!("Falta conectar {}.", missing_pcs.join(", ").replace("pc-", "PC-"))
+                };
+                let cab_target = missing_pcs.first().copied().unwrap_or("sw-0");
+                checks.push(if all_conn {
+                    chk_ok("m01-c-cab", "constraints", "Cableado", 15, "Los 3 PCs están cableados al switch (cualquier puerto válido)", &cab_msg, "sw-0")
+                } else {
+                    chk_pend("m01-c-cab", "constraints", "Cableado", 15, "Los 3 PCs están cableados al switch (cualquier puerto válido)", &cab_msg, cab_target, "Conecta el equipo faltante a cualquier puerto libre del switch.")
                 });
 
                 checks.push(self.check_ev("m01-e-12", "Evidencias", 10, "Evidencia práctica: ping exitoso PC-1 ↔ PC-2", |e| pair(e, "ping", "pc-1", "pc-2", true), "Falta ejecutar la prueba de conectividad entre PC-1 y PC-2.", "pc-1", if !p12 { "Corrige PC-2 antes de evidenciar el ping." } else { "" }));

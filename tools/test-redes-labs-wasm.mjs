@@ -1,0 +1,203 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import http from "node:http";
+import path from "node:path";
+import { chromium } from "@playwright/test";
+
+const ROOT = path.resolve(process.cwd());
+const RAW_PREFIX = process.env.REDES_BASE_PREFIX || "/LibroInteractivo/";
+const BASE_PREFIX = ("/" + RAW_PREFIX.replace(/^\/+|\/+$/g, "") + "/").replace(/\/\/+/g, "/");
+const WASM_PATH = process.env.REDES_WASM_PATH
+  ? path.resolve(process.env.REDES_WASM_PATH)
+  : path.join(ROOT, "assets", "redes_wasm.wasm");
+const SHOTS_DIR = process.env.REDES_SHOTS_DIR
+  ? path.resolve(process.env.REDES_SHOTS_DIR)
+  : path.join(ROOT, "test-results", "redes-labs-wasm");
+
+if (!fs.existsSync(WASM_PATH)) {
+  console.error(`ERROR: no se encontró el binario WASM en ${WASM_PATH}`);
+  process.exit(1);
+}
+fs.mkdirSync(SHOTS_DIR, { recursive: true });
+
+const MIME = {
+  ".html": "text/html;charset=utf-8",
+  ".js": "text/javascript;charset=utf-8",
+  ".mjs": "text/javascript;charset=utf-8",
+  ".wasm": "application/wasm",
+  ".css": "text/css;charset=utf-8",
+  ".json": "application/json;charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".woff2": "font/woff2",
+};
+
+function startServer() {
+  return new Promise((resolve) => {
+    const server = http.createServer((req, res) => {
+      let u = decodeURIComponent((req.url || "/").split("?")[0]);
+      if (BASE_PREFIX !== "/") {
+        if (u === BASE_PREFIX.slice(0, -1)) {
+          res.writeHead(302, { Location: BASE_PREFIX });
+          res.end();
+          return;
+        }
+        if (!u.startsWith(BASE_PREFIX)) {
+          res.writeHead(404);
+          res.end("Outside prefix");
+          return;
+        }
+        u = "/" + u.slice(BASE_PREFIX.length);
+      }
+      if (u === "/assets/redes_wasm.wasm") {
+        res.writeHead(200, { "Content-Type": "application/wasm" });
+        fs.createReadStream(WASM_PATH).pipe(res);
+        return;
+      }
+      const fp = path.join(ROOT, u === "/" ? "index.html" : u.replace(/^\/+/, ""));
+      if (!fp.startsWith(ROOT) || !fs.existsSync(fp) || fs.statSync(fp).isDirectory()) {
+        res.writeHead(404);
+        res.end("Not found");
+        return;
+      }
+      res.writeHead(200, { "Content-Type": MIME[path.extname(fp).toLowerCase()] || "application/octet-stream" });
+      fs.createReadStream(fp).pipe(res);
+    });
+    server.listen(0, "127.0.0.1", () => resolve({ server, base: `http://127.0.0.1:${server.address().port}${BASE_PREFIX}` }));
+  });
+}
+
+async function poisonJsEngines(ctx) {
+  await ctx.addInitScript(() => {
+    window.__JS_FALLBACK_CALLS__ = [];
+    const trapObj = (objName, fns) => {
+      let _val;
+      Object.defineProperty(window, objName, {
+        configurable: true,
+        get() { return _val; },
+        set(val) {
+          if (val && typeof val === "object") {
+            for (const fn of fns) {
+              if (typeof val[fn] === "function") {
+                val[fn] = function () {
+                  const msg = `FALLBACK_JS_PROHIBIDO: ${objName}.${fn}`;
+                  window.__JS_FALLBACK_CALLS__.push(msg);
+                  throw new Error(msg);
+                };
+              }
+            }
+          }
+          _val = val;
+        },
+      });
+    };
+    trapObj("RedesEngine", ["addNode", "connectNodes", "removeLink", "tracePing", "tracePing6", "runDhcpLease", "resolveDns", "runAll", "updateNode", "removeNode"]);
+    trapObj("RedesGrader", ["gradeLab"]);
+  });
+}
+
+async function openLab(page, base, labId) {
+  await page.goto(`${base}#${labId}`, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#rlab-engine-badge");
+  const backend = await page.locator("#rlab-engine-badge").getAttribute("data-engine-backend");
+  assert.equal(backend, "rust-wasm", `${labId}: se esperaba backend rust-wasm, obtenido ${backend}`);
+}
+
+async function checkProgress(page) {
+  await page.locator("#rlab-check-progress-btn").click();
+  await page.waitForSelector("#rlab-eval-panel");
+  const pct = (await page.locator("#rlab-progress-pct").innerText()).trim();
+  const text = await page.locator("#rlab-eval-panel").innerText();
+  return { pct, text };
+}
+
+async function setDeviceCfg(page, label, fields) {
+  await page.locator(".rlab-node", { hasText: label }).click({ force: true });
+  await page.waitForSelector(".pt-inspector");
+  for (const [k, v] of Object.entries(fields)) {
+    const inp = page.locator(".pt-inspector .rlab-field", { hasText: k }).locator("input").first();
+    await inp.fill(String(v));
+  }
+  await page.locator(".pt-inspector button", { hasText: "Aplicar" }).first().click();
+  await page.waitForTimeout(80);
+}
+
+async function runPing(page, srcLabel, dstLabel) {
+  const selects = page.locator(".rlab-actions select");
+  await selects.nth(0).selectOption({ label: srcLabel });
+  await selects.nth(1).selectOption({ label: dstLabel });
+  await page.locator("#rlab-ping-btn").click();
+  await page.waitForTimeout(80);
+}
+
+async function runConsole(page, nodeLabel, cmd) {
+  await page.locator('button[data-rlab-tab="console"]').click();
+  await page.waitForSelector("#rlab-con-node");
+  await page.locator("#rlab-con-node").selectOption({ label: nodeLabel });
+  await page.locator("#rlab-con-input").fill(cmd);
+  await page.locator("#rlab-con-input").press("Enter");
+  await page.waitForTimeout(80);
+  const out = await page.locator(".rlab-term").innerText();
+  await page.locator('button[data-rlab-tab="topology"]').click();
+  await page.waitForTimeout(60);
+  return out;
+}
+
+async function submitAndRead(page, answers = {}) {
+  await page.locator('button[data-rlab-tab="rubric"]').click();
+  for (const [qid, val] of Object.entries(answers)) {
+    await page.locator(`input[type="radio"][name$="-${qid}"][value="${val}"]`).check();
+  }
+  await page.locator("#rlab-grade-btn").click();
+  await page.waitForSelector(".rlab-rubric-table");
+  return await page.locator("section.rlab-card").innerText();
+}
+
+const { server, base } = await startServer();
+const browser = await chromium.launch({ headless: true });
+
+try {
+  // ── M01 · Conecta una sala de clases ──────────────────────────────────────
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 } });
+    await poisonJsEngines(ctx);
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+
+    await openLab(page, base, "redes-m01-lab");
+    const initCheck = await checkProgress(page);
+    assert.match(initCheck.text, /Falta conectar PC-3/);
+    assert.match(initCheck.text, /Revisa la dirección o el prefijo de PC-2/);
+    await page.screenshot({ path: path.join(SHOTS_DIR, "panel-partial-m01.png"), fullPage: false });
+
+    // Configurar PC-2 y PC-3, conectar PC-3 a puerto equivalente Fa0/7
+    await setDeviceCfg(page, "PC-2", { IPv4: "192.168.10.20" });
+    await setDeviceCfg(page, "PC-3", { IPv4: "192.168.10.30" });
+    await page.locator('button[data-cable-tool="ethernet"]').click();
+    await page.locator(".rlab-node", { hasText: "PC-3" }).click({ force: true });
+    await page.locator('.pt-port-item[data-port-name="FastEthernet0/1"]').click();
+    await page.locator(".rlab-node", { hasText: "Switch-0" }).click({ force: true });
+    await page.locator('.pt-port-item[data-port-name="FastEthernet0/7"]').click();
+    await page.waitForTimeout(80);
+
+    await runPing(page, "PC-1", "PC-2");
+    await runPing(page, "PC-1", "PC-3");
+
+    // Recargar y verificar persistencia del puerto equivalente + evidencias
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.waitForSelector("#rlab-engine-badge");
+    const rubric = await submitAndRead(page, { "m01-ev1": "a", "m01-ev2": "b" });
+    assert.match(rubric, /100\/100/);
+    assert.equal(await page.evaluate(() => window.__JS_FALLBACK_CALLS__.length), 0);
+    assert.equal(errors.length, 0, errors.join(" | "));
+    await page.screenshot({ path: path.join(SHOTS_DIR, "panel-complete-m01.png"), fullPage: false });
+    console.log("  ✅ M01 (partial, Fa0/7 alternativo, reload, 100/100) OK");
+    await ctx.close();
+  }
+
+  console.log("✅ test-redes-labs-wasm OK (M01)");
+} finally {
+  await browser.close();
+  server.close();
+}
