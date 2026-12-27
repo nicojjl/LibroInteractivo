@@ -5,6 +5,10 @@ on:
   pull_request:
     paths:
       - "rust/redes-wasm/**"
+      - "js/redes-wasm-bridge.js"
+      - "js/redes-lab-view.js"
+      - "js/redes-route.js"
+      - "tools/test-redes-wasm-e2e.mjs"
       - ".github/workflows/redes-wasm.yml"
 
 jobs:
@@ -22,11 +26,14 @@ jobs:
           toolchain: "1.82.0"
           targets: wasm32-unknown-unknown
 
-      - name: Ejecutar pruebas unitarias Rust
+      - name: Ejecutar pruebas unitarias Rust (--locked)
         run: cargo test --locked
 
-      - name: Compilar candidato WASM
+      - name: Compilar candidato WASM (--locked)
         run: cargo build --release --locked --target wasm32-unknown-unknown
+
+      - name: Mostrar tamaño de redes_wasm.wasm
+        run: ls -lh target/wasm32-unknown-unknown/release/redes_wasm.wasm
 
       - name: Publicar artefacto WASM y Cargo.lock
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -36,3 +43,42 @@ jobs:
             rust/redes-wasm/target/wasm32-unknown-unknown/release/redes_wasm.wasm
             rust/redes-wasm/Cargo.lock
           retention-days: 14
+
+  browser-wasm:
+    name: Prueba E2E Chromium (Rust/WASM sin fallback JS)
+    needs: rust-wasm
+    runs-on: ubuntu-24.04
+    container: mcr.microsoft.com/playwright:v1.56.1-noble
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Configurar Node.js 20
+        uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
+        with:
+          node-version: "20"
+
+      - name: Instalar dependencias de Node.js
+        run: npm ci
+
+      - name: Descargar artefacto redes_wasm.wasm
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: redes-wasm-artifact
+          path: test-results/wasm-artifact
+
+      - name: Ubicar binario WASM para carga bajo demanda
+        run: |
+          mkdir -p assets
+          WASM_SRC="$(find test-results/wasm-artifact -name redes_wasm.wasm | head -n 1)"
+          cp "$WASM_SRC" assets/redes_wasm.wasm
+          ls -lh assets/redes_wasm.wasm
+
+      - name: Verificar presupuestos del libro (budget, sw, stamp)
+        run: |
+          npm run test:budget
+          npm run test:sw
+          npm run test:stamp
+
+      - name: Ejecutar recorrido E2E Chromium + benchmark JS vs WASM
+        run: node tools/test-redes-wasm-e2e.mjs
