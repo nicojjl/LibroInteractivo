@@ -390,7 +390,9 @@
       const only = assignments.values().next().value;
       summaryText = only ? describeVoiceAvailability(list, only.accent).statusText : "";
     } else if (pitchFallbackUsed) {
-      summaryText = `${distinctCount} voz/voces disponibles para ${totalSpeakers} hablantes: diferenciación por tono y pausa entre turnos.`;
+      summaryText = distinctCount === 0
+        ? `Sin voz diferenciada para ${totalSpeakers} hablantes: se usa tono y pausa entre turnos.`
+        : `${distinctCount} ${distinctCount === 1 ? "voz disponible" : "voces disponibles"} para ${totalSpeakers} hablantes: diferenciación por tono y pausa entre turnos.`;
     } else {
       summaryText = `${totalSpeakers} voces distintas asignadas (${[...assignments.values()].map((a) => accentLabel(a.accent)).join(" · ")}).`;
     }
