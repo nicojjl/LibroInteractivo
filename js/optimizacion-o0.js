@@ -458,34 +458,36 @@
       answer: "Refuta. Une los intervalos cerrados [0,1] y [3,4]. El 0 y el 4 pertenecen a la unión, pero su punto medio 2 no.",
     },
     introduccion: {
+      heading: "Semiplano, costo y segunda restricción",
       lead: "Dibuja la frontera de la capacidad y prueba un punto para saber qué lado se conserva. Después calcula cuánto cuesta un reparto que cumple las restricciones.",
       sections: [
-        { title: "El problema de capacidad", paragraphs: [
-          "Dos flujos continuos comparten un enlace. Cada unidad del primero consume dos unidades de capacidad y cada unidad del segundo consume una. Hay diez disponibles. En el modelo auxiliar, cada unidad de esos flujos cuesta cinco y dos, respectivamente.",
-          "Llama ⟦x_1⟧ y ⟦x_2⟧ a los flujos durante el mismo intervalo. Pueden ser cero y no pueden ser negativos. El diez es un dato de capacidad, aunque cambiemos el reparto.",
-          "Al sumar lo que consumen los dos flujos aparece ⟦2x_1+x_2≤10⟧. El coeficiente dos proviene del consumo unitario del primer flujo. Para trazar el borde, agota la capacidad y resuelve ⟦2x_1+x_2=10⟧.",
+        { title: "1. Definir ejes y coeficientes", paragraphs: [
+          "Dos flujos continuos comparten un enlace. Cada unidad del primero consume 2 unidades de capacidad y cada unidad del segundo consume 1. Hay 10 disponibles. En el modelo auxiliar, cada unidad de esos flujos cuesta 5 y 2, respectivamente.",
+          "En el gráfico, el eje horizontal ⟦x_1⟧ representa el flujo 1 y el eje vertical ⟦x_2⟧ representa el flujo 2. Ambos pueden ser cero y no pueden ser negativos (primer cuadrante). El 10 es el tope de capacidad del enlace.",
+          "Al sumar lo que consumen los dos flujos aparece ⟦2x_1+x_2≤10⟧: el coeficiente 2 sale del consumo por unidad de ⟦x_1⟧ y el 1 del consumo por unidad de ⟦x_2⟧. Para trazar el borde, agota la capacidad y resuelve ⟦2x_1+x_2=10⟧.",
         ] },
-        { title: "Evaluación geométrica y factibilidad", paragraphs: [
-          "Si el primer flujo es cero, el segundo llega como máximo a diez. Si el segundo es cero, el primero llega hasta cinco. Marca ⟦(0,10)⟧ y ⟦(5,0)⟧, y une esos puntos para obtener la recta.",
-          "Prueba ⟦(0,0)⟧ y obtendrás ⟦0≤10⟧. Conserva el semiplano que lo contiene. El punto ⟦(3,4)⟧ queda exactamente sobre el borde porque consume diez. El punto ⟦(4,4)⟧ consume doce y queda fuera.",
+        { title: "2. Trazar el borde y distinguir dentro, borde y fuera", paragraphs: [
+          "Si ⟦x_1=0⟧, entonces ⟦x_2=10⟧. Si ⟦x_2=0⟧, entonces ⟦x_1=5⟧. Al unir ⟦(0,10)⟧ y ⟦(5,0)⟧ obtienes la recta frontera del gráfico.",
+          "Prueba ⟦(0,0)⟧: da ⟦0≤10⟧, así que se conserva el semiplano que lo contiene. Con ese criterio quedan tres casos en el gráfico: ⟦(2,3)⟧ está dentro (uso ⟦2(2)+3=7<10⟧), ⟦(3,4)⟧ está en el borde (uso ⟦2(3)+4=10⟧) y ⟦(4,4)⟧ queda fuera (uso ⟦2(4)+4=12>10⟧).",
         ] },
-        { title: "Cálculo del costo", paragraphs: [
-          "El costo de tres unidades del primero es quince y el de cuatro unidades del segundo es ocho. La suma da veintitrés. La fórmula ⟦5x_1+2x_2⟧ sale de multiplicar tarifas por cantidades y agregar ambos productos.",
-          "En Python, separa la comprobación del límite y el cálculo del costo. Para varias restricciones, `all(...)` devuelve falso si alguna falla. Para la suma ponderada, `sum(c[i] * x[i] for i in range(n))` toma pares de tarifa y flujo.",
-          "Cambia el límite de diez a ocho sin cambiar las tarifas. Los nuevos cortes con los ejes son cuatro y ocho. El plan de costo veintitrés deja de ser factible. Predice qué ocurre con ⟦(2,4)⟧ y comprueba su consumo: exactamente ocho.",
+        { title: "3. Calcular el costo y verificarlo en Python", paragraphs: [
+          "El costo de tres unidades del primero es 15 y el de cuatro unidades del segundo es 8. La suma da 23. La fórmula ⟦5x_1+2x_2⟧ sale de multiplicar las tarifas unitarias (5 y 2) por cada flujo y sumar ambos productos.",
+          "En Python, separa la comprobación del límite y el cálculo del costo. Para varias restricciones, `all(...)` devuelve `False` si alguna falla. Para la suma ponderada, `sum(c[i] * x[i] for i in range(n))` toma pares de tarifa y flujo.",
+          "Si el límite baja de 10 a 8 sin cambiar tarifas, los cortes pasan a ⟦(4,0)⟧ y ⟦(0,8)⟧. El plan ⟦(3,4)⟧ deja de ser factible, mientras ⟦(2,4)⟧ queda justo en el nuevo borde (consumo 8).",
         ] },
-        { title: "Qué ocurre entre dos repartos posibles", paragraphs: [
-          "Une el origen con el punto ⟦(5,0)⟧. El punto medio ⟦(2,5;0)⟧ usa cinco unidades de capacidad, así que queda dentro. En cambio, al unir ⟦(5,0)⟧ con ⟦(0,10)⟧, el punto medio ⟦(2,5;5)⟧ vuelve a usar las diez. La razón es que el consumo de un reparto intermedio es el promedio de los consumos de los extremos. Este argumento explica por qué el triángulo del gráfico es convexo.",
+        { title: "4. Comprobar qué ocurre entre dos repartos posibles", paragraphs: [
+          "Une el origen con ⟦(5,0)⟧: su punto medio ⟦(2,5;0)⟧ consume 5 unidades, así que queda dentro. Al unir ⟦(5,0)⟧ con ⟦(0,10)⟧, el punto medio ⟦(2,5;5)⟧ consume exactamente 10. Como el consumo de una mezcla es el promedio de los consumos de los extremos, el triángulo factible es convexo.",
         ] },
-        { title: "Una segunda condición de capacidad", paragraphs: [
-          "Ahora agrega un enlace independiente. En él se consume una unidad por cada unidad del primer flujo y tres por cada unidad del segundo, con capacidad doce. Deben cumplirse las dos condiciones a la vez. Para dibujar la nueva frontera, fija primero en cero el segundo flujo. Todo el recurso se dedica al primero y el corte horizontal queda en doce. Fija luego en cero el primero. Las doce unidades de recurso costean cuatro del segundo, así que el corte vertical queda en cuatro. El origen respeta ambos límites, porque en ese punto ningún enlace tiene consumo. Sombrea del lado del origen en cada recta. La intersección de las dos zonas expresa exactamente la palabra «ambos» del enunciado.",
-          "Para encontrar dónde se cruzan las fronteras, despeja el segundo flujo en la primera ecuación. Queda como diez menos dos veces el primero. Reemplaza esa expresión en la igualdad del nuevo enlace. La suma queda como el primer flujo más treinta menos seis veces el primero. Al igualarla a doce, el primer flujo resulta igual a tres coma seis. El segundo queda en dos coma ocho. Sustituye ambos valores y comprueba que los dos consumos calzan. Junto al origen y los cortes factibles de los ejes, ese cruce delimita la región. Un plan de cuatro y tres consume once en el enlace original y trece en el nuevo. Queda fuera por dos motivos distintos. Un programa que evalúe solo una frontera puede desperdiciar ese diagnóstico.",
+        { title: "5. Añadir una segunda condición de capacidad", paragraphs: [
+          "Agrega un segundo enlace independiente con ⟦x_1+3x_2≤12⟧. Sus cortes con los ejes son ⟦(12,0)⟧ y ⟦(0,4)⟧. Como el origen cumple ambas condiciones, la región válida es la intersección de los dos semiplanos.",
+          "Al igualar las dos fronteras (⟦x_2=10-2x_1⟧ en ⟦x_1+3x_2=12⟧), las rectas se cruzan en ⟦(3,6;2,8)⟧. Un plan como ⟦(4,3)⟧ consume 11 en el primer enlace y 13 en el segundo: queda fuera por ambos motivos, algo que conviene diagnosticar por separado.",
         ] },
       ],
       summary: [
+        "Ejes: ⟦x_1⟧ flujo 1, ⟦x_2⟧ flujo 2",
         "Restricción: ⟦2x_1+x_2≤10⟧",
-        "Costo: ⟦Z=5x_1+2x_2⟧",
-        "Ejemplo: ⟦(3,4)⟧ cuesta 23",
+        "Puntos: (2,3) dentro · (3,4) borde · (4,4) fuera",
+        "Costo: ⟦Z=5x_1+2x_2⟧ (en (3,4) vale 23)",
       ],
     },
     layoutMode: "estandar",

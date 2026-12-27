@@ -1,20 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 290" width="270" height="290">
-  <rect width="270" height="290" rx="12" fill="#fbf7ee"/>
-  <path d="M44 205H240M44 165H240M44 125H240M44 85H240M44 45H240M82 245V32M120 245V32M158 245V32M196 245V32" fill="none" stroke="#e6dac9"/>
-  <path d="M44 245V45L234 245Z" fill="#ead1c0"/>
-  <path d="M44 45L234 245" fill="none" stroke="#99472e" stroke-width="2"/>
-  <path d="M44 29V245H250m-6-4 6 4-6 4M40 35l4-6 4 6" fill="none" stroke="#574b40" stroke-width="1.5"/>
-  <g fill="#99472e">
-    <circle cx="44" cy="45" r="4"/><circle cx="44" cy="245" r="4"/>
-    <circle cx="158" cy="165" r="4"/><circle cx="234" cy="245" r="4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 328" width="300" height="328" role="img" aria-labelledby="semi-title semi-desc">
+  <title id="semi-title">Semiplano factible 2x₁ + x₂ ≤ 10</title>
+  <desc id="semi-desc">Primer cuadrante con ejes x₁ (flujo 1) y x₂ (flujo 2). La recta frontera une (0, 10) y (5, 0). Se distinguen tres puntos: (2, 3) dentro de la zona factible (uso 7), (3, 4) sobre el borde (uso 10) y (4, 4) fuera de la zona (uso 12).</desc>
+  <rect width="300" height="328" rx="12" fill="#fbf7ee"/>
+  <!-- Rejilla -->
+  <path d="M52 205H252M52 165H252M52 125H252M52 85H252M52 45H252M90 245V32M128 245V32M166 245V32M204 245V32M242 245V32" fill="none" stroke="#e6dac9"/>
+  <!-- Zona factible -->
+  <path d="M52 245V45L242 245Z" fill="#ead1c0" fill-opacity="0.72"/>
+  <!-- Recta frontera -->
+  <path d="M52 45L242 245" fill="none" stroke="#99472e" stroke-width="2.2"/>
+  <!-- Ejes -->
+  <path d="M52 26V245H264m-6-4 6 4-6 4M48 32l4-6 4 6" fill="none" stroke="#4a3f35" stroke-width="1.6"/>
+  <!-- Interceptos y origen -->
+  <g fill="#574b40">
+    <circle cx="52" cy="45" r="3"/>
+    <circle cx="52" cy="245" r="3"/>
+    <circle cx="242" cy="245" r="3"/>
   </g>
-  <circle cx="196" cy="165" r="4" fill="#fbf7ee" stroke="#574b40" stroke-width="2"/>
-  <g fill="#30261e" font-family="Georgia, serif" font-size="13">
-    <text x="54" y="40">(0, 10)</text><text x="52" y="265">(0, 0)</text>
-    <text x="132" y="151">(3, 4)</text><text x="205" y="163">(4, 4)</text>
-    <text x="224" y="265">(5, 0)</text><text x="131" y="278" font-style="italic">x₁</text>
-    <text x="26" y="135" font-style="italic">x₂</text>
-    <text x="56" y="216" fill="#76351f">Zona factible</text>
-    <text x="56" y="232" fill="#76351f" font-style="italic">2x₁ + x₂ ≤ 10</text>
+  <!-- Punto DENTRO (2, 3) -> x = 52 + 2*38 = 128, y = 245 - 3*20 = 185 -->
+  <circle cx="128" cy="185" r="5" fill="#1f6f50" stroke="#fbf7ee" stroke-width="1.5"/>
+  <!-- Punto BORDE (3, 4) -> x = 52 + 3*38 = 166, y = 245 - 4*20 = 165 -->
+  <polygon points="166,159 172,165 166,171 160,165" fill="#99472e" stroke="#fbf7ee" stroke-width="1.4"/>
+  <!-- Punto FUERA (4, 4) -> x = 52 + 4*38 = 204, y = 245 - 4*20 = 165 -->
+  <circle cx="204" cy="165" r="5" fill="#fbf7ee" stroke="#30261e" stroke-width="2"/>
+  <path d="M201 162l6 6m0-6-6 6" stroke="#30261e" stroke-width="1.5"/>
+  <!-- Etiquetas -->
+  <g fill="#30261e" font-family="system-ui, sans-serif" font-size="11.5">
+    <text x="60" y="40">(0, 10)</text>
+    <text x="58" y="262">(0, 0)</text>
+    <text x="228" y="262">(5, 0)</text>
+    <text x="80" y="180" fill="#1f6f50" font-weight="600">(2, 3)</text>
+    <text x="148" y="150" fill="#99472e" font-weight="600">(3, 4)</text>
+    <text x="213" y="160" font-weight="600">(4, 4)</text>
+    <text x="150" y="279" text-anchor="middle" font-style="italic">x₁ (flujo 1)</text>
+    <text x="22" y="140" text-anchor="middle" font-style="italic" transform="rotate(-90 22 140)">x₂ (flujo 2)</text>
+    <text x="60" y="220" fill="#6b301c" font-size="10.8" font-weight="600">Zona factible</text>
+    <text x="60" y="234" fill="#6b301c" font-size="10.8" font-style="italic">2x₁ + x₂ ≤ 10</text>
+  </g>
+  <!-- Leyenda independiente del color -->
+  <g font-family="system-ui, sans-serif" font-size="10.8" fill="#30261e">
+    <line x1="16" y1="292" x2="284" y2="292" stroke="#dfd2c0"/>
+    <circle cx="28" cy="309" r="4.5" fill="#1f6f50"/>
+    <text x="38" y="313">Dentro (7 ≤ 10)</text>
+    <polygon points="128,304 133,309 128,314 123,309" fill="#99472e"/>
+    <text x="138" y="313">Borde (= 10)</text>
+    <circle cx="218" cy="309" r="4.5" fill="#fbf7ee" stroke="#30261e" stroke-width="1.6"/>
+    <path d="M215.5 306.5l5 5m0-5-5 5" stroke="#30261e" stroke-width="1.3"/>
+    <text x="228" y="313">Fuera (12)</text>
   </g>
 </svg>

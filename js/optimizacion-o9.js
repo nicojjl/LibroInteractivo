@@ -270,30 +270,26 @@
 
   PyBook.optLessonSpecs["opt-o9-2"] = {
     introduccion: {
+      heading: "Decisiones de asignación con sobrantes y habilidades",
       lead: "Una persona puede quedar libre cuando sobran técnicos. Aun así, cada reparación obligatoria necesita un técnico habilitado.",
       sections: [
-        { title: "Tareas obligatorias y personas disponibles", paragraphs: [
+        { title: "1. Decidir qué pares (técnico, tarea) existen", paragraphs: [
           "Con tres personas y dos tareas, puede quedar una persona sin asignación si las reglas lo permiten. Si una tarea requiere una habilidad específica, elimina los pares prohibidos antes de comparar tiempos. La matriz debe representar estas condiciones para que el óptimo sea un plan ejecutable.",
-          "Una mesa de ayuda tiene tres técnicos y dos reparaciones. La primera requiere una acreditación que solo tienen Ana y Carla. La segunda la pueden asumir los tres. Cada técnico puede realizar como máximo una reparación. Hay que cubrir todas las reparaciones al menor costo.",
-          "Representa solo pares habilitados en un conjunto ⟦H⟧. Crea un indicador binario por cada pareja de ese conjunto. Alternativamente puedes conservar una matriz rectangular completa y fijar en cero el indicador de Bruno con la primera reparación. Ambas representaciones imponen la prohibición.",
-          "Como cada reparación se debe realizar, escribe una igualdad por columna usando únicamente los técnicos autorizados. Para la primera, la suma tiene dos términos. Por cada fila usa menor o igual a uno: hay una persona disponible que podría quedar sin reparación.",
+          "En este caso inicial (3×2), la primera reparación solo la cubren Ana y Carla; la segunda la pueden asumir los tres. Crea una variable binaria solo para los pares habilitados en ⟦H⟧ (o fija en cero la prohibida). Como cada reparación es obligatoria, cada columna suma 1; como un técnico puede quedar libre, cada fila suma como máximo 1.",
         ] },
-        { title: "Comprobar pares habilitados", paragraphs: [
-          "La primera reparación cuesta seis con Ana y cuatro con Carla. Para la segunda, los costos de Ana, Bruno y Carla son tres, dos y uno. El mínimo de cada columna se alcanza con Carla, pero las dos elecciones juntas violan su capacidad de una reparación.",
-          "Prueba Carla en la primera y Bruno en la segunda. Pagas cuatro más dos, total seis. Si Carla atiende la segunda, Ana debe tomar la primera y el costo es seis más uno, total siete. Si Carla queda libre, la opción más económica es Ana y Bruno, con costo ocho.",
-          "Puedes certificar el plan sin escribir todos los pares: separa los casos según la tarea de Carla. Cada combinación fija la primera reparación o reduce el conjunto de candidatos para la segunda. La enumeración es completa porque Carla solo puede tener una tarea o ninguna.",
-          "Para aplicar un algoritmo que requiera una matriz cuadrada, se puede añadir una tarea ficticia que represente quedar libre. Si quedar libre no cuesta, asigna costo cero a esa columna. La reparación prohibida sigue prohibida, aun si un algoritmo prefiere ver una matriz llena.",
+        { title: "2. Descartar conflictos y acotar el costo", paragraphs: [
+          "La primera reparación cuesta 6 con Ana y 4 con Carla. Para la segunda, los costos de Ana, Bruno y Carla son 3, 2 y 1. El mínimo de cada columna cae en Carla, pero asignar ambas viola su capacidad.",
+          "Separando casos según la tarea de Carla quedan tres opciones: Carla en la primera y Bruno en la segunda (4+2 = 6), Carla en la segunda y Ana en la primera (6+1 = 7), o Carla libre (Ana+Bruno = 8). El óptimo es 6. Si un algoritmo exige matriz cuadrada, agrega una tarea ficticia de costo 0 sin quitar la prohibición de habilidad.",
         ] },
-        { title: "Transformación y sensibilidad", paragraphs: [
-          "Si Bruno queda ausente, evalúa los dos técnicos restantes. Carla con la primera y Ana con la segunda cuesta siete. La asignación inversa también cuesta siete. Ambos planes cumplen las mismas reglas y el juez debería aceptar cualquiera si solo pide un óptimo.",
-          "Supón que una reparación pasa a requerir dos personas distintas. Conserva la variable binaria para cada par compatible y cambia la suma de esa columna para que iguale dos. Para representar que ningún técnico trabaja en dos reparaciones a la vez, conserva la suma de cada fila como máximo uno. Si solo Ana está habilitada para esa reparación, la suma de su columna nunca supera uno y el problema es inviable. Si Ana y Carla están habilitadas, la columna queda determinada, y solo Bruno puede cubrir la otra reparación.",
-          "La asignación agregada cuenta personas, aunque puede que la segunda persona deba tener una especialidad distinta. Por ejemplo, una de las dos debe poder validar una instalación. En ese caso suma únicamente las asignaciones de quienes pueden validar en la columna relevante y exige al menos uno. No basta incrementar el cupo total. Revisa el equipo obtenido con dos preguntas distintas. Cuántas personas hay y quién cumple la función obligatoria. El modelo expresa la primera con una igualdad de cobertura y la segunda con una desigualdad sobre un subconjunto de candidatos.",
+        { title: "3. Adaptar el modelo cuando cambian las reglas", paragraphs: [
+          "Si Bruno queda ausente, ambos planes restantes cuestan 7 y cualquiera es válido si solo se pide un óptimo. Si una tarea pasa a exigir dos personas distintas, la igualdad de esa columna pasa a 2 (conservando ≤ 1 por fila).",
+          "Si además una de las dos personas debe poder validar la instalación, agrega una desigualdad sobre el subconjunto de candidatos habilitados para validar (al menos 1). Más abajo aplicarás exactamente estas decisiones a un caso 4×3 con tres especialidades.",
         ] },
       ],
       summary: [
-        "Cobertura: una persona por reparación",
-        "Disponibilidad: como máximo un encargo por persona",
-        "Par prohibido: omítelo de las decisiones",
+        "Cobertura: = 1 por tarea obligatoria",
+        "Disponibilidad: ≤ 1 por persona (sobran)",
+        "Par prohibido: excluir de H o fijar x = 0",
       ],
     },
     layoutMode: "modelamiento",
@@ -315,8 +311,8 @@
       conclusion: "Costo mínimo factible respetando habilidades = $41.",
     },
     visualizacion: {
-      title: "Extensión del curso: Algoritmo Húngaro (Kuhn-Munkres)",
-      summary: "El Algoritmo Húngaro permite resolver matrices cuadradas n × n de asignación en tiempo O(n^3) mediante reducción de filas/columnas y recubrimiento mínimo de ceros. Se incluye como extensión del curso; en la práctica, la formulación binaria admite directamente matrices rectangulares e incompatibilidades.",
+      title: "Nota de extensión · Algoritmo Húngaro (Kuhn-Munkres)",
+      summary: "El Algoritmo Húngaro resuelve matrices cuadradas n × n en O(n^3) mediante reducción de filas/columnas y recubrimiento mínimo de ceros. Se incluye como extensión opcional; la formulación binaria maneja directamente matrices rectangulares e incompatibilidades.",
     },
     intuicion: "En problemas rectangulares nunca pongas = 1 tanto en filas como en columnas si m != n, porque volverías el sistema infactible. El lado más grande lleva <= 1 (alguien queda disponible) y las incompatibilidades se modelan excluyendo la variable o fijando x_{ij} = 0.",
     practicaGuiada: {

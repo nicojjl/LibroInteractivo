@@ -289,8 +289,7 @@
           <section class="callout opt-block opt-block-pregunta" data-opt-section="preguntaInicial">
             <header class="opt-question-heading">
               <span class="opt-question-icon" aria-hidden="true">?</span>
-              <h2>Pregunta inicial</h2>
-              <span>Introducción · Motivación</span>
+              <h2>Situación problema</h2>
             </header>
             <p class="opt-question-prompt">${pilot?.motivation || q.prompt}</p>
             ${q.context ? html`<p class="opt-question-context">${q.context}</p>` : ""}
@@ -311,8 +310,7 @@
         const n = spec.notacion || {};
         return html`
           <section class="opt-meta-card opt-block opt-block-notacion ${layoutMode === "modelamiento" ? "opt-focus-primary" : ""}" data-opt-section="notacion">
-            <p class="opt-review-kicker">Repaso rápido</p>
-            <h2>Notación y formulación</h2>
+            <h2>Formulación y notación</h2>
             ${n.summary ? html`<p>${n.summary}</p>` : ""}
             ${n.model ? renderModelReview(html, { ...n.model, caption: n.caption }) : n.matrices ? renderMatrixReview(html, n) : n.rows?.length
               ? renderNotationRows(html, n) : renderFormulaBlock(html, n.formula, n.caption || "Modelo matemático")}
@@ -377,7 +375,7 @@
         };
         return html`
           <section class="opt-meta-card opt-block opt-block-practica" data-opt-section="practicaGuiada">
-            <p class="opt-review-kicker">Práctica guiada</p>
+            <h2>Comprobación guiada</h2>
             <p>${g.prompt}</p>
             ${g.interactiveMountId ? (PyBook.optVisualizations?.render(html, g.interactiveMountId) ?? html`<div id="${g.interactiveMountId}" class="opt-interactive-mount"></div>`) : ""}
             ${g.hint ? html`<details class="opt-hint-details"><summary>Ver pista</summary><p>${g.hint}</p></details>` : ""}
@@ -417,7 +415,6 @@
             ]);
         return html`
           <section class="callout opt-block opt-block-resumen" data-opt-section="resumen">
-            <p class="opt-summary-kicker">${lesson.code}</p>
             <h2>Resumen y cierre</h2>
             <ul class="opt-summary-list">
               ${points.map((point) => html`
@@ -428,7 +425,7 @@
               `)}
             </ul>
             ${lesson.practiceRoute ? html`<p><a href="#${lesson.practiceRoute}">Practicar · ${lesson.practica}</a></p>` : ""}
-            ${spec.cierre ? html`<p class="opt-cierre-note"><strong>Cierre</strong> ${spec.cierre.replace(/^Cierre:\s*/i, "")}</p>` : ""}
+            ${spec.cierre ? html`<p class="opt-cierre-note">${spec.cierre.replace(/^Cierre:\s*/i, "")}</p>` : ""}
             ${spec.nextLesson && !pilot ? html`<p><a href="#${spec.nextLesson.id}" class="code-btn opt-primary-btn opt-continue">✓ Marcar completada y continuar <span aria-hidden="true">→</span></a></p>` : ""}
           </section>
         `;
@@ -516,30 +513,29 @@
       <article class="opt-lesson-shell opt-layout-${layoutMode}">
         ${renderBreadcrumb(html, catalog, lesson.moduleTitle)}
         <header class="opt-lesson-header">
-          <div class="opt-lesson-badges">
+          <div class="opt-lesson-badges opt-header-meta">
             <span class="${categoryBadgeClass(lesson.category)}">${categoryLabel(lesson.category)}</span>
             <span class="opt-tag">${formatWeeks(lesson.weeks)}</span>
             ${officialTags}
+            <a class="opt-header-glossary" href="#opt-glosario">Glosario</a>
           </div>
           <h1>${lesson.title}</h1>
-          <p><a href="#opt-glosario">Glosario de Optimización</a></p>
-          ${lesson.alignment ? html`<p class="opt-lead"><strong>Objetivo</strong> ${lesson.objetivoVerificable}</p>` : ""}
+          ${lesson.alignment ? html`<p class="opt-lead">${lesson.objetivoVerificable}</p>` : ""}
           ${pilot ? "" : html`<p class="opt-prereq-inline">
             <strong>Prerrequisitos:</strong> ${(lesson.prerrequisitos || []).join(" · ") || "Ninguno"}
           </p>`}
         </header>
         <div class="opt-sections-flow" ${pilot ? html`data-opt-pilot="v2"` : ""}>
-          ${pilot ? html`<section class="opt-meta-card opt-block" data-opt-section="mapaPrerrequisitos">
-            <h2>Mapa de prerrequisitos</h2>
+          ${pilot ? html`<details class="opt-prereq-details" data-opt-section="mapaPrerrequisitos">
+            <summary>Prerrequisitos (${lesson.prerequisiteMap.length})</summary>
             <ul>${lesson.prerequisiteMap.map(({ source, skill }) => html`<li>
               ${source.startsWith("O") ? html`<a href="#opt-${source.toLowerCase()}">${source}</a>` : html`<strong>${source}</strong>`}
               <span> · ${skill}</span>
             </li>`)}</ul>
-          </section>` : ""}
+          </details>` : ""}
           ${spec.introduccion ? html`
-            <section class="opt-introduction" aria-label="Introducción">
-              <p class="opt-review-kicker">Clase ${lesson.code}</p>
-              <h2>Introducción</h2>
+            <section class="opt-introduction" aria-label="Desarrollo del ejemplo">
+              <h2>${spec.introduccion.heading || "Del problema a la formulación"}</h2>
               <p class="opt-intro-lead">${spec.introduccion.lead}</p>
               <div class="opt-intro-layout">
                 <div class="opt-intro-reading">
@@ -553,9 +549,9 @@
                 <aside class="opt-intro-aside" aria-label="Apoyo visual">
                   ${lesson.id === "opt-o0-2" ? html`
                     <figure class="opt-intro-figure">
-                      <img src="optimizacion/semiplano.svg" width="270" height="290"
-                        alt="Región factible triangular con vértices (0,0), (5,0) y (0,10). El punto (3,4) está en la frontera y (4,4) queda fuera.">
-                      <figcaption>El límite de capacidad en el primer cuadrante.</figcaption>
+                      <img src="optimizacion/semiplano.svg" width="300" height="328"
+                        alt="Región factible triangular 2x₁ + x₂ ≤ 10 en el primer cuadrante con vértices (0,0), (5,0) y (0,10). Eje horizontal x₁ (flujo 1), eje vertical x₂ (flujo 2). Se distinguen (2,3) dentro (uso 7), (3,4) en el borde (uso 10) y (4,4) fuera (uso 12).">
+                      <figcaption>Gráfico de <code>2x₁ + x₂ ≤ 10</code>: (2, 3) dentro, (3, 4) borde y (4, 4) fuera.</figcaption>
                     </figure>` : ""}
                   <div class="opt-intro-map">
                     <p class="opt-review-kicker">Claves del ejemplo</p>
