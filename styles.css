@@ -5238,6 +5238,45 @@ body[data-course="optimizacion"] math[display="block"] {
   border-bottom: 0;
 }
 
+.tel335-vertical-seq {
+  display: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  gap: 0.45rem;
+}
+
+.tel335-vstep {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: 0.45rem;
+  background: var(--bg);
+  font-size: 0.9rem;
+}
+
+.tel335-vstep span {
+  font-size: 0.8rem;
+  color: var(--fg-muted);
+}
+
+.tel335-vstep small {
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 640px) {
+  .tel335-diagram-figure .tel335-diagram-scroll,
+  .tel335-diagram-figure .tel335-scroll-hint {
+    display: none;
+  }
+  .tel335-vertical-seq {
+    display: grid;
+  }
+}
+
 .tel335-diagram-figure {
   margin: 1rem 0;
   padding: 1rem;

@@ -415,18 +415,33 @@
       totalW = 760;
       totalH = 88 + n * 48;
       const laneX = [120, 380, 640];
-      const lanes = ["Cliente", "API / Red", "Servidor / DB"];
+      const lanes = Array.isArray(diagram.lanes) && diagram.lanes.length === 3
+        ? diagram.lanes
+        : ["Cliente", "API / Red", "Servidor / DB"];
       const laneHeaders = lanes.map((lbl, i) => html`
-        <rect x="${laneX[i] - 64}" y="14" width="128" height="32" rx="6" class="tel335-svg-badge" />
+        <rect x="${laneX[i] - 78}" y="14" width="156" height="32" rx="6" class="tel335-svg-badge" />
         <text x="${laneX[i]}" y="34" text-anchor="middle" class="tel335-svg-title">${lbl}</text>
         <line x1="${laneX[i]}" y1="46" x2="${laneX[i]}" y2="${totalH - 16}" class="tel335-svg-lifeline" />
       `);
       const rows = steps.map((s, idx) => {
         const y = 76 + idx * 48;
-        const fromIdx = idx % 2 === 0 ? Math.min(1, Math.floor(idx / 2) % 2) : 2 - (Math.floor(idx / 2) % 2);
-        const toIdx = fromIdx === 0 ? 1 : fromIdx === 1 ? (idx % 3 === 0 ? 0 : 2) : 1;
+        const fromIdx = Number.isInteger(s.from) ? Math.max(0, Math.min(2, s.from))
+          : (idx % 2 === 0 ? Math.min(1, Math.floor(idx / 2) % 2) : 2 - (Math.floor(idx / 2) % 2));
+        const toIdx = Number.isInteger(s.to) ? Math.max(0, Math.min(2, s.to))
+          : (fromIdx === 0 ? 1 : fromIdx === 1 ? (idx % 3 === 0 ? 0 : 2) : 1);
         const x1 = laneX[fromIdx];
         const x2 = laneX[toIdx];
+        if (x1 === x2) {
+          // Autocomprobación en la misma línea de vida (p. ej. lectura en caché local)
+          return html`
+            <g class="tel335-svg-node${raw(idx === 0 ? " is-active" : "")}" data-step="${s.num}" role="button" tabindex="0" aria-label="Paso ${s.num}: ${s.title}">
+              <path d="M ${x1} ${y - 10} H ${x1 + 52} V ${y + 10} H ${x1 + 6}" fill="none" class="tel335-svg-arrow" />
+              <polygon points="${x1 + 8},${y + 5} ${x1},${y + 10} ${x1 + 8},${y + 15}" class="tel335-svg-arrowhead" />
+              <rect x="${x1 + 58}" y="${y - 10}" width="112" height="20" rx="4" />
+              <text x="${x1 + 114}" y="${y + 4}" text-anchor="middle" class="tel335-svg-num">${s.num}. ${s.short}</text>
+            </g>
+          `;
+        }
         const dir = x2 > x1 ? 1 : -1;
         const mid = (x1 + x2) / 2;
         return html`
@@ -560,6 +575,20 @@
       deploy: "Despliegue",
     };
 
+    const typeQuestions = {
+      flow: "¿En qué orden se ejecutan los pasos y dónde puede fallar?",
+      architecture: "¿Qué responsabilidad asume cada capa o componente?",
+      sequence: "¿Qué actor envía cada mensaje y en qué orden?",
+      state: "¿Cómo cambia el estado y qué ocurre en cada transición?",
+      "data-model": "¿Qué entidades se relacionan y con qué cardinalidad?",
+      deploy: "¿Por qué etapas pasa un cambio antes de llegar a producción?",
+    };
+
+    const questionText = diagram.question || typeQuestions[kind] || typeQuestions.flow;
+    const mobileSteps = steps.map((s) => html`
+      <li class="tel335-vstep"><strong>${s.num}. ${s.title}</strong> <span>(${s.layer})</span><small>${s.detail}</small></li>
+    `);
+
     return html`
       <figure class="tel335-diagram-figure" data-diagram-type="${kind}">
         <div class="tel335-diagram-scroll">
@@ -569,8 +598,9 @@
             ${svgBody}
           </svg>
         </div>
+        <ol class="tel335-vertical-seq" aria-label="Secuencia vertical para pantalla estrecha">${mobileSteps}</ol>
         <p class="tel335-scroll-hint" aria-hidden="true">Desliza el diagrama horizontalmente para ver todos los pasos →</p>
-        <figcaption><strong>${typeLabels[kind] || "Diagrama"}:</strong> ${diagram.title} — ${diagram.desc} Usa clic o Enter/Espacio en cada nodo o botón.</figcaption>
+        <figcaption><strong>${typeLabels[kind] || "Diagrama"}:</strong> ${diagram.title}. <em>Pregunta que responde:</em> ${questionText}</figcaption>
       </figure>
     `;
   }

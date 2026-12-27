@@ -26,10 +26,17 @@
         "type": "sequence",
         "title": "Cadena de resolución DNS",
         "desc": "Secuencia desde la caché local del navegador y sistema operativo hasta el resolver recursivo y servidores autoritativos.",
+        "lanes": [
+          "Navegador / Caché",
+          "Resolver recursivo",
+          "Raíz / Autoritativo"
+        ],
         "steps": [
           {
             "num": 1,
             "short": "Caché",
+            "from": 0,
+            "to": 0,
             "title": "Caché local",
             "layer": "Navegador / SO",
             "detail": "Si existe un registro A vigente (según TTL), devuelve la IP sin salir a la red.",
@@ -38,6 +45,8 @@
           {
             "num": 2,
             "short": "Resolver",
+            "from": 0,
+            "to": 1,
             "title": "Resolver recursivo",
             "layer": "ISP / Red",
             "detail": "Consulta en nombre del cliente si no tiene respuesta guardada.",
@@ -46,6 +55,8 @@
           {
             "num": 3,
             "short": "Raíz/TLD",
+            "from": 1,
+            "to": 2,
             "title": "Servidores raíz y TLD",
             "layer": "Jerarquía DNS",
             "detail": "Orientan hacia el servidor autoritativo del dominio.",
@@ -54,6 +65,8 @@
           {
             "num": 4,
             "short": "Autoritativo",
+            "from": 2,
+            "to": 1,
             "title": "Servidor autoritativo",
             "layer": "Dominio",
             "detail": "Entrega el registro A (IPv4) o AAAA (IPv6) junto con su TTL en segundos.",
@@ -62,6 +75,8 @@
           {
             "num": 5,
             "short": "TTL",
+            "from": 1,
+            "to": 0,
             "title": "Almacenamiento por TTL",
             "layer": "Caché",
             "detail": "Cada caché guarda la respuesta durante el tiempo de vida (TTL).",
