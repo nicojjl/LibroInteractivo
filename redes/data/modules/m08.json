@@ -52,6 +52,21 @@
     },
     {
       "id": "redes-m08-l2",
+      "studyNotes": [
+        {
+          "title": "ACL para separar redes y servicios",
+          "paragraphs": [
+            "Una ACL de IPv4 evalúa reglas en orden. Se aplica la primera coincidencia y, en una ACL de filtrado tradicional de IOS, hay una denegación implícita al final. Una ACL estándar IPv4 considera la IP de origen. Una extendida puede considerar origen, destino, protocolo y puertos.",
+            "Caso: permitir que Soporte llegue por HTTPS a un servidor y denegar el resto del tráfico hacia ese servidor. Primero define el permiso específico, luego la denegación. Comprueba desde la perspectiva de la interfaz si la ACL inspecciona tráfico entrante o saliente. Una wildcard 0.0.0.255 permite variar los bits del último octeto."
+          ],
+          "question": "¿Qué pasa si colocas primero una denegación que coincide con todo el tráfico al servidor?",
+          "answer": "El permiso específico nunca se alcanza. Prueba un caso permitido y uno denegado antes de aceptar la política.",
+          "figure": {
+            "file": "orden-acl.svg",
+            "alt": "Una solicitud HTTPS de Soporte coincide con la primera regla y el resto cae en la denegación."
+          }
+        }
+      ],
       "code": "M08 · C2",
       "rawTitle": "Formulación de hipótesis verificables",
       "plannedMinutes": 26,
@@ -98,6 +113,21 @@
     },
     {
       "id": "redes-m08-l3",
+      "studyNotes": [
+        {
+          "title": "VPN, GRE e IPsec",
+          "paragraphs": [
+            "Una VPN sitio a sitio conecta redes mediante equipos de borde. En acceso remoto, el extremo puede ser el dispositivo de una persona. El túnel transporta tráfico interior sobre una red subyacente. GRE aporta encapsulación y no cifra por sí mismo.",
+            "IPsec puede proteger tráfico IP con autenticación, integridad y, según la configuración, confidencialidad. IKE negocia asociaciones de seguridad. En un diseño defensivo revisa primero si los extremos pueden comunicarse por la red subyacente y luego si el tráfico autorizado cruza el túnel. Los nombres de productos y algoritmos que aparecen en documentación antigua se estudian como contexto histórico."
+          ],
+          "question": "Dos sedes alcanzan las IP externas de sus routers, pero no sus redes privadas. ¿Qué revisarías después?",
+          "answer": "Comprueba el estado del túnel, los prefijos internos autorizados y el retorno. El alcance de la red subyacente solo confirma una parte.",
+          "figure": {
+            "file": "vpn-sedes.svg",
+            "alt": "Dos redes privadas unidas por sus equipos de borde a través de una red de transporte."
+          }
+        }
+      ],
       "code": "M08 · C3",
       "rawTitle": "Reparación ordenada por capas",
       "plannedMinutes": 28,
@@ -144,6 +174,31 @@
     },
     {
       "id": "redes-m08-l4",
+      "studyNotes": [
+        {
+          "title": "Marco chileno: seguridad, datos y autorización",
+          "paragraphs": [
+            "La Ley 21.663 establece el marco de ciberseguridad y la institucionalidad que incluye a la ANCI. Para un ejercicio de gestión de incidentes, identifica primero si la organización y el servicio están sujetos a las obligaciones correspondientes.",
+            "La Ley 21.719 regula la protección y el tratamiento de datos personales. La Ley 21.459 tipifica delitos informáticos, entre ellos el acceso y la interceptación ilícitos bajo las condiciones que establece el texto. Los registros de un incidente pueden contener datos personales. Define quién está autorizado a acceder a ellos, qué evidencia es necesaria y cómo restringir su divulgación."
+          ],
+          "question": "¿Cómo prepararías un diagnóstico de red que puede involucrar datos personales?",
+          "answer": "Delimita el alcance autorizado, recoge solo la evidencia necesaria, restringe el acceso y consulta los procedimientos aplicables para incidentes y tratamiento de datos.",
+          "sources": [
+            {
+              "label": "Ley 21.663 · Marco de ciberseguridad",
+              "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434"
+            },
+            {
+              "label": "Ley 21.719 · Protección de datos personales",
+              "url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272"
+            },
+            {
+              "label": "Ley 21.459 · Delitos informáticos",
+              "url": "https://www.bcn.cl/leychile/navegar?idNorma=1177743"
+            }
+          ]
+        }
+      ],
       "code": "M08 · C4",
       "rawTitle": "Pruebas de regresión e informe técnico",
       "plannedMinutes": 28,

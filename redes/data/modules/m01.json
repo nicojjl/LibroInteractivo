@@ -6,6 +6,17 @@
   "lessons": [
     {
       "id": "redes-m01-l1",
+      "studyNotes": [
+        {
+          "title": "Qué une cada dispositivo",
+          "paragraphs": [
+            "Una PAN rodea a una persona, una LAN une equipos en un sitio y una WAN comunica redes separadas. Dentro de una LAN, el switch reenvía tramas por MAC. El router toma decisiones por IP al pasar de una red a otra. Un punto de acceso une estaciones Wi-Fi al segmento local.",
+            "Distingue el medio local del acceso del proveedor. Una oficina puede usar Ethernet y Wi-Fi dentro del edificio y fibra, cable, DSL, celular o satélite para llegar a Internet. Un panel de parcheo organiza conexiones físicas y un equipo PoE puede enviar alimentación por Ethernet a un dispositivo compatible."
+          ],
+          "question": "Tu PC se conecta por Wi-Fi y la oficina por fibra. ¿Dónde está cada medio?",
+          "answer": "Wi-Fi es el enlace local hacia el punto de acceso. La fibra pertenece al acceso del edificio hacia su proveedor."
+        }
+      ],
       "code": "M01 · C1",
       "rawTitle": "Dispositivos y puertos",
       "plannedMinutes": 25,
@@ -52,6 +63,22 @@
     },
     {
       "id": "redes-m01-l2",
+      "studyNotes": [
+        {
+          "title": "Elige el medio y verifica el enlace",
+          "paragraphs": [
+            "El cobre de par trenzado transporta señales eléctricas. El blindaje puede ayudar en entornos con interferencia si la instalación es adecuada. La fibra transporta luz. La monomodo suele elegirse para mayores distancias y la multimodo para enlaces más cortos según los transceptores.",
+            "T568A y T568B ordenan los pares en el conector. Si ambos extremos siguen el mismo esquema, el cable es directo. Un probador de continuidad indica pares abiertos o cruzados, pero no sustituye una certificación de categoría."
+          ],
+          "question": "¿Por qué se prueba el cable antes de cambiar una dirección IP?",
+          "answer": "Si el enlace físico falla, cambiar la configuración IP no puede recuperar la señal.",
+          "figure": {
+            "file": "medio-fibra-optica.png",
+            "alt": "Corte transversal de un cable de fibra óptica. El núcleo central está rodeado por la cubierta óptica, el búfer, el refuerzo y una protección exterior.",
+            "credit": "Fuente de la figura: Cisco IT Essentials v7, capítulo 5, diapositiva 64."
+          }
+        }
+      ],
       "code": "M01 · C2",
       "rawTitle": "Cableado y estado del enlace",
       "plannedMinutes": 25,

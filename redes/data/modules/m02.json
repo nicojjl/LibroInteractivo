@@ -6,6 +6,21 @@
   "lessons": [
     {
       "id": "redes-m02-l1",
+      "studyNotes": [
+        {
+          "title": "OSI y TCP/IP siguiendo un mensaje",
+          "paragraphs": [
+            "El modelo OSI distingue física, enlace, red, transporte, sesión, presentación y aplicación. En el modelo TCP/IP de cuatro capas, acceso a red reúne funciones físicas y de enlace. Internet corresponde aproximadamente a red. Aplicación reúne funciones de sesión, presentación y aplicación.",
+            "Al enviar una solicitud, la aplicación prepara datos. TCP añade información de transporte en una conexión que lo utilice. IP añade direcciones lógicas y Ethernet añade direcciones MAC para el salto local. Cada router vuelve a encapsular para el siguiente enlace. Un puerto TCP identifica un servicio o extremo de transporte. El puerto Ethernet identifica una interfaz física."
+          ],
+          "question": "¿Qué encabezado cambia en cada enlace al cruzar un router?",
+          "answer": "El encabezado de enlace cambia para el siguiente salto. Las IP de origen y destino normalmente se conservan cuando no hay traducción de direcciones.",
+          "figure": {
+            "file": "capas-encapsulacion.svg",
+            "alt": "Aplicación, transporte TCP, Internet IP y enlace Ethernet añaden sus datos por capas."
+          }
+        }
+      ],
       "code": "M02 · C1",
       "rawTitle": "Tramas Ethernet y direcciones MAC",
       "plannedMinutes": 25,

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 238" role="img" aria-labelledby="titulo"><title id="titulo">192.168.10.70/26</title><rect width="360" height="238" rx="8" fill="#f7f1e7"/><g font-family="system-ui,sans-serif" font-size="14"><text x="16" y="25" font-weight="700" fill="#432c22">192.168.10.70/26</text>
+<rect x="16" y="37" width="328" height="34" rx="5" fill="#fffdfa" stroke="#cfc1af"/><text x="30" y="58" fill="#29231e">0–63 · Primer bloque</text>
+<rect x="16" y="81" width="328" height="34" rx="5" fill="#e2efe8" stroke="#cfc1af"/><text x="30" y="102" fill="#29231e">64–127 · Aquí está 70</text>
+<rect x="16" y="125" width="328" height="34" rx="5" fill="#fffdfa" stroke="#cfc1af"/><text x="30" y="146" fill="#29231e">128–191 · Tercer bloque</text>
+<rect x="16" y="169" width="328" height="34" rx="5" fill="#fffdfa" stroke="#cfc1af"/><text x="30" y="190" fill="#29231e">192–255 · Cuarto bloque</text></g></svg>

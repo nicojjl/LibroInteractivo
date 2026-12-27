@@ -6,6 +6,21 @@
   "lessons": [
     {
       "id": "redes-m03-l1",
+      "studyNotes": [
+        {
+          "title": "De la notación binaria al prefijo",
+          "paragraphs": [
+            "Una dirección IPv4 ocupa 32 bits. En 192.168.10.70/26 los primeros 26 bits identifican el prefijo. Una máscara /26 es 255.255.255.192. Los bloques comienzan en 0, 64, 128 y 192 para ese último octeto.",
+            "70 cae en 64–127. La dirección de red es 192.168.10.64, el broadcast es 192.168.10.127 y el rango ordinario de hosts es .65 a .126. Para redes convencionales como esta se reservan ambos extremos. Las clases A, B y C son antecedentes históricos. Determina el bloque efectivo con el prefijo CIDR."
+          ],
+          "question": "¿Está 192.168.10.129 en la misma subred que 192.168.10.70/26?",
+          "answer": "No. .129 pertenece al bloque .128–.191. Sin un router, esos equipos no tienen comunicación IPv4 directa entre subredes.",
+          "figure": {
+            "file": "bloques-ipv4.svg",
+            "alt": "El último octeto se divide en cuatro bloques de 64. La dirección 70 cae en el segundo."
+          }
+        }
+      ],
       "code": "M03 · C1",
       "rawTitle": "Notación de prefijo y bits de red",
       "plannedMinutes": 26,

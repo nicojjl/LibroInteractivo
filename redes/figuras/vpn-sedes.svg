@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 194" role="img" aria-labelledby="titulo"><title id="titulo">VPN sitio a sitio</title><rect width="360" height="194" rx="8" fill="#f7f1e7"/><g font-family="system-ui,sans-serif" font-size="14"><text x="16" y="25" font-weight="700" fill="#432c22">VPN sitio a sitio</text>
+<rect x="16" y="37" width="328" height="34" rx="5" fill="#fffdfa" stroke="#cfc1af"/><text x="30" y="58" fill="#29231e">LAN Norte → Equipo de borde</text>
+<rect x="16" y="81" width="328" height="34" rx="5" fill="#fffdfa" stroke="#cfc1af"/><text x="30" y="102" fill="#29231e">Túnel sobre red de transporte</text>
+<rect x="16" y="125" width="328" height="34" rx="5" fill="#fffdfa" stroke="#cfc1af"/><text x="30" y="146" fill="#29231e">Equipo de borde → LAN Sur</text></g></svg>

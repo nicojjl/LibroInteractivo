@@ -98,6 +98,17 @@
     },
     {
       "id": "redes-m06-l3",
+      "studyNotes": [
+        {
+          "title": "Identifica qué servicio y transporte intervienen",
+          "paragraphs": [
+            "TCP ofrece un flujo ordenado y retransmite datos ante pérdidas. UDP envía datagramas sin ofrecer por sí mismo esas garantías. Un número de puerto identifica un extremo de transporte. DNS suele emplear UDP o TCP en el puerto 53. Los puertos no indican por sí solos que un servicio sea accesible.",
+            "En una red gestionada, DHCP entrega parámetros, DNS resuelve nombres, un servidor web atiende solicitudes y syslog centraliza mensajes. AAA separa identidad, permisos y registro de actividad. Si el equipo recibe IP y llega al servidor por dirección, pero una consulta DNS falla, revisa el servidor configurado y el resultado de la consulta."
+          ],
+          "question": "¿Un ping exitoso a la IP del servidor confirma que funciona DNS?",
+          "answer": "No. Comprueba alcance ICMP. Para DNS necesitas consultar el nombre y verificar la respuesta."
+        }
+      ],
       "code": "M06 · C3",
       "rawTitle": "DNS básico y resolución de nombres",
       "plannedMinutes": 28,

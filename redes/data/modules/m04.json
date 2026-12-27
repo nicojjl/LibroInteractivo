@@ -98,6 +98,21 @@
     },
     {
       "id": "redes-m04-l3",
+      "studyNotes": [
+        {
+          "title": "Rutas conectadas, estáticas y dinámicas",
+          "paragraphs": [
+            "Una ruta conectada describe la subred de una interfaz operativa. Una ruta estática se configura deliberadamente con un destino y un siguiente salto o salida. Un protocolo dinámico permite aprender rutas de otros routers. RIP usa número de saltos y OSPF calcula caminos a partir del estado de enlaces y su costo.",
+            "En la tabla ya instalada, se elige el prefijo más específico que coincide con el destino. Para 10.20.3.9, una ruta 10.20.3.0/24 gana frente a 10.20.0.0/16. La ruta por defecto /0 se usa si no hay una coincidencia más específica. Un resultado de ida también exige verificar el retorno."
+          ],
+          "question": "¿Qué ruta se usa para 10.20.4.9 si existen /24 para 10.20.3.0 y /16 para 10.20.0.0?",
+          "answer": "El /16. La ruta /24 no coincide con ese destino.",
+          "figure": {
+            "file": "seleccion-ruta.svg",
+            "alt": "Un router elige el prefijo más largo que coincide con la IP de destino."
+          }
+        }
+      ],
       "code": "M04 · C3",
       "rawTitle": "Rutas conectadas y rutas estáticas",
       "plannedMinutes": 30,

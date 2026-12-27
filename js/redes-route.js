@@ -329,6 +329,23 @@
             <p>${lesson.situation}</p>
           </section>
 
+          ${(lesson.studyNotes || []).map((note) => html`
+            <section class="redes-block">
+              <h2>${note.title}</h2>
+              ${note.paragraphs.map((paragraph) => html`<p>${paragraph}</p>`)}
+              ${note.figure ? html`
+                <figure class="redes-svg-wrap rfig-wrap">
+                  <img class="rfig-fallback" src="redes/figuras/${note.figure.file}" alt="${note.figure.alt}" loading="lazy" />
+                  ${note.figure.credit ? html`<figcaption>${note.figure.credit}</figcaption>` : ""}
+                </figure>` : ""}
+              ${note.sources ? html`<ul>${note.sources.map((source) => html`<li><a href="${source.url}">${source.label}</a></li>`)}</ul>` : ""}
+              <details class="redes-details">
+                <summary>${note.question}</summary>
+                <p>${note.answer}</p>
+              </details>
+            </section>
+          `)}
+
           <section class="redes-block">
             <h2>2 · Esquema previo para predecir</h2>
             ${buildLessonSvg(lesson)}
