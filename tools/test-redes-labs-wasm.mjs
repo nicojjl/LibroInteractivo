@@ -298,7 +298,43 @@ try {
     await ctx.close();
   }
 
-  console.log("✅ test-redes-labs-wasm OK (M01–M04)");
+  // ── M05 · Separa dos departamentos (Acceso/Troncal/Pruebas, aislamiento) ───
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 } });
+    await poisonJsEngines(ctx);
+    const page = await ctx.newPage();
+    await openLab(page, base, "redes-m05-lab");
+
+    const initCheck = await checkProgress(page);
+    assert.match(initCheck.text, /ACCESO/i);
+    assert.match(initCheck.text, /TRONCAL/i);
+    assert.match(initCheck.text, /PRUEBAS/i);
+    assert.match(initCheck.text, /lnk-trunk/);
+
+    // Mover puerto de acceso PC-V10-B a VLAN 10 -> VLAN 10 OK, VLAN 20 sigue fallando por troncal
+    await page.locator(".rlab-node", { hasText: "PC-V10-B" }).click({ force: true });
+    await page.locator('.pt-inspector select[aria-label*="VLAN de acceso"]').selectOption("10");
+    await runPing(page, "PC-V10-A", "PC-V10-B");
+    await runPing(page, "PC-V20-A", "PC-V20-B");
+    const mid = await checkProgress(page);
+    assert.match(mid.text, /Falta.*VLAN 20.*lnk-trunk/i);
+
+    // Permitir 10,20 en troncal + comprobar aislamiento -> 100/100
+    await page.locator(".rlab-node", { hasText: "SW-1" }).click({ force: true });
+    const trkInp = page.locator('.pt-inspector input[aria-label*="VLAN permitidas"]');
+    await trkInp.fill("10,20");
+    await page.locator(".pt-inspector button", { hasText: "OK" }).click();
+    await runPing(page, "PC-V10-A", "PC-V10-B");
+    await runPing(page, "PC-V20-A", "PC-V20-B");
+    await runPing(page, "PC-V10-A", "PC-V20-B");
+    const rubric = await submitAndRead(page, { "m05-ev1": "a", "m05-ev2": "a" });
+    assert.match(rubric, /100\/100/);
+    assert.equal(await page.evaluate(() => window.__JS_FALLBACK_CALLS__.length), 0);
+    console.log("  ✅ M05 (grupos Acceso/Troncal/Pruebas, lnk-trunk, aislamiento 100/100) OK");
+    await ctx.close();
+  }
+
+  console.log("✅ test-redes-labs-wasm OK (M01–M05)");
 } finally {
   await browser.close();
   server.close();
