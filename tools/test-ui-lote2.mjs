@@ -225,17 +225,17 @@ try {
   assert.equal(pageErrors.length, 0, `Errores JS en consola: ${pageErrors.join(" | ")}`);
   await ctx.close();
 
-  // 2) Móvil 390x844: SVG DNS con pista de scroll y cero desbordamiento global
+  // 2) Móvil 390x844: secuencia DNS vertical y cero desbordamiento global
   const mCtx = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const mPage = await mCtx.newPage();
   await mPage.goto(`${base}/#tel335-m02-l1`, { waitUntil: "domcontentloaded" });
-  await mPage.waitForSelector(".tel335-scroll-hint");
-  const hintVisible = await mPage.locator(".tel335-scroll-hint").isVisible();
-  assert.equal(hintVisible, true, "En móvil 390 px debe verse la pista de desplazamiento del diagrama SVG");
+  await mPage.waitForSelector(".tel335-vertical-seq");
+  const vseqVisible = await mPage.locator(".tel335-vertical-seq").isVisible();
+  assert.equal(vseqVisible, true, "En móvil 390 px debe mostrarse la secuencia vertical DNS");
   const mobileOv = await mPage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
   assert.equal(mobileOv, false, "No debe haber desbordamiento horizontal de página en 390 px");
   await mCtx.close();
-  console.log("  ✅ Móvil 390 px: pista de diagrama visible y sin overflow de página OK");
+  console.log("  ✅ Móvil 390 px: secuencia vertical DNS visible y sin overflow de página OK");
 
   console.log("✅ test:ui-lote2 OK");
 } finally {

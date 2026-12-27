@@ -43,9 +43,14 @@ const parts = PARTIALS.map((rel) => {
     console.error(`❌ Llaves desbalanceadas en ${rel}: {=${opens}, }=${closes}`);
     process.exit(1);
   }
-  return txt;
+  return txt
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/^[ \t]+/gm, "")
+    .replace(/[ \t]+$/gm, "")
+    .replace(/\n{2,}/g, "\n")
+    .trim();
 });
-const out = HEADER + parts.join("\n\n") + "\n";
+const out = HEADER + parts.join("\n") + "\n";
 const targetPath = path.join(ROOT, "styles.css");
 
 if (CHECK_ONLY) {

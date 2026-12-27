@@ -201,7 +201,7 @@ Alcance: `app.js` y todos los JavaScript bajo `js/`, incluidos `js/widgets/`. Se
 
 
 
-| `js/judge.js:389` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:61f560921ed9670c8f4b --> |
+| `js/judge.js:396` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:6bc0e7950ebd7ca817be --> |
 | `js/judge.js:898` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:3b0338367b8d2d53a4ea --> |
 
 
