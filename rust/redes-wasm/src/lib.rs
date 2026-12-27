@@ -277,6 +277,7 @@ fn default_ports_for_kind(kind: &str) -> Vec<PortDef> {
         "router" => vec![
             PortDef { id: "Gi0/0/0".into(), name: "GigabitEthernet0/0/0".into(), media: "ethernet".into() },
             PortDef { id: "Gi0/0/1".into(), name: "GigabitEthernet0/0/1".into(), media: "ethernet".into() },
+            PortDef { id: "Gi0/0/2".into(), name: "GigabitEthernet0/0/2".into(), media: "ethernet".into() },
             PortDef { id: "Con0".into(), name: "Console".into(), media: "console".into() },
         ],
         "cloud" => vec![

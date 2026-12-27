@@ -66,12 +66,19 @@
     const simRaw = raw.simulation || {};
     const events = Array.isArray(simRaw.events) ? simRaw.events : [];
     const cursor = prevCursor !== null ? prevCursor : events.length - 1;
+    const consoleHistory = {};
+    if (extraConsole) {
+      for (const [k, arr] of Object.entries(extraConsole)) {
+        consoleHistory[k] = (arr || []).map((x) => (typeof x === "string" ? { kind: x.startsWith("> ") ? "cmd" : "out", text: x } : x));
+      }
+    }
     return {
       schemaVersion: raw.schemaVersion || 1,
       engine: "rust-wasm",
       rev: raw.rev || 0,
       nodes,
       links,
+      consoleHistory,
       simulation: {
         sourceId: simRaw.sourceId || "",
         targetId: simRaw.targetId || "",
@@ -307,20 +314,20 @@
           const target = (state.nodes || []).find((n) => n.ip === parts[1] || n.label.toLowerCase() === parts[1].toLowerCase() || n.id === parts[1]);
           if (!target) {
             log.push(`Destino no encontrado: ${parts[1]}`);
-            return { ok: false, state: { ...state } };
+            return { ok: false, state: decorateState({ ...state, links: state.links }, null, consoleLogs) };
           }
           const res = adapter.tracePing(state, nodeId, target.id);
           const doneState = adapter.runAll(res.state);
           log.push(res.summary || "Simulación completada.");
-          return { ok: res.ok, state: doneState };
+          return { ok: res.ok, state: { ...doneState, consoleHistory: { ...doneState.consoleHistory, [nodeId]: log.map((t) => ({ kind: t.startsWith("> ") ? "cmd" : "out", text: t })) } } };
         }
         if (cmd.toLowerCase() === "ipconfig") {
           const n = findNode(state, nodeId);
           log.push(n ? `${n.label}: IPv4 ${n.ip || "sin asignar"}/${n.prefix ?? 24} MAC ${n.mac}` : "Sin equipo seleccionado.");
-          return { ok: true, state: { ...state } };
+          return { ok: true, state: { ...state, consoleHistory: { ...state.consoleHistory, [nodeId]: log.map((t) => ({ kind: t.startsWith("> ") ? "cmd" : "out", text: t })) } } };
         }
         log.push("Subconjunto Rust/WASM: ping <ip|nombre>, ipconfig.");
-        return { ok: false, state: { ...state } };
+        return { ok: false, state: { ...state, consoleHistory: { ...state.consoleHistory, [nodeId]: log.map((t) => ({ kind: t.startsWith("> ") ? "cmd" : "out", text: t })) } } };
       },
 
       // Compatibilidad defensiva para helpers de inspección de solo lectura

@@ -303,7 +303,7 @@ async function runBrowser() {
     await page.click('button:has-text("+ Router")');
     const freeIds = await page.locator(".rlab-node").evaluateAll((els) => els.map((e) => e.dataset.nodeId));
     const freePc = freeIds.find((id) => id.startsWith("pc-"));
-    const freeRt = freeIds.find((id) => id.startsWith("router-"));
+    const freeRt = freeIds.find((id) => id.startsWith("router-") || id.startsWith("r-"));
     await page.click('button[data-cable-tool="ethernet"]');
     await page.click(`.rlab-node[data-node-id="${freePc}"]`);
     await page.waitForSelector(".pt-port-menu");
