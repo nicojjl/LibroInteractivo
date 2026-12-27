@@ -65,9 +65,7 @@
     breadcrumb.append(back, make("span", "/"), make("span", "Resultados"));
     const titleRow = make("header");
     titleRow.className = "certamen-result-heading";
-    const badge = make("span", "Completado");
-    badge.className = "certamen-result-badge";
-    titleRow.append(heading, badge);
+    titleRow.append(heading);
     const { isPassing, scoreLabel, PASS_BOUNDARY } = root.PyBook.certamenAccess;
     const passed = isPassing(attempt.total);
     const summaryBox = make("section");
@@ -77,7 +75,7 @@
     progress.max = 100;
     progress.value = attempt.total;
     progress.setAttribute("aria-label", "Puntos obtenidos");
-    const summaryText = make("strong", `${scoreLabel(attempt.total)} · ${format(attempt.total)}/100`);
+    const summaryText = make("strong", scoreLabel(attempt.total));
     const feedback = passed ? "Cumpliste el criterio de aprobación del módulo."
       : attempt.total >= 50 ? "Estuviste cerca. Revisa tus soluciones y vuelve a rendir si te quedan intentos."
         : "Revisa las soluciones de referencia y practica antes de tu próximo intento.";
@@ -85,11 +83,10 @@
     scoreRow.className = "certamen-score-row";
     const tally = make("div");
     tally.className = "certamen-score-tally";
-    tally.append(points, make("span", "Puntos obtenidos"));
+    tally.append(points, make("span", "Puntaje total"));
     const meter = make("div");
     meter.className = "certamen-score-meter";
-    meter.append(make("strong", `${format(attempt.total)}/100`), progress,
-      make("small", `Nota de aprobación: más de ${PASS_BOUNDARY}/100`));
+    meter.append(progress, make("small", `Aprobación: más de ${PASS_BOUNDARY}/100`));
     scoreRow.append(tally, meter);
     const outcome = make("div");
     outcome.className = "certamen-result-notice";
@@ -117,8 +114,8 @@
       solution.append(solutionLabel, body);
       const problemHeader = make("header");
       problemHeader.className = "certamen-result-problem";
-      problemHeader.append(make("h2", problem.titulo), make("strong", `${format(attempt.puntajes[i])} / 50 pts`));
-      card.append(problemHeader, make("p", `Problema ${i + 1} · 50 puntos máx.`), solution);
+      problemHeader.append(make("h2", `Problema ${i + 1} · ${problem.titulo}`), make("strong", `${format(attempt.puntajes[i])} / 50 pts`));
+      card.append(problemHeader, solution);
       result.append(card);
     }
     heading.focus();

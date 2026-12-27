@@ -98,7 +98,7 @@ test("Certamen: acceso con 0 lecciones, Rendir de todas formas, cancelación, re
     window.PyBook.ensurePyodide = async () => ({ ok: true });
     window.PyBook.runPythonCode = async (code, inputs) => ({ ok: Boolean(code), output: inputs[0] });
   });
-  await page.getByRole("button", { name: "Ejecutar", exact: true }).click();
+  await page.getByRole("button", { name: "Ejecutar pruebas", exact: true }).click();
   await expect(page.getByRole("log")).toHaveText(/^0\s+Tiempo: \d+ ms$/);
   await page.getByRole("button", { name: "Entregar", exact: true }).click();
   await dialog.getByRole("button", { name: "Entregar certamen" }).click();
@@ -107,7 +107,8 @@ test("Certamen: acceso con 0 lecciones, Rendir de todas formas, cancelación, re
   await expect(page.locator(".topbar #fov-toggle")).toBeVisible();
   await expect(page.locator(".topbar #theme-toggle")).toBeVisible();
   await expect(page.locator("#mark-complete-btn")).toBeHidden();
-  await expect(page.getByText("Puntaje perfecto · 100/100")).toBeVisible();
+  await expect(page.getByText("100 / 100", { exact: true })).toBeVisible();
+  await expect(page.getByText("Puntaje perfecto", { exact: true })).toBeVisible();
 
   // Módulo figura como completado (check) aunque queden lecciones pendientes, y el avance de lecciones sigue separado
   await expect(page.locator('[data-module-status="mod-1"] svg path')).toHaveCount(1);
@@ -252,8 +253,7 @@ test("Preparación del certamen: diseño de lección normal, cuestionario, Pytho
     await page.setViewportSize(c.vp);
     await page.goto(`/#preparacion-certamen-${c.id}`);
     await expect(page.locator("#chapter-article h1")).toContainText("Preparación");
-    await expect(page.locator("#chapter-article .lesson-meta")).toBeVisible();
-    await expect(page.locator("#chapter-article .callout.tldr-box")).toBeVisible();
+    await expect(page.locator("#chapter-article .prep-summary-card")).toBeVisible();
 
     const h2Texts = await page.locator("#chapter-article h2.prep-section-title").allTextContents();
     expect(h2Texts).toEqual([

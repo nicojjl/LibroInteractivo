@@ -97,23 +97,26 @@
     const live = make("span", undefined, "certamen-live");
     live.setAttribute("aria-live", "polite");
     const submit = button("Entregar");
-    const github = doc.querySelector('.topbar a[href="https://github.com/nicojjl/python-book-es"]')?.cloneNode(true);
+    const github = doc.querySelector('.topbar a[href^="https://github.com/nicojjl/"]')?.cloneNode(true);
     timeBox.append(timer);
     header.append(brand, status, timeBox, live, submit);
     if (github) header.append(github);
+    const titleBar = make("div", undefined, "certamen-title-bar");
     const title = make("h1", exam.titulo);
-    const breadcrumb = make("p", `Certámenes / ${exam.titulo}`, "certamen-breadcrumb");
     const choices = make("div", undefined, "certamen-choices");
     choices.setAttribute("role", "group");
     choices.setAttribute("aria-label", "Problemas");
+    titleBar.append(title, choices);
     const body = make("div", undefined, "certamen-problem");
     const label = make("label", "Python");
     const editor = make("textarea", undefined, "code-editor");
     editor.id = "certamen-editor";
     label.htmlFor = editor.id;
     editor.spellcheck = false;
-    const runButton = button("Ejecutar");
+    const runButton = button("Ejecutar pruebas");
     runButton.id = "certamen-editor-run";
+    runButton.setAttribute("aria-keyshortcuts", "Control+Enter Meta+Enter");
+    runButton.title = "Ejecutar con los valores de prueba (Ctrl+Enter)";
     const editorBar = make("div", undefined, "certamen-panel-title");
     editorBar.append(label, runButton);
     const editorPanel = make("section", undefined, "certamen-panel");
@@ -153,7 +156,7 @@
     const exampleCard = make("section", undefined, "certamen-example-card");
     reading.append(body, exampleCard);
     workspace.append(reading, execution);
-    frame.append(header, breadcrumb, title, choices, workspace, dialog);
+    frame.append(header, titleBar, workspace, dialog);
     container.replaceChildren(frame);
     // Move the existing controls so their listeners, labels and stored preferences are shared.
     const restoreControls = ["theme-toggle", "fov-toggle"].flatMap(id => {
@@ -222,7 +225,6 @@
         : "Entrada de prueba";
       const markup = new view.DOMParser().parseFromString(problem.enunciado_html_seguro, "text/html");
       body.replaceChildren(make("h2", problem.titulo),
-        make("span", `Problema ${index + 1} · ${exam.titulo.split(" · ").at(-1)}`, "certamen-problem-tag"),
         ...markup.body.childNodes);
       const examples = Array.from(body.children).slice(-4);
       exampleCard.replaceChildren();

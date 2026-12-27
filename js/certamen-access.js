@@ -56,51 +56,58 @@
     }
 
     const duration = options.durationMinutes || 90;
-    const meta = node(doc, "section");
-    meta.className = "lesson-meta certamen-access-meta";
-    meta.setAttribute("aria-label", "Información del certamen");
+    const hero = node(doc, "section");
+    hero.className = "prep-card certamen-access-hero";
+    hero.setAttribute("aria-label", "Información y acceso al certamen");
+
+    const heroInfo = node(doc, "div");
+    heroInfo.className = "certamen-access-hero-info";
     const metaRow = node(doc, "div");
     metaRow.className = "lesson-meta-row";
     metaRow.append(
-      Object.assign(node(doc, "span", `⏱ ${duration} minutos`), { className: "lesson-meta-pill" }),
-      Object.assign(node(doc, "span", "🎯 Aprobación: más de 55/100"), { className: "lesson-meta-pill" }),
-      Object.assign(node(doc, "span", `🔓 Intentos usados: ${options.attempts.length}/3`), { className: "lesson-meta-pill" })
+      Object.assign(node(doc, "span", `⏱ ${duration} min`), { className: "lesson-meta-pill" }),
+      Object.assign(node(doc, "span", "🎯 Aprobación: > 55/100"), { className: "lesson-meta-pill" }),
+      Object.assign(node(doc, "span", `Intentos: ${options.attempts.length}/${MAX_ATTEMPTS}`), { className: "lesson-meta-pill" })
     );
-    if (options.prepHref) {
-      const prepPill = node(doc, "span");
-      prepPill.className = "lesson-meta-pill";
-      prepPill.append("📝 ", makeLink(doc, options.prepHref, "Ir a la preparación del certamen →"));
-      metaRow.append(prepPill);
-    }
-    meta.append(metaRow);
-    frag.append(meta);
+    heroInfo.append(metaRow);
 
-    // Sección 1: ¿Estás listo? (solo lecciones del módulo)
-    const readySection = node(doc, "section");
-    readySection.className = "prep-section certamen-access-section";
-    const readyH2 = node(doc, "h2", "¿Estás listo?");
-    readyH2.className = "prep-section-title";
-    readySection.append(readyH2);
-
-    const statusBox = node(doc, "div");
-    statusBox.className = `callout certamen-ready-status ${state.missing.length === 0 ? "is-ready" : "is-pending"}`;
-    const statusTitle = node(
-      doc,
-      "div",
-      state.missing.length === 0
-        ? "✓ Listo para rendir"
-        : `○ Faltan ${state.missing.length} ${state.missing.length === 1 ? "lección" : "lecciones"} por completar`
-    );
-    statusTitle.className = "callout-title";
-    const statusCopy = node(
+    const statusLine = node(
       doc,
       "p",
-      state.missing.length === 0
-        ? `Completaste ${state.doneCount} de ${state.totalCount} lecciones del módulo.`
-        : `Llevas ${state.doneCount} de ${state.totalCount} lecciones completadas. Puedes repasar las pendientes o rendir el certamen de todas formas.`
+      state.active
+        ? "Tienes un intento en curso. Puedes retomarlo exactamente donde lo dejaste."
+        : state.available === 0
+          ? "Ya usaste las tres oportunidades disponibles."
+          : state.missing.length === 0
+            ? `Completaste ${state.doneCount} de ${state.totalCount} lecciones del módulo. Listo para rendir.`
+            : `Llevas ${state.doneCount} de ${state.totalCount} lecciones completadas. Puedes repasar las pendientes o rendir el certamen de todas formas.`
     );
-    statusBox.append(statusTitle, statusCopy);
-    readySection.append(statusBox);
+    statusLine.className = `certamen-hero-status ${state.missing.length === 0 ? "is-ready" : "is-pending"}`;
+    heroInfo.append(statusLine);
+
+    if (options.prepHref) {
+      const prepNote = node(doc, "p");
+      prepNote.className = "certamen-hero-prep";
+      prepNote.append(makeLink(doc, options.prepHref, "Repasar en la preparación del certamen →"));
+      heroInfo.append(prepNote);
+    }
+
+    const actionsRow = node(doc, "div");
+    actionsRow.className = "certamen-access-actions";
+    const start = node(doc, "button", state.active ? "Retomar certamen" : "Rendir certamen");
+    start.type = "button";
+    start.className = "code-btn run-btn certamen-start-btn";
+    start.disabled = !state.active && !state.canStart;
+    actionsRow.append(start);
+    hero.append(heroInfo, actionsRow);
+    frag.append(hero);
+
+    // Estado por lección (compacto en dos columnas en escritorio)
+    const readySection = node(doc, "section");
+    readySection.className = "prep-section certamen-access-section";
+    const readyH2 = node(doc, "h2", "Lecciones del módulo");
+    readyH2.className = "prep-section-title";
+    readySection.append(readyH2);
 
     const checkCard = node(doc, "div");
     checkCard.className = "prep-card certamen-checklist-card";
@@ -126,55 +133,33 @@
     readySection.append(checkCard);
     frag.append(readySection);
 
-    // Sección 2: Oportunidades, historial y acción principal
-    const attemptsSection = node(doc, "section");
-    attemptsSection.className = "prep-section certamen-access-section";
-    const attemptsH2 = node(doc, "h2", "Oportunidades e historial");
-    attemptsH2.className = "prep-section-title";
-    const attemptsCard = node(doc, "div");
-    attemptsCard.className = "prep-card certamen-attempts-card";
-    const message = node(doc, "p", `Tienes 3 oportunidades. Intentos usados: ${options.attempts.length}/3.`);
-    attemptsCard.append(message);
-
-    if (state.passed) {
-      const passNote = node(doc, "p", "✓ Certamen aprobado (más de 55/100). El módulo ya figura como completado.");
-      passNote.className = "certamen-state-note is-passed";
-      attemptsCard.append(passNote);
-    }
-
+    // Historial solo cuando aporta información nueva
     const delivered = options.attempts.filter(item => item.estado === "entregado");
-    if (delivered.length) {
-      const history = node(doc, "ul");
-      history.className = "certamen-history-list";
-      for (const attempt of delivered) {
-        const date = new Date(attempt.inicio).toLocaleDateString("es-CL");
-        const outcome = scoreLabel(attempt.total);
-        history.append(node(doc, "li", `${date} · ${attempt.total}/100 · ${outcome}`));
+    if (delivered.length || state.passed) {
+      const attemptsSection = node(doc, "section");
+      attemptsSection.className = "prep-section certamen-access-section";
+      const attemptsH2 = node(doc, "h2", "Historial de intentos");
+      attemptsH2.className = "prep-section-title";
+      const attemptsCard = node(doc, "div");
+      attemptsCard.className = "prep-card certamen-attempts-card";
+      if (state.passed) {
+        const passNote = node(doc, "p", "✓ Certamen aprobado (más de 55/100). El módulo ya figura como completado.");
+        passNote.className = "certamen-state-note is-passed";
+        attemptsCard.append(passNote);
       }
-      attemptsCard.append(history);
+      if (delivered.length) {
+        const history = node(doc, "ul");
+        history.className = "certamen-history-list";
+        for (const attempt of delivered) {
+          const date = new Date(attempt.inicio).toLocaleDateString("es-CL");
+          const outcome = scoreLabel(attempt.total);
+          history.append(node(doc, "li", `${date} · ${attempt.total}/100 · ${outcome}`));
+        }
+        attemptsCard.append(history);
+      }
+      attemptsSection.append(attemptsCard);
+      frag.append(attemptsSection);
     }
-
-    const reasonText = state.active
-      ? "Tienes un intento en curso. Puedes retomarlo donde lo dejaste."
-      : state.available === 0
-        ? "Ya usaste las tres oportunidades."
-        : "";
-    if (reasonText) {
-      const reason = node(doc, "p", reasonText);
-      reason.className = "certamen-reason-note";
-      attemptsCard.append(reason);
-    }
-
-    const actionsRow = node(doc, "div");
-    actionsRow.className = "certamen-access-actions";
-    const start = node(doc, "button", state.active ? "Retomar certamen" : "Rendir certamen");
-    start.type = "button";
-    start.className = "code-btn run-btn certamen-start-btn";
-    start.disabled = !state.active && !state.canStart;
-    actionsRow.append(start);
-    attemptsCard.append(actionsRow);
-    attemptsSection.append(attemptsCard);
-    frag.append(attemptsSection);
 
     // Diálogo accesible con estilos del sitio
     const dialog = node(doc, "dialog");
@@ -298,46 +283,36 @@
     const h1 = node(doc, "h1", `Preparación · ${exam.titulo}`);
     frag.append(h1);
 
-    const callout = node(doc, "section");
-    callout.className = "callout tldr-box";
-    callout.setAttribute("aria-label", "Propósito de la preparación");
-    const cTitle = node(doc, "div", "⚡ Modo práctica libre");
-    cTitle.className = "callout-title";
-    callout.append(
-      cTitle,
-      node(doc, "p", "Esta guía es para repasar y probar código antes de rendir. Sus actividades no consumen intentos ni condicionan el acceso al certamen.")
-    );
-    frag.append(callout);
-
     const meta = node(doc, "section");
-    meta.className = "lesson-meta";
-    meta.setAttribute("aria-label", "Metadatos de la preparación");
+    meta.className = "prep-card prep-summary-card";
+    meta.setAttribute("aria-label", "Propósito y recorrido de la preparación");
+    const intro = node(doc, "p", "Práctica libre para repasar y probar código antes de rendir. No consume intentos ni bloquea el acceso al certamen.");
+    intro.className = "prep-summary-lead";
     const metaRow = node(doc, "div");
     metaRow.className = "lesson-meta-row";
     metaRow.append(
-      Object.assign(node(doc, "span", "📝 5 actividades de práctica"), { className: "lesson-meta-pill" }),
-      Object.assign(node(doc, "span", "🔓 Sin límite de intentos"), { className: "lesson-meta-pill" })
+      Object.assign(node(doc, "span", `${(exam.preparacion || []).length} actividades`), { className: "lesson-meta-pill" }),
+      Object.assign(node(doc, "span", "Sin límite de intentos"), { className: "lesson-meta-pill" })
     );
     if (lastChapter) {
       const prevPill = node(doc, "span");
       prevPill.className = "lesson-meta-pill";
-      prevPill.append("📌 Módulo: ", makeLink(doc, `#${lastChapter.id}`, lastChapter.title));
+      prevPill.append("Módulo: ", makeLink(doc, `#${lastChapter.id}`, lastChapter.title));
       metaRow.append(prevPill);
     }
-    const nextPill = node(doc, "span");
-    nextPill.className = "lesson-meta-pill";
-    nextPill.append("🎯 Evaluación: ", makeLink(doc, `#certamen-${id}`, `${navTitle || "Certamen del módulo"} →`));
-    metaRow.append(nextPill);
+    const nextCta = makeLink(doc, `#certamen-${id}`, `Ir al ${navTitle || "certamen del módulo"} →`, "code-btn run-btn prep-go-exam");
+    const metaTop = node(doc, "div");
+    metaTop.className = "prep-summary-top";
+    const metaText = node(doc, "div");
+    metaText.append(intro, metaRow);
+    metaTop.append(metaText, nextCta);
 
-    const metaObj = node(doc, "div");
-    metaObj.className = "lesson-meta-objectives";
-    metaObj.append(node(doc, "strong", "Recorrido sugerido:"));
-    const objList = node(doc, "ul");
-    for (const [idx, item] of (exam.preparacion || []).entries()) {
-      objList.append(node(doc, "li", `${idx + 1}. ${item.titulo}`));
+    const objList = node(doc, "ol");
+    objList.className = "prep-summary-steps";
+    for (const item of exam.preparacion || []) {
+      objList.append(node(doc, "li", item.titulo));
     }
-    metaObj.append(objList);
-    meta.append(metaRow, metaObj);
+    meta.append(metaTop, objList);
     frag.append(meta);
 
     for (const [idx, item] of (exam.preparacion || []).entries()) {
