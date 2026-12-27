@@ -9,6 +9,17 @@
   const LABS_KEY = "pybook_redes_labs_v1";
   const WELCOME_ID = "redes-bienvenida";
   const FREE_LAB_ID = "redes-laboratorio";
+  const GUIAS_INDEX_ID = "redes-guias";
+  let guiasCache = null;
+
+  async function ensureGuias() {
+    if (guiasCache) return guiasCache;
+    const res = await fetch("redes/data/guias.json");
+    if (!res.ok) throw new Error(`HTTP ${res.status} al cargar redes/data/guias.json`);
+    const data = await res.json();
+    guiasCache = Array.isArray(data.guias) ? data.guias : [];
+    return guiasCache;
+  }
 
   const moduleCache = new Map();
   let labsCache = null;
@@ -168,6 +179,7 @@
     const parts = [
       html`<li><div class="nav-row ${cur === WELCOME_ID ? "active" : ""}" data-chapter-row="${WELCOME_ID}"><span class="nav-caret-spacer" aria-hidden="true"></span><a href="#${WELCOME_ID}" class="nav-label" data-id="${WELCOME_ID}"${raw(cur === WELCOME_ID ? ' aria-current="page"' : "")}>Programa</a></div></li>`,
       html`<li><div class="nav-row ${cur === FREE_LAB_ID ? "active" : ""}" data-chapter-row="${FREE_LAB_ID}"><span class="nav-caret-spacer" aria-hidden="true"></span><a href="#${FREE_LAB_ID}" class="nav-label" data-id="${FREE_LAB_ID}"${raw(cur === FREE_LAB_ID ? ' aria-current="page"' : "")}>Laboratorio libre</a></div></li>`,
+      html`<li><div class="nav-row ${cur === GUIAS_INDEX_ID || /^redes-guia-\d+$/.test(cur || "") ? "active" : ""}" data-chapter-row="${GUIAS_INDEX_ID}"><span class="nav-caret-spacer" aria-hidden="true"></span><a href="#${GUIAS_INDEX_ID}" class="nav-label" data-id="${GUIAS_INDEX_ID}"${raw(cur === GUIAS_INDEX_ID ? ' aria-current="page"' : "")}>Guías prácticas (19–37)</a></div></li>`,
     ];
 
     for (const mod of catalog.modules || []) {
@@ -225,6 +237,7 @@
             </div>
             <p style="margin-top:0.8rem">
               <a class="code-btn opt-primary-btn" href="#redes-m01-l1">Comenzar M01 · C1</a>
+              <a class="code-btn" href="#${GUIAS_INDEX_ID}">Guías prácticas (19–37)</a>
               <a class="code-btn" href="#${FREE_LAB_ID}">Abrir laboratorio libre</a>
               <a class="code-btn" href="#tel335-simulador-red">Ver boceto LAN inicial</a>
             </p>
@@ -237,7 +250,7 @@
     return "Redes de computadoras";
   }
 
-  const PILOT_FIGURES = new Set(["primera-lan", "arp-y-ping", "vlan-y-troncal"]);
+  const PILOT_FIGURES = new Set(["primera-lan", "arp-y-ping", "vlan-y-troncal", "rutas-retorno", "dhcp-dora", "vpn-comparacion"]);
 
   function hydratePilotFigures(root) {
     if (!root) return;
@@ -455,11 +468,139 @@
     return `Redes · ${lesson.code} · ${lesson.rawTitle}`;
   }
 
+  function renderGuiasIndex(guias) {
+    const { els, html } = PyBook._ctx;
+    const groups = [];
+    for (const g of guias) {
+      let bucket = groups.find((x) => x.name === g.group);
+      if (!bucket) { bucket = { name: g.group, items: [] }; groups.push(bucket); }
+      bucket.items.push(g);
+    }
+    PyBook.setSafeHtml(
+      els.article,
+      html`
+        <div class="redes-shell">
+          <header class="redes-hero">
+            <p class="redes-eyebrow">Redes de computadoras · Recursos independientes (sin motor ni WASM)</p>
+            <h1>Guías prácticas de estudio (19–37)</h1>
+            <p class="redes-lead">IPv4 y subredes, enrutamiento, VLAN y servicios, y seguridad de la conectividad con marco chileno vigente.</p>
+          </header>
+          <section class="redes-grid" aria-label="Bloques de guías">
+            ${groups.map((grp) => html`
+              <article class="redes-mod-card">
+                <h3>${grp.name}</h3>
+                <ul>
+                  ${grp.items.map((g) => html`<li><a href="#${g.id}">${g.num}. ${g.title}</a></li>`)}
+                </ul>
+              </article>
+            `)}
+          </section>
+        </div>
+      `
+    );
+    setPrevNext({ id: WELCOME_ID, title: "Redes · Programa" }, guias[0] ? { id: guias[0].id, title: `${guias[0].num}. ${guias[0].title}` } : null);
+    return "Redes · Guías prácticas (19–37)";
+  }
+
+  function renderGuiaDetail(guias, guia) {
+    const { els, html } = PyBook._ctx;
+    const idx = guias.indexOf(guia);
+    const prev = idx > 0 ? { id: guias[idx - 1].id, title: `${guias[idx - 1].num}. ${guias[idx - 1].title}` } : { id: GUIAS_INDEX_ID, title: "Guías prácticas (19–37)" };
+    const next = idx < guias.length - 1 ? { id: guias[idx + 1].id, title: `${guias[idx + 1].num}. ${guias[idx + 1].title}` } : null;
+    const figHtml = guia.figure && PILOT_FIGURES.has(guia.figure)
+      ? html`
+          <section class="redes-block">
+            <figure class="redes-svg-wrap rfig-wrap" data-rfig-figure="${guia.figure}">
+              <div class="rfig-host" data-rfig-src="redes/figuras/${guia.figure}.svg">
+                <img src="redes/figuras/${guia.figure}.svg" alt="${guia.title}" class="rfig-fallback" loading="lazy" />
+              </div>
+              <figcaption class="rfig-caption"><strong>Pregunta que responde:</strong> ${guia.question}</figcaption>
+            </figure>
+          </section>
+        `
+      : html`<p class="redes-guia-q"><strong>Pregunta guía:</strong> ${guia.question}</p>`;
+    const sectionsHtml = (guia.sections || []).map((s) => html`
+      <section class="redes-block">
+        <h2>${s.heading}</h2>
+        ${s.text ? html`<p>${s.text}</p>` : ""}
+        ${s.code ? html`<pre class="redes-pre"><code>${s.code}</code></pre>` : ""}
+        ${s.table ? html`
+          <div class="redes-table-wrap">
+            <table class="redes-table">
+              <thead><tr>${s.table.headers.map((h) => html`<th scope="col">${h}</th>`)}</tr></thead>
+              <tbody>${s.table.rows.map((r) => html`<tr>${r.map((c) => html`<td>${c}</td>`)}</tr>`)}</tbody>
+            </table>
+          </div>
+        ` : ""}
+      </section>
+    `);
+    const ex = guia.exercise;
+    const exHtml = ex
+      ? html`
+          <section class="redes-block">
+            <h2>Comprueba lo aprendido</h2>
+            <fieldset class="redes-quiz" data-redes-guia-quiz="${guia.id}">
+              <legend>${ex.prompt}</legend>
+              ${ex.options.map((o) => html`<label class="quiz-option"><input type="radio" name="rgq-${guia.id}" value="${o.id}" /> <span>${o.text}</span></label>`)}
+              <p class="redes-fb" role="status" aria-live="polite"></p>
+            </fieldset>
+          </section>
+        `
+      : "";
+    PyBook.setSafeHtml(
+      els.article,
+      html`
+        <div class="redes-shell">
+          <header class="redes-hero">
+            <p class="redes-eyebrow"><a href="#${GUIAS_INDEX_ID}">Guías prácticas</a> · ${guia.group} · Guía ${guia.num}</p>
+            <h1>${guia.num}. ${guia.title}</h1>
+            <p class="redes-lead">${guia.summary}</p>
+          </header>
+          ${figHtml}
+          ${sectionsHtml}
+          ${exHtml}
+        </div>
+      `
+    );
+    if (ex) {
+      const box = els.article.querySelector(`[data-redes-guia-quiz="${guia.id}"]`);
+      const fb = box?.querySelector(".redes-fb");
+      box?.querySelectorAll('input[type="radio"]').forEach((inp) => {
+        inp.addEventListener("change", () => {
+          const opt = ex.options.find((o) => o.id === inp.value);
+          if (!opt || !fb) return;
+          fb.textContent = `${opt.ok ? "✓" : "✗"} ${opt.fb}`;
+          fb.className = `redes-fb ${opt.ok ? "is-ok" : "is-err"}`;
+        });
+      });
+    }
+    hydratePilotFigures(els.article);
+    setPrevNext(prev, next);
+    return `Redes · Guía ${guia.num} · ${guia.title}`;
+  }
+
   async function renderRedesRoute(chapterId, myToken) {
     const ctx = PyBook._ctx;
     if (!ctx) return false;
     clearActive();
     const { els, expandedNodes } = ctx;
+    if (chapterId === GUIAS_INDEX_ID || /^redes-guia-\d+$/.test(chapterId)) {
+      loadCss("css/redes.css");
+      const [catalog, guias] = await Promise.all([ensureRedesCatalog(), ensureGuias()]);
+      if (myToken !== undefined && myToken !== ctx.activeRenderToken) return false;
+      ctx.currentChapterId = chapterId;
+      document.body.dataset.course = "redes";
+      expandedNodes.add("course-redes");
+      let pageTitle;
+      if (chapterId === GUIAS_INDEX_ID) {
+        pageTitle = renderGuiasIndex(guias);
+      } else {
+        const guia = guias.find((g) => g.id === chapterId);
+        pageTitle = guia ? renderGuiaDetail(guias, guia) : renderGuiasIndex(guias);
+      }
+      void catalog;
+      return pageTitle;
+    }
     await ensureAssets();
     const catalog = await ensureRedesCatalog();
     if (myToken !== undefined && myToken !== ctx.activeRenderToken) return false;

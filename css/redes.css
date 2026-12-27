@@ -152,6 +152,8 @@
 .rfig-svg .v20 { stroke: var(--accent); stroke-width: 2.3; stroke-dasharray: 6 4; fill: none; }
 .rfig-svg .tr { stroke: var(--accent); stroke-width: 2.2; fill: none; }
 .rfig-svg .trd { stroke: var(--accent); stroke-width: 2.2; stroke-dasharray: 6 4; fill: none; }
+.rfig-svg .tun { stroke: var(--accent); stroke-width: 3; stroke-dasharray: 6 4; fill: none; }
+.rfig-svg .ll { stroke: var(--fg); stroke-opacity: 0.35; stroke-dasharray: 4 4; stroke-width: 1.5; fill: none; }
 .rfig-svg .ah { fill: var(--accent); }
 .rfig-svg .dot { fill: var(--fg); }
 .rfig-svg .tx { fill: var(--fg); font-family: system-ui, sans-serif; font-size: 11.5px; }
@@ -161,6 +163,38 @@
 .rfig-svg .bt { fill: var(--accent); font-family: system-ui, sans-serif; font-size: 11px; font-weight: 700; }
 .rfig-svg .ok { fill: var(--fg); font-family: system-ui, sans-serif; font-size: 11px; font-weight: 700; }
 .rfig-svg .blk { fill: var(--accent); font-family: system-ui, sans-serif; font-size: 11px; font-weight: 700; }
+
+.redes-table-wrap {
+  overflow-x: auto;
+  margin: 0.5rem 0;
+}
+
+.redes-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.redes-table th,
+.redes-table td {
+  border: 1px solid var(--border);
+  padding: 0.45rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.redes-table th {
+  background: var(--code-header-bg);
+  font-weight: 700;
+}
+
+.redes-guia-q {
+  margin: 0.6rem 0 0;
+  padding: 0.65rem 0.85rem;
+  border-inline-start: 3px solid var(--accent);
+  background: var(--code-card-bg);
+  border-radius: 6px;
+}
 
 .redes-details {
   margin-top: 0.5rem;

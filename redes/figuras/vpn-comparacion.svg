@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 264" width="600" height="264" role="img" aria-labelledby="vp-t vp-d">
+  <title id="vp-t">Comparación VPN de sitio a sitio y VPN de acceso remoto</title>
+  <desc id="vp-d">Arriba: VPN de sitio a sitio entre Router Sede A y Router Sede B atravesando Internet mediante un túnel cifrado con IPsec. Abajo: VPN de acceso remoto desde un computador portátil en una red pública hacia el concentrador VPN de la oficina.</desc>
+  <style>
+    .bg{fill:#fcf7f1}.box{fill:#f6ede2;stroke:#d6c7b4;stroke-width:1.2}
+    .st{stroke:#34261f;fill:#fcf7f1;stroke-width:2;stroke-linejoin:round}
+    .tun{stroke:#963f0e;stroke-width:3;stroke-dasharray:6 4;fill:none}
+    .cab{stroke:#34261f;stroke-width:2;fill:none}
+    .tx{fill:#34261f;font-family:system-ui,sans-serif;font-size:11.5px;font-weight:700}
+    .hd{fill:#963f0e;font-family:system-ui,sans-serif;font-size:12px;font-weight:700}
+    .mu{fill:#5f5146;font-family:ui-monospace,monospace;font-size:10px}
+    @media (prefers-color-scheme:dark){
+      .bg{fill:#1a1e24}.box{fill:#232830;stroke:#3d4654}.st{stroke:#cbd5e1;fill:#1a1e24}
+      .cab{stroke:#cbd5e1}.tun{stroke:#60a5fa}.hd{fill:#60a5fa}.tx{fill:#e2e8f0}.mu{fill:#94a3b8}
+    }
+  </style>
+  <rect class="bg" width="600" height="264" rx="10"/>
+
+  <!-- Panel 1: Sitio a sitio -->
+  <rect class="box" x="14" y="14" width="572" height="106" rx="8"/>
+  <text class="hd" x="28" y="34">VPN de sitio a sitio (router a router · permanente)</text>
+  <line class="cab" x1="100" y1="68" x2="156" y2="68"/>
+  <line class="tun" x1="226" y1="68" x2="374" y2="68"/>
+  <line class="cab" x1="444" y1="68" x2="500" y2="68"/>
+  <rect class="st" x="28" y="50" width="72" height="36" rx="5"/><text class="tx" x="64" y="72" text-anchor="middle">LAN A</text>
+  <rect class="st" x="156" y="48" width="70" height="40" rx="18"/><text class="tx" x="191" y="72" text-anchor="middle">R-Sede A</text>
+  <rect class="bd" x="256" y="54" width="88" height="28" rx="14"/>
+  <text class="mu" x="300" y="72" text-anchor="middle">Internet</text>
+  <rect class="st" x="374" y="48" width="70" height="40" rx="18"/><text class="tx" x="409" y="72" text-anchor="middle">R-Sede B</text>
+  <rect class="st" x="500" y="50" width="72" height="36" rx="5"/><text class="tx" x="536" y="72" text-anchor="middle">LAN B</text>
+  <text class="mu" x="300" y="106" text-anchor="middle">Túnel (GRE/encapsulación) + Protección (IPsec: cifrado, integridad y autenticación)</text>
+
+  <!-- Panel 2: Acceso remoto -->
+  <rect class="box" x="14" y="134" width="572" height="114" rx="8"/>
+  <text class="hd" x="28" y="154">VPN de acceso remoto (cliente a oficina · bajo demanda)</text>
+  <line class="tun" x1="128" y1="190" x2="366" y2="190"/>
+  <line class="cab" x1="450" y1="190" x2="500" y2="190"/>
+  <rect class="st" x="28" y="170" width="100" height="40" rx="6"/>
+  <text class="tx" x="78" y="188" text-anchor="middle">Laptop</text>
+  <text class="mu" x="78" y="202" text-anchor="middle">Red pública</text>
+  <rect class="bd" x="206" y="176" width="88" height="28" rx="14"/>
+  <text class="mu" x="250" y="194" text-anchor="middle">Internet</text>
+  <rect class="st" x="366" y="168" width="84" height="44" rx="12"/>
+  <text class="tx" x="408" y="188" text-anchor="middle">GW VPN</text>
+  <text class="mu" x="408" y="202" text-anchor="middle">Oficina</text>
+  <rect class="st" x="500" y="172" width="72" height="36" rx="5"/><text class="tx" x="536" y="194" text-anchor="middle">LAN Int.</text>
+  <text class="mu" x="300" y="232" text-anchor="middle">GRE encapsula sin cifrar · Para confidencialidad en Internet se requiere IPsec o TLS.</text>
+</svg>
