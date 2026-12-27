@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 296" width="600" height="296" role="img" aria-labelledby="vt-t vt-d">
+  <title id="vt-t">VLAN y enlace troncal entre dos switches</title>
+  <desc id="vt-d">SW-1 y SW-2 unidos por un enlace troncal Gi0/1. Cada switch tiene un puerto de acceso VLAN 10 (línea continua) y un puerto de acceso VLAN 20 (línea discontinua). Abajo se compara allowed=10,20 (pasan ambas) frente a allowed=10 (VLAN 20 bloqueada).</desc>
+  <style>
+    .bg{fill:#fcf7f1}.box{fill:#f6ede2;stroke:#d6c7b4;stroke-width:1.2}
+    .st{stroke:#34261f;fill:#fcf7f1;stroke-width:2;stroke-linejoin:round}
+    .v10{stroke:#34261f;stroke-width:2.3;fill:none}
+    .v20{stroke:#963f0e;stroke-width:2.3;stroke-dasharray:6 4;fill:none}
+    .trunk{stroke:#34261f;stroke-width:4;fill:none}
+    .tx{fill:#34261f;font-family:system-ui,sans-serif;font-size:11.5px}
+    .hd{fill:#34261f;font-family:system-ui,sans-serif;font-size:11.5px;font-weight:700}
+    .mu{fill:#5f5146;font-family:ui-monospace,monospace;font-size:10px}
+    .ok{fill:#1f6f50;font-family:system-ui,sans-serif;font-size:11px;font-weight:700}
+    .blk{fill:#963f0e;font-family:system-ui,sans-serif;font-size:11px;font-weight:700}
+    @media (prefers-color-scheme:dark){
+      .bg{fill:#1a1e24}.box{fill:#232830;stroke:#3d4654}.st{stroke:#cbd5e1;fill:#1a1e24}
+      .v10,.trunk{stroke:#e2e8f0}.v20{stroke:#60a5fa}.tx,.hd{fill:#e2e8f0}.mu{fill:#94a3b8}
+      .ok{fill:#34d399}.blk{fill:#f87171}
+    }
+  </style>
+  <rect class="bg" width="600" height="296" rx="10"/>
+
+  <!-- Topología (sin flechas: cableado simple) -->
+  <line class="v10" x1="112" y1="68" x2="188" y2="94"/>
+  <line class="v20" x1="112" y1="146" x2="188" y2="120"/>
+  <line class="v10" x1="412" y1="94" x2="488" y2="68"/>
+  <line class="v20" x1="412" y1="120" x2="488" y2="146"/>
+  <!-- Enlace troncal -->
+  <line class="trunk" x1="258" y1="107" x2="342" y2="107"/>
+  <text class="hd" x="300" y="64" text-anchor="middle">TRUNK (802.1Q)</text>
+  <line class="mu" x1="300" y1="70" x2="300" y2="101" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="2 2"/>
+  <text class="mu" x="300" y="126" text-anchor="middle">Gi0/1 — Gi0/1</text>
+
+  <!-- Etiquetas de acceso separadas de las diagonales -->
+  <text class="mu" x="150" y="54" text-anchor="middle">Fa0/1 · V10</text>
+  <text class="mu" x="150" y="160" text-anchor="middle">Fa0/2 · V20</text>
+  <text class="mu" x="450" y="54" text-anchor="middle">Fa0/1 · V10</text>
+  <text class="mu" x="450" y="160" text-anchor="middle">Fa0/2 · V20</text>
+
+  <!-- Switches -->
+  <rect class="st" x="188" y="80" width="70" height="54" rx="7"/>
+  <text class="hd" x="223" y="108" text-anchor="middle">SW-1</text>
+  <text class="mu" x="223" y="124" text-anchor="middle">Capa 2</text>
+  <rect class="st" x="342" y="80" width="70" height="54" rx="7"/>
+  <text class="hd" x="377" y="108" text-anchor="middle">SW-2</text>
+  <text class="mu" x="377" y="124" text-anchor="middle">Capa 2</text>
+
+  <!-- Equipos VLAN 10 (continuo) -->
+  <rect class="st" x="28" y="48" width="84" height="36" rx="6"/>
+  <text class="tx" x="70" y="66" text-anchor="middle" font-weight="700">PC-A1</text>
+  <text class="mu" x="70" y="78" text-anchor="middle">Acceso V10</text>
+  <rect class="st" x="488" y="48" width="84" height="36" rx="6"/>
+  <text class="tx" x="530" y="66" text-anchor="middle" font-weight="700">PC-A2</text>
+  <text class="mu" x="530" y="78" text-anchor="middle">Acceso V10</text>
+
+  <!-- Equipos VLAN 20 (discontinuo) -->
+  <rect class="st" x="28" y="128" width="84" height="36" rx="6"/>
+  <text class="tx" x="70" y="146" text-anchor="middle" font-weight="700">PC-B1</text>
+  <text class="mu" x="70" y="158" text-anchor="middle">Acceso V20</text>
+  <rect class="st" x="488" y="128" width="84" height="36" rx="6"/>
+  <text class="tx" x="530" y="146" text-anchor="middle" font-weight="700">PC-B2</text>
+  <text class="mu" x="530" y="158" text-anchor="middle">Acceso V20</text>
+
+  <!-- Comparación inferior -->
+  <rect class="box" x="18" y="186" width="274" height="94" rx="8"/>
+  <text class="hd" x="32" y="207">Caso A · Troncal allowed=10,20</text>
+  <line class="v10" x1="32" y1="227" x2="80" y2="227"/>
+  <text class="ok" x="90" y="231">VLAN 10 (A1 ↔ A2): pasa ✓</text>
+  <line class="v20" x1="32" y1="252" x2="80" y2="252"/>
+  <text class="ok" x="90" y="256">VLAN 20 (B1 ↔ B2): pasa ✓</text>
+  <text class="mu" x="32" y="272">A1 ↔ B2 sigue aislado (sin router L3).</text>
+
+  <rect class="box" x="308" y="186" width="274" height="94" rx="8"/>
+  <text class="hd" x="322" y="207">Caso B · Se quita VLAN 20 (allowed=10)</text>
+  <line class="v10" x1="322" y1="227" x2="370" y2="227"/>
+  <text class="ok" x="380" y="231">VLAN 10 (A1 ↔ A2): pasa ✓</text>
+  <line class="v20" x1="322" y1="252" x2="370" y2="252"/>
+  <text class="blk" x="380" y="256">VLAN 20 (B1 ↔ B2): bloqueada ×</text>
+  <text class="mu" x="322" y="272">Solo se corta el segmento omitido en Gi0/1.</text>
+</svg>

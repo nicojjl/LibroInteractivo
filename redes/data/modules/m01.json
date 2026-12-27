@@ -104,9 +104,11 @@
       "summary": "Configura direcciones IPv4 y prefijos /24 para que los equipos se reconozcan dentro de la misma LAN.",
       "situation": "El estudio usa la red 192.168.40.0/24. Alguien dejó un equipo con 192.168.90.20/24 por error, y Est-A ya no lo considera vecino local.",
       "visual": {
-        "title": "Comparación de red con prefijo /24",
+        "figure": "primera-lan",
+        "title": "Primera LAN: Est-A, Switch-0 y Est-B",
+        "question": "¿Pertenecen Est-A (192.168.40.10/24) y Est-B (192.168.40.20/24) a la misma subred para comunicarse sin router?",
         "nodes": ["192.168.40.10/24", "Red: 192.168.40.0", "192.168.40.20/24"],
-        "alt": "Con prefijo /24 los primeros tres octetos identifican la red (192.168.40) y el cuarto octeto identifica a cada equipo (.10, .20)."
+        "alt": "Cableado simple UTP sin flechas: Est-A (192.168.40.10/24, puerto Fa0) se conecta a Switch-0 en Fa0/1. Switch-0 en Fa0/2 se conecta a Est-B (192.168.40.20/24, puerto Fa0). Ambos enlaces figuran activos. Como el prefijo es /24 y ambos comparten 192.168.40, están en la misma subred local."
       },
       "demo": {
         "output": "Est-A> ipconfig\nEst-A: IPv4 192.168.40.10/24 (static) · GW — · DNS —",

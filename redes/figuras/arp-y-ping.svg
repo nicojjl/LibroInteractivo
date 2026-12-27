@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 342" width="600" height="342" role="img" aria-labelledby="ap-t ap-d">
+  <title id="ap-t">ARP y ping en tres viñetas</title>
+  <desc id="ap-d">Viñeta 1: Est-A envía ARP Request en difusión (FF:FF:FF:FF:FF:FF); lo reciben Switch-0 y todos los puertos, incluido Est-B. Viñeta 2: Est-B responde ARP Reply en unicast; lo recibe solo Est-A y guarda la MAC en caché. Viñeta 3: Est-A y Est-B intercambian ICMP Echo Request y Reply en unicast.</desc>
+  <style>
+    .bg{fill:#fcf7f1}.box{fill:#f6ede2;stroke:#d6c7b4;stroke-width:1.2}
+    .st{stroke:#34261f;fill:#fcf7f1;stroke-width:1.8;stroke-linejoin:round}
+    .cab{stroke:#34261f;stroke-opacity:.38;stroke-width:1.8;fill:none}
+    .tr{stroke:#963f0e;stroke-width:2.2;fill:none}.trd{stroke:#963f0e;stroke-width:2.2;stroke-dasharray:6 4;fill:none}
+    .ah{fill:#963f0e}.tx{fill:#34261f;font-family:system-ui,sans-serif;font-size:11.5px}
+    .hd{fill:#963f0e;font-family:system-ui,sans-serif;font-size:12px;font-weight:700}
+    .mu{fill:#5f5146;font-family:ui-monospace,monospace;font-size:10px}
+    @media (prefers-color-scheme:dark){
+      .bg{fill:#1a1e24}.box{fill:#232830;stroke:#3d4654}.st{stroke:#cbd5e1;fill:#1a1e24}
+      .cab{stroke:#94a3b8;stroke-opacity:.45}.tr,.trd{stroke:#60a5fa}.ah,.hd{fill:#60a5fa}
+      .tx{fill:#e2e8f0}.mu{fill:#94a3b8}
+    }
+  </style>
+  <rect class="bg" width="600" height="342" rx="10"/>
+
+  <!-- Viñeta 1: ARP Request (broadcast) -->
+  <rect class="box" x="14" y="14" width="572" height="96" rx="8"/>
+  <text class="hd" x="28" y="34">1. Solicitud ARP (difusión / broadcast · trazo discontinuo)</text>
+  <text class="mu" x="28" y="99">Reciben: Switch-0 (reparte a todo puerto) y Est-B (responde porque tiene .40.20).</text>
+  <line class="cab" x1="120" y1="62" x2="262" y2="62"/><line class="cab" x1="338" y1="62" x2="480" y2="62"/>
+  <line class="trd" x1="124" y1="62" x2="256" y2="62"/><polygon class="ah" points="252,57 262,62 252,67"/>
+  <line class="trd" x1="340" y1="62" x2="474" y2="62"/><polygon class="ah" points="470,57 480,62 470,67"/>
+  <text class="mu" x="190" y="53" text-anchor="middle">FF:FF:FF:FF:FF:FF</text>
+  <text class="mu" x="410" y="53" text-anchor="middle">¿Quién es .40.20?</text>
+  <rect class="st" x="42" y="45" width="76" height="34" rx="5"/><text class="tx" x="80" y="66" text-anchor="middle" font-weight="700">Est-A</text>
+  <rect class="st" x="262" y="45" width="76" height="34" rx="5"/><text class="tx" x="300" y="66" text-anchor="middle" font-weight="700">Switch-0</text>
+  <rect class="st" x="482" y="45" width="76" height="34" rx="5"/><text class="tx" x="520" y="66" text-anchor="middle" font-weight="700">Est-B</text>
+
+  <!-- Viñeta 2: ARP Reply (unicast) -->
+  <rect class="box" x="14" y="122" width="572" height="96" rx="8"/>
+  <text class="hd" x="28" y="142">2. Respuesta ARP (unicast · trazo continuo)</text>
+  <text class="mu" x="28" y="207">Recibe: solo Est-A (guarda MAC de Est-B en caché ARP; no se difunde).</text>
+  <line class="cab" x1="120" y1="170" x2="262" y2="170"/><line class="cab" x1="338" y1="170" x2="480" y2="170"/>
+  <line class="tr" x1="480" y1="170" x2="344" y2="170"/><polygon class="ah" points="348,165 338,170 348,175"/>
+  <line class="tr" x1="260" y1="170" x2="126" y2="170"/><polygon class="ah" points="130,165 120,170 130,175"/>
+  <text class="mu" x="410" y="161" text-anchor="middle">Soy .40.20 (02:BB)</text>
+  <text class="mu" x="190" y="161" text-anchor="middle">Solo hacia Est-A</text>
+  <rect class="st" x="42" y="153" width="76" height="34" rx="5"/><text class="tx" x="80" y="174" text-anchor="middle" font-weight="700">Est-A</text>
+  <rect class="st" x="262" y="153" width="76" height="34" rx="5"/><text class="tx" x="300" y="174" text-anchor="middle" font-weight="700">Switch-0</text>
+  <rect class="st" x="482" y="153" width="76" height="34" rx="5"/><text class="tx" x="520" y="174" text-anchor="middle" font-weight="700">Est-B</text>
+
+  <!-- Viñeta 3: ICMP Echo Request / Reply -->
+  <rect class="box" x="14" y="230" width="572" height="98" rx="8"/>
+  <text class="hd" x="28" y="250">3. Intercambio ICMP (ping en unicast)</text>
+  <text class="mu" x="28" y="317">Reciben: Est-B recibe Echo Request; solo Est-A recibe Echo Reply (TTL=64).</text>
+  <line class="tr" x1="120" y1="274" x2="474" y2="274"/><polygon class="ah" points="470,269 480,274 470,279"/>
+  <line class="tr" x1="480" y1="292" x2="126" y2="292"/><polygon class="ah" points="130,287 120,292 130,297"/>
+  <rect class="bg" x="220" y="261" width="160" height="16" rx="4"/>
+  <text class="mu" x="300" y="273" text-anchor="middle">Echo Request →</text>
+  <rect class="bg" x="220" y="284" width="160" height="16" rx="4"/>
+  <text class="mu" x="300" y="296" text-anchor="middle">← Echo Reply (TTL=64)</text>
+  <rect class="st" x="42" y="264" width="76" height="34" rx="5"/><text class="tx" x="80" y="285" text-anchor="middle" font-weight="700">Est-A</text>
+  <rect class="st" x="482" y="264" width="76" height="34" rx="5"/><text class="tx" x="520" y="285" text-anchor="middle" font-weight="700">Est-B</text>
+</svg>

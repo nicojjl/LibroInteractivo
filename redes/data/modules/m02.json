@@ -104,9 +104,11 @@
       "summary": "Distingue ARP Request (difusión) de ARP Reply (unicast) y verifica que la caché ARP evita repetir la solicitud.",
       "situation": "Al ejecutar ping por primera vez ves tramas ARP antes de ICMP. Al repetir el mismo ping un segundo después, las tramas ARP desaparecen.",
       "visual": {
-        "title": "Ciclo ARP y caché",
+        "figure": "arp-y-ping",
+        "title": "ARP y ping en tres viñetas",
+        "question": "¿Qué equipos reciben la solicitud ARP en difusión, cuáles reciben la respuesta ARP y cómo viaja el intercambio ICMP?",
         "nodes": ["1. ARP Request (broadcast)", "2. ARP Reply (unicast)", "3. Caché ARP poblada"],
-        "alt": "Primero Host-X pregunta en difusión quién tiene la IP; Host-Y responde en unicast con su MAC y Host-X la almacena en caché ARP."
+        "alt": "Viñeta 1 (difusión, trazo discontinuo): Est-A envía ARP Request a FF:FF:FF:FF:FF:FF; lo reciben Switch-0 y todos los puertos, incluido Est-B. Viñeta 2 (unicast, trazo continuo): Est-B responde ARP Reply con su MAC (02:BB); lo recibe solo Est-A y la guarda en caché ARP. Viñeta 3 (unicast): Est-A envía ICMP Echo Request a Est-B y Est-B devuelve ICMP Echo Reply (TTL=64)."
       },
       "demo": {
         "output": "Host-X> arp -a\n  192.168.55.22    02:BB:00:00:02:02  dinámica",

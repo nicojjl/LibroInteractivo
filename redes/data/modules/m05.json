@@ -104,9 +104,11 @@
       "summary": "Configura qué VLANs pueden cruzar el enlace entre dos switches y diagnostica una lista incompleta.",
       "situation": "En la clínica, Recepción (VLAN 30) cruza sin problema entre SW-Ala1 y SW-Ala2, pero Laboratorio (VLAN 40) quedó cortado porque el troncal tiene allowed=30.",
       "visual": {
-        "title": "Troncal entre dos switches",
+        "figure": "vlan-y-troncal",
+        "title": "VLAN y enlace troncal entre dos switches",
+        "question": "Si se quita VLAN 20 de la lista permitida del enlace troncal Gi0/1, ¿qué tráfico sigue pasando y cuál se bloquea?",
         "nodes": ["SW-Ala1", "Trunk allowed=30,40", "SW-Ala2"],
-        "alt": "El enlace troncal transporta tramas etiquetadas de múltiples VLAN; si una VLAN no está permitida, solo ese segmento se corta."
+        "alt": "Dos switches (SW-1 y SW-2) unidos por un enlace troncal 802.1Q entre Gi0/1 y Gi0/1. Cada switch tiene puertos de acceso: Fa0/1 en VLAN 10 (línea continua: PC-A1 y PC-A2) y Fa0/2 en VLAN 20 (línea discontinua: PC-B1 y PC-B2). Caso A (allowed=10,20): pasan VLAN 10 y VLAN 20; A1 y B2 siguen aislados sin router. Caso B (allowed=10): VLAN 10 sigue pasando y únicamente VLAN 20 (PC-B1 ↔ PC-B2) queda bloqueada."
       },
       "demo": {
         "output": "SW-Ala1> show vlan brief\n  Gi0/1 -> SW-Ala2  TRUNK  allowed=30",

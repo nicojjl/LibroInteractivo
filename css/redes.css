@@ -113,6 +113,55 @@
   font: inherit;
 }
 
+/* Figuras piloto independientes (SVG inline adaptable a los 4 temas, sin motor ni WASM) */
+.rfig-wrap {
+  margin: 0;
+  padding: 0.75rem;
+}
+
+.rfig-host {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.rfig-svg,
+.rfig-fallback {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.rfig-caption {
+  margin-top: 0.55rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--fg);
+  text-align: center;
+}
+
+.rfig-svg .bg { fill: var(--bg); }
+.rfig-svg .box,
+.rfig-svg .card { fill: var(--code-card-bg); stroke: var(--border); stroke-width: 1.2; }
+.rfig-svg .st { stroke: var(--fg); fill: var(--bg); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.rfig-svg .ln { stroke: var(--fg); fill: none; stroke-width: 1.4; }
+.rfig-svg .cab,
+.rfig-svg .v10 { stroke: var(--fg); stroke-width: 2.3; fill: none; }
+.rfig-svg .trunk { stroke: var(--fg); stroke-width: 4; fill: none; }
+.rfig-svg .v20 { stroke: var(--accent); stroke-width: 2.3; stroke-dasharray: 6 4; fill: none; }
+.rfig-svg .tr { stroke: var(--accent); stroke-width: 2.2; fill: none; }
+.rfig-svg .trd { stroke: var(--accent); stroke-width: 2.2; stroke-dasharray: 6 4; fill: none; }
+.rfig-svg .ah { fill: var(--accent); }
+.rfig-svg .dot { fill: var(--fg); }
+.rfig-svg .tx { fill: var(--fg); font-family: system-ui, sans-serif; font-size: 11.5px; }
+.rfig-svg .hd { fill: var(--accent); font-family: system-ui, sans-serif; font-size: 12px; font-weight: 700; }
+.rfig-svg .mu { fill: var(--fg-muted); font-family: ui-monospace, monospace; font-size: 10.2px; }
+.rfig-svg .bd { fill: var(--bg); stroke: var(--accent); stroke-width: 1.4; }
+.rfig-svg .bt { fill: var(--accent); font-family: system-ui, sans-serif; font-size: 11px; font-weight: 700; }
+.rfig-svg .ok { fill: var(--fg); font-family: system-ui, sans-serif; font-size: 11px; font-weight: 700; }
+.rfig-svg .blk { fill: var(--accent); font-family: system-ui, sans-serif; font-size: 11px; font-weight: 700; }
+
 .redes-details {
   margin-top: 0.5rem;
   border: 1px solid var(--border);

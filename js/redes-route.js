@@ -237,8 +237,44 @@
     return "Redes de computadoras";
   }
 
+  const PILOT_FIGURES = new Set(["primera-lan", "arp-y-ping", "vlan-y-troncal"]);
+
+  function hydratePilotFigures(root) {
+    if (!root) return;
+    root.querySelectorAll(".rfig-host[data-rfig-src]").forEach(async (host) => {
+      const src = host.getAttribute("data-rfig-src");
+      if (!src || host.dataset.loaded === "1") return;
+      try {
+        const res = await fetch(src);
+        if (!res.ok) return;
+        const txt = await res.text();
+        const doc = new DOMParser().parseFromString(txt, "image/svg+xml");
+        const svg = doc.documentElement;
+        if (!svg || svg.nodeName.toLowerCase() !== "svg" || !host.isConnected) return;
+        svg.querySelectorAll("style").forEach((s) => s.remove());
+        svg.setAttribute("class", "rfig-svg");
+        host.replaceChildren(document.importNode(svg, true));
+        host.dataset.loaded = "1";
+      } catch {
+        // Conserva la etiqueta <img> de respaldo sin depender del motor ni WASM.
+      }
+    });
+  }
+
   function buildLessonSvg(lesson) {
     const { html } = PyBook;
+    const fig = lesson.visual?.figure;
+    if (fig && PILOT_FIGURES.has(fig)) {
+      const src = `redes/figuras/${fig}.svg`;
+      return html`
+        <figure class="redes-svg-wrap rfig-wrap" data-rfig-figure="${fig}">
+          <div class="rfig-host" data-rfig-src="${src}">
+            <img src="${src}" alt="${lesson.visual?.alt || lesson.visual?.title || lesson.rawTitle}" class="rfig-fallback" loading="lazy" />
+          </div>
+          ${lesson.visual?.question ? html`<figcaption class="rfig-caption"><strong>Pregunta que responde:</strong> ${lesson.visual.question}</figcaption>` : ""}
+        </figure>
+      `;
+    }
     const nodes = lesson.visual?.nodes || ["PC-1", "Switch-0", "PC-2"];
     const stepW = 156;
     const gap = 36;
@@ -396,6 +432,7 @@
       if (b) b.textContent = getDoneSet().has(lesson.id) ? "✓ Clase completada (desmarcar)" : "Marcar clase como completada";
     });
 
+    hydratePilotFigures(els.article);
     void raw;
     setPrevNext(prev, next);
     return `Redes · ${lesson.code} · ${lesson.rawTitle}`;
