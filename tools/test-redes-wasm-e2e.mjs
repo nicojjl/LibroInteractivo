@@ -184,10 +184,10 @@ try {
   await setIp("PC-2", "192.168.1.20");
   console.log("  ✅ IPv4 configuradas en PC-1 (192.168.1.10/24) y PC-2 (192.168.1.20/24) en Rust/WASM");
 
-  // Ping #1 -> abrir pestaña Eventos para ver los 7 eventos: ARP Request + MAC Learn + ARP Reply + ICMP Echo Request/Reply
+  // Ping #1 -> abrir "Ver traza" para comprobar ARP Request + MAC Learn + ARP Reply + ICMP Echo Request/Reply
   await page.locator("#rlab-ping-btn").click();
-  await page.locator('button[data-rlab-tab="events"]').click();
-  await page.waitForTimeout(100);
+  await page.waitForSelector("#rlab-trace-details summary");
+  await page.locator("#rlab-trace-details summary").click();
   const eventsText1 = await page.locator("section[aria-label='Registro textual de eventos']").innerText();
   assert.match(eventsText1, /ARP_REQUEST/, "Ping #1 debe emitir ARP_REQUEST");
   assert.match(eventsText1, /MAC_LEARN/, "Ping #1 debe emitir MAC_LEARN");
@@ -198,14 +198,14 @@ try {
 
   // Ping #2 -> ARP cache hit
   await page.locator("#rlab-ping-btn").click();
-  await page.waitForTimeout(100);
+  await page.waitForSelector("#rlab-trace-details summary");
+  await page.locator("#rlab-trace-details summary").click();
   const eventsText2 = await page.locator("section[aria-label='Registro textual de eventos']").innerText();
   assert.match(eventsText2, /ARP_CACHE_HIT/, "Ping #2 debe usar caché ARP");
   assert.doesNotMatch(eventsText2, /ARP_REQUEST/, "Ping #2 no debe repetir broadcast ARP");
   console.log("  ✅ Ping #2 exitoso con ARP_CACHE_HIT (sin broadcast ARP)");
 
-  // Volver a Topología, desconectar enlace PC-1 <-> Switch-0 y probar que el ping falla (NO_PATH)
-  await page.locator('button[data-rlab-tab="topology"]').click();
+  // Desconectar enlace PC-1 <-> Switch-0 en la misma topología y probar que el ping falla (NO_PATH)
   await page.waitForSelector("svg line[data-link-id]", { state: "attached" });
   await page.evaluate(() => {
     const hit = document.querySelector('svg line.rlab-link-hit') || document.querySelector('svg line[data-link-id]');
@@ -215,7 +215,8 @@ try {
   await page.locator(".pt-link-bar button", { hasText: "Desconectar" }).click();
   await page.waitForTimeout(100);
   await page.locator("#rlab-ping-btn").click();
-  await page.waitForTimeout(100);
+  await page.waitForSelector("#rlab-trace-details summary");
+  await page.locator("#rlab-trace-details summary").click();
   const eventsText3 = await page.locator("section[aria-label='Registro textual de eventos']").innerText();
   assert.match(eventsText3, /NO_PATH|LINK_DOWN/, `Tras desconectar, ping debe fallar con NO_PATH/LINK_DOWN (obtenido: "${eventsText3}")`);
   console.log("  ✅ Ping tras desconectar enlace falla con NO_PATH desde Rust/WASM");

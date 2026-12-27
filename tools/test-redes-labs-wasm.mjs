@@ -141,14 +141,15 @@ async function runPing(page, srcLabel, dstLabel) {
 }
 
 async function runConsole(page, nodeLabel, cmd) {
-  await page.locator('button[data-rlab-tab="console"]').click();
-  await page.waitForSelector("#rlab-con-node");
-  await page.locator("#rlab-con-node").selectOption({ label: nodeLabel });
-  await page.locator("#rlab-con-input").fill(cmd);
-  await page.locator("#rlab-con-input").press("Enter");
+  await clickNode(page, nodeLabel);
+  await page.waitForSelector('.pt-insp-tab[data-insp-tab="console"]');
+  await page.locator('.pt-insp-tab[data-insp-tab="console"]').click();
+  await page.waitForSelector("#pt-insp-con-input");
+  await page.locator("#pt-insp-con-input").fill(cmd);
+  await page.locator("#pt-insp-con-input").press("Enter");
   await page.waitForTimeout(80);
-  const out = await page.locator(".rlab-term").innerText();
-  await page.locator('button[data-rlab-tab="topology"]').click();
+  const out = await page.locator(".pt-insp-term").innerText();
+  await page.locator('.pt-insp-tab[data-insp-tab="config"]').click();
   await page.waitForTimeout(60);
   return out;
 }
@@ -402,10 +403,10 @@ try {
     // Asignar dirección expandida equivalente a 2001:db8:10::20 (no duplicada)
     await setDeviceCfg(page, "PC-2", { "IPv6 (/64)": "2001:0db8:0010:0000:0000:0000:0000:0020" });
     await page.locator("#rlab-ping6-btn").click();
-    await page.locator('button[data-rlab-tab="events"]').click();
+    await page.waitForSelector("#rlab-trace-details summary");
+    await page.locator("#rlab-trace-details summary").click();
     const ev6 = await page.locator("section[aria-label='Registro textual de eventos']").innerText();
     assert.match(ev6, /ICMPV6_ECHO_REPLY|ICMPv6/i);
-    await page.locator('button[data-rlab-tab="topology"]').click();
     await runPing(page, "PC-1", "PC-2");
     const rubric = await submitAndRead(page, { "m07-ev1": "a", "m07-ev2": "b" });
     assert.match(rubric, /100\/100/);

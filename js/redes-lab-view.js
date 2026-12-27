@@ -610,7 +610,7 @@
       menu.appendChild(el("div", "pt-ctx-sep"));
       addItem("Configurar equipo", () => { selectedId = node.id; activeTab = "topology"; render(); });
       if (node.type !== "cloud") {
-        addItem("Abrir consola", () => { consoleNodeId = node.id; activeTab = "console"; render(); });
+        addItem("Abrir consola", () => { selectedId = node.id; inspectorTab = "console"; activeTab = "topology"; render(); });
       }
       if (node.type === "pc") {
         const dst = state.nodes.find((o) => o.type === "pc" && o.id !== node.id);
@@ -1455,6 +1455,7 @@
         const prep = E.tracePing(state, selSrc.value, selDst.value);
         state = prep.state;
         if (state.simulation.events.length) state = E.runAll(state);
+        feedbackBanner = state.simulation.summary || "";
         announce?.(state.simulation.summary);
         persist();
         render();
@@ -1467,6 +1468,7 @@
       stepBtn.addEventListener("click", () => {
         if (!state.simulation.events.length) state = E.tracePing(state, selSrc.value, selDst.value).state;
         state = E.stepSimulation(state).state;
+        feedbackBanner = state.simulation.summary || "";
         announce?.(state.simulation.summary);
         persist();
         render();
@@ -1493,6 +1495,7 @@
           const prep = E.tracePing6(state, selSrc.value, selDst.value);
           state = prep.state;
           if (state.simulation.events.length) state = E.runAll(state);
+          feedbackBanner = state.simulation.summary || "";
           announce?.(state.simulation.summary);
           persist();
           render();
@@ -1642,19 +1645,6 @@
       });
 
       wrap.append(top, win, form);
-      return wrap;
-    }
-
-    function buildConsole() {
-      const wrap = el("div", "rlab-panel pt-con-card");
-      const nodes = state.nodes.filter((n) => n.type !== "cloud");
-      if (!nodes.length) {
-        wrap.appendChild(el("p", "", "Agrega al menos un equipo en Topología para usar la consola."));
-        return wrap;
-      }
-      if (!nodes.some((n) => n.id === consoleNodeId)) consoleNodeId = nodes[0].id;
-      const curNode = nodes.find((n) => n.id === consoleNodeId) || nodes[0];
-      wrap.appendChild(buildCmdPrompt(curNode, { inputId: "rlab-con-input", showPicker: true }));
       return wrap;
     }
 
@@ -1892,24 +1882,28 @@
         headTop.appendChild(badge);
       }
 
-      const tabs = el("div", "rlab-tabs");
-      tabs.setAttribute("role", "tablist");
-      const tabList = [
-        ["topology", "Topología"],
-        ["events", "Eventos"],
-        ["console", "Consola"],
-        ...(isFreeLab || isPractice ? [] : [["rubric", "Evidencias y entrega"]]),
-      ];
-      tabList.forEach(([id, lbl]) => {
-        const t = el("button", "rlab-tab", lbl);
-        t.type = "button";
-        t.setAttribute("role", "tab");
-        t.setAttribute("aria-selected", String(activeTab === id));
-        t.dataset.rlabTab = id;
-        t.addEventListener("click", () => { activeTab = id; tool = "select"; cableSrcId = null; render(); });
-        tabs.appendChild(t);
-      });
-      head.append(headTop, tabs);
+      const tabList = isFreeLab || isPractice
+        ? []
+        : [
+            ["topology", "Topología"],
+            ["rubric", "Evidencias y entrega"],
+          ];
+      if (tabList.length) {
+        const tabs = el("div", "rlab-tabs");
+        tabs.setAttribute("role", "tablist");
+        tabList.forEach(([id, lbl]) => {
+          const t = el("button", "rlab-tab", lbl);
+          t.type = "button";
+          t.setAttribute("role", "tab");
+          t.setAttribute("aria-selected", String(activeTab === id));
+          t.dataset.rlabTab = id;
+          t.addEventListener("click", () => { activeTab = id; tool = "select"; cableSrcId = null; render(); });
+          tabs.appendChild(t);
+        });
+        head.append(headTop, tabs);
+      } else {
+        head.append(headTop);
+      }
       card.appendChild(head);
 
       if (variants) {
@@ -2062,11 +2056,14 @@
         }
         const _oldInspSlot = null;
         void _oldInspSlot;
-        card.append(buildActions(), buildEventsPanel(false));
-      } else if (activeTab === "events") {
-        card.append(buildCanvas(), buildActions(), buildEventsPanel(true));
-      } else if (activeTab === "console") {
-        card.appendChild(buildConsole());
+        card.appendChild(buildActions());
+        if ((state.simulation?.events || []).length) {
+          const traceDet = el("details", "pt-trace-details");
+          traceDet.id = "rlab-trace-details";
+          traceDet.appendChild(el("summary", "pt-trace-summary", `Ver traza de paquetes (${state.simulation.events.length})`));
+          traceDet.appendChild(buildEventsPanel(true));
+          card.appendChild(traceDet);
+        }
       } else {
         card.appendChild(buildEvidenceAndSubmit());
       }
