@@ -265,7 +265,40 @@ try {
     await ctx.close();
   }
 
-  console.log("✅ test-redes-labs-wasm OK (M01–M03)");
+  // ── M04 · Une dos sedes (NO_RETURN, LPM, consola show ip route, bidir) ─────
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 } });
+    await poisonJsEngines(ctx);
+    const page = await ctx.newPage();
+    await openLab(page, base, "redes-m04-lab");
+
+    // Activar Gi0/1 en R-Sur y añadir ruta SOLO en R-Norte -> NO_RETURN
+    await page.locator(".rlab-node", { hasText: "R-Sur" }).click({ force: true });
+    await page.locator(".pt-inspector button", { hasText: "Gi0/1" }).click();
+    await page.locator(".rlab-node", { hasText: "R-Norte" }).click({ force: true });
+    await page.locator(".pt-inspector .rlab-field", { hasText: "Red destino" }).locator("input").fill("192.168.2.0");
+    await page.locator(".pt-inspector .rlab-field", { hasText: "Vía (next-hop)" }).locator("input").fill("10.0.0.2");
+    await page.locator(".pt-inspector button", { hasText: "Añadir ruta" }).click();
+    const outNoRet = await runConsole(page, "PC-Norte", "ping 192.168.2.10");
+    assert.match(outNoRet, /NO_RETURN/);
+
+    // Añadir retorno en R-Sur y verificar show ip route + ambos sentidos
+    await page.locator(".rlab-node", { hasText: "R-Sur" }).click({ force: true });
+    await page.locator(".pt-inspector .rlab-field", { hasText: "Red destino" }).locator("input").fill("192.168.1.0");
+    await page.locator(".pt-inspector .rlab-field", { hasText: "Vía (next-hop)" }).locator("input").fill("10.0.0.1");
+    await page.locator(".pt-inspector button", { hasText: "Añadir ruta" }).click();
+    const rtOut = await runConsole(page, "R-Sur", "show ip route");
+    assert.match(rtOut, /192\.168\.1\.0\/24/);
+    await runPing(page, "PC-Norte", "PC-Sur");
+    await runPing(page, "PC-Sur", "PC-Norte");
+    const rubric = await submitAndRead(page, { "m04-ev1": "b", "m04-ev2": "a" });
+    assert.match(rubric, /100\/100/);
+    assert.equal(await page.evaluate(() => window.__JS_FALLBACK_CALLS__.length), 0);
+    console.log("  ✅ M04 (NO_RETURN diagnosticado, show ip route, bidireccional 100/100) OK");
+    await ctx.close();
+  }
+
+  console.log("✅ test-redes-labs-wasm OK (M01–M04)");
 } finally {
   await browser.close();
   server.close();

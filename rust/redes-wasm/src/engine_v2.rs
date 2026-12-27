@@ -1130,7 +1130,18 @@ impl LabEngineV2 {
                 let r1 = self.find_node("r-norte");
                 let r2 = self.find_node("r-sur");
                 let if_up = r1.map(|r| r.interfaces.iter().all(|i| i.up)).unwrap_or(false) && r2.map(|r| r.interfaces.iter().all(|i| i.up)).unwrap_or(false);
-                let rts_ok = r1.map(|r| !r.static_routes.is_empty()).unwrap_or(false) && r2.map(|r| !r.static_routes.is_empty()).unwrap_or(false);
+                let rts_ok = if_up
+                    && self.route_ipv4("r-norte", "192.168.2.10").is_ok()
+                    && self.route_ipv4("r-sur", "192.168.1.10").is_ok();
+                let rts_msg = if rts_ok {
+                    "Ambos routers enrutan la sede remota (ida y retorno).".to_string()
+                } else if self.route_ipv4("r-norte", "192.168.2.10").is_ok() {
+                    "Falta la ruta de retorno en R-Sur hacia 192.168.1.0/24.".to_string()
+                } else if self.route_ipv4("r-sur", "192.168.1.10").is_ok() {
+                    "Falta la ruta de ida en R-Norte hacia 192.168.2.0/24.".to_string()
+                } else {
+                    "Falta ruta estática de ida o de retorno.".to_string()
+                };
 
                 checks.push(if !if_up {
                     chk_blk("m04-f-fwd", "functioning", "Conectividad", 20, "Ping bidireccional Norte → Sur", "Interfaz caída en router impide el enrutamiento.", "r-sur", "Activa las interfaces de R-Sur (Gi0/1).", "Enciende Gi0/1 en R-Sur.")
@@ -1147,7 +1158,7 @@ impl LabEngineV2 {
                     chk_pend("m04-f-rev", "functioning", "Conectividad", 20, "Ping bidireccional Sur → Norte", &rrev, "r-sur", "Añade ruta estática de retorno hacia 192.168.1.0/24 vía 10.0.0.1.")
                 });
                 checks.push(if if_up { chk_ok("m04-c-if", "constraints", "Interfaces", 15, "Interfaces activas (up) en ambos routers", "Todas las interfaces en estado up.", "r-sur") } else { chk_pend("m04-c-if", "constraints", "Interfaces", 15, "Interfaces activas (up) en ambos routers", "Hay interfaces en estado down (revisa Gi0/1 de R-Sur).", "r-sur", "Activa Gi0/1.") });
-                checks.push(if rts_ok { chk_ok("m04-c-rt", "constraints", "Rutas", 15, "Rutas estáticas presentes en ambos sentidos", "Ambos routers conocen la sede remota.", "r-norte") } else { chk_pend("m04-c-rt", "constraints", "Rutas", 15, "Rutas estáticas presentes en ambos sentidos", "Falta ruta estática de ida o de retorno.", "r-sur", "Configura rutas estáticas en R-Norte y R-Sur.") });
+                checks.push(if rts_ok { chk_ok("m04-c-rt", "constraints", "Rutas", 15, "Rutas estáticas presentes en ambos sentidos", &rts_msg, "r-norte") } else { chk_pend("m04-c-rt", "constraints", "Rutas", 15, "Rutas estáticas presentes en ambos sentidos", &rts_msg, "r-sur", "Configura rutas estáticas en R-Norte y R-Sur.") });
                 checks.push(self.check_ev("m04-e-fwd", "Evidencias", 10, "Evidencia práctica: ping Norte → Sur verificado", |e| dir(e, "ping", "pc-norte", "pc-sur", true), "Ejecuta ping desde PC-Norte hacia PC-Sur.", "pc-norte", ""));
                 checks.push(self.check_ev("m04-e-rev", "Evidencias", 10, "Evidencia práctica: ping Sur → Norte verificado", |e| dir(e, "ping", "pc-sur", "pc-norte", true), "Ejecuta ping desde PC-Sur hacia PC-Norte.", "pc-sur", ""));
             }
