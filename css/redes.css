@@ -1233,6 +1233,46 @@ button.pt-iface-row:focus-visible,
   font-size: 0.84rem;
 }
 
+.pt-sim-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.32rem 0.38rem;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 0.78rem;
+}
+
+.pt-sim-label {
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.pt-sim-sub,
+.pt-sim-arrow {
+  color: var(--fg-muted);
+  font-weight: 500;
+}
+
+.pt-sim-select {
+  border: 1px solid var(--control-border);
+  background: var(--code-card-bg);
+  color: var(--fg);
+  border-radius: 7px;
+  padding: 0.3rem 0.45rem;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 0.77rem;
+  font-weight: 600;
+}
+
+.pt-sim-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.32rem 0.58rem;
+  border-radius: 7px;
+  font-size: 0.77rem;
+}
+
 .pt-trace-details {
   border: 1px solid var(--border);
   border-radius: 8px;

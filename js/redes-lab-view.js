@@ -33,70 +33,90 @@
     }
   }
 
-  // Familia original de iconos vectoriales consistentes y adaptables a los 4 temas (--pt-*).
+  // Familia original de iconos vectoriales fieles a los bocetos del usuario y adaptables a los 4 temas (--pt-*).
   function deviceIcon(type) {
-    const st = { stroke: "var(--pt-stroke)", "stroke-width": "2.1", "stroke-linejoin": "round", "stroke-linecap": "round" };
+    const st = { stroke: "var(--pt-stroke)", "stroke-width": "2.4", "stroke-linejoin": "round", "stroke-linecap": "round" };
 
     if (type === "switch") {
-      const svg = svgEl("svg", { viewBox: "0 0 120 56", width: "92", height: "43", class: "pt-dev-svg", "aria-hidden": "true", focusable: "false" });
-      svg.appendChild(svgEl("polygon", { points: "16,7 104,7 114,23 6,23", fill: "var(--pt-fill-top)", ...st }));
-      svg.appendChild(svgEl("rect", { x: "6", y: "23", width: "108", height: "27", rx: "3", fill: "var(--pt-fill-side)", ...st }));
-      svg.appendChild(svgEl("rect", { x: "11", y: "27", width: "98", height: "19", rx: "2", fill: "var(--pt-port-bg)" }));
-      const swArrow = (x1, y1, x2, y2, dir) => {
-        svg.appendChild(svgEl("line", { x1, y1, x2, y2, stroke: "var(--pt-arrow)", "stroke-width": "2.2", "stroke-linecap": "round" }));
-        svg.appendChild(svgEl("polyline", { points: dir > 0 ? `${x2 - 4.8},${y2 - 3} ${x2},${y2} ${x2 - 4.8},${y2 + 3}` : `${x2 + 4.8},${y2 - 3} ${x2},${y2} ${x2 + 4.8},${y2 + 3}`, fill: "none", stroke: "var(--pt-arrow)", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round" }));
-      };
-      swArrow(55, 12, 31, 12, -1);
-      swArrow(65, 12, 89, 12, 1);
-      swArrow(50, 18, 26, 18, -1);
-      swArrow(70, 18, 94, 18, 1);
+      const svg = svgEl("svg", { viewBox: "0 0 140 72", width: "96", height: "49", class: "pt-dev-svg", "aria-hidden": "true", focusable: "false" });
+      // Chasis superior en perspectiva + frontal
+      svg.appendChild(svgEl("polygon", { points: "22,9 118,9 132,33 8,33", fill: "var(--pt-fill-top)", ...st }));
+      svg.appendChild(svgEl("rect", { x: "8", y: "33", width: "124", height: "31", rx: "4", fill: "var(--pt-fill-side)", ...st }));
+      // 4 flechas huecas escalonadas (izq/izq, der/der)
+      const swArrow = (pts) => svg.appendChild(svgEl("polygon", { points: pts, fill: "var(--pt-arrow-fill)", stroke: "var(--pt-stroke)", "stroke-width": "1.6", "stroke-linejoin": "round" }));
+      swArrow("67,17 44,17 46,13.5 34,18.2 44,22.5 42,19.4 67,19.4");
+      swArrow("73,16.4 96,16.4 94,13 106,17.6 96,22 98,18.8 73,18.8");
+      swArrow("62,25.5 38,25.5 40,22.2 27,26.8 38,31.2 36,28 62,28");
+      swArrow("74,25.5 99,25.5 97,22.2 110,26.8 99,31.2 101,28 74,28");
+      // Bahía de puertos 2x8 RJ-45 muescados
+      svg.appendChild(svgEl("rect", { x: "13", y: "38", width: "92", height: "21", rx: "2", fill: "var(--pt-port-bg)", stroke: "var(--pt-stroke)", "stroke-width": "1.6" }));
       for (let r = 0; r < 2; r++) {
-        for (let c = 0; c < 10; c++) {
-          svg.appendChild(svgEl("rect", { x: String(15 + c * 7.6), y: String(30.2 + r * 7.6), width: "4.8", height: "4.8", rx: "0.7", fill: "var(--pt-fill-side)", opacity: "0.52" }));
+        for (let c = 0; c < 8; c++) {
+          const px = 16.5 + c * 10.8;
+          const py = 40.5 + r * 9;
+          svg.appendChild(svgEl("path", {
+            d: `M${px},${py} h8.4 v5.4 h-1.9 v1.8 h-4.6 v-1.8 h-1.9 z`,
+            fill: "var(--pt-fill-top)",
+            stroke: "var(--pt-stroke)",
+            "stroke-width": "1.2",
+            "stroke-linejoin": "round",
+          }));
         }
       }
-      svg.appendChild(svgEl("rect", { x: "94", y: "30.5", width: "5", height: "5", rx: "0.7", fill: "var(--pt-arrow)", opacity: "0.75" }));
-      svg.appendChild(svgEl("circle", { cx: "103", cy: "33", r: "2.2", fill: "var(--pt-port-up)" }));
-      svg.appendChild(svgEl("circle", { cx: "103", cy: "40.2", r: "2.2", fill: "var(--pt-port-up)" }));
+      // 2 LEDs redondos + 3 ranuras SFP/consola a la derecha
+      svg.appendChild(svgEl("circle", { cx: "112", cy: "43", r: "1.9", fill: "var(--pt-port-up)", stroke: "var(--pt-stroke)", "stroke-width": "1.1" }));
+      svg.appendChild(svgEl("circle", { cx: "118.5", cy: "43", r: "1.9", fill: "var(--pt-port-up)", stroke: "var(--pt-stroke)", "stroke-width": "1.1" }));
+      svg.appendChild(svgEl("rect", { x: "123", y: "40", width: "6", height: "6", rx: "0.8", fill: "var(--pt-fill-top)", stroke: "var(--pt-stroke)", "stroke-width": "1.3" }));
+      svg.appendChild(svgEl("rect", { x: "110.5", y: "51", width: "7", height: "5", rx: "0.8", fill: "var(--pt-fill-top)", stroke: "var(--pt-stroke)", "stroke-width": "1.3" }));
+      svg.appendChild(svgEl("rect", { x: "122", y: "51", width: "7", height: "5", rx: "0.8", fill: "var(--pt-fill-top)", stroke: "var(--pt-stroke)", "stroke-width": "1.3" }));
       return svg;
     }
 
     if (type === "router") {
-      const svg = svgEl("svg", { viewBox: "0 0 112 66", width: "86", height: "50", class: "pt-dev-svg", "aria-hidden": "true", focusable: "false" });
-      svg.appendChild(svgEl("path", { d: "M10 25 v19 c0 10.2 20.5 17.5 46 17.5 s46 -7.3 46 -17.5 v-19 z", fill: "var(--pt-fill-side)", ...st }));
-      svg.appendChild(svgEl("ellipse", { cx: "56", cy: "25", rx: "46", ry: "17.5", fill: "var(--pt-fill-top)", ...st }));
-      const fArrow = (pts) => svg.appendChild(svgEl("polygon", { points: pts, fill: "var(--pt-arrow-fill)", stroke: "var(--pt-stroke)", "stroke-width": "1.5", "stroke-linejoin": "round" }));
-      fArrow("32,14 44,19 46,16 51,23 41,24 43,21 31,17");
-      fArrow("59,21 69,17 67,14 78,15 73,22 71,19 61,23");
-      fArrow("52,27 42,32 44,35 33,34 38,27 40,30 50,25");
-      fArrow("80,35 68,30 66,33 61,26 71,25 69,28 81,32");
-      svg.appendChild(svgEl("ellipse", { cx: "78", cy: "50", rx: "2", ry: "3", fill: "var(--pt-port-up)" }));
-      svg.appendChild(svgEl("ellipse", { cx: "85", cy: "48", rx: "2", ry: "3", fill: "var(--pt-arrow)" }));
-      svg.appendChild(svgEl("ellipse", { cx: "92", cy: "45", rx: "2", ry: "3", fill: "var(--pt-arrow-fill)" }));
+      const svg = svgEl("svg", { viewBox: "0 0 124 80", width: "86", height: "55", class: "pt-dev-svg", "aria-hidden": "true", focusable: "false" });
+      // Cilindro 3D: lateral + tapa elíptica
+      svg.appendChild(svgEl("path", { d: "M12 29 v23 c0 11.5 22.4 20.5 50 20.5 s50 -9 50 -20.5 v-23 z", fill: "var(--pt-fill-side)", ...st }));
+      svg.appendChild(svgEl("ellipse", { cx: "62", cy: "29", rx: "50", ry: "20.5", fill: "var(--pt-fill-top)", ...st }));
+      // 4 flechas gruesas en ángulo (2 entrantes + 2 salientes)
+      const rArrow = (pts) => svg.appendChild(svgEl("polygon", { points: pts, fill: "var(--pt-arrow-fill)", stroke: "var(--pt-stroke)", "stroke-width": "1.8", "stroke-linejoin": "round" }));
+      rArrow("31,18 37,15 51,22 55,19 58,27 45,28 49,25");
+      rArrow("66,22 81,16 77,13 92,15 86,23 83,20 71,26");
+      rArrow("55,33 43,39 46,42 32,43 37,34 40,37 51,31");
+      rArrow("92,41 86,44 72,36 68,39 65,31 78,30 74,33");
+      // 3 indicadores ovalados en el frente derecho
+      svg.appendChild(svgEl("ellipse", { cx: "84", cy: "59", rx: "2.3", ry: "3.4", fill: "var(--pt-port-up)", stroke: "var(--pt-stroke)", "stroke-width": "1.3" }));
+      svg.appendChild(svgEl("ellipse", { cx: "93", cy: "56.5", rx: "2.3", ry: "3.4", fill: "var(--pt-arrow)", stroke: "var(--pt-stroke)", "stroke-width": "1.3" }));
+      svg.appendChild(svgEl("ellipse", { cx: "102", cy: "53", rx: "2.3", ry: "3.4", fill: "var(--pt-arrow-fill)", stroke: "var(--pt-stroke)", "stroke-width": "1.3" }));
       return svg;
     }
 
     if (type === "cloud") {
-      const svg = svgEl("svg", { viewBox: "0 0 112 64", width: "86", height: "49", class: "pt-dev-svg", "aria-hidden": "true", focusable: "false" });
+      const svg = svgEl("svg", { viewBox: "0 0 124 72", width: "86", height: "50", class: "pt-dev-svg", "aria-hidden": "true", focusable: "false" });
       svg.appendChild(svgEl("path", {
-        d: "M28 54 h56 c13 0 22 -7.5 22 -17.5 c0 -9 -8 -15.5 -18 -16 c-2.2 -10 -12 -16 -23.5 -16 c-9 0 -17 4.2 -21.5 10.6 c-2 -.5 -4 -.7 -6 -.7 c-10 0 -18.5 6.5 -19.5 15 C9.5 31 5 36.5 5 42.5 C5 49 14 54 28 54 z",
+        d: "M34 60 h58 c14 0 24 -8.2 24 -19 c0 -10.2 -8.6 -17.5 -20 -18 c-2.5 -10.8 -12.8 -18 -25.4 -18 c-9.6 0 -18.2 4.6 -22.8 11.4 c-2.2 -.6 -4.6 -.8 -7 -.8 c-11 0 -20.2 7.2 -21.2 16.4 C10.4 33.8 6 40 6 46.8 C6 54.4 16.4 60 34 60 z",
         fill: "var(--pt-fill-top)",
         ...st,
       }));
-      svg.appendChild(svgEl("path", { d: "M31 44 h46", stroke: "var(--pt-arrow)", "stroke-width": "1.8", "stroke-dasharray": "4 4", opacity: "0.55" }));
+      // Arcos internos suaves de brillo
+      svg.appendChild(svgEl("path", { d: "M73 11 c9.6 1 16.6 6.8 18 14.5", fill: "none", stroke: "var(--pt-arrow)", "stroke-width": "1.7", "stroke-linecap": "round", opacity: "0.7" }));
+      svg.appendChild(svgEl("path", { d: "M108 38 c1.6 7 -3.2 14.5 -12.2 16.2 h-16", fill: "none", stroke: "var(--pt-arrow)", "stroke-width": "1.7", "stroke-linecap": "round", opacity: "0.7" }));
+      svg.appendChild(svgEl("line", { x1: "64", y1: "54.2", x2: "73", y2: "54.2", stroke: "var(--pt-arrow)", "stroke-width": "1.7", "stroke-linecap": "round", opacity: "0.7" }));
       return svg;
     }
 
     if (type === "server") {
-      const svg = svgEl("svg", { viewBox: "0 0 76 68", width: "58", height: "52", class: "pt-dev-svg", "aria-hidden": "true", focusable: "false" });
-      svg.appendChild(svgEl("rect", { x: "14", y: "5", width: "48", height: "58", rx: "5", fill: "var(--pt-fill-side)", ...st }));
-      svg.appendChild(svgEl("rect", { x: "18", y: "9", width: "40", height: "38", rx: "2.5", fill: "var(--pt-fill-top)", stroke: "var(--pt-stroke)", "stroke-width": "1.3" }));
-      [14, 24, 34].forEach((y) => {
-        svg.appendChild(svgEl("rect", { x: "22", y: String(y), width: "32", height: "6.2", rx: "1.2", fill: "var(--pt-port-bg)" }));
-        svg.appendChild(svgEl("circle", { cx: "27", cy: String(y + 3.1), r: "1.5", fill: "var(--pt-port-up)" }));
+      const svg = svgEl("svg", { viewBox: "0 0 80 92", width: "56", height: "64", class: "pt-dev-svg", "aria-hidden": "true", focusable: "false" });
+      // Chasis vertical redondeado
+      svg.appendChild(svgEl("rect", { x: "10", y: "6", width: "60", height: "80", rx: "8", fill: "var(--pt-fill-side)", ...st }));
+      // Bisel frontal interior
+      svg.appendChild(svgEl("rect", { x: "16", y: "12", width: "48", height: "52", rx: "5", fill: "var(--pt-fill-top)", stroke: "var(--pt-stroke)", "stroke-width": "1.9" }));
+      // 3 bahías horizontales
+      [20, 33, 46].forEach((y) => {
+        svg.appendChild(svgEl("rect", { x: "22", y: String(y), width: "36", height: "7.8", rx: "1.6", fill: "var(--pt-fill-side)", stroke: "var(--pt-stroke)", "stroke-width": "1.7" }));
       });
-      svg.appendChild(svgEl("rect", { x: "22", y: "52", width: "16", height: "5", rx: "1", fill: "var(--pt-arrow)", opacity: "0.7" }));
-      svg.appendChild(svgEl("circle", { cx: "51", cy: "54.5", r: "2.6", fill: "var(--pt-port-up)" }));
+      // Ranura óptica inferior izquierda + LED circular inferior derecho
+      svg.appendChild(svgEl("rect", { x: "21", y: "71", width: "19", height: "5.2", rx: "1.2", fill: "var(--pt-fill-top)", stroke: "var(--pt-stroke)", "stroke-width": "1.7" }));
+      svg.appendChild(svgEl("circle", { cx: "56", cy: "73.6", r: "3.2", fill: "var(--pt-port-up)", stroke: "var(--pt-stroke)", "stroke-width": "1.7" }));
       return svg;
     }
 
@@ -715,10 +735,10 @@
         return { x: cx + vx * t, y: cy + vy * t };
       };
       const iconBounds = (node) => {
-        if (node?.type === "switch") return { hw: 46, hh: 22 };
-        if (node?.type === "router") return { hw: 43, hh: 25 };
-        if (node?.type === "cloud") return { hw: 43, hh: 24 };
-        if (node?.type === "server") return { hw: 29, hh: 26 };
+        if (node?.type === "switch") return { hw: 48, hh: 25 };
+        if (node?.type === "router") return { hw: 43, hh: 27 };
+        if (node?.type === "cloud") return { hw: 43, hh: 25 };
+        if (node?.type === "server") return { hw: 28, hh: 32 };
         return { hw: 39, hh: 24 };
       };
       const triPoints = (x, y, ux, uy, size = 6.8) => {
@@ -1428,12 +1448,18 @@
       return panel;
     }
 
+    function miniIcon(pathD, extra = {}) {
+      const s = svgEl("svg", { viewBox: "0 0 24 24", width: "15", height: "15", fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true", ...extra });
+      s.appendChild(svgEl("path", { d: pathD }));
+      return s;
+    }
+
     function buildActions() {
       const pcs = state.nodes.filter((n) => n.type === "pc" || n.type === "server");
-      const row = el("div", "rlab-actions");
-      const selSrc = el("select");
+      const row = el("div", "rlab-actions pt-sim-bar");
+      const selSrc = el("select", "pt-sim-select");
       selSrc.setAttribute("aria-label", "Origen de prueba");
-      const selDst = el("select");
+      const selDst = el("select", "pt-sim-select");
       selDst.setAttribute("aria-label", "Destino de prueba");
       pcs.forEach((p, idx) => {
         const o1 = el("option", "", p.label); o1.value = p.id;
@@ -1446,10 +1472,11 @@
       if (state.simulation.sourceId && pcs.some((p) => p.id === state.simulation.sourceId)) selSrc.value = state.simulation.sourceId;
       if (state.simulation.targetId && pcs.some((p) => p.id === state.simulation.targetId)) selDst.value = state.simulation.targetId;
 
-      const pingBtn = el("button", "rlab-btn rlab-btn-primary", "Enviar ping");
+      const pingBtn = el("button", "rlab-btn rlab-btn-primary pt-sim-btn");
       pingBtn.type = "button";
       pingBtn.id = "rlab-ping-btn";
       pingBtn.disabled = pcs.length < 2;
+      pingBtn.append(miniIcon("M13 2L3 14h9l-1 8 10-12h-9l1-8z"), el("span", "", "Enviar ping"));
       pingBtn.addEventListener("click", () => {
         broadcastView = null;
         const prep = E.tracePing(state, selSrc.value, selDst.value);
@@ -1461,10 +1488,11 @@
         render();
       });
 
-      const stepBtn = el("button", "rlab-btn", "Paso a paso");
+      const stepBtn = el("button", "rlab-btn pt-sim-btn");
       stepBtn.type = "button";
       stepBtn.id = "rlab-step-btn";
       stepBtn.disabled = pcs.length < 2 && !state.simulation.events.length;
+      stepBtn.append(miniIcon("M5 4l10 8-10 8V4zM19 5v14"), el("span", "", "Paso a paso"));
       stepBtn.addEventListener("click", () => {
         if (!state.simulation.events.length) state = E.tracePing(state, selSrc.value, selDst.value).state;
         state = E.stepSimulation(state).state;
@@ -1474,8 +1502,9 @@
         render();
       });
 
-      const resetBtn = el("button", "rlab-btn", "Reiniciar ejecución");
+      const resetBtn = el("button", "rlab-btn pt-sim-btn");
       resetBtn.type = "button";
+      resetBtn.append(miniIcon("M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"), el("span", "", "Reiniciar ejecución"));
       resetBtn.addEventListener("click", () => {
         broadcastView = null;
         state = E.resetSimulation(state, { clearCaches: true });
@@ -1484,10 +1513,13 @@
         render();
       });
 
-      row.append(selSrc, el("span", "", "→"), selDst, pingBtn, stepBtn, resetBtn);
+      const simLbl = el("span", "pt-sim-label", "Simular Ping:");
+      const fromLbl = el("span", "pt-sim-sub", "Desde");
+      const toLbl = el("span", "pt-sim-sub", "Hacia");
+      row.append(simLbl, fromLbl, selSrc, el("span", "pt-sim-arrow", "→"), toLbl, selDst, pingBtn, stepBtn, resetBtn);
 
       if (caps.ipv6 && (!E.isWasm || E.isV2)) {
-        const p6Btn = el("button", "rlab-btn", "Enviar ping6");
+        const p6Btn = el("button", "rlab-btn pt-sim-btn", "Enviar ping6");
         p6Btn.type = "button";
         p6Btn.id = "rlab-ping6-btn";
         p6Btn.disabled = pcs.length < 2;
@@ -1503,8 +1535,9 @@
         row.appendChild(p6Btn);
       }
 
-      const restoreBtn = el("button", "rlab-btn", isFreeLab ? "Vaciar lienzo" : "Restaurar escenario");
+      const restoreBtn = el("button", "rlab-btn pt-sim-btn");
       restoreBtn.type = "button";
+      restoreBtn.append(miniIcon("M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"), el("span", "", isFreeLab ? "Vaciar lienzo" : "Restaurar escenario"));
       restoreBtn.addEventListener("click", () => {
         state = E.createState(pickInitialTopo());
         selectedId = null;
