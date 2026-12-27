@@ -9,6 +9,7 @@ on:
       - "js/redes-lab-view.js"
       - "js/redes-route.js"
       - "tools/test-redes-wasm-e2e.mjs"
+      - "tools/test-redes-labs-wasm.mjs"
       - ".github/workflows/redes-wasm.yml"
 
 jobs:
@@ -82,3 +83,14 @@ jobs:
 
       - name: Ejecutar recorrido E2E Chromium + benchmark JS vs WASM (prefijo Pages /LibroInteractivo/)
         run: REDES_BASE_PREFIX=/LibroInteractivo/ node tools/test-redes-wasm-e2e.mjs
+
+      - name: Ejecutar E2E de los 8 laboratorios M01–M08 + variantes A/B (sin fallback JS)
+        run: REDES_BASE_PREFIX=/LibroInteractivo/ node tools/test-redes-labs-wasm.mjs
+
+      - name: Publicar capturas de panel (parcial, bloqueado, completo, móvil 390px)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: redes-labs-panel-shots
+          path: test-results/redes-labs-wasm/*.png
+          retention-days: 14
