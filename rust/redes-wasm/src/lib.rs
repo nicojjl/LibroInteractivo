@@ -981,7 +981,7 @@ impl LanEngine {
             None => "null",
         };
         format!(
-            "{{\"ok\":true,\"engine\":\"rust-wasm\",\"schemaVersion\":{},\"rev\":{},\"nodes\":[{}],\"links\":[{}],\"simulation\":{{\"sourceId\":{},\"targetId\":{},\"reached\":{},\"summary\":{},\"events\":[{}]}}}",
+            "{{\"ok\":true,\"engine\":\"rust-wasm\",\"schemaVersion\":{},\"rev\":{},\"nodes\":[{}],\"links\":[{}],\"simulation\":{{\"sourceId\":{},\"targetId\":{},\"reached\":{},\"summary\":{},\"events\":[{}]}}}}",
             SCHEMA_VERSION,
             self.rev,
             nodes_json.join(","),
