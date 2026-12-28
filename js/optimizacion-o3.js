@@ -9,6 +9,7 @@
       stepTitle: "Iteración 0 · Base inicial {s_1, s_2} ↔ Vértice (0, 0)",
       vertex: "(x_1, x_2) = (0, 0), s_1 = 16, s_2 = 14, Z = 0",
       decision: "x_1 tiene el costo reducido más negativo (-60). Entra x_1; razones: 16/2 = 8 y 14/1 = 14 -> sale s_1 (pivote = 2).",
+      rowOps: "Próximas operaciones elementales: F1' = F1 / 2 · F2' = F2 − 1·F1' · Z' = Z + 60·F1' (buscan hacer 1 el pivote y 0 el resto de su columna).",
       headers: ["Base", "x_1", "x_2", "s_1", "s_2", "LD", "Razón"],
       pivotRow: 0,
       pivotCol: 1,
@@ -22,6 +23,7 @@
       stepTitle: "Iteración 1 · Base {x_1, s_2} ↔ Vértice (8, 0)",
       vertex: "(x_1, x_2) = (8, 0), s_1 = 0, s_2 = 6, Z = 480",
       decision: "x_2 aún tiene coeficiente negativo (-20) en fila Z. Entra x_2; razones: 8/0.5 = 16 y 6/1.5 = 4 -> sale s_2 (pivote = 1.5).",
+      rowOps: "Filas actualizadas: F1' = [1, 0.5, 0.5, 0 | 8]; F2' = [0, 1.5, -0.5, 1 | 6]; Z' = [0, -20, 30, 0 | 480]. Siguiente pivote: F2'' = F2' / 1.5 · F1'' = F1' − 0.5·F2'' · Z'' = Z' + 20·F2''.",
       headers: ["Base", "x_1", "x_2", "s_1", "s_2", "LD", "Razón"],
       pivotRow: 1,
       pivotCol: 2,
@@ -35,6 +37,7 @@
       stepTitle: "Iteración 2 (Tabla final) · Base {x_1, x_2} ↔ Vértice óptimo (6, 4)",
       vertex: "(x_1, x_2) = (6, 4), s_1 = 0, s_2 = 0, Z* = 560",
       decision: "Todos los coeficientes de la fila Z son >= 0 (0, 0, 70/3, 40/3). Criterio de parada alcanzado: óptimo único.",
+      rowOps: "Comprobación en el modelo original: 2(6)+4 = 16 ≤ 16 (activa), 6+2(4) = 14 ≤ 14 (activa), Z = 60(6)+50(4) = 560.",
       headers: ["Base", "x_1", "x_2", "s_1", "s_2", "LD", "Razón"],
       pivotRow: -1,
       pivotCol: -1,
@@ -95,9 +98,31 @@
                 <tbody>${rowsHtml}</tbody>
               </table>
             </div>
+            <p class="opt-sx-rowops" style="margin:0.45rem 0 0;font-size:0.86rem;"><strong>Qué fila cambia y por qué:</strong> ${t.rowOps}</p>
+            ${idx === 0 ? html`
+              <div class="opt-guided-check" style="margin-top:0.5rem;">
+                <label>Antes de avanzar: si divides F1 entre el pivote 2, ¿qué valor queda en el <code>LD</code> de la nueva fila <code>x_1</code>?
+                  <input type="number" class="opt-input" style="max-width:6rem;" data-sx-check-ld aria-label="Nuevo LD de F1" />
+                </label>
+                <button type="button" class="code-btn" data-sx-check-btn>Comprobar paso</button>
+                <span class="opt-feedback" data-sx-check-fb aria-live="polite"></span>
+              </div>
+            ` : ""}
           </div>
         `
       );
+      stage.querySelector("[data-sx-check-btn]")?.addEventListener("click", () => {
+        const val = Number(stage.querySelector("[data-sx-check-ld]")?.value);
+        const fb = stage.querySelector("[data-sx-check-fb]");
+        if (!fb) return;
+        if (Math.abs(val - 8) < 1e-6) {
+          fb.textContent = "✓ Correcto: 16 / 2 = 8 (el nuevo valor de x_1 al entrar a la base).";
+          fb.dataset.state = "ok";
+        } else {
+          fb.textContent = "✗ Revisa: divide el LD original de F1 (16) entre el pivote (2).";
+          fb.dataset.state = "err";
+        }
+      });
       live.textContent = `Paso ${idx + 1}. ${t.decision}`;
       function restoreFocus(selector, fallback) {
         const control = stage.querySelector(selector);
