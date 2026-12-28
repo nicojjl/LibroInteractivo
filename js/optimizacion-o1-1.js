@@ -517,6 +517,11 @@ print(res.x, -res.fun)  # [15. 10.] 65.0</code></pre>
           ],
           summaryNote: "Define primero la decisión con su unidad y dominio físico; nunca confundas un parámetro fijo con una incógnita.",
           mountId: "opt-o1-1-relato-map",
+          retrieval: {
+            prompt: "Clasifica la condición «el clúster debe instalar un número entero no negativo de nodos GPU»: ¿define un dominio o una capacidad? Justifica en una frase.",
+            hint: "Pregúntate si limita un recurso compartido entre variables o qué valores individuales puede tomar una variable.",
+            answer: "Define el dominio (x ∈ ℤ≥0): restringe el conjunto de valores admisibles de la variable individual, no el consumo de un recurso compartido.",
+          },
         },
         {
           title: "2. Reglas, unidades y conjunto factible",
@@ -527,6 +532,11 @@ print(res.x, -res.fun)  # [15. 10.] 65.0</code></pre>
           ],
           summaryNote: "Prueba siempre un valor pequeño y un valor en el borde contra la frase original para confirmar el sentido de ≤, ≥ o =.",
           mountId: "opt-o1-1-constraint-builder",
+          retrieval: {
+            prompt: "En la fila «2x₁ + 3x₂ ≤ 90», el lado izquierdo combina [min/h]·[h] y el derecho está en [h]. ¿Por qué falla esa fila aunque ambos lados usen números positivos?",
+            hint: "Multiplica explícitamente las unidades de cada término antes de comparar con 90.",
+            answer: "Falla por inconsistencia dimensional: 2x₁ + 3x₂ está en minutos y no puede compararse con 90 horas (habría que convertir 90 h a 5400 min o pasar los coeficientes a horas/hora).",
+          },
         },
         {
           title: "3. Cómo se construye el objetivo",

@@ -567,12 +567,26 @@
               <p class="opt-intro-lead">${spec.introduccion.lead}</p>
               <div class="opt-intro-layout ${lesson.id === "opt-o0-2" ? "has-aside" : ""}" data-opt-intro-layout>
                 <div class="opt-intro-reading">
-                  ${spec.introduccion.sections.map(({ title, question, paragraphs, mountId, summaryNote }, idx) => html`
+                  ${spec.introduccion.sections.map(({ title, question, paragraphs, mountId, summaryNote, retrieval }, idx) => html`
                     <section class="opt-intro-tramo" data-tramo="${idx + 1}">
                       <h3>${title}</h3>
                       ${question ? html`<p class="opt-tramo-question"><strong>Pregunta guía:</strong> ${question}</p>` : ""}
                       ${paragraphs.map((paragraph) => html`<p>${paragraph}</p>`)}
                       ${mountId ? html`<div id="${mountId}" class="opt-tramo-mount"></div>` : ""}
+                      ${retrieval ? html`
+                        <div class="opt-mini-check opt-retrieval-box" data-opt-retrieval>
+                          <p class="opt-review-kicker">Recuperación activa</p>
+                          <p>${retrieval.prompt}</p>
+                          <label class="sr-only" for="ret-${lesson.id}-${idx}">Tu motivo antes de ver la pauta</label>
+                          <textarea id="ret-${lesson.id}-${idx}" class="opt-solver-textarea" rows="2" placeholder="Escribe primero tu respuesta y el motivo…"></textarea>
+                          <div class="opt-guided-actions">
+                            ${retrieval.hint ? html`<details class="opt-visual-alt"><summary>Ver pista</summary><p>${retrieval.hint}</p></details>` : ""}
+                            <button type="button" class="code-btn" data-opt-reveal>Comprobar pauta</button>
+                          </div>
+                          <div class="opt-retrieval-answer" data-opt-answer hidden>
+                            <p><strong>Pauta:</strong> ${retrieval.answer}</p>
+                          </div>
+                        </div>` : ""}
                       ${summaryNote ? html`<p class="opt-tramo-takeaway"><strong>Idea clave:</strong> ${summaryNote}</p>` : ""}
                     </section>
                   `)}
@@ -824,11 +838,13 @@
   function mountIntroGlossary(article, catalog, glossaryTerms) {
     if (!article || !Array.isArray(glossaryTerms) || !glossaryTerms.length) return;
     const intro = article.querySelector("[data-opt-intro]");
-    const layout = intro?.querySelector("[data-opt-intro-layout]");
-    const aside = intro?.querySelector(".opt-intro-aside");
-    const box = intro?.querySelector("[data-opt-gloss-box]");
-    const toggle = intro?.querySelector("[data-opt-gloss-toggle]");
-    if (!intro || !layout || !aside || !box) return;
+    if (!intro || intro.dataset.glossBound) return;
+    intro.dataset.glossBound = "1";
+    const layout = intro.querySelector("[data-opt-intro-layout]");
+    const aside = intro.querySelector(".opt-intro-aside");
+    const box = intro.querySelector("[data-opt-gloss-box]");
+    const toggle = intro.querySelector("[data-opt-gloss-toggle]");
+    if (!layout || !aside || !box) return;
 
     const catByName = new Map((catalog?.glossary || []).map((g) => [g.term.toLowerCase(), g]));
     const defs = glossaryTerms.map((item) => {
@@ -977,6 +993,9 @@
       }
     });
 
+    // Recuperación activa se monta por mountRetrieval(article) para aplicar a todas las clases.
+    mountRetrieval(article);
+
     // Convertir TODAS las apariciones de cada término en prosa (incluso repetidas).
     const sorted = [...defs].sort((a, b) => b.term.length - a.term.length);
     const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -1019,6 +1038,25 @@
     });
   }
 
+  function mountRetrieval(article) {
+    if (!article) return;
+    article.querySelectorAll("[data-opt-retrieval]").forEach((card) => {
+      if (card.dataset.retBound) return;
+      card.dataset.retBound = "1";
+      const btn = card.querySelector("[data-opt-reveal]");
+      const ans = card.querySelector("[data-opt-answer]");
+      const hint = card.querySelector("details");
+      hint?.addEventListener("toggle", () => {
+        if (hint.open && ans) ans.hidden = true;
+      });
+      btn?.addEventListener("click", () => {
+        if (hint) hint.open = false;
+        if (ans) ans.hidden = false;
+        btn.disabled = true;
+      });
+    });
+  }
+
   PyBook.optTemplates = {
     DEFAULT_SECTION_ORDER,
     LAYOUT_PRESETS,
@@ -1035,5 +1073,6 @@
     renderGraphStage,
     mountOptStepper,
     mountIntroGlossary,
+    mountRetrieval,
   };
 })();
