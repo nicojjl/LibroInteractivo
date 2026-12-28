@@ -303,6 +303,14 @@ print(res.x, -res.fun)  # [15. 10.] 65.0</code></pre>
         "Datos: consumos por hora, topes semanales y aportes fijos",
         "Control: valida unidades por fila, sentido (≤/≥) y borde",
       ],
+      glossaryTerms: [
+        { term: "variables de decisión", english: "decision variables", definition: "Cantidades controlables que el modelo debe determinar, cada una con significado, unidad y dominio físico.", lessonId: "opt-o1-1" },
+        { term: "parámetros fijos", english: "parameters", definition: "Datos conocidos del caso (consumos unitarios, capacidades, aportes) que no se eligen durante la optimización.", lessonId: "opt-o1-1" },
+        { term: "conjunto factible", english: "feasible region", definition: "Conjunto de todos los planes que satisfacen simultáneamente todas las restricciones y el dominio.", lessonId: "opt-o1-3" },
+        { term: "restricción", english: "constraint", definition: "Regla matemática (≤, ≥ o =) que limita los valores permitidos por capacidad, cuota o balance.", lessonId: "opt-o1-1" },
+        { term: "integralidad", english: "integrality", definition: "Exigencia de que una variable tome solo valores enteros (por ejemplo, número de equipos completos).", lessonId: "opt-o4-1" },
+        { term: "función objetivo", english: "objective function", definition: "Expresión que asigna un puntaje o costo numérico a cada plan factible para ordenarlos.", lessonId: "opt-o1-1" },
+      ],
     },
     layoutMode: "modelamiento",
     preguntaInicial: {
@@ -359,6 +367,9 @@ print(res.x, -res.fun)  # [15. 10.] 65.0</code></pre>
     cierre: "Cierre: ya cuentas con un protocolo verificable para pasar de un encargo verbal a un modelo matemático consistente. En la siguiente clase distinguirás cuándo basta encontrar una solución factible (CSP) y cuándo optimizar un objetivo (COP).",
     nextLesson: { id: "opt-o1-2", label: "Continuar con O1-2: CSP vs. COP →" },
     mount(article) {
+      const cat = PyBook._ctx?.optCatalog;
+      const spec = PyBook.optLessonSpecs["opt-o1-1"];
+      PyBook.optTemplates.mountIntroGlossary(article, cat, spec.introduccion?.glossaryTerms);
       PyBook.optTemplates.mountOptStepper(article.querySelector("#opt-o1-1-anim"), O11_ANIMATION);
       mountO11Guided(article.querySelector("#opt-o1-1-prac"));
       mountO11Exercises(article.querySelector("#opt-o1-1-ejercicios"));

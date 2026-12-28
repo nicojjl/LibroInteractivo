@@ -821,6 +821,204 @@
     }
   }
 
+  function mountIntroGlossary(article, catalog, glossaryTerms) {
+    if (!article || !Array.isArray(glossaryTerms) || !glossaryTerms.length) return;
+    const intro = article.querySelector("[data-opt-intro]");
+    const layout = intro?.querySelector("[data-opt-intro-layout]");
+    const aside = intro?.querySelector(".opt-intro-aside");
+    const box = intro?.querySelector("[data-opt-gloss-box]");
+    const toggle = intro?.querySelector("[data-opt-gloss-toggle]");
+    if (!intro || !layout || !aside || !box) return;
+
+    const catByName = new Map((catalog?.glossary || []).map((g) => [g.term.toLowerCase(), g]));
+    const defs = glossaryTerms.map((item) => {
+      const term = typeof item === "string" ? item : item.term;
+      const fromCat = catByName.get(term.toLowerCase());
+      return {
+        term,
+        english: (typeof item === "object" && item.english) || fromCat?.english || "",
+        definition: (typeof item === "object" && item.definition) || fromCat?.definition || "",
+        lessonId: (typeof item === "object" && item.lessonId) || fromCat?.lessonId || "opt-glosario",
+      };
+    });
+    const byTerm = new Map(defs.map((d) => [d.term.toLowerCase(), d]));
+    let lastTrigger = null;
+    let inlineNode = null;
+
+    function isNarrow() {
+      return intro.getBoundingClientRect().width < 580 || window.innerWidth < 680;
+    }
+
+    function clearInline() {
+      if (inlineNode) { inlineNode.remove(); inlineNode = null; }
+    }
+
+    function closeGlossary({ returnFocus = false } = {}) {
+      clearInline();
+      box.hidden = true;
+      box.replaceChildren();
+      if (!layout.classList.contains("has-aside")) {
+        aside.hidden = true;
+      }
+      layout.classList.remove("is-glossary-open");
+      if (toggle) toggle.setAttribute("aria-expanded", "false");
+      if (returnFocus && lastTrigger && lastTrigger.isConnected) lastTrigger.focus();
+      lastTrigger = null;
+    }
+
+    function buildDefCard(entry, showIndexBtn = false) {
+      const card = document.createElement("div");
+      card.className = "opt-gloss-card";
+      card.setAttribute("role", "region");
+      card.setAttribute("aria-label", entry ? `Definición: ${entry.term}` : "Índice de términos");
+
+      const head = document.createElement("div");
+      head.className = "opt-gloss-card-head";
+      const strong = document.createElement("strong");
+      strong.textContent = entry ? entry.term : "Glosario de la clase";
+      head.append(strong);
+      if (entry?.english) {
+        const en = document.createElement("span");
+        en.setAttribute("lang", "en");
+        en.className = "opt-gloss-en";
+        en.textContent = ` (${entry.english})`;
+        strong.append(en);
+      }
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "code-btn opt-gloss-close";
+      closeBtn.setAttribute("aria-label", "Cerrar glosario");
+      closeBtn.textContent = "Cerrar";
+      closeBtn.addEventListener("click", () => closeGlossary({ returnFocus: true }));
+      head.append(closeBtn);
+      card.append(head);
+
+      if (entry) {
+        const p = document.createElement("p");
+        p.textContent = entry.definition;
+        card.append(p);
+        const foot = document.createElement("p");
+        foot.className = "opt-gloss-foot";
+        const link = document.createElement("a");
+        link.href = `#${entry.lessonId}`;
+        link.textContent = entry.lessonId === "opt-glosario" ? "Ver glosario completo" : "Ver clase de origen";
+        foot.append(link);
+        if (showIndexBtn) {
+          const allBtn = document.createElement("button");
+          allBtn.type = "button";
+          allBtn.className = "code-btn";
+          allBtn.textContent = "Todos los términos";
+          allBtn.addEventListener("click", () => openIndex(lastTrigger));
+          foot.append(" ", allBtn);
+        }
+        card.append(foot);
+      } else {
+        const list = document.createElement("ul");
+        list.className = "opt-gloss-index";
+        for (const d of defs) {
+          const li = document.createElement("li");
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "opt-gloss-index-btn";
+          b.textContent = d.term;
+          b.addEventListener("click", () => openTerm(d, lastTrigger || toggle));
+          li.append(b);
+          list.append(li);
+        }
+        card.append(list);
+      }
+      return { card, closeBtn };
+    }
+
+    function openTerm(entry, trigger) {
+      clearInline();
+      lastTrigger = trigger || toggle;
+      const { card, closeBtn } = buildDefCard(entry, true);
+      if (isNarrow() && trigger && trigger.closest("p")) {
+        inlineNode = document.createElement("div");
+        inlineNode.className = "opt-gloss-inline";
+        inlineNode.setAttribute("data-gloss-inline", "");
+        inlineNode.append(card);
+        trigger.closest("p").insertAdjacentElement("afterend", inlineNode);
+        if (!layout.classList.contains("has-aside")) aside.hidden = true;
+        layout.classList.remove("is-glossary-open");
+        closeBtn.focus({ preventScroll: true });
+      } else {
+        box.replaceChildren(card);
+        box.hidden = false;
+        aside.hidden = false;
+        layout.classList.add("is-glossary-open");
+        if (toggle) toggle.setAttribute("aria-expanded", "true");
+        closeBtn.focus({ preventScroll: true });
+      }
+    }
+
+    function openIndex(trigger) {
+      clearInline();
+      lastTrigger = trigger || toggle;
+      const { card, closeBtn } = buildDefCard(null, false);
+      box.replaceChildren(card);
+      box.hidden = false;
+      aside.hidden = false;
+      layout.classList.add("is-glossary-open");
+      if (toggle) toggle.setAttribute("aria-expanded", "true");
+      closeBtn.focus({ preventScroll: true });
+    }
+
+    toggle?.addEventListener("click", () => {
+      if (!box.hidden && layout.classList.contains("is-glossary-open")) closeGlossary({ returnFocus: true });
+      else openIndex(toggle);
+    });
+
+    intro.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && (!box.hidden || inlineNode)) {
+        e.preventDefault();
+        closeGlossary({ returnFocus: true });
+      }
+    });
+
+    // Convertir TODAS las apariciones de cada término en prosa (incluso repetidas).
+    const sorted = [...defs].sort((a, b) => b.term.length - a.term.length);
+    const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const rx = new RegExp(`(^|[^\\p{L}\\p{N}_])(${sorted.map((d) => esc(d.term)).join("|")})(?=[^\\p{L}\\p{N}_]|$)`, "giu");
+    intro.querySelectorAll(".opt-intro-reading p:not(.opt-tramo-question):not(.opt-tramo-takeaway)").forEach((p) => {
+      const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      let n;
+      while ((n = walker.nextNode())) {
+        if (!n.parentElement?.closest("button, a, code, math") && n.nodeValue?.trim()) nodes.push(n);
+      }
+      for (const tn of nodes) {
+        const val = tn.nodeValue;
+        rx.lastIndex = 0;
+        let lastIdx = 0;
+        let m;
+        let changed = false;
+        const frag = document.createDocumentFragment();
+        while ((m = rx.exec(val)) !== null) {
+          const entry = byTerm.get(m[2].toLowerCase());
+          if (!entry) continue;
+          changed = true;
+          const start = m.index + m[1].length;
+          if (start > lastIdx) frag.append(document.createTextNode(val.slice(lastIdx, start)));
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-gloss-term";
+          btn.dataset.optTerm = entry.term.toLowerCase();
+          btn.setAttribute("aria-haspopup", "region");
+          btn.textContent = m[2];
+          btn.addEventListener("click", () => openTerm(entry, btn));
+          frag.append(btn);
+          lastIdx = start + m[2].length;
+        }
+        if (changed) {
+          if (lastIdx < val.length) frag.append(document.createTextNode(val.slice(lastIdx)));
+          tn.replaceWith(frag);
+        }
+      }
+    });
+  }
+
   PyBook.optTemplates = {
     DEFAULT_SECTION_ORDER,
     LAYOUT_PRESETS,
@@ -836,5 +1034,6 @@
     renderSimplexTableau,
     renderGraphStage,
     mountOptStepper,
+    mountIntroGlossary,
   };
 })();
