@@ -4590,8 +4590,10 @@ font-weight: 400;
 color: var(--fg-muted);
 }
 .opt-gloss-close {
-padding: 0.2rem 0.5rem;
+padding: 0.25rem 0.6rem;
 font-size: 0.8rem;
+flex-shrink: 0;
+white-space: nowrap;
 }
 .opt-gloss-foot {
 margin: 0.45rem 0 0;
