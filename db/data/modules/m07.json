@@ -96,6 +96,8 @@
           "heading": "Dependencia transitiva en Taller Nexo",
           "paragraphs": [
             "Si productos guarda proveedor_id y también correo_proveedor, entonces correo_proveedor depende de proveedor_id y solo indirectamente de productos.id. Al mover correo_proveedor a proveedores, un JOIN por proveedor_id reconstruye exactamente las filas originales sin pérdida ni duplicados.",
+            "Correspondencia álgebra relacional ↔ SQL: selección σ_{precio>100}(P) equivale a `WHERE precio > 100`; proyección π_{sku,nombre}(P) equivale a `SELECT DISTINCT sku, nombre`; reunión natural P ⋈ Prov equivale a `JOIN proveedores ON ...`. La descomposición sin pérdida exige que el atributo común sea superclave en al menos una de las dos tablas resultantes; la preservación de dependencias asegura que cada DF pueda verificarse sin necesidad de hacer JOIN.",
+            "BCNF vs. 3FN (cuándo BCNF aporta algo extra): en `inscripcion(alumno, curso, profesor)` con reglas `profesor → curso` y `(alumno, curso) → profesor`, la tabla SÍ está en 3FN (porque `curso` es atributo primo), pero viola BCNF porque `profesor` no es superclave. Al descomponer en `(profesor, curso)` y `(alumno, profesor)` desaparece la redundancia, aunque `(alumno, curso) → profesor` deja de verificarse en una sola tabla (trade-off entre BCNF y preservación de dependencias).",
             "Excepción intencional: el precio_unitario en un ítem histórico de factura SÍ se copia al momento de la venta, porque representa el precio histórico de esa transacción, no el precio vigente del catálogo."
           ],
           "callout": "Normaliza los datos maestros (catálogo, clientes, proveedores). Congela en tablas de hechos los valores históricos que no deben cambiar retroactivamente."
