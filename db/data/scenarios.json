@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "project": "Taller Nexo (Inventario y Órdenes)",
+  "scenarios": [
+    {
+      "id": "taller-base",
+      "title": "Taller Nexo · Esquema completo",
+      "description": "Sucursales, categorías, productos, proveedores, órdenes y movimientos de stock con claves foráneas activas.",
+      "defaultSql": "SELECT p.sku, p.nombre, c.nombre AS categoria, p.precio, p.stock\nFROM productos p\nJOIN categorias c ON c.id = p.categoria_id\nORDER BY p.precio DESC;",
+      "examples": [
+        {
+          "label": "Productos bajo stock",
+          "sql": "SELECT sku, nombre, stock, stock_min\nFROM productos\nWHERE stock < stock_min\nORDER BY stock ASC;"
+        },
+        {
+          "label": "Resumen por categoría",
+          "sql": "SELECT c.nombre AS categoria, COUNT(p.id) AS productos, SUM(p.stock) AS unidades\nFROM categorias c\nLEFT JOIN productos p ON p.categoria_id = c.id\nGROUP BY c.id, c.nombre\nORDER BY unidades DESC;"
+        },
+        {
+          "label": "Probar violación FK (IntegrityError)",
+          "sql": "INSERT INTO productos (sku, nombre, categoria_id, proveedor_id, precio, stock, stock_min)\nVALUES ('ERR-99', 'Prueba inválida', 999, 1, 1000, 1, 1);"
+        },
+        {
+          "label": "Probar error de sintaxis (OperationalError)",
+          "sql": "SELEC sku, nombre FROM productos;"
+        },
+        {
+          "label": "Plan de ejecución (EXPLAIN)",
+          "sql": "EXPLAIN QUERY PLAN\nSELECT * FROM movimientos WHERE producto_id = 1 AND tipo = 'SALIDA';"
+        }
+      ],
+      "setupSql": "CREATE TABLE sucursales (\n  id INTEGER PRIMARY KEY,\n  codigo TEXT NOT NULL UNIQUE,\n  nombre TEXT NOT NULL,\n  ciudad TEXT NOT NULL\n);\nCREATE TABLE categorias (\n  id INTEGER PRIMARY KEY,\n  nombre TEXT NOT NULL UNIQUE\n);\nCREATE TABLE proveedores (\n  id INTEGER PRIMARY KEY,\n  nombre TEXT NOT NULL UNIQUE,\n  correo TEXT NOT NULL UNIQUE\n);\nCREATE TABLE productos (\n  id INTEGER PRIMARY KEY,\n  sku TEXT NOT NULL UNIQUE,\n  nombre TEXT NOT NULL,\n  categoria_id INTEGER NOT NULL REFERENCES categorias(id) ON DELETE RESTRICT,\n  proveedor_id INTEGER NOT NULL REFERENCES proveedores(id) ON DELETE RESTRICT,\n  precio INTEGER NOT NULL CHECK (precio > 0),\n  stock INTEGER NOT NULL DEFAULT 0 CHECK (stock >= 0),\n  stock_min INTEGER NOT NULL DEFAULT 2 CHECK (stock_min >= 0)\n);\nCREATE TABLE tecnicos (\n  id INTEGER PRIMARY KEY,\n  nombre TEXT NOT NULL,\n  sucursal_id INTEGER NOT NULL REFERENCES sucursales(id),\n  especialidad TEXT\n);\nCREATE TABLE ordenes (\n  id INTEGER PRIMARY KEY,\n  codigo TEXT NOT NULL UNIQUE,\n  sucursal_id INTEGER NOT NULL REFERENCES sucursales(id),\n  tecnico_id INTEGER REFERENCES tecnicos(id),\n  estado TEXT NOT NULL CHECK (estado IN ('ABIERTA','CERRADA','CANCELADA')),\n  creada_en TEXT NOT NULL\n);\nCREATE TABLE movimientos (\n  id INTEGER PRIMARY KEY,\n  producto_id INTEGER NOT NULL REFERENCES productos(id) ON DELETE RESTRICT,\n  orden_id INTEGER REFERENCES ordenes(id) ON DELETE SET NULL,\n  tipo TEXT NOT NULL CHECK (tipo IN ('ENTRADA','SALIDA','AJUSTE')),\n  cantidad INTEGER NOT NULL CHECK (cantidad > 0),\n  fecha TEXT NOT NULL\n);\nINSERT INTO sucursales (id, codigo, nombre, ciudad) VALUES\n  (1, 'S-CTR', 'Taller Centro', 'Santiago'),\n  (2, 'S-NRT', 'Taller Norte', 'La Serena'),\n  (3, 'S-SUR', 'Taller Sur', 'Concepción');\nINSERT INTO categorias (id, nombre) VALUES\n  (1, 'Eléctricas'),\n  (2, 'Medición'),\n  (3, 'Fijación'),\n  (4, 'Seguridad');\nINSERT INTO proveedores (id, nombre, correo) VALUES\n  (1, 'FerreSur', 'ventas@ferresur.example'),\n  (2, 'ElectroRed', 'pedidos@electrored.example'),\n  (3, 'SafePro', 'soporte@safepro.example');\nINSERT INTO productos (id, sku, nombre, categoria_id, proveedor_id, precio, stock, stock_min) VALUES\n  (1, 'EL-101', 'Taladro percutor 750W', 1, 2, 68000, 6, 3),\n  (2, 'EL-102', 'Esmeril angular', 1, 2, 49000, 2, 4),\n  (3, 'MD-201', 'Multímetro digital', 2, 2, 32000, 5, 3),\n  (4, 'MD-202', 'Calibre pie de rey', 2, 1, 24000, 1, 2),\n  (5, 'FJ-301', 'Juego llaves Allen', 3, 1, 15000, 12, 5),\n  (6, 'FJ-302', 'Remachadora manual', 3, 1, 28000, 3, 3);\nINSERT INTO tecnicos (id, nombre, sucursal_id, especialidad) VALUES\n  (1, 'Camila Vera', 1, 'Electricidad'),\n  (2, 'Diego Pino', 1, 'Mecánica'),\n  (3, 'Lucía Soto', 2, NULL),\n  (4, 'Tomás Ríos', 3, 'Diagnóstico');\nINSERT INTO ordenes (id, codigo, sucursal_id, tecnico_id, estado, creada_en) VALUES\n  (1, 'OT-001', 1, 1, 'CERRADA', '2026-10-01'),\n  (2, 'OT-002', 1, 2, 'ABIERTA', '2026-10-04'),\n  (3, 'OT-003', 2, NULL, 'ABIERTA', '2026-10-06'),\n  (4, 'OT-004', 3, 4, 'CANCELADA', '2026-10-07');\nINSERT INTO movimientos (id, producto_id, orden_id, tipo, cantidad, fecha) VALUES\n  (1, 1, NULL, 'ENTRADA', 10, '2026-09-20'),\n  (2, 1, 1, 'SALIDA', 4, '2026-10-01'),\n  (3, 2, NULL, 'ENTRADA', 5, '2026-09-21'),\n  (4, 2, 2, 'SALIDA', 3, '2026-10-04'),\n  (5, 3, NULL, 'ENTRADA', 5, '2026-09-22'),\n  (6, 4, 1, 'SALIDA', 1, '2026-10-02'),\n  (7, 5, NULL, 'ENTRADA', 12, '2026-09-25'),\n  (8, 6, 3, 'SALIDA', 2, '2026-10-06');"
+    },
+    {
+      "id": "transacciones-stock",
+      "title": "Transacciones y rollback",
+      "description": "Escenario limpio para practicar BEGIN, UPDATE, COMMIT y ROLLBACK con restricción CHECK (stock >= 0).",
+      "defaultSql": "SELECT id, nombre, stock FROM cuentas_stock ORDER BY id;",
+      "examples": [
+        {
+          "label": "Transferir con COMMIT",
+          "sql": "BEGIN;\nUPDATE cuentas_stock SET stock = stock - 3 WHERE id = 1;\nUPDATE cuentas_stock SET stock = stock + 3 WHERE id = 2;\nCOMMIT;\nSELECT * FROM cuentas_stock ORDER BY id;"
+        },
+        {
+          "label": "Intentar sobre-descontar y revertir",
+          "sql": "BEGIN;\nUPDATE cuentas_stock SET stock = stock + 5 WHERE id = 2;\nUPDATE cuentas_stock SET stock = stock - 99 WHERE id = 1;"
+        },
+        {
+          "label": "Ejecutar ROLLBACK",
+          "sql": "ROLLBACK;\nSELECT * FROM cuentas_stock ORDER BY id;"
+        }
+      ],
+      "setupSql": "CREATE TABLE cuentas_stock (\n  id INTEGER PRIMARY KEY,\n  nombre TEXT NOT NULL UNIQUE,\n  stock INTEGER NOT NULL CHECK (stock >= 0)\n);\nINSERT INTO cuentas_stock (id, nombre, stock) VALUES\n  (1, 'Bodega Central', 10),\n  (2, 'Taller Norte', 2),\n  (3, 'Taller Sur', 4);"
+    },
+    {
+      "id": "indices-rendimiento",
+      "title": "Índices y EXPLAIN QUERY PLAN",
+      "description": "Escenario con 600 registros generados con CTE recursiva para comparar SCAN TABLE frente a SEARCH USING INDEX.",
+      "defaultSql": "EXPLAIN QUERY PLAN\nSELECT id, cliente, total\nFROM eventos_venta\nWHERE cliente = 'cliente-042' AND estado = 'PAGADA';",
+      "examples": [
+        {
+          "label": "Crear índice compuesto",
+          "sql": "CREATE INDEX idx_ev_cliente_estado ON eventos_venta (cliente, estado);\nEXPLAIN QUERY PLAN\nSELECT id, cliente, total\nFROM eventos_venta\nWHERE cliente = 'cliente-042' AND estado = 'PAGADA';"
+        },
+        {
+          "label": "Ver conteo total",
+          "sql": "SELECT COUNT(*) AS filas, COUNT(DISTINCT cliente) AS clientes FROM eventos_venta;"
+        }
+      ],
+      "setupSql": "CREATE TABLE eventos_venta (\n  id INTEGER PRIMARY KEY,\n  cliente TEXT NOT NULL,\n  estado TEXT NOT NULL,\n  total INTEGER NOT NULL\n);\nWITH RECURSIVE seq(n) AS (\n  SELECT 1 UNION ALL SELECT n + 1 FROM seq WHERE n < 600\n)\nINSERT INTO eventos_venta (id, cliente, estado, total)\nSELECT\n  n,\n  printf('cliente-%03d', ((n - 1) % 120) + 1),\n  CASE WHEN n % 5 = 0 THEN 'ANULADA' WHEN n % 3 = 0 THEN 'PENDIENTE' ELSE 'PAGADA' END,\n  1000 + (n * 37) % 19000\nFROM seq;"
+    }
+  ]
+}

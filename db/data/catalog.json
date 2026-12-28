@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "welcomeId": "db-bienvenida",
+  "labId": "db-laboratorio",
+  "finalExamId": "db-examen-final",
+  "title": "Bases de datos y diseño de datos",
+  "modules": [
+    {
+      "id": "m01",
+      "code": "M01",
+      "title": "Modelado de datos",
+      "summary": "Entidades, relaciones 1:N/N:M y requisitos ambiguos en Taller Nexo.",
+      "dataFile": "db/data/modules/m01.json",
+      "examId": "db-m01-examen",
+      "lessons": [
+        { "id": "db-m01-l1", "code": "M01·C1", "title": "Entidades, atributos y relaciones", "duration": "20 min" },
+        { "id": "db-m01-l2", "code": "M01·C2", "title": "De requisitos ambiguos a diagrama ER", "duration": "20 min" }
+      ]
+    },
+    {
+      "id": "m02",
+      "code": "M02",
+      "title": "Esquema y restricciones",
+      "summary": "Tipos, PK, UNIQUE, CHECK y claves foráneas activas.",
+      "dataFile": "db/data/modules/m02.json",
+      "examId": "db-m02-examen",
+      "lessons": [
+        { "id": "db-m02-l1", "code": "M02·C1", "title": "Claves primarias, NOT NULL, UNIQUE y CHECK", "duration": "20 min" },
+        { "id": "db-m02-l2", "code": "M02·C2", "title": "FOREIGN KEY y PRAGMA foreign_keys = ON", "duration": "20 min" }
+      ]
+    },
+    {
+      "id": "m03",
+      "code": "M03",
+      "title": "Consultas SELECT",
+      "summary": "Filtrado, ordenamiento y lógica trivaluada de NULL.",
+      "dataFile": "db/data/modules/m03.json",
+      "examId": "db-m03-examen",
+      "lessons": [
+        { "id": "db-m03-l1", "code": "M03·C1", "title": "SELECT, WHERE, ORDER BY y LIMIT", "duration": "20 min" },
+        { "id": "db-m03-l2", "code": "M03·C2", "title": "NULL, IS NULL y COALESCE sin trampas", "duration": "20 min" }
+      ]
+    },
+    {
+      "id": "m04",
+      "code": "M04",
+      "title": "JOIN y cardinalidad",
+      "summary": "INNER/LEFT JOIN y cómo evitar fan-out en sumas.",
+      "dataFile": "db/data/modules/m04.json",
+      "examId": "db-m04-examen",
+      "lessons": [
+        { "id": "db-m04-l1", "code": "M04·C1", "title": "INNER JOIN vs LEFT JOIN", "duration": "20 min" },
+        { "id": "db-m04-l2", "code": "M04·C2", "title": "Cardinalidad y multiplicación de filas", "duration": "20 min" }
+      ]
+    },
+    {
+      "id": "m05",
+      "code": "M05",
+      "title": "GROUP BY y HAVING",
+      "summary": "Agregaciones confiables y diferencia entre WHERE y HAVING.",
+      "dataFile": "db/data/modules/m05.json",
+      "examId": "db-m05-examen",
+      "lessons": [
+        { "id": "db-m05-l1", "code": "M05·C1", "title": "COUNT, SUM, AVG y agrupaciones", "duration": "20 min" },
+        { "id": "db-m05-l2", "code": "M05·C2", "title": "WHERE frente a HAVING y grupos vacíos", "duration": "20 min" }
+      ]
+    },
+    {
+      "id": "m06",
+      "code": "M06",
+      "title": "Subconsultas y WITH",
+      "summary": "IN/EXISTS, trampa de NOT IN con NULL y CTE legibles.",
+      "dataFile": "db/data/modules/m06.json",
+      "examId": "db-m06-examen",
+      "lessons": [
+        { "id": "db-m06-l1", "code": "M06·C1", "title": "Subconsultas escalares, IN y EXISTS", "duration": "20 min" },
+        { "id": "db-m06-l2", "code": "M06·C2", "title": "CTE con WITH para dividir el problema", "duration": "20 min" }
+      ]
+    },
+    {
+      "id": "m07",
+      "code": "M07",
+      "title": "Normalización",
+      "summary": "Anomalías, 1FN, 2FN, 3FN y criterios prácticos.",
+      "dataFile": "db/data/modules/m07.json",
+      "examId": "db-m07-examen",
+      "lessons": [
+        { "id": "db-m07-l1", "code": "M07·C1", "title": "Anomalías, 1FN y 2FN", "duration": "20 min" },
+        { "id": "db-m07-l2", "code": "M07·C2", "title": "3FN y descomposición sin pérdida", "duration": "20 min" }
+      ]
+    },
+    {
+      "id": "m08",
+      "code": "M08",
+      "title": "Transacciones ACID",
+      "summary": "Atomicidad, BEGIN/COMMIT/ROLLBACK y consistencia.",
+      "dataFile": "db/data/modules/m08.json",
+      "examId": "db-m08-examen",
+      "lessons": [
+        { "id": "db-m08-l1", "code": "M08·C1", "title": "BEGIN, COMMIT y ROLLBACK en stock", "duration": "20 min" },
+        { "id": "db-m08-l2", "code": "M08·C2", "title": "Propiedades ACID y recuperación", "duration": "20 min" }
+      ]
+    },
+    {
+      "id": "m09",
+      "code": "M09",
+      "title": "Concurrencia e índices",
+      "summary": "WAL, bloqueos, B-tree y EXPLAIN QUERY PLAN.",
+      "dataFile": "db/data/modules/m09.json",
+      "examId": "db-m09-examen",
+      "lessons": [
+        { "id": "db-m09-l1", "code": "M09·C1", "title": "Concurrencia, bloqueos y modo WAL", "duration": "20 min" },
+        { "id": "db-m09-l2", "code": "M09·C2", "title": "Índices B-tree y EXPLAIN QUERY PLAN", "duration": "20 min" }
+      ]
+    },
+    {
+      "id": "m10",
+      "code": "M10",
+      "title": "Integración desde Python",
+      "summary": "sqlite3, consultas parametrizadas y manejo de errores.",
+      "dataFile": "db/data/modules/m10.json",
+      "examId": "db-m10-examen",
+      "lessons": [
+        { "id": "db-m10-l1", "code": "M10·C1", "title": "sqlite3, context managers y parámetros ?", "duration": "20 min" },
+        { "id": "db-m10-l2", "code": "M10·C2", "title": "IntegrityError, OperationalError y pruebas", "duration": "20 min" }
+      ]
+    }
+  ]
+}
