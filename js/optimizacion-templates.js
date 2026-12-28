@@ -483,19 +483,22 @@
             <p class="opt-review-kicker">Práctica de aplicación</p><p>${lesson.extension.practice}</p>
             <details><summary>Ver solución</summary><p>${lesson.extension.answer}</p></details>
           </section>` : ""}
-        ${key === "ejerciciosAutonomos" && sequence ? html`
-          <section class="opt-meta-card opt-block" data-opt-section="problemaTransferencia">
-            <h2>Problema nuevo sin pistas</h2>
-            ${sequence.new.level ? html`<p class="opt-review-kicker">Transferencia ${sequence.new.level}</p>` : ""}
-            <p>${sequence.new.statement}</p>
-            <p>${sequence.new.prompt}</p>
-            <details><summary>Verificar después de resolver</summary><p>${sequence.new.answer}</p></details>
-          </section>` : ""}
-        ${key === "ejerciciosAutonomos" && pilot ? html`
-          <section class="opt-meta-card opt-block" data-opt-section="errorComun" aria-label="Error común">
-            ${spec.lessonPilot ? html`<h2>Error común</h2>` : html`<p class="opt-review-kicker">Error común</p>`}
-            ${pilot.errorId ? renderRemediation(catalog, pilot) : html`<p>${pilot.error}</p>`}
-          </section>` : ""}
+        ${key === "ejerciciosAutonomos" && (sequence || pilot) ? html`
+          <div class="opt-closing-pair">
+            ${sequence ? html`
+              <section class="opt-meta-card opt-block opt-block-transferencia" data-opt-section="problemaTransferencia">
+                <h2>Problema nuevo sin pistas</h2>
+                ${sequence.new.level ? html`<p class="opt-review-kicker">Transferencia ${sequence.new.level}</p>` : ""}
+                <p>${sequence.new.statement}</p>
+                <p>${sequence.new.prompt}</p>
+                <details><summary>Verificar después de resolver</summary><p>${sequence.new.answer}</p></details>
+              </section>` : ""}
+            ${pilot ? html`
+              <section class="opt-meta-card opt-block opt-block-error" data-opt-section="errorComun" aria-label="Error común">
+                ${spec.lessonPilot ? html`<h2>Error común</h2>` : html`<p class="opt-review-kicker">Error común</p>`}
+                ${pilot.errorId ? renderRemediation(catalog, pilot) : html`<p>${pilot.error}</p>`}
+              </section>` : ""}
+          </div>` : ""}
         ${key === "resumen" && pilot ? html`
           <section class="opt-meta-card opt-block" data-opt-section="ticketSalida">
             <h2>Ticket de salida</h2>
