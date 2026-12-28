@@ -1,0 +1,149 @@
+{
+  "moduleId": "m01",
+  "lessons": [
+    {
+      "id": "ia-m01-l1",
+      "code": "M01·C1",
+      "title": "LLM, tokens y ventana de contexto",
+      "duration": "20 min",
+      "objective": "Distinguir salida plausible de salida verificada y planificar el presupuesto de la ventana de contexto en NotaClave.",
+      "sections": [
+        {
+          "heading": "Un modelo predice tokens plausibles, no verdades verificadas",
+          "paragraphs": [
+            "En nuestro proyecto evolutivo «NotaClave» (buscador de notas y catálogo Markdown), un modelo de lenguaje (LLM) procesa texto dividido en tokens (subpalabras) y genera el siguiente token más probable según su entrenamiento y el contexto recibido.",
+            "Por esa arquitectura, una respuesta redactada con seguridad puede inventar nombres de funciones, citas o números. La fluidez no equivale a exactitud: toda afirmación que afecte código, datos o usuarios necesita verificación externa."
+          ],
+          "widget": {
+            "type": "context-budget",
+            "title": "Simulador de presupuesto de contexto (16 000 tokens)",
+            "windowTokens": 16000
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Un LLM entrega una explicación clara de una API y menciona el método buscar_hibrido(). ¿Qué paso corresponde antes de usarlo en NotaClave?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Comprobar que exista en el repositorio o documentación.",
+              "feedback": "La verificación externa separa salida plausible de una API real."
+            },
+            {
+              "id": "b",
+              "text": "Aumentar la temperatura del modelo para confirmar si repite el nombre.",
+              "feedback": "Subir la temperatura añade aleatoriedad; no verifica hechos."
+            },
+            {
+              "id": "c",
+              "text": "Confiar en el nombre porque la respuesta incluye un ejemplo ordenado.",
+              "feedback": "Un modelo puede inventar ejemplos completos para métodos inexistentes."
+            }
+          ],
+          "answer": "a"
+        },
+        {
+          "prompt": "Si el prompt de sistema, el RAG y el diff superan la ventana de contexto, ¿qué riesgo real ocurre?",
+          "options": [
+            {
+              "id": "a",
+              "text": "El sistema activa automáticamente un índice SQL para guardar el exceso.",
+              "feedback": "El modelo no crea índices SQL por su cuenta."
+            },
+            {
+              "id": "b",
+              "text": "Se truncan instrucciones o fragmentos clave y empeora la precisión de la respuesta.",
+              "feedback": "Exacto: perder reglas o líneas del diff produce respuestas incompletas."
+            },
+            {
+              "id": "c",
+              "text": "El navegador convierte los tokens extra en comentarios HTML visibles.",
+              "feedback": "La ventana de contexto es un límite de la API del modelo, no del DOM."
+            }
+          ],
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "ia-m01-l2",
+      "code": "M01·C2",
+      "title": "Verificación de afirmaciones y citas",
+      "duration": "20 min",
+      "objective": "Separar hechos respaldados por fuentes concretas de extrapolaciones o citas fabricadas.",
+      "sections": [
+        {
+          "heading": "Protocolo mínimo de verificación",
+          "paragraphs": [
+            "Cuando NotaClave responde a una pregunta citando notas internas, cada afirmación debe mapearse a un fragmento real con identificador de documento y línea. Una cita válida no solo existe: realmente sostiene lo que dice el texto."
+          ],
+          "table": {
+            "headers": [
+              "Tipo de afirmación",
+              "Verificación mínima"
+            ],
+            "rows": [
+              [
+                "Referencia a archivo o función",
+                "Búsqueda exacta en el repositorio / pruebas"
+              ],
+              [
+                "Cita a una nota de NotaClave",
+                "Abrir doc_id y confirmar soporte literal"
+              ],
+              [
+                "Cifra o rendimiento",
+                "Ejecutar benchmark reproducible y guardar salida"
+              ]
+            ]
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "¿Cuándo se considera realmente válida una cita generada por el asistente de NotaClave?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Cuando el enlace tiene un formato Markdown correcto y un título coherente.",
+              "feedback": "Un enlace bien formateado puede apuntar a un archivo que no respalda la frase."
+            },
+            {
+              "id": "b",
+              "text": "Cuando aparece al menos dos veces dentro de la misma respuesta del modelo.",
+              "feedback": "La repetición no valida la existencia ni el contenido de la fuente."
+            },
+            {
+              "id": "c",
+              "text": "Cuando la fuente existe realmente y su contenido respalda la afirmación citada.",
+              "feedback": "Exacto: existencia + soporte semántico."
+            }
+          ],
+          "answer": "c"
+        },
+        {
+          "prompt": "Un resumen dice: «la migración bajó el tiempo a 40 ms según notas/perf.md», pero ese archivo no contiene ninguna cifra. ¿Cómo clasificas esa frase?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Afirmación sin respaldo (cifra inventada) que debe retirarse o medirse en prueba.",
+              "feedback": "No se puede publicar una métrica inventada aunque el archivo sí exista."
+            },
+            {
+              "id": "b",
+              "text": "Aproximación válida mientras se mantenga dentro del orden de magnitud.",
+              "feedback": "Sin medición registrada no existe orden de magnitud verificable."
+            },
+            {
+              "id": "c",
+              "text": "Problema exclusivo del CSS de la tabla de resultados en móvil.",
+              "feedback": "Es un error de veracidad del contenido, no de estilos."
+            }
+          ],
+          "answer": "a"
+        }
+      ]
+    }
+  ]
+}

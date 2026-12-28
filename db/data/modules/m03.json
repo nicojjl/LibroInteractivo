@@ -79,7 +79,7 @@
           "options": [
             {
               "id": "a",
-              "text": "Trae columnas innecesarias y puede romper clientes si cambia el esquema.",
+              "text": "Trae columnas innecesarias y puede romper al cliente si cambia el orden o esquema.",
               "feedback": "Listar columnas explícitas deja un contrato claro y reduce E/S."
             },
             {

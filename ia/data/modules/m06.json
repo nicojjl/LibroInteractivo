@@ -1,0 +1,128 @@
+{
+  "moduleId": "m06",
+  "lessons": [
+    {
+      "id": "ia-m06-l1",
+      "code": "M06·C1",
+      "title": "Evals de prompts y agentes",
+      "duration": "20 min",
+      "objective": "Construir un conjunto pequeño y repetible de casos de evaluación antes de tocar prompts o modelos.",
+      "sections": [
+        {
+          "heading": "No evalúes a ojo con un único ejemplo",
+          "paragraphs": [
+            "Cambiar una línea del prompt para arreglar el caso 1 suele romper el caso 4. Un conjunto de evals reúne entradas reales (casos normales, bordes y negativos donde el sistema debe abstenerse) junto con criterios objetivos (formato JSON, cita existente, ausencia de fuga de datos)."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "¿Qué tipo de caso suele faltar en una suite básica de evals RAG y causa los errores más graves en producción?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Consultas repetidas idénticas copiadas tres veces seguidas.",
+              "feedback": "Repetir la misma entrada no amplía cobertura."
+            },
+            {
+              "id": "b",
+              "text": "Consultas únicamente en mayúsculas para probar la fuente del botón.",
+              "feedback": "La tipografía visual no evalúa al recuperador ni al modelo."
+            },
+            {
+              "id": "c",
+              "text": "Preguntas sin respuesta en la base donde el sistema debe abstenerse.",
+              "feedback": "Detecta si el modelo inventa hechos cuando no hay contexto suficiente."
+            }
+          ],
+          "answer": "c"
+        },
+        {
+          "prompt": "¿Por qué conviene ejecutar los evals cada vez que cambias de modelo o versión de prompt?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Para detectar regresiones medibles antes de afectar a usuarios reales.",
+              "feedback": "Un modelo más nuevo puede mejorar un caso y empeorar otro."
+            },
+            {
+              "id": "b",
+              "text": "Porque las APIs exigen adjuntar un archivo de evals en cada petición HTTP.",
+              "feedback": "No es un requisito de la API; es ingeniería de calidad."
+            },
+            {
+              "id": "c",
+              "text": "Para reducir automáticamente a cero el costo de los tokens de salida.",
+              "feedback": "Ejecutar evals tiene costo, pero evita fallos más caros."
+            }
+          ],
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "ia-m06-l2",
+      "code": "M06·C2",
+      "title": "Medición real: mediana, p95 y costo",
+      "duration": "20 min",
+      "objective": "Distinguir latencia típica (mediana) de cola lenta (p95) sin dejarse engañar por el promedio.",
+      "sections": [
+        {
+          "heading": "Por qué el promedio esconde los picos",
+          "paragraphs": [
+            "Si 9 peticiones tardan 150 ms y 1 tarda 2400 ms, el promedio es 375 ms (no describe ni al usuario típico ni al lento). La mediana (p50) muestra la experiencia típica y p95 muestra el umbral que experimenta el 5 % más lento. Experimenta abajo cambiando el valor atípico."
+          ],
+          "widget": {
+            "type": "latency-p95",
+            "title": "Calculadora interactiva: Promedio vs Mediana vs p95",
+            "defaultSamples": "120, 135, 140, 142, 150, 160, 175, 180, 190, 2400"
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Una consulta cambia de 150 ms en todas sus llamadas a tener un 5 % de picos de 4 segundos. ¿Qué métrica alerta más claramente del problema?",
+          "options": [
+            {
+              "id": "a",
+              "text": "La mediana (p50), porque siempre captura los valores más extremos.",
+              "feedback": "La mediana ignora la cola extrema por definición."
+            },
+            {
+              "id": "b",
+              "text": "El p95, porque expone la cola lenta real.",
+              "feedback": "Exacto: p95 hace visible la latencia de cola."
+            },
+            {
+              "id": "c",
+              "text": "El mínimo observado, porque refleja la mejor capacidad del servidor.",
+              "feedback": "El mínimo nunca detecta degradaciones de cola."
+            }
+          ],
+          "answer": "b"
+        },
+        {
+          "prompt": "Para comparar dos prompts con rigor, ¿cómo deben medirse sus latencias?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Estimando el tiempo a partir de la longitud del archivo fuente.",
+              "feedback": "No sustituye una medición real."
+            },
+            {
+              "id": "b",
+              "text": "Midiendo una sola vez cada prompt en distintos horarios del día.",
+              "feedback": "Una muestra única no distingue mejora real de fluctuación."
+            },
+            {
+              "id": "c",
+              "text": "Repeticiones iguales reportando mediana y p95.",
+              "feedback": "Controlar el escenario y repetir reduce el ruido de red y caché."
+            }
+          ],
+          "answer": "c"
+        }
+      ]
+    }
+  ]
+}

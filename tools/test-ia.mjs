@@ -1,0 +1,130 @@
+#!/usr/bin/env node
+/**
+ * Pruebas unitarias + Chromium del curso Ingeniería de software con IA (ia/).
+ * Uso:
+ *   node tools/test-ia.mjs --unit
+ *   node tools/test-ia.mjs
+ */
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import http from "node:http";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const UNIT_ONLY = process.argv.includes("--unit");
+const MIME = { ".html":"text/html; charset=utf-8", ".js":"application/javascript; charset=utf-8", ".mjs":"application/javascript; charset=utf-8", ".css":"text/css; charset=utf-8", ".json":"application/json; charset=utf-8", ".svg":"image/svg+xml", ".png":"image/png", ".woff2":"font/woff2", ".wasm":"application/wasm" };
+
+function startStaticServer(root) {
+  return new Promise((resolve) => {
+    const server = http.createServer((req, res) => {
+      const urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
+      const filePath = path.join(root, urlPath === "/" ? "index.html" : urlPath);
+      if (!filePath.startsWith(root) || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+        res.writeHead(404); res.end("Not found"); return;
+      }
+      res.writeHead(200, { "Content-Type": MIME[path.extname(filePath)] || "application/octet-stream" });
+      fs.createReadStream(filePath).pipe(res);
+    });
+    server.listen(0, "127.0.0.1", () => resolve(server));
+  });
+}
+
+function loadJson(rel) {
+  return JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8"));
+}
+
+const catalog = loadJson("ia/data/catalog.json");
+const examsData = loadJson("ia/data/exams.json");
+assert.equal(catalog.modules.length, 8, "Se esperan 8 módulos en Ingeniería con IA.");
+assert.ok(examsData.finalProject?.rubric?.length >= 5, "Falta rúbrica del proyecto final IA.");
+
+const examIds = new Set(examsData.exams.map((e) => e.id));
+const keys = { a: 0, b: 0, c: 0 };
+let total = 0;
+let uniqueLongest = 0;
+
+for (const mod of catalog.modules) {
+  assert.ok(examIds.has(mod.examId), `Falta examen ${mod.examId}`);
+  const data = loadJson(mod.dataFile);
+  assert.equal(data.lessons.length, mod.lessons.length);
+  for (const l of data.lessons) {
+    for (const q of l.quiz || []) {
+      total++;
+      keys[q.answer]++;
+      const maxLen = Math.max(...q.options.map((o) => o.text.length));
+      const longest = q.options.filter((o) => o.text.length === maxLen);
+      if (longest.length === 1 && longest[0].id === q.answer) uniqueLongest++;
+    }
+  }
+}
+console.log(`IA quiz: total=${total}, keys=${JSON.stringify(keys)}, uniqueLongest=${uniqueLongest}/${total} (${((uniqueLongest / total) * 100).toFixed(1)}%)`);
+for (const [k, v] of Object.entries(keys)) {
+  assert.ok(v / total <= 0.45, `Clave '${k}' concentrada (${v}/${total})`);
+}
+assert.ok(uniqueLongest / total <= 0.5, `Sesgo de longitud excesivo: ${uniqueLongest}/${total}`);
+
+if (UNIT_ONLY) process.exit(0);
+
+const { chromium } = await import("@playwright/test");
+const srv = await startStaticServer(ROOT);
+const port = srv.address().port;
+const baseUrl = `http://127.0.0.1:${port}/index.html`;
+let browser;
+try {
+  browser = await chromium.launch({ headless: true });
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
+
+  // Portada + overflow 390px
+  await page.goto(`${baseUrl}#ia-bienvenida`, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector(".ia-hero h1");
+  assert.match(await page.textContent(".ia-hero h1"), /Ingeniería de software con IA/);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false, "Overflow en #ia-bienvenida a 390px");
+
+  // Widget de ventana de contexto (M01·C1)
+  await page.goto(`${baseUrl}#ia-m01-l1`, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector('[data-ia-widget="context-budget"]');
+  assert.match(await page.textContent('[data-ia-widget="context-budget"] .ia-status'), /Dentro del presupuesto/);
+  await page.locator('[data-ia-widget="context-budget"] input[type="range"]').nth(1).fill("14000");
+  await page.locator('[data-ia-widget="context-budget"] input[type="range"]').nth(1).dispatchEvent("input");
+  assert.match(await page.textContent('[data-ia-widget="context-budget"] .ia-status'), /Desborde:/);
+
+  // Widget revisor de diff (M05·C1)
+  await page.goto(`${baseUrl}#ia-m05-l1`, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector('[data-ia-widget="diff-review"]');
+  await page.locator('[data-ia-widget="diff-review"] .ia-diff-line').nth(2).click();
+  await page.locator('[data-ia-widget="diff-review"] button.ia-btn-primary').click();
+  assert.match(await page.textContent('[data-ia-widget="diff-review"] .ia-feedback'), /✓ Revisión exacta/);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false, "Overflow en #ia-m05-l1 a 390px");
+
+  // Widget mediana/p95 (M06·C2)
+  await page.goto(`${baseUrl}#ia-m06-l2`, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector('[data-ia-widget="latency-p95"]');
+  assert.match(await page.textContent('[data-ia-widget="latency-p95"] .ia-status'), /p95=2400 ms/);
+
+  // Proyecto final + rúbrica persistida + solución de referencia
+  await page.goto(`${baseUrl}#ia-proyecto-final`, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#ia-rubric-card");
+  await page.locator("#ia-rubric-card select").first().selectOption("10");
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem("pybook_ia_state_v1") || "{}").rubric?.spec === 10);
+  assert.match(await page.textContent("#ia-rubric-total"), /10\/50/);
+
+  if (process.env.SAVE_IA_SHOTS) {
+    fs.mkdirSync(process.env.SAVE_IA_SHOTS, { recursive: true });
+    await page.goto(`${baseUrl}#ia-m05-l1`, { waitUntil: "domcontentloaded" });
+    await page.waitForSelector('[data-ia-widget="diff-review"]');
+    await page.screenshot({ path: path.join(process.env.SAVE_IA_SHOTS, "ia-diff-390.png"), fullPage: true });
+    await page.evaluate(() => document.documentElement.setAttribute("data-theme", "coal"));
+    await page.screenshot({ path: path.join(process.env.SAVE_IA_SHOTS, "ia-diff-coal-390.png"), fullPage: true });
+  }
+
+  assert.deepEqual(errors, [], `Errores de consola/JS en IA:\n${errors.join("\n")}`);
+  console.log("✅ test-ia.mjs Chromium OK (widgets contexto/diff/p95, rúbrica persistida, 390px sin overflow, 0 errores).");
+} finally {
+  if (browser) await browser.close();
+  srv.close();
+}

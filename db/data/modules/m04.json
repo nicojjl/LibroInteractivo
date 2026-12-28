@@ -25,7 +25,7 @@
           "options": [
             {
               "id": "a",
-              "text": "En la cláusula ON del LEFT JOIN, conservando categorías sin pareja.",
+              "text": "En la cláusula ON del LEFT JOIN, para conservar categorías sin productos coincidentes.",
               "feedback": "Filtrar la tabla derecha dentro de ON mantiene las filas de la izquierda con NULL."
             },
             {
@@ -51,7 +51,7 @@
             },
             {
               "id": "b",
-              "text": "Cuando toda fila izquierda tiene al menos una coincidencia en la derecha.",
+              "text": "Cuando toda fila de la izquierda tiene al menos una coincidencia en la tabla derecha.",
               "feedback": "Si no hay filas sin pareja, no hay filas que rellenar con NULL."
             },
             {
@@ -98,7 +98,7 @@
             },
             {
               "id": "c",
-              "text": "Porque cada producto se repite por movimiento y su stock se suma varias veces.",
+              "text": "Porque cada producto se repite por movimiento y su stock se suma varias veces en total.",
               "feedback": "Ese efecto se llama fan-out o multiplicación de filas en un JOIN 1:N."
             }
           ],
@@ -109,7 +109,7 @@
           "options": [
             {
               "id": "a",
-              "text": "Agregar movimientos en una subconsulta o CTE antes de unirla con productos.",
+              "text": "Agregar movimientos en una subconsulta o CTE y luego unirla con la tabla productos.",
               "feedback": "Garantiza relación 1:1 al unir y evita multiplicar p.stock."
             },
             {

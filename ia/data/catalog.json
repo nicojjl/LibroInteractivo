@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "welcomeId": "ia-bienvenida",
+  "finalProjectId": "ia-proyecto-final",
+  "title": "Ingeniería de software con IA",
+  "modules": [
+    {
+      "id": "m01",
+      "code": "M01",
+      "title": "LLM, contexto y verificación",
+      "summary": "Tokens, salida plausible vs verificada, presupuesto de contexto y citas.",
+      "dataFile": "ia/data/modules/m01.json",
+      "examId": "ia-m01-examen",
+      "lessons": [
+        { "id": "ia-m01-l1", "code": "M01·C1", "title": "LLM, tokens y ventana de contexto", "duration": "20 min" },
+        { "id": "ia-m01-l2", "code": "M01·C2", "title": "Verificación de afirmaciones y citas", "duration": "20 min" }
+      ]
+    },
+    {
+      "id": "m02",
+      "code": "M02",
+      "title": "Embeddings, RAG y MCP",
+      "summary": "Recuperación semántica, grounding y llamadas a herramientas idempotentes.",
+      "dataFile": "ia/data/modules/m02.json",
+      "examId": "ia-m02-examen",
+      "lessons": [
+        { "id": "ia-m02-l1", "code": "M02·C1", "title": "Embeddings, similitud y RAG", "duration": "20 min" },
+        { "id": "ia-m02-l2", "code": "M02·C2", "title": "Tool calling y contratos MCP", "duration": "20 min" }
+      ]
+    },
+    {
+      "id": "m03",
+      "code": "M03",
+      "title": "Agentes y lectura de código",
+      "summary": "Límites operativos, guardrails y explorar un repositorio antes de delegar.",
+      "dataFile": "ia/data/modules/m03.json",
+      "examId": "ia-m03-examen",
+      "lessons": [
+        { "id": "ia-m03-l1", "code": "M03·C1", "title": "Agentes, límites y guardrails", "duration": "20 min" },
+        { "id": "ia-m03-l2", "code": "M03·C2", "title": "Leer un repositorio antes de delegar", "duration": "20 min" }
+      ]
+    },
+    {
+      "id": "m04",
+      "code": "M04",
+      "title": "Especificar y particionar",
+      "summary": "Requisitos claros, criterios de aceptación y diffs pequeños.",
+      "dataFile": "ia/data/modules/m04.json",
+      "examId": "ia-m04-examen",
+      "lessons": [
+        { "id": "ia-m04-l1", "code": "M04·C1", "title": "De encargo ambiguo a criterios verificables", "duration": "20 min" },
+        { "id": "ia-m04-l2", "code": "M04·C2", "title": "Particionar tareas y acotar diffs", "duration": "20 min" }
+      ]
+    },
+    {
+      "id": "m05",
+      "code": "M05",
+      "title": "Revisión de diffs y depuración",
+      "summary": "Auditar código generado y depurar mediante hipótesis comprobables.",
+      "dataFile": "ia/data/modules/m05.json",
+      "examId": "ia-m05-examen",
+      "lessons": [
+        { "id": "ia-m05-l1", "code": "M05·C1", "title": "Revisión crítica de diffs de IA", "duration": "20 min" },
+        { "id": "ia-m05-l2", "code": "M05·C2", "title": "Depuración basada en hipótesis", "duration": "20 min" }
+      ]
+    },
+    {
+      "id": "m06",
+      "code": "M06",
+      "title": "Evals y rendimiento",
+      "summary": "Suites de evaluación de regresión y medición con mediana y p95.",
+      "dataFile": "ia/data/modules/m06.json",
+      "examId": "ia-m06-examen",
+      "lessons": [
+        { "id": "ia-m06-l1", "code": "M06·C1", "title": "Evals de prompts y agentes", "duration": "20 min" },
+        { "id": "ia-m06-l2", "code": "M06·C2", "title": "Medición real: mediana, p95 y costo", "duration": "20 min" }
+      ]
+    },
+    {
+      "id": "m07",
+      "code": "M07",
+      "title": "Seguridad y privacidad",
+      "summary": "Inyección indirecta de prompts, mínimo privilegio y secretos.",
+      "dataFile": "ia/data/modules/m07.json",
+      "examId": "ia-m07-examen",
+      "lessons": [
+        { "id": "ia-m07-l1", "code": "M07·C1", "title": "Fronteras de confianza e inyección", "duration": "20 min" },
+        { "id": "ia-m07-l2", "code": "M07·C2", "title": "Secretos, privacidad y registros", "duration": "20 min" }
+      ]
+    },
+    {
+      "id": "m08",
+      "code": "M08",
+      "title": "CI, entrega y recuperación",
+      "summary": "Revisión independiente, pipelines automáticos, rollback y postmortem.",
+      "dataFile": "ia/data/modules/m08.json",
+      "examId": "ia-m08-examen",
+      "lessons": [
+        { "id": "ia-m08-l1", "code": "M08·C1", "title": "CI y revisión independiente", "duration": "20 min" },
+        { "id": "ia-m08-l2", "code": "M08·C2", "title": "Despliegue gradual y recuperación", "duration": "20 min" }
+      ]
+    }
+  ]
+}

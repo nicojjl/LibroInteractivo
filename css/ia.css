@@ -1,0 +1,143 @@
+/* Estilos del curso Ingeniería de software con IA.
+ * Usa exclusivamente variables de tema de LibroInteractivo para paper, light, coal y ayu.
+ */
+.ia-course-shell { display: flex; flex-direction: column; gap: 1.5rem; max-width: 56rem; margin: 0 auto; }
+.ia-hero {
+  border: 1px solid var(--border);
+  background: var(--callout-bg);
+  border-radius: 10px;
+  padding: 1.25rem 1.35rem;
+}
+.ia-hero-kicker {
+  margin: 0 0 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.ia-hero h1 { margin: 0 0 0.5rem; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; }
+.ia-hero p { margin: 0 0 0.85rem; color: var(--fg-muted); }
+.ia-hero-actions, .ia-btn-row, .ia-meta-row { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
+.ia-meta-row { margin-top: 0.8rem; font-size: 0.84rem; color: var(--fg-muted); }
+.ia-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--code-card-bg);
+  color: var(--fg);
+  font-size: 0.82rem;
+}
+.ia-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--control-border);
+  background: var(--bg);
+  color: var(--fg);
+  border-radius: 7px;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+.ia-btn-primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+[data-theme="coal"] .ia-btn-primary,
+[data-theme="ayu"] .ia-btn-primary { color: var(--bg); }
+.ia-btn:focus-visible, .ia-textarea:focus-visible, .ia-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.ia-module-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr)); gap: 0.85rem; }
+.ia-module-card, .ia-card, .ia-widget, .ia-quiz-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--code-card-bg);
+  padding: 0.95rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.ia-module-card h3 { margin: 0; font-size: 1rem; }
+.ia-module-card p { margin: 0; font-size: 0.88rem; color: var(--fg-muted); flex: 1; }
+.ia-module-links { display: flex; flex-wrap: wrap; gap: 0.45rem; font-size: 0.86rem; }
+.ia-module-links a { color: var(--accent-link); text-decoration: none; font-weight: 600; }
+.ia-module-links a:hover, .ia-module-links a:focus-visible { text-decoration: underline; }
+
+.ia-lesson-header { border-bottom: 1px solid var(--border); padding-bottom: 0.8rem; }
+.ia-section { display: flex; flex-direction: column; gap: 0.65rem; }
+.ia-section h2 { margin: 0.25rem 0 0.1rem; font-size: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+.ia-callout {
+  border-left: 4px solid var(--callout-border);
+  background: var(--callout-bg);
+  padding: 0.8rem 1rem;
+  border-radius: 0 8px 8px 0;
+}
+.ia-code-block {
+  margin: 0;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--code-fg);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84rem;
+  line-height: 1.48;
+  overflow-x: auto;
+  white-space: pre;
+}
+.ia-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+.ia-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+.ia-table th, .ia-table td { padding: 0.45rem 0.65rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.ia-table th { background: var(--table-header-bg); font-weight: 700; }
+.ia-table tr:last-child td { border-bottom: none; }
+.ia-figure { margin: 0.4rem 0; border: 1px solid var(--border); border-radius: 10px; background: var(--code-card-bg); padding: 0.85rem; overflow-x: auto; }
+.ia-figure svg { width: 100%; min-width: 540px; height: auto; display: block; }
+.ia-figure figcaption { margin-top: 0.5rem; font-size: 0.84rem; color: var(--fg-muted); }
+
+/* Simulador de presupuesto de contexto */
+.ia-slider-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.7rem; }
+.ia-slider-row { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem; }
+.ia-slider-row input[type="range"] { width: 100%; accent-color: var(--accent); }
+.ia-meter { height: 14px; border-radius: 999px; background: var(--callout-bg); border: 1px solid var(--border); overflow: hidden; }
+.ia-meter-fill { height: 100%; background: var(--accent); transition: width 0.15s ease; }
+.ia-meter-fill.is-over { background: var(--viz-del); }
+.ia-status { font-size: 0.86rem; padding: 0.55rem 0.75rem; border-radius: 7px; border: 1px solid var(--border); background: var(--callout-bg); }
+.ia-status.is-ok { border-color: var(--viz-add); background: var(--viz-add-bg); }
+.ia-status.is-warn { border-color: var(--viz-del); background: var(--viz-del-bg); }
+
+/* Revisor de diff */
+.ia-diff-lines { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; }
+.ia-diff-line {
+  display: flex; gap: 0.5rem; align-items: flex-start; text-align: left; width: 100%;
+  border: none; border-bottom: 1px solid var(--border); background: var(--bg); color: var(--fg);
+  padding: 0.35rem 0.6rem; cursor: pointer; font: inherit; overflow-x: auto;
+}
+.ia-diff-line:last-child { border-bottom: none; }
+.ia-diff-line.is-add { background: var(--viz-add-bg); }
+.ia-diff-line.is-del { background: var(--viz-del-bg); }
+.ia-diff-line.is-selected { outline: 2px solid var(--accent); outline-offset: -2px; font-weight: 700; }
+.ia-diff-num { min-width: 2rem; color: var(--fg-muted); user-select: none; }
+
+.ia-quiz-options { display: flex; flex-direction: column; gap: 0.45rem; }
+.ia-quiz-opt {
+  text-align: left; padding: 0.55rem 0.75rem; border: 1px solid var(--control-border);
+  border-radius: 7px; background: var(--bg); color: var(--fg); cursor: pointer; font-size: 0.9rem; line-height: 1.4;
+}
+.ia-quiz-opt.is-correct { border-color: var(--viz-add); background: var(--viz-add-bg); }
+.ia-quiz-opt.is-wrong { border-color: var(--viz-del); background: var(--viz-del-bg); }
+.ia-feedback { font-size: 0.88rem; padding: 0.55rem 0.75rem; border-radius: 7px; border: 1px solid var(--border); background: var(--callout-bg); }
+.ia-textarea, .ia-input {
+  width: 100%; box-sizing: border-box; border: 1px solid var(--control-border); border-radius: 8px;
+  padding: 0.6rem 0.75rem; background: var(--bg); color: var(--fg); font-family: inherit; font-size: 0.9rem;
+}
+.ia-textarea { min-height: 5.5rem; resize: vertical; }
+.ia-rubric-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+.ia-rubric-row:last-child { border-bottom: none; }
+.ia-details summary { cursor: pointer; font-weight: 600; font-size: 0.88rem; color: var(--accent-link); }
+.ia-nav-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.65rem; padding-top: 0.75rem; border-top: 1px solid var(--border); font-size: 0.9rem; }
+@media (max-width: 480px) {
+  .ia-hero, .ia-card, .ia-widget, .ia-quiz-card { padding: 0.8rem; }
+  .ia-btn { width: 100%; }
+}

@@ -1,0 +1,297 @@
+{
+  "version": 1,
+  "exams": [
+    {
+      "id": "ia-m01-examen",
+      "moduleCode": "M01",
+      "title": "Examen M01 · LLM, contexto y verificación",
+      "description": "Confirma tu criterio sobre tokens, límites de contexto y verificación de fuentes.",
+      "questions": [
+        {
+          "prompt": "Un modelo cita el archivo docs/arquitectura.md#L12 pero esa línea no contiene la regla afirmada. ¿Qué procede?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Retirar la afirmación o reemplazarla por evidencia verificada.",
+              "feedback": "Una cita que no sostiene la frase invalida la afirmación."
+            },
+            {
+              "id": "b",
+              "text": "Mantener la cita porque el archivo sí existe en el repositorio.",
+              "feedback": "Existencia del archivo no equivale a soporte literal."
+            },
+            {
+              "id": "c",
+              "text": "Cambiar el número de línea a L1 para generalizar la referencia.",
+              "feedback": "Falsifica aún más la trazabilidad."
+            }
+          ],
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "ia-m02-examen",
+      "moduleCode": "M02",
+      "title": "Examen M02 · Embeddings, RAG y MCP",
+      "description": "Evalúa recuperación híbrida, abstención e idempotencia en herramientas.",
+      "questions": [
+        {
+          "prompt": "Para encontrar tanto códigos exactos (ERR-42) como preguntas en lenguaje natural en NotaClave, ¿qué arquitectura es más sólida?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Solo prompt de sistema largo con toda la base copiada a mano.",
+              "feedback": "No escala y desborda la ventana de contexto."
+            },
+            {
+              "id": "b",
+              "text": "Búsqueda híbrida (léxica FTS + embeddings) con citas verificables.",
+              "feedback": "Une precisión literal y cercanía semántica."
+            },
+            {
+              "id": "c",
+              "text": "Eliminar los embeddings y buscar solo por primera letra del título.",
+              "feedback": "Pierde demasiada relevancia semántica."
+            }
+          ],
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "ia-m03-examen",
+      "moduleCode": "M03",
+      "title": "Examen M03 · Agentes y lectura de código",
+      "description": "Verifica controles operativos y lectura previa del repositorio.",
+      "questions": [
+        {
+          "prompt": "Antes de delegar una mejora en un repo desconocido, ¿qué acción evita romper contratos ocultos?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Pedir directamente reescribir el proyecto desde cero.",
+              "feedback": "Descarta reglas y pruebas ya validadas."
+            },
+            {
+              "id": "b",
+              "text": "Omitir las pruebas existentes para reducir el tamaño del diff.",
+              "feedback": "Aumenta el riesgo de regresiones silenciosas."
+            },
+            {
+              "id": "c",
+              "text": "Inspeccionar arquitectura, scripts de build y pruebas del área afectada.",
+              "feedback": "Alinea el cambio con las convenciones reales."
+            }
+          ],
+          "answer": "c"
+        }
+      ]
+    },
+    {
+      "id": "ia-m04-examen",
+      "moduleCode": "M04",
+      "title": "Examen M04 · Especificar y particionar",
+      "description": "Comprueba criterios de aceptación medibles y diffs pequeños.",
+      "questions": [
+        {
+          "prompt": "¿Cuál encargo produce un diff más fácil de revisar y probar?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Filtrar por etiqueta en /buscar, máximo 20 filas y prueba unitaria de caso vacío.",
+              "feedback": "Acota alcance, contrato y verificación."
+            },
+            {
+              "id": "b",
+              "text": "Mejorar toda la experiencia del sitio para que se vea profesional.",
+              "feedback": "Demasiado amplio y subjetivo."
+            },
+            {
+              "id": "c",
+              "text": "Cambiar backend, estilos, tipografías y despliegue en un único commit.",
+              "feedback": "Mezcla cambios no relacionados e impide revertir parcialmente."
+            }
+          ],
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "ia-m05-examen",
+      "moduleCode": "M05",
+      "title": "Examen M05 · Revisión de diffs y depuración",
+      "description": "Detecta malas prácticas en diffs generados por IA.",
+      "questions": [
+        {
+          "prompt": "Un diff usa f\"SELECT * FROM notas WHERE id = {nid}\" y captura except Exception: pass. ¿Cuál es tu veredicto?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Aprobar si la función pasa una prueba con nid = 1.",
+              "feedback": "El camino feliz no detecta inyección ni silenciamiento de errores."
+            },
+            {
+              "id": "b",
+              "text": "Rechazar: parametrizar con ? y propagar o registrar errores específicos.",
+              "feedback": "Corrige ambos riesgos de raíz."
+            },
+            {
+              "id": "c",
+              "text": "Aprobar agregando un comentario que advierta tener cuidado.",
+              "feedback": "Un comentario no mitiga una vulnerabilidad real."
+            }
+          ],
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "ia-m06-examen",
+      "moduleCode": "M06",
+      "title": "Examen M06 · Evals y rendimiento",
+      "description": "Evalúa casos de regresión y lectura de mediana vs p95.",
+      "questions": [
+        {
+          "prompt": "En 20 peticiones, 19 tardan 100 ms y 1 tarda 3000 ms. ¿Qué describe mejor el impacto en cola?",
+          "options": [
+            {
+              "id": "a",
+              "text": "La mediana (100 ms) como única métrica del tablero.",
+              "feedback": "Oculta completamente el pico de 3 segundos."
+            },
+            {
+              "id": "b",
+              "text": "El mínimo (100 ms), porque garantiza estabilidad futura.",
+              "feedback": "El mínimo jamás detecta colas lentas."
+            },
+            {
+              "id": "c",
+              "text": "El p95 junto con la mediana para ver caso típico y extremo.",
+              "feedback": "Muestra ambos extremos sin distorsión."
+            }
+          ],
+          "answer": "c"
+        }
+      ]
+    },
+    {
+      "id": "ia-m07-examen",
+      "moduleCode": "M07",
+      "title": "Examen M07 · Seguridad y privacidad",
+      "description": "Refuerza fronteras de confianza y protección de secretos.",
+      "questions": [
+        {
+          "prompt": "¿Cuál práctica protege mejor frente a prompt injection indirecta en documentos RAG?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Mínimo privilegio en herramientas y validación estricta fuera del modelo.",
+              "feedback": "Impone seguridad real en código determinista."
+            },
+            {
+              "id": "b",
+              "text": "Pedir amablemente al modelo que ignore documentos sospechosos.",
+              "feedback": "No constituye una barrera técnica confiable."
+            },
+            {
+              "id": "c",
+              "text": "Guardar secretos en Base64 dentro del prompt de sistema.",
+              "feedback": "Base64 es reversible y expone el secreto."
+            }
+          ],
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "ia-m08-examen",
+      "moduleCode": "M08",
+      "title": "Examen M08 · CI, entrega y recuperación",
+      "description": "Cierra el ciclo de calidad con CI y reversión.",
+      "questions": [
+        {
+          "prompt": "Al subir una versión nueva, las respuestas con citas válidas caen abruptamente. ¿Qué secuencia es correcta?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Esperar sin cambiar nada hasta el próximo sprint.",
+              "feedback": "Mantiene el servicio degradado sin justificación."
+            },
+            {
+              "id": "b",
+              "text": "Revertir a la versión estable y sumar los casos fallidos a los evals.",
+              "feedback": "Restaura calidad rápido y previene recurrencia."
+            },
+            {
+              "id": "c",
+              "text": "Apagar los checks de CI para desplegar parches rápidos sin probar.",
+              "feedback": "Multiplica el riesgo de introducir fallos peores."
+            }
+          ],
+          "answer": "b"
+        }
+      ]
+    }
+  ],
+  "finalProject": {
+    "title": "Proyecto final · Diseño verificable de NotaClave",
+    "brief": "Entrega un plan técnico y de calidad para llevar «NotaClave» (buscador de notas Markdown con asistente RAG) a producción con presupuesto de contexto, seguridad, evals y plan de reversión.",
+    "deliverables": [
+      "Especificación con al menos 4 criterios de aceptación verificables y 2 casos borde (incluyendo abstención sin evidencia).",
+      "Pipeline de recuperación híbrida (léxica FTS + embeddings) con trazabilidad de doc_id y validación de citas.",
+      "Contratos de herramientas con mínimo privilegio, validación determinista e idempotencia.",
+      "Suite de evals con >= 10 casos y medición de latencia con mediana y p95 sobre repeticiones controladas.",
+      "Plan de CI, revisión independiente, despliegue gradual y reversión ante regresión."
+    ],
+    "rubric": [
+      {
+        "id": "spec",
+        "title": "1. Requisitos y casos borde",
+        "evidence": "Criterios medibles, entrada/salida y política explícita de abstención."
+      },
+      {
+        "id": "rag",
+        "title": "2. Recuperación y grounding",
+        "evidence": "Justifica búsqueda híbrida, presupuesto de tokens y verificación literal de citas."
+      },
+      {
+        "id": "sec",
+        "title": "3. Seguridad y guardrails",
+        "evidence": "Aísla datos externos, aplica mínimo privilegio y protege secretos/logs."
+      },
+      {
+        "id": "eval",
+        "title": "4. Evals y rendimiento (mediana/p95)",
+        "evidence": "Suite reproducible + comparación antes/después con mediana y p95."
+      },
+      {
+        "id": "ops",
+        "title": "5. CI, revisión y rollback",
+        "evidence": "Checks automáticos, revisión independiente y procedimiento de reversión."
+      }
+    ],
+    "referenceDecisions": [
+      {
+        "decision": "Búsqueda híbrida FTS5 + embeddings en lugar de solo vectores",
+        "why": "Los códigos exactos y nombres de función requieren coincidencia literal; los embeddings aportan paráfrasis. Combinar ambos eleva precisión sin inflar contexto."
+      },
+      {
+        "decision": "Presupuesto fijo de ventana (ej. 16 000 tokens con 3 000 reservados a salida)",
+        "why": "Impide truncar silenciosamente reglas de seguridad o el último fragmento recuperado cuando crecen las notas."
+      },
+      {
+        "decision": "Controles de seguridad en código servidor, no solo en prompt",
+        "why": "La prompt injection indirecta puede influir en el modelo; solo permisos mínimos y validación determinista acotan el radio de daño."
+      },
+      {
+        "decision": "Evaluar mediana y p95 en lugar de promedio",
+        "why": "Los picos de latencia de una API LLM distorsionan el promedio y degradan a los usuarios de cola."
+      },
+      {
+        "decision": "Rollback inmediato y conversión del fallo en test de eval",
+        "why": "Minimiza impacto en usuarios y asegura que la regresión no vuelva a pasar en futuros cambios de modelo o prompt."
+      }
+    ]
+  }
+}

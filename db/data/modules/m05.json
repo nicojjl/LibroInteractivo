@@ -56,7 +56,7 @@
             },
             {
               "id": "c",
-              "text": "Evita fusionar registros distintos que compartan el mismo nombre.",
+              "text": "Evita fusionar dos categorías distintas que eventualmente compartan el mismo nombre.",
               "feedback": "Incluir la PK en GROUP BY protege la identidad real del grupo."
             }
           ],

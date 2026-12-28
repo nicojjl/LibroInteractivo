@@ -1,0 +1,151 @@
+{
+  "moduleId": "m02",
+  "lessons": [
+    {
+      "id": "ia-m02-l1",
+      "code": "M02·C1",
+      "title": "Embeddings, similitud y RAG",
+      "duration": "20 min",
+      "objective": "Combinar búsqueda léxica y semántica (embeddings) y entender qué resuelve —y qué no— RAG.",
+      "sections": [
+        {
+          "heading": "Léxico vs semántico en NotaClave",
+          "paragraphs": [
+            "La búsqueda léxica (BM25 / FTS5) acierta con códigos exactos como 'SKU-402' o nombres de variables. Los embeddings capturan cercanía conceptual ('cómo revertir cambios' ≈ 'ROLLBACK'), pero pueden perder exactitud en identificadores raros. Combinar ambos suele rendir mejor.",
+            "RAG (Retrieval-Augmented Generation) inyecta fragmentos relevantes antes de generar. Si la recuperación falla y no trae el documento correcto, el mejor prompt del mundo no podrá inventar el dato ausente."
+          ],
+          "diagram": {
+            "type": "flow",
+            "alt": "Consulta -> Recuperación híbrida -> Fragmentos con doc_id -> Generación con citas -> Verificación",
+            "caption": "Tubería RAG mínima con trazabilidad de fuente en NotaClave.",
+            "steps": [
+              {
+                "title": "1. Consulta",
+                "detail": "Pregunta usuario"
+              },
+              {
+                "title": "2. Recuperar",
+                "detail": "FTS + embeddings"
+              },
+              {
+                "title": "3. Fragmentos",
+                "detail": "doc_id + texto"
+              },
+              {
+                "title": "4. Generar",
+                "detail": "Solo con soporte"
+              },
+              {
+                "title": "5. Verificar",
+                "detail": "Chequeo citas"
+              }
+            ]
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Un usuario busca el error exacto 'ERR-SQL-204' en NotaClave y el buscador vectorial devuelve notas generales sobre SQLite sin el código. ¿Qué mejora ataca esa causa?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Duplicar la longitud del prompt de sistema con más instrucciones de tono.",
+              "feedback": "El tono del prompt no corrige un fallo de recuperación."
+            },
+            {
+              "id": "b",
+              "text": "Añadir búsqueda léxica (FTS/BM25) combinada con los embeddings vectoriales.",
+              "feedback": "Exacto: los índices léxicos clavan códigos y términos literales."
+            },
+            {
+              "id": "c",
+              "text": "Aumentar el parámetro de tokens máximos de salida en la respuesta.",
+              "feedback": "El documento correcto nunca entró en el contexto."
+            }
+          ],
+          "answer": "b"
+        },
+        {
+          "prompt": "En un pipeline RAG, si el recuperador no incluye la nota que contiene la respuesta, ¿qué debería responder el sistema?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Estimar la respuesta más común en proyectos similares sin mencionarlo.",
+              "feedback": "Rompe el grounding y engaña al usuario."
+            },
+            {
+              "id": "b",
+              "text": "Repetir la pregunta del usuario cambiando sinónimos hasta encontrar algo.",
+              "feedback": "Sin política explícita de abstención igual arriesga inventar."
+            },
+            {
+              "id": "c",
+              "text": "Indicar que no hay evidencia suficiente en las notas recuperadas del índice.",
+              "feedback": "Admitir ausencia de soporte es preferible a alucinar."
+            }
+          ],
+          "answer": "c"
+        }
+      ]
+    },
+    {
+      "id": "ia-m02-l2",
+      "code": "M02·C2",
+      "title": "Tool calling y contratos MCP",
+      "duration": "20 min",
+      "objective": "Diseñar herramientas con esquemas claros, errores estructurados e idempotencia.",
+      "sections": [
+        {
+          "heading": "Contratos firmes entre modelo y código",
+          "paragraphs": [
+            "Cuando un agente invoca herramientas (por ejemplo mediante MCP), el servidor ejecuta código determinista y valida entradas. Declara parámetros estrictos, limita el alcance de lectura/escritura y haz que las acciones con efectos secundarios sean idempotentes para tolerar reintentos."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "¿Por qué una herramienta crear_nota(clave_idempotencia, texto) debe ser idempotente?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Para evitar duplicados si el agente reintenta tras timeout.",
+              "feedback": "Los reintentos en red o agentes ocurren con frecuencia."
+            },
+            {
+              "id": "b",
+              "text": "Para que el modelo no necesite enviar ningún parámetro JSON al llamarla.",
+              "feedback": "La idempotencia requiere validar el esquema y la clave."
+            },
+            {
+              "id": "c",
+              "text": "Para comprimir los vectores de embeddings dentro de la respuesta.",
+              "feedback": "No tiene relación con compresión de vectores."
+            }
+          ],
+          "answer": "a"
+        },
+        {
+          "prompt": "Una herramienta MCP recibe una ruta ../../etc/passwd. ¿Dónde debe bloquearse?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Solo pidiendo en el prompt del modelo que no lea archivos del sistema.",
+              "feedback": "Las instrucciones al modelo no son un control de seguridad."
+            },
+            {
+              "id": "b",
+              "text": "En el código del servidor MCP, validando siempre la ruta canónica permitida.",
+              "feedback": "La frontera de confianza siempre se impone en código determinista."
+            },
+            {
+              "id": "c",
+              "text": "En el README del repositorio como advertencia para los usuarios.",
+              "feedback": "La documentación no bloquea una llamada maliciosa."
+            }
+          ],
+          "answer": "b"
+        }
+      ]
+    }
+  ]
+}

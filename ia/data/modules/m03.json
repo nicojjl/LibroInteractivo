@@ -1,0 +1,123 @@
+{
+  "moduleId": "m03",
+  "lessons": [
+    {
+      "id": "ia-m03-l1",
+      "code": "M03·C1",
+      "title": "Agentes, límites y guardrails",
+      "duration": "20 min",
+      "objective": "Controlar bucles de ejecución, presupuestos y permisos en agentes que actúan sobre archivos o APIs.",
+      "sections": [
+        {
+          "heading": "Autonomía acotada y evidencia en cada paso",
+          "paragraphs": [
+            "Un agente encadena lectura, decisión, acción y observación. Sin límites de iteraciones, tiempo y costo, un error repetido puede entrar en bucle infinito o modificar archivos fuera de alcance. Aplica permisos mínimos y pide confirmación humana ante acciones irreversibles (push, borrado masivo, migraciones)."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "¿Cuál es la barrera más confiable para impedir que un agente haga un git push no autorizado?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Repetir en mayúsculas dentro del prompt que no suba cambios.",
+              "feedback": "Una instrucción textual puede ser ignorada o eludida por prompt injection."
+            },
+            {
+              "id": "b",
+              "text": "Aumentar el número máximo de reintentos del cliente HTTP.",
+              "feedback": "Los reintentos no restringen permisos de escritura."
+            },
+            {
+              "id": "c",
+              "text": "Restringir permisos y exigir aprobación humana en esa acción.",
+              "feedback": "Exacto: control técnico duro en lugar de confianza verbal."
+            }
+          ],
+          "answer": "c"
+        },
+        {
+          "prompt": "¿Por qué todo bucle de agente debe definir max_steps y un timeout?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Para acotar costo y detener bucles cuando una herramienta falla en cadena.",
+              "feedback": "Evita consumir tokens y tiempo indefinidamente sin avanzar."
+            },
+            {
+              "id": "b",
+              "text": "Para acelerar la inferencia del modelo reduciendo los parámetros de la red.",
+              "feedback": "No cambia la arquitectura interna del LLM."
+            },
+            {
+              "id": "c",
+              "text": "Para permitir que el agente omita las pruebas unitarias finales.",
+              "feedback": "Las pruebas siguen siendo obligatorias."
+            }
+          ],
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "ia-m03-l2",
+      "code": "M03·C2",
+      "title": "Leer un repositorio antes de delegar",
+      "duration": "20 min",
+      "objective": "Identificar convenciones, archivos derivados y suites de prueba antes de pedir código a una IA.",
+      "sections": [
+        {
+          "heading": "Primero mapa, luego cambio",
+          "paragraphs": [
+            "Pedir un cambio sin leer el repositorio suele producir código duplicado o romper contratos ocultos (presupuesto de bundle, archivos generados, formato de almacenamiento). Inspecciona primero estructura, pruebas existentes y un ejemplo similar ya implementado."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "¿Qué conviene revisar primero antes de delegar una nueva ruta en un libro web como LibroInteractivo?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Crear directamente una copia nueva de app.js con otro nombre.",
+              "feedback": "Duplica lógica central y rompe navegación y almacenamiento."
+            },
+            {
+              "id": "b",
+              "text": "Una ruta existente similar, los scripts de build y las pruebas del área.",
+              "feedback": "Alinea el cambio con convenciones reales y evita regresiones."
+            },
+            {
+              "id": "c",
+              "text": "Cambiar la tipografía global para distinguir la nueva sección.",
+              "feedback": "Los estilos globales no resuelven el diseño ni los contratos del cambio."
+            }
+          ],
+          "answer": "b"
+        },
+        {
+          "prompt": "¿Qué ocurre si modificas a mano un archivo generado (como styles.css o sw.js) sin tocar la fuente?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nada: el próximo build conserva tus cambios manuales para siempre.",
+              "feedback": "El script de build sobrescribe el archivo derivado."
+            },
+            {
+              "id": "b",
+              "text": "Se mejora el rendimiento del navegador aunque cambien los parciales.",
+              "feedback": "Solo genera desincronización y fallos en --check."
+            },
+            {
+              "id": "c",
+              "text": "El build sobrescribe el ajuste y falla --check.",
+              "feedback": "Siempre edita la fuente y regenera los derivados."
+            }
+          ],
+          "answer": "c"
+        }
+      ]
+    }
+  ]
+}

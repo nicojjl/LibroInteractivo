@@ -1,0 +1,123 @@
+{
+  "moduleId": "m08",
+  "lessons": [
+    {
+      "id": "ia-m08-l1",
+      "code": "M08·C1",
+      "title": "CI y revisión independiente",
+      "duration": "20 min",
+      "objective": "Exigir evidencia automática (tests, linters, presupuestos) y revisión independiente antes de integrar cambios.",
+      "sections": [
+        {
+          "heading": "Quien genera el cambio no debe autoaprobarlo",
+          "paragraphs": [
+            "En flujos con IA, el pipeline de integración continua (CI) actúa como árbitro objetivo: compila derivados, corre pruebas unitarias y de navegador, comprueba presupuestos y verifica enlaces. Sumado a una revisión independiente del diff, atrapa suposiciones ciegas antes de llegar a main."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Un agente asegura «todo funciona correctamente» sin ejecutar pruebas ni abrir el navegador. ¿Cómo se trata ese cambio?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Aprobado si el diff tiene menos de cien líneas.",
+              "feedback": "Un diff de una línea puede romper producción."
+            },
+            {
+              "id": "b",
+              "text": "No verificado: exigir tests y evidencia real.",
+              "feedback": "Las afirmaciones sin salida de prueba no acreditan funcionamiento."
+            },
+            {
+              "id": "c",
+              "text": "Aprobado si la redacción del mensaje de commit es detallada.",
+              "feedback": "Un buen mensaje no sustituye pruebas."
+            }
+          ],
+          "answer": "b"
+        },
+        {
+          "prompt": "¿Por qué conviene ejecutar una revisión de código independiente además del autor (humano o IA)?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Para duplicar automáticamente la velocidad de escritura del código.",
+              "feedback": "El objetivo es calidad y reducción de puntos ciegos, no velocidad bruta."
+            },
+            {
+              "id": "b",
+              "text": "Porque reemplaza por completo la necesidad de pruebas automatizadas.",
+              "feedback": "Revisión y pruebas se complementan; ninguna reemplaza a la otra."
+            },
+            {
+              "id": "c",
+              "text": "Una segunda mirada detecta sesgos del diseño.",
+              "feedback": "Exacto: separa la generación de la crítica técnica."
+            }
+          ],
+          "answer": "c"
+        }
+      ]
+    },
+    {
+      "id": "ia-m08-l2",
+      "code": "M08·C2",
+      "title": "Despliegue gradual y recuperación",
+      "duration": "20 min",
+      "objective": "Preparar reversiones rápidas, respaldos verificados y postmortems orientados a causa raíz.",
+      "sections": [
+        {
+          "heading": "Planifica cómo volver atrás antes de publicar",
+          "paragraphs": [
+            "Todo despliegue debe responder: ¿qué métrica vigilo?, ¿cuál es el criterio para revertir? y ¿cómo vuelvo al estado anterior en minutos? Las migraciones de datos destructivas deben separarse del despliegue de código para permitir rollback seguro."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Tras desplegar una nueva versión del prompt en NotaClave, la tasa de citas inválidas sube de 1 % a 18 %. ¿Cuál es la acción inmediata más segura?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Revertir y sumar los fallos a los evals.",
+              "feedback": "Recupera el servicio y evita que la regresión vuelva a pasar."
+            },
+            {
+              "id": "b",
+              "text": "Editar los logs para que muestren únicamente las respuestas exitosas.",
+              "feedback": "Ocultar fallos empeora el incidente y destruye observabilidad."
+            },
+            {
+              "id": "c",
+              "text": "Dejarlo activo dos semanas más para reunir más ejemplos en producción.",
+              "feedback": "Prolonga el impacto sobre los usuarios cuando ya hay evidencia clara."
+            }
+          ],
+          "answer": "a"
+        },
+        {
+          "prompt": "¿Cuál es el objetivo principal de un postmortem sin culpables?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Asignar la culpa a una persona o modelo concreto y cerrar el ticket.",
+              "feedback": "No fortalece los procesos ni reduce la probabilidad de recurrencia."
+            },
+            {
+              "id": "b",
+              "text": "Documentar la causa técnica y añadir controles para evitar que se repita.",
+              "feedback": "Convierte el incidente en mejora duradera del sistema."
+            },
+            {
+              "id": "c",
+              "text": "Omitir el registro del tiempo de caída para proteger las métricas mensuales.",
+              "feedback": "Los datos honestos son esenciales para mejorar fiabilidad."
+            }
+          ],
+          "answer": "b"
+        }
+      ]
+    }
+  ]
+}

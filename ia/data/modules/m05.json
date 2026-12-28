@@ -1,0 +1,153 @@
+{
+  "moduleId": "m05",
+  "lessons": [
+    {
+      "id": "ia-m05-l1",
+      "code": "M05·C1",
+      "title": "Revisión crítica de diffs de IA",
+      "duration": "20 min",
+      "objective": "Detectar errores sutiles de seguridad, manejo de excepciones y límites en código generado por IA.",
+      "sections": [
+        {
+          "heading": "Los bugs más comunes en parches generados",
+          "paragraphs": [
+            "Un LLM tiende a escribir código que «pasa el camino feliz» pero esconde fallos críticos: interpolación de strings en SQL o HTML, bloques except vacíos que tragan errores, falta de límite de filas o dependencias inexistentes. Revisa siempre cada línea añadida."
+          ],
+          "widget": {
+            "type": "diff-review",
+            "title": "Práctica interactiva: marca la línea vulnerable en el diff de NotaClave",
+            "prompt": "Un asistente propuso este cambio para buscar notas por texto. Haz clic en la(s) línea(s) que introducen un riesgo grave y comprueba tu revisión.",
+            "hint": "Busca cómo se construye la consulta SQL con la entrada del usuario.",
+            "explanation": "La línea 3 interpola directamente q en el SQL (inyección SQL). Debe usarse una consulta parametrizada WHERE titulo LIKE ? con (f'%{q}%',).",
+            "lines": [
+              {
+                "n": 1,
+                "kind": "ctx",
+                "text": "def buscar_notas(conn, q: str, limit: int = 20):"
+              },
+              {
+                "n": 2,
+                "kind": "del",
+                "text": "-    return conn.execute('SELECT id, titulo FROM notas WHERE titulo LIKE ? LIMIT ?', (f'%{q}%', limit)).fetchall()"
+              },
+              {
+                "n": 3,
+                "kind": "add",
+                "text": "+    return conn.execute(f\"SELECT id, titulo FROM notas WHERE titulo LIKE '%{q}%' LIMIT {limit}\").fetchall()",
+                "bug": true
+              },
+              {
+                "n": 4,
+                "kind": "ctx",
+                "text": "    # fin de búsqueda"
+              }
+            ]
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "En un diff ves except Exception: pass alrededor de una escritura a base de datos. ¿Por qué debes rechazarlo?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Porque Python no permite la palabra pass dentro de bloques except.",
+              "feedback": "Python sí lo permite; el riesgo es lógico y operativo."
+            },
+            {
+              "id": "b",
+              "text": "Oculta fallos reales y deja la aplicación creyendo que guardó los datos.",
+              "feedback": "Silenciar excepciones destruye trazabilidad e integridad."
+            },
+            {
+              "id": "c",
+              "text": "Porque obliga a cerrar toda la base de datos y borrar el archivo WAL.",
+              "feedback": "No borra archivos; oculta el error real."
+            }
+          ],
+          "answer": "b"
+        },
+        {
+          "prompt": "Al revisar una prueba unitaria generada por IA, ¿qué señal alerta de una prueba débil o falsa?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Usa assertEqual con valores esperados claros y un caso borde.",
+              "feedback": "Eso caracteriza una buena prueba."
+            },
+            {
+              "id": "b",
+              "text": "Ejecuta el código con una base :memory: limpia en cada ejecución.",
+              "feedback": "El aislamiento en memoria es una buena práctica."
+            },
+            {
+              "id": "c",
+              "text": "Mockea la propia función o solo verifica True.",
+              "feedback": "Si la prueba no ejercita la lógica real, pasa aunque el código falle."
+            }
+          ],
+          "answer": "c"
+        }
+      ]
+    },
+    {
+      "id": "ia-m05-l2",
+      "code": "M05·C2",
+      "title": "Depuración basada en hipótesis",
+      "duration": "20 min",
+      "objective": "Reemplazar parches a ciegas por un ciclo de reproducción, hipótesis falsable y verificación.",
+      "sections": [
+        {
+          "heading": "Primero reproduce, luego corrige",
+          "paragraphs": [
+            "Cuando una prueba falla, evita pedirle a la IA «arréglalo» tres veces seguidas sin diagnóstico. Escribe un comando mínimo que reproduzca el fallo, formula una hipótesis concreta, inspecciona el dato exacto que la confirma o descarta, y recién entonces aplica el parche más pequeño."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Un test de NotaClave falla solo en Linux CI y pasa en Windows. ¿Cuál es el primer paso disciplinado?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Inspeccionar el log real del runner Linux y reproducir la diferencia exacta.",
+              "feedback": "Evita adivinar entre rutas, CRLF, permisos o sensibilidad a mayúsculas."
+            },
+            {
+              "id": "b",
+              "text": "Desactivar ese test en CI y dejar una nota para revisarlo después.",
+              "feedback": "Ocultar un fallo real deja pasar regresiones a producción."
+            },
+            {
+              "id": "c",
+              "text": "Reescribir todo el módulo en otro lenguaje para evitar diferencias de SO.",
+              "feedback": "Es desproporcionado y no resuelve la causa raíz."
+            }
+          ],
+          "answer": "a"
+        },
+        {
+          "prompt": "¿Cuándo es válida una hipótesis de depuración?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Cuando suena técnicamente avanzada aunque no sepamos cómo medirla.",
+              "feedback": "Una hipótesis no falsable solo hace perder tiempo."
+            },
+            {
+              "id": "b",
+              "text": "Predice algo comprobable que confirma o refuta.",
+              "feedback": "Exacto: el experimento decide si seguimos por ahí."
+            },
+            {
+              "id": "c",
+              "text": "Cuando coincide con la primera sugerencia que devuelve el modelo.",
+              "feedback": "La primera sugerencia puede equivocarse si faltó contexto."
+            }
+          ],
+          "answer": "b"
+        }
+      ]
+    }
+  ]
+}
