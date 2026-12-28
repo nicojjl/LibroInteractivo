@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "projects": [
+    {
+      "id": "mp-m1-electronica",
+      "module": "M1",
+      "domain": "Electrónica",
+      "itemRef": 52,
+      "title": "Evaluación y estado: balance de batería",
+      "context": "Un nodo sensor recibe lecturas de voltaje (V) y corriente (A) cada minuto. Antes de ejecutar, predice si la potencia supera el umbral de 12.0 W y qué estado queda guardado.",
+      "requirements": [
+        "Calcular potencia = round(voltaje * corriente, 2).",
+        "Clasificar 'ALTO' si potencia > 12.0, 'NORMAL' si está en [3.0, 12.0], 'BAJO' si < 3.0.",
+        "Devolver tupla (potencia, estado)."
+      ],
+      "hints": [
+        "Prueba primero el caso borde exacto: voltaje = 12.0, corriente = 1.0 → 12.0 es NORMAL, no ALTO.",
+        "Traza paso a paso qué variable cambia dentro de cada rama if/elif/else."
+      ],
+      "referencePy": "def clasificar_potencia(v, i):\n    p = round(v * i, 2)\n    if p > 12.0:\n        estado = 'ALTO'\n    elif p >= 3.0:\n        estado = 'NORMAL'\n    else:\n        estado = 'BAJO'\n    return (p, estado)\nassert clasificar_potencia(12.0, 1.0) == (12.0, 'NORMAL')\nassert clasificar_potencia(5.0, 2.5) == (12.5, 'ALTO')\nassert clasificar_potencia(3.3, 0.5) == (1.65, 'BAJO')\nassert clasificar_potencia(6.0, 0.5) == (3.0, 'NORMAL')"
+    },
+    {
+      "id": "mp-m3-inventario",
+      "module": "M3",
+      "domain": "Inventario / Datos",
+      "itemRef": 53,
+      "title": "Ciclos y colecciones: consolidar movimientos",
+      "context": "Recibes una lista de tuplas (sku, delta). Puede haber lista vacía, SKUs repetidos y salidas negativas que intentarían dejar stock < 0.",
+      "requirements": [
+        "Usar un dict {sku: stock_total} en O(n) en lugar de buscar repetidamente en una lista.",
+        "Si un SKU no existe, iniciar en 0; ignorar y registrar en una lista de errores cualquier movimiento que deje stock < 0.",
+        "Devolver (stock_dict, rechazados)."
+      ],
+      "hints": [
+        "Traza cada iteración verificando si el candidato nuevo = actual + delta es >= 0.",
+        "Justifica por qué dict es preferible a una lista de pares cuando hay miles de SKUs."
+      ],
+      "referencePy": "def consolidar(movs):\n    stock, rechazados = {}, []\n    for sku, delta in movs:\n        actual = stock.get(sku, 0)\n        nuevo = actual + delta\n        if nuevo < 0:\n            rechazados.append((sku, delta))\n        else:\n            stock[sku] = nuevo\n    return stock, rechazados\nassert consolidar([]) == ({}, [])\nassert consolidar([('EL-1', 5), ('EL-1', -2), ('EL-1', -10), ('MD-2', 3)]) == ({'EL-1': 3, 'MD-2': 3}, [('EL-1', -10)])"
+    },
+    {
+      "id": "mp-m5-refactor",
+      "module": "M5",
+      "domain": "Telemática",
+      "itemRef": 54,
+      "title": "Separar lectura, cálculo y presentación",
+      "context": "Una función monolítica lee un texto de latencias, calcula el promedio y hace print(). Eso impide probar el cálculo sin capturar stdout.",
+      "requirements": [
+        "Separar en parsear_latencias(texto), promedio_ms(valores) y formatear_reporte(prom).",
+        "Manejar lista vacía devolviendo None en promedio_ms y un mensaje claro en formatear_reporte."
+      ],
+      "hints": [
+        "Una función pura no llama a print() ni input(); recibe datos y devuelve un valor observable."
+      ],
+      "referencePy": "def parsear_latencias(texto):\n    return [float(x) for x in texto.replace(',', ' ').split() if x.strip()]\ndef promedio_ms(valores):\n    return None if not valores else round(sum(valores) / len(valores), 2)\ndef formatear_reporte(prom):\n    return 'Sin datos' if prom is None else f'Promedio: {prom} ms'\nassert parsear_latencias('10, 20 30') == [10.0, 20.0, 30.0]\nassert promedio_ms([]) is None\nassert formatear_reporte(promedio_ms([10.0, 20.0])) == 'Promedio: 15.0 ms'"
+    },
+    {
+      "id": "mp-m7-csv-json",
+      "module": "M7",
+      "domain": "Datos",
+      "itemRef": 55,
+      "title": "Importar CSV/JSON con errores recuperables",
+      "context": "Un lote CSV de sensores puede venir vacío o traer filas con temperatura no numérica. No debes perder las filas válidas ni corromper la salida.",
+      "requirements": [
+        "Validar cabecera y convertir temperatura a float.",
+        "Separar válidos de errores (número de línea + motivo comprensible).",
+        "Exportar a JSON solo cuando termina el parseo completo (evita escritura parcial)."
+      ],
+      "hints": [
+        "Usa csv.DictReader sobre io.StringIO y captura ValueError por fila, nunca Exception global."
+      ],
+      "referencePy": "import csv, io, json\ndef importar_sensores(csv_texto):\n    validos, errores = [], []\n    reader = csv.DictReader(io.StringIO(csv_texto.strip()))\n    if not reader.fieldnames:\n        return [], ['Archivo vacío']\n    for idx, row in enumerate(reader, start=2):\n        try:\n            temp = float(row['temp_c'])\n            validos.append({'sensor': row['sensor'], 'temp_c': temp})\n        except (KeyError, TypeError, ValueError):\n            errores.append(f'Línea {idx}: temperatura inválida')\n    return validos, errores\nv, e = importar_sensores('sensor,temp_c\\nS1,22.5\\nS2,abc\\nS3,19.0')\nassert len(v) == 2 and len(e) == 1 and 'Línea 3' in e[0]\nassert json.loads(json.dumps(v))[0]['sensor'] == 'S1'\nassert importar_sensores('') == ([], ['Archivo vacío'])"
+    },
+    {
+      "id": "mp-m9-clase-ticket",
+      "module": "M9",
+      "domain": "Soporte TI",
+      "itemRef": 56,
+      "title": "Clase Ticket con invariantes y pruebas",
+      "context": "Un ticket tiene estados ABIERTA -> EN_CURSO -> CERRADA. No se puede cerrar dos veces ni volver a ABIERTA desde CERRADA.",
+      "requirements": [
+        "Mantener invariante de estado mediante transiciones explícitas.",
+        "Lanzar ValueError ante transiciones prohibidas.",
+        "Explicar cuándo basta un dict/función simple y cuándo la clase aporta claridad."
+      ],
+      "hints": [
+        "Define un diccionario de transiciones válidas dentro de la clase."
+      ],
+      "referencePy": "class Ticket:\n    _TRANS = {'ABIERTA': {'EN_CURSO', 'CERRADA'}, 'EN_CURSO': {'CERRADA'}, 'CERRADA': set()}\n    def __init__(self, codigo):\n        self.codigo = codigo\n        self.estado = 'ABIERTA'\n    def mover_a(self, nuevo):\n        if nuevo not in self._TRANS[self.estado]:\n            raise ValueError(f'Transición inválida: {self.estado} -> {nuevo}')\n        self.estado = nuevo\nt = Ticket('TK-1')\nt.mover_a('EN_CURSO')\nt.mover_a('CERRADA')\ntry:\n    t.mover_a('ABIERTA')\n    raise AssertionError('Debió rechazar')\nexcept ValueError:\n    pass"
+    },
+    {
+      "id": "mp-debug-offbyone",
+      "module": "DEBUG",
+      "domain": "Depuración / Transferencia",
+      "itemRef": 58,
+      "title": "Corregir off-by-one en ventana deslizante",
+      "context": "La función con bug `def max_suma_k(nums, k)` omite la última ventana por usar `range(len(nums) - k)` en vez de `range(len(nums) - k + 1)`.",
+      "requirements": [
+        "Aportar una entrada mínima que demuestre el bug (ej. [1, 2, 10], k=2).",
+        "Reparar el límite y justificar por qué ahora evalúa exactamente len(nums) - k + 1 ventanas."
+      ],
+      "hints": [
+        "Para len(nums)=3 y k=2 existen 2 ventanas: [1,2] (inicio 0) y [2,10] (inicio 1)."
+      ],
+      "referencePy": "def max_suma_k_bug(nums, k):\n    return max(sum(nums[i:i+k]) for i in range(len(nums) - k))\ndef max_suma_k_ok(nums, k):\n    if k <= 0 or k > len(nums):\n        raise ValueError('k inválido')\n    return max(sum(nums[i:i+k]) for i in range(len(nums) - k + 1))\nassert max_suma_k_bug([1, 2, 10], 2) == 3  # Bug demostrado\nassert max_suma_k_ok([1, 2, 10], 2) == 12\nassert max_suma_k_ok([5, 5], 2) == 10"
+    }
+  ]
+}
