@@ -1,0 +1,82 @@
+{
+  "moduleId": "m03",
+  "lessons": [
+    {
+      "id": "elec-m03-l1",
+      "code": "M03·C1",
+      "title": "Leyes de De Morgan y simplificación",
+      "objective": "Aplicar identidades booleanas para reducir puertas sin alterar la tabla de verdad.",
+      "sections": [
+        {
+          "heading": "Simplificación paso a paso",
+          "paragraphs": [
+            "Ejemplo: F = A·B + A·B' = A·(B + B') = A·1 = A. La salida ya no depende de B."
+          ],
+          "callout": "De Morgan: (A·B)' = A' + B' y (A+B)' = A' · B'."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "¿Cuál es la forma simplificada de F = X·Y + X·Y'?",
+          "hint": "Factoriza X y aplica la ley del complemento Y + Y' = 1.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Y.",
+              "feedback": "F no cambia cuando varía Y."
+            },
+            {
+              "id": "b",
+              "text": "X.",
+              "feedback": "X·(Y+Y') = X·1 = X."
+            },
+            {
+              "id": "c",
+              "text": "0.",
+              "feedback": "Da 1 cuando X=1."
+            }
+          ],
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "elec-m03-l2",
+      "code": "M03·C2",
+      "title": "Mapas de Karnaugh y errores típicos",
+      "objective": "Agrupar solo potencias de 2 (1, 2, 4, 8) en código Gray.",
+      "sections": [
+        {
+          "heading": "Un grupo de 3 cambia la función",
+          "paragraphs": [
+            "En un mapa de Karnaugh, las columnas siguen código Gray (00, 01, 11, 10) para que celdas adyacentes difieran en un solo bit. Agrupar 3 unos juntos no es válido porque no cancela una única variable."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "¿Por qué en un mapa de Karnaugh el orden de columnas es 00, 01, 11, 10?",
+          "hint": "Cuenta cuántos bits cambian al pasar de 01 a 10.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Para ordenar de menor a mayor valor decimal.",
+              "feedback": "11 es 3 y 10 es 2."
+            },
+            {
+              "id": "b",
+              "text": "Para evitar usar la variable negada en toda la tabla.",
+              "feedback": "Las variables negadas siguen presentes."
+            },
+            {
+              "id": "c",
+              "text": "Para que celdas vecinas difieran en exactamente 1 bit (adyacencia lógica).",
+              "feedback": "Así un par elimina exactamente una variable."
+            }
+          ],
+          "answer": "c"
+        }
+      ]
+    }
+  ]
+}

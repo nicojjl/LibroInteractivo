@@ -1,0 +1,83 @@
+{
+  "moduleId": "m01",
+  "lessons": [
+    {
+      "id": "linux-m01-l1",
+      "code": "M01·C1",
+      "title": "Rutas absolutas y relativas",
+      "objective": "Distinguir dónde apunta una ruta en un script según el directorio de trabajo.",
+      "sections": [
+        {
+          "heading": "Incidente en NexoAPI",
+          "paragraphs": [
+            "El script de respaldo funciona cuando lo ejecutas desde /srv/nexo, pero falla desde cron porque usa ./datos/nexo.db en lugar de la ruta absoluta /srv/nexo/datos/nexo.db."
+          ],
+          "code": "$ pwd\n/root\n$ ls ./datos/nexo.db\nls: cannot access './datos/nexo.db': No such file or directory\n$ ls /srv/nexo/datos/nexo.db\n/srv/nexo/datos/nexo.db"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "¿Por qué conviene usar rutas absolutas en servicios y tareas cron?",
+          "hint": "Piensa qué directorio actual (pwd) tiene un proceso iniciado por systemd o cron.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Porque no dependen del directorio actual del proceso.",
+              "feedback": "Exacto: siempre resuelven al mismo archivo."
+            },
+            {
+              "id": "b",
+              "text": "Porque omiten la verificación de permisos del sistema.",
+              "feedback": "Los permisos se comprueban igual."
+            },
+            {
+              "id": "c",
+              "text": "Porque crean el directorio padre automáticamente.",
+              "feedback": "No crean directorios ausentes."
+            }
+          ],
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "linux-m01-l2",
+      "code": "M01·C2",
+      "title": "Permisos mínimos sin chmod 777",
+      "objective": "Asignar propietario, grupo y permisos exactos al archivo de configuración de NexoAPI.",
+      "sections": [
+        {
+          "heading": "Quién debe leer y escribir",
+          "paragraphs": [
+            "Conceder 777 permite que cualquier usuario local lea secretos o modifique el servicio. Para un archivo .env con propietario root y grupo nexo, basta 640 (root lee/escribe, grupo nexo solo lee, otros nada)."
+          ],
+          "code": "$ ls -l /etc/nexo/nexo.env\n-rw-r----- 1 root nexo 184 oct 12 09:10 /etc/nexo/nexo.env"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Un archivo de secretos pertenece a root:nexo. El servicio NexoAPI corre como usuario del grupo nexo y solo necesita leerlo. ¿Qué permiso mínimo aplicas?",
+          "hint": "Traduce r=4, w=2, x=1 para propietario, grupo y otros.",
+          "options": [
+            {
+              "id": "a",
+              "text": "777 para evitar cualquier fallo de arranque.",
+              "feedback": "Expone secretos a cualquier usuario local."
+            },
+            {
+              "id": "b",
+              "text": "640 (rw-r-----).",
+              "feedback": "root edita, grupo nexo lee y otros sin acceso."
+            },
+            {
+              "id": "c",
+              "text": "600 (rw-------).",
+              "feedback": "Bloquea también al grupo nexo."
+            }
+          ],
+          "answer": "b"
+        }
+      ]
+    }
+  ]
+}

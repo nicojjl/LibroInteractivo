@@ -1,0 +1,83 @@
+{
+  "moduleId": "m02",
+  "lessons": [
+    {
+      "id": "linux-m02-l1",
+      "code": "M02·C1",
+      "title": "Proceso, servicio y puerto",
+      "objective": "Separar ejecución en memoria (PID), unidad gestionada (systemd) y socket de red.",
+      "sections": [
+        {
+          "heading": "Tres capas distintas",
+          "paragraphs": [
+            "Un proceso es un programa en ejecución con PID. Un servicio (systemd) gestiona cómo arranca, se reinicia y registra logs. Un puerto (ej. 8080) es el punto de escucha en red."
+          ],
+          "code": "$ ss -tlnp | grep 8080\nLISTEN 0 128 127.0.0.1:8080 0.0.0.0:* users:((\"nexoapi\",pid=1420,fd=6))"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "ss -tlnp muestra 127.0.0.1:8080. ¿Qué significa para un cliente en otra máquina de la LAN?",
+          "hint": "Observa la IP de enlace (bind), no solo el puerto.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Puede conectarse libremente desde cualquier host.",
+              "feedback": "127.0.0.1 solo acepta tráfico local loopback."
+            },
+            {
+              "id": "b",
+              "text": "El proceso está detenido y sin PID.",
+              "feedback": "LISTEN indica que sí está activo."
+            },
+            {
+              "id": "c",
+              "text": "Solo acepta conexiones locales desde la propia máquina.",
+              "feedback": "Debes escuchar en la interfaz adecuada (o detrás de un proxy)."
+            }
+          ],
+          "answer": "c"
+        }
+      ]
+    },
+    {
+      "id": "linux-m02-l2",
+      "code": "M02·C2",
+      "title": "Diagnosticar fallo de arranque en logs",
+      "objective": "Encontrar la primera línea útil antes de los errores en cascada.",
+      "sections": [
+        {
+          "heading": "Lee desde la raíz del incidente",
+          "paragraphs": [
+            "En journalctl, el último mensaje suele ser una consecuencia genérica. Busca la primera causa concreta en la secuencia de arranque."
+          ],
+          "code": "Oct 12 10:02:01 host nexoapi[2103]: FATAL: PermissionError: '/etc/nexo/nexo.env'\nOct 12 10:02:01 host systemd[1]: nexoapi.service: Main process exited, code=exited, status=1\nOct 12 10:02:01 host systemd[1]: Failed to start NexoAPI."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Según el log anterior, ¿qué línea orienta la siguiente comprobación?",
+          "hint": "Distingue la causa primaria del aviso genérico de systemd.",
+          "options": [
+            {
+              "id": "a",
+              "text": "PermissionError: '/etc/nexo/nexo.env'.",
+              "feedback": "Exacto: apunta a revisar propietario y permisos de nexo.env."
+            },
+            {
+              "id": "b",
+              "text": "Main process exited status=1.",
+              "feedback": "Es consecuencia de la excepción previa."
+            },
+            {
+              "id": "c",
+              "text": "Failed to start NexoAPI.",
+              "feedback": "Solo informa que falló, no por qué."
+            }
+          ],
+          "answer": "a"
+        }
+      ]
+    }
+  ]
+}

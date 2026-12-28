@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "exams": [
+    { "id": "mat-m01-examen", "moduleCode": "M01", "title": "Examen M01 · Balances lineales", "description": "Comprobación y clasificación de sistemas.", "questions": [{ "prompt": "x + y = 30 y x + y = 40 representan:", "options": [{ "id": "a", "text": "Un sistema incompatible (sin solución).", "feedback": "Ambas ecuaciones se contradicen." }, { "id": "b", "text": "Solución única x=30, y=10.", "feedback": "30+10=40, no 30." }, { "id": "c", "text": "Infinitas soluciones.", "feedback": "Para eso las constantes también deben coincidir." }], "answer": "a" }] },
+    { "id": "mat-m02-examen", "moduleCode": "M02", "title": "Examen M02 · Sensibilidad multivariable", "description": "Derivadas parciales y gradiente.", "questions": [{ "prompt": "Si ∇f = (3, 9), ¿cuál variable cambia más rápido la salida por unidad?", "options": [{ "id": "a", "text": "La primera variable (3).", "feedback": "3 < 9." }, { "id": "b", "text": "La segunda variable (9).", "feedback": "Tiene triple sensibilidad." }, { "id": "c", "text": "Ambas influyen exactamente igual.", "feedback": "Sus parciales son distintas." }], "answer": "b" }] },
+    { "id": "mat-m03-examen", "moduleCode": "M03", "title": "Examen M03 · Ecuaciones diferenciales", "description": "Evolución y parámetro τ.", "questions": [{ "prompt": "En V(t) = 12·e^(-t/5), ¿qué vale V(0)?", "options": [{ "id": "a", "text": "5 V.", "feedback": "5 es la constante τ." }, { "id": "b", "text": "0 V.", "feedback": "e^0 = 1." }, { "id": "c", "text": "12 V.", "feedback": "12 · 1 = 12 V." }], "answer": "c" }] },
+    { "id": "mat-m04-examen", "moduleCode": "M04", "title": "Examen M04 · Muestreo y aliasing", "description": "Criterio de Nyquist.", "questions": [{ "prompt": "Para muestrear sin aliasing una señal con fmax = 500 Hz necesitas:", "options": [{ "id": "a", "text": "fs > 1 000 Hz.", "feedback": "2 × 500 = 1 000 Hz." }, { "id": "b", "text": "fs = 500 Hz.", "feedback": "Produce aliasing." }, { "id": "c", "text": "fs = 250 Hz.", "feedback": "Submuestrea aún más." }], "answer": "a" }] },
+    {
+      "id": "mat-examen-final",
+      "isFinal": true,
+      "moduleCode": "FINAL",
+      "title": "Certamen de transferencia · Matemática aplicada",
+      "description": "Elige el modelo correcto, comprueba unidades y descarta interpretaciones inválidas.",
+      "rubricNote": "Cada problema debe indicar: (1) modelo elegido (lineal, gradiente, EDO o muestreo), (2) cálculo con unidades y (3) verificación que descarta una hipótesis equivocada.",
+      "questions": [
+        { "prompt": "Dos sensores miden señal máxima de 2 kHz; un alumno propone muestrear a 3 kHz. ¿Qué evidencia descarta esa propuesta?", "options": [{ "id": "a", "text": "3 kHz < 2 × 2 kHz (4 kHz), por lo que habrá aliasing.", "feedback": "Incumple Nyquist." }, { "id": "b", "text": "3 kHz es demasiado alto para cualquier ADC.", "feedback": "Falso." }, { "id": "c", "text": "La frecuencia de muestreo no importa si usas complemento a dos.", "feedback": "No tiene relación." }], "answer": "a" },
+        { "prompt": "Para comprobar un balance lineal x + y = 80 y x - y = 10, un compañero entrega x=45, y=35. Verificación:", "options": [{ "id": "a", "text": "Incorrecta porque y debe ser mayor que x.", "feedback": "x-y=10 exige x > y." }, { "id": "b", "text": "Correcta: 45+35=80 y 45-35=10.", "feedback": "Ambas ecuaciones se cumplen." }, { "id": "c", "text": "Incompatible porque hay decimales.", "feedback": "No hay decimales." }], "answer": "b" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "moduleId": "m04",
+  "lessons": [
+    {
+      "id": "mat-m04-l1",
+      "code": "M04·C1",
+      "title": "Señal continua vs muestras discretas",
+      "objective": "Observar cómo cambia la forma reconstruida al variar la cantidad de muestras.",
+      "sections": [
+        {
+          "heading": "Explora la pérdida de información",
+          "paragraphs": [
+            "Mueve el deslizador para comparar 4 muestras (alias grave) frente a 12 o 24 muestras sobre dos ciclos de seno."
+          ],
+          "widget": "sampling-svg"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "En la figura superior, si tomas solo 4 muestras a lo largo de 2 ciclos completos (2 por ciclo), ¿qué ocurre?",
+          "hint": "Mira la poligonal sólida comparada con la onda discontinua.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Se pierde la forma real porque muestreas demasiado justo o por debajo.",
+              "feedback": "Exacto: en los cruces por cero incluso parece una línea plana."
+            },
+            {
+              "id": "b",
+              "text": "La reconstrucción es idéntica a la curva continua.",
+              "feedback": "No con muestreo en el límite exacto de fase cero."
+            },
+            {
+              "id": "c",
+              "text": "Aumenta la frecuencia física de la onda original.",
+              "feedback": "Muestrear no modifica la señal física."
+            }
+          ],
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "mat-m04-l2",
+      "code": "M04·C2",
+      "title": "Aliasing y criterio de Nyquist",
+      "objective": "Elegir una frecuencia de muestreo fs > 2·fmax para evitar aliasing.",
+      "sections": [
+        {
+          "heading": "Puente hacia comunicaciones y audio",
+          "paragraphs": [
+            "Para reconstruir una señal limitada en banda a fmax, el teorema de muestreo exige fs > 2·fmax (frecuencia de Nyquist). Si muestreas más lento, las frecuencias altas se pliegan como falsas frecuencias bajas (aliasing)."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Una señal de audio tiene componentes hasta fmax = 8 kHz. ¿Qué frecuencia mínima de muestreo evita aliasing?",
+          "hint": "Calcula estrictamente mayor a 2 × fmax.",
+          "options": [
+            {
+              "id": "a",
+              "text": "4 kHz.",
+              "feedback": "Causaría aliasing severo."
+            },
+            {
+              "id": "b",
+              "text": "Más de 16 kHz (ej. 20 kHz o 44.1 kHz).",
+              "feedback": "Cumple fs > 2·fmax."
+            },
+            {
+              "id": "c",
+              "text": "8 kHz.",
+              "feedback": "Solo 1 muestra por ciclo en la componente máxima."
+            }
+          ],
+          "answer": "b"
+        }
+      ]
+    }
+  ]
+}

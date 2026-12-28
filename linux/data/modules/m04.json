@@ -1,0 +1,83 @@
+{
+  "moduleId": "m04",
+  "lessons": [
+    {
+      "id": "linux-m04-l1",
+      "code": "M04·C1",
+      "title": "Interpretar ip addr, ip route y DNS",
+      "objective": "Leer interfaz, dirección, puerta de enlace y resolución de nombres desde consola.",
+      "sections": [
+        {
+          "heading": "Diagnóstico por capas (conectado con Redes)",
+          "paragraphs": [
+            "Si ping 203.0.113.10 funciona pero curl https://api.nexo.example falla, el enlace y la ruta IP sí funcionan; la sospecha se mueve a DNS, puerto/firewall o TLS."
+          ],
+          "code": "$ ip -br addr\neth0   UP   192.168.10.20/24\n$ ip route\ndefault via 192.168.10.1 dev eth0"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "ip addr muestra UP y ping a la IP del destino responde, pero ping por nombre falla. ¿Qué capa inspeccionas primero?",
+          "hint": "La IP ya respondió de extremo a extremo.",
+          "options": [
+            {
+              "id": "a",
+              "text": "La resolución DNS (/etc/resolv.conf / dig).",
+              "feedback": "Exacto: traducir nombre a IP es la capa que falla."
+            },
+            {
+              "id": "b",
+              "text": "El cable Ethernet físico.",
+              "feedback": "La conectividad IP ya está comprobada."
+            },
+            {
+              "id": "c",
+              "text": "La cantidad de espacio en /var/log.",
+              "feedback": "No afecta resolución de nombres en este síntoma."
+            }
+          ],
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "linux-m04-l2",
+      "code": "M04·C2",
+      "title": "Aislar fallo local, ruta o nombre",
+      "objective": "Elegir la prueba mínima que separa dos causas plausibles.",
+      "sections": [
+        {
+          "heading": "Orden recomendado",
+          "paragraphs": [
+            "(1) Interfaz y link UP, (2) puerta de enlace local, (3) destino por IP remota, (4) resolución DNS, (5) puerto TCP y respuesta HTTP."
+          ],
+          "callout": "Cada prueba debe descartar una hipótesis antes de cambiar archivos de configuración."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "eth0 está UP con 192.168.10.20/24 pero ip route no muestra ruta default via ... ¿Qué consecuencia esperas?",
+          "hint": "Compara tráfico dentro de /24 frente a destinos externos.",
+          "options": [
+            {
+              "id": "a",
+              "text": "No puede ni responder a 127.0.0.1.",
+              "feedback": "Loopback no depende de la ruta default."
+            },
+            {
+              "id": "b",
+              "text": "Falla el tráfico hacia otras redes aunque la LAN local funcione.",
+              "feedback": "Sin gateway por defecto no sabe dónde enviar paquetes fuera de /24."
+            },
+            {
+              "id": "c",
+              "text": "Se borran los archivos de /srv/nexo.",
+              "feedback": "La tabla de rutas no toca el sistema de archivos."
+            }
+          ],
+          "answer": "b"
+        }
+      ]
+    }
+  ]
+}

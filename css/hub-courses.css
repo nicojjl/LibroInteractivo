@@ -1,0 +1,46 @@
+/* Estilos compartidos para Linux y servicios, Electrónica digital y Matemática aplicada.
+ * Usa exclusivamente variables de tema de LibroInteractivo (paper, light, coal, ayu).
+ */
+.hub-shell { display: flex; flex-direction: column; gap: 1.45rem; max-width: 56rem; margin: 0 auto; }
+.hub-hero { border: 1px solid var(--border); background: var(--callout-bg); border-radius: 10px; padding: 1.2rem 1.3rem; }
+.hub-kicker { margin: 0 0 0.3rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+.hub-hero h1 { margin: 0 0 0.45rem; font-size: clamp(1.45rem, 3vw, 1.95rem); line-height: 1.2; }
+.hub-hero p { margin: 0 0 0.8rem; color: var(--fg-muted); }
+.hub-row { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
+.hub-pill { display: inline-flex; align-items: center; padding: 0.2rem 0.6rem; border-radius: 999px; border: 1px solid var(--border); background: var(--code-card-bg); color: var(--fg); font-size: 0.82rem; }
+.hub-btn { display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--control-border); background: var(--bg); color: var(--fg); border-radius: 7px; padding: 0.45rem 0.85rem; font-size: 0.88rem; font-weight: 600; cursor: pointer; text-decoration: none; }
+.hub-btn-primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+[data-theme="coal"] .hub-btn-primary, [data-theme="ayu"] .hub-btn-primary { color: var(--bg); }
+.hub-btn:focus-visible, .hub-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr)); gap: 0.85rem; }
+.hub-card, .hub-widget, .hub-quiz { border: 1px solid var(--border); border-radius: 10px; background: var(--code-card-bg); padding: 0.95rem 1.05rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.hub-card h3 { margin: 0; font-size: 1rem; }
+.hub-card p { margin: 0; font-size: 0.88rem; color: var(--fg-muted); flex: 1; }
+.hub-links { display: flex; flex-wrap: wrap; gap: 0.45rem; font-size: 0.86rem; }
+.hub-links a { color: var(--accent-link); text-decoration: none; font-weight: 600; }
+.hub-links a:hover, .hub-links a:focus-visible { text-decoration: underline; }
+.hub-sec { display: flex; flex-direction: column; gap: 0.6rem; }
+.hub-sec h2 { margin: 0.2rem 0 0.1rem; font-size: 1.2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+.hub-callout { border-left: 4px solid var(--callout-border); background: var(--callout-bg); padding: 0.75rem 0.95rem; border-radius: 0 8px 8px 0; }
+.hub-code { margin: 0; padding: 0.8rem 0.95rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--code-fg); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.84rem; line-height: 1.48; overflow-x: auto; white-space: pre; }
+.hub-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+.hub-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+.hub-table th, .hub-table td { padding: 0.45rem 0.65rem; border-bottom: 1px solid var(--border); text-align: left; }
+.hub-table th { background: var(--table-header-bg); font-weight: 700; }
+.hub-table tr:last-child td { border-bottom: none; }
+.hub-figure { margin: 0.35rem 0; border: 1px solid var(--border); border-radius: 10px; background: var(--code-card-bg); padding: 0.85rem; }
+.hub-figure svg { width: 100%; height: auto; display: block; }
+.hub-figure figcaption { margin-top: 0.5rem; font-size: 0.84rem; color: var(--fg-muted); }
+.hub-input { border: 1px solid var(--control-border); border-radius: 7px; padding: 0.4rem 0.6rem; background: var(--bg); color: var(--fg); font-size: 0.9rem; font-family: ui-monospace, monospace; }
+.hub-status { font-size: 0.86rem; padding: 0.55rem 0.75rem; border-radius: 7px; border: 1px solid var(--border); background: var(--callout-bg); }
+.hub-opts { display: flex; flex-direction: column; gap: 0.45rem; }
+.hub-opt { text-align: left; padding: 0.55rem 0.75rem; border: 1px solid var(--control-border); border-radius: 7px; background: var(--bg); color: var(--fg); cursor: pointer; font-size: 0.9rem; }
+.hub-opt.is-correct { border-color: var(--viz-add); background: var(--viz-add-bg); }
+.hub-opt.is-wrong { border-color: var(--viz-del); background: var(--viz-del-bg); }
+.hub-fb { font-size: 0.88rem; padding: 0.55rem 0.75rem; border-radius: 7px; border: 1px solid var(--border); background: var(--callout-bg); }
+.hub-details summary { cursor: pointer; font-weight: 600; font-size: 0.86rem; color: var(--accent-link); }
+.hub-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.65rem; padding-top: 0.75rem; border-top: 1px solid var(--border); font-size: 0.9rem; }
+@media (max-width: 480px) {
+  .hub-hero, .hub-card, .hub-widget, .hub-quiz { padding: 0.8rem; }
+  .hub-btn { width: 100%; }
+}

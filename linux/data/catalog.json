@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "welcomeId": "linux-bienvenida",
+  "finalExamId": "linux-examen-final",
+  "shortTitle": "Linux y servicios",
+  "kicker": "Operación reproducible · Servicio NexoAPI",
+  "title": "Linux y operación de servicios",
+  "description": "Desde rutas y permisos mínimos hasta procesos, logs, automatización segura, diagnóstico de red, contenedores persistentes y recuperación tras incidentes.",
+  "modules": [
+    { "id": "m01", "code": "M01", "title": "Archivos, rutas y permisos", "summary": "Rutas absolutas/relativas, propietario, grupo y mínimo privilegio.", "dataFile": "linux/data/modules/m01.json", "examId": "linux-m01-examen", "lessons": [ { "id": "linux-m01-l1", "code": "M01·C1", "title": "Rutas absolutas y relativas" }, { "id": "linux-m01-l2", "code": "M01·C2", "title": "Permisos mínimos sin chmod 777" } ] },
+    { "id": "m02", "code": "M02", "title": "Procesos, servicios y logs", "summary": "Diferenciar proceso, servicio y puerto; leer la primera línea útil.", "dataFile": "linux/data/modules/m02.json", "examId": "linux-m02-examen", "lessons": [ { "id": "linux-m02-l1", "code": "M02·C1", "title": "Proceso, servicio y puerto" }, { "id": "linux-m02-l2", "code": "M02·C2", "title": "Diagnosticar fallo de arranque en logs" } ] },
+    { "id": "m03", "code": "M03", "title": "Terminal y automatización segura", "summary": "Tuberías, nombres con espacios, entrada ausente y reintentos.", "dataFile": "linux/data/modules/m03.json", "examId": "linux-m03-examen", "lessons": [ { "id": "linux-m03-l1", "code": "M03·C1", "title": "Filtros y tuberías sobre logs" }, { "id": "linux-m03-l2", "code": "M03·C2", "title": "Scripts seguros con espacios y fallos" } ] },
+    { "id": "m04", "code": "M04", "title": "Redes desde el sistema operativo", "summary": "Interfaces, rutas, DNS y vínculo con el curso de Redes.", "dataFile": "linux/data/modules/m04.json", "examId": "linux-m04-examen", "lessons": [ { "id": "linux-m04-l1", "code": "M04·C1", "title": "Interpretar ip addr, ip route y DNS" }, { "id": "linux-m04-l2", "code": "M04·C2", "title": "Aislar fallo local, ruta o nombre" } ] },
+    { "id": "m05", "code": "M05", "title": "Contenedores y persistencia", "summary": "Imagen, contenedor, variables, puertos y volúmenes tras reinicio.", "dataFile": "linux/data/modules/m05.json", "examId": "linux-m05-examen", "lessons": [ { "id": "linux-m05-l1", "code": "M05·C1", "title": "Imagen, contenedor y mapeo de puertos" }, { "id": "linux-m05-l2", "code": "M05·C2", "title": "Volúmenes: por qué se perdían datos" } ] },
+    { "id": "m06", "code": "M06", "title": "Respaldos, recuperación y observación", "summary": "Restaurar copia vs revertir cambio, consistencia y RPO.", "dataFile": "linux/data/modules/m06.json", "examId": "linux-m06-examen", "lessons": [ { "id": "linux-m06-l1", "code": "M06·C1", "title": "Restaurar respaldo vs revertir cambio" }, { "id": "linux-m06-l2", "code": "M06·C2", "title": "Consistencia y pérdida máxima (RPO)" } ] }
+  ]
+}

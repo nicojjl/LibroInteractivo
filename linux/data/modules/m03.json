@@ -1,0 +1,83 @@
+{
+  "moduleId": "m03",
+  "lessons": [
+    {
+      "id": "linux-m03-l1",
+      "code": "M03·C1",
+      "title": "Filtros y tuberías sobre logs",
+      "objective": "Combinar grep, cut/awk y sort para aislar errores repetidos sin editar el archivo original.",
+      "sections": [
+        {
+          "heading": "Inspección de solo lectura primero",
+          "paragraphs": [
+            "Antes de tocar ningún servicio, resume la evidencia usando tuberías (|)."
+          ],
+          "code": "$ grep 'status=500' /var/log/nexo/access.log | awk '{print $4}' | sort | uniq -c | sort -nr | head -n 5"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "¿Qué aporta usar grep antes de sort | uniq -c en un log grande?",
+          "hint": "Piensa en cuántas líneas llegan al ordenamiento.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Borra las líneas 200 directamente del archivo en disco.",
+              "feedback": "grep nunca modifica el archivo original."
+            },
+            {
+              "id": "b",
+              "text": "Reduce las líneas a solo los 500 antes de ordenar y contar.",
+              "feedback": "Ahorra CPU, memoria y ruido."
+            },
+            {
+              "id": "c",
+              "text": "Reinicia el servicio NexoAPI automáticamente.",
+              "feedback": "No interactúa con systemd."
+            }
+          ],
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "linux-m03-l2",
+      "code": "M03·C2",
+      "title": "Scripts seguros con espacios y fallos",
+      "objective": "Entrecomillar variables, activar set -euo pipefail y verificar el destino antes de mover.",
+      "sections": [
+        {
+          "heading": "Tres fallos clásicos de automatización",
+          "paragraphs": [
+            "Sin comillas, \"$archivo\" se parte en palabras si tiene espacios (\"reporte octubre.csv\"). Con set -euo pipefail, el script se detiene ante entrada ausente o error en una tubería."
+          ],
+          "code": "#!/usr/bin/env bash\nset -euo pipefail\nsrc=\"$1\"\ndst=\"$2\"\ntest -f \"$src\"\ntest -d \"$(dirname \"$dst\")\"\ncp -- \"$src\" \"$dst\""
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "¿Qué ocurre si un script ejecuta cp $src $dst sin comillas y src vale \"log final.txt\"?",
+          "hint": "El shell separa argumentos por espacios antes de llamar a cp.",
+          "options": [
+            {
+              "id": "a",
+              "text": "cp crea un archivo comprimido automáticamente.",
+              "feedback": "cp no comprime."
+            },
+            {
+              "id": "b",
+              "text": "Linux reemplaza el espacio por guion bajo sin avisar.",
+              "feedback": "No renombra archivos."
+            },
+            {
+              "id": "c",
+              "text": "Lo divide en dos argumentos ('log' y 'final.txt') y falla.",
+              "feedback": "Entrecomillar \"$src\" y \"$dst\" evita la división."
+            }
+          ],
+          "answer": "c"
+        }
+      ]
+    }
+  ]
+}

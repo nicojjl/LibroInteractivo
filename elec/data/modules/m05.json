@@ -1,0 +1,82 @@
+{
+  "moduleId": "m05",
+  "lessons": [
+    {
+      "id": "elec-m05-l1",
+      "code": "M05·C1",
+      "title": "Latch vs flip-flop D",
+      "objective": "Diferenciar sensibilidad por nivel (latch) de disparo por flanco (flip-flop).",
+      "sections": [
+        {
+          "heading": "Por qué las máquinas síncronas usan flip-flops",
+          "paragraphs": [
+            "Un latch D deja pasar cambios mientras enable esté en alto (sensible a nivel). Un flip-flop D captura D únicamente en el instante del flanco de reloj (↑), evitando carreras continuas."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "¿En qué instante captura el valor de entrada D un flip-flop D disparado por flanco de subida?",
+          "hint": "Observa si depende del estado alto o de la transición 0→1.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Durante todo el tiempo que CLK permanece en 1.",
+              "feedback": "Eso describe un latch transparente."
+            },
+            {
+              "id": "b",
+              "text": "Solo cuando D cambia de 0 a 1, sin importar CLK.",
+              "feedback": "No tendría sincronización por reloj."
+            },
+            {
+              "id": "c",
+              "text": "Únicamente en el flanco de subida (transición 0→1) de CLK.",
+              "feedback": "Exacto."
+            }
+          ],
+          "answer": "c"
+        }
+      ]
+    },
+    {
+      "id": "elec-m05-l2",
+      "code": "M05·C2",
+      "title": "Diagramas temporales y flancos",
+      "objective": "Leer CLK, D, RST y Q en un diagrama temporal ideal síncrono.",
+      "sections": [
+        {
+          "heading": "Traza ideal síncrona (sin retardo de propagación dibujado)",
+          "paragraphs": [
+            "En el modelo didáctico ideal suponemos retardo nulo tras el flanco y que RST es síncrono prioritario."
+          ],
+          "widget": "timing-svg"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "En el diagrama temporal superior, ¿por qué Q cae a 0 en el tercer flanco de CLK aunque D valga 1?",
+          "hint": "Revisa la señal RST (trazo discontinuo) en ese flanco.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Porque RST=1 tiene prioridad y fuerza Q=0.",
+              "feedback": "El reset síncrono domina sobre D."
+            },
+            {
+              "id": "b",
+              "text": "Porque D solo se acepta cada dos flancos.",
+              "feedback": "Un flip-flop D muestrea en cada flanco."
+            },
+            {
+              "id": "c",
+              "text": "Porque CLK dejó de oscilar.",
+              "feedback": "CLK sí presenta flanco de subida en ese instante."
+            }
+          ],
+          "answer": "a"
+        }
+      ]
+    }
+  ]
+}

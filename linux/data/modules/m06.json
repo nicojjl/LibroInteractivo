@@ -1,0 +1,100 @@
+{
+  "moduleId": "m06",
+  "lessons": [
+    {
+      "id": "linux-m06-l1",
+      "code": "M06·C1",
+      "title": "Restaurar respaldo vs revertir cambio",
+      "objective": "Elegir rollback de código cuando los datos están sanos y restauración cuando los datos se corrompieron.",
+      "sections": [
+        {
+          "heading": "No restaures la BD para arreglar un bug de código",
+          "paragraphs": [
+            "Si el último despliegue de NexoAPI devuelve HTTP 500 por un bug pero la base sigue íntegra, haz rollback del binario/imagen: restaurar el backup de ayer te haría perder transacciones válidas."
+          ],
+          "table": {
+            "headers": [
+              "Síntoma",
+              "Acción adecuada",
+              "Impacto en datos"
+            ],
+            "rows": [
+              [
+                "Bug en versión 1.3, datos sanos",
+                "Revertir imagen a 1.2",
+                "Cero pérdida"
+              ],
+              [
+                "DELETE masivo accidental",
+                "Restaurar backup verificado",
+                "Pérdida acotada al RPO"
+              ]
+            ]
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Un despliegue reciente falla en un endpoint pero la base de datos está intacta con 200 pedidos nuevos. ¿Qué acción aplicas?",
+          "hint": "Piensa qué opción conserva los 200 pedidos.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Restaurar el respaldo de la madrugada anterior.",
+              "feedback": "Perderías los 200 pedidos válidos."
+            },
+            {
+              "id": "b",
+              "text": "Revertir solo la versión del servicio/código.",
+              "feedback": "Recuperas disponibilidad sin perder datos recientes."
+            },
+            {
+              "id": "c",
+              "text": "Reiniciar el servidor DNS local.",
+              "feedback": "No corrige un fallo del endpoint."
+            }
+          ],
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "linux-m06-l2",
+      "code": "M06·C2",
+      "title": "Consistencia y pérdida máxima (RPO)",
+      "objective": "Estimar cuántos minutos/horas de datos arriesga cada frecuencia de respaldo.",
+      "sections": [
+        {
+          "heading": "Un respaldo no probado es una hipótesis",
+          "paragraphs": [
+            "Si respaldas una vez cada 24 h a las 03:00 y ocurre un incidente a las 15:00, el RPO real es 12 h de datos potencialmente perdidos. Verifica periodicamente que la copia se restaura en un entorno limpio."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Respaldas diariamente a las 02:00. A las 14:00 se corrompe el disco. ¿Cuál es la pérdida máxima estimada si la copia de las 02:00 es válida?",
+          "hint": "Calcula el intervalo entre la última copia sana y el fallo.",
+          "options": [
+            {
+              "id": "a",
+              "text": "0 minutos, porque existe respaldo diario.",
+              "feedback": "Los cambios entre 02:00 y 14:00 no están en esa copia."
+            },
+            {
+              "id": "b",
+              "text": "Hasta 2 horas de transacciones.",
+              "feedback": "Subestima el intervalo."
+            },
+            {
+              "id": "c",
+              "text": "Hasta 12 horas (desde las 02:00 hasta las 14:00).",
+              "feedback": "Exacto: esa ventana refleja el RPO real."
+            }
+          ],
+          "answer": "c"
+        }
+      ]
+    }
+  ]
+}
