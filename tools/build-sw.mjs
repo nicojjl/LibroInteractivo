@@ -67,18 +67,20 @@ export function computeSwPayload({ extraHashSalt = "" } = {}) {
   shellSet.add("optimizacion/semiplano.svg");
   shellSet.add("optimizacion/data/encargos.json");
   shellSet.add("optimizacion/data/caso-telematico.json");
-  shellSet.add("js/tel335-route.js");
-  shellSet.add("tel335/data/catalog.json");
-  mathAssets.push("optimizacion/semiplano.svg", "optimizacion/data/encargos.json", "optimizacion/data/caso-telematico.json", "js/tel335-route.js", "tel335/data/catalog.json");
+  mathAssets.push("optimizacion/semiplano.svg", "optimizacion/data/encargos.json", "optimizacion/data/caso-telematico.json", "js/tel335-route.js", "tel335/data/catalog.json", "tel335/data/evaluaciones.json");
 
   const assetHashes = manifest.assetHashes || {};
+  const dataSet = new Set(
+    Object.keys(assetHashes).map((rel) => `${rel}?v=${assetHashes[rel]}`)
+  );
+  // Certámenes de Python y Aplicación web se descargan en el paquete offline explícito (no bloquean la primera visita).
   for (const id of manifest.certamenModules || []) {
-    const file = `data/certamenes/${id}.js`;
-    shellSet.add(file);
+    dataSet.add(`data/certamenes/${id}.js`);
   }
-  const dataList = Object.keys(assetHashes)
-    .sort()
-    .map((rel) => `${rel}?v=${assetHashes[rel]}`);
+  dataSet.add("js/tel335-route.js");
+  dataSet.add("tel335/data/catalog.json");
+  dataSet.add("tel335/data/evaluaciones.json");
+  const dataList = [...dataSet].sort();
 
   const shellList = [...shellSet].sort();
   const englishList = [...englishSet].sort();
