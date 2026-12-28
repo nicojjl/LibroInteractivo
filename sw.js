@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "2cd44a1786";
+const CACHE_VERSION = "51f16fbfef";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -33,30 +33,7 @@ const PRECACHE_SHELL = [
   "blood/optimizacion/kernels.mjs",
   "css/lenguajes.css?v=67dd423f",
   "css/pasos-idea.css?v=1ff09ce1",
-  "css/ui-shell.css?v=b23998c6",
-  "data/certamenes/m1.js",
-  "data/certamenes/m10.js",
-  "data/certamenes/m11.js",
-  "data/certamenes/m12.js",
-  "data/certamenes/m13.js",
-  "data/certamenes/m14.js",
-  "data/certamenes/m15.js",
-  "data/certamenes/m16.js",
-  "data/certamenes/m17.js",
-  "data/certamenes/m18.js",
-  "data/certamenes/m2.js",
-  "data/certamenes/m3.js",
-  "data/certamenes/m4.js",
-  "data/certamenes/m5.js",
-  "data/certamenes/m6.js",
-  "data/certamenes/m7.js",
-  "data/certamenes/m8.js",
-  "data/certamenes/m9.js",
-  "data/certamenes/mauto.js",
-  "data/certamenes/mdatos.js",
-  "data/certamenes/mdb.js",
-  "data/certamenes/mportafolio.js",
-  "data/certamenes/mweb.js",
+  "css/ui-shell.css?v=fb9a0a7d",
   "data/glossary.json",
   "data/manifest.js?v=042271e1",
   "index.html",
@@ -73,14 +50,12 @@ const PRECACHE_SHELL = [
   "js/m2-l1-pilot.js?v=6126cb40",
   "js/seo-redirect.js",
   "js/storage.js?v=43b3a06a",
-  "js/tel335-route.js",
-  "js/ui-shell.js?v=5fe84844",
+  "js/ui-shell.js?v=026d9992",
   "manifest.webmanifest?v=062ac110",
   "optimizacion/data/caso-telematico.json",
   "optimizacion/data/encargos.json",
   "optimizacion/semiplano.svg",
-  "styles.css?v=05e010dd",
-  "tel335/data/catalog.json"
+  "styles.css?v=05e010dd"
 ];
 
 const OFFLINE_ENGLISH_ASSETS = [
@@ -544,6 +519,29 @@ const OFFLINE_DATA_ASSETS = [
   "data/anim/mdb.json?v=6407c0a4",
   "data/anim/mportafolio.json?v=438cf0dd",
   "data/anim/mweb.json?v=836b1913",
+  "data/certamenes/m1.js",
+  "data/certamenes/m10.js",
+  "data/certamenes/m11.js",
+  "data/certamenes/m12.js",
+  "data/certamenes/m13.js",
+  "data/certamenes/m14.js",
+  "data/certamenes/m15.js",
+  "data/certamenes/m16.js",
+  "data/certamenes/m17.js",
+  "data/certamenes/m18.js",
+  "data/certamenes/m2.js",
+  "data/certamenes/m3.js",
+  "data/certamenes/m4.js",
+  "data/certamenes/m5.js",
+  "data/certamenes/m6.js",
+  "data/certamenes/m7.js",
+  "data/certamenes/m8.js",
+  "data/certamenes/m9.js",
+  "data/certamenes/mauto.js",
+  "data/certamenes/mdatos.js",
+  "data/certamenes/mdb.js",
+  "data/certamenes/mportafolio.js",
+  "data/certamenes/mweb.js",
   "data/exercises/mauto.js?v=1a647461",
   "data/exercises/mdatos.js?v=ed2e0fa2",
   "data/exercises/mdb.js?v=28c37c79",
@@ -648,6 +646,7 @@ const OFFLINE_DATA_ASSETS = [
   "js/pomodoro/ui.js?v=ff775002",
   "js/pyodide.js?v=1c3c57e9",
   "js/search.worker.mjs?v=ae5904fa",
+  "js/tel335-route.js",
   "js/widgets/core.js?v=70df230a",
   "js/widgets/mod0.js?v=352ba929",
   "js/widgets/mod1.js?v=8251316d",
@@ -668,7 +667,9 @@ const OFFLINE_DATA_ASSETS = [
   "js/widgets/mod7.js?v=b39bc701",
   "js/widgets/mod8.js?v=2b0a6814",
   "js/widgets/mod9.js?v=41b021e0",
-  "js/widgets/stepper.js?v=e5bd434a"
+  "js/widgets/stepper.js?v=e5bd434a",
+  "tel335/data/catalog.json",
+  "tel335/data/evaluaciones.json"
 ];
 
 async function safeCachePut(cache, req, res) {

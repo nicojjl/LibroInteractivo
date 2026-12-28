@@ -294,7 +294,7 @@
 
       // Perfiles rápidos
       const sProf = el("div", "ui-custom-sec");
-      sProf.appendChild(el("p", "ui-custom-sec-title", "Perfiles rápidos"));
+      sProf.appendChild(el("p", "ui-custom-sec-title", "Perfiles"));
       const pRow = el("div", "ui-custom-chips");
       [["lectura", "Lectura"], ["compacto", "Compacto"]].forEach(([id, lbl]) => {
         const b = el("button", "ui-chip-btn", lbl);
@@ -324,8 +324,9 @@
       });
       sApp.appendChild(tRow);
 
+      const motion = el("div", "ui-custom-motion");
       const mRow = el("div", "ui-custom-chips");
-      mRow.appendChild(el("span", "ui-custom-note", "Animaciones:"));
+      motion.append(el("span", "", "Animaciones"), mRow);
       [["system", "Sistema"], ["on", "Activas"], ["off", "Desactivadas"]].forEach(([id, lbl]) => {
         const b = el("button", "ui-chip-btn", lbl);
         b.type = "button";
@@ -337,7 +338,7 @@
         });
         mRow.appendChild(b);
       });
-      sApp.appendChild(mRow);
+      sApp.appendChild(motion);
 
       const chkPomo = el("label", "ui-custom-check");
       const iPomo = el("input"); iPomo.type = "checkbox"; iPomo.checked = sp.hidePomodoro; iPomo.id = "ui-hide-pomodoro";
@@ -358,6 +359,10 @@
       ghLink.href = "https://github.com/nicojjl/LibroInteractivo";
       ghLink.target = "_blank";
       ghLink.rel = "noopener noreferrer";
+      for (const [target, selector] of [[openPomo, "#pomodoro-toggle svg"], [ghLink, ".topbar-right .external-link svg"]]) {
+        const icon = document.querySelector(selector);
+        if (icon) target.prepend(icon.cloneNode(true));
+      }
       accLinks.append(openPomo, ghLink);
       sApp.appendChild(accLinks);
       panel.appendChild(sApp);
@@ -387,13 +392,26 @@
       szInp.type = "range"; szInp.id = "ui-custom-size";
       szInp.min = "0.9"; szInp.max = "1.35"; szInp.step = "0.05";
       szInp.value = String(rp.fontSize || 1.0);
+      const paintSize = () => {
+        const fraction = (szInp.valueAsNumber - Number(szInp.min)) / (Number(szInp.max) - Number(szInp.min));
+        szInp.style.setProperty("--reading-size-progress", `${fraction * 100}%`);
+      };
+      paintSize();
       szInp.addEventListener("input", () => {
         const val = Number(szInp.value);
         szVal.textContent = `${val.toFixed(2)}rem`;
+        paintSize();
         th?.applyReadingPrefs?.({ ...(th.getReadingPrefs?.() || {}), fontSize: val });
         applyShellPrefs({ ...readShellPrefs(), profile: null });
       });
-      sRead.append(szRow, szInp);
+      const range = el("div", "ui-custom-range");
+      for (const label of ["A", "A+"]) {
+        const mark = el("span", "", label);
+        mark.setAttribute("aria-hidden", "true");
+        range.append(mark);
+      }
+      range.insertBefore(szInp, range.lastChild);
+      sRead.append(szRow, range);
       panel.appendChild(sRead);
 
       // Índice
@@ -426,6 +444,9 @@
       const rstBtn = el("button", "ui-chip-btn", "Restaurar apariencia");
       rstBtn.type = "button";
       rstBtn.id = "ui-restore-appearance";
+      const resetIcon = svg.cloneNode(true);
+      resetIcon.firstElementChild.setAttribute("href", "assets/sidebar-icons.svg#reset");
+      rstBtn.prepend(resetIcon);
       rstBtn.addEventListener("click", restoreAppearance);
       foot.append(rstBtn, el("p", "ui-custom-note", "Revierte solo apariencia, lectura e índice; conserva progreso, intentos y respaldos."));
       panel.appendChild(foot);

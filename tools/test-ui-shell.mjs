@@ -137,6 +137,28 @@ try {
   await page.click("#ui-custom-trigger");
   await page.click('button[data-ui-theme="coal"]');
   assert.equal(await page.evaluate(() => document.documentElement.getAttribute("data-theme")), "coal");
+  await page.locator("#ui-hide-pomodoro").check();
+  assert.equal(await page.locator("#pomodoro-toggle").isVisible(), false);
+  await page.getByRole("button", { name: "Abrir Pomodoro" }).click();
+  await page.locator("#pomodoro-menu").waitFor();
+  await page.locator("#pomo-start-btn").click();
+  await page.locator("#pomo-close-btn").click();
+  await page.locator("#ui-custom-trigger").click();
+  await page.locator("#ui-hide-pomodoro").uncheck();
+  const checkboxMatchesPanel = await page.locator("#ui-hide-pomodoro").evaluate((input) =>
+    getComputedStyle(input).backgroundColor === getComputedStyle(input.closest(".ui-custom-panel")).backgroundColor);
+  assert.ok(checkboxMatchesPanel, "Una casilla sin marcar debe usar el fondo del panel");
+  const timerButton = page.locator("#pomodoro-toggle");
+  const timerText = timerButton.locator("#pomodoro-pill");
+  await timerText.waitFor();
+  assert.match(await timerText.innerText(), /^\d{2}:\d{2}$/);
+  const buttonBox = await timerButton.boundingBox();
+  const timeBox = await timerText.boundingBox();
+  const timerIcon = await timerButton.locator("svg").boundingBox();
+  assert.ok(timeBox.y >= timerIcon.y + timerIcon.height);
+  assert.ok(timeBox.y + timeBox.height <= buttonBox.y + buttonBox.height);
+  await timerButton.locator("#pomodoro-status-dot").waitFor();
+  if (WRITE_SHOTS) await page.screenshot({ path: path.join(SHOTS, "personalizar-oscuro.png") });
   await page.click("#ui-restore-appearance");
   assert.equal(await page.evaluate(() => document.documentElement.getAttribute("data-theme")), "paper");
   assert.equal(await page.evaluate(() => document.documentElement.getAttribute("data-sidebar-density")), "comfortable");
@@ -156,6 +178,14 @@ try {
   assert.equal(mOverflow, false, "Móvil 390 px no debe tener overflow horizontal");
   assert.equal(await mPage.locator("#sidebar-progress-toggle").getAttribute("aria-expanded"), "false");
   if (WRITE_SHOTS) await mPage.screenshot({ path: path.join(SHOTS, "after-sidebar-390.png") });
+  await mPage.keyboard.press("Escape");
+  await mPage.locator("#ui-custom-trigger").click();
+  const mobilePanel = mPage.locator("#ui-custom-panel");
+  await mobilePanel.waitFor();
+  const panelBounds = await mobilePanel.boundingBox();
+  assert.ok(panelBounds.x >= 0 && panelBounds.x + panelBounds.width <= 390);
+  await mobilePanel.locator("#ui-restore-appearance").scrollIntoViewIfNeeded();
+  if (WRITE_SHOTS) await mPage.screenshot({ path: path.join(SHOTS, "personalizar-movil.png") });
   await mCtx.close();
 
   assert.equal(errs.length, 0, `Errores detectados:\n${errs.join("\n")}`);
