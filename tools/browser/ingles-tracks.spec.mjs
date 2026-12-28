@@ -35,6 +35,7 @@ test("El catálogo separa Texto, Listening, Speaking, Certámenes y Anki", async
   await page.locator("#search-input").fill("Diagnóstico inicial adaptativo");
   await page.locator('#search-results [href="#ingles-diagnostico"]').click();
   await expect(page).toHaveURL(/#ingles-diagnostico$/);
+  await english.getByRole("button", { name: "Inglés", exact: true }).click();
   const texto = group(page, "ingles-track-texto");
   await expect(texto.locator('a[href="#ingles-diagnostico"]')).toHaveAttribute("aria-current", "page");
   await expect(texto.locator('a[href="#ingles-diagnostico"]')).toBeVisible();
@@ -60,6 +61,7 @@ test("Un enlace directo de Listening expande su ruta y muestra la lección", asy
   }));
   await page.goto(`/index.html#${id}`);
   await expect(page.locator("#chapter-article h1")).toHaveText("Saludos en audio");
+  await group(page, "course-ingles").getByRole("button", { name: "Inglés", exact: true }).click();
   const listening = group(page, "ingles-track-listening");
   const link = listening.getByRole("link", { name: "Saludos en audio" });
   await expect(link).toHaveAttribute("aria-current", "page");

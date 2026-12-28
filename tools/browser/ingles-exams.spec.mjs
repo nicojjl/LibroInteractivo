@@ -570,6 +570,7 @@ test("Abre los temarios desde un certamen y permite reintentar un fallo de red",
   });
   await page.goto("/#ingles-certamenes");
   await expect(page.getByRole("heading", { name: /Certámenes de Inglés/ })).toBeVisible();
+  await page.getByRole("button", { name: "Inglés", exact: true }).click();
   const track = (name) => page.locator(`[data-node-id="ingles-track-${name}"]`);
   const toggle = (name) => track(name).locator(":scope > .nav-row > .nav-toggle-caret");
   for (const name of ["texto", "listening", "speaking"]) await toggle(name).click();
