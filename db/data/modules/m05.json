@@ -74,11 +74,10 @@
         {
           "heading": "Dos momentos distintos del filtrado",
           "paragraphs": [
-            "WHERE elimina filas individuales antes de formar grupos. HAVING elimina grupos enteros después de calcular COUNT, SUM o AVG. Filtrar condiciones de fila en WHERE (como m.tipo = 'SALIDA') es más claro y rápido porque reduce el trabajo de agrupación."
+            "WHERE elimina filas individuales antes de formar grupos. HAVING elimina grupos enteros después de calcular COUNT, SUM o AVG. Filtrar condiciones de fila en WHERE (como m.tipo = 'SALIDA') es más claro y rápido porque reduce el trabajo de agrupación.",
+            "Práctica de diagnóstico: si un cliente sin pedidos debe seguir apareciendo con 0, usa `LEFT JOIN` y `COUNT(o.id)` (no `COUNT(*)`, que devolvería 1 por la fila nula). Evita `HAVING COUNT(o.id) >= 1`, porque elimina silenciosamente al cliente sin pedidos y equivale a un `INNER JOIN`."
           ],
-          "code": "SELECT p.sku, SUM(m.cantidad) AS total_salidas\nFROM productos p\nJOIN movimientos m ON m.producto_id = p.id\nWHERE m.tipo = 'SALIDA'\nGROUP BY p.id, p.sku\nHAVING SUM(m.cantidad) >= 3\nORDER BY total_salidas DESC;",
-          "tryInLab": true,
-          "scenarioId": "taller-base"
+          "code": "WITH salidas AS (\n  SELECT producto_id, SUM(cantidad) AS total_salidas\n  FROM movimientos\n  WHERE tipo = 'SALIDA'\n  GROUP BY producto_id\n  HAVING SUM(cantidad) >= 3\n)\nSELECT p.sku, COALESCE(s.total_salidas, 0) AS total_salidas\nFROM productos p\nLEFT JOIN salidas s ON s.producto_id = p.id\nORDER BY total_salidas DESC;"
         }
       ],
       "quiz": [

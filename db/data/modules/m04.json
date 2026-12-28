@@ -75,11 +75,10 @@
           "heading": "El bug silencioso del doble conteo",
           "paragraphs": [
             "Imagina unir productos (1 fila por SKU) con movimientos (varias filas por SKU) y luego calcular SUM(p.precio) o SUM(p.stock). Si el Taladro tiene 2 movimientos, su stock se sumará 2 veces aunque físicamente no se duplicó.",
-            "Antes de agregar tras un JOIN, verifica la granularidad: «¿qué representa exactamente una fila después del JOIN?». Si necesitas totales de dos tablas hijas distintas, agrega cada una por separado (por ejemplo con CTE) y únelas al final."
+            "Antes/después del JOIN (dataset mínimo: facturas [(1,'Norte',100), (2,'Sur',50)] y abonos [(1,1,40), (2,1,60), (3,2,50)]): antes del JOIN la suma de facturas.total es 150; tras el JOIN 1:N la factura 1 aparece 2 veces y SUM(total) sube erróneamente a 250.",
+            "Diagnóstico primero: ¿por qué falta el cliente 'Marta' cuando agregas `WHERE o.estado = 'pagada'` a un `LEFT JOIN`? Porque el filtro descarta las filas donde `o.estado` es `NULL`. Mueve la condición al `ON` y, para totales sin fan-out, agrega primero en un `WITH` (CTE) por `factura_id`."
           ],
-          "code": "SELECT p.sku, p.stock AS stock_real,\n  COUNT(m.id) AS num_movs,\n  SUM(p.stock) AS stock_inflado_por_fanout\nFROM productos p\nLEFT JOIN movimientos m ON m.producto_id = p.id\nGROUP BY p.id, p.sku, p.stock\nORDER BY p.sku;",
-          "tryInLab": true,
-          "scenarioId": "taller-base"
+          "code": "WITH abonado AS (\n  SELECT factura_id, SUM(monto) AS pagado\n  FROM abonos\n  GROUP BY factura_id\n)\nSELECT f.cliente, f.total, COALESCE(a.pagado, 0) AS pagado\nFROM facturas f\nLEFT JOIN abonado a ON f.id = a.factura_id\nORDER BY f.id;"
         }
       ],
       "quiz": [
