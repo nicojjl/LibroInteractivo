@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "title": "TCP, retardo y diagnóstico sustentado",
+  "figure": "redes/figuras/tcp-handshake.svg",
+  "trace": [
+    { "tMs": 0.0, "dir": "C → S", "flags": "SYN", "seq": 100, "ack": 0, "lenBytes": 0, "observed": "El cliente solicita abrir conexión al puerto 443.", "inferred": "Aún no confirma si el servidor está en línea o filtrado." },
+    { "tMs": 2.4, "dir": "S → C", "flags": "SYN-ACK", "seq": 300, "ack": 101, "lenBytes": 0, "observed": "El servidor acepta y responde en 2.4 ms.", "inferred": "No prueba por sí solo que el enlace entregue carga útil grande (MTU)." },
+    { "tMs": 2.5, "dir": "C → S", "flags": "ACK", "seq": 101, "ack": 301, "lenBytes": 0, "observed": "Saludo completado: conexión ESTABLISHED en ambos extremos.", "inferred": "La capa de aplicación (HTTP/TLS) todavía no ha intercambiado datos." },
+    { "tMs": 3.0, "dir": "C → S", "flags": "PSH/ACK", "seq": 101, "ack": 301, "lenBytes": 200, "observed": "El cliente envía 200 bytes de datos.", "inferred": "No garantiza lectura inmediata por el proceso de aplicación." },
+    { "tMs": 5.4, "dir": "S → C", "flags": "ACK", "seq": 301, "ack": 301, "lenBytes": 0, "observed": "TCP del servidor acusa recibo de los 200 bytes (ack=101+200).", "inferred": "Solo confirma recepción en pila TCP, no lógica de negocio completada." }
+  ],
+  "delayProblem": {
+    "assumptions": "Sin cola ni tiempo de procesamiento; enlace punto a punto ideal.",
+    "packetBits": 12000,
+    "bandwidthBps": 10000000,
+    "distanceMeters": 200000,
+    "propagationSpeedMps": 200000000,
+    "expectedTransmissionMs": 1.2,
+    "expectedPropagationMs": 1.0,
+    "expectedOneWayMs": 2.2,
+    "expectedMinRttMs": 2.0
+  },
+  "diagnosticCase": {
+    "symptom": "Un cliente completa ping ICMP al servidor pero su conexión TCP :443 nunca recibe SYN-ACK (retransmite SYN 3 veces).",
+    "evidence": ["ping 10.0.2.20 -> 4/4 respuestas (RTT 2.1 ms)", "Captura cliente: SYN -> :443 x3, sin RST ni SYN-ACK", "Sin captura en el lado servidor"],
+    "acceptedHypotheses": [
+      "Hipótesis A: un firewall en tránsito o en el host descarta silenciosamente (DROP) el puerto TCP 443 mientras permite ICMP.",
+      "Hipótesis B: la ruta de retorno para TCP 443 está bloqueada por una ACL o política asimétrica; sin captura en el servidor no se puede descartar.",
+      "Hipótesis C: el servidor no tiene escucha activa y una regla intermedia oculta el RST; comprobar con ss -tlnp / captura en destino."
+    ]
+  }
+}
