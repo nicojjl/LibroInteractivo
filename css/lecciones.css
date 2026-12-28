@@ -3072,6 +3072,15 @@ body[data-course="optimizacion"] math[display="block"] {
   padding-block: 0.4em;
 }
 
+@media (max-width: 600px) {
+  body[data-course="optimizacion"] .opt-step-list li math {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    vertical-align: middle;
+  }
+}
+
 .opt-block-pregunta {
   margin-block: 0;
   padding: clamp(0.9rem, 2vw, 1.25rem);

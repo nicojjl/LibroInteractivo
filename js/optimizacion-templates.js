@@ -587,7 +587,24 @@
                             <p><strong>Pauta:</strong> ${retrieval.answer}</p>
                           </div>
                         </div>` : ""}
-                      ${summaryNote ? html`<p class="opt-tramo-takeaway"><strong>Idea clave:</strong> ${summaryNote}</p>` : ""}
+                      ${idx === spec.introduccion.sections.length - 1 && !retrieval && OPT_INTRO_RETRIEVAL[lesson.id] ? (() => {
+                      const ret = OPT_INTRO_RETRIEVAL[lesson.id];
+                      return html`
+                        <div class="opt-mini-check opt-retrieval-box" data-opt-retrieval>
+                          <p class="opt-review-kicker">Recuperación activa · ${lesson.code}</p>
+                          <p>${ret.prompt}</p>
+                          <label class="sr-only" for="ret-auto-${lesson.id}">Tu motivo antes de ver la pauta</label>
+                          <textarea id="ret-auto-${lesson.id}" class="opt-solver-textarea" rows="2" placeholder="Escribe primero tu respuesta y el motivo…"></textarea>
+                          <div class="opt-guided-actions">
+                            <details class="opt-visual-alt"><summary>Ver pista</summary><p>${ret.hint}</p></details>
+                            <button type="button" class="code-btn" data-opt-reveal>Comprobar pauta</button>
+                          </div>
+                          <div class="opt-retrieval-answer" data-opt-answer hidden>
+                            <p><strong>Pauta:</strong> ${ret.answer}</p>
+                          </div>
+                        </div>`;
+                    })() : ""}
+                    ${summaryNote ? html`<p class="opt-tramo-takeaway"><strong>Idea clave:</strong> ${summaryNote}</p>` : ""}
                     </section>
                   `)}
                 </div>
@@ -1056,6 +1073,37 @@
       });
     });
   }
+
+  const OPT_INTRO_RETRIEVAL = {
+    "opt-o0-1": { prompt: "Tras eliminar una variable en un sistema 2×2, ¿por qué debes sustituir la solución encontrada en ambas ecuaciones originales?", hint: "Piensa si un error aritmético en una sola fila podría seguir satisfaciendo la ecuación modificada.", answer: "Porque comprobar en ambas ecuaciones originales garantiza que la equivalencia algebraica no introdujo un error y confirma que el par es realmente la intersección." },
+    "opt-o0-2": { prompt: "Para saber de qué lado de 2x₁ + x₂ ≤ 10 queda el punto (3, 4), ¿basta con mirar el signo de los coeficientes?", hint: "Evalúa la suma del lado izquierdo y compárala exactamente con 10.", answer: "No: sustituye (3, 4) → 2(3) + 4 = 10 ≤ 10. Como coincide con el límite e incluye ≤, el punto pertenece a la frontera factible." },
+    "opt-o1-2": { prompt: "Si retiras la función objetivo de un modelo COP y conservas todas sus restricciones, ¿en qué tipo de problema se convierte?", hint: "Compara si todavía puedes ordenar soluciones por costo o solo comprobar si cumplen reglas.", answer: "Se convierte en un CSP (satisfacción de restricciones): el conjunto factible no cambia, pero cualquier solución válida sirve sin optimizar un costo." },
+    "opt-o1-3": { prompt: "Un plan cumple todas las restricciones y supera a sus vecinos cercanos. ¿Eso demuestra que es el óptimo global?", hint: "Piensa si podrían existir otros valles o vértices fuera de ese vecindario local.", answer: "No en general: solo certifica un óptimo local. Para garantizar globalidad se requiere convexidad/linealidad o revisar todo el conjunto factible." },
+    "opt-o2-1": { prompt: "En el método gráfico, ¿por qué evaluamos los vértices y no solo puntos interiores?", hint: "Observa qué ocurre cuando desplazas la recta de nivel hasta el último punto que toca el polígono.", answer: "En programación lineal el objetivo es lineal: al mover la recta de nivel dentro de un polígono acotado, el máximo o mínimo se alcanza siempre en la frontera (y en al menos un vértice)." },
+    "opt-o2-2": { prompt: "Si la recta de nivel es paralela a una arista de la región factible, ¿cuándo existen infinitos óptimos?", hint: "Distingue entre una arista cualquiera y la arista donde la función objetivo alcanza su extremo.", answer: "Solo cuando esa arista es precisamente la última que toca la recta de nivel al optimizar; entonces ambos vértices extremos y todo el segmento entre ellos empatan." },
+    "opt-o2-3": { prompt: "Una región factible no tiene límite superior. ¿Implica necesariamente que el problema no tenga óptimo finito?", hint: "Evalúa el sentido (minimizar vs maximizar) junto con los signos del objetivo.", answer: "No: por ejemplo, al minimizar un costo con coeficientes positivos sobre x₁ + x₂ ≥ 4, crecer indefinidamente empeora el costo y sí existe un mínimo finito." },
+    "opt-o3-1": { prompt: "En la prueba de razón mínima del Simplex, ¿por qué ignoramos los coeficientes negativos o cero de la columna entrante?", hint: "Analiza cómo cambia cada variable básica cuando la variable entrante crece.", answer: "Un coeficiente ≤ 0 indica que esa holgura o variable básica no disminuye (se mantiene o crece) al aumentar la entrante, por lo que no impone tope de factibilidad." },
+    "opt-o3-2": { prompt: "Si una base actual es factible, ¿basta eso para detener el Simplex?", hint: "Revisa qué informa la fila de costos reducidos (fila Z).", answer: "No: una base factible solo representa un vértice válido. Hay que comprobar en la fila Z que ninguna variable no básica pueda mejorar el objetivo." },
+    "opt-o4-1": { prompt: "¿Por qué redondear la solución óptima continua de un problema entero puede fallar?", hint: "Piensa en dos posibles fallos: factibilidad y valor del objetivo.", answer: "El punto redondeado puede quedar fuera de la región factible (violar una restricción) o ser factible pero subóptimo frente a otro punto entero." },
+    "opt-o4-2": { prompt: "En una restricción de activación x ≤ My con y ∈ {0, 1}, ¿qué ocurre si solo impones x ≤ M?", hint: "Prueba evaluar y = 0 (instalación cerrada).", answer: "Sin multiplicar por y, el modelo permitiría enviar flujo x > 0 incluso cuando y = 0, evitando pagar el costo fijo de apertura." },
+    "opt-o4-3": { prompt: "En asignación de turnos con binarias, ¿qué distingue una exclusión mutua (y₁ + y₂ ≤ 1) de una elección obligatoria (y₁ + y₂ = 1)?", hint: "Prueba el par (0, 0) en ambas expresiones.", answer: "En y₁ + y₂ ≤ 1 se admite no elegir ninguna (0, 0); en y₁ + y₂ = 1 se obliga a elegir exactamente una." },
+    "opt-o5-1": { prompt: "En maximización, si la incumbente vale 39 y una rama tiene cota superior relajada 41, ¿puedes podarla?", hint: "Compara si la rama todavía podría contener una solución entera mejor que 39.", answer: "No: 41 > 39 deja margen para encontrar una solución entera superior a la incumbente actual; debe seguir explorándose." },
+    "opt-o5-2": { prompt: "¿Por qué nunca se reporta el valor de la relajación continua de un nodo como si fuera un plan entero?", hint: "Distingue entre cota garantizada y solución implementable.", answer: "Porque la relajación puede violar integralidad: sirve como cota para podar, no como solución factible del problema entero." },
+    "opt-o6-1": { prompt: "En AllDifferent({x₁, x₂, x₃}), si propagación fija x₁ = 2, ¿qué cambio ocurre en los dominios restantes?", hint: "Aplica la definición de valores distintos por pares.", answer: "Se elimina el valor 2 de los dominios de x₂ y x₃; si alguno queda con un solo valor, la propagación continúa en cadena." },
+    "opt-o6-2": { prompt: "Al modelar no solapamiento entre dos tareas A y B con duraciones dₐ y dᵦ, ¿por qué usamos un «o» lógico?", hint: "Comprueba si una tarea podría exigir simultáneamente ir antes y después de la otra.", answer: "Porque basta que A termine antes de iniciar B O que B termine antes de iniciar A; exigir ambas condiciones con «y» haría el problema infactible." },
+    "opt-o7-1": { prompt: "En una tabla de transporte, si subes 10 unidades en una celda (origen i, destino j), ¿qué debes ajustar para mantener el balance?", hint: "Revisa tanto la suma de la fila i como la suma de la columna j.", answer: "Debes restar 10 en otra celda de la misma fila i y compensar en la columna j (y en otra fila) para preservar todas las sumas de oferta y demanda." },
+    "opt-o7-2": { prompt: "Si la oferta total supera a la demanda exacta, ¿qué error cometes al escribir «=» en la oferta?", hint: "Comprueba si la suma de las filas podría igualar a la suma de las columnas.", answer: "Se vuelve infactible: si obligas a despachar toda la oferta excedente pero las demandas son exactas, no existe flujo que cumpla ambas igualdades." },
+    "opt-o8-1": { prompt: "En un nodo puro de transbordo (sin oferta ni demanda local), ¿cuál es el balance entre entradas y salidas?", hint: "Piensa si el hub puede crear o retener carga.", answer: "El flujo entrante debe igualar exactamente al flujo saliente (entradas − salidas = 0)." },
+    "opt-o8-2": { prompt: "¿Por qué en un caso telemático puede convenir pasar por un hub en lugar de usar un enlace directo?", hint: "Compara capacidad del enlace directo y costo combinado de los dos tramos.", answer: "Cuando el enlace directo está saturado o tiene mayor costo unitario que la suma de los tramos pasando por el hub dentro de su capacidad." },
+    "opt-o9-1": { prompt: "¿Por qué elegir el mínimo de cada fila no garantiza una asignación óptima válida?", hint: "Comprueba qué pasa cuando dos personas eligen la misma tarea.", answer: "Porque dos filas pueden colisionar en la misma columna, violando la asignación uno a uno. La suma de mínimos sirve solo como cota inferior." },
+    "opt-o9-2": { prompt: "En una asignación rectangular (4 técnicos, 3 tareas obligatorias), ¿por qué no puedes exigir igualdad en filas y columnas?", hint: "Compara el número de técnicos disponibles con el número de tareas.", answer: "Un técnico necesariamente queda sin tarea: las filas llevan ≤ 1 y las tareas obligatorias llevan = 1." },
+    "opt-o10-1": { prompt: "Dos ciclos separados (1→2→1 y 3→4→3) cumplen grado 1 por nodo. ¿Por qué no son un tour válido de TSP?", hint: "Sigue el recorrido partiendo del nodo 1.", answer: "No conectan todos los nodos en un solo recorrido cerrado: forman subciclos desconectados que violan la condición de tour único." },
+    "opt-o10-2": { prompt: "¿Qué diferencia existe entre presentar un tour válido y demostrar que es óptimo?", hint: "Piensa en el rol de la cota superior y la cota inferior.", answer: "Un tour válido solo da una cota superior del costo mínimo; demostrar optimalidad requiere cerrar la brecha contra una cota inferior válida." },
+    "opt-o11-1": { prompt: "Cuando un solver devuelve «límite de tiempo alcanzado», ¿equivale a que el modelo es infactible?", hint: "Distingue entre falta de solución y falta de tiempo para demostrar optimalidad.", answer: "No: solo indica que la búsqueda se detuvo antes de cerrar la brecha; puede existir una incumbente válida o incluso soluciones aún no exploradas." },
+    "opt-o11-2": { prompt: "Tras obtener una solución de un solver, ¿qué verificación independiente conviene ejecutar antes de entregarla?", hint: "No dependas únicamente del texto de estado del solver.", answer: "Reevaluar el vector solución directamente en las restricciones originales (residuos y dominio) y recalcular el valor objetivo." },
+    "opt-o12-1": { prompt: "Cuando la fuente más barata ya está saturada y sube la demanda, ¿qué costo explica el aumento marginal?", hint: "Identifica qué recurso absorbe la siguiente unidad de demanda.", answer: "La tarifa de la siguiente fuente disponible con capacidad libre, mientras no se agote también." },
+    "opt-o12-2": { prompt: "Al defender un modelo ante un equipo no técnico, ¿por qué debes declarar sus supuestos junto al resultado?", hint: "Piensa qué cambia si varían los datos de entrada.", answer: "Porque la solución solo es válida bajo los supuestos declarados (capacidades, linealidad, integralidad y horizonte); ocultarlos induce decisiones riesgosas." },
+  };
 
   PyBook.optTemplates = {
     DEFAULT_SECTION_ORDER,
