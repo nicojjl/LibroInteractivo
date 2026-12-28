@@ -122,7 +122,7 @@
           "question": "¿Por qué conviene probar el cable físico antes de cambiar una dirección IP?",
           "answer": "Si el enlace físico falla (conector dañado, par cortado o puerto apagado), ningún cambio en IP, máscara o DNS puede recuperar la señal.",
           "figure": {
-            "file": "medio-fibra-optica.png",
+            "file": "medio-fibra-optica.webp",
             "alt": "Corte transversal de un cable de fibra óptica. El núcleo central está rodeado por la cubierta óptica, el búfer, el refuerzo y una protección exterior.",
             "credit": "Fuente de la figura: Cisco IT Essentials v7, capítulo 5, diapositiva 64."
           }
