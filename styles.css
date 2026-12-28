@@ -6266,6 +6266,16 @@ min-width: 0;
 .stepper-status {
 margin-block: .8rem;
 }
+.stepper-diff {
+grid-column: 1 / -1;
+padding: 0.55rem 0.75rem;
+border: 1px solid var(--border);
+border-inline-start: 3px solid var(--accent);
+border-radius: 0.5rem;
+background: var(--bg);
+font: 0.9rem/1.48 system-ui, sans-serif;
+color: var(--fg);
+}
 .chapter-article .stepper-flow {
 grid-column: 1 / -1;
 list-style: none;

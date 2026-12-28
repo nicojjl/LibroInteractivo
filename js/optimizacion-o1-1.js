@@ -20,6 +20,7 @@
       },
       {
         say: "Definimos variables continuas y restringimos su dominio físico.",
+        changed: "Se agregaron x1 >= 0 [h GPU] y x2 >= 0 [h FPGA] sobre los parámetros fijados en el paso 1.",
         items: [
           { label: "Decisión matemática", detail: "Elegir x1 (h GPU) y x2 (h FPGA) con dominio x1 >= 0, x2 >= 0.", active: true },
           { label: "Estado del modelo", detail: "Variables activas: x1 >= 0 [h], x2 >= 0 [h]" },
@@ -29,6 +30,7 @@
       },
       {
         say: "Traducimos topes y cuotas mínimas en desigualdades consistentes.",
+        changed: "El dominio x1, x2 >= 0 se recorta con 3 desigualdades (2 límites <= y 1 cuota mínima >=).",
         items: [
           { label: "Decisión matemática", detail: "Asignar <= a límites máximos (energía, calibración) y >= a cuotas mínimas (FPGA).", active: true },
           { label: "Estado del modelo", detail: "4x1 + 2x2 <= 100 [kWh]; 2x1 + 3x2 <= 90 [min]; x2 >= 5 [h]" },
@@ -38,6 +40,7 @@
       },
       {
         say: "Cerramos el modelo con una función objetivo lineal en puntos.",
+        changed: "Se añade max Z = 50x1 + 40x2 [puntos] para ordenar los planes que ya cumplen la región factible.",
         items: [
           { label: "Decisión matemática", detail: "Maximizar la suma ponderada Z = 50x1 + 40x2 sobre la región factible.", active: true },
           { label: "Estado del modelo", detail: "max Z = 50x1 + 40x2 sujeto a las 3 restricciones y x1, x2 >= 0" },

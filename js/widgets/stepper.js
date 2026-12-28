@@ -300,9 +300,26 @@
 
     function draw() {
       const step = animation.steps[index];
+      const prevStep = index > 0 ? animation.steps[index - 1] : null;
       const tableOpen = view.querySelector(".stepper-alternative")?.open;
       view.replaceChildren();
       renderData(view, animation, step);
+      if (prevStep && (step.changed || (Array.isArray(prevStep.items) && Array.isArray(step.items)))) {
+        const diffBox = text("div", "", "stepper-diff");
+        const diffTitle = text("strong", "Cambio respecto al paso " + index + ": ");
+        let diffText = step.changed || "";
+        if (!diffText && prevStep.items && step.items) {
+          const prevActive = prevStep.items.find((it) => it.active) || prevStep.items[0];
+          const curActive = step.items.find((it) => it.active) || step.items[0];
+          if (prevActive && curActive && prevActive.detail !== curActive.detail) {
+            diffText = prevActive.detail + " → " + curActive.detail;
+          }
+        }
+        if (diffText) {
+          diffBox.append(diffTitle, text("span", diffText));
+          view.append(diffBox);
+        }
+      }
       const alternative = view.querySelector(".stepper-alternative");
       if (alternative && tableOpen) alternative.open = true;
       if (step.textAlternative) {
