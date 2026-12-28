@@ -13,7 +13,11 @@
       "situation": "En un taller externo (sede-taller.example) dicen 'nada funciona desde ayer'. El plano en papel está desactualizado y no indica qué puerto usa cada VLAN.",
       "visual": {
         "title": "Contrastar plano vs. realidad",
-        "nodes": ["Plano antiguo", "show vlan / ipconfig", "Inventario verificado"],
+        "nodes": [
+          "Plano antiguo",
+          "show vlan / ipconfig",
+          "Inventario verificado"
+        ],
         "alt": "Comparar la documentación con las salidas reales de los equipos evita reparar suposiciones equivocadas."
       },
       "demo": {
@@ -43,28 +47,70 @@
         "check": {
           "prompt": "¿Qué acción corresponde al primer paso de inventario?",
           "options": [
-            { "id": "a", "text": "Reiniciar los switches de ambos pisos para limpiar las tablas MAC.", "ok": false, "fb": "Reiniciar borra evidencia del estado original antes de medir." },
-            { "id": "b", "text": "Consultar puertos, VLAN, IP/origen y servicios activos sin modificar aún.", "ok": true, "fb": "Exacto: primero observar y documentar el estado real." },
-            { "id": "c", "text": "Reasignar direcciones IP estáticas en los equipos sin revisar DHCP.", "ok": false, "fb": "Cambiar parámetros a ciegas oculta la causa raíz." }
+            {
+              "id": "a",
+              "text": "Reiniciar los switches de ambos pisos para limpiar las tablas MAC.",
+              "ok": false,
+              "fb": "Reiniciar borra evidencia del estado original antes de medir."
+            },
+            {
+              "id": "b",
+              "text": "Consultar puertos, VLAN, IP/origen y servicios activos sin modificar aún.",
+              "ok": true,
+              "fb": "Exacto: primero observar y documentar el estado real."
+            },
+            {
+              "id": "c",
+              "text": "Reasignar direcciones IP estáticas en los equipos sin revisar DHCP.",
+              "ok": false,
+              "fb": "Cambiar parámetros a ciegas oculta la causa raíz."
+            }
           ]
         }
+      },
+      "studyNotes": [
+        {
+          "title": "Por qué verificar el inventario antes de proponer arreglos",
+          "paragraphs": [
+            "En redes reales de dos departamentos o dos sedes, el plano impreso suele quedar atrás tras cambios urgentes. Diagnosticar confiando en un diagrama antiguo lleva a tocar el equipo equivocado. El primer paso siempre es levantar evidencia actual: `ipconfig` en clientes, `show vlan brief` y `show interfaces trunk` en switches, `show ip interface brief` y `show ip route` en routers, y `dig` para DNS.",
+            "Anota siempre la discrepancia exacta: «Plano dice GW `.1`, `ipconfig` muestra GW `.250`» o «Plano dice `allowed=10,20`, switch muestra `allowed=10`». Esa cita concreta es la prueba objetiva que sostiene tu diagnóstico."
+          ],
+          "question": "¿Qué cuatro salidas mínimas te permiten reconstruir el estado real de una oficina antes de cambiar nada?",
+          "answer": "Configuración IP del cliente (`ipconfig`), pertenencia VLAN/troncales (`show vlan brief` / `trunk`), tabla de rutas del router (`show ip route`) y consulta DNS (`dig` / `nslookup`)."
+        }
+      ],
+      "relatedGuides": [
+        {
+          "num": 43,
+          "id": "redes-guia-43",
+          "title": "Interpretar salidas de diagnóstico"
+        }
+      ],
+      "interleavedReview": {
+        "topic": "Repaso cruzado · Salidas reales",
+        "question": "Un plano indica que PC-Ops está en VLAN 20, pero `show vlan brief` lo muestra en VLAN 10. ¿En cuál confías para diagnosticar?",
+        "answer": "En la salida real (`show vlan brief`). Los planos desactualizados inducen hipótesis falsas; primero actualiza el inventario verificado."
       }
     },
     {
       "id": "redes-m08-l2",
       "studyNotes": [
         {
-          "title": "ACL para separar redes y servicios",
+          "title": "Formular hipótesis que una prueba pueda refutar",
           "paragraphs": [
-            "Una ACL de IPv4 evalúa reglas en orden. Se aplica la primera coincidencia y, en una ACL de filtrado tradicional de IOS, hay una denegación implícita al final. Una ACL estándar IPv4 considera la IP de origen. Una extendida puede considerar origen, destino, protocolo y puertos.",
-            "Caso: permitir que Soporte llegue por HTTPS a un servidor y denegar el resto del tráfico hacia ese servidor. Primero define el permiso específico, luego la denegación. Comprueba desde la perspectiva de la interfaz si la ACL inspecciona tráfico entrante o saliente. Una wildcard 0.0.0.255 permite variar los bits del último octeto."
+            "Un buen diagnóstico evita probar comandos al azar. Frente a un síntoma («no abre el portal»), redacta una hipótesis falsable y elige la prueba más barata que separe dos causas. Por ejemplo: `ping` a la IP del portal separa fallo de red IP de fallo DNS/aplicación en un solo paso. Cada resultado actualiza la hipótesis siguiente."
           ],
-          "question": "¿Qué pasa si colocas primero una denegación que coincide con todo el tráfico al servidor?",
-          "answer": "El permiso específico nunca se alcanza. Prueba un caso permitido y uno denegado antes de aceptar la política.",
-          "figure": {
-            "file": "orden-acl.svg",
-            "alt": "Una solicitud HTTPS de Soporte coincide con la primera regla y el resto cae en la denegación."
-          }
+          "question": "Si sospechas que falta la ruta de retorno en R2, ¿qué prueba la confirma o la refuta directamente?",
+          "answer": "Ejecutar `show ip route` en R2 y verificar si existe una ruta hacia la subred de origen (o una ruta por defecto válida)."
+        },
+        {
+          "title": "ACL defensivas: primera coincidencia, wildcard y denegación implícita",
+          "paragraphs": [
+            "Una ACL (Access Control List) evalúa cada paquete de arriba abajo y se detiene en la **primera regla que coincide**. Al final de toda ACL existe siempre un `deny ip any any` implícito: todo lo que no está explícitamente permitido se bloquea. Las ACL estándar filtran solo IP origen; las extendidas filtran origen, destino, protocolo y puerto.",
+            "La máscara **wildcard** es la inversa de la máscara de subred: `0.0.0.255` equivale a `/24` (`0` exige coincidencia exacta y `255` ignora el último octeto). Revisa además la dirección de aplicación: `in` evalúa el tráfico que entra a la interfaz antes de enrutar, y `out` el que sale. En la Guía 35 tienes una tabla completa con tres flujos evaluados (HTTPS permitido vs. SSH y otra subred denegados)."
+          ],
+          "question": "Si una ACL aplicada en `in` solo contiene `10 permit tcp 10.10.20.0 0.0.0.255 host 10.50.0.10 eq 443`, ¿qué le ocurre a un flujo SSH (TCP/22) desde `10.10.20.15`?",
+          "answer": "Se bloquea por la denegación implícita al final de la ACL, porque no coincide con el puerto 443 de la regla 10."
         }
       ],
       "code": "M08 · C2",
@@ -74,7 +120,11 @@
       "situation": "En sede-taller.example, Caja-1 no resuelve intranet.taller.example pero sí hace ping a 172.16.10.5. No adivines: formula una hipótesis precisa.",
       "visual": {
         "title": "Ciclo síntoma → hipótesis → prueba",
-        "nodes": ["Síntoma observado", "Hipótesis específica", "Prueba discriminante"],
+        "nodes": [
+          "Síntoma observado",
+          "Hipótesis específica",
+          "Prueba discriminante"
+        ],
         "alt": "Una hipótesis útil predice el resultado de una prueba concreta (por ejemplo, NXDOMAIN al consultar DNS)."
       },
       "demo": {
@@ -104,28 +154,64 @@
         "check": {
           "prompt": "¿Qué diferencia a una hipótesis verificable de una corazonada?",
           "options": [
-            { "id": "a", "text": "Modifica varios parámetros simultáneamente para acortar el tiempo.", "ok": false, "fb": "Cambiar varios datos a la vez impide saber qué corrigió el fallo." },
-            { "id": "b", "text": "Asume siempre que la causa está en el enrutamiento L3 antes de probar.", "ok": false, "fb": "Debe basarse en síntomas y el inventario real, no en prejuicios." },
-            { "id": "c", "text": "Define una prueba concreta cuyo resultado la confirma o descarta.", "ok": true, "fb": "Exacto: evidencia observable y discriminante." }
+            {
+              "id": "a",
+              "text": "Modifica varios parámetros simultáneamente para acortar el tiempo.",
+              "ok": false,
+              "fb": "Cambiar varios datos a la vez impide saber qué corrigió el fallo."
+            },
+            {
+              "id": "b",
+              "text": "Asume siempre que la causa está en el enrutamiento L3 antes de probar.",
+              "ok": false,
+              "fb": "Debe basarse en síntomas y el inventario real, no en prejuicios."
+            },
+            {
+              "id": "c",
+              "text": "Define una prueba concreta cuyo resultado la confirma o descarta.",
+              "ok": true,
+              "fb": "Exacto: evidencia observable y discriminante."
+            }
           ]
         }
+      },
+      "relatedGuides": [
+        {
+          "num": 35,
+          "id": "redes-guia-35",
+          "title": "Cómo leer una ACL defensiva"
+        },
+        {
+          "num": 42,
+          "id": "redes-guia-42",
+          "title": "Rutina de diagnóstico por capas"
+        }
+      ],
+      "interleavedReview": {
+        "topic": "Repaso cruzado · Rutas frente a ACL",
+        "question": "Un servidor responde ping (ICMP) desde Soporte pero rechaza conexiones HTTPS (TCP/443). ¿Descartas L3 y dónde buscas?",
+        "answer": "Sí, ping confirma alcance L1–L3. Revisa si el servicio HTTPS está activo y si una regla de ACL o firewall bloquea TCP/443."
       }
     },
     {
       "id": "redes-m08-l3",
       "studyNotes": [
         {
-          "title": "VPN, GRE e IPsec",
+          "title": "Reparación ordenada de abajo hacia arriba",
           "paragraphs": [
-            "Una VPN sitio a sitio conecta redes mediante equipos de borde. En acceso remoto, el extremo puede ser el dispositivo de una persona. El túnel transporta tráfico interior sobre una red subyacente. GRE aporta encapsulación y no cifra por sí mismo.",
-            "IPsec puede proteger tráfico IP con autenticación, integridad y, según la configuración, confidencialidad. IKE negocia asociaciones de seguridad. En un diseño defensivo revisa primero si los extremos pueden comunicarse por la red subyacente y luego si el tráfico autorizado cruza el túnel. Los nombres de productos y algoritmos que aparecen en documentación antigua se estudian como contexto histórico."
+            "Cuando una sede presenta varios fallos a la vez, repara siempre por capas ascendentes: (1) Enlace físico, puertos de acceso y VLAN permitidas en troncales; (2) Direccionamiento IPv4/IPv6, ámbito DHCP, gateway y rutas estáticas (ida y retorno); (3) DNS, ACL de puertos y servicios de aplicación. Después de cada cambio individual, repite la prueba afectada antes de pasar al siguiente."
           ],
-          "question": "Dos sedes alcanzan las IP externas de sus routers, pero no sus redes privadas. ¿Qué revisarías después?",
-          "answer": "Comprueba el estado del túnel, los prefijos internos autorizados y el retorno. El alcance de la red subyacente solo confirma una parte.",
-          "figure": {
-            "file": "vpn-sedes.svg",
-            "alt": "Dos redes privadas unidas por sus equipos de borde a través de una red de transporte."
-          }
+          "question": "¿Por qué conviene aplicar y probar un solo cambio a la vez?",
+          "answer": "Porque si aplicas tres cambios juntos y el sistema falla o mejora, no sabrás cuál resolvió el síntoma ni cuál introdujo un efecto secundario."
+        },
+        {
+          "title": "VPN entre sedes y acceso remoto: túnel (GRE) vs. cifrado (IPsec)",
+          "paragraphs": [
+            "Cuando dos sedes se comunican a través de Internet pública, no se exponen las subredes internas sin protección. Una VPN **sitio a sitio** une de forma permanente dos routers o gateways de borde; una VPN de **acceso remoto** conecta bajo demanda el equipo de un trabajador hacia el gateway corporativo.",
+            "Distingue siempre encapsulación de seguridad: **GRE** crea un túnel lógico encapsulando un paquete IP dentro de otro, pero viaja en texto plano (no cifra). Para obtener confidencialidad, integridad y autenticación en Internet se emplea **IPsec** (por ejemplo, GRE sobre IPsec). Observa la figura comparativa en la Guía 36."
+          ],
+          "question": "Un técnico configura un túnel GRE puro sobre Internet pública para ahorrar configuración. ¿Qué riesgo crítico deja abierto?",
+          "answer": "El tráfico viaja sin cifrado ni autenticación: cualquier observador en la red intermedia puede leer o alterar los paquetes."
         }
       ],
       "code": "M08 · C3",
@@ -135,7 +221,11 @@
       "situation": "Si reparas DNS antes de reparar el enlace troncal, la consulta DNS nunca alcanzará al servidor y parecerá que tu arreglo falló.",
       "visual": {
         "title": "Orden de reparación",
-        "nodes": ["1. Enlace / VLAN / Trunk", "2. IP / DHCP / Rutas", "3. DNS / Servicios"],
+        "nodes": [
+          "1. Enlace / VLAN / Trunk",
+          "2. IP / DHCP / Rutas",
+          "3. DNS / Servicios"
+        ],
         "alt": "Corregir primero las capas inferiores evita falsos negativos al probar los servicios de capa superior."
       },
       "demo": {
@@ -165,24 +255,64 @@
         "check": {
           "prompt": "Si en una oficina fallan tanto el enlace troncal como el DNS, ¿qué conviene reparar primero?",
           "options": [
-            { "id": "a", "text": "El enlace troncal (capa 2) antes de probar DNS.", "ok": true, "fb": "Exacto: DNS necesita conectividad subyacente para responder." },
-            { "id": "b", "text": "El registro A de DNS, dejando el troncal para después.", "ok": false, "fb": "Sin camino L2 la consulta DNS nunca alcanzará al servidor." },
-            { "id": "c", "text": "Mover ambos departamentos a VLAN 1 para probar sin etiquetas.", "ok": false, "fb": "Eso rompe la segmentación y el aislamiento exigidos." }
+            {
+              "id": "a",
+              "text": "El enlace troncal (capa 2) antes de probar DNS.",
+              "ok": true,
+              "fb": "Exacto: DNS necesita conectividad subyacente para responder."
+            },
+            {
+              "id": "b",
+              "text": "El registro A de DNS, dejando el troncal para después.",
+              "ok": false,
+              "fb": "Sin camino L2 la consulta DNS nunca alcanzará al servidor."
+            },
+            {
+              "id": "c",
+              "text": "Mover ambos departamentos a VLAN 1 para probar sin etiquetas.",
+              "ok": false,
+              "fb": "Eso rompe la segmentación y el aislamiento exigidos."
+            }
           ]
         }
+      },
+      "relatedGuides": [
+        {
+          "num": 36,
+          "id": "redes-guia-36",
+          "title": "VPN de sitio a sitio y acceso remoto"
+        },
+        {
+          "num": 37,
+          "id": "redes-guia-37",
+          "title": "Marco chileno y tareas profesionales de redes"
+        }
+      ],
+      "interleavedReview": {
+        "topic": "Repaso cruzado · Orden de capas",
+        "question": "En una oficina con dos fallos simultáneos (troncal VLAN 20 omitida y registro DNS antiguo), ¿cuál conviene reparar primero?",
+        "answer": "El troncal de capa 2 (VLAN 20). Las pruebas de capa 3 y DNS desde VLAN 20 no serán confiables hasta restaurar el camino L2."
       }
     },
     {
       "id": "redes-m08-l4",
       "studyNotes": [
         {
-          "title": "Marco chileno: seguridad, datos y autorización",
+          "title": "Informe técnico reproducible y pruebas de regresión",
           "paragraphs": [
-            "La Ley 21.663 establece el marco de ciberseguridad y la institucionalidad que incluye a la ANCI. Para un ejercicio de gestión de incidentes, identifica primero si la organización y el servicio están sujetos a las obligaciones correspondientes.",
-            "La Ley 21.719 regula la protección y el tratamiento de datos personales. La Ley 21.459 tipifica delitos informáticos, entre ellos el acceso y la interceptación ilícitos bajo las condiciones que establece el texto. Los registros de un incidente pueden contener datos personales. Define quién está autorizado a acceder a ellos, qué evidencia es necesaria y cómo restringir su divulgación."
+            "Un incidente no se cierra cuando «al usuario ya le carga». Se cierra cuando registras cuatro piezas verificables: (1) síntoma inicial con alcance exacto; (2) causa raíz respaldada por salidas reales; (3) cambio mínimo aplicado; y (4) comprobación posterior que demuestra la recuperación del flujo afectado y ausencia de regresiones (aislamiento entre VLAN, retorno en ambos sentidos y resolución DNS vigente)."
           ],
-          "question": "¿Cómo prepararías un diagnóstico de red que puede involucrar datos personales?",
-          "answer": "Delimita el alcance autorizado, recoge solo la evidencia necesaria, restringe el acceso y consulta los procedimientos aplicables para incidentes y tratamiento de datos.",
+          "question": "¿Qué diferencia hay entre una prueba de humo rápida y una prueba de regresión?",
+          "answer": "La prueba de humo confirma que el servicio principal afectado respondió; la regresión verifica además que los demás departamentos y controles de aislamiento siguen operando igual."
+        },
+        {
+          "title": "Marco chileno: seguridad, datos personales y autorización",
+          "paragraphs": [
+            "Antes de capturar tráfico, revisar registros de otros usuarios o publicar un informe técnico en Chile, verifica tres límites legales distintos: la Ley N° 21.663 (Marco de Ciberseguridad, ANCI/CSIRT) orienta prevención, gestión de riesgos y notificación de incidentes; la Ley N° 21.719 (Protección de Datos Personales, reforma Ley 19.628) exige finalidad, minimización y resguardo de datos personales en logs; y la Ley N° 21.459 (Delitos Informáticos) tipifica el acceso o interceptación sin autorización expresa.",
+            "En cualquier práctica o diagnóstico profesional usa datos ficticios (RFC 2606 / RFC 5737), solicita autorización escrita antes de inspeccionar equipos ajenos y recoge solo los campos mínimos necesarios para explicar la falla."
+          ],
+          "question": "¿Qué tres condiciones conviene confirmar antes de revisar registros de un equipo compartido?",
+          "answer": "Autorización formal con alcance claro (21.459), minimización de datos personales en la captura (21.719) y canal de escalamiento ante incidentes graves (21.663).",
           "sources": [
             {
               "label": "Ley 21.663 · Marco de ciberseguridad",
@@ -206,7 +336,11 @@
       "situation": "Al entregar el incidente resuelto de sede-taller.example, el equipo pide un informe breve y reproducible que pueda revisarse después.",
       "visual": {
         "title": "Cuatro campos del informe de incidente",
-        "nodes": ["Síntoma", "Prueba ejecutada", "Causa raíz · Comprobación"],
+        "nodes": [
+          "Síntoma",
+          "Prueba ejecutada",
+          "Causa raíz · Comprobación"
+        ],
         "alt": "Un informe claro vincula cada síntoma con la salida que lo demostró, la causa corregida y la prueba posterior."
       },
       "demo": {
@@ -236,11 +370,38 @@
         "check": {
           "prompt": "¿Qué cuatro elementos completan un informe de diagnóstico reproducible?",
           "options": [
-            { "id": "a", "text": "Síntoma, prueba ejecutada, causa raíz y verificación posterior.", "ok": true, "fb": "Exacto: permite auditar y reproducir la solución." },
-            { "id": "b", "text": "Solo la captura final de la topología sin salidas de comandos.", "ok": false, "fb": "Una imagen sin comandos no acredita el aislamiento ni DNS." },
-            { "id": "c", "text": "Una lista de equipos encendidos y la hora del cambio.", "ok": false, "fb": "Carece de causa raíz y evidencia de regresión." }
+            {
+              "id": "a",
+              "text": "Síntoma, prueba ejecutada, causa raíz y verificación posterior.",
+              "ok": true,
+              "fb": "Exacto: permite auditar y reproducir la solución."
+            },
+            {
+              "id": "b",
+              "text": "Solo la captura final de la topología sin salidas de comandos.",
+              "ok": false,
+              "fb": "Una imagen sin comandos no acredita el aislamiento ni DNS."
+            },
+            {
+              "id": "c",
+              "text": "Una lista de equipos encendidos y la hora del cambio.",
+              "ok": false,
+              "fb": "Carece de causa raíz y evidencia de regresión."
+            }
           ]
         }
+      },
+      "relatedGuides": [
+        {
+          "num": 44,
+          "id": "redes-guia-44",
+          "title": "Confirmar una reparación y evitar regresiones"
+        }
+      ],
+      "interleavedReview": {
+        "topic": "Repaso cruzado · Regresión cero",
+        "question": "Al cerrar un incidente en una oficina con dos departamentos, ¿qué par de evidencias cierra la reparación?",
+        "answer": "Una prueba positiva (el flujo afectado volvió a funcionar) y una prueba de no regresión / aislamiento (el otro departamento y la separación entre VLAN siguen intactos)."
       }
     }
   ]

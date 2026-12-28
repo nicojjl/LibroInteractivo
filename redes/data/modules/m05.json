@@ -13,7 +13,11 @@
       "situation": "En una clínica, Recepción (VLAN 30) y Laboratorio (VLAN 40) comparten dos switches. Quieres separar sus tramas de difusión sin comprar hardware aparte.",
       "visual": {
         "title": "Dos dominios de broadcast en un mismo switch",
-        "nodes": ["VLAN 30 (Recepción)", "SW-Ala1 | SW-Ala2", "VLAN 40 (Laboratorio)"],
+        "nodes": [
+          "VLAN 30 (Recepción)",
+          "SW-Ala1 | SW-Ala2",
+          "VLAN 40 (Laboratorio)"
+        ],
         "alt": "Una trama de difusión enviada en VLAN 30 solo alcanza puertos de VLAN 30; nunca cruza hacia VLAN 40 en capa 2."
       },
       "demo": {
@@ -43,11 +47,58 @@
         "check": {
           "prompt": "¿A qué equipos llega un ARP Request emitido por un PC en VLAN 10?",
           "options": [
-            { "id": "a", "text": "A todos los puertos del switch, sin importar su número de VLAN.", "ok": false, "fb": "El switch respeta las etiquetas y bloquea el paso a otras VLAN." },
-            { "id": "b", "text": "Únicamente a los puertos del switch local sin cruzar un troncal.", "ok": false, "fb": "Si la VLAN está permitida en el troncal, sí alcanza los otros switches." },
-            { "id": "c", "text": "Solo a los equipos en VLAN 10 (incluidos otros switches vía troncal).", "ok": true, "fb": "Exacto: VLAN delimita el dominio de difusión." }
+            {
+              "id": "a",
+              "text": "A todos los puertos del switch, sin importar su número de VLAN.",
+              "ok": false,
+              "fb": "El switch respeta las etiquetas y bloquea el paso a otras VLAN."
+            },
+            {
+              "id": "b",
+              "text": "Únicamente a los puertos del switch local sin cruzar un troncal.",
+              "ok": false,
+              "fb": "Si la VLAN está permitida en el troncal, sí alcanza los otros switches."
+            },
+            {
+              "id": "c",
+              "text": "Solo a los equipos en VLAN 10 (incluidos otros switches vía troncal).",
+              "ok": true,
+              "fb": "Exacto: VLAN delimita el dominio de difusión."
+            }
           ]
         }
+      },
+      "studyNotes": [
+        {
+          "title": "Dominios de broadcast y por qué segmentar una LAN",
+          "paragraphs": [
+            "Sin VLAN, todos los puertos de un switch pertenecen por defecto a VLAN 1 y forman un único dominio de broadcast. Cada vez que un PC envía una solicitud ARP (`FF:FF:FF:FF:FF:FF`) o un descubrimiento DHCP, el switch replica esa trama hacia todos los demás equipos del edificio, mezclando tráfico de Recepción, Administración y Laboratorio.",
+            "Al crear VLAN 30 (Recepción) y VLAN 40 (Laboratorio), el mismo switch físico se comporta como si fueran dos switches independientes en capa 2. Una difusión enviada por un PC en VLAN 30 únicamente alcanza a otros puertos de VLAN 30; los equipos de VLAN 40 ni siquiera la reciben."
+          ],
+          "question": "Antes de segmentar había 40 PCs en VLAN 1. Tras mover 15 a VLAN 30 y 25 a VLAN 40, ¿cuántos equipos reciben un ARP Request de Recepción?",
+          "answer": "Los otros 14 PCs de VLAN 30 (el emisor no se recibe a sí mismo). Ninguno de los 25 PCs de VLAN 40 oye esa difusión."
+        },
+        {
+          "title": "Por qué VLAN y subred IP suelen diseñarse juntas",
+          "paragraphs": [
+            "Distingue siempre las capas: una VLAN delimita el dominio de broadcast en capa 2 (switch); una subred IP delimita el bloque lógico en capa 3 (router). Aunque técnicamente es posible poner dos VLAN distintas con la misma numeración IP, eso rompe el enrutamiento entre ellas y confunde el diagnóstico.",
+            "En los dos departamentos de nuestro curso, usamos la correspondencia limpia 1 a 1: VLAN 30 ↔ `192.168.30.0/24` y VLAN 40 ↔ `192.168.40.0/24`. Si un PC está en la VLAN equivocada o con el prefijo equivocado, se comprueba rápido contrastando `show vlan brief` con `ipconfig`."
+          ],
+          "question": "Si PC-1 (VLAN 30) y PC-2 (VLAN 40) comparten la subred `192.168.30.0/24`, ¿lograrán hacerse ping en un switch capa 2?",
+          "answer": "No. Aunque sus IPs parezcan de la misma subred, la VLAN los aísla en capa 2 y las solicitudes ARP nunca cruzan de VLAN 30 a VLAN 40."
+        }
+      ],
+      "relatedGuides": [
+        {
+          "num": 31,
+          "id": "redes-guia-31",
+          "title": "Qué separa realmente una VLAN"
+        }
+      ],
+      "interleavedReview": {
+        "topic": "Repaso cruzado · Subred y VLAN",
+        "question": "En una oficina con VLAN 30 y VLAN 40, ¿puede el mismo switch físico alojar ambos departamentos sin un router?",
+        "answer": "Sí. Un switch capa 2 separa lógicamente ambos dominios de broadcast; solo necesitarás un router (o switch L3) si deseas que VLAN 30 se comunique con VLAN 40."
       }
     },
     {
@@ -59,7 +110,11 @@
       "situation": "Si un equipo de Recepción queda asignado por error a VLAN 1 en el segundo switch, deja de comunicarse con su par aunque ambos estén cableados.",
       "visual": {
         "title": "Puerto de acceso en VLAN incorrecta",
-        "nodes": ["Rec-A (VLAN 30)", "Trunk (30,40)", "Rec-B (VLAN 1 ✗)"],
+        "nodes": [
+          "Rec-A (VLAN 30)",
+          "Trunk (30,40)",
+          "Rec-B (VLAN 1 ✗)"
+        ],
         "alt": "Mientras Rec-B siga en VLAN 1, no pertenece al dominio de VLAN 30 y queda aislado de Rec-A."
       },
       "demo": {
@@ -89,11 +144,63 @@
         "check": {
           "prompt": "¿Por qué no basta desconectar un PC para cumplir una restricción de aislamiento VLAN?",
           "options": [
-            { "id": "a", "text": "Porque rompe también la comunicación requerida dentro de su propia VLAN.", "ok": true, "fb": "Exacto: debe haber conectividad interna y aislamiento externo a la vez." },
-            { "id": "b", "text": "Porque un puerto sin cable fusiona VLAN 10 y VLAN 20 en el switch.", "ok": false, "fb": "Un cable desconectado simplemente impide todo tráfico." },
-            { "id": "c", "text": "Porque el switch reasigna automáticamente la IP del PC al otro grupo.", "ok": false, "fb": "Un switch L2 no reasigna direcciones IP." }
+            {
+              "id": "a",
+              "text": "Porque rompe también la comunicación requerida dentro de su propia VLAN.",
+              "ok": true,
+              "fb": "Exacto: debe haber conectividad interna y aislamiento externo a la vez."
+            },
+            {
+              "id": "b",
+              "text": "Porque un puerto sin cable fusiona VLAN 10 y VLAN 20 en el switch.",
+              "ok": false,
+              "fb": "Un cable desconectado simplemente impide todo tráfico."
+            },
+            {
+              "id": "c",
+              "text": "Porque el switch reasigna automáticamente la IP del PC al otro grupo.",
+              "ok": false,
+              "fb": "Un switch L2 no reasigna direcciones IP."
+            }
           ]
         }
+      },
+      "studyNotes": [
+        {
+          "title": "Puertos de acceso: una sola VLAN y tramas sin etiqueta",
+          "paragraphs": [
+            "Un puerto de acceso (access port) conecta normalmente a un equipo final como un PC o una impresora. Ese equipo no sabe qué es una VLAN ni agrega etiquetas 802.1Q a sus tramas Ethernet: envía y recibe tramas estándar limpias. Es el switch quien recuerda a qué VLAN pertenece cada puerto de acceso.",
+            "Cuando llega una trama por `Fa0/1` (configurado como `access VLAN 30`), el switch la asocia internamente a VLAN 30 y aprende su MAC solo dentro de la tabla MAC de VLAN 30. Al reenviarla hacia otro puerto de acceso de la misma VLAN, la entrega sin etiqueta."
+          ],
+          "question": "¿Un PC normal necesita configurar el número de VLAN en su tarjeta de red al conectarse a un puerto de acceso?",
+          "answer": "No. La pertenencia a la VLAN se define exclusivamente en el puerto del switch; el PC envía tramas Ethernet sin etiqueta."
+        },
+        {
+          "title": "Ejemplo resuelto: puerto olvidado en VLAN 1",
+          "paragraphs": [
+            "En los dos departamentos, `Rec-A` (`192.168.30.10/24`) está en `SW-Ala1 Fa0/1` (VLAN 30) y `Rec-B` (`192.168.30.20/24`) fue movido al puerto `SW-Ala2 Fa0/4`, que quedó por defecto en VLAN 1. Aunque ambos cables muestran luz verde y las IPs pertenecen a la misma subred `/24`, el ping falla.",
+            "Al ejecutar `show vlan brief` en `SW-Ala2` descubres `Fa0/4` bajo VLAN 1 en lugar de VLAN 30. Corregir únicamente la pertenencia del puerto (`switchport access vlan 30`) recupera la comunicación al instante sin tocar las direcciones IP."
+          ],
+          "question": "¿Por qué la luz verde del cable en `Fa0/4` no permitió detectar este problema?",
+          "answer": "Porque la luz verde confirma enlace físico (capa 1); la pertenencia a una VLAN errónea ocurre en capa 2."
+        }
+      ],
+      "relatedGuides": [
+        {
+          "num": 31,
+          "id": "redes-guia-31",
+          "title": "Qué separa realmente una VLAN"
+        },
+        {
+          "num": 32,
+          "id": "redes-guia-32",
+          "title": "Puertos de acceso y enlaces troncales"
+        }
+      ],
+      "interleavedReview": {
+        "topic": "Repaso cruzado · Prefijo IP frente a VLAN",
+        "question": "Rec-A y Rec-B están ambos en VLAN 10, pero Rec-A es `192.168.50.10/26` y Rec-B es `192.168.50.70/26`. ¿El fallo es de VLAN o de IP?",
+        "answer": "Es de prefijo IP (/26): .10 vive en .0/26 (.0–.63) y .70 vive en .64/26 (.64–.127). Ambos ya comparten la VLAN 10."
       }
     },
     {
@@ -107,7 +214,11 @@
         "figure": "vlan-y-troncal",
         "title": "VLAN y enlace troncal entre dos switches",
         "question": "Si se quita VLAN 20 de la lista permitida del enlace troncal Gi0/1, ¿qué tráfico sigue pasando y cuál se bloquea?",
-        "nodes": ["SW-Ala1", "Trunk allowed=30,40", "SW-Ala2"],
+        "nodes": [
+          "SW-Ala1",
+          "Trunk allowed=30,40",
+          "SW-Ala2"
+        ],
         "alt": "Dos switches (SW-1 y SW-2) unidos por un enlace troncal 802.1Q entre Gi0/1 y Gi0/1. Cada switch tiene puertos de acceso: Fa0/1 en VLAN 10 (línea continua: PC-A1 y PC-A2) y Fa0/2 en VLAN 20 (línea discontinua: PC-B1 y PC-B2). Caso A (allowed=10,20): pasan VLAN 10 y VLAN 20; A1 y B2 siguen aislados sin router. Caso B (allowed=10): VLAN 10 sigue pasando y únicamente VLAN 20 (PC-B1 ↔ PC-B2) queda bloqueada."
       },
       "demo": {
@@ -137,11 +248,58 @@
         "check": {
           "prompt": "Si en el troncal figura allowed=10, ¿qué efecto observable ocurre?",
           "options": [
-            { "id": "a", "text": "VLAN 10 y VLAN 20 se mezclan en el mismo dominio de broadcast.", "ok": false, "fb": "Las VLAN siguen separadas por etiqueta 802.1Q." },
-            { "id": "b", "text": "VLAN 10 funciona entre switches, pero VLAN 20 queda cortada entre ellos.", "ok": true, "fb": "Correcto: el filtro afecta únicamente a las VLAN omitidas." },
-            { "id": "c", "text": "El enlace troncal completo se desactiva para ambas VLANs.", "ok": false, "fb": "VLAN 10 sigue permitida y operativa." }
+            {
+              "id": "a",
+              "text": "VLAN 10 y VLAN 20 se mezclan en el mismo dominio de broadcast.",
+              "ok": false,
+              "fb": "Las VLAN siguen separadas por etiqueta 802.1Q."
+            },
+            {
+              "id": "b",
+              "text": "VLAN 10 funciona entre switches, pero VLAN 20 queda cortada entre ellos.",
+              "ok": true,
+              "fb": "Correcto: el filtro afecta únicamente a las VLAN omitidas."
+            },
+            {
+              "id": "c",
+              "text": "El enlace troncal completo se desactiva para ambas VLANs.",
+              "ok": false,
+              "fb": "VLAN 10 sigue permitida y operativa."
+            }
           ]
         }
+      },
+      "studyNotes": [
+        {
+          "title": "Dónde aparece y dónde desaparece la etiqueta 802.1Q",
+          "paragraphs": [
+            "Cuando una red tiene dos switches separados (`SW-1` y `SW-2`) y ambos alojan equipos de VLAN 10 y VLAN 20, no necesitas un cable físico por cada departamento. En su lugar configuras un enlace troncal (trunk) usando el estándar IEEE 802.1Q, que inserta una etiqueta de 4 bytes con el número de VLAN dentro de la trama Ethernet mientras cruza ese enlace compartido.",
+            "Sigue el recorrido completo de `PC-B1 → PC-B2` (VLAN 20): (1) De `PC-B1` a `SW-1 Fa0/2` (acceso): trama SIN etiqueta. (2) De `SW-1 Gi0/1` a `SW-2 Gi0/1` (troncal): trama CON etiqueta 802.1Q (`VID=20`). (3) De `SW-2 Fa0/2` a `PC-B2` (acceso): `SW-2` lee la etiqueta, la retira y entrega una trama limpia."
+          ],
+          "question": "¿Qué dispositivos leen e insertan habitualmente la etiqueta 802.1Q en este recorrido?",
+          "answer": "Únicamente los switches en los extremos del enlace troncal (`Gi0/1`). Los PCs conectados a puertos de acceso nunca ven la etiqueta."
+        },
+        {
+          "title": "Qué ocurre cuando una VLAN se omite de `allowedVlans`",
+          "paragraphs": [
+            "Los administradores limitan qué VLAN pueden cruzar un troncal (`allowed=10,20`) para reducir superficie y evitar tráfico innecesario. Si alguien edita `Gi0/1` y deja únicamente `allowed=10`, el enlace troncal sigue en estado `UP` y VLAN 10 (`PC-A1 ↔ PC-A2`) continúa funcionando normalmente.",
+            "Sin embargo, toda trama de VLAN 20 (`PC-B1 ↔ PC-B2`) queda bloqueada en el troncal. Ese síntoma parcial —un departamento funciona entre switches y el otro no— es la firma típica de una VLAN omitida en `allowed`."
+          ],
+          "question": "Un compañero ve `Gi0/1` en estado `UP` y descarta un problema en el troncal. ¿Qué comando le pedirías revisar?",
+          "answer": "El listado de VLAN permitidas (`show interfaces trunk` / `allowedVlans`) en ambos extremos del enlace troncal."
+        }
+      ],
+      "relatedGuides": [
+        {
+          "num": 32,
+          "id": "redes-guia-32",
+          "title": "Puertos de acceso y enlaces troncales"
+        }
+      ],
+      "interleavedReview": {
+        "topic": "Repaso cruzado · ARP y troncales",
+        "question": "En la figura de arriba, si PC-A1 (VLAN 10) lanza una solicitud ARP y el troncal permite `10,20`, ¿cruza la solicitud a SW-2?",
+        "answer": "Sí, etiquetada como VLAN 10 por el troncal Gi0/1, pero SW-2 únicamente la entrega a los puertos de acceso de VLAN 10 (PC-A2), nunca a VLAN 20."
       }
     },
     {
@@ -153,7 +311,11 @@
       "situation": "Antes de entregar la clínica segmentada, confirmas que no haya fugas entre departamentos y que cada uno alcance sus pares en el otro switch.",
       "visual": {
         "title": "Matriz mínima de pruebas VLAN",
-        "nodes": ["V30 ↔ V30: OK", "V40 ↔ V40: OK", "V30 ↔ V40: BLOQUEADO"],
+        "nodes": [
+          "V30 ↔ V30: OK",
+          "V40 ↔ V40: OK",
+          "V30 ↔ V40: BLOQUEADO"
+        ],
         "alt": "Una red segmentada en capa 2 exige comunicación dentro de cada VLAN y fallo entre VLAN distintas."
       },
       "demo": {
@@ -183,11 +345,57 @@
         "check": {
           "prompt": "En una red solo L2 con VLAN 10 y 20 bien configuradas, ¿qué resultado debe dar PC-V10-A → PC-V20-B?",
           "options": [
-            { "id": "a", "text": "Fallo por aislamiento entre VLAN.", "ok": true, "fb": "Exacto: sin router, las VLAN están aisladas." },
-            { "id": "b", "text": "Echo Reply con TTL=64 porque comparten la subred IP.", "ok": false, "fb": "La segmentación L2 impide que el broadcast ARP cruce de VLAN." },
-            { "id": "c", "text": "Echo Reply con TTL=63 por conmutación directa entre VLANs.", "ok": false, "fb": "Decrementar TTL requiere un router L3, ausente aquí." }
+            {
+              "id": "a",
+              "text": "Fallo por aislamiento entre VLAN.",
+              "ok": true,
+              "fb": "Exacto: sin router, las VLAN están aisladas."
+            },
+            {
+              "id": "b",
+              "text": "Echo Reply con TTL=64 porque comparten la subred IP.",
+              "ok": false,
+              "fb": "La segmentación L2 impide que el broadcast ARP cruce de VLAN."
+            },
+            {
+              "id": "c",
+              "text": "Echo Reply con TTL=63 por conmutación directa entre VLANs.",
+              "ok": false,
+              "fb": "Decrementar TTL requiere un router L3, ausente aquí."
+            }
           ]
         }
+      },
+      "studyNotes": [
+        {
+          "title": "Matriz obligatoria de verificación y aislamiento",
+          "paragraphs": [
+            "En los problemas de segmentación por VLAN, una reparación descuidada puede «arreglar» un departamento rompiendo el otro o eliminando el aislamiento. Por eso el cierre siempre exige tres pruebas concretas: dos positivas (intra-VLAN) y una negativa (inter-VLAN).",
+            "En los dos departamentos: (1) `V30 ↔ V30` entre ambos switches debe responder OK; (2) `V40 ↔ V40` entre ambos switches debe responder OK; (3) `V30 ↔ V40` sin router debe permanecer BLOQUEADO. Si alguna prueba positiva falla, revisa acceso o `allowed` en el troncal; si la prueba negativa responde OK en un switch capa 2, hay un puerto mal asignado o un puente accidental entre VLANs."
+          ],
+          "question": "¿Por qué conviene documentar la prueba negativa (`V30 ↔ V40: bloqueado`) en el informe de cierre?",
+          "answer": "Porque demuestra que se respetó el requisito de seguridad y aislamiento entre departamentos, no solo que hay conectividad."
+        },
+        {
+          "title": "Plantilla de cierre: síntoma → causa → cambio → verificación",
+          "paragraphs": [
+            "Al documentar una reparación real, cuatro líneas bastan para que otro técnico pueda auditar tu trabajo: Síntoma («PC-B1 no alcanza a PC-B2; VLAN 10 sí cruza entre switches»), Causa («Gi0/1 en SW-2 configurado con allowed=10»), Cambio («Actualizado a allowed=10,20 en ambos extremos») y Comprobación posterior (las 3 pruebas de la matriz con sus resultados)."
+          ],
+          "question": "Si al verificar ves que `V30 ↔ V30` falla solo después de tu cambio, ¿qué hipótesis priorizas?",
+          "answer": "Revisar que no hayas sobrescrito la lista `allowed=10,20` con solo `allowed=20`, borrando la VLAN que ya funcionaba."
+        }
+      ],
+      "relatedGuides": [
+        {
+          "num": 44,
+          "id": "redes-guia-44",
+          "title": "Confirmar una reparación y evitar regresiones"
+        }
+      ],
+      "interleavedReview": {
+        "topic": "Repaso cruzado · Diagnóstico por capas",
+        "question": "Tras corregir una VLAN en el troncal, haces `ping` de V40 a V40 y funciona. ¿Queda completamente verificada la reparación?",
+        "answer": "No. Falta confirmar que V30 sigue funcionando (no hubo regresión) y que V30 ↔ V40 sigue aislado (no se mezclaron segmentos)."
       }
     }
   ]

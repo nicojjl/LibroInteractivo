@@ -13,7 +13,11 @@
       "situation": "En el laboratorio de práctica, Nodo-2 está escrito en forma larga (2001:0db8:0040:0000:0000:0000:0000:0020) mientras Nodo-1 usa forma corta (2001:db8:40::10).",
       "visual": {
         "title": "Equivalencia textual IPv6",
-        "nodes": ["2001:0db8:0040:0000:0000:0000:0000:0020", "==", "2001:db8:40::20"],
+        "nodes": [
+          "2001:0db8:0040:0000:0000:0000:0000:0020",
+          "==",
+          "2001:db8:40::20"
+        ],
         "alt": "Las reglas de compresión omiten ceros iniciales en cada grupo y reemplazan una sola secuencia de grupos en cero por ::."
       },
       "demo": {
@@ -43,11 +47,57 @@
         "check": {
           "prompt": "¿Qué dirección es equivalente a 2001:0db8:0010:0000:0000:0000:0000:0010?",
           "options": [
-            { "id": "a", "text": "2001:db8:10::1", "ok": false, "fb": "Omite un cero a la derecha (0001 != 0010)." },
-            { "id": "b", "text": "2001::db8:10::10", "ok": false, "fb": "No se permite usar :: dos veces en la misma dirección." },
-            { "id": "c", "text": "2001:db8:10::10", "ok": true, "fb": "Exacto: misma dirección en su forma comprimida canónica." }
+            {
+              "id": "a",
+              "text": "2001:db8:10::1",
+              "ok": false,
+              "fb": "Omite un cero a la derecha (0001 != 0010)."
+            },
+            {
+              "id": "b",
+              "text": "2001::db8:10::10",
+              "ok": false,
+              "fb": "No se permite usar :: dos veces en la misma dirección."
+            },
+            {
+              "id": "c",
+              "text": "2001:db8:10::10",
+              "ok": true,
+              "fb": "Exacto: misma dirección en su forma comprimida canónica."
+            }
           ]
         }
+      },
+      "studyNotes": [
+        {
+          "title": "Dos reglas de compresión (RFC 5952) y por qué solo un `::`",
+          "paragraphs": [
+            "Una dirección IPv6 completa tiene 8 bloques (hextetos) de 4 dígitos hexadecimales separados por `:`. Para acortarla sin perder información se aplican dos reglas exactas: (1) quitar los ceros a la izquierda de cada hexteto (`0db8 → db8`, `0000 → 0`, `000a → a`; nunca quites ceros a la derecha como en `00a0 → a0`); y (2) sustituir UNA sola secuencia contigua de hextetos `0` por `::`.",
+            "Ejemplo resuelto: `2001:0db8:0040:0000:0000:0000:0000:0020` → sin ceros a la izquierda queda `2001:db8:40:0:0:0:0:20` → con `::` queda `2001:db8:40::20`. Para saber si dos formas comprimidas representan la misma dirección, expande ambas a 8 hextetos."
+          ],
+          "question": "¿Por qué `2001:db8::1::5` es una dirección IPv6 inválida?",
+          "answer": "Porque contiene dos `::`. Al haber 5 hextetos faltantes repartidos en dos huecos, no hay forma única de saber cuántos van en cada uno (¿4 y 1, 3 y 2, 2 y 3?)."
+        },
+        {
+          "title": "Caso resuelto de equivalencia",
+          "paragraphs": [
+            "Compara `2001:db8:0:1::a` y `2001:db8::1:0:0:0:a`. Expandiendo la primera: 4 hextetos a la izquierda + 1 a la derecha = 5 visibles → faltan 3 → `2001:0db8:0000:0001:0000:0000:0000:000a`. Expandiendo la segunda: 2 a la izquierda + 5 a la derecha = 7 visibles → falta 1 → `2001:0db8:0000:0001:0000:0000:0000:000a`. ¡Son idénticas! En el estándar RFC 5952 se prefiere comprimir el bloque más largo (la primera forma)."
+          ],
+          "question": "Expande `fe80::10` a sus 8 hextetos completos de 4 dígitos.",
+          "answer": "`fe80:0000:0000:0000:0000:0000:0000:0010` (faltaban 6 hextetos intermedios de ceros)."
+        }
+      ],
+      "relatedGuides": [
+        {
+          "num": 38,
+          "id": "redes-guia-38",
+          "title": "Leer y comprimir direcciones IPv6"
+        }
+      ],
+      "interleavedReview": {
+        "topic": "Repaso cruzado · Tamaño de direcciones",
+        "question": "¿Cuántos bits tiene una dirección IPv6 frente a una IPv4, y por qué se escribe en hexadecimal?",
+        "answer": "IPv6 tiene 128 bits (4 veces los 32 bits de IPv4). Escribir 128 bits en hexadecimal (8 hextetos de 4 dígitos) resulta mucho más corto y legible que en decimal."
       }
     },
     {
@@ -59,7 +109,11 @@
       "situation": "En una LAN con doble pila, Nodo-1 necesita compartir el mismo prefijo /64 con Nodo-2 para alcanzarlo directamente sin router.",
       "visual": {
         "title": "Estructura /64 en IPv6",
-        "nodes": ["64 bits de prefijo (2001:db8:40::)", "64 bits de interfaz (::10 / ::20)", "Link-local fe80::"],
+        "nodes": [
+          "64 bits de prefijo (2001:db8:40::)",
+          "64 bits de interfaz (::10 / ::20)",
+          "Link-local fe80::"
+        ],
         "alt": "En una LAN IPv6 estándar, el prefijo ocupa los primeros 64 bits y la interfaz los 64 restantes; fe80:: solo vive dentro del enlace local."
       },
       "demo": {
@@ -89,11 +143,58 @@
         "check": {
           "prompt": "¿Qué par comparte el mismo prefijo /64 en esta LAN?",
           "options": [
-            { "id": "a", "text": "2001:db8:10::10/64 y 2001:db8:10::20/64", "ok": true, "fb": "Exacto: coinciden los primeros 64 bits (4 grupos)." },
-            { "id": "b", "text": "2001:db8:10::10/64 y 2001:db8:20::10/64", "ok": false, "fb": "El tercer bloque difiere (10 vs. 20)." },
-            { "id": "c", "text": "2001:db8:10::10/64 y 2001:db9:10::10/64", "ok": false, "fb": "El segundo bloque difiere (db8 vs. db9)." }
+            {
+              "id": "a",
+              "text": "2001:db8:10::10/64 y 2001:db8:10::20/64",
+              "ok": true,
+              "fb": "Exacto: coinciden los primeros 64 bits (4 grupos)."
+            },
+            {
+              "id": "b",
+              "text": "2001:db8:10::10/64 y 2001:db8:20::10/64",
+              "ok": false,
+              "fb": "El tercer bloque difiere (10 vs. 20)."
+            },
+            {
+              "id": "c",
+              "text": "2001:db8:10::10/64 y 2001:db9:10::10/64",
+              "ok": false,
+              "fb": "El segundo bloque difiere (db8 vs. db9)."
+            }
           ]
         }
+      },
+      "studyNotes": [
+        {
+          "title": "Estructura /64 y alcance link-local (`fe80::/10`)",
+          "paragraphs": [
+            "En una LAN Ethernet IPv6 estándar, el prefijo de red ocupa los primeros 64 bits (por ejemplo, `2001:db8:40::/64`) y el identificador de interfaz ocupa los últimos 64 bits (`::10`, `::20`). A diferencia de IPv4, un mismo equipo tiene casi siempre **varias** direcciones IPv6 en la misma interfaz: una global (o ULA) enrutable y una **link-local** (`fe80::/10`) válida únicamente dentro de ese cable o VLAN.",
+            "Los routers jamás reenvían paquetes cuyo destino sea `fe80::/10`. Sin embargo, la dirección link-local del router (por ejemplo, `fe80::1`) se usa habitualmente como puerta de enlace por defecto dentro del enlace local."
+          ],
+          "question": "¿Puede un router reenviar hacia otra sede un paquete con destino `fe80::10`?",
+          "answer": "No. Las direcciones link-local nunca salen del enlace donde se originan."
+        },
+        {
+          "title": "Por qué el identificador de zona (`%eth0`) es necesario",
+          "paragraphs": [
+            "Imagina un equipo de los dos departamentos con dos tarjetas activas: `eth0` en LAN A (`2001:db8:10::10/64`) y `eth1` en LAN B (`2001:db8:20::10/64`). Ambas interfaces comparten el prefijo `fe80::/64`! Si escribes `ping fe80::1` a secas, el sistema operativo no puede saber por cuál de las dos tarjetas enviar el paquete.",
+            "Añadir la zona (`ping fe80::1%eth0`) elimina la ambigüedad indicando exactamente la interfaz de salida. En cambio, `2001:db8:10::1` es un prefijo global único, así que no necesita `%eth0`."
+          ],
+          "question": "De `2001:db8:10::1` y `fe80::1`, ¿cuál requiere `%interfaz` en un host con dos tarjetas activas?",
+          "answer": "Únicamente `fe80::1`, porque `fe80::/64` está presente en todos los enlaces."
+        }
+      ],
+      "relatedGuides": [
+        {
+          "num": 39,
+          "id": "redes-guia-39",
+          "title": "Prefijo /64 y alcance link-local"
+        }
+      ],
+      "interleavedReview": {
+        "topic": "Repaso cruzado · Subred IPv4 frente a /64",
+        "question": "En una LAN IPv6 habitual `/64`, ¿cuántos bits quedan para identificar interfaces dentro del enlace?",
+        "answer": "64 bits (128 − 64 = 64), lo que da espacio holgado y habilita SLAAC sin necesidad de hacer subredes estrechas para contar hosts."
       }
     },
     {
@@ -105,7 +206,11 @@
       "situation": "Si dos equipos comparten accidentalmente la misma dirección IPv6 equivalente en una LAN, DAD bloquea la comunicación hasta resolver el conflicto.",
       "visual": {
         "title": "Flujo NDP y verificación DAD",
-        "nodes": ["1. DAD (¿está libre?)", "2. NDP NS → / ← NA", "3. ICMPv6 Echo"],
+        "nodes": [
+          "1. DAD (¿está libre?)",
+          "2. NDP NS → / ← NA",
+          "3. ICMPv6 Echo"
+        ],
         "alt": "IPv6 no usa ARP: verifica unicidad con DAD, resuelve MAC con NS/NA y luego envía ICMPv6."
       },
       "demo": {
@@ -135,11 +240,57 @@
         "check": {
           "prompt": "Si PC-1 tiene 2001:db8:10::10 y PC-2 tiene 2001:0db8:0010::0010, ¿qué ocurre?",
           "options": [
-            { "id": "a", "text": "Se comunican sin conflicto porque la representación textual difiere.", "ok": false, "fb": "La red compara los 128 bits canónicos, no la cadena literal." },
-            { "id": "b", "text": "Conflicto DAD: son exactamente la misma dirección IPv6.", "ok": true, "fb": "Exacto: equivalencia canónica genera colisión." },
-            { "id": "c", "text": "NDP comprime solo el prefijo y omite el conflicto en LAN.", "ok": false, "fb": "DAD evalúa la dirección completa de 128 bits." }
+            {
+              "id": "a",
+              "text": "Se comunican sin conflicto porque la representación textual difiere.",
+              "ok": false,
+              "fb": "La red compara los 128 bits canónicos, no la cadena literal."
+            },
+            {
+              "id": "b",
+              "text": "Conflicto DAD: son exactamente la misma dirección IPv6.",
+              "ok": true,
+              "fb": "Exacto: equivalencia canónica genera colisión."
+            },
+            {
+              "id": "c",
+              "text": "NDP comprime solo el prefijo y omite el conflicto en LAN.",
+              "ok": false,
+              "fb": "DAD evalúa la dirección completa de 128 bits."
+            }
           ]
         }
+      },
+      "studyNotes": [
+        {
+          "title": "Qué reemplaza NDP y por qué usa multicast en lugar de broadcast",
+          "paragraphs": [
+            "En IPv6 no existe ARP ni broadcast de capa 3. Sus funciones pasan a **NDP** (Neighbor Discovery Protocol), que viaja sobre mensajes ICMPv6: **NS** (Neighbor Solicitation) para preguntar qué MAC posee una IPv6, y **NA** (Neighbor Advertisement) para responder en unicast con la MAC.",
+            "La ventaja clave frente a ARP es el grupo **multicast solicited-node** (`ff02::1:ffXX:XXXX`, formado con los últimos 24 bits de la IPv6 buscada). Solo el host cuyos últimos 24 bits coinciden procesa la solicitud; el resto de la sala de clases la ignora sin consumir CPU."
+          ],
+          "question": "¿Qué par de mensajes ICMPv6 debemos esperar antes de que circule el primer ICMPv6 Echo Request si la caché de vecinos está vacía?",
+          "answer": "Un Neighbor Solicitation (NS) en multicast seguido de un Neighbor Advertisement (NA) en unicast con la MAC del destino."
+        },
+        {
+          "title": "Detección de direcciones duplicadas (DAD)",
+          "paragraphs": [
+            "Antes de activar una nueva dirección como `2001:db8:40::10/64`, el host envía un NS especial con IP origen indefinida (`::`) preguntando si alguien ya usa esa dirección. Si nadie contesta, la activa. Si recibe un NA de vuelta, marca la dirección como duplicada (`DAD failed`) y evita entrar en conflicto en la LAN."
+          ],
+          "question": "¿Qué protege DAD en la sala de clases cuando un estudiante teclea una IPv6 ya usada por otro PC?",
+          "answer": "Detecta la colisión antes de activar la dirección, impidiendo que ambos equipos interrumpan sus conexiones silenciosamente."
+        }
+      ],
+      "relatedGuides": [
+        {
+          "num": 40,
+          "id": "redes-guia-40",
+          "title": "Descubrimiento de vecinos (NDP) y DAD"
+        }
+      ],
+      "interleavedReview": {
+        "topic": "Repaso cruzado · ARP frente a NDP",
+        "question": "En IPv4 el host manda ARP a `FF:FF:FF:FF:FF:FF`. ¿Qué mecanismo usa IPv6 en lugar de broadcast?",
+        "answer": "Multicast de nodo solicitado (*solicited-node* `ff02::1:ffXX:XXXX`) dentro de NDP sobre ICMPv6, evitando molestar a todos los equipos del segmento."
       }
     },
     {
@@ -151,7 +302,11 @@
       "situation": "Al activar IPv6 en una oficina real, el requisito es claro: ambos protocolos deben convivir operativos en los mismos equipos.",
       "visual": {
         "title": "Doble pila operativa",
-        "nodes": ["IPv4 (ping OK)", "LAN compartida", "IPv6 (ping6 OK)"],
+        "nodes": [
+          "IPv4 (ping OK)",
+          "LAN compartida",
+          "IPv6 (ping6 OK)"
+        ],
         "alt": "En doble pila, cada host mantiene una dirección IPv4 y una IPv6 independientes operando sobre la misma interfaz."
       },
       "demo": {
@@ -181,11 +336,49 @@
         "check": {
           "prompt": "¿Qué conjunto de pruebas acredita una doble pila funcional en PC-1 ↔ PC-2?",
           "options": [
-            { "id": "a", "text": "Comprobar solo ping6 asumiendo que IPv4 comparte el mismo plano.", "ok": false, "fb": "IPv4 e IPv6 tienen planos y direcciones independientes." },
-            { "id": "b", "text": "Comprobar arp -a vacío después de eliminar IPv4.", "ok": false, "fb": "Eso rompería la continuidad del servicio IPv4." },
-            { "id": "c", "text": "Verificar ping6 (sin conflicto DAD) y también ping IPv4 exitoso.", "ok": true, "fb": "Correcto: ambos planos deben funcionar." }
+            {
+              "id": "a",
+              "text": "Comprobar solo ping6 asumiendo que IPv4 comparte el mismo plano.",
+              "ok": false,
+              "fb": "IPv4 e IPv6 tienen planos y direcciones independientes."
+            },
+            {
+              "id": "b",
+              "text": "Comprobar arp -a vacío después de eliminar IPv4.",
+              "ok": false,
+              "fb": "Eso rompería la continuidad del servicio IPv4."
+            },
+            {
+              "id": "c",
+              "text": "Verificar ping6 (sin conflicto DAD) y también ping IPv4 exitoso.",
+              "ok": true,
+              "fb": "Correcto: ambos planos deben funcionar."
+            }
           ]
         }
+      },
+      "studyNotes": [
+        {
+          "title": "Dos escenarios opuestos en doble pila",
+          "paragraphs": [
+            "Durante la convivencia IPv4 + IPv6 (doble pila), un mismo cable transporta dos redes lógicas independientes. Por eso siempre hay que registrar la configuración y la prueba de cada pila por separado.",
+            "Red A (solo IPv4 OK): `192.168.10.10/24` responde ping, pero en IPv6 el equipo solo muestra `fe80::` (sin dirección global). El cable está sano; falta configurar IPv6/SLAAC/DHCPv6. Red B (solo IPv6 OK): `2001:db8:20::10/64` responde ping, pero en IPv4 hay un gateway erróneo (`192.168.20.99`). El enlace e IPv6 están sanos; toca corregir únicamente el gateway IPv4."
+          ],
+          "question": "Un equipo responde por IPv6 hacia otra sede pero falla por IPv4 hacia el mismo servidor. ¿Revisarías el cable físico?",
+          "answer": "No. Que IPv6 alcance la otra sede demuestra que el cable, el switch y las VLAN funcionan; el fallo es exclusivo de configuración, ruta o ACL IPv4."
+        }
+      ],
+      "relatedGuides": [
+        {
+          "num": 41,
+          "id": "redes-guia-41",
+          "title": "Diagnóstico en doble pila (IPv4 + IPv6)"
+        }
+      ],
+      "interleavedReview": {
+        "topic": "Repaso cruzado · Evidencia independiente",
+        "question": "En un servidor con IPv4 e IPv6 activas, `ping 203.0.113.10` da 0% de pérdida. ¿Permite esto cerrar el ticket de IPv6?",
+        "answer": "No. Ambas pilas tienen direcciones, gateways, rutas y filtros independientes; un éxito en IPv4 solo acredita capa 1–2 y la pila IPv4."
       }
     }
   ]

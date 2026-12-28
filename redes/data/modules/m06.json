@@ -13,7 +13,11 @@
       "situation": "En la biblioteca (192.168.60.0/24), SRV-Bib usa IP fija .5 mientras Bib-1 ya recibió .101 por DHCP y Bib-2 espera concesión.",
       "visual": {
         "title": "Roles estáticos vs. dinámicos",
-        "nodes": ["SRV-Bib (estática .5)", "DHCP (ámbito .100–.120)", "Bib-1 / Bib-2 (clientes)"],
+        "nodes": [
+          "SRV-Bib (estática .5)",
+          "DHCP (ámbito .100–.120)",
+          "Bib-1 / Bib-2 (clientes)"
+        ],
         "alt": "El servidor y el router usan IP fija conocida; los clientes solicitan su configuración por DHCP."
       },
       "demo": {
@@ -43,11 +47,57 @@
         "check": {
           "prompt": "¿Por qué una IP escrita a mano NO acredita que DHCP funciona?",
           "options": [
-            { "id": "a", "text": "Porque Ethernet rechaza paquetes desde direcciones IP estáticas.", "ok": false, "fb": "Ethernet transmite tramas estáticas o dinámicas por igual." },
-            { "id": "b", "text": "Porque no genera concesión DHCP (origen static en vez de dhcp).", "ok": true, "fb": "Exacto: el servicio DHCP podría seguir apagado." },
-            { "id": "c", "text": "Porque una IP estática no puede resolver direcciones MAC por ARP.", "ok": false, "fb": "ARP funciona exactamente igual con IP estática." }
+            {
+              "id": "a",
+              "text": "Porque Ethernet rechaza paquetes desde direcciones IP estáticas.",
+              "ok": false,
+              "fb": "Ethernet transmite tramas estáticas o dinámicas por igual."
+            },
+            {
+              "id": "b",
+              "text": "Porque no genera concesión DHCP (origen static en vez de dhcp).",
+              "ok": true,
+              "fb": "Exacto: el servicio DHCP podría seguir apagado."
+            },
+            {
+              "id": "c",
+              "text": "Porque una IP estática no puede resolver direcciones MAC por ARP.",
+              "ok": false,
+              "fb": "ARP funciona exactamente igual con IP estática."
+            }
           ]
         }
+      },
+      "studyNotes": [
+        {
+          "title": "Cuándo usar IP estática y cuándo usar DHCP",
+          "paragraphs": [
+            "Configurar a mano una sala de clases con 30 PCs es lento y propenso a errores (duplicados, máscara incorrecta o gateway olvidado). DHCP automatiza esa tarea entregando parámetros coherentes desde un ámbito centralizado. Sin embargo, no todos los equipos deberían depender de una concesión temporal.",
+            "La regla práctica de diseño es clara: asigna direcciones **estáticas** (o reservas DHCP fijas) a la infraestructura —gateways de routers, servidores DNS/DHCP, servidores web e impresoras compartidas— porque los demás equipos necesitan encontrarlas siempre en la misma IP. Deja en **DHCP dinámico** los equipos cliente (PCs, notebooks, teléfonos)."
+          ],
+          "question": "En la sala `192.168.60.0/24`, el servidor `SRV-Bib` tiene IP `.5` y el ámbito DHCP es `.100–.120`. ¿Por qué el ámbito no empieza en `.1`?",
+          "answer": "Para excluir la zona de infraestructura (`.1` router, `.5` servidor, futuras impresoras) y evitar que DHCP asigne una IP duplicada sobre un equipo estático."
+        },
+        {
+          "title": "Qué detecta una concesión APIPA (169.254.x.x)",
+          "paragraphs": [
+            "Cuando un cliente Windows o macOS no recibe respuesta tras sus intentos DHCP, no se queda en blanco: se asigna una dirección `169.254.x.x/16` (link-local). Ver ese rango en `ipconfig` te ahorra tiempo: prueba que la pila TCP/IP local funciona, pero el cliente no alcanzó al servidor DHCP (cable caído, VLAN incorrecta, ámbito agotado o servidor apagado)."
+          ],
+          "question": "Si `Bib-1` recibe `169.254.44.18/16`, ¿qué es lo primero que descartas y qué compruebas?",
+          "answer": "Descartas un fallo de la IP del servidor web; compruebas enlace físico, pertenencia a VLAN correcta y estado/ámbito del servidor DHCP."
+        }
+      ],
+      "relatedGuides": [
+        {
+          "num": 24,
+          "id": "redes-guia-24",
+          "title": "Direcciones públicas, privadas y especiales"
+        }
+      ],
+      "interleavedReview": {
+        "topic": "Repaso cruzado · Direcciones especiales",
+        "question": "Si un PC configurado en automático no recibe respuesta de DHCP, ¿qué prefijo especial suele autoasignarse el sistema operativo?",
+        "answer": "169.254.0.0/16 (APIPA / link-local IPv4), que solo sirve para enlace local y no sale por el router."
       }
     },
     {
@@ -59,7 +109,11 @@
       "situation": "Al conectar Bib-2 en la biblioteca, el equipo envía un mensaje en difusión para localizar a SRV-Bib y recibir su configuración completa.",
       "visual": {
         "title": "Intercambio DHCP (DORA)",
-        "nodes": ["1. DISCOVER (broadcast)", "2. OFFER · 3. REQUEST", "4. ACK (concesión)"],
+        "nodes": [
+          "1. DISCOVER (broadcast)",
+          "2. OFFER · 3. REQUEST",
+          "4. ACK (concesión)"
+        ],
         "alt": "El cliente descubre en difusión, el servidor ofrece una IP libre, el cliente la solicita y el servidor confirma con ACK."
       },
       "demo": {
@@ -89,11 +143,58 @@
         "check": {
           "prompt": "¿Qué orden exacto sigue una concesión DHCP?",
           "options": [
-            { "id": "a", "text": "OFFER → DISCOVER → ACK → REQUEST.", "ok": false, "fb": "El servidor no puede ofrecer antes de que el cliente descubra." },
-            { "id": "b", "text": "REQUEST → OFFER → DISCOVER → ACK.", "ok": false, "fb": "El cliente solicita después de recibir una oferta." },
-            { "id": "c", "text": "DISCOVER → OFFER → REQUEST → ACK.", "ok": true, "fb": "Exacto: secuencia DORA." }
+            {
+              "id": "a",
+              "text": "OFFER → DISCOVER → ACK → REQUEST.",
+              "ok": false,
+              "fb": "El servidor no puede ofrecer antes de que el cliente descubra."
+            },
+            {
+              "id": "b",
+              "text": "REQUEST → OFFER → DISCOVER → ACK.",
+              "ok": false,
+              "fb": "El cliente solicita después de recibir una oferta."
+            },
+            {
+              "id": "c",
+              "text": "DISCOVER → OFFER → REQUEST → ACK.",
+              "ok": true,
+              "fb": "Exacto: secuencia DORA."
+            }
           ]
         }
+      },
+      "studyNotes": [
+        {
+          "title": "Secuencia DORA paso a paso (y qué viaja en cada mensaje)",
+          "paragraphs": [
+            "DHCP trabaja sobre UDP (puertos 67 servidor y 68 cliente) mediante cuatro mensajes resumidos con la sigla DORA: (1) **DISCOVER** (cliente → broadcast): «¿hay algún servidor DHCP en esta red?». (2) **OFFER** (servidor → cliente): «te propongo esta IP libre más máscara, gateway, DNS y tiempo de concesión». (3) **REQUEST** (cliente → broadcast): «acepto la oferta de este servidor específico». (4) **ACK** (servidor → cliente): «confirmado; queda registrada la concesión por el tiempo lease».",
+            "Como en el primer paso el cliente aún no tiene dirección IP propia ni conoce la del servidor, usa origen `0.0.0.0` y destino `255.255.255.255` (broadcast limitado). Por eso los routers normalmente no reenvían DHCP entre VLANs salvo que se configure un agente relay."
+          ],
+          "question": "¿Por qué el mensaje REQUEST sigue enviándose en broadcast aunque ya se recibió una OFFER?",
+          "answer": "Para informar a todos los servidores DHCP posibles qué oferta aceptó el cliente y permitir que los demás liberen sus IPs propuestas."
+        },
+        {
+          "title": "Ejemplo resuelto: concesión válida con gateway incorrecto",
+          "paragraphs": [
+            "Un alumno en la sala recibe por DHCP: `IPv4 192.168.60.15/24`, `GW 192.168.60.250` (pero el router real es `.1`), `DNS 192.168.60.5`, `Lease 86400 s`. El proceso DORA terminó con éxito y el tráfico interno dentro de `.60.0/24` funciona sin errores. Sin embargo, cualquier intento de salir a otra subred falla porque `.250` no existe.",
+            "Corregir la opción de router/gateway en el servidor DHCP no cambia al instante a los clientes ya conectados hasta que renuevan su concesión (`ipconfig /renew`)."
+          ],
+          "question": "Además de la IP, nombra tres parámetros críticos que entrega DHCP para que el host quede completamente operativo.",
+          "answer": "Máscara de subred, puerta de enlace (default gateway), servidor DNS y tiempo de concesión (lease)."
+        }
+      ],
+      "relatedGuides": [
+        {
+          "num": 33,
+          "id": "redes-guia-33",
+          "title": "DHCP mediante secuencia DORA"
+        }
+      ],
+      "interleavedReview": {
+        "topic": "Repaso cruzado · Puerta de enlace",
+        "question": "Un cliente DHCP recibe IP `192.168.60.15/24` correcta y alcanza al servidor local `.5`, pero no llega a Internet. ¿Qué parámetro DHCP falta o está errado?",
+        "answer": "La puerta de enlace predeterminada (default gateway), que debería apuntar a la IP real del router en esa subred (por ejemplo, `.1`)."
       }
     },
     {
@@ -102,11 +203,19 @@
         {
           "title": "Identifica qué servicio y transporte intervienen",
           "paragraphs": [
-            "TCP ofrece un flujo ordenado y retransmite datos ante pérdidas. UDP envía datagramas sin ofrecer por sí mismo esas garantías. Un número de puerto identifica un extremo de transporte. DNS suele emplear UDP o TCP en el puerto 53. Los puertos no indican por sí solos que un servicio sea accesible.",
-            "En una red gestionada, DHCP entrega parámetros, DNS resuelve nombres, un servidor web atiende solicitudes y syslog centraliza mensajes. AAA separa identidad, permisos y registro de actividad. Si el equipo recibe IP y llega al servidor por dirección, pero una consulta DNS falla, revisa el servidor configurado y el resultado de la consulta."
+            "Las personas recuerdan nombres (`portal.faronorte.example`), pero los routers solo entienden direcciones IP (`203.0.113.88`). DNS actúa como agenda distribuida traduciendo nombres a registros: `A` (IPv4), `AAAA` (IPv6), `CNAME` (alias) y `MX` (correo). DHCP, DNS habitual y HTTP usan capas de transporte distintas: DHCP usa UDP (67/68), las consultas DNS breves usan UDP/53 (y TCP/53 si la respuesta es extensa), y HTTP/HTTPS usan TCP (80/443) para asegurar entrega confiable.",
+            "Cada registro DNS incluye un valor **TTL** (Time To Live, en segundos) que indica cuánto tiempo puede guardarlo en caché un resolutor o navegador antes de volver a consultar al servidor autoritativo."
           ],
-          "question": "¿Un ping exitoso a la IP del servidor confirma que funciona DNS?",
-          "answer": "No. Comprueba alcance ICMP. Para DNS necesitas consultar el nombre y verificar la respuesta."
+          "question": "Si un equipo puede hacer ping al servidor por IP, ¿qué capas ya quedaron probadas y cuál falta revisar?",
+          "answer": "Quedaron probadas las capas 1, 2 y 3 hacia esa IP. Faltan por comprobar DNS (resolución de nombre) y el servicio/puerto de capa 4–7 (por ejemplo, TCP/443)."
+        },
+        {
+          "title": "Dos fallos DNS contrastados: NXDOMAIN frente a registro A antiguo",
+          "paragraphs": [
+            "Caso A (`NXDOMAIN`): `ping 203.0.113.42` responde OK, pero `dig biblio.example` devuelve `NXDOMAIN`. Significa que el nombre no existe en la zona DNS consultada (falta crear el registro `A` o hay un error tipográfico en el nombre). Caso B (IP antigua con TTL alto): tras migrar un portal de `.42` a `.88`, `dig` devuelve `app.example. 86400 IN A 203.0.113.42`. La respuesta existe, pero apunta a la IP vieja y puede persistir en caché hasta 24 horas (86.400 s)."
+          ],
+          "question": "Al planificar una migración de servidor web, ¿por qué conviene bajar el TTL del registro `A` el día anterior?",
+          "answer": "Para que las cachés locales renueven rápido el registro y los usuarios lleguen pronto a la nueva IP sin esperar 24 horas."
         }
       ],
       "code": "M06 · C3",
@@ -116,7 +225,11 @@
       "situation": "En la biblioteca pueden hacer ping a 192.168.60.5 sin problemas, pero escribir catalogo.bib.example falla con NXDOMAIN.",
       "visual": {
         "title": "Flujo de consulta DNS",
-        "nodes": ["Bib-1 (nslookup)", "DNS Query → SRV-Bib", "192.168.60.5"],
+        "nodes": [
+          "Bib-1 (nslookup)",
+          "DNS Query → SRV-Bib",
+          "192.168.60.5"
+        ],
         "alt": "Bib-1 envía una consulta DNS a su servidor configurado (192.168.60.5) para traducir catalogo.bib.example a IPv4."
       },
       "demo": {
@@ -146,11 +259,38 @@
         "check": {
           "prompt": "¿Qué significa una respuesta NXDOMAIN al consultar portal.sala.example?",
           "options": [
-            { "id": "a", "text": "El servidor DNS respondió, pero no existe registro para ese nombre.", "ok": true, "fb": "Correcto: el problema es el registro, no el cable." },
-            { "id": "b", "text": "No existe ruta de capa 2 hasta el servidor DNS.", "ok": false, "fb": "Sin camino L2 nunca llegaría una respuesta NXDOMAIN." },
-            { "id": "c", "text": "El ámbito DHCP agotó sus direcciones disponibles.", "ok": false, "fb": "NXDOMAIN es un código de error específico de DNS." }
+            {
+              "id": "a",
+              "text": "El servidor DNS respondió, pero no existe registro para ese nombre.",
+              "ok": true,
+              "fb": "Correcto: el problema es el registro, no el cable."
+            },
+            {
+              "id": "b",
+              "text": "No existe ruta de capa 2 hasta el servidor DNS.",
+              "ok": false,
+              "fb": "Sin camino L2 nunca llegaría una respuesta NXDOMAIN."
+            },
+            {
+              "id": "c",
+              "text": "El ámbito DHCP agotó sus direcciones disponibles.",
+              "ok": false,
+              "fb": "NXDOMAIN es un código de error específico de DNS."
+            }
           ]
         }
+      },
+      "relatedGuides": [
+        {
+          "num": 34,
+          "id": "redes-guia-34",
+          "title": "DNS con dos fallos contrastados"
+        }
+      ],
+      "interleavedReview": {
+        "topic": "Repaso cruzado · TCP frente a UDP",
+        "question": "¿Por qué un ping por dirección IP directa puede responder bien mientras el navegador dice «no se encontró el servidor»?",
+        "answer": "Porque el ping evita la resolución de nombres. El fallo está en DNS (consulta UDP/53, registro A ausente, IP antigua en caché o servidor DNS mal configurado)."
       }
     },
     {
@@ -162,7 +302,11 @@
       "situation": "Un usuario reporta 'no carga el catálogo'. Necesitas probar en orden exacto para ubicar si el problema es DHCP, red IP o DNS.",
       "visual": {
         "title": "Escalera de diagnóstico de servicios",
-        "nodes": ["1. ipconfig (DHCP)", "2. ping IP (red)", "3. nslookup (DNS)"],
+        "nodes": [
+          "1. ipconfig (DHCP)",
+          "2. ping IP (red)",
+          "3. nslookup (DNS)"
+        ],
         "alt": "Primero se verifica tener IP válida, luego alcanzar la IP destino y finalmente resolver el nombre DNS."
       },
       "demo": {
@@ -192,11 +336,54 @@
         "check": {
           "prompt": "¿Cuál es el orden más efectivo para diagnosticar 'no abre portal.sala.example'?",
           "options": [
-            { "id": "a", "text": "Recrear la zona DNS antes de comprobar si el cliente tiene IP.", "ok": false, "fb": "Sin verificar IP y conectividad, podrías tocar configuración sana." },
-            { "id": "b", "text": "Verificar IP/DHCP → probar ping por IP → probar nslookup.", "ok": true, "fb": "Exacto: avanza desde la configuración base hasta el servicio de nombres." },
-            { "id": "c", "text": "Cambiar el puerto del servidor en el switch y probar solo por nombre.", "ok": false, "fb": "Probar solo por nombre oculta si falla la red o DNS." }
+            {
+              "id": "a",
+              "text": "Recrear la zona DNS antes de comprobar si el cliente tiene IP.",
+              "ok": false,
+              "fb": "Sin verificar IP y conectividad, podrías tocar configuración sana."
+            },
+            {
+              "id": "b",
+              "text": "Verificar IP/DHCP → probar ping por IP → probar nslookup.",
+              "ok": true,
+              "fb": "Exacto: avanza desde la configuración base hasta el servicio de nombres."
+            },
+            {
+              "id": "c",
+              "text": "Cambiar el puerto del servidor en el switch y probar solo por nombre.",
+              "ok": false,
+              "fb": "Probar solo por nombre oculta si falla la red o DNS."
+            }
           ]
         }
+      },
+      "studyNotes": [
+        {
+          "title": "Rutina de tres pasos para no mezclar concesión, IP y nombre",
+          "paragraphs": [
+            "Cuando un cliente de la sala de clases reporta que «no abre el portal», aplica siempre el mismo orden de menor a mayor capa: (1) **Concesión (`ipconfig`)**: confirma que no tienes APIPA `169.254.*`, y revisa prefijo, gateway y servidor DNS. (2) **Conectividad IP (`ping` al gateway y luego a la IP del servidor)**: separa fallos locales de fallos de enrutamiento entre sedes. (3) **Nombre y servicio (`dig` / `nslookup` y conexión TCP/443)**: confirma que el nombre apunta a la IP correcta y que el servicio escucha sin bloqueo ACL.",
+            "Cada prueba elimina varias hipótesis de un solo golpe. En cambio, reiniciar equipos al azar o editar DNS sin haber comprobado siquiera el enlace físico hace perder tiempo y oculta la causa real."
+          ],
+          "question": "Tienes IP `192.168.60.15/24`, `ping` al gateway `.1` falla y `ping` a `203.0.113.50` falla. ¿Tiene sentido revisar los registros DNS ahora?",
+          "answer": "No. Sin alcance hacia el gateway de capa 3, las consultas hacia servidores fuera de la LAN tampoco podrán salir. Resuelve primero LAN/gateway."
+        }
+      ],
+      "relatedGuides": [
+        {
+          "num": 34,
+          "id": "redes-guia-34",
+          "title": "DNS con dos fallos contrastados"
+        },
+        {
+          "num": 42,
+          "id": "redes-guia-42",
+          "title": "Rutina de diagnóstico por capas"
+        }
+      ],
+      "interleavedReview": {
+        "topic": "Repaso cruzado · Diagnóstico en orden",
+        "question": "Ante el aviso «no abre el portal», ¿por qué es mejor probar `ping` a la IP del portal antes de revisar `dig`?",
+        "answer": "Porque si el ping a la IP responde en milisegundos, descartas de una vez L1, L2, gateway y rutas, acotando el problema a DNS o puerto TCP/443."
       }
     }
   ]

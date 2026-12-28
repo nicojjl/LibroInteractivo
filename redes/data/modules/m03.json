@@ -8,17 +8,22 @@
       "id": "redes-m03-l1",
       "studyNotes": [
         {
-          "title": "De la notación binaria al prefijo",
+          "title": "De la notación binaria al prefijo (/24, /25, /26, /27)",
           "paragraphs": [
-            "Una dirección IPv4 ocupa 32 bits. En 192.168.10.70/26 los primeros 26 bits identifican el prefijo. Una máscara /26 es 255.255.255.192. Los bloques comienzan en 0, 64, 128 y 192 para ese último octeto.",
-            "70 cae en 64–127. La dirección de red es 192.168.10.64, el broadcast es 192.168.10.127 y el rango ordinario de hosts es .65 a .126. Para redes convencionales como esta se reservan ambos extremos. Las clases A, B y C son antecedentes históricos. Determina el bloque efectivo con el prefijo CIDR."
+            "Una dirección IPv4 siempre tiene exactamente 32 bits fijos: `bits de red (n) + bits de host (h) = 32`. El prefijo `/n` cuenta cuántos bits consecutivos en `1` tiene la máscara desde la izquierda. En un `/26`, hay 26 bits de red (24 en los tres primeros octetos y 2 en el último) y 6 bits de host (`32 − 26 = 6`).",
+            "Como cada bit admite dos valores (0 o 1), con `h` bits de host existen `2^h` direcciones totales en el bloque. En `/24` (`h = 8`) hay 256 direcciones; en `/25` (`h = 7`) hay 128; en `/26` (`h = 6`) hay 64; en `/27` (`h = 5`) hay 32. Por eso sumar 1 bit al prefijo siempre divide el bloque exactamente a la mitad."
           ],
-          "question": "¿Está 192.168.10.129 en la misma subred que 192.168.10.70/26?",
-          "answer": "No. .129 pertenece al bloque .128–.191. Sin un router, esos equipos no tienen comunicación IPv4 directa entre subredes.",
-          "figure": {
-            "file": "bloques-ipv4.svg",
-            "alt": "El último octeto se divide en cuatro bloques de 64. La dirección 70 cae en el segundo."
-          }
+          "question": "Si un departamento crece y cambias su subred de /27 a /26, ¿qué pasa con la cantidad de direcciones totales?",
+          "answer": "Se duplica: pasa de 32 (30 útiles) a 64 (62 útiles), porque el host gana un bit (de 5 a 6)."
+        },
+        {
+          "title": "Ejemplo resuelto: derivar máscara decimal y bloque de /26 y /27",
+          "paragraphs": [
+            "Para `/26`, los 2 primeros bits del cuarto octeto valen `11000000`. Sumas sus pesos: `128 + 64 = 192`, así que la máscara es `255.255.255.192`. El tamaño del bloque es `256 − 192 = 64`. Para `/27`, los 3 primeros bits valen `11100000`: `128 + 64 + 32 = 224`, máscara `255.255.255.224`, bloque `256 − 224 = 32`.",
+            "Este método de resta (`256 − octeto_de_máscara`) te ahorra memorizar tablas. Y siempre puedes comprobarlo en bits: si `h = 5`, el bit de menor peso de la red es `2^5 = 32`, que es exactamente el salto entre subredes consecutivas."
+          ],
+          "question": "Sin mirar ninguna tabla, calcula la máscara decimal y el tamaño de bloque de un /28.",
+          "answer": "/28 tiene 4 bits de red en el último octeto: 128+64+32+16 = 240 (máscara 255.255.255.240). Bits de host h = 4, bloque = 2^4 = 16 (14 hosts útiles)."
         }
       ],
       "code": "M03 · C1",
@@ -28,7 +33,11 @@
       "situation": "Una sucursal recibió el bloque 172.20.4.0/24 (256 direcciones) y debe dividirlo para dos departamentos sin desperdiciar espacio.",
       "visual": {
         "title": "División de 32 bits en /26",
-        "nodes": ["26 bits de red", "6 bits de host", "64 direcciones (62 útiles)"],
+        "nodes": [
+          "26 bits de red",
+          "6 bits de host",
+          "64 direcciones (62 útiles)"
+        ],
         "alt": "En un prefijo /26 quedan 32 − 26 = 6 bits de host, lo que entrega 2⁶ = 64 direcciones totales (62 utilizables)."
       },
       "demo": {
@@ -58,11 +67,43 @@
         "check": {
           "prompt": "¿Cuántas direcciones utilizables tiene una subred /26?",
           "options": [
-            { "id": "a", "text": "30 utilizables.", "ok": false, "fb": "30 corresponde a un bloque /27." },
-            { "id": "b", "text": "126 utilizables.", "ok": false, "fb": "126 corresponde a un bloque /25." },
-            { "id": "c", "text": "62 utilizables.", "ok": true, "fb": "Exacto: 64 totales menos dirección de red y broadcast." }
+            {
+              "id": "a",
+              "text": "30 utilizables.",
+              "ok": false,
+              "fb": "30 corresponde a un bloque /27."
+            },
+            {
+              "id": "b",
+              "text": "126 utilizables.",
+              "ok": false,
+              "fb": "126 corresponde a un bloque /25."
+            },
+            {
+              "id": "c",
+              "text": "62 utilizables.",
+              "ok": true,
+              "fb": "Exacto: 64 totales menos dirección de red y broadcast."
+            }
           ]
         }
+      },
+      "relatedGuides": [
+        {
+          "num": 19,
+          "id": "redes-guia-19",
+          "title": "Binario con el tamaño justo"
+        },
+        {
+          "num": 20,
+          "id": "redes-guia-20",
+          "title": "Relación entre máscara y prefijo"
+        }
+      ],
+      "interleavedReview": {
+        "topic": "Repaso cruzado · VLAN frente a prefijo",
+        "question": "Dos PCs están en la misma VLAN 10 del switch, pero uno es /24 y el otro /26. ¿Igual se entienden sin problema?",
+        "answer": "No necesariamente. La VLAN solo los coloca en el mismo dominio de capa 2; los prefijos distintos pueden hacer que uno considere remoto al otro."
       }
     },
     {
@@ -74,7 +115,11 @@
       "situation": "Alguien asignó 172.20.4.63/26 a un equipo del departamento A. El host no responde como se espera porque esa dirección es el broadcast del bloque.",
       "visual": {
         "title": "Anatomía de 172.20.4.0/26",
-        "nodes": ["Red: 172.20.4.0", "Hosts: .1 .. .62", "Broadcast: 172.20.4.63"],
+        "nodes": [
+          "Red: 172.20.4.0",
+          "Hosts: .1 .. .62",
+          "Broadcast: 172.20.4.63"
+        ],
         "alt": "En 172.20.4.0/26, .0 identifica la red, .63 es broadcast y los hosts válidos van de .1 a .62."
       },
       "demo": {
@@ -104,11 +149,58 @@
         "check": {
           "prompt": "¿Cuál es la dirección de broadcast de 10.20.0.0/26?",
           "options": [
-            { "id": "a", "text": "10.20.0.62", "ok": false, "fb": "Esa es la última IP utilizable del bloque." },
-            { "id": "b", "text": "10.20.0.63", "ok": true, "fb": "Correcto: el bloque ocupa .0 a .63." },
-            { "id": "c", "text": "10.20.0.64", "ok": false, "fb": "Esa inicia la siguiente subred /26." }
+            {
+              "id": "a",
+              "text": "10.20.0.62",
+              "ok": false,
+              "fb": "Esa es la última IP utilizable del bloque."
+            },
+            {
+              "id": "b",
+              "text": "10.20.0.63",
+              "ok": true,
+              "fb": "Correcto: el bloque ocupa .0 a .63."
+            },
+            {
+              "id": "c",
+              "text": "10.20.0.64",
+              "ok": false,
+              "fb": "Esa inicia la siguiente subred /26."
+            }
           ]
         }
+      },
+      "studyNotes": [
+        {
+          "title": "Qué significan todos los bits de host en 0 o en 1",
+          "paragraphs": [
+            "Dentro de cualquier bloque IPv4, dos direcciones cumplen funciones especiales y NO pueden asignarse a un PC ni a una interfaz de router. La primera dirección del bloque —con todos sus bits de host en `0`— es la dirección de red: nombra al conjunto completo. La última dirección del bloque —con todos sus bits de host en `1`— es la dirección de broadcast dirigido: apunta a todos los equipos de esa subred a la vez.",
+            "Por esa razón, en cualquier subred de uso general (hasta `/30`), el número de direcciones utilizables para equipos es `2^h − 2`. Un `/30` tiene 4 direcciones totales (`2^2 = 4`): 1 de red, 1 de broadcast y solo 2 utilizables, perfecto para enlaces punto a punto entre dos routers."
+          ],
+          "question": "¿Por qué un enlace entre dos routers suele configurarse con /30 en lugar de /24?",
+          "answer": "Porque un /30 provee exactamente las 2 IPs útiles necesarias para ambos routers y evita desperdiciar 252 direcciones."
+        },
+        {
+          "title": "Ejemplo resuelto y caso de borde: 172.20.4.70/26 vs. .128/26",
+          "paragraphs": [
+            "En `/26`, el tamaño de bloque es 64, por lo que los cortes ocurren en `0, 64, 128, 192`. Para `172.20.4.70/26`, `.70` cae entre `64` y `127`: red `172.20.4.64`, broadcast `172.20.4.127`, hosts `.65–.126`. Comprobación en bits: `.70 = 01|000110`; poniendo host en cero da `01|000000 = 64`; poniendo host en uno da `01|111111 = 127`.",
+            "Ahora evalúa el borde `172.20.4.128/26`. Como `128 = 10|000000` es un múltiplo exacto de 64, NO es el broadcast de `.64/26` ni un host libre: inaugura el bloque siguiente `[128..191]`. Confundir un borde con un host es el error número uno en ejercicios de subredes."
+          ],
+          "question": "Clasifica 172.20.4.127/26 y 172.20.4.129/26.",
+          "answer": ".127/26 es el broadcast del bloque .64/26 (no asignable a un PC). .129/26 es la primera IP útil del bloque .128/26."
+        }
+      ],
+      "relatedGuides": [
+        {
+          "num": 21,
+          "id": "redes-guia-21",
+          "title": "Calcular red, broadcast y hosts"
+        }
+      ],
+      "interleavedReview": {
+        "topic": "Repaso cruzado · Difusión ARP",
+        "question": "En una subred 172.20.4.0/26, ¿qué dirección se reserva para enviar una difusión de capa 3 a todos los hosts de ese bloque?",
+        "answer": "172.20.4.63 (todos los bits de host en 1), la última dirección del bloque [0..63]."
       }
     },
     {
@@ -120,7 +212,11 @@
       "situation": "Dep-A1 (172.20.4.10/26) y Dep-A2 (172.20.4.70/26) están en el mismo switch, pero no se responden ping aunque ambos son /26.",
       "visual": {
         "title": "Salto de subred en .64",
-        "nodes": ["172.20.4.10/26 (red .0)", "Frontera .63 | .64", "172.20.4.70/26 (red .64)"],
+        "nodes": [
+          "172.20.4.10/26 (red .0)",
+          "Frontera .63 | .64",
+          "172.20.4.70/26 (red .64)"
+        ],
         "alt": "172.20.4.10 cae en 172.20.4.0/26 (.0–.63), mientras que 172.20.4.70 cae en 172.20.4.64/26 (.64–.127)."
       },
       "demo": {
@@ -150,11 +246,63 @@
         "check": {
           "prompt": "¿Pertenecen 10.20.0.10/26 y 10.20.0.50/26 a subredes distintas?",
           "options": [
-            { "id": "a", "text": "No: ambas pertenecen al bloque 10.20.0.0/26.", "ok": true, "fb": "Exacto: el bloque /26 cubre de .0 a .63." },
-            { "id": "b", "text": "Sí: cualquier salto mayor a 16 separa dos subredes.", "ok": false, "fb": "La frontera /26 avanza de 64 en 64." },
-            { "id": "c", "text": "Sí: porque los últimos dígitos difieren en paridad.", "ok": false, "fb": "Eso solo distingue hosts dentro de la misma subred." }
+            {
+              "id": "a",
+              "text": "No: ambas pertenecen al bloque 10.20.0.0/26.",
+              "ok": true,
+              "fb": "Exacto: el bloque /26 cubre de .0 a .63."
+            },
+            {
+              "id": "b",
+              "text": "Sí: cualquier salto mayor a 16 separa dos subredes.",
+              "ok": false,
+              "fb": "La frontera /26 avanza de 64 en 64."
+            },
+            {
+              "id": "c",
+              "text": "Sí: porque los últimos dígitos difieren en paridad.",
+              "ok": false,
+              "fb": "Eso solo distingue hosts dentro de la misma subred."
+            }
           ]
         }
+      },
+      "studyNotes": [
+        {
+          "title": "Elegir el prefijo justo y distinguir direcciones especiales",
+          "paragraphs": [
+            "Para diseñar el rango de un laboratorio o departamento, busca la menor potencia de dos que cubra `hosts_requeridos + 2` (sumando red y broadcast, y considerando crecimiento si se pide). Para 28 equipos necesitas al menos 30 direcciones: `32 = 2^5` alcanza justo (30 útiles, `/27`). Para 31 equipos, 30 no basta: saltas a `64 = 2^6` (62 útiles, `/26`).",
+            "Recuerda separar el alcance de las antiguas clases A/B/C (obsoletas con CIDR). Hoy usamos RFC 1918 para redes privadas (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`), `127.0.0.0/8` para loopback, `169.254.0.0/16` para link-local/APIPA cuando falla DHCP, y los bloques RFC 5737 (`192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`) para documentación y clases."
+          ],
+          "question": "Un PC recién encendido aparece con 169.254.12.8/16. ¿Significa que es una dirección privada válida de la oficina?",
+          "answer": "No. Es una dirección APIPA de autoconfiguración local que indica que el equipo no recibió respuesta del servidor DHCP."
+        },
+        {
+          "title": "Caso resuelto: dos IPs cercanas en bloques distintos y máscaras asimétricas",
+          "paragraphs": [
+            "Imagina dos PCs de dos departamentos conectados por error: `192.168.10.62/26` y `192.168.10.65/26`. Aunque solo difieren en 3 unidades, `.62` vive en `[0..63]` y `.65` vive en `[64..127]`. Ambos coinciden en que el otro es remoto y no se comunican sin router.",
+            "Más sutil es el caso asimétrico de la Guía 22: Host A es `192.168.10.10/24` (cree local `.0–.255`) y Host B es `192.168.10.150/25` (cree local `.128–.255`). A envía ARP directo por `.150` creyéndolo vecino local, pero B ve a `.10` fuera de su bloque y envía la respuesta a su gateway. Cada extremo aplica SU propia máscara; nunca negocian prefijos entre sí."
+          ],
+          "question": "¿Qué ocurre si un equipo en `192.168.10.10/24` intenta hablar con `192.168.10.200/25`? Razona desde cada extremo.",
+          "answer": "El primero (/24) considera local todo .0–.255 y lanza ARP directo. El segundo (/25) solo considera local .128–.255, ve .10 como remoto y responde vía gateway."
+        }
+      ],
+      "relatedGuides": [
+        {
+          "num": 22,
+          "id": "redes-guia-22",
+          "title": "¿Están dos equipos en la misma subred?"
+        },
+        {
+          "num": 24,
+          "id": "redes-guia-24",
+          "title": "Direcciones públicas, privadas y especiales"
+        }
+      ],
+      "interleavedReview": {
+        "topic": "Repaso cruzado · Puerta de enlace",
+        "question": "En el bloque 192.168.10.64/26, ¿puede un PC usar 192.168.10.1 como puerta de enlace?",
+        "answer": "No. El gateway debe pertenecer a la misma subred del host (.65 a .126). La dirección .1 pertenece al bloque anterior (.0/26)."
       }
     },
     {
@@ -166,7 +314,11 @@
       "situation": "Necesitas asignar al menos 50 hosts para el bloque A y 25 hosts para el bloque B dentro de 172.20.4.0/24 sin solapar rangos.",
       "visual": {
         "title": "Ejemplo de partición VLSM válida",
-        "nodes": ["A: 172.20.4.0/26 (62 útiles)", "B: 172.20.4.128/27 (30 útiles)", "Libre: .64–.127, .160–.255"],
+        "nodes": [
+          "A: 172.20.4.0/26 (62 útiles)",
+          "B: 172.20.4.128/27 (30 útiles)",
+          "Libre: .64–.127, .160–.255"
+        ],
         "alt": "Asignar primero la subred más grande (/26) y luego la más pequeña (/27) evita fragmentación y solapamientos."
       },
       "demo": {
@@ -196,11 +348,58 @@
         "check": {
           "prompt": "¿Cuál par divide 10.20.0.0/24 sin solaparse y cubriendo A≥50 y B≥25?",
           "options": [
-            { "id": "a", "text": "A: 10.20.0.0/26 · B: 10.20.0.32/27", "ok": false, "fb": ".32/27 queda contenido dentro de .0/26 (solapado)." },
-            { "id": "b", "text": "A: 10.20.0.0/27 · B: 10.20.0.32/27", "ok": false, "fb": "Un /27 solo da 30 útiles y no alcanza para A (≥50)." },
-            { "id": "c", "text": "A: 10.20.0.0/26 · B: 10.20.0.64/27", "ok": true, "fb": "Exacto: .0–.63 (62 útiles) y .64–.95 (30 útiles)." }
+            {
+              "id": "a",
+              "text": "A: 10.20.0.0/26 · B: 10.20.0.32/27",
+              "ok": false,
+              "fb": ".32/27 queda contenido dentro de .0/26 (solapado)."
+            },
+            {
+              "id": "b",
+              "text": "A: 10.20.0.0/27 · B: 10.20.0.32/27",
+              "ok": false,
+              "fb": "Un /27 solo da 30 útiles y no alcanza para A (≥50)."
+            },
+            {
+              "id": "c",
+              "text": "A: 10.20.0.0/26 · B: 10.20.0.64/27",
+              "ok": true,
+              "fb": "Exacto: .0–.63 (62 útiles) y .64–.95 (30 útiles)."
+            }
           ]
         }
+      },
+      "studyNotes": [
+        {
+          "title": "VLSM paso a paso: ordenar de mayor a menor y alinear",
+          "paragraphs": [
+            "El direccionamiento VLSM (Variable Length Subnet Mask) evita desperdiciar direcciones permitiendo subredes de distinto tamaño dentro de un mismo bloque padre. La regla de oro es ordenar las necesidades de MAYOR a MENOR capacidad antes de asignar direcciones, porque cada subred `/n` debe comenzar obligatoriamente en un múltiplo exacto de su tamaño de bloque.",
+            "Si primero asignas un `/28` en `.0–.15` y luego intentas poner un `/26` en `.16`, chocas con la regla de alineación: los `/26` solo existen en `.0, .64, .128 y .192`. Ordenando de mayor a menor obtienes bloques contiguos y reservas el espacio sobrante de forma limpia."
+          ],
+          "question": "¿Por qué 192.168.50.32/26 es una subred inválida?",
+          "answer": "Porque 32 no es múltiplo de 64 (el tamaño de un /26). Sus 26 bits de red se truncan a 0, colapsando en el bloque .0/26 (.0–.63)."
+        },
+        {
+          "title": "Ejemplo resuelto: dos planes VLSM válidos (A y B)",
+          "paragraphs": [
+            "Para repartir `192.168.50.0/24` entre Soporte (60 hosts → `/26`, bloque 64), Ventas (25 hosts → `/27`, bloque 32) y Gestión (12 hosts → `/28`, bloque 16): el Plan A asigna Soporte `.0/26` (`.0–.63`), Ventas `.64/27` (`.64–.95`) y Gestión `.96/28` (`.96–.111`), dejando `.112–.255` libre para crecer.",
+            "¿Es el único plan válido? No. El Plan B ubica Soporte en `.128/26` (`.128–.191`), Ventas en `.64/27` (`.64–.95`) y Gestión en `.0/28` (`.0–.15`). Cualquier distribución que respete capacidad, alineación a múltiplos exactos y ausencia de solapamientos cumple el requisito."
+          ],
+          "question": "Con el Plan A anterior, ¿cabe después una nueva sala de 30 hosts útiles en la reserva `.112–.255`? Indica el bloque.",
+          "answer": "Sí. 30 hosts requieren un /27 (bloque 32). El siguiente múltiplo de 32 tras .111 es .128, así que cabe en 192.168.50.128/27 (.128–.159), dejando libre .112–.127 y .160–.255."
+        }
+      ],
+      "relatedGuides": [
+        {
+          "num": 23,
+          "id": "redes-guia-23",
+          "title": "VLSM como problema de capacidad"
+        }
+      ],
+      "interleavedReview": {
+        "topic": "Repaso cruzado · Red y broadcast",
+        "question": "En un reparto VLSM sobre 192.168.50.0/24, ¿por qué los rangos de dos grupos nunca pueden compartir ni siquiera la IP de broadcast?",
+        "answer": "Porque si dos subredes se solapan en cualquier dirección, los routers e interfaces no pueden determinar unívocamente a qué grupo pertenece un paquete ni delimitar su broadcast."
       }
     }
   ]

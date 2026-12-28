@@ -13,7 +13,11 @@
       "situation": "PC-EdA (172.16.1.10/24) intenta hacer ping a PC-EdB (172.16.2.10/24). Sin puerta de enlace, el paquete nunca sale hacia R-EdA.",
       "visual": {
         "title": "Decisión en el host origen",
-        "nodes": ["PC-EdA (172.16.1.10)", "¿Misma subred?", "Gateway (172.16.1.1)"],
+        "nodes": [
+          "PC-EdA (172.16.1.10)",
+          "¿Misma subred?",
+          "Gateway (172.16.1.1)"
+        ],
         "alt": "Al detectar que 172.16.2.10 no pertenece a 172.16.1.0/24, PC-EdA entrega la trama al gateway 172.16.1.1."
       },
       "demo": {
@@ -43,11 +47,58 @@
         "check": {
           "prompt": "¿Qué hace PC-Norte (192.168.1.10/24) al enviar un paquete a 192.168.2.10?",
           "options": [
-            { "id": "a", "text": "Difunde ARP directamente por 192.168.2.10 dentro de su LAN.", "ok": false, "fb": "El broadcast ARP no cruza routers ni alcanza otra subred." },
-            { "id": "b", "text": "Entrega la trama a su gateway local 192.168.1.1.", "ok": true, "fb": "Exacto: el router se encarga del salto remoto." },
-            { "id": "c", "text": "Recorta su prefijo de /24 a /16 para alcanzarlo directo.", "ok": false, "fb": "Los hosts no alteran su máscara por destino." }
+            {
+              "id": "a",
+              "text": "Difunde ARP directamente por 192.168.2.10 dentro de su LAN.",
+              "ok": false,
+              "fb": "El broadcast ARP no cruza routers ni alcanza otra subred."
+            },
+            {
+              "id": "b",
+              "text": "Entrega la trama a su gateway local 192.168.1.1.",
+              "ok": true,
+              "fb": "Exacto: el router se encarga del salto remoto."
+            },
+            {
+              "id": "c",
+              "text": "Recorta su prefijo de /24 a /16 para alcanzarlo directo.",
+              "ok": false,
+              "fb": "Los hosts no alteran su máscara por destino."
+            }
           ]
         }
+      },
+      "studyNotes": [
+        {
+          "title": "La decisión local o remota ocurre SIEMPRE en el host emisor",
+          "paragraphs": [
+            "Antes de construir una trama Ethernet, el PC compara la IP destino con su propia IP usando su propia máscara. Si coinciden los bits de red, el destino es LOCAL: el PC busca la MAC de ese destino mediante ARP y envía la trama directamente por el switch. Si no coinciden, el destino es REMOTO: el PC busca la MAC de su puerta de enlace (default gateway) y le entrega el paquete para que el router lo encamine.",
+            "Fíjate en un detalle vital: cuando el destino es remoto, la IP destino dentro del paquete sigue siendo la del servidor lejano (por ejemplo, 172.16.2.20), mientras la MAC destino de la trama Ethernet es la de la interfaz LAN del router (172.16.1.1)."
+          ],
+          "question": "Un PC no tiene configurado default gateway (está vacío). ¿Qué puede seguir alcanzando?",
+          "answer": "Todos los equipos de su propia subred local, porque para ellos nunca consulta el gateway."
+        },
+        {
+          "title": "Caso resuelto en dos sedes: gateway mal escrito",
+          "paragraphs": [
+            "En la Sede A (`172.16.1.0/24`), el router real tiene la IP `172.16.1.1`. Si a PC-EdA (`172.16.1.10/24`) le configuran por error `GW = 172.16.1.99`, el ping a PC-EdA2 (`172.16.1.20`) sigue respondiendo en 1 ms porque no usa gateway. En cambio, el ping a la Sede B (`172.16.2.20`) y a Internet fallan por completo.",
+            "La prueba más rápida para separar este error de una ruta rota en el router es hacer `ping` directamente a la IP del gateway configurado: si no responde ni en la LAN, el fallo está en el propio host o en la interfaz LAN del router."
+          ],
+          "question": "PC-EdA (172.16.1.10/24) tiene `GW = 172.16.9.1`. ¿Es válido ese gateway?",
+          "answer": "No. El gateway debe pertenecer a la misma subred del host (172.16.1.1–.254); un host no puede resolver por ARP una dirección de otra subred."
+        }
+      ],
+      "relatedGuides": [
+        {
+          "num": 25,
+          "id": "redes-guia-25",
+          "title": "La puerta de enlace desde el host"
+        }
+      ],
+      "interleavedReview": {
+        "topic": "Repaso cruzado · Subredes",
+        "question": "Host A (172.16.1.10/24, GW 172.16.1.1) quiere enviar datos a 172.16.1.250 y a 172.16.2.10. ¿En cuál consulta la puerta de enlace?",
+        "answer": "Solo en 172.16.2.10 (fuera de su subred /24). Para 172.16.1.250 hace ARP directo en la misma LAN."
       }
     },
     {
@@ -59,7 +110,11 @@
       "situation": "Un edificio tiene bien configurados sus PCs, pero nadie alcanza el destino remoto cuando una interfaz de tránsito queda administrativamente abajo.",
       "visual": {
         "title": "Interfaces de R-EdA y R-EdB",
-        "nodes": ["R-EdA Gi0/0 .1.1", "Enlace 10.10.10.0/30", "R-EdB Gi0/0 .2.1"],
+        "nodes": [
+          "R-EdA Gi0/0 .1.1",
+          "Enlace 10.10.10.0/30",
+          "R-EdB Gi0/0 .2.1"
+        ],
         "alt": "Cada router conecta una red de usuarios por Gi0/0 y el enlace de tránsito 10.10.10.0/30 por Gi0/1."
       },
       "demo": {
@@ -89,28 +144,80 @@
         "check": {
           "prompt": "¿Qué dato de show ip interface brief revela que un enlace de router está deshabilitado?",
           "options": [
-            { "id": "a", "text": "Que la interfaz use un prefijo /30 en el enlace punto a punto.", "ok": false, "fb": "Un /30 es estándar para enlaces punto a punto entre routers." },
-            { "id": "b", "text": "Que la dirección IP pertenezca al rango privado 10.0.0.0/8.", "ok": false, "fb": "10.0.0.0/8 es un bloque privado válido (RFC 1918)." },
-            { "id": "c", "text": "Estado down/down en la fila de la interfaz.", "ok": true, "fb": "Correcto: impide enviar o recibir tráfico por esa boca." }
+            {
+              "id": "a",
+              "text": "Que la interfaz use un prefijo /30 en el enlace punto a punto.",
+              "ok": false,
+              "fb": "Un /30 es estándar para enlaces punto a punto entre routers."
+            },
+            {
+              "id": "b",
+              "text": "Que la dirección IP pertenezca al rango privado 10.0.0.0/8.",
+              "ok": false,
+              "fb": "10.0.0.0/8 es un bloque privado válido (RFC 1918)."
+            },
+            {
+              "id": "c",
+              "text": "Estado down/down en la fila de la interfaz.",
+              "ok": true,
+              "fb": "Correcto: impide enviar o recibir tráfico por esa boca."
+            }
           ]
         }
+      },
+      "studyNotes": [
+        {
+          "title": "Interpretar los dos estados de una interfaz de router",
+          "paragraphs": [
+            "A diferencia de los puertos de acceso de un switch (que suelen venir habilitados por defecto), las interfaces de un router nacen apagadas administrativamente (`administratively down`) hasta que el administrador las enciende (`no shutdown`) y les asigna una IPv4 válida. El comando `show ip interface brief` resume dos columnas clave: `Status` (capa 1 / estado administrativo) y `Protocol` (capa 2).",
+            "Si lees `administratively down / down`, nadie la encendió aún. Si lees `down / down`, está encendida pero sin enlace físico o cable. Si lees `up / up`, la capa física y de enlace funcionan; en ese instante el router instala automáticamente la ruta conectada (`C`) en su tabla."
+          ],
+          "question": "Una interfaz del router tiene IP `172.16.1.1/24` correcta, pero no aparece en `show ip route` como ruta `C`. ¿Qué revisarías primero?",
+          "answer": "Que la interfaz esté en estado `up / up` en `show ip interface brief`. Una interfaz caída nunca inyecta su ruta conectada."
+        },
+        {
+          "title": "Ejemplo resuelto: enlace de tránsito entre dos sedes",
+          "paragraphs": [
+            "Observa la conexión entre R-EdA y R-EdB: `R-EdA Gi0/0 (172.16.1.1/24)` mira a la LAN A, y `R-EdA Gi0/1 (10.10.10.1/30)` se conecta al `Gi0/1 (10.10.10.2/30)` de R-EdB. Aunque sean routers distintos, ambos extremos del cable de tránsito deben pertenecer a la misma subred (`/30`) y no repetir la misma IP.",
+            "Un error frecuente al unir dos sedes es asignar `10.10.10.1/30` en un lado y `10.10.20.2/30` en el otro, o confundir la máscara `/30` con `/24`. Verificar siempre ambos lados con `show ip interface brief` ahorra minutos de diagnóstico."
+          ],
+          "question": "Si R-EdA Gi0/1 tiene `10.10.10.1/30` y R-EdB Gi0/1 tiene `10.10.10.5/30`, ¿pueden comunicarse directamente?",
+          "answer": "No. En /30 los bloques son de 4 direcciones: .1 está en [0..3] y .5 está en [4..7]. Pertenecen a subredes distintas."
+        }
+      ],
+      "relatedGuides": [
+        {
+          "num": 26,
+          "id": "redes-guia-26",
+          "title": "Cómo leer una tabla de rutas"
+        }
+      ],
+      "interleavedReview": {
+        "topic": "Repaso cruzado · Enlace físico y subred",
+        "question": "En un enlace de tránsito 10.10.10.0/30 entre R-EdA y R-EdB, ¿qué dos direcciones IP son las únicas utilizables?",
+        "answer": "10.10.10.1 y 10.10.10.2 (.0 es dirección de red y .3 es broadcast)."
       }
     },
     {
       "id": "redes-m04-l3",
       "studyNotes": [
         {
-          "title": "Rutas conectadas, estáticas y dinámicas",
+          "title": "Rutas conectadas, estáticas y dinámicas (RIP vs. OSPF)",
           "paragraphs": [
-            "Una ruta conectada describe la subred de una interfaz operativa. Una ruta estática se configura deliberadamente con un destino y un siguiente salto o salida. Un protocolo dinámico permite aprender rutas de otros routers. RIP usa número de saltos y OSPF calcula caminos a partir del estado de enlaces y su costo.",
-            "En la tabla ya instalada, se elige el prefijo más específico que coincide con el destino. Para 10.20.3.9, una ruta 10.20.3.0/24 gana frente a 10.20.0.0/16. La ruta por defecto /0 se usa si no hay una coincidencia más específica. Un resultado de ida también exige verificar el retorno."
+            "Un router solo reenvía hacia destinos que figuran en su tabla de rutas. Las rutas conectadas (`C`) nacen al activar cada interfaz propia. Las rutas estáticas (`S`) las define el administrador indicando red destino, prefijo y siguiente salto (o interfaz); funcionan bien en redes pequeñas con pocos cambios. La ruta por defecto (`S* 0.0.0.0/0`) atrapa cualquier destino que no tenga una coincidencia más específica, como el tráfico hacia Internet.",
+            "Cuando una red crece o tiene caminos redundantes, configurar rutas estáticas a mano resulta frágil. El enrutamiento dinámico permite que los routers intercambien información automáticamente: RIP (vector distancia) elige por número de saltos (routers), mientras OSPF (estado de enlace) construye un mapa común y elige por costo acumulado ligado al ancho de banda. Si un enlace cae, ambos recalculan hasta estabilizar una nueva ruta consistente (convergencia)."
           ],
-          "question": "¿Qué ruta se usa para 10.20.4.9 si existen /24 para 10.20.3.0 y /16 para 10.20.0.0?",
-          "answer": "El /16. La ruta /24 no coincide con ese destino.",
-          "figure": {
-            "file": "seleccion-ruta.svg",
-            "alt": "Un router elige el prefijo más largo que coincide con la IP de destino."
-          }
+          "question": "Si existen 2 saltos lentos frente a 3 saltos de fibra óptica rápida, ¿qué camino preferirá RIP y cuál OSPF?",
+          "answer": "RIP preferirá los 2 saltos lentos (menor cantidad de routers); OSPF preferirá los 3 saltos de fibra (menor costo total)."
+        },
+        {
+          "title": "Coincidencia de prefijo más largo (LPM) paso a paso",
+          "paragraphs": [
+            "Distingue dos momentos: primero el router decide qué rutas instalar en su tabla; después, cuando llega un paquete, busca la coincidencia de prefijo más largo (LPM): entre todas las filas que coinciden con la IP destino, gana la que fija más bits (prefijo más alto).",
+            "Ejemplo resuelto con cuatro rutas en tabla: `0.0.0.0/0 → ISP`, `10.20.0.0/16 → Core-A`, `10.20.3.0/24 → Sede-B` y `10.20.3.128/25 → Lab-C`. Un paquete hacia `10.20.3.9` coincide con `/0`, `/16` y `/24`, pero no con `/25` (`.9 < .128`): gana `10.20.3.0/24 → Sede-B`. Uno hacia `10.20.3.200` coincide con las cuatro: gana `10.20.3.128/25 → Lab-C`."
+          ],
+          "question": "Con esa misma tabla, ¿por qué siguiente salto saldrá un paquete hacia `198.51.100.7`?",
+          "answer": "Por `ISP` (`0.0.0.0/0`), porque ninguna de las rutas `10.20.*` coincide."
         }
       ],
       "code": "M04 · C3",
@@ -120,7 +227,11 @@
       "situation": "R-EdA conoce 172.16.1.0/24 y 10.10.10.0/30 porque están conectadas, y tiene ruta estática hacia 172.16.2.0/24; pero R-EdB aún no sabe volver.",
       "visual": {
         "title": "Tabla de rutas entre edificios",
-        "nodes": ["R-EdA: S .2.0/24 vía .10.2", "Tránsito 10.10.10.0/30", "R-EdB: S .1.0/24 vía .10.1"],
+        "nodes": [
+          "R-EdA: S .2.0/24 vía .10.2",
+          "Tránsito 10.10.10.0/30",
+          "R-EdB: S .1.0/24 vía .10.1"
+        ],
         "alt": "R-EdA apunta hacia 10.10.10.2 para alcanzar 172.16.2.0/24 y R-EdB apunta hacia 10.10.10.1 para alcanzar 172.16.1.0/24."
       },
       "demo": {
@@ -150,11 +261,48 @@
         "check": {
           "prompt": "En R-Sur (10.0.0.2/30), ¿cuál es el siguiente salto correcto para alcanzar 192.168.1.0/24?",
           "options": [
-            { "id": "a", "text": "10.0.0.1 (la interfaz de tránsito de R-Norte).", "ok": true, "fb": "Exacto: es la IP vecina directamente alcanzable." },
-            { "id": "b", "text": "192.168.1.10 (la dirección del PC final remoto).", "ok": false, "fb": "El next-hop debe ser la IP del router vecino en tránsito." },
-            { "id": "c", "text": "10.0.0.2 (su propia interfaz en el tránsito).", "ok": false, "fb": "Apuntarse a sí mismo provoca un bucle o error de encaminamiento." }
+            {
+              "id": "a",
+              "text": "10.0.0.1 (la interfaz de tránsito de R-Norte).",
+              "ok": true,
+              "fb": "Exacto: es la IP vecina directamente alcanzable."
+            },
+            {
+              "id": "b",
+              "text": "192.168.1.10 (la dirección del PC final remoto).",
+              "ok": false,
+              "fb": "El next-hop debe ser la IP del router vecino en tránsito."
+            },
+            {
+              "id": "c",
+              "text": "10.0.0.2 (su propia interfaz en el tránsito).",
+              "ok": false,
+              "fb": "Apuntarse a sí mismo provoca un bucle o error de encaminamiento."
+            }
           ]
         }
+      },
+      "relatedGuides": [
+        {
+          "num": 26,
+          "id": "redes-guia-26",
+          "title": "Cómo leer una tabla de rutas"
+        },
+        {
+          "num": 27,
+          "id": "redes-guia-27",
+          "title": "Coincidencia de prefijo más largo (LPM)"
+        },
+        {
+          "num": 29,
+          "id": "redes-guia-29",
+          "title": "Enrutamiento dinámico: RIP, OSPF y convergencia"
+        }
+      ],
+      "interleavedReview": {
+        "topic": "Repaso cruzado · Máscaras y rutas",
+        "question": "En la tabla de rutas de R1 ves `C 10.1.0.0/24` y `S 10.2.0.0/24 vía 10.255.0.2`. ¿Qué diferencia hay entre ambas letras?",
+        "answer": "`C` (conectada) se genera automáticamente por una interfaz activa del propio router. `S` (estática) la escribió manualmente el administrador para alcanzar una red remota."
       }
     },
     {
@@ -166,7 +314,11 @@
       "situation": "Un colega afirma que 'la ida está rota porque ping no responde', pero los eventos muestran que la solicitud llegó al destino y solo cayó al regresar.",
       "visual": {
         "title": "Asimetría de ida y vuelta",
-        "nodes": ["Ida OK → PC-EdB", "Retorno → R-EdB", "✗ Sin ruta a .1.0/24"],
+        "nodes": [
+          "Ida OK → PC-EdB",
+          "Retorno → R-EdB",
+          "✗ Sin ruta a .1.0/24"
+        ],
         "alt": "La ida atraviesa R-EdA y R-EdB hasta PC-EdB, pero el Echo Reply muere en R-EdB por falta de ruta de retorno."
       },
       "demo": {
@@ -196,11 +348,63 @@
         "check": {
           "prompt": "Si un ping llega a PC-Sur pero el registro dice 'Retorno: Sin ruta en R-Sur', ¿dónde debes actuar?",
           "options": [
-            { "id": "a", "text": "Deshabilitando la interfaz Gi0/0 de R-Norte para reiniciar el enlace.", "ok": false, "fb": "Eso interrumpiría la ida que ya funciona." },
-            { "id": "b", "text": "En la tabla de rutas de R-Sur hacia 192.168.1.0/24.", "ok": true, "fb": "Exacto: solo falta la ruta de vuelta en R-Sur." },
-            { "id": "c", "text": "Eliminando la ruta estática de R-Norte hacia 192.168.2.0/24.", "ok": false, "fb": "R-Norte ya está encaminando la ida correctamente." }
+            {
+              "id": "a",
+              "text": "Deshabilitando la interfaz Gi0/0 de R-Norte para reiniciar el enlace.",
+              "ok": false,
+              "fb": "Eso interrumpiría la ida que ya funciona."
+            },
+            {
+              "id": "b",
+              "text": "En la tabla de rutas de R-Sur hacia 192.168.1.0/24.",
+              "ok": true,
+              "fb": "Exacto: solo falta la ruta de vuelta en R-Sur."
+            },
+            {
+              "id": "c",
+              "text": "Eliminando la ruta estática de R-Norte hacia 192.168.2.0/24.",
+              "ok": false,
+              "fb": "R-Norte ya está encaminando la ida correctamente."
+            }
           ]
         }
+      },
+      "studyNotes": [
+        {
+          "title": "Por qué configurar únicamente la ida no basta",
+          "paragraphs": [
+            "Todo router decide el reenvío mirando únicamente la IP destino del paquete que entra en ese instante; no «recuerda» por qué router llegó una petición anterior para devolverla automáticamente. Por eso el enrutamiento IP es simétricamente exigente: se necesita ruta de ida (A → B) en R-EdA y ruta de retorno (B → A) en R-EdB.",
+            "Caso resuelto en dos sedes: PC-EdA (`10.1.0.10/24`) hace ping a PC-EdB (`10.2.0.20/24`). R1 tiene `S 10.2.0.0/24 vía 10.255.0.2`. El Echo Request llega perfectamente a PC-EdB. PC-EdB responde con destino `10.1.0.10` hacia su gateway R2. Como en R2 solo figuran sus dos rutas conectadas (`10.2.0.0/24` y `10.255.0.0/30`), R2 no sabe cómo volver a `10.1.0.0/24` y descarta el Echo Reply."
+          ],
+          "question": "¿Qué línea de ruta estática en R2 restaura el retorno hacia PC-EdA?",
+          "answer": "`ip route 10.1.0.0 255.255.255.0 10.255.0.1` (apuntando a la IP de R1 en el enlace de tránsito)."
+        },
+        {
+          "title": "Rastreo completo por salto y qué concluye el router con TTL = 0",
+          "paragraphs": [
+            "En el recorrido `PC-A → R1 → R2 → PC-B` (con ambos sentidos activos): en el tramo 1 las IP son `10.1.0.10 → 10.2.0.20`, MAC `A → R1-LAN`, TTL `64`. Al cruzar R1 (tramo 2), las IP NO cambian, las MAC pasan a `R1-WAN → R2-WAN` y el TTL baja a `63`. Al cruzar R2 (tramo 3), las MAC pasan a `R2-LAN → B` y el TTL baja a `62`.",
+            "Si por un error de rutas estáticas R1 devuelve el paquete a R2 y R2 a R1 (bucle), cada salto resta 1 al TTL. Cuando el TTL llega a `0`, el router descarta el paquete y envía `ICMP Time Exceeded` al origen, evitando que el bucle consuma la red indefinidamente."
+          ],
+          "question": "Sin haber NAT en R1, ¿cambia la dirección IP origen al pasar de la LAN al enlace WAN?",
+          "answer": "No. Sin NAT solo cambian las direcciones MAC de capa 2 y el valor de TTL; las IP se mantienen de extremo a extremo."
+        }
+      ],
+      "relatedGuides": [
+        {
+          "num": 28,
+          "id": "redes-guia-28",
+          "title": "Rutas estáticas y ruta de retorno"
+        },
+        {
+          "num": 30,
+          "id": "redes-guia-30",
+          "title": "Rastreo de un paquete entre redes"
+        }
+      ],
+      "interleavedReview": {
+        "topic": "Repaso cruzado · ICMP y retorno",
+        "question": "En un ping entre dos sedes, el contador de paquetes recibidos en PC-EdB aumenta, pero PC-EdA ve `Request timed out`. ¿Qué lado falla?",
+        "answer": "El camino de retorno (de PC-EdB hacia PC-EdA). El Echo Request sí llegó; falta ruta de regreso en R-EdB o un filtro en el retorno."
       }
     }
   ]

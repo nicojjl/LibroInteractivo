@@ -8,13 +8,31 @@
       "id": "redes-m01-l1",
       "studyNotes": [
         {
-          "title": "Qué une cada dispositivo",
+          "title": "Qué une cada dispositivo y alcance de red",
           "paragraphs": [
-            "Una PAN rodea a una persona, una LAN une equipos en un sitio y una WAN comunica redes separadas. Dentro de una LAN, el switch reenvía tramas por MAC. El router toma decisiones por IP al pasar de una red a otra. Un punto de acceso une estaciones Wi-Fi al segmento local.",
-            "Distingue el medio local del acceso del proveedor. Una oficina puede usar Ethernet y Wi-Fi dentro del edificio y fibra, cable, DSL, celular o satélite para llegar a Internet. Un panel de parcheo organiza conexiones físicas y un equipo PoE puede enviar alimentación por Ethernet a un dispositivo compatible."
+            "Una PAN rodea a una persona (por ejemplo, Bluetooth), una LAN une equipos dentro de un edificio o sala de clases, y una WAN comunica redes geográficamente separadas. Dentro de una LAN, el switch concentra cables y reenvía tramas según direcciones MAC (capa 2). El router, en cambio, conecta redes distintas y toma decisiones usando direcciones IP (capa 3). Un punto de acceso (AP) extiende la LAN hacia equipos inalámbricos sin convertirse en router.",
+            "Separar el rol de cada equipo evita errores de diagnóstico desde el primer día. Cuando un equipo no navega, el problema no siempre está en la oficina: distingue el medio local (Ethernet o Wi-Fi hasta el switch o AP) del enlace de acceso del proveedor (fibra, cable, DSL, celular o satélite). Un panel de parcheo ordena los cables físicos sin procesar tramas, y un switch PoE suministra energía por el mismo cable Ethernet a cámaras, teléfonos IP o puntos de acceso."
           ],
-          "question": "Tu PC se conecta por Wi-Fi y la oficina por fibra. ¿Dónde está cada medio?",
-          "answer": "Wi-Fi es el enlace local hacia el punto de acceso. La fibra pertenece al acceso del edificio hacia su proveedor."
+          "question": "Tu PC se conecta por Wi-Fi y la oficina sale a Internet por fibra. ¿Dónde trabaja cada medio?",
+          "answer": "Wi-Fi es el enlace local entre el PC y el punto de acceso dentro de la LAN. La fibra pertenece al enlace WAN que conecta el router del edificio con el proveedor."
+        },
+        {
+          "title": "Dos modelos para ordenar lo que ocurre: OSI y TCP/IP",
+          "paragraphs": [
+            "Para razonar sin mezclar causas, las redes se organizan en capas. El modelo TCP/IP resume el trabajo real de Internet en cuatro capas: Aplicación (HTTP, DNS, DHCP), Transporte (TCP o UDP), Internet (IP) y Acceso a red (Ethernet o Wi-Fi). El modelo OSI detalla el mismo recorrido en siete capas (Física, Enlace, Red, Transporte, Sesión, Presentación y Aplicación).",
+            "En esta primera sala de clases (Est-A → SW-Ofi → Est-B), cuando falla un cable nos detenemos en capa 1 (Física). Cuando falla una VLAN o una MAC, en capa 2 (Enlace). Cuando las direcciones IPv4 no coinciden en la misma subred, en capa 3 (Red). Usar estos nombres con precisión permite comunicar exactamente qué probaste y qué descartaste."
+          ],
+          "question": "¿Qué ventaja práctica tiene pensar en capas antes de cambiar configuraciones?",
+          "answer": "Permite aislar el tramo exacto que falla: si la capa física está caída, modificar puertos, IP o DNS nunca resolverá el problema."
+        },
+        {
+          "title": "Ejemplo resuelto: capacidad y rol en la sala de clases",
+          "paragraphs": [
+            "Supón una sala de clases con 16 PCs de estudiantes, 1 PC del docente, 1 impresora de red y 1 punto de acceso Wi-Fi. Si dispones de un switch de 24 puertos FastEthernet (Fa0/1 a Fa0/24) y 2 puertos Gigabit de enlace ascendente (Gi0/1 y Gi0/2), los equipos finales ocupan 16 + 1 + 1 + 1 = 19 puertos de acceso. Quedan 5 puertos libres para crecimiento, y el puerto Gi0/1 se reserva para subir al router de la sede.",
+            "Fíjate en una confusión común: el switch multiplica puertos, pero no crea subredes distintas por sí solo ni reparte IPs automáticas. Mientras todos los equipos compartan la misma red lógica (192.168.40.0/24), se comunican directamente a través de SW-Ofi."
+          ],
+          "question": "Si la sala agrega 6 computadores nuevos al año siguiente, ¿alcanzan los puertos de acceso del switch de 24?",
+          "answer": "No: 19 + 6 = 25 puertos necesarios. Falta al menos 1 puerto de acceso, por lo que convendrá agregar otro switch unido por enlace troncal o ascendente."
         }
       ],
       "code": "M01 · C1",
@@ -24,7 +42,11 @@
       "situation": "Llegas a un estudio pequeño con tres computadores y un SW-Ofi de 24 puertos. Antes de conectar cables, necesitas saber qué equipo inicia tráfico y cuál solo reenvía tramas entre puertos.",
       "visual": {
         "title": "Roles básicos en una LAN",
-        "nodes": ["Est-A (host)", "SW-Ofi (24p)", "Est-B (host)"],
+        "nodes": [
+          "Est-A (host)",
+          "SW-Ofi (24p)",
+          "Est-B (host)"
+        ],
         "alt": "Est-A y Est-B son equipos finales que envían y reciben datos; SW-Ofi concentra sus enlaces mediante puertos independientes Fa0/1 y Fa0/2."
       },
       "demo": {
@@ -54,29 +76,65 @@
         "check": {
           "prompt": "¿Qué afirma correctamente la función de Switch-0 en PC-1 → Switch-0 → PC-2?",
           "options": [
-            { "id": "a", "text": "Asigna direcciones IPv4 dinámicas por defecto a cada PC.", "ok": false, "fb": "Asignar IPs dinámicas es función de un servidor DHCP (M06)." },
-            { "id": "b", "text": "Conecta ambos PCs en capa 2 conmutando tramas entre sus puertos.", "ok": true, "fb": "Exacto: el switch conmuta tramas dentro de la LAN." },
-            { "id": "c", "text": "Enruta paquetes hacia subredes remotas mediante tabla de rutas.", "ok": false, "fb": "Enrutar entre subredes requiere un router (M04)." }
+            {
+              "id": "a",
+              "text": "Asigna direcciones IPv4 dinámicas por defecto a cada PC.",
+              "ok": false,
+              "fb": "Asignar IPs dinámicas es función de un servidor DHCP (M06)."
+            },
+            {
+              "id": "b",
+              "text": "Conecta ambos PCs en capa 2 conmutando tramas entre sus puertos.",
+              "ok": true,
+              "fb": "Exacto: el switch conmuta tramas dentro de la LAN."
+            },
+            {
+              "id": "c",
+              "text": "Enruta paquetes hacia subredes remotas mediante tabla de rutas.",
+              "ok": false,
+              "fb": "Enrutar entre subredes requiere un router (M04)."
+            }
           ]
         }
+      },
+      "relatedGuides": [
+        {
+          "num": 24,
+          "id": "redes-guia-24",
+          "title": "Direcciones públicas, privadas y especiales"
+        }
+      ],
+      "interleavedReview": {
+        "topic": "Repaso cruzado · Dirección IP frente a capa 2",
+        "question": "En la sala de clases, Est-A y Est-B están conectados a SW-Ofi. ¿Necesita SW-Ofi una dirección IP para conmutar tramas entre ambos?",
+        "answer": "No. El switch conmuta tramas en capa 2 usando direcciones MAC. Solo se le asigna una IP de administración si necesitas conectarte remotamente a configurarlo."
       }
     },
     {
       "id": "redes-m01-l2",
       "studyNotes": [
         {
-          "title": "Elige el medio y verifica el enlace",
+          "title": "Elige el medio y verifica el enlace físico",
           "paragraphs": [
-            "El cobre de par trenzado transporta señales eléctricas. El blindaje puede ayudar en entornos con interferencia si la instalación es adecuada. La fibra transporta luz. La monomodo suele elegirse para mayores distancias y la multimodo para enlaces más cortos según los transceptores.",
-            "T568A y T568B ordenan los pares en el conector. Si ambos extremos siguen el mismo esquema, el cable es directo. Un probador de continuidad indica pares abiertos o cruzados, pero no sustituye una certificación de categoría."
+            "El cobre de par trenzado (UTP/STP) transporta señales eléctricas. El estándar más extendido en salas de clases es Cat 5e o Cat 6, con un alcance práctico de 100 metros por segmento. El blindaje ayuda en entornos con interferencia electromagnética solo cuando existe una buena puesta a tierra. La fibra óptica transporta pulsos de luz inmunes a interferencia eléctrica: la fibra monomodo suele elegirse para largas distancias entre edificios o sedes, y la multimodo para tramos cortos dentro de un campus según los transceptores instalados.",
+            "Los estándares T568A y T568B definen el orden de los ocho hilos dentro del conector RJ-45. Si ambos extremos usan el mismo esquema (normalmente T568B–T568B), el cable es directo y sirve para unir PCs con switches. Un probador básico de continuidad detecta hilos abiertos, invertidos o en cortocircuito, pero no reemplaza a una certificación de categoría que mide atenuación y diafonía."
           ],
-          "question": "¿Por qué se prueba el cable antes de cambiar una dirección IP?",
-          "answer": "Si el enlace físico falla, cambiar la configuración IP no puede recuperar la señal.",
+          "question": "¿Por qué conviene probar el cable físico antes de cambiar una dirección IP?",
+          "answer": "Si el enlace físico falla (conector dañado, par cortado o puerto apagado), ningún cambio en IP, máscara o DNS puede recuperar la señal.",
           "figure": {
             "file": "medio-fibra-optica.png",
             "alt": "Corte transversal de un cable de fibra óptica. El núcleo central está rodeado por la cubierta óptica, el búfer, el refuerzo y una protección exterior.",
             "credit": "Fuente de la figura: Cisco IT Essentials v7, capítulo 5, diapositiva 64."
           }
+        },
+        {
+          "title": "Qué confirma y qué no confirma un puerto activo (UP)",
+          "paragraphs": [
+            "En un switch, un enlace en estado activo (UP / luz verde) solo demuestra que existe continuidad física y negociación de velocidad/dúplex entre la tarjeta de red del PC y el puerto del switch. Es condición necesaria, pero no suficiente, para intercambiar datos.",
+            "Caso resuelto en la sala de clases: Est-A está en Fa0/1 (UP), Est-B en Fa0/2 (UP) y Est-C no tiene cable conectado (DOWN). Si Est-C intenta hacer ping a Est-A, el error ocurre antes de enviar tramas Ethernet por el medio. En cambio, si Est-A no alcanza a Est-B pese a tener ambos luz verde, descartas el cable hacia SW-Ofi y pasas a revisar VLAN (capa 2) e IPv4/máscara (capa 3)."
+          ],
+          "question": "Entre dos sedes separadas 450 metros por exterior, ¿elegirías cobre UTP o fibra óptica? Justifica.",
+          "answer": "Fibra óptica (preferiblemente monomodo). El cobre UTP supera su límite recomendado de 100 m y además queda expuesto a interferencias y descargas eléctricas en exteriores."
         }
       ],
       "code": "M01 · C2",
@@ -86,7 +144,11 @@
       "situation": "Est-C ya está sobre el escritorio del estudio, pero no logra comunicarse con Est-A. Al revisar el mapa ves que el cable hacia SW-Ofi nunca se conectó.",
       "visual": {
         "title": "Enlace físico activo vs. desconectado",
-        "nodes": ["Est-A ● Fa0/1", "SW-Ofi ●", "Est-C ○ (sin cable)"],
+        "nodes": [
+          "Est-A ● Fa0/1",
+          "SW-Ofi ●",
+          "Est-C ○ (sin cable)"
+        ],
         "alt": "Est-A mantiene enlace activo con SW-Ofi en Fa0/1; Est-C carece de conexión física, por lo que ningún paquete sale de su tarjeta."
       },
       "demo": {
@@ -116,11 +178,38 @@
         "check": {
           "prompt": "¿Qué evidencia confirma únicamente que el cable entre PC-1 y Switch-0 está operativo?",
           "options": [
-            { "id": "a", "text": "Que las consultas DNS por nombre respondan sin errores.", "ok": false, "fb": "DNS depende de capas superiores y de registros configurados (M06)." },
-            { "id": "b", "text": "Que ambos PCs tengan exactamente la misma máscara /24.", "ok": false, "fb": "La máscara es configuración lógica L3, independiente del cable físico." },
-            { "id": "c", "text": "Que el enlace físico figure conectado y activo en ambos extremos.", "ok": true, "fb": "Correcto: confirma conectividad física, no configuración IP." }
+            {
+              "id": "a",
+              "text": "Que las consultas DNS por nombre respondan sin errores.",
+              "ok": false,
+              "fb": "DNS depende de capas superiores y de registros configurados (M06)."
+            },
+            {
+              "id": "b",
+              "text": "Que ambos PCs tengan exactamente la misma máscara /24.",
+              "ok": false,
+              "fb": "La máscara es configuración lógica L3, independiente del cable físico."
+            },
+            {
+              "id": "c",
+              "text": "Que el enlace físico figure conectado y activo en ambos extremos.",
+              "ok": true,
+              "fb": "Correcto: confirma conectividad física, no configuración IP."
+            }
           ]
         }
+      },
+      "relatedGuides": [
+        {
+          "num": 42,
+          "id": "redes-guia-42",
+          "title": "Rutina de diagnóstico por capas"
+        }
+      ],
+      "interleavedReview": {
+        "topic": "Repaso cruzado · Capas",
+        "question": "Un técnico afirma: «El LED del puerto está en verde, así que la máscara IP debe estar bien». ¿Qué fallo lógico comete?",
+        "answer": "Confunde capa 1 (enlace eléctrico/óptico activo hasta el switch) con capa 3 (configuración IPv4 lógica). Un cable perfecto puede tener una IP mal configurada."
       }
     },
     {
@@ -134,7 +223,11 @@
         "figure": "primera-lan",
         "title": "Primera LAN: Est-A, Switch-0 y Est-B",
         "question": "¿Pertenecen Est-A (192.168.40.10/24) y Est-B (192.168.40.20/24) a la misma subred para comunicarse sin router?",
-        "nodes": ["192.168.40.10/24", "Red: 192.168.40.0", "192.168.40.20/24"],
+        "nodes": [
+          "192.168.40.10/24",
+          "Red: 192.168.40.0",
+          "192.168.40.20/24"
+        ],
         "alt": "Cableado simple UTP sin flechas: Est-A (192.168.40.10/24, puerto Fa0) se conecta a Switch-0 en Fa0/1. Switch-0 en Fa0/2 se conecta a Est-B (192.168.40.20/24, puerto Fa0). Ambos enlaces figuran activos. Como el prefijo es /24 y ambos comparten 192.168.40, están en la misma subred local."
       },
       "demo": {
@@ -164,11 +257,83 @@
         "check": {
           "prompt": "En 192.168.10.0/24, ¿qué par de direcciones puede comunicarse directamente sin router?",
           "options": [
-            { "id": "a", "text": "192.168.10.10/24 y 192.168.10.30/24", "ok": true, "fb": "Exacto: comparten la porción de red 192.168.10." },
-            { "id": "b", "text": "192.168.10.10/24 y 192.168.20.10/24", "ok": false, "fb": "El tercer octeto difiere: son redes distintas." },
-            { "id": "c", "text": "10.0.0.10/24 y 192.168.10.10/24", "ok": false, "fb": "Son bloques privados completamente separados." }
+            {
+              "id": "a",
+              "text": "192.168.10.10/24 y 192.168.10.30/24",
+              "ok": true,
+              "fb": "Exacto: comparten la porción de red 192.168.10."
+            },
+            {
+              "id": "b",
+              "text": "192.168.10.10/24 y 192.168.20.10/24",
+              "ok": false,
+              "fb": "El tercer octeto difiere: son redes distintas."
+            },
+            {
+              "id": "c",
+              "text": "10.0.0.10/24 y 192.168.10.10/24",
+              "ok": false,
+              "fb": "Son bloques privados completamente separados."
+            }
           ]
         }
+      },
+      "studyNotes": [
+        {
+          "title": "1. Pesos binarios de un octeto (lo justo para empezar)",
+          "paragraphs": [
+            "Una dirección IPv4 tiene 32 bits divididos en cuatro octetos de 8 bits. Cada bit de un octeto vale una potencia de dos de izquierda a derecha: 128, 64, 32, 16, 8, 4, 2 y 1. Si los 8 bits valen 1, suman 255; si todos valen 0, suman 0.",
+            "No necesitas memorizar tablas gigantes: basta con restar de izquierda a derecha. Por ejemplo, para convertir 192: cabe 128 (queda 64), cabe 64 (queda 0), y el resto son ceros → 11000000. Para convertir 70: no cabe 128 (0), cabe 64 (queda 6), no caben 32, 16 ni 8 (000), cabe 4 (queda 2), cabe 2 (queda 0), no cabe 1 (0) → 01000110."
+          ],
+          "question": "Convierte mentalmente el octeto 224 a binario usando los pesos 128, 64, 32...",
+          "answer": "224 = 128 + 64 + 32, por lo tanto 224 en binario es 11100000 (3 bits de red en el último octeto, es decir, /27)."
+        },
+        {
+          "title": "2. Derivar el prefijo y ubicar una IP con bits (AND lógico)",
+          "paragraphs": [
+            "La máscara separa qué parte de los 32 bits identifica a la red (bits en 1) y qué parte identifica a cada equipo o host (bits en 0). Cuando escribes 192.168.40.10/24, el prefijo /24 indica 24 bits en 1: tres octetos completos (255.255.255.0). Todos los hosts de esa sala comparten los primeros tres octetos (192.168.40) y varían solo en el último.",
+            "Veamos un caso menos obvio para comprobar con bits: ¿en qué bloque vive 192.168.10.70/26? El prefijo /26 tiene 26 bits en 1: tres octetos (24 bits) más 2 bits del cuarto octeto (11000000 = 128 + 64 = 192). La máscara decimal es 255.255.255.192 y el tamaño de bloque es 256 − 192 = 64. Al aplicar la operación lógica AND bit a bit entre .70 (01000110) y .192 (11000000), sobreviven únicamente los 2 primeros bits: 01000000 = 64.",
+            "Por lo tanto, 192.168.10.70/26 pertenece al bloque que inicia en 192.168.10.64 (red), termina en 192.168.10.127 (broadcast) y admite 62 hosts útiles (.65 a .126). Observa que si dos equipos usan 192.168.10.62/26 y 192.168.10.65/26, aunque sus números parezcan vecinos, el primero cae en .0/26 y el segundo en .64/26: necesitan un router para comunicarse."
+          ],
+          "question": "Con el mismo método AND, ¿en qué bloque /26 cae la dirección 192.168.10.130/26?",
+          "answer": "130 = 10000010. Al hacer AND con 192 (11000000) queda 10000000 = 128. Pertenece al bloque 192.168.10.128/26 (.128 a .191)."
+        },
+        {
+          "title": "3. Caso en la sala de clases y errores frecuentes",
+          "paragraphs": [
+            "En la figura de arriba (Est-A = 192.168.40.10/24 y Est-B = 192.168.40.20/24), ambos comparan los tres primeros octetos: 192.168.40 coincide en los dos. Por eso concluyen que están en la misma subred y se comunican directo a través del switch.",
+            "Evita tres errores clásicos: (1) usar la dirección de red (.0 en /24) o de broadcast (.255 en /24) en un PC; (2) asignar la misma IP a dos equipos (IP duplicada); y (3) poner /24 en un equipo y /25 en otro creyendo que el switch los iguala. Cada equipo decide localidad únicamente con su propia máscara. Profundiza en las guías 19, 20, 21 y 22 enlazadas más abajo."
+          ],
+          "question": "Si Est-A usa 192.168.40.10/24 y por error Est-B recibe 192.168.40.10/24, ¿qué ocurre?",
+          "answer": "Se produce un conflicto de IP duplicada: la red responde de forma intermitente o rechaza la segunda dirección (el sistema operativo alerta del conflicto)."
+        }
+      ],
+      "relatedGuides": [
+        {
+          "num": 19,
+          "id": "redes-guia-19",
+          "title": "Binario con el tamaño justo"
+        },
+        {
+          "num": 20,
+          "id": "redes-guia-20",
+          "title": "Relación entre máscara y prefijo"
+        },
+        {
+          "num": 21,
+          "id": "redes-guia-21",
+          "title": "Calcular red, broadcast y hosts"
+        },
+        {
+          "num": 22,
+          "id": "redes-guia-22",
+          "title": "¿Están dos equipos en la misma subred?"
+        }
+      ],
+      "interleavedReview": {
+        "topic": "Repaso cruzado · Capas 1 y 3",
+        "question": "En la sala de clases, Est-A (192.168.40.10/24) y Est-B (192.168.40.20/24) están unidos al mismo switch. ¿Qué capa confirma el cable y qué capa evalúa la máscara?",
+        "answer": "El cable confirma capa 1 (enlace físico). La máscara evalúa capa 3 (si ambos comparten la misma subred IPv4 para comunicarse sin router)."
       }
     },
     {
@@ -180,7 +345,11 @@
       "situation": "Tras conectar los equipos en 192.168.40.0/24, necesitas una prueba reproducible antes de dar la red por entregada.",
       "visual": {
         "title": "Prueba básica de alcance",
-        "nodes": ["Est-A (origen)", "ICMP Request →", "Est-B (Echo Reply)"],
+        "nodes": [
+          "Est-A (origen)",
+          "ICMP Request →",
+          "Est-B (Echo Reply)"
+        ],
         "alt": "Est-A envía una solicitud ICMP hacia Est-B; recibir ICMP Echo Reply confirma ida, procesamiento en destino y vuelta."
       },
       "demo": {
@@ -210,11 +379,63 @@
         "check": {
           "prompt": "Si PC-1 responde ping a PC-2 pero PC-3 sigue desconectado, ¿qué conclusión es válida?",
           "options": [
-            { "id": "a", "text": "La configuración del switch bloquea todos los puertos libres.", "ok": false, "fb": "PC-1 y PC-2 se comunican normalmente por Switch-0." },
-            { "id": "b", "text": "Toda la LAN está verificada porque el switch ya respondió.", "ok": false, "fb": "Falta validar individualmente el enlace y la IP de PC-3." },
-            { "id": "c", "text": "Solo está verificada la comunicación PC-1 ↔ PC-2.", "ok": true, "fb": "Correcto: cada equipo debe probarse por separado." }
+            {
+              "id": "a",
+              "text": "La configuración del switch bloquea todos los puertos libres.",
+              "ok": false,
+              "fb": "PC-1 y PC-2 se comunican normalmente por Switch-0."
+            },
+            {
+              "id": "b",
+              "text": "Toda la LAN está verificada porque el switch ya respondió.",
+              "ok": false,
+              "fb": "Falta validar individualmente el enlace y la IP de PC-3."
+            },
+            {
+              "id": "c",
+              "text": "Solo está verificada la comunicación PC-1 ↔ PC-2.",
+              "ok": true,
+              "fb": "Correcto: cada equipo debe probarse por separado."
+            }
           ]
         }
+      },
+      "studyNotes": [
+        {
+          "title": "Qué prueba exactamente un ping exitoso (y qué no prueba)",
+          "paragraphs": [
+            "El comando ping envía mensajes ICMP Echo Request y espera Echo Reply. Si Est-A (192.168.40.10/24) recibe respuesta de Est-B (192.168.40.20/24) con 0% de pérdida, puedes afirmar con evidencia tres cosas: existe enlace físico operativo en ambos extremos (capa 1), el switch conmutó las tramas correctamente dentro de la misma VLAN (capa 2) y el direccionamiento IPv4 junto con el camino de ida y vuelta funcionan (capa 3).",
+            "Lo que un ping NO garantiza es que una aplicación web, una base de datos o el servidor DNS estén funcionando. Esos servicios corren en capas superiores (transporte y aplicación). Tampoco garantiza ausencia de bloqueo de puertos: un cortafuegos puede permitir ICMP y bloquear HTTPS (TCP/443), o al revés."
+          ],
+          "question": "Un usuario dice «el servidor web está vivo porque responde ping, pero el navegador no carga la página». ¿Por qué pueden pasar ambas cosas a la vez?",
+          "answer": "Porque ping valida hasta capa 3 (ICMP/IP). La página web necesita además que el servicio escuche en TCP/443 (o 80), que no haya ACL bloqueando ese puerto y que DNS resuelva el nombre correcto."
+        },
+        {
+          "title": "Primer vistazo al transporte: TCP frente a UDP",
+          "paragraphs": [
+            "Aunque ICMP no usa puertos, casi todo el tráfico diario de la sala de clases sí viaja sobre TCP o UDP (capa 4). TCP establece conexión previa (saludo de tres pasos), numera los segmentos, confirma recepción y retransmite lo perdido; por eso lo usan HTTP/HTTPS, SSH y correo cuando ningún byte debe faltar.",
+            "UDP no establece conexión ni retransmite: envía datagramas con mínima sobrecarga. Es ideal para consultas breves como DNS y DHCP, o para voz y video en tiempo real donde retrasar un paquete antiguo es peor que perderlo. Identificar si un servicio usa TCP o UDP y en qué puerto opera te permitirá más adelante leer reglas de seguridad (ACL) y capturas de diagnóstico."
+          ],
+          "question": "¿Por qué DHCP y las consultas DNS habituales suelen usar UDP en vez de TCP?",
+          "answer": "Porque son intercambios cortos de petición/respuesta donde evitar el saludo de tres pasos reduce latencia y consumo de recursos (DNS puede recurrir a TCP para respuestas grandes o transferencias de zona)."
+        }
+      ],
+      "relatedGuides": [
+        {
+          "num": 25,
+          "id": "redes-guia-25",
+          "title": "La puerta de enlace desde el host"
+        },
+        {
+          "num": 30,
+          "id": "redes-guia-30",
+          "title": "Rastreo de un paquete entre redes"
+        }
+      ],
+      "interleavedReview": {
+        "topic": "Repaso cruzado · Máscara IP",
+        "question": "Antes de enviar un ping desde Est-A (192.168.40.10/24) hacia 192.168.40.20, ¿por qué Est-A no necesita consultar un router?",
+        "answer": "Porque al aplicar su máscara /24 comprueba que 192.168.40 coincide en origen y destino: es tráfico local resuelto directamente por ARP y conmutado por el switch."
       }
     }
   ]

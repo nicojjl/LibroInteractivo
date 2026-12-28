@@ -8,17 +8,22 @@
       "id": "redes-m02-l1",
       "studyNotes": [
         {
-          "title": "OSI y TCP/IP siguiendo un mensaje",
+          "title": "OSI y TCP/IP siguiendo un mensaje real",
           "paragraphs": [
-            "El modelo OSI distingue física, enlace, red, transporte, sesión, presentación y aplicación. En el modelo TCP/IP de cuatro capas, acceso a red reúne funciones físicas y de enlace. Internet corresponde aproximadamente a red. Aplicación reúne funciones de sesión, presentación y aplicación.",
-            "Al enviar una solicitud, la aplicación prepara datos. TCP añade información de transporte en una conexión que lo utilice. IP añade direcciones lógicas y Ethernet añade direcciones MAC para el salto local. Cada router vuelve a encapsular para el siguiente enlace. Un puerto TCP identifica un servicio o extremo de transporte. El puerto Ethernet identifica una interfaz física."
+            "Imagina enviar «Abrir reserva» desde el navegador de Est-A hacia un servidor en otra sede. En la aplicación se forma el mensaje HTTP. En transporte (TCP) se envuelve en un segmento con puertos (por ejemplo, origen 51420 → destino 443). En red (IP) se envuelve en un paquete con IP origen y destino. En enlace (Ethernet) se envuelve en una trama con las MAC del tramo local actual, más el código de comprobación FCS.",
+            "En el destino ocurre el proceso inverso (desencapsulación): cada capa retira únicamente su encabezado, comprueba si el contenido es válido y entrega el interior a la capa superior. Cuando se envía en cambio un comando ping, no existe TCP ni UDP: ICMP viaja directamente dentro del paquete IP."
           ],
-          "question": "¿Qué encabezado cambia en cada enlace al cruzar un router?",
-          "answer": "El encabezado de enlace cambia para el siguiente salto. Las IP de origen y destino normalmente se conservan cuando no hay traducción de direcciones.",
-          "figure": {
-            "file": "capas-encapsulacion.svg",
-            "alt": "Aplicación, transporte TCP, Internet IP y enlace Ethernet añaden sus datos por capas."
-          }
+          "question": "¿Qué nombre recibe la unidad de datos (PDU) en Transporte, Red y Enlace?",
+          "answer": "Segmento (TCP) o datagrama (UDP) en Transporte, paquete en Red y trama en Enlace."
+        },
+        {
+          "title": "Qué encabezado cambia al cruzar un router y cuál se conserva",
+          "paragraphs": [
+            "Esta es una de las distinciones más importantes del curso. Sin NAT, las direcciones IP origen y destino se mantienen iguales de principio a fin: son la etiqueta del remitente y destinatario final. En cambio, las direcciones MAC solo sirven para entregar la trama dentro del enlace físico actual.",
+            "Ejemplo resuelto en dos sedes (Est-A → R1 → R2 → SRV): cuando R1 recibe la trama desde Est-A, retira el encabezado Ethernet (MAC-A → MAC-R1-LAN), decrementa el campo TTL del paquete IP en 1 y crea un nuevo encabezado Ethernet para el siguiente enlace (MAC-R1-WAN → MAC-R2-WAN). La IP de Est-A y la IP de SRV siguen intactas."
+          ],
+          "question": "Un estudiante ve que al salir de R1 la MAC destino ya no es la del servidor, sino la de R2. ¿Significa que hubo un error?",
+          "answer": "No. Las MAC siempre apuntan al siguiente salto dentro del enlace local; únicamente la IP destino identifica al equipo final."
         }
       ],
       "code": "M02 · C1",
@@ -28,7 +33,11 @@
       "situation": "Host-X quiere enviar un ping a la IP 192.168.55.22. Aunque conoce la IP destino, la tarjeta Ethernet necesita una dirección MAC de 48 bits para armar la trama.",
       "visual": {
         "title": "Estructura esencial de una trama Ethernet",
-        "nodes": ["MAC Destino", "MAC Origen", "Paquete IP / Payload"],
+        "nodes": [
+          "MAC Destino",
+          "MAC Origen",
+          "Paquete IP / Payload"
+        ],
         "alt": "Toda trama Ethernet lleva MAC destino y MAC origen antes del paquete IP encapsulado."
       },
       "demo": {
@@ -58,11 +67,38 @@
         "check": {
           "prompt": "¿Para qué sirve la dirección MAC FF:FF:FF:FF:FF:FF?",
           "options": [
-            { "id": "a", "text": "Identificar la interfaz de puerta de enlace predeterminada.", "ok": false, "fb": "El gateway tiene su propia MAC unicast." },
-            { "id": "b", "text": "Difundir la trama a todos los puertos de la misma LAN.", "ok": true, "fb": "Exacto: es la dirección de broadcast de capa 2." },
-            { "id": "c", "text": "Marcar un paquete IP para cruzar múltiples routers.", "ok": false, "fb": "La difusión L2 queda contenida dentro de la misma LAN." }
+            {
+              "id": "a",
+              "text": "Identificar la interfaz de puerta de enlace predeterminada.",
+              "ok": false,
+              "fb": "El gateway tiene su propia MAC unicast."
+            },
+            {
+              "id": "b",
+              "text": "Difundir la trama a todos los puertos de la misma LAN.",
+              "ok": true,
+              "fb": "Exacto: es la dirección de broadcast de capa 2."
+            },
+            {
+              "id": "c",
+              "text": "Marcar un paquete IP para cruzar múltiples routers.",
+              "ok": false,
+              "fb": "La difusión L2 queda contenida dentro de la misma LAN."
+            }
           ]
         }
+      },
+      "relatedGuides": [
+        {
+          "num": 30,
+          "id": "redes-guia-30",
+          "title": "Rastreo de un paquete entre redes"
+        }
+      ],
+      "interleavedReview": {
+        "topic": "Repaso cruzado · TCP y UDP",
+        "question": "Cuando un PC pide una página web por HTTPS (TCP/443), ¿qué capa agrega los números de puerto origen y destino?",
+        "answer": "La capa de Transporte (TCP). La capa Internet (IP) agrega direcciones IP y la capa de Acceso a red (Ethernet) agrega direcciones MAC."
       }
     },
     {
@@ -74,7 +110,11 @@
       "situation": "SW-Mesa arranca con su tabla MAC vacía. Cuando Host-X envía su primera trama por Fa0/1, el switch toma nota inmediatamente.",
       "visual": {
         "title": "Aprendizaje en puerto de entrada",
-        "nodes": ["Host-X (origen)", "Fa0/1 → Tabla MAC", "SW-Mesa"],
+        "nodes": [
+          "Host-X (origen)",
+          "Fa0/1 → Tabla MAC",
+          "SW-Mesa"
+        ],
         "alt": "SW-Mesa examina la MAC de origen de la trama entrante por Fa0/1 y asocia 02:BB:00:00:02:01 con Fa0/1."
       },
       "demo": {
@@ -104,11 +144,58 @@
         "check": {
           "prompt": "¿Qué dato registra Switch-0 al recibir una trama de PC-1 por el puerto Fa0/1?",
           "options": [
-            { "id": "a", "text": "La dirección IP de destino asociada al puerto Fa0/2.", "ok": false, "fb": "Un switch L2 trabaja con direcciones MAC, no IPs destino." },
-            { "id": "b", "text": "La MAC de broadcast FF:FF:FF:FF:FF:FF como destino fijo.", "ok": false, "fb": "Nunca se aprende la MAC de broadcast en la tabla MAC." },
-            { "id": "c", "text": "La MAC de origen de PC-1 asociada al puerto Fa0/1.", "ok": true, "fb": "Correcto: así sabrá devolver respuestas a PC-1." }
+            {
+              "id": "a",
+              "text": "La dirección IP de destino asociada al puerto Fa0/2.",
+              "ok": false,
+              "fb": "Un switch L2 trabaja con direcciones MAC, no IPs destino."
+            },
+            {
+              "id": "b",
+              "text": "La MAC de broadcast FF:FF:FF:FF:FF:FF como destino fijo.",
+              "ok": false,
+              "fb": "Nunca se aprende la MAC de broadcast en la tabla MAC."
+            },
+            {
+              "id": "c",
+              "text": "La MAC de origen de PC-1 asociada al puerto Fa0/1.",
+              "ok": true,
+              "fb": "Correcto: así sabrá devolver respuestas a PC-1."
+            }
           ]
         }
+      },
+      "studyNotes": [
+        {
+          "title": "Las tres acciones del switch: aprender, inundar y reenviar",
+          "paragraphs": [
+            "Al encenderse, la tabla MAC de un switch está vacía. Cada vez que recibe una trama por un puerto, ejecuta dos pasos estrictos: primero APRENDE mirando la MAC de origen y la anota junto al puerto de entrada (y su VLAN); segundo DECIDE mirando la MAC de destino.",
+            "Si la MAC destino no está en la tabla (unicast desconocido) o si es una difusión (FF:FF:FF:FF:FF:FF), el switch INUNDA (flood) la trama por todos los puertos de esa VLAN excepto el puerto por donde entró. Si la MAC destino sí está registrada, la REENVÍA únicamente por ese puerto específico (unicast conocido), evitando ruido innecesario en los demás cables."
+          ],
+          "question": "¿Por qué el switch jamás reenvía una trama de vuelta por el mismo puerto por donde llegó?",
+          "answer": "Porque esa trama acaba de venir de ese segmento; devolverla causaría ecos y desperdicio de ancho de banda."
+        },
+        {
+          "title": "Ejemplo resuelto: construcción paso a paso de la tabla MAC",
+          "paragraphs": [
+            "Supón SW-Mesa recién encendido con PC-1 (MAC AA, puerto Fa0/1), PC-2 (MAC BB, Fa0/2) y PC-3 (MAC CC, Fa0/3). (1) PC-1 envía una trama a PC-2: SW-Mesa aprende [AA → Fa0/1]. Como no conoce BB, inunda por Fa0/2 y Fa0/3 (PC-3 la descarta porque no es su MAC). (2) PC-2 responde a PC-1: SW-Mesa aprende [BB → Fa0/2]. Como sí conoce AA, reenvía solo por Fa0/1; PC-3 ya no recibe esta trama.",
+            "Las entradas aprendidas no duran para siempre: tienen un temporizador de expiración (aging time, típicamente 300 segundos) para que, si un equipo se mueve de puerto o se desconecta, la tabla no conserve rutas obsoletas."
+          ],
+          "question": "Con la tabla anterior ([AA → Fa0/1], [BB → Fa0/2]), ¿qué hará SW-Mesa si PC-2 envía una trama a PC-3 (CC)?",
+          "answer": "Primero confirma [BB → Fa0/2]. Como CC aún no figura en la tabla, inundará la trama por Fa0/1 y Fa0/3. Cuando PC-3 responda, aprenderá [CC → Fa0/3]."
+        }
+      ],
+      "relatedGuides": [
+        {
+          "num": 31,
+          "id": "redes-guia-31",
+          "title": "Qué separa realmente una VLAN"
+        }
+      ],
+      "interleavedReview": {
+        "topic": "Repaso cruzado · Dirección MAC frente a IP",
+        "question": "En una trama Ethernet que llega al switch SW-Mesa, ¿mira el switch la IP destino para elegir el puerto de salida?",
+        "answer": "No. Un switch de capa 2 consulta únicamente su tabla MAC (dirección MAC destino → puerto); nunca enruta por IP."
       }
     },
     {
@@ -122,7 +209,11 @@
         "figure": "arp-y-ping",
         "title": "ARP y ping en tres viñetas",
         "question": "¿Qué equipos reciben la solicitud ARP en difusión, cuáles reciben la respuesta ARP y cómo viaja el intercambio ICMP?",
-        "nodes": ["1. ARP Request (broadcast)", "2. ARP Reply (unicast)", "3. Caché ARP poblada"],
+        "nodes": [
+          "1. ARP Request (broadcast)",
+          "2. ARP Reply (unicast)",
+          "3. Caché ARP poblada"
+        ],
         "alt": "Viñeta 1 (difusión, trazo discontinuo): Est-A envía ARP Request a FF:FF:FF:FF:FF:FF; lo reciben Switch-0 y todos los puertos, incluido Est-B. Viñeta 2 (unicast, trazo continuo): Est-B responde ARP Reply con su MAC (02:BB); lo recibe solo Est-A y la guarda en caché ARP. Viñeta 3 (unicast): Est-A envía ICMP Echo Request a Est-B y Est-B devuelve ICMP Echo Reply (TTL=64)."
       },
       "demo": {
@@ -152,11 +243,58 @@
         "check": {
           "prompt": "¿Qué ocurre en un segundo ping inmediato tras resolverse ARP?",
           "options": [
-            { "id": "a", "text": "Reutiliza la caché ARP y envía directamente ICMP.", "ok": true, "fb": "Exacto: solo genera las tramas ICMP." },
-            { "id": "b", "text": "Repite ambos ARP Request por seguridad antes de ICMP.", "ok": false, "fb": "Mientras la entrada esté en caché, no repite ARP." },
-            { "id": "c", "text": "Vacía automáticamente la tabla MAC de Switch-0.", "ok": false, "fb": "La tabla MAC se mantiene mientras circule tráfico." }
+            {
+              "id": "a",
+              "text": "Reutiliza la caché ARP y envía directamente ICMP.",
+              "ok": true,
+              "fb": "Exacto: solo genera las tramas ICMP."
+            },
+            {
+              "id": "b",
+              "text": "Repite ambos ARP Request por seguridad antes de ICMP.",
+              "ok": false,
+              "fb": "Mientras la entrada esté en caché, no repite ARP."
+            },
+            {
+              "id": "c",
+              "text": "Vacía automáticamente la tabla MAC de Switch-0.",
+              "ok": false,
+              "fb": "La tabla MAC se mantiene mientras circule tráfico."
+            }
           ]
         }
+      },
+      "studyNotes": [
+        {
+          "title": "Por qué se necesita ARP y por qué su alcance es local",
+          "paragraphs": [
+            "Las aplicaciones y el usuario conocen direcciones IP (como 192.168.40.20), pero la tarjeta Ethernet necesita la dirección MAC del equipo en el enlace local para armar la trama. ARP (Address Resolution Protocol) resuelve esa traducción preguntando «¿quién tiene esta IP? Dígaselo al emisor».",
+            "Observa la figura de tres viñetas más abajo: (1) la solicitud ARP viaja como difusión (FF:FF:FF:FF:FF:FF), por lo que el switch la entrega a todos los puertos de la misma VLAN; (2) solo el dueño de la IP responde con una trama ARP Reply en unicast directo al emisor; (3) ambos actualizan su caché ARP para no repetir la pregunta en los paquetes siguientes."
+          ],
+          "question": "¿Quién procesa realmente el contenido de una solicitud ARP y quién responde?",
+          "answer": "Todas las interfaces en la misma VLAN reciben y abren la trama broadcast, pero únicamente el host cuya IP coincide con la pregunta responde en unicast."
+        },
+        {
+          "title": "Caso resuelto: primer ping frente a segundo ping",
+          "paragraphs": [
+            "En la sala de clases, con cachés ARP vacías, el primer `ping 192.168.40.20` desde Est-A genera 4 eventos en orden: (1) ARP Request broadcast, (2) ARP Reply unicast, (3) ICMP Echo Request unicast y (4) ICMP Echo Reply unicast. Al ejecutar `arp -a` ves registrada la entrada `192.168.40.20 → 02:BB:...`.",
+            "Si repites el ping un segundo después, solo circulan los eventos 3 y 4 (ICMP): la caché ARP ya contiene la MAC de Est-B. En una prueba real de laboratorio o examen, demostrar ambos comportamientos (con caché vacía y con caché activa) prueba que entiendes cómo ARP precede a ICMP sin confundir ambos protocolos."
+          ],
+          "question": "Un equipo acaba de reiniciar y falla su primer ping. En la captura no aparece ninguna ARP Reply. ¿Qué causas revisarías?",
+          "answer": "Revisa que el destino esté encendido y enlazado, que pertenezca a la misma VLAN, que no haya IP mal escrita o fuera de subred y que el equipo no esté aislado por seguridad de puerto."
+        }
+      ],
+      "relatedGuides": [
+        {
+          "num": 25,
+          "id": "redes-guia-25",
+          "title": "La puerta de enlace desde el host"
+        }
+      ],
+      "interleavedReview": {
+        "topic": "Repaso cruzado · Subred y ARP",
+        "question": "Si Est-A (192.168.40.10/24) hace ping a 10.2.0.20 (en otra sede), ¿por qué IP enviará su solicitud ARP?",
+        "answer": "Por la IP de su puerta de enlace (por ejemplo, 192.168.40.1), nunca por 10.2.0.20, porque ARP no cruza routers."
       }
     },
     {
@@ -168,7 +306,11 @@
       "situation": "Un compañero dice 'ICMP está roto' cuando en realidad nunca salió una respuesta ARP porque el cable al destino estaba suelto.",
       "visual": {
         "title": "Separación ARP vs. ICMP",
-        "nodes": ["ARP (resuelve MAC)", "ICMP Request →", "← ICMP Reply"],
+        "nodes": [
+          "ARP (resuelve MAC)",
+          "ICMP Request →",
+          "← ICMP Reply"
+        ],
         "alt": "Primero se completa la resolución ARP; solo entonces viajan ICMP Echo Request hacia destino e ICMP Echo Reply de vuelta."
       },
       "demo": {
@@ -198,11 +340,63 @@
         "check": {
           "prompt": "Si en el registro solo aparece ARP Request sin ARP Reply ni ICMP, ¿qué ocurrió?",
           "options": [
-            { "id": "a", "text": "La caché ARP ya contenía la MAC del destino.", "ok": false, "fb": "Una caché poblada habría omitido el ARP Request." },
-            { "id": "b", "text": "No se pudo resolver la MAC destino en la LAN.", "ok": true, "fb": "Exacto: sin ARP Reply no sale la trama ICMP." },
-            { "id": "c", "text": "ICMP Echo Reply se perdió en el router remoto.", "ok": false, "fb": "En una LAN local sin respuesta ARP ni siquiera salió ICMP." }
+            {
+              "id": "a",
+              "text": "La caché ARP ya contenía la MAC del destino.",
+              "ok": false,
+              "fb": "Una caché poblada habría omitido el ARP Request."
+            },
+            {
+              "id": "b",
+              "text": "No se pudo resolver la MAC destino en la LAN.",
+              "ok": true,
+              "fb": "Exacto: sin ARP Reply no sale la trama ICMP."
+            },
+            {
+              "id": "c",
+              "text": "ICMP Echo Reply se perdió en el router remoto.",
+              "ok": false,
+              "fb": "En una LAN local sin respuesta ARP ni siquiera salió ICMP."
+            }
           ]
         }
+      },
+      "studyNotes": [
+        {
+          "title": "Qué distingue ICMP de TCP/UDP y qué mensajes devuelve",
+          "paragraphs": [
+            "ICMP (Internet Control Message Protocol) no transporta archivos ni páginas web: sirve para informar errores y realizar pruebas de alcance en capa 3. Por eso no tiene número de puerto como TCP/UDP. Los dos mensajes más conocidos son Echo Request (tipo 8) y Echo Reply (tipo 0), usados por `ping`.",
+            "Cuando algo falla, ICMP también ofrece pistas concretas: Destination Host Unreachable suele indicar que no se resolvió ARP en el enlace local o que no existe ruta en el router; Time Exceeded (TTL = 0) avisa que el paquete agotó sus saltos (posible bucle o límite de `traceroute`); y Request Timed Out significa que el emisor no recibió respuesta dentro del plazo, ya sea porque se perdió la ida, se perdió el retorno o un cortafuegos filtró ICMP."
+          ],
+          "question": "Un `ping` muestra «Request timed out». ¿Prueba automáticamente que el equipo destino está apagado?",
+          "answer": "No. Puede estar encendido con cortafuegos bloqueando ICMP, o puede faltar la ruta de retorno en el router remoto."
+        },
+        {
+          "title": "Ejemplo resuelto: lectura de un ping completo",
+          "paragraphs": [
+            "Salida observada: `Reply from 192.168.40.20: bytes=32 time=1ms TTL=64`. Cada campo aporta un dato: `Reply from` confirma que el retorno volvió a ti; `time=1ms` refleja una latencia propia de LAN cableada (un enlace WAN entre sedes suele mostrar decenas de milisegundos); y `TTL=64` sugiere que no hubo routers decrementándolo entre ambos equipos (o que la pila destino inicia en 64 en esa misma subred).",
+            "Si el tiempo supera lo esperado o aparecen pérdidas alternadas (1 de cada 4 paquetes), documenta el porcentaje exacto (`25% loss`) antes de formular una hipótesis sobre congestión, cable defectuoso o IP duplicada."
+          ],
+          "question": "Entre dos sedes esperabas 2 saltos de router desde un servidor Linux (TTL inicial 64). ¿Qué TTL esperarías ver en el Echo Reply?",
+          "answer": "62 (64 menos 2 saltos de router). Si vieras TTL=64 pensarías en una respuesta local o un equipo en la misma subred."
+        }
+      ],
+      "relatedGuides": [
+        {
+          "num": 30,
+          "id": "redes-guia-30",
+          "title": "Rastreo de un paquete entre redes"
+        },
+        {
+          "num": 43,
+          "id": "redes-guia-43",
+          "title": "Interpretar salidas de diagnóstico"
+        }
+      ],
+      "interleavedReview": {
+        "topic": "Repaso cruzado · ARP antes de ICMP",
+        "question": "En una tabla de salida de `ping`, ¿qué evidencia indica que el paquete cruzó exactamente un router antes de llegar al destino?",
+        "answer": "Que el TTL recibido disminuyó en 1 respecto al valor inicial típico (por ejemplo, salió con 64 y llegó con 63, o salió con 128 y llegó con 127)."
       }
     }
   ]
