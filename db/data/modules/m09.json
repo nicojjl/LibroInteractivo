@@ -73,11 +73,10 @@
           "heading": "Medir antes de adivinar",
           "paragraphs": [
             "Un índice B-tree permite ir directo a las filas buscadas en lugar de recorrer toda la tabla (SCAN TABLE). El orden de columnas en un índice compuesto importa: un índice en (cliente, estado) sirve para filtrar por cliente solo o por (cliente, estado), pero NO aprovecha el árbol completo si solo filtras por estado.",
-            "En el escenario indices-rendimiento puedes ejecutar EXPLAIN QUERY PLAN antes y después de crear el índice para ver el cambio real de SCAN a SEARCH."
+            "Predicción y plan observado (verificado en SQLite 3.45.2 mediante `tools/test-db-profundizacion.mjs`): en `SELECT id, monto FROM ordenes WHERE estado = 'abierta'`, antes del índice SQLite imprime `SCAN ordenes`; tras `CREATE INDEX idx_ordenes_estado ON ordenes(estado)`, cambia a `SEARCH ordenes USING INDEX idx_ordenes_estado (estado=?)`.",
+            "Contraejemplo donde un índice NO resuelve el problema: si la consulta envuelve la columna en una función no indexada (`WHERE LOWER(estado) = 'abierta'`) o usa un patrón con comodín inicial (`WHERE cliente LIKE '%042'`), o si la condición selecciona la mayoría de las filas de una tabla pequeña, SQLite sigue haciendo `SCAN`. Nota específica de SQLite: la clave primaria entera (`INTEGER PRIMARY KEY`) es alias del `rowid`, por lo que no requiere un índice secundario adicional."
           ],
-          "code": "CREATE INDEX idx_ev_cliente_estado ON eventos_venta (cliente, estado);\nEXPLAIN QUERY PLAN\nSELECT id, cliente, total\nFROM eventos_venta\nWHERE cliente = 'cliente-042' AND estado = 'PAGADA';",
-          "tryInLab": true,
-          "scenarioId": "indices-rendimiento"
+          "code": "CREATE INDEX idx_ev_cliente_estado ON eventos_venta (cliente, estado);\nEXPLAIN QUERY PLAN\nSELECT id, cliente, total\nFROM eventos_venta\nWHERE cliente = 'cliente-042' AND estado = 'PAGADA';"
         }
       ],
       "quiz": [

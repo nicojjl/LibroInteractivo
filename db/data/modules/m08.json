@@ -101,7 +101,8 @@
         {
           "heading": "Qué significa cada letra en la práctica",
           "paragraphs": [
-            "Atomicidad: todo o nada (ROLLBACK). Consistencia: la transacción deja vigentes todas las restricciones (PK, UNIQUE, CHECK, FK). Aislamiento: otras conexiones no ven tus cambios sin confirmar. Durabilidad: tras COMMIT, el registro se sincroniza en disco (o diario WAL) para sobrevivir a un reinicio."
+            "Atomicidad: todo o nada (ROLLBACK). Consistencia: la transacción deja vigentes todas las restricciones (PK, UNIQUE, CHECK, FK). Aislamiento: otras conexiones no ven tus cambios sin confirmar. Durabilidad: tras COMMIT, el registro se sincroniza en disco (o diario WAL) para sobrevivir a un reinicio.",
+            "Traza temporal con dos sesiones (distinción ejecutado vs. simulación pedagógica): en `sql-wasm.js` (`:memory:`), dos instancias `SQL.Database()` son aisladas en memoria y permiten verificar `BEGIN`/`INSERT`/`ROLLBACK` independientes (verificado en `tools/test-db-profundizacion.mjs`). En cambio, la contención de bloqueo de escritura entre dos conexiones sobre un MISMO archivo en disco (SQLite en modo rollback journal o WAL) se presenta aquí como simulación pedagógica: T1 `S1: BEGIN; UPDATE stock=5` → T2 `S2: SELECT stock` lee el valor previo confirmado (`10`) → T3 `S1: COMMIT` → T4 `S2: SELECT stock` ya observa `5`. En SQLite solo un escritor modifica el archivo a la vez (a diferencia de motores MVCC con múltiples escritores por fila como PostgreSQL)."
           ]
         }
       ],
