@@ -63,30 +63,58 @@
       "id": "ia-m02-examen",
       "moduleCode": "M02",
       "title": "Examen M02 · Embeddings, RAG y MCP",
-      "description": "Evalúa recuperación híbrida, abstención e idempotencia en herramientas.",
+      "description": "30 pts en alternativas + 70 pts en un caso nuevo de diagnóstico RAG y contrato MCP de solo lectura.",
       "questions": [
         {
-          "prompt": "Para encontrar tanto códigos exactos (ERR-42) como preguntas en lenguaje natural en NotaClave, ¿qué arquitectura es más sólida?",
+          "id": "m02-ex-q1",
+          "prompt": "Para encontrar códigos exactos (E-908) y preguntas en lenguaje natural en NotaClave, ¿qué arquitectura conviene?",
           "options": [
             {
               "id": "a",
-              "text": "Solo prompt de sistema largo con toda la base copiada a mano.",
-              "feedback": "No escala y desborda la ventana de contexto."
+              "text": "Copiar todas las notas en el prompt de sistema y actualizarlo manualmente.",
+              "feedback": "No escala y agota rápidamente la ventana de contexto disponible."
             },
             {
               "id": "b",
-              "text": "Búsqueda híbrida (léxica FTS + embeddings) con citas verificables.",
-              "feedback": "Une precisión literal y cercanía semántica."
+              "text": "Usar solo coincidencia exacta por prefijo del título de cada archivo.",
+              "feedback": "Pierde las consultas formuladas con sinónimos o preguntas naturales."
             },
             {
               "id": "c",
-              "text": "Eliminar los embeddings y buscar solo por primera letra del título.",
-              "feedback": "Pierde demasiada relevancia semántica."
+              "text": "Combinar búsqueda léxica FTS y embeddings con citas trazables por doc_id.",
+              "feedback": "Exacto: equilibra coincidencia literal, cercanía semántica y verificabilidad."
             }
           ],
-          "answer": "b"
+          "answer": "c"
         }
-      ]
+      ],
+      "appliedCase": {
+        "title": "Caso nuevo · Diagnostica un fallo RAG y diseña su herramienta MCP",
+        "points": 70,
+        "prompt": "En NotaClave, un usuario pregunta «¿qué hacer si vence mi sesión?» y el asistente responde «El sistema envía un SMS de recuperación», pero la nota N-14 dice «Inicia sesión de nuevo con tu correo». El log muestra que N-14 sí entró en el contexto completa. Diagnostica la etapa que falló y define el contrato MCP de solo lectura para consultar políticas de sesión.",
+        "placeholder": "1) Etapa que falló y evidencia. 2) Contrato MCP (params, permiso mínimo, salida). 3) Prueba negativa...",
+        "rubric": [
+          {
+            "id": "diag",
+            "title": "1. Diagnóstico correcto de etapa (25 pts)",
+            "max": 25,
+            "evidence": "Identifica fallo en la respuesta (no en recuperación ni contexto), porque N-14 sí llegó completa y el modelo inventó «SMS»."
+          },
+          {
+            "id": "mcp",
+            "title": "2. Contrato MCP de solo lectura (25 pts)",
+            "max": 25,
+            "evidence": "Define parámetros tipados, alcance notas:read sin escritura y respuesta limitada con doc_id."
+          },
+          {
+            "id": "test",
+            "title": "3. Prueba de verificación (20 pts)",
+            "max": 20,
+            "evidence": "Incluye prueba de que una ruta inválida/escritura falla y una eval que detecte la afirmación sin soporte «SMS»."
+          }
+        ],
+        "solution": "Fallo en respuesta: N-14 estaba completa en contexto, así que el modelo alucinó «SMS». Contrato MCP: consultar_politica(tema: enum['sesion','respaldo','exportar']), conexión read-only, devuelve {doc_id, texto}. Pruebas: tema no listado o intento de escritura se rechaza; eval comprueba que la respuesta mencione correo/reinicio de sesión y no invente SMS."
+      }
     },
     {
       "id": "ia-m03-examen",

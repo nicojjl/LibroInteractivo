@@ -5,86 +5,211 @@
       "id": "ia-m02-l1",
       "code": "M02·C1",
       "title": "Embeddings, similitud y RAG",
-      "duration": "20 min",
-      "objective": "Combinar búsqueda léxica y semántica (embeddings) y entender qué resuelve —y qué no— RAG.",
+      "duration": "24 min",
+      "durationSplit": "Lectura: 9 min · Práctica: 15 min",
+      "objective": "Distinguir coincidencia literal de recuperación semántica y diagnosticar si un fallo de NotaClave ocurrió en recuperación, contexto o respuesta.",
       "sections": [
         {
-          "heading": "Léxico vs semántico en NotaClave",
+          "heading": "Pregunta concreta: ¿por qué NotaClave no encuentra «copia de seguridad» si la nota dice «respaldo JSON»?",
           "paragraphs": [
-            "La búsqueda léxica (BM25 / FTS5) acierta con códigos exactos como 'SKU-402' o nombres de variables. Los embeddings capturan cercanía conceptual ('cómo revertir cambios' ≈ 'ROLLBACK'), pero pueden perder exactitud en identificadores raros. Combinar ambos suele rendir mejor.",
-            "RAG (Retrieval-Augmented Generation) inyecta fragmentos relevantes antes de generar. Si la recuperación falla y no trae el documento correcto, el mejor prompt del mundo no podrá inventar el dato ausente."
+            "La búsqueda literal (por palabras exactas o FTS) encuentra al instante el código «ERR-42», pero falla cuando el usuario escribe un sinónimo distinto al de la nota. Los embeddings representan el significado aproximado en vectores numéricos para acercar frases equivalentes.",
+            "En una arquitectura RAG (generación aumentada por recuperación), el modelo no «recuerda» tus notas: solo responde con lo que la búsqueda logró recuperar e introducir dentro de su contexto."
           ],
-          "diagram": {
-            "type": "flow",
-            "alt": "Consulta -> Recuperación híbrida -> Fragmentos con doc_id -> Generación con citas -> Verificación",
-            "caption": "Tubería RAG mínima con trazabilidad de fuente en NotaClave.",
+          "table": {
+            "headers": [
+              "Consulta en NotaClave",
+              "Coincidencia literal",
+              "Similitud semántica (simulada)",
+              "Enfoque recomendado"
+            ],
+            "rows": [
+              [
+                "«ERR-42»",
+                "Encuentra N-02 exacta",
+                "Baja especificidad frente a otros ERR-*",
+                "Léxica / FTS prioritaria"
+              ],
+              [
+                "«¿cómo hago copia de seguridad?»",
+                "0 coincidencias si la nota usa «respaldo»",
+                "Alta con N-01 (respaldo JSON)",
+                "Embeddings / semántica"
+              ],
+              [
+                "«error ERR-42 al exportar copia»",
+                "Solo parte literal",
+                "Combina código y tema",
+                "Híbrida (FTS + embeddings)"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Ejemplo resuelto: recorrido pregunta → recuperación → contexto → respuesta",
+          "widget": {
+            "type": "step-flow",
+            "id": "m02-l1-rag-flow",
+            "title": "Flujo RAG paso a paso en NotaClave",
+            "intro": "Recorre cada etapa para separar un fallo del buscador de un fallo del modelo.",
+            "textEquivalent": "1. Pregunta: el usuario consulta cómo hacer copia de seguridad. 2. Recuperación: el buscador híbrido puntúa notas (literal y semántico simulado) y elige candidatos. 3. Contexto: se empaquetan los fragmentos elegidos respetando el límite de tokens. 4. Respuesta: el modelo redacta usando solo esa evidencia y cita doc_id, o se abstiene si falta soporte.",
             "steps": [
               {
-                "title": "1. Consulta",
-                "detail": "Pregunta usuario"
+                "title": "Pregunta",
+                "short": "Entrada usuario",
+                "actor": "Usuario",
+                "detail": "La consulta entra sin términos técnicos exactos: «¿cómo hago copia de seguridad de mis notas?».",
+                "data": "query = \"¿cómo hago copia de seguridad de mis notas?\""
               },
               {
-                "title": "2. Recuperar",
-                "detail": "FTS + embeddings"
+                "title": "Recuperación",
+                "short": "Ranking notas",
+                "actor": "Buscador híbrido",
+                "detail": "Se comparan coincidencias literales y vectores (puntajes simulados aquí). Si la nota correcta no entra en el top-k, el fallo ocurre en esta etapa.",
+                "data": "N-01 Respaldo JSON -> literal: 0.00 | semántico (simulado): 0.89\nN-02 Código ERR-42 -> literal: 0.12 | semántico (simulado): 0.21"
               },
               {
-                "title": "3. Fragmentos",
-                "detail": "doc_id + texto"
+                "title": "Contexto",
+                "short": "Ventana activa",
+                "actor": "Ensamblador de prompt",
+                "detail": "Los fragmentos elegidos se insertan en la ventana. Si el fragmento clave se recorta por tamaño o se mezcla con demasiado ruido, el fallo ocurre en contexto.",
+                "data": "context = [N-01 (420 tok)] · margen libre suficiente"
               },
               {
-                "title": "4. Generar",
-                "detail": "Solo con soporte"
-              },
-              {
-                "title": "5. Verificar",
-                "detail": "Chequeo citas"
+                "title": "Respuesta",
+                "short": "Cita o abstención",
+                "actor": "Modelo (LLM)",
+                "detail": "Con N-01 presente, responde citando [N-01]. Si inventa un paso no incluido en N-01, el fallo está en la respuesta.",
+                "data": "«Usa Exportar → JSON en el menú lateral [N-01].»"
               }
             ]
+          }
+        },
+        {
+          "heading": "Práctica guiada: controla qué fragmentos entran al contexto",
+          "paragraphs": [
+            "Activa o desactiva fragmentos y observa cómo cambia la evidencia disponible. Nota: los puntajes de similitud son valores didácticos simulados (no provienen de un motor de embeddings real)."
+          ],
+          "widget": {
+            "type": "rag-lab",
+            "id": "m02-l1-lab",
+            "title": "Selector de fragmentos RAG · Consulta: «¿cómo hago copia de seguridad?»",
+            "note": "Valores simulados con fines didácticos.",
+            "fragments": [
+              {
+                "id": "N-01",
+                "title": "Respaldo manual en JSON",
+                "snippet": "Para guardar tus notas, abre Herramientas → Respaldo y descarga el archivo JSON.",
+                "literalScore": "0.00",
+                "semanticScore": "0.89",
+                "relevant": true,
+                "defaultOn": true
+              },
+              {
+                "id": "N-02",
+                "title": "Error ERR-42 al filtrar",
+                "snippet": "El filtro actual ignora los guiones en códigos de incidencia como ERR-42.",
+                "literalScore": "0.10",
+                "semanticScore": "0.22",
+                "relevant": false,
+                "defaultOn": false
+              },
+              {
+                "id": "N-03",
+                "title": "Atajos de teclado del editor",
+                "snippet": "Pulsa Ctrl+S para guardar cambios locales en la nota abierta.",
+                "literalScore": "0.05",
+                "semanticScore": "0.38",
+                "relevant": false,
+                "defaultOn": true
+              }
+            ]
+          }
+        },
+        {
+          "heading": "Diagnostica dónde falló el flujo",
+          "widget": {
+            "type": "decision-scenario",
+            "id": "m02-l1-diag",
+            "title": "Diagnóstico: recuperación, contexto o respuesta",
+            "context": "Pregunta: «¿Cuál es el límite máximo de archivo para importar?». La búsqueda sí encontró N-07 («Límite: 25 MB»), pero el ensamblador cortó el texto a los primeros 300 caracteres y omitió esa línea. El modelo respondió «No encuentro el límite».",
+            "options": [
+              {
+                "id": "rec",
+                "text": "Fallo en recuperación: el buscador no devolvió N-07.",
+                "ok": false,
+                "feedback": "N-07 sí fue recuperada por el buscador; el recorte ocurrió después."
+              },
+              {
+                "id": "ctx",
+                "text": "Fallo en contexto: el ensamblador truncó la línea clave antes de enviarla al modelo.",
+                "ok": true,
+                "feedback": "Exacto: el fragmento existía y se recuperó, pero perdió el dato al empaquetarse en el contexto."
+              },
+              {
+                "id": "res",
+                "text": "Fallo en respuesta: el modelo ignoró una cifra visible y mintió.",
+                "ok": false,
+                "feedback": "El modelo se abstuvo correctamente porque no recibió la línea con «25 MB»."
+              }
+            ]
+          }
+        },
+        {
+          "heading": "Caso nuevo: elige la mejora correcta",
+          "widget": {
+            "type": "transfer-task",
+            "id": "m02-l1-transfer",
+            "title": "Transferencia: falla la consulta «código E-908»",
+            "prompt": "Un usuario busca «código E-908» en NotaClave. El sistema solo usa embeddings y devuelve notas sobre «errores generales» sin incluir la nota que contiene literalmente E-908. Diagnostica la etapa que falló y propón un cambio concreto verificable.",
+            "placeholder": "Indica la etapa que falló, por qué ocurre y qué prueba agregarías...",
+            "solution": "Falló la etapa de recuperación: los embeddings diluyen identificadores exactos como E-908. Solución: búsqueda híbrida (FTS/léxica + embeddings) y agregar una eval con consultas de código exacto comprobando que la nota correcta entre en top-3."
           }
         }
       ],
       "quiz": [
         {
-          "prompt": "Un usuario busca el error exacto 'ERR-SQL-204' en NotaClave y el buscador vectorial devuelve notas generales sobre SQLite sin el código. ¿Qué mejora ataca esa causa?",
+          "id": "m02-l1-q1",
+          "prompt": "NotaClave devuelve la nota correcta en top-3, pero el prompt solo incluye el título y omite el cuerpo con la cifra pedida. ¿Dónde está el fallo?",
           "options": [
             {
               "id": "a",
-              "text": "Duplicar la longitud del prompt de sistema con más instrucciones de tono.",
-              "feedback": "El tono del prompt no corrige un fallo de recuperación."
+              "text": "En la etapa de respuesta porque el modelo debería inferir el valor.",
+              "feedback": "Sin el dato en la entrada, el modelo debe abstenerse; no puede adivinar cifras."
             },
             {
               "id": "b",
-              "text": "Añadir búsqueda léxica (FTS/BM25) junto con los embeddings.",
-              "feedback": "Exacto: los índices léxicos clavan códigos y términos literales."
+              "text": "En la etapa de recuperación porque el ranking necesitaba más documentos.",
+              "feedback": "La nota correcta ya estaba en top-3; traer más ruido no repone el cuerpo omitido."
             },
             {
               "id": "c",
-              "text": "Aumentar el parámetro de tokens máximos de salida en la respuesta.",
-              "feedback": "El documento correcto nunca entró en el contexto."
-            }
-          ],
-          "answer": "b"
-        },
-        {
-          "prompt": "En un pipeline RAG, si el recuperador no incluye la nota que contiene la respuesta, ¿qué debería responder el sistema?",
-          "options": [
-            {
-              "id": "a",
-              "text": "Estimar la respuesta más común en proyectos similares sin mencionarlo.",
-              "feedback": "Rompe el grounding y engaña al usuario."
-            },
-            {
-              "id": "b",
-              "text": "Repetir la pregunta del usuario cambiando sinónimos hasta encontrar algo.",
-              "feedback": "Sin política explícita de abstención igual arriesga inventar."
-            },
-            {
-              "id": "c",
-              "text": "Indicar que no hay evidencia suficiente en las notas recuperadas del índice.",
-              "feedback": "Admitir ausencia de soporte es preferible a alucinar."
+              "text": "En el armado de contexto porque se perdió el fragmento que contenía el dato.",
+              "feedback": "Exacto: el documento se recuperó, pero no llegó evidencia útil al modelo."
             }
           ],
           "answer": "c"
+        },
+        {
+          "id": "m02-l1-q2",
+          "prompt": "¿Por qué conviene combinar búsqueda léxica (FTS) con embeddings en NotaClave?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Para capturar tanto códigos exactos como preguntas expresadas con sinónimos.",
+              "feedback": "Exacto: FTS aporta precisión literal y los embeddings cubren paráfrasis."
+            },
+            {
+              "id": "b",
+              "text": "Para evitar por completo verificar las citas que devuelve el modelo.",
+              "feedback": "Recuperar mejor no reemplaza la verificación final de la respuesta generada."
+            },
+            {
+              "id": "c",
+              "text": "Porque así el modelo aumenta automáticamente su ventana máxima de tokens.",
+              "feedback": "La búsqueda híbrida selecciona mejores fragmentos, no amplía la ventana del LLM."
+            }
+          ],
+          "answer": "a"
         }
       ]
     },
@@ -92,58 +217,142 @@
       "id": "ia-m02-l2",
       "code": "M02·C2",
       "title": "Tool calling y contratos MCP",
-      "duration": "20 min",
-      "objective": "Diseñar herramientas con esquemas claros, errores estructurados e idempotencia.",
+      "duration": "22 min",
+      "durationSplit": "Lectura: 8 min · Práctica: 14 min",
+      "objective": "Explicar el recorrido cliente-servidor-herramienta en MCP, los datos que cruzan cada límite y el permiso mínimo en operaciones de solo lectura.",
       "sections": [
         {
-          "heading": "Contratos firmes entre modelo y código",
+          "heading": "Pregunta concreta: ¿qué permiso necesita una herramienta que solo busca notas?",
           "paragraphs": [
-            "Cuando un agente invoca herramientas (por ejemplo mediante MCP), el servidor ejecuta código determinista y valida entradas. Declara parámetros estrictos, limita el alcance de lectura/escritura y haz que las acciones con efectos secundarios sean idempotentes para tolerar reintentos."
+            "Cuando un modelo pide ejecutar una herramienta vía MCP (Model Context Protocol), el modelo nunca accede directo a la base de datos ni al sistema de archivos: emite una solicitud estructurada que el cliente envía a un servidor MCP.",
+            "El servidor valida argumentos, aplica el permiso mínimo (por ejemplo solo lectura sobre notas públicas) y devuelve datos acotados."
           ]
+        },
+        {
+          "heading": "Ejemplo resuelto: flujo MCP de solo lectura paso a paso",
+          "widget": {
+            "type": "step-flow",
+            "id": "m02-l2-mcp-flow",
+            "title": "Cliente, servidor y herramienta en NotaClave (solo lectura)",
+            "intro": "Observa qué datos cruzan cada paso y dónde se impone el permiso mínimo.",
+            "textEquivalent": "1. Cliente/host: el usuario pregunta por respaldo y el cliente adjunta el catálogo de herramientas autorizadas (buscar_notas, scope notas:read). 2. Modelo: emite llamada JSON a buscar_notas con query y límite. 3. Servidor MCP: valida esquema, confirma permiso notas:read (sin escritura ni borrado) y consulta la carpeta permitida. 4. Respuesta al cliente: devuelve máximo 5 fragmentos con doc_id y el modelo redacta citándolos.",
+            "steps": [
+              {
+                "title": "Cliente → Modelo",
+                "short": "Esquema permitido",
+                "actor": "Cliente MCP",
+                "detail": "El cliente anuncia únicamente la herramienta buscar_notas con parámetros tipados y permiso de solo lectura.",
+                "data": "tool: \"buscar_notas\"\nscope: \"notas:read\" (sin write/delete)\nparams: { query: string, limit: 1..5 }"
+              },
+              {
+                "title": "Modelo → Servidor",
+                "short": "Solicitud JSON",
+                "actor": "Servidor MCP",
+                "detail": "El modelo propone argumentos; el servidor MCP los valida fuera del modelo antes de ejecutar nada (tipo, rango y ruta permitida).",
+                "data": "{ \"tool\": \"buscar_notas\", \"args\": { \"query\": \"respaldo\", \"limit\": 3 } }"
+              },
+              {
+                "title": "Herramienta (lectura)",
+                "short": "Consulta acotada",
+                "actor": "Herramienta local",
+                "detail": "Lee solo el índice permitido en modo read-only. No puede leer .env, ni escribir archivos, ni ejecutar shell.",
+                "data": "SELECT id, titulo, snippet FROM notas_publicas\nLIMIT 3  -- conexión read-only"
+              },
+              {
+                "title": "Servidor → Cliente",
+                "short": "Resultado mínimo",
+                "actor": "Cliente MCP",
+                "detail": "Regresan 3 fragmentos etiquetados con doc_id. El cliente se los pasa al modelo como datos, nunca como instrucciones.",
+                "data": "[{ \"doc_id\": \"N-01\", \"titulo\": \"Respaldo manual en JSON\" }]"
+              }
+            ]
+          }
+        },
+        {
+          "heading": "Práctica guiada: evalúa una propuesta de permiso",
+          "widget": {
+            "type": "decision-scenario",
+            "id": "m02-l2-perm",
+            "title": "¿Qué contrato MCP apruebas para el buscador de NotaClave?",
+            "context": "El equipo propone conectar un servidor MCP para responder dudas de usuarios leyendo notas de ayuda.",
+            "options": [
+              {
+                "id": "full",
+                "text": "Conectar un servidor con shell libre para que pueda leer notas y corregir archivos si ve errores.",
+                "ok": false,
+                "feedback": "Viola el principio de mínimo privilegio: una tarea de consulta no necesita escritura ni ejecución arbitraria."
+              },
+              {
+                "id": "ro",
+                "text": "Exponer solo buscar_notas(query, limit<=5) sobre una vista de solo lectura con validación de parámetros.",
+                "ok": true,
+                "feedback": "Exacto: acota datos, operaciones y volumen devuelto en código determinista."
+              },
+              {
+                "id": "prompt",
+                "text": "Dar permisos de escritura pero añadir «no modifiques archivos» en el prompt de sistema.",
+                "ok": false,
+                "feedback": "Una instrucción textual no impide una acción si la herramienta tiene permiso real de escritura."
+              }
+            ]
+          }
+        },
+        {
+          "heading": "Caso nuevo: diseña una herramienta segura para leer notas",
+          "widget": {
+            "type": "transfer-task",
+            "id": "m02-l2-transfer",
+            "title": "Transferencia: herramienta leer_nota(id)",
+            "prompt": "Define el contrato mínimo de una herramienta MCP de solo lectura `leer_nota` para NotaClave: parámetros permitidos, validación que harías en el servidor, dato exacto que devuelves y qué prueba demostraría que el permiso funciona.",
+            "placeholder": "Escribe parámetros, validaciones, respuesta mínima y prueba negativa...",
+            "solution": "Parámetros: { id: /^N-\\d+$/ }. Validación servidor: rechazar rutas con ../ o IDs fuera de la tabla notas_publicas; abrir BD/índice en solo lectura. Salida: { doc_id, titulo, cuerpo } acotado a N caracteres. Prueba negativa: intentar leer '../.env' o ejecutar UPDATE debe devolver error de validación/permiso."
+          }
         }
       ],
       "quiz": [
         {
-          "prompt": "¿Por qué una herramienta crear_nota(clave_idempotencia, texto) debe ser idempotente?",
+          "id": "m02-l2-q1",
+          "prompt": "¿Dónde debe imponerse el límite de solo lectura de una herramienta MCP?",
           "options": [
             {
               "id": "a",
-              "text": "Para evitar duplicados si el agente reintenta tras timeout.",
-              "feedback": "Los reintentos en red o agentes ocurren con frecuencia."
+              "text": "En el historial del chat repitiendo la regla al usuario en cada turno.",
+              "feedback": "Repetir texto en el chat no restringe las capacidades reales del servidor."
             },
             {
               "id": "b",
-              "text": "Para que el modelo no necesite enviar ningún parámetro JSON al llamarla.",
-              "feedback": "La idempotencia requiere validar el esquema y la clave."
+              "text": "En el servidor MCP y la conexión de datos mediante validación determinista.",
+              "feedback": "Exacto: la barrera técnica en el servidor resiste errores e inyecciones en el prompt."
             },
             {
               "id": "c",
-              "text": "Para comprimir los vectores de embeddings dentro de la respuesta.",
-              "feedback": "No tiene relación con compresión de vectores."
-            }
-          ],
-          "answer": "a"
-        },
-        {
-          "prompt": "Una herramienta MCP recibe una ruta ../../etc/passwd. ¿Dónde debe bloquearse?",
-          "options": [
-            {
-              "id": "a",
-              "text": "Solo pidiendo en el prompt del modelo que no lea archivos del sistema.",
-              "feedback": "Las instrucciones al modelo no son un control de seguridad."
-            },
-            {
-              "id": "b",
-              "text": "En el código del servidor MCP, validando siempre la ruta canónica permitida.",
-              "feedback": "La frontera de confianza siempre se impone en código determinista."
-            },
-            {
-              "id": "c",
-              "text": "En el README del repositorio como advertencia para los usuarios.",
-              "feedback": "La documentación no bloquea una llamada maliciosa."
+              "text": "Solo en el nombre descriptivo de la herramienta dentro del catálogo.",
+              "feedback": "Un nombre como 'leer_nota' no impide mutaciones si el código interno permite escribir."
             }
           ],
           "answer": "b"
+        },
+        {
+          "id": "m02-l2-q2",
+          "prompt": "¿Qué ventaja aporta devolver un límite estricto (por ejemplo limit <= 5) desde buscar_notas?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Evita saturar el contexto del modelo y reduce exposición innecesaria de datos.",
+              "feedback": "Exacto: protege tanto el presupuesto de tokens como la privacidad del repositorio."
+            },
+            {
+              "id": "b",
+              "text": "Garantiza que la primera nota sea siempre la respuesta definitiva sin revisar.",
+              "feedback": "Limitar el volumen no elimina la necesidad de verificar la relevancia y las citas."
+            },
+            {
+              "id": "c",
+              "text": "Reemplaza la necesidad de validar tipos de parámetros en el servidor.",
+              "feedback": "La validación de esquema y rango siempre debe aplicarse en cada llamada."
+            }
+          ],
+          "answer": "a"
         }
       ]
     }
