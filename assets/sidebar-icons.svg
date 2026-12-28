@@ -2,17 +2,8 @@
   <symbol id="book" viewBox="0 0 24 24">
     <path d="M12 5.8C9.3 3.7 6 3.4 2.5 4.5v14.2c3.5-1 6.8-.7 9.5 1.5 2.7-2.2 6-2.5 9.5-1.5V4.5c-3.5-1.1-6.8-.8-9.5 1.3Zm0 0v14.4" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/>
   </symbol>
-  <symbol id="python" viewBox="-20 -20 1064 1064">
-    <g fill="none" stroke="currentColor" stroke-width="60" stroke-linejoin="round">
-      <path d="M300 99C390 29 592 18 680 81c42 30 55 79 55 171 0 103-14 180-52 210-39 31-156 20-247 18-149-4-203 64-222 245C95 716 17 623 17 491c0-116 56-203 132-203h423v-52H294V169c0-28 1-52 6-70Z"/>
-      <path d="M300 99C390 29 592 18 680 81c42 30 55 79 55 171 0 103-14 180-52 210-39 31-156 20-247 18-149-4-203 64-222 245C95 716 17 623 17 491c0-116 56-203 132-203h423v-52H294V169c0-28 1-52 6-70Z" transform="rotate(180 512 512)"/>
-    </g>
-    <circle cx="389" cy="148" r="33" fill="currentColor"/><circle cx="635" cy="876" r="33" fill="currentColor"/>
-  </symbol>
-  <symbol id="english" viewBox="0 0 24 24">
-    <path d="M21 11c0 4-4 7-9 7H9l-4 2 1-4a6 6 0 0 1-3-5c0-4 4-7 9-7s9 3 9 7Z" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/>
-    <g fill="currentColor"><circle cx="8" cy="11" r="1"/><circle cx="12" cy="11" r="1"/><circle cx="16" cy="11" r="1"/></g>
-  </symbol>
+  <symbol id="python" viewBox="0 0 64 64"><g><rect width="64" height="64" rx="15" fill="#34779e"/><g transform="translate(11 11) scale(.041015625)"><path fill="#fff" d="M300 99C390 29 592 18 680 81c42 30 55 79 55 171 0 103-14 180-52 210-39 31-156 20-247 18-149-4-203 64-222 245C95 716 17 623 17 491c0-116 56-203 132-203h423v-52H294V169c0-28 1-52 6-70Z"/><path fill="#ffda55" d="M300 99C390 29 592 18 680 81c42 30 55 79 55 171 0 103-14 180-52 210-39 31-156 20-247 18-149-4-203 64-222 245C95 716 17 623 17 491c0-116 56-203 132-203h423v-52H294V169c0-28 1-52 6-70Z" transform="rotate(180 512 512)"/><circle cx="389" cy="148" r="35" fill="#34779e"/><circle cx="635" cy="876" r="35" fill="#34779e"/></g></g></symbol>
+  <symbol id="english" viewBox="0 0 64 64"><g><rect width="64" height="64" rx="15" fill="#329dc7"/><path d="M32 17c10.5 0 18.5 6.8 18.5 15.1s-8 15-18.5 15c-1.8 0-3.4-.2-5-.6l-9 5 2-8.2a13.9 13.9 0 0 1-6.5-11.2C13.5 23.8 21.5 17 32 17Z" fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/><g fill="#fff"><circle cx="25" cy="32" r="2"/><circle cx="32" cy="32" r="2"/><circle cx="39" cy="32" r="2"/></g></g></symbol>
   <symbol id="folder" viewBox="0 0 24 24">
     <path d="M3 8V5a1 1 0 0 1 1-1h5l3 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Zm0 2h18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/>
   </symbol>
@@ -22,45 +13,25 @@
   <symbol id="microphone" viewBox="0 0 24 24">
     <g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M6 11v1a6 6 0 0 0 12 0v-1m-6 7v3m-3 0h6"/></g>
   </symbol>
-  <symbol id="progress" viewBox="0 0 24 24">
-    <g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M7 15v-4m5 4V7m5 8V4"/></g>
-  </symbol>
-  <symbol id="glossary" viewBox="0 0 24 24">
-    <g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm-2 15a2 2 0 0 1 2-2h12M8 7h6m-6 3h4"/></g>
-  </symbol>
-  <symbol id="review" viewBox="0 0 24 24">
-    <g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></g>
-  </symbol>
-  <symbol id="backup" viewBox="0 0 24 24">
-    <g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10m-4-4 4 4 4-4M4 13v6h16v-6"/></g>
-  </symbol>
-  <symbol id="import" viewBox="0 0 24 24">
-    <g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5h7l2 2h9v12H3Zm9 3v6m-3-3 3 3 3-3"/></g>
-  </symbol>
-  <symbol id="diploma" viewBox="0 0 24 24">
-    <g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="m9 13-2 8 5-3 5 3-2-8"/></g>
-  </symbol>
-  <symbol id="reset" viewBox="0 0 24 24">
-    <g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 2 7m-2-7V5m0 6h6"/></g>
-  </symbol>
-  <symbol id="license" viewBox="0 0 24 24">
-    <g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="12" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v2"/></g>
-  </symbol>
+  <symbol id="progress" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="4" height="9" rx="1"/><rect x="10" y="8" width="4" height="12" rx="1"/><rect x="17" y="4" width="4" height="16" rx="1"/></g></symbol>
+  <symbol id="glossary" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21H7a3 3 0 0 1 0-6h13V3H7a3 3 0 0 0-3 3v12M8 3v12m3-8h6m-6 3h6m2 5v6"/></g></symbol>
+  <symbol id="review" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12H7"/></g></symbol>
+  <symbol id="backup" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 17h3a3.5 3.5 0 0 0 .8-6.9 6.5 6.5 0 0 0-12.2-2 4.5 4.5 0 0 0-.1 8.9H8m4 3V10m-4 4 4-4 4 4"/></g></symbol>
+  <symbol id="import" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-3M12 2v13m-4-4 4 4 4-4"/></g></symbol>
+  <symbol id="diploma" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 2 .8 2.1-.1 1.2 1.8 1.8 1.2-.1 2.1.8 2-.8 2 .1 2.1-1.8 1.2-1.2 1.8-2.1-.1-2 .8-2-.8-2.1.1-1.2-1.8-1.8-1.2.1-2.1-.8-2 .8-2-.1-2.1 1.8-1.2 1.2-1.8 2.1.1zM8 17v5l4-2 4 2v-5"/></g></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 8A8.25 8.25 0 1 1 4.2 16M4.5 3.4V8h4.6"/></g></symbol>
+  <symbol id="license" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></g></symbol>
   <symbol id="certamen-prep" viewBox="0 0 24 24">
     <g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2 1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1Zm0 7 2 2 4-4"/></g>
   </symbol>
-  <symbol id="optimizacion" viewBox="0 0 24 24">
-    <g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M4 19h16M5 17V5M6 15l4-5 4 3 5-7"/>
-      <circle cx="19" cy="6" r="1.5" fill="currentColor" stroke="none"/>
-    </g>
-  </symbol>
+  <symbol id="optimizacion" viewBox="0 0 64 64"><g><rect width="64" height="64" rx="15" fill="#20a473"/><g fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16v32h33"/><path d="m20 40 10-11 8 6 11-14m-8 0h8v8"/></g></g></symbol>
   <symbol id="certamen" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6Zm9 0v5h4M9 12h7m-7 4h7" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="web" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></g></symbol>
-  <symbol id="redes" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="4" rx="1"/><rect x="2" y="17" width="6" height="4" rx="1"/><rect x="16" y="17" width="6" height="4" rx="1"/><path d="M12 7v5M5 17v-5h14v5"/></g></symbol>
-  <symbol id="db" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8v-13M4.5 12c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8"/></g></symbol>
-  <symbol id="ia" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/><path d="M18.5 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8Z"/></g></symbol>
-  <symbol id="aed" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M10.7 7.1 7.2 15.8M13.3 7.1l3.5 8.7M8.5 18h7"/></g></symbol>
-  <symbol id="linux" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m5 0h5"/></g></symbol>
+  <symbol id="web" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" color="#fff"><rect width="24" height="24" rx="6.2" fill="#a360d4" stroke="none"/><g transform="translate(3.4 3.4) scale(.715)"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7.5h14M5 16.5h14"/></g></g></symbol>
+  <symbol id="redes" viewBox="0 0 24 24"><g color="#fff"><rect width="24" height="24" rx="6.2" fill="#e68329" stroke="none"/><g transform="translate(3.4 3.4) scale(.715)"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="4" rx="1"/><rect x="2" y="17" width="6" height="4" rx="1"/><rect x="16" y="17" width="6" height="4" rx="1"/><path d="M12 7v5M5 17v-5h14v5"/></g></g></g></symbol>
+  <symbol id="db" viewBox="0 0 24 24"><g color="#fff"><rect width="24" height="24" rx="6.2" fill="#315697" stroke="none"/><g transform="translate(3.4 3.4) scale(.715)"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8v-13M4.5 12c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8"/></g></g></g></symbol>
+  <symbol id="ia" viewBox="0 0 24 24"><g color="#fff"><rect width="24" height="24" rx="6.2" fill="#6352d3" stroke="none"/><g transform="translate(3.4 3.4) scale(.715)"><path fill="currentColor" stroke="none" d="M12 4c1 5 3 7 8 8-5 1-7 3-8 8-1-5-3-7-8-8 5-1 7-3 8-8ZM19 2c.4 2 1 2.6 3 3-2 .4-2.6 1-3 3-.4-2-1-2.6-3-3 2-.4 2.6-1 3-3Z"/></g></g></symbol>
+  <symbol id="aed" viewBox="0 0 24 24"><g color="#fff"><rect width="24" height="24" rx="6.2" fill="#219a9d" stroke="none"/><g transform="translate(3.4 3.4) scale(.715)"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M10.7 7.1 7.2 15.8M13.3 7.1l3.5 8.7M8.5 18h7"/></g></g></g></symbol>
+  <symbol id="linux" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" color="#f5d16d"><rect width="24" height="24" rx="6.2" fill="#34383b" stroke="none"/><g transform="translate(3.4 3.4) scale(.715)"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></g></g></symbol>
   <symbol id="elec" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9 3v4m6-4v4M9 17v4m6-4v4M3 9h4m-4 6h4m10-6h4m-4 6h4"/></g></symbol>
+<symbol id="gauge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m12 12 4-4M6 12h.1m2-4h.1m4-2h.1m5.9 6h.1M7 17h10"/></g></symbol>
 </svg>

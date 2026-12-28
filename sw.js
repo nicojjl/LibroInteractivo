@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "a444a1a39e";
+const CACHE_VERSION = "1b1699cc96";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -29,12 +29,11 @@ const PRECACHE_SHELL = [
   "assets/icon-512-maskable.png",
   "assets/icon-512.png",
   "assets/optimizacion-blood.wasm",
-  "assets/python-logo.png",
   "assets/sidebar-icons.svg",
   "blood/optimizacion/kernels.mjs",
   "css/lenguajes.css?v=67dd423f",
   "css/pasos-idea.css?v=1ff09ce1",
-  "css/ui-shell.css?v=aa68373c",
+  "css/ui-shell.css?v=8c184073",
   "data/certamenes/m1.js",
   "data/certamenes/m10.js",
   "data/certamenes/m11.js",
@@ -63,7 +62,7 @@ const PRECACHE_SHELL = [
   "index.html",
   "js/app/certamen.js?v=6f159c1d",
   "js/app/html.js?v=0f1fdb13",
-  "js/app/nav.js?v=da4f780e",
+  "js/app/nav.js?v=fb23e0e5",
   "js/app/progress.js?v=3fe7e881",
   "js/app/render.js?v=d5cd3f4f",
   "js/app/search.js?v=48432bcd",
@@ -75,7 +74,7 @@ const PRECACHE_SHELL = [
   "js/seo-redirect.js",
   "js/storage.js?v=43b3a06a",
   "js/tel335-route.js",
-  "js/ui-shell.js?v=40c046d5",
+  "js/ui-shell.js?v=2a29562b",
   "manifest.webmanifest?v=062ac110",
   "optimizacion/data/caso-telematico.json",
   "optimizacion/data/encargos.json",

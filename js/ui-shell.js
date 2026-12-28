@@ -458,9 +458,56 @@
   UI.readShellPrefs = readShellPrefs;
   UI.applyShellPrefs = applyShellPrefs;
 
+  function initCoursePanel() {
+    const nav = document.getElementById("chapter-nav");
+    const wide = window.matchMedia("(min-width: 901px)");
+    let openId;
+    const roots = () => nav.querySelectorAll(":scope > ul > .nav-group");
+    const sync = () => {
+      for (const group of roots()) {
+        const open = wide.matches && group.dataset.nodeId === openId;
+        group.classList.toggle("course-panel-open", open);
+        const expanded = wide.matches ? open : group.classList.contains("is-expanded");
+        group.querySelectorAll(":scope > .nav-row > button").forEach((button) => {
+          button.setAttribute("aria-expanded", String(expanded));
+        });
+      }
+    };
+    const close = (restoreFocus = false) => {
+      if (!openId) return;
+      const trigger = [...roots()].find((group) => group.dataset.nodeId === openId)
+        ?.querySelector(".nav-course-btn");
+      openId = undefined;
+      sync();
+      if (restoreFocus) trigger?.focus();
+    };
+    UI.toggleCoursePanel = (group) => {
+      if (!wide.matches || !group.querySelector(":scope > .nav-course-root")) return;
+      if (openId === group.dataset.nodeId) {
+        close();
+        return false;
+      }
+      openId = group.dataset.nodeId;
+      sync();
+      return true;
+    };
+    new MutationObserver(sync).observe(nav, { childList: true });
+    wide.addEventListener("change", () => { close(); sync(); });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && openId) close(true);
+    });
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".nav-course-root, .course-panel-open > .nav-children") ||
+          event.target.closest(".course-panel-open > .nav-children a[href]")) close();
+    });
+    window.addEventListener("hashchange", () => close());
+    sync();
+  }
+
   function boot() {
     initCollapsibleProgress();
     initCustomizePanel();
+    initCoursePanel();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

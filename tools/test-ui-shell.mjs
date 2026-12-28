@@ -44,6 +44,25 @@ try {
   assert.ok(headerCollapsedPx < 130, `Header plegado debe ser compacto (fue ${headerCollapsedPx} px)`);
   if (WRITE_SHOTS) await page.screenshot({ path: path.join(SHOTS, "after-collapsed-1280.png") });
 
+  const sidebar = page.locator("#sidebar");
+  const python = page.getByRole("button", { name: "Python", exact: true });
+  const coursePanel = page.locator("#nav-children-course-python");
+  assert.equal(await sidebar.evaluate((node) => getComputedStyle(node).borderRadius), "0px");
+  assert.equal(await page.getByRole("button", { name: "Electrónica digital", exact: true }).count(), 0);
+  await python.click();
+  await coursePanel.waitFor({ state: "visible" });
+  assert.ok((await coursePanel.boundingBox()).x >= (await sidebar.boundingBox()).width);
+  assert.equal(await coursePanel.evaluate((node) => getComputedStyle(node).borderRadius), "16px");
+  const basicTrack = coursePanel.getByRole("button", { name: "Python - Básico", exact: true });
+  if (await basicTrack.getAttribute("aria-expanded") !== "true") await basicTrack.click();
+  const module = coursePanel.locator('[data-node-id="mod-0"] > .nav-row > .nav-module-btn');
+  await module.waitFor();
+  if (await module.getAttribute("aria-expanded") !== "true") await module.click();
+  await coursePanel.locator('a.nav-label[href="#m0-leccion-1"]').waitFor();
+  await page.keyboard.press("Escape");
+  await coursePanel.waitFor({ state: "hidden" });
+  assert.equal(await python.evaluate((node) => document.activeElement === node), true);
+
   // 2. Desplegar Progreso por teclado (Enter), verificar porcentajes alineados y enlace detallado
   await page.locator("#sidebar-progress-toggle").focus();
   await page.keyboard.press("Enter");
