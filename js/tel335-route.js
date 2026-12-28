@@ -568,18 +568,36 @@
         `
       : "";
 
+    function looksLikeCode(txt) {
+      const s = String(txt || "").trim();
+      if (!s) return false;
+      const lines = s.split("\n").map((l) => l.trim()).filter(Boolean);
+      const codeLines = lines.filter((l) => /[{}\[\];]|<\/?[a-z][\w-]*[\s>]|^(SELECT|INSERT|UPDATE|DELETE|CREATE|git |curl |npm |node |adb |HTTP\/|class |function |const |let |var |diff )/i.test(l)).length;
+      return codeLines > 0 && codeLines >= Math.ceil(lines.length / 2);
+    }
+    function renderEvidenceBody(text) {
+      if (looksLikeCode(text)) {
+        return html`<pre class="code-block tel335-io-code"><code>${text}</code></pre>`;
+      }
+      const blocks = String(text || "").split(/\n+/).map((l) => l.trim()).filter(Boolean);
+      return html`<div class="tel335-io-text">${blocks.map((line) => {
+        const isLabel = /^[A-ZÁÉÍÓÚÑ][^:]{2,42}:$/.test(line);
+        return isLabel ? html`<p class="tel335-io-label">${line}</p>` : html`<p>${line}</p>`;
+      })}</div>`;
+    }
+
     const evidenceBlock = lesson.evidence
       ? html`
-          <section class="callout">
+          <section class="callout tel335-evidence-section">
             <h3>Evidencia simulada · ${lesson.evidence.title}</h3>
             <div class="tel335-io-grid">
               <div class="tel335-io-card">
-                <p><strong>Entrada / contexto</strong></p>
-                <pre class="code-block"><code>${lesson.evidence.input}</code></pre>
+                <p class="tel335-io-head"><strong>Entrada / contexto</strong></p>
+                ${renderEvidenceBody(lesson.evidence.input)}
               </div>
               <div class="tel335-io-card">
-                <p><strong>Resultado observado</strong></p>
-                <pre class="code-block"><code>${lesson.evidence.output}</code></pre>
+                <p class="tel335-io-head"><strong>Resultado observado</strong></p>
+                ${renderEvidenceBody(lesson.evidence.output)}
               </div>
             </div>
             <p>${lesson.evidence.note}</p>
