@@ -5,88 +5,94 @@
       "id": "ia-m05-l1",
       "code": "M05·C1",
       "title": "Revisión crítica de diffs de IA",
-      "duration": "20 min",
-      "objective": "Detectar errores sutiles de seguridad, manejo de excepciones y límites en código generado por IA.",
+      "duration": "24 min",
+      "durationSplit": "Lectura: 8 min · Práctica: 16 min",
+      "objective": "Detectar fallos ocultos en diffs generados por IA (especialmente con datos anteriores) y redactar un comentario de revisión accionable.",
       "sections": [
         {
-          "heading": "Los bugs más comunes en parches generados",
+          "heading": "Reporte de usuario y prueba que falla en NotaClave",
           "paragraphs": [
-            "Un LLM tiende a escribir código que «pasa el camino feliz» pero esconde fallos críticos: interpolación de strings en SQL o HTML, bloques except vacíos que tragan errores, falta de límite de filas o dependencias inexistentes. Revisa siempre cada línea añadida."
+            "El parche pasa las notas nuevas, pero al abrir una copia de respaldo anterior a las etiquetas, NotaClave lanza TypeError y deja la lista en blanco. Además, el filtro construye SQL concatenando la cadena del usuario."
           ],
+          "code": "Reporte: «Importé mi respaldo 2024 y la lista quedó vacía.»\nTest: FAIL test_respaldo_antiguo -> TypeError: Cannot read properties of undefined (reading 'map')"
+        },
+        {
+          "heading": "Práctica guiada: inspecciona el diff y redacta el comentario de revisión",
           "widget": {
             "type": "diff-review",
-            "title": "Práctica interactiva: marca la línea vulnerable en el diff de NotaClave",
-            "prompt": "Un asistente propuso este cambio para buscar notas por texto. Haz clic en la(s) línea(s) que introducen un riesgo grave y comprueba tu revisión.",
-            "hint": "Busca cómo se construye la consulta SQL con la entrada del usuario.",
-            "explanation": "La línea 3 interpola directamente q en el SQL (inyección SQL). Debe usarse una consulta parametrizada WHERE titulo LIKE ? con (f'%{q}%',).",
+            "id": "m05-l1-diff",
+            "title": "Diff propuesto en src/notas.js (marca las líneas con fallo)",
+            "prompt": "Pulsa las líneas problemáticas (hay 2 fallos reales: compatibilidad con datos anteriores y consulta insegura). Puedes abrir la pista si lo necesitas.",
+            "hint": "Una línea llama .map() asumiendo que nota.tags siempre existe en respaldos antiguos; la otra interpola ${q} dentro de un SQL en lugar de usar parámetros.",
+            "explanation": "Línea 3 falla con datos anteriores sin campo tags (requiere Array.isArray(nota.tags) ? nota.tags : []). Línea 6 permite inyección SQL al interpolar ${q} en lugar de enlazar parámetro ?.",
+            "commentPrompt": "Redacta tu comentario de revisión (archivo, impacto, caso reproducible y criterio para aceptar el arreglo):",
             "lines": [
-              {
-                "n": 1,
-                "kind": "ctx",
-                "text": "def buscar_notas(conn, q: str, limit: int = 20):"
-              },
-              {
-                "n": 2,
-                "kind": "del",
-                "text": "-    return conn.execute('SELECT id, titulo FROM notas WHERE titulo LIKE ? LIMIT ?', (f'%{q}%', limit)).fetchall()"
-              },
-              {
-                "n": 3,
-                "kind": "add",
-                "text": "+    return conn.execute(f\"SELECT id, titulo FROM notas WHERE titulo LIKE '%{q}%' LIMIT {limit}\").fetchall()",
-                "bug": true
-              },
-              {
-                "n": 4,
-                "kind": "ctx",
-                "text": "    # fin de búsqueda"
-              }
+              { "n": 1, "kind": "ctx", "text": "export function indexarEtiquetas(nota) {" },
+              { "n": 2, "kind": "del", "text": "-  return (nota.tags || []).map(t => t.toLowerCase());" },
+              { "n": 3, "kind": "add", "text": "+  return nota.tags.map(t => t.toLowerCase());", "bug": true },
+              { "n": 4, "kind": "ctx", "text": "}" },
+              { "n": 5, "kind": "ctx", "text": "export function buscarPorTitulo(db, q) {" },
+              { "n": 6, "kind": "add", "text": "+  return db.exec(`SELECT * FROM notas WHERE titulo LIKE '%${q}%'`);", "bug": true },
+              { "n": 7, "kind": "ctx", "text": "}" }
             ]
+          }
+        },
+        {
+          "heading": "Caso nuevo: escribe un comentario de revisión completo",
+          "widget": {
+            "type": "transfer-task",
+            "id": "m05-l1-transfer",
+            "title": "Transferencia: revisión de migración de fechas",
+            "prompt": "Un diff reemplaza `nota.fecha || ''` por `new Date(nota.fecha).toISOString()` y envuelve el guardado en `try { ... } catch { return true; }`. Redacta un comentario de revisión que incluya: archivo, impacto, caso reproducible y criterio para aceptar el arreglo.",
+            "placeholder": "Archivo: ...\nImpacto: ...\nReproducción: ...\nCriterio para aceptar: ...",
+            "solution": "Archivo: src/fechas.js y src/storage.js. Impacto: (1) notas antiguas sin fecha o con cadena inválida lanzan RangeError y rompen la renderización; (2) catch devolviendo true oculta fallos de escritura (ej. cuota llena). Reproducción: cargar nota {id:'1', fecha:null} y simular QuotaExceededError. Criterio para aceptar: validar fecha antes de toISOString() conservando respaldo antiguo, devolver/propagar error explícito al fallar el guardado y añadir pruebas unitarias para ambos casos."
           }
         }
       ],
       "quiz": [
         {
-          "prompt": "En un diff ves except Exception: pass alrededor de una escritura a base de datos. ¿Por qué debes rechazarlo?",
+          "id": "m05-l1-q1",
+          "prompt": "Un diff pasa la prueba con notas creadas hoy, pero quita `(nota.tags || [])` dejando `nota.tags.map(...)`. ¿Qué riesgo introduce?",
           "options": [
             {
               "id": "a",
-              "text": "Porque Python no permite la palabra pass dentro de bloques except.",
-              "feedback": "Python sí lo permite; el riesgo es lógico y operativo."
+              "text": "Mejora el rendimiento de lectura de CSS en pantallas pequeñas.",
+              "feedback": "No guarda relación con CSS ni aporta una mejora medible."
             },
             {
               "id": "b",
-              "text": "Oculta fallos reales y deja la aplicación creyendo que guardó los datos.",
-              "feedback": "Silenciar excepciones destruye trazabilidad e integridad."
+              "text": "Falla con TypeError en respaldos anteriores donde falta la propiedad tags.",
+              "feedback": "Exacto: el camino feliz oculta regresiones sobre datos históricos reales."
             },
             {
               "id": "c",
-              "text": "Porque obliga a cerrar toda la base de datos y borrar el archivo WAL.",
-              "feedback": "No borra archivos; oculta el error real."
+              "text": "Solo afecta a usuarios que activen el tema oscuro en la interfaz.",
+              "feedback": "El fallo ocurre en los datos antes de aplicar estilos de tema."
             }
           ],
           "answer": "b"
         },
         {
-          "prompt": "Al revisar una prueba unitaria generada por IA, ¿qué señal alerta de una prueba débil o falsa?",
+          "id": "m05-l1-q2",
+          "prompt": "¿Qué elementos hacen accionable un comentario de revisión de código?",
           "options": [
             {
               "id": "a",
-              "text": "Usa assertEqual con valores esperados claros y un caso borde.",
-              "feedback": "Eso caracteriza una buena prueba."
+              "text": "Archivo, impacto real, caso reproducible y criterio concreto para aceptar el arreglo.",
+              "feedback": "Exacto: permite reproducir, corregir y verificar sin ida y vuelta ambigua."
             },
             {
               "id": "b",
-              "text": "Ejecuta el código con una base :memory: limpia en cada ejecución.",
-              "feedback": "El aislamiento en memoria es una buena práctica."
+              "text": "Una frase breve como «no me convence, mejóralo» sin citar líneas ni pruebas.",
+              "feedback": "No explica qué falla ni cómo comprobar que quedó corregido."
             },
             {
               "id": "c",
-              "text": "Simula la propia función o solo verifica True.",
-              "feedback": "Si la prueba no ejercita la lógica real, pasa aunque el código falle."
+              "text": "Aprobar con advertencia para no retrasar la fusión del pull request.",
+              "feedback": "Un comentario no impide que el bug llegue a producción."
             }
           ],
-          "answer": "c"
+          "answer": "a"
         }
       ]
     },
@@ -94,58 +100,135 @@
       "id": "ia-m05-l2",
       "code": "M05·C2",
       "title": "Depuración basada en hipótesis",
-      "duration": "20 min",
-      "objective": "Reemplazar parches a ciegas por un ciclo de reproducción, hipótesis falsable y verificación.",
+      "duration": "22 min",
+      "durationSplit": "Lectura: 8 min · Práctica: 14 min",
+      "objective": "Formular hipótesis comprobables y elegir la prueba mínima que confirma o descarta cada una antes de editar código.",
       "sections": [
         {
-          "heading": "Primero reproduce, luego corrige",
-          "paragraphs": [
-            "Cuando una prueba falla, evita pedirle a la IA «arréglalo» tres veces seguidas sin diagnóstico. Escribe un comando mínimo que reproduzca el fallo, formula una hipótesis concreta, inspecciona el dato exacto que la confirma o descarta, y recién entonces aplica el parche más pequeño."
-          ]
+          "heading": "Ejemplo guiado: seguir el flujo hasta aislar la causa",
+          "widget": {
+            "type": "step-flow",
+            "id": "m05-l2-debug-flow",
+            "title": "Depuración con hipótesis en NotaClave",
+            "intro": "Cada paso descarta una causa posible con evidencia en lugar de probar parches a ciegas.",
+            "textEquivalent": "1. Síntoma: buscar 'café' funciona, pero buscar 'cafe' devuelve 0 resultados. 2. Hipótesis A vs B: A = el índice no normalizó tildes al indexar; B = la consulta no normalizó tildes al buscar. 3. Prueba discriminante: inspeccionar ambos valores normalizados en la misma entrada. 4. Causa confirmada: se normalizó la consulta, pero el índice guardó el texto con tilde. 5. Arreglo mínimo + regresión: normalizar también al indexar y añadir prueba unitaria.",
+            "steps": [
+              {
+                "title": "Síntoma",
+                "short": "Caso reproducible",
+                "actor": "Reporte",
+                "detail": "Con una nota «Café molido», buscar 'café' devuelve 1 resultado y buscar 'cafe' devuelve 0.",
+                "data": "query('café') -> 1\nquery('cafe') -> 0"
+              },
+              {
+                "title": "Hipótesis A vs B",
+                "short": "Dos causas plausibles",
+                "actor": "Desarrollador",
+                "detail": "A: el índice se guardó sin quitar tildes. B: la consulta no pasa por quitarTildes().",
+                "data": "A: nota.key === 'café molido'\nB: normQuery === 'cafe' vs 'café'"
+              },
+              {
+                "title": "Prueba discriminante",
+                "short": "Separar A de B",
+                "actor": "Consola / test",
+                "detail": "Imprimes ambos lados en la misma ejecución para confirmar en 1 paso cuál falló.",
+                "data": "normQuery = 'cafe'  (OK)\nnota.key  = 'café molido'  (BUG: conserva tilde)"
+              },
+              {
+                "title": "Arreglo y regresión",
+                "short": "Cambio mínimo",
+                "actor": "Prueba unitaria",
+                "detail": "Aplicas quitarTildes() al construir nota.key y añades el test 'cafe' -> 'Café molido'.",
+                "data": "PASS query('cafe') -> 1\nPASS query('café') -> 1"
+              }
+            ]
+          }
+        },
+        {
+          "heading": "Práctica guiada: elige la prueba que discrimina la causa",
+          "widget": {
+            "type": "decision-scenario",
+            "id": "m05-l2-test",
+            "title": "NotaClave pierde un cambio al recargar la página",
+            "context": "Al editar una nota y recargar rápido, el texto vuelve a la versión anterior. Hipótesis A: el guardado tiene un debounce de 2 s y recargar antes lo corta. Hipótesis B: localStorage está lleno o bloqueado.",
+            "options": [
+              {
+                "id": "wait",
+                "text": "Esperar 3 s antes de recargar y revisar si localStorage contiene el texto nuevo.",
+                "ok": true,
+                "feedback": "Exacto: si al esperar 3 s sí persiste, confirmas Hipótesis A (debounce) y descartas cuota llena; si tampoco persiste, revisas errores de almacenamiento (B)."
+              },
+              {
+                "id": "theme",
+                "text": "Cambiar al tema claro y limpiar la caché del navegador completo.",
+                "ok": false,
+                "feedback": "No separa las dos hipótesis y destruye la evidencia del estado actual."
+              },
+              {
+                "id": "rewrite",
+                "text": "Reemplazar localStorage por otra base de datos sin reproducir el fallo.",
+                "ok": false,
+                "feedback": "Introduce un cambio mayor sin confirmar primero la causa raíz."
+              }
+            ]
+          }
+        },
+        {
+          "heading": "Caso nuevo: diseña tu prueba discriminante",
+          "widget": {
+            "type": "transfer-task",
+            "id": "m05-l2-transfer",
+            "title": "Transferencia: resultados duplicados en búsqueda",
+            "prompt": "Al buscar «SQL» en NotaClave aparecen dos copias de la misma nota. Formula dos hipótesis plausibles (una en indexación y otra en renderizado/consulta) y describe una prueba mínima que separe cuál es la causa real.",
+            "placeholder": "Hipótesis A:\nHipótesis B:\nPrueba que las separa:",
+            "solution": "Hipótesis A: el índice contiene dos entradas con el mismo id (ej. reindexar sin deduplicar). Hipótesis B: el índice está limpio pero la UI añade los resultados sin limpiar el contenedor previo. Prueba discriminante: inspeccionar searchIndex(q).matches.map(m => m.id) antes de renderizar; si ya hay IDs repetidos es A, si son únicos y solo se duplican en el DOM es B."
+          }
         }
       ],
       "quiz": [
         {
-          "prompt": "Un test de NotaClave falla solo en Linux CI y pasa en Windows. ¿Cuál es el primer paso disciplinado?",
+          "id": "m05-l2-q1",
+          "prompt": "¿Qué característica define a una buena prueba discriminante durante la depuración?",
           "options": [
             {
               "id": "a",
-              "text": "Inspeccionar el log real del runner Linux y reproducir la diferencia exacta.",
-              "feedback": "Evita adivinar entre rutas, CRLF, permisos o sensibilidad a mayúsculas."
+              "text": "Modifica cinco archivos a la vez para probar si desaparece el síntoma.",
+              "feedback": "Impide saber qué cambio resolvió el problema o qué nuevo error introdujo."
             },
             {
               "id": "b",
-              "text": "Desactivar ese test en CI y dejar una nota para revisarlo después.",
-              "feedback": "Ocultar un fallo real deja pasar regresiones a producción."
+              "text": "Es rápida, reproducible y su resultado descarta al menos una hipótesis concreta.",
+              "feedback": "Exacto: maximiza información obtenida con el mínimo cambio."
             },
             {
               "id": "c",
-              "text": "Reescribir todo el módulo en otro lenguaje para evitar diferencias de SO.",
-              "feedback": "Es desproporcionado y no resuelve la causa raíz."
-            }
-          ],
-          "answer": "a"
-        },
-        {
-          "prompt": "¿Cuándo es válida una hipótesis de depuración?",
-          "options": [
-            {
-              "id": "a",
-              "text": "Cuando suena técnicamente avanzada.",
-              "feedback": "Una hipótesis no falsable solo hace perder tiempo."
-            },
-            {
-              "id": "b",
-              "text": "Predice algo comprobable que confirma o refuta.",
-              "feedback": "Exacto: el experimento decide si seguimos por ahí."
-            },
-            {
-              "id": "c",
-              "text": "Cuando coincide con la primera sugerencia que devuelve el modelo.",
-              "feedback": "La primera sugerencia puede equivocarse si faltó contexto."
+              "text": "Se ejecuta una sola vez sin guardar entrada ni resultado esperado.",
+              "feedback": "Sin reproducibilidad no puedes confirmar el arreglo ni evitar regresiones."
             }
           ],
           "answer": "b"
+        },
+        {
+          "id": "m05-l2-q2",
+          "prompt": "¿Cuándo corresponde editar el código de producción al investigar un fallo?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Después de reproducir el síntoma y confirmar la causa con una comprobación.",
+              "feedback": "Exacto: evita parches especulativos y facilita escribir el test de regresión."
+            },
+            {
+              "id": "b",
+              "text": "En cuanto el modelo propone un parche convincente antes de correr pruebas.",
+              "feedback": "Un parche sin evidencia previa puede tapar el síntoma y romper otros casos."
+            },
+            {
+              "id": "c",
+              "text": "Al final, aunque no sea necesario volver a correr el caso que fallaba.",
+              "feedback": "Siempre se debe verificar el caso reproducible después del arreglo."
+            }
+          ],
+          "answer": "a"
         }
       ]
     }

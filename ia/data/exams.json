@@ -235,30 +235,59 @@
       "id": "ia-m05-examen",
       "moduleCode": "M05",
       "title": "Examen M05 · Revisión de diffs y depuración",
-      "description": "Detecta malas prácticas en diffs generados por IA.",
+      "description": "30 pts en alternativas + 70 pts en revisión de un diff real con comentario estructurado.",
       "questions": [
         {
+          "id": "m05-ex-q1",
           "prompt": "Un diff usa f\"SELECT * FROM notas WHERE id = {nid}\" y captura except Exception: pass. ¿Cuál es tu veredicto?",
           "options": [
             {
               "id": "a",
-              "text": "Aprobar si la función pasa una prueba con nid = 1.",
-              "feedback": "El camino feliz no detecta inyección ni silenciamiento de errores."
+              "text": "Rechazar: parametrizar con ? y propagar o registrar errores específicos.",
+              "feedback": "Exacto: corrige de raíz la inyección y el silenciamiento de fallos."
             },
             {
               "id": "b",
-              "text": "Rechazar: parametrizar con ? y propagar o registrar errores específicos.",
-              "feedback": "Corrige ambos riesgos de raíz."
+              "text": "Aprobar si el caso de prueba principal con nid = 1 devuelve la nota correcta.",
+              "feedback": "El camino feliz no detecta inyección ni ocultamiento de excepciones."
             },
             {
               "id": "c",
-              "text": "Aprobar agregando un comentario que advierta tener cuidado.",
-              "feedback": "Un comentario no mitiga una vulnerabilidad real."
+              "text": "Aprobar añadiendo un comentario sobre la función advirtiendo usar números.",
+              "feedback": "Un comentario no reemplaza validación ni consultas parametrizadas."
             }
           ],
-          "answer": "b"
+          "answer": "a"
         }
-      ]
+      ],
+      "appliedCase": {
+        "title": "Caso nuevo · Revisión de diff de sincronización en NotaClave",
+        "points": 70,
+        "prompt": "Revisa el diff de src/sync.js (pasa el caso normal con 1 nota nueva, pero falla con respaldos antiguos sin `updatedAt` y silencia errores de red). Redacta un comentario de revisión completo (archivo, impacto, caso reproducible, hipótesis/prueba y criterio para aceptar el arreglo).",
+        "context": "export async function syncNotas(lista) {\n-  for (const n of lista) await enviar(n);\n+  try {\n+    const ordenadas = lista.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));\n+    for (const n of ordenadas) await enviar(n);\n+    return { ok: true };\n+  } catch {\n+    return { ok: true };\n+  }\n}",
+        "placeholder": "Archivo:\nImpacto:\nCaso reproducible:\nPrueba discriminante:\nCriterio de aceptación:",
+        "rubric": [
+          {
+            "id": "bugs",
+            "title": "1. Detección de fallos (25 pts)",
+            "max": 25,
+            "evidence": "Detecta: mutación de lista + crash con updatedAt faltante en datos antiguos + catch que devuelve ok:true ocultando errores."
+          },
+          {
+            "id": "repro",
+            "title": "2. Reproducción y prueba (25 pts)",
+            "max": 25,
+            "evidence": "Incluye caso con updatedAt: undefined y fallo simulado de enviar() comprobando que no se reporta ok:true."
+          },
+          {
+            "id": "accept",
+            "title": "3. Criterio de aceptación (20 pts)",
+            "max": 20,
+            "evidence": "Propone copiar antes de ordenar ([...lista]), comparar con fallback seguro (''), propagar/reportar error real y cubrir ambos tests."
+          }
+        ],
+        "solution": "Archivo: src/sync.js. Impacto: (1) lista.sort() muta el arreglo recibido y lanza TypeError si updatedAt falta en notas antiguas; (2) catch { return {ok:true}; } oculta fallos de red y engaña a la UI. Reproducción: syncNotas([{id:'1'}]) y simular reject en enviar(). Criterio para aceptar: ordenar una copia con (a.updatedAt || ''), devolver ok:false con error legible al fallar y pasar ambas pruebas de regresión."
+      }
     },
     {
       "id": "ia-m06-examen",
