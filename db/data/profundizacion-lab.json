@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "title": "Profundización práctica del laboratorio SQLite/WASM",
+  "motorLimits": "Cada SQL.Database() de sql-wasm.js en :memory: es una conexión aislada sin archivo compartido ni bloqueo WAL entre pestañas; las dos sesiones demuestran aislamiento completo de estado en memoria, no contención de concurrencia sobre el mismo archivo en disco.",
+  "joinNull": {
+    "datasets": [
+      "CREATE TABLE facultades (id INT PRIMARY KEY, nombre TEXT); CREATE TABLE becas (id INT PRIMARY KEY, fac_id INT, estado TEXT); INSERT INTO facultades VALUES (1,'Ingeniería'),(2,'Artes'); INSERT INTO becas VALUES (1,1,'activa'),(2,1,'cerrada');",
+      "CREATE TABLE facultades (id INT PRIMARY KEY, nombre TEXT); CREATE TABLE becas (id INT PRIMARY KEY, fac_id INT, estado TEXT); INSERT INTO facultades VALUES (1,'Salud'),(2,'Derecho'),(3,'Educación'); INSERT INTO becas VALUES (1,1,'activa');"
+    ],
+    "buggySql": "SELECT f.nombre, b.id FROM facultades f LEFT JOIN becas b ON f.id = b.fac_id WHERE b.estado = 'activa' ORDER BY f.id;",
+    "fixedSql": "SELECT f.nombre, b.id FROM facultades f LEFT JOIN becas b ON f.id = b.fac_id AND b.estado = 'activa' ORDER BY f.id;",
+    "why": "En SQL el WHERE descarta las filas donde b.estado es NULL (las facultades sin becas activas). Mover b.estado = 'activa' al ON conserva todas las facultades."
+  },
+  "cardinality": {
+    "setupSql": "CREATE TABLE pedidos (id INT PRIMARY KEY, total INT); CREATE TABLE pagos (id INT PRIMARY KEY, pedido_id INT, monto INT); INSERT INTO pedidos VALUES (1, 100), (2, 50); INSERT INTO pagos VALUES (1,1,40),(2,1,60),(3,2,50);",
+    "buggySql": "SELECT SUM(p.total) AS suma_erronea FROM pedidos p JOIN pagos g ON p.id = g.pedido_id;",
+    "fixedSql": "SELECT SUM(total) AS suma_correcta FROM pedidos;",
+    "expectedBuggy": 250,
+    "expectedFixed": 150
+  },
+  "normalization": {
+    "anomaly": "Una tabla pedidos_plano(pedido_id, cliente, email_cliente, sku) repite email_cliente en cada línea; actualizar el correo en una fila deja inconsistentes las demás (anomalía de actualización).",
+    "schemaSql": "PRAGMA foreign_keys = ON; CREATE TABLE clientes (id INT PRIMARY KEY, email TEXT NOT NULL); CREATE TABLE pedidos_norm (id INT PRIMARY KEY, cliente_id INT REFERENCES clientes(id));"
+  },
+  "indexPlan": {
+    "setupSql": "CREATE TABLE ordenes (id INT PRIMARY KEY, estado TEXT, monto INT); INSERT INTO ordenes VALUES (1,'abierta',100),(2,'cerrada',200),(3,'abierta',300);",
+    "querySql": "EXPLAIN QUERY PLAN SELECT id, monto FROM ordenes WHERE estado = 'abierta';",
+    "indexSql": "CREATE INDEX idx_ordenes_estado ON ordenes(estado);",
+    "why": "Antes del índice SQLite realiza SCAN ordenes (recorrido completo). Tras crear idx_ordenes_estado pasa a SEARCH ordenes USING INDEX idx_ordenes_estado."
+  }
+}
