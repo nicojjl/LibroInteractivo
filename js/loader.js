@@ -196,6 +196,7 @@
   PyBook.ensureRedesRoute=()=>PyBook._renderRedesRoute?Promise.resolve():ensureGroup("rd",["js/redes-route.js"]);
   PyBook.ensureDbRoute=()=>PyBook._renderDbRoute?Promise.resolve():ensureGroup("db",["js/db-route.js"]);
   PyBook.ensureIaRoute=()=>PyBook._renderIaRoute?Promise.resolve():ensureGroup("ia",["js/ia-route.js"]);
+  PyBook.ensureAedRoute=()=>PyBook._renderAedRoute?Promise.resolve():ensureGroup("ae",["js/aed-route.js"]);
   PyBook.ensureBackup = () => {
     const ctrl = PyBook._ctx?.backupCtrl;
     if (ctrl) return Promise.resolve(ctrl);

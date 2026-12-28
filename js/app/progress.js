@@ -98,29 +98,20 @@
     }
     els.progressBar.style.width = `${pct}%`;
 
-    const optDoneSet = getOptCompletedSet();
-    const optLessons = ctx.optLessons || [];
-    const optTotal = optLessons.length || 29;
-    const optCount = optLessons.length ? optLessons.filter((l) => optDoneSet.has(l.id)).length : [...optDoneSet].filter((id) => /^opt-o\d+-\d+$/.test(id)).length;
-    if (els.optProgressSummary) {
-      els.optProgressSummary.textContent = `Optimización: ${optCount}/${optTotal}`;
-      els.optProgressBar.style.width = `${Math.round((optCount * 100) / optTotal)}%`;
-    }
+    const optDoneSet=getOptCompletedSet(),ol=ctx.optLessons||[],ot=ol.length||29,oc=ol.length?ol.filter((l)=>optDoneSet.has(l.id)).length:[...optDoneSet].filter((x)=>/^opt-o\d+-\d+$/.test(x)).length;
+    if (els.optProgressSummary) { els.optProgressSummary.textContent=`Optimización: ${oc}/${ot}`; els.optProgressBar.style.width=`${Math.round((oc*100)/ot)}%`; }
     const sets = {};
-    for (const [p, l, list, dt] of [["tel335","Aplicación web",ctx.tel335Lessons,56],["redes","Redes",ctx.redesLessons,32],["db","Bases de datos",ctx.dbLessons,20],["ia","Ingeniería con IA",ctx.iaLessons,16]]) {
-      const ds = (sets[p] = new Set(PyBook.storage.get(`pybook_${p}_progress_v1`, []) || []));
-      const s = document.getElementById(`${p}-progress-summary`);
+    for (const [p,l,list,dt] of [["tel335","Aplicación web",ctx.tel335Lessons,56],["redes","Redes",ctx.redesLessons,32],["db","Bases de datos",ctx.dbLessons,20],["ia","Ingeniería con IA",ctx.iaLessons,16],["aed","Algoritmos",ctx.aedLessons,12]]) {
+      const ds=(sets[p]=new Set(PyBook.storage.get(`pybook_${p}_progress_v1`,[])||[])),s=document.getElementById(`${p}-progress-summary`);
       if (s) {
-        const tot = list?.length || dt, cnt = list ? list.filter((x) => ds.has(x.id)).length : [...ds].filter((x) => x.startsWith(`${p}-m`) && /-l\d+$/.test(x)).length;
-        s.textContent = `${l}: ${cnt}/${tot}`;
-        document.getElementById(`${p}-progress-bar`).style.width = `${Math.round((cnt * 100) / tot)}%`;
+        const tot=list?.length||dt,cnt=list?list.filter((x)=>ds.has(x.id)).length:[...ds].filter((x)=>x.startsWith(`${p}-m`)&&/-l\d+$/.test(x)).length;
+        s.textContent=`${l}: ${cnt}/${tot}`;
+        document.getElementById(`${p}-progress-bar`).style.width=`${Math.round((cnt*100)/tot)}%`;
       }
     }
-    const id = ctx.currentChapterId || "";
-    const inglesMeta = englishLessons.find((l) => l.id === id);
-    const pfxMatch = /^(tel335|redes|db|ia)-/.exec(id);
-    const isDone = inglesMeta ? getInglesCompletedSet(inglesMeta.track).has(inglesMeta.lessonId) : id.startsWith("opt-") ? optDoneSet.has(id) : pfxMatch ? sets[pfxMatch[1]].has(id) : completed.has(id);
-    els.markCompleteBtn.hidden = /^(ingles-(anki|certamenes)|optimizacion-bienvenida|tel335-(bienvenida|simulador-red|m\d+-certamen)|redes-(bienvenida|laboratorio|m\d+-lab)|db-(bienvenida|laboratorio|m\d+-examen|examen-final)|ia-(bienvenida|m\d+-examen|proyecto-final))$/.test(id);
+    const id=ctx.currentChapterId||"",inglesMeta=englishLessons.find((l)=>l.id===id),pfxMatch=/^(tel335|redes|db|ia|aed)-/.exec(id);
+    const isDone=inglesMeta?getInglesCompletedSet(inglesMeta.track).has(inglesMeta.lessonId):id.startsWith("opt-")?optDoneSet.has(id):pfxMatch?sets[pfxMatch[1]].has(id):completed.has(id);
+    els.markCompleteBtn.hidden=/^(ingles-(anki|certamenes)|optimizacion-bienvenida|tel335-(bienvenida|simulador-red|m\d+-certamen)|redes-(bienvenida|laboratorio|m\d+-lab)|db-(bienvenida|laboratorio|m\d+-examen|examen-final)|ia-(bienvenida|m\d+-examen|proyecto-final)|aed-(bienvenida|m\d+-examen|examen-final))$/.test(id);
     els.markCompleteBtn.classList.toggle("completed", isDone);
     els.markCompleteBtn.setAttribute("aria-pressed", String(isDone));
     setCompletionLabel(els.markCompleteBtn, isDone);

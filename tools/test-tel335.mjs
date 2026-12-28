@@ -104,7 +104,7 @@ console.log("  ✅ 14 certámenes 90 min (A/B inéditos, rúbrica 3x10, 0 solapa
 assert.match(read("content/intro/portada.html"), /href="#tel335-bienvenida"/);
 assert.match(read("index.html"), /id="tel335-progress-summary"/);
 assert.match(read("js/app/nav.js"), /course-tel335/);
-assert.match(read("js/app/progress.js"), /pybook_tel335_progress_v1/);
+assert.match(read("js/app/progress.js"), /pybook_tel335_progress_v1|pybook_\$\{p\}_progress_v1/);
 assert.match(read("js/loader.js"), /ensureTel335Route/);
 assert.match(read("js/storage.js"), /TEL335_PROGRESS/);
 assert.match(read("tools/build-sw.mjs"), /js\/tel335-route\.js/);
