@@ -267,26 +267,41 @@ print(res.x, -res.fun)  # [15. 10.] 65.0</code></pre>
 
   PyBook.optLessonSpecs["opt-o1-1"] = {
     introduccion: {
-      lead: "Para transformar un encargo en un modelo, identifica primero qué puede decidir el equipo y cómo comprobará que su elección es admisible.",
+      heading: "Del problema a la formulación",
+      lead: "Para transformar un encargo en un modelo matemático, separa primero qué decide el equipo, qué datos vienen fijados y cómo se compararán los planes válidos.",
       sections: [
-        { title: "Del encargo a las decisiones", paragraphs: [
-          "Alguien te dice que necesita aprovechar mejor los recursos de un taller. Esa frase describe una intención, pero todavía deja abierta la decisión. Podría querer fabricar más equipos, reducir el consumo o maximizar la utilidad. Cada objetivo puede recomendar una mezcla distinta. Antes de escribir símbolos, pregunta qué puede elegir el taller, qué condiciones debe respetar y cómo se compararán planes que cumplan esas condiciones. En la actividad de esta clase tendrás que hacer esa traducción para dos clases de trabajo. El método que aprendas también funciona cuando cambian los productos y los recursos.",
-          "Empieza por las cantidades sobre las que tienes control. Si puedes escoger cuántas unidades producir de cada tipo, representa ambas cantidades con variables. Una variable necesita un significado que alguien pueda leer al final sin consultar el código. «Cantidad de unidades del tipo uno durante el turno» es una definición operativa. Una cantidad negativa carece de interpretación en esta situación. Si repartes horas de uso, puedes considerar cantidades fraccionarias. Si cuentas equipos completos, la integridad forma parte del dominio y cambia el tipo de modelo. Esa decisión debe salir del enunciado o de un supuesto explícito.",
-        ] },
-        { title: "Reglas, unidades y conjunto factible", paragraphs: [
-          "Ahora separa los parámetros. La energía que consume una unidad, el tiempo de calibración y el recurso disponible vienen de los datos. Que un parámetro tenga una letra en la fórmula no lo convierte en una decisión. Si producir una unidad usa cuatro kilovatios hora, producir diez usa cuarenta. Si el segundo producto usa dos por unidad, multiplica su cantidad por dos y suma ambos consumos. El resultado queda medido en energía. Antes de comparar con el presupuesto, comprueba que el presupuesto se mida también en energía y que se refiera al mismo turno.",
-          "El sentido de una desigualdad depende de la política real. «Hasta cien» permite usar todo el recurso o dejar una parte sin utilizar. «Al menos cinco» acepta exactamente cinco y también valores mayores. «Exactamente» requiere que coincidan los dos lados. Puedes comprobar la traducción probando valores pequeños contra la frase original. Si una regla escrita como máximo acepta una cantidad superior al límite, la desigualdad quedó al revés. Si una regla escrita como mínimo rechaza la cantidad solicitada exactamente, probablemente usaste una desigualdad estricta cuando el borde debía estar permitido.",
-        ] },
-        { title: "Cómo se construye el objetivo", paragraphs: [
-          "Una vez reunidas las restricciones, aparece el conjunto factible. Cada punto de ese conjunto representa un plan que cumple simultáneamente las reglas. Que un plan use bien la energía todavía no asegura que respete los minutos de calibración o la cuota de trabajo de un producto. Comprueba todas las restricciones antes de calcular el objetivo. Por ejemplo, si la sustitución da cien de energía disponible y noventa minutos de calibración disponibles, ambas capacidades se agotan. Eso explica qué limitaciones son activas. Una cota con margen, en cambio, informa cuánto recurso sobra en el plan.",
-          "Para construir el objetivo, imagina que ya tienes dos planes válidos y alguien te pide elegir uno. Si la meta es maximizar la utilidad, multiplica la cantidad de cada producto por su aporte por unidad y suma. Si el encargo fuera reducir consumo, necesitarías medir consumo en el objetivo aunque los límites de capacidad se mantuvieran. El objetivo asigna un valor a cada plan factible. Escribir correctamente la función requiere comprobar unidades, signos y si buscas un máximo o mínimo. A continuación podrás examinar el planteamiento y comparar la fórmula con las reglas que la motivan.",
-          "Cuando llegues al ejercicio, prueba tres controles. Primero, explica cada símbolo en una frase. Segundo, sustituye un candidato que sepas que incumple alguna regla y comprueba que tu modelo lo rechace. Tercero, toma un candidato válido, recalcula sus consumos y el objetivo, y explica lo que esos números significan para el taller. Incluso si todavía no sabes resolver un problema con muchas variables, estas comprobaciones te ayudan a distinguir si la dificultad está en formular el encargo o en encontrar la mejor solución. Ese hábito será útil cuando uses gráficos, tablas de simplex o un solucionador.",
-        ] },
+        {
+          title: "1. Del encargo a las decisiones",
+          question: "¿Qué cantidades puede elegir el equipo y cuáles son solo datos del caso?",
+          paragraphs: [
+            "Cuando un encargo pide «aprovechar mejor los recursos del clúster», todavía falta precisar qué se controla. Antes de escribir símbolos, distingue las variables de decisión (horas semanales en GPU y en FPGA) de los parámetros fijos (consumo por hora, capacidades y aportes).",
+            "Cada variable necesita definición, unidad y dominio. Si repartes horas de uso, puedes usar valores continuos no negativos; si cuentas equipos completos, exige integralidad desde el principio porque cambia el tipo de modelo.",
+          ],
+          summaryNote: "Define primero la decisión con su unidad y dominio físico; nunca confundas un parámetro fijo con una incógnita.",
+        },
+        {
+          title: "2. Reglas, unidades y conjunto factible",
+          question: "¿Cómo asegurar que cada desigualdad respeta el recurso real y sus unidades?",
+          paragraphs: [
+            "Cada regla física compara un consumo total (suma de consumo unitario × cantidad) contra una capacidad en la misma unidad. Sumar kilovatios hora con minutos invalida la restricción aunque el álgebra parezca ordenada.",
+            "El sentido de la desigualdad refleja la política operativa: «hasta 100» permite igualdad (≤), «al menos 5» admite el borde inferior (≥) y «exactamente» exige igualdad (=). Al reunir todas las reglas queda definido el conjunto factible: solo los planes que cumplen todas a la vez.",
+          ],
+          summaryNote: "Prueba siempre un valor pequeño y un valor en el borde contra la frase original para confirmar el sentido de ≤, ≥ o =.",
+        },
+        {
+          title: "3. Cómo se construye el objetivo",
+          question: "¿Cómo elegir el mejor plan entre dos opciones igualmente factibles?",
+          paragraphs: [
+            "Un plan factible solo garantiza que no se rompe ninguna regla. Para ordenarlos, el objetivo asigna un puntaje (o costo) a cada plan combinando el aporte unitario por la cantidad elegida.",
+            "Puntaje alto y factibilidad son verificaciones distintas: una propuesta puede prometer más puntos y aun así quedar descartada si excede la energía o los minutos de calibración. Antes de confiar en un modelo, explica cada símbolo, rechaza un plan inválido y recalcula un plan válido.",
+          ],
+          summaryNote: "Verifica primero la factibilidad en todas las restricciones y recién después compara el valor de la función objetivo.",
+        },
       ],
       summary: [
-        "Decisiones: cantidades que puedes asignar",
-        "Datos: capacidades, tarifas y consumos",
-        "Control: verifica unidades y sentido de cada límite",
+        "Decisiones: horas semanales (x1, x2 ≥ 0) que puedes asignar",
+        "Datos: consumos por hora, topes semanales y aportes fijos",
+        "Control: valida unidades por fila, sentido (≤/≥) y borde",
       ],
     },
     layoutMode: "modelamiento",

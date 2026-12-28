@@ -556,34 +556,53 @@
             </li>`)}</ul>
           </details>` : ""}
           ${spec.introduccion ? html`
-            <section class="opt-introduction" aria-label="Desarrollo del ejemplo">
-              <h2>${spec.introduccion.heading || "Del problema a la formulación"}</h2>
+            <section class="opt-introduction" aria-label="Desarrollo del ejemplo" data-opt-intro>
+              <div class="opt-intro-header-row">
+                <h2>${spec.introduccion.heading || "Del problema a la formulación"}</h2>
+                ${spec.introduccion.glossaryTerms?.length ? html`
+                  <button type="button" class="code-btn opt-gloss-toggle" data-opt-gloss-toggle aria-expanded="false" aria-controls="opt-gloss-panel-${lesson.id}">
+                    Glosario de la clase (${spec.introduccion.glossaryTerms.length})
+                  </button>` : ""}
+              </div>
               <p class="opt-intro-lead">${spec.introduccion.lead}</p>
-              <div class="opt-intro-layout">
+              <div class="opt-intro-layout ${lesson.id === "opt-o0-2" ? "has-aside" : ""}" data-opt-intro-layout>
                 <div class="opt-intro-reading">
-                  ${spec.introduccion.sections.map(({ title, paragraphs }) => html`
-                    <section>
+                  ${spec.introduccion.sections.map(({ title, question, paragraphs, mountId, summaryNote }, idx) => html`
+                    <section class="opt-intro-tramo" data-tramo="${idx + 1}">
                       <h3>${title}</h3>
+                      ${question ? html`<p class="opt-tramo-question"><strong>Pregunta guía:</strong> ${question}</p>` : ""}
                       ${paragraphs.map((paragraph) => html`<p>${paragraph}</p>`)}
+                      ${mountId ? html`<div id="${mountId}" class="opt-tramo-mount"></div>` : ""}
+                      ${summaryNote ? html`<p class="opt-tramo-takeaway"><strong>Idea clave:</strong> ${summaryNote}</p>` : ""}
                     </section>
                   `)}
                 </div>
-                <aside class="opt-intro-aside" aria-label="Apoyo visual">
+                ${(lesson.id === "opt-o0-2" || spec.introduccion.glossaryTerms?.length) ? html`
+                <aside class="opt-intro-aside ${lesson.id === "opt-o0-2" ? "" : "is-glossary-drawer"}" aria-label="Apoyo visual y glosario" id="opt-gloss-panel-${lesson.id}" ${lesson.id === "opt-o0-2" ? "" : "hidden"}>
                   ${lesson.id === "opt-o0-2" ? html`
                     <figure class="opt-intro-figure">
                       <img src="optimizacion/semiplano.svg" width="300" height="328"
                         alt="Región factible triangular 2x₁ + x₂ ≤ 10 en el primer cuadrante con vértices (0,0), (5,0) y (0,10). Eje horizontal x₁ (flujo 1), eje vertical x₂ (flujo 2). Se distinguen (2,3) dentro (uso 7), (3,4) en el borde (uso 10) y (4,4) fuera (uso 12).">
                       <figcaption>Gráfico de <code>2x₁ + x₂ ≤ 10</code>: (2, 3) dentro, (3, 4) borde y (4, 4) fuera.</figcaption>
                     </figure>` : ""}
+                  <div class="opt-intro-gloss-box" data-opt-gloss-box hidden></div>
+                  ${spec.introduccion.summary?.length ? html`
                   <div class="opt-intro-map">
                     <p class="opt-review-kicker">Claves del ejemplo</p>
                     <dl>${spec.introduccion.summary.map((item) => {
                       const colon = item.indexOf(": ");
                       return html`<div><dt>${item.slice(0, colon)}</dt><dd>${item.slice(colon + 2)}</dd></div>`;
                     })}</dl>
-                  </div>
-                </aside>
+                  </div>` : ""}
+                </aside>` : ""}
               </div>
+              ${spec.introduccion.summary?.length && lesson.id !== "opt-o0-2" && !spec.introduccion.glossaryTerms?.length ? html`
+                <div class="opt-intro-summary-strip" aria-label="Claves del ejemplo">
+                  <dl>${spec.introduccion.summary.map((item) => {
+                    const colon = item.indexOf(": ");
+                    return html`<div><dt>${item.slice(0, colon)}</dt><dd>${item.slice(colon + 2)}</dd></div>`;
+                  })}</dl>
+                </div>` : ""}
             </section>
           ` : ""}
           ${renderedSections}
