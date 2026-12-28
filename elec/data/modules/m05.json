@@ -31,7 +31,7 @@
             },
             {
               "id": "c",
-              "text": "Únicamente en el flanco de subida (transición 0→1) de CLK.",
+              "text": "Solo en el flanco ↑ de CLK.",
               "feedback": "Exacto."
             }
           ],
@@ -60,7 +60,7 @@
           "options": [
             {
               "id": "a",
-              "text": "Porque RST=1 tiene prioridad y fuerza Q=0.",
+              "text": "RST=1 tiene prioridad sobre D.",
               "feedback": "El reset síncrono domina sobre D."
             },
             {

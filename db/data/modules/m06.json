@@ -35,7 +35,7 @@
             },
             {
               "id": "c",
-              "text": "0 filas, porque un NULL hace que NOT IN nunca resulte TRUE.",
+              "text": "0 filas, porque la presencia de NULL hace que NOT IN nunca sea TRUE.",
               "feedback": "Exacto: siempre prefiere NOT EXISTS o filtra IS NOT NULL en la subconsulta."
             }
           ],
@@ -56,7 +56,7 @@
             },
             {
               "id": "c",
-              "text": "Convierte automáticamente los precios NULL en cero antes de calcular el promedio.",
+              "text": "Convierte automáticamente los precios NULL en cero.",
               "feedback": "AVG ignora los NULL; no los convierte en cero."
             }
           ],

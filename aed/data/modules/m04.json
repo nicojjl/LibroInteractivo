@@ -19,9 +19,21 @@
         {
           "prompt": "Recibes una lista desordenada nueva y debes buscar un único valor una sola vez. ¿Qué opción minimiza el trabajo total?",
           "options": [
-            { "id": "a", "text": "Ordenarla en O(n log n) y luego aplicar búsqueda binaria.", "feedback": "Pagarías O(n log n) solo para ahorrar O(n) en una única búsqueda." },
-            { "id": "b", "text": "Búsqueda lineal directa en O(n) sin ordenar la lista.", "feedback": "Exacto: toca cada elemento como máximo una vez." },
-            { "id": "c", "text": "Aplicar bisect_left directamente sin ordenar previamente.", "feedback": "Devuelve resultados erróneos porque viola el invariante de orden." }
+            {
+              "id": "a",
+              "text": "Ordenarla en O y luego aplicar búsqueda binaria.",
+              "feedback": "Pagarías O(n log n) solo para ahorrar O(n) en una única búsqueda."
+            },
+            {
+              "id": "b",
+              "text": "Búsqueda lineal directa en O(n) sin ordenar la lista.",
+              "feedback": "Exacto: toca cada elemento como máximo una vez."
+            },
+            {
+              "id": "c",
+              "text": "Aplicar bisect_left directamente sin ordenar previamente.",
+              "feedback": "Devuelve resultados erróneos porque viola el invariante de orden."
+            }
           ],
           "answer": "b"
         }
@@ -44,9 +56,21 @@
         {
           "prompt": "Dos tickets empatan en prioridad 'ALTA': primero llegó TK-1 y después TK-2. Tras sorted(tickets, key=lambda t: t.prioridad), ¿qué garantiza la estabilidad?",
           "options": [
-            { "id": "a", "text": "Que TK-2 aparecerá siempre antes que TK-1 al ser más reciente.", "feedback": "La estabilidad conserva el orden previo, no lo invierte." },
-            { "id": "b", "text": "Que Python eliminará uno de los dos por tener clave repetida.", "feedback": "Ordenar jamás elimina registros." },
-            { "id": "c", "text": "Que TK-1 seguirá apareciendo antes que TK-2.", "feedback": "Exacto: preserva el orden relativo en empates." }
+            {
+              "id": "a",
+              "text": "Que TK-2 aparecerá siempre antes que TK-1 al ser más reciente.",
+              "feedback": "La estabilidad conserva el orden previo, no lo invierte."
+            },
+            {
+              "id": "b",
+              "text": "Que Python eliminará uno de los dos por tener clave repetida.",
+              "feedback": "Ordenar jamás elimina registros."
+            },
+            {
+              "id": "c",
+              "text": "Que TK-1 seguirá apareciendo antes que TK-2.",
+              "feedback": "Exacto: preserva el orden relativo en empates."
+            }
           ],
           "answer": "c"
         }

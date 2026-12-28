@@ -32,7 +32,7 @@
             },
             {
               "id": "b",
-              "text": "Aumentar la temperatura del modelo para confirmar si repite el nombre.",
+              "text": "Aumentar la temperatura del modelo.",
               "feedback": "Subir la temperatura añade aleatoriedad; no verifica hechos."
             },
             {
@@ -48,12 +48,12 @@
           "options": [
             {
               "id": "a",
-              "text": "El sistema activa automáticamente un índice SQL para guardar el exceso.",
+              "text": "El sistema activa automáticamente un índice SQL.",
               "feedback": "El modelo no crea índices SQL por su cuenta."
             },
             {
               "id": "b",
-              "text": "Se truncan instrucciones o fragmentos clave y empeora la precisión de la respuesta.",
+              "text": "Se truncan instrucciones o fragmentos clave y cae la precisión.",
               "feedback": "Exacto: perder reglas o líneas del diff produce respuestas incompletas."
             },
             {
@@ -116,7 +116,7 @@
             },
             {
               "id": "c",
-              "text": "Cuando la fuente existe realmente y su contenido respalda la afirmación citada.",
+              "text": "Cuando la fuente existe y su contenido respalda la afirmación.",
               "feedback": "Exacto: existencia + soporte semántico."
             }
           ],

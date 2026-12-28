@@ -26,7 +26,7 @@
             },
             {
               "id": "b",
-              "text": "V(0)=10 V y decae exponencialmente hacia 0 V.",
+              "text": "V(0)=10 V y decae a 0 V.",
               "feedback": "Exacto."
             },
             {
@@ -69,7 +69,7 @@
             },
             {
               "id": "c",
-              "text": "Se descarga la mitad de rápido (tarda el doble en alcanzar 36.8 %).",
+              "text": "Se descarga la mitad de rápido.",
               "feedback": "Exacto."
             }
           ],

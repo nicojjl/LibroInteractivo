@@ -87,7 +87,7 @@
           "options": [
             {
               "id": "a",
-              "text": "WHERE m.tipo = 'SALIDA' y HAVING SUM(m.cantidad) > 3.",
+              "text": "WHERE m.tipo = 'SALIDA' y HAVING SUM(m.cantidad) > 3 en la consulta.",
               "feedback": "Filtra primero las filas de salida y después descarta grupos cuya suma no supera 3."
             },
             {
@@ -118,7 +118,7 @@
             },
             {
               "id": "c",
-              "text": "Generan un error de integridad en SQLite porque COUNT no puede ser cero.",
+              "text": "Generan un error de integridad en SQLite.",
               "feedback": "Es válido; simplemente filtra esos grupos."
             }
           ],

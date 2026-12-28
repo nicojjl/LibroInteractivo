@@ -32,7 +32,7 @@
             },
             {
               "id": "c",
-              "text": "El código queda suficientemente limpio para mantenerlo en el futuro.",
+              "text": "El código queda suficientemente limpio.",
               "feedback": "No especifica ninguna condición verificable."
             }
           ],
@@ -48,7 +48,7 @@
             },
             {
               "id": "b",
-              "text": "Para evitar suposiciones silenciosas que terminan en fallos en producción.",
+              "text": "Evita suposiciones silenciosas que producen errores.",
               "feedback": "Explicitando el borde desde el inicio el diseño y los tests lo cubren."
             },
             {

@@ -22,7 +22,7 @@
           "options": [
             {
               "id": "a",
-              "text": "Se pierde la forma real porque muestreas demasiado justo o por debajo.",
+              "text": "Se pierde la forma real de la onda.",
               "feedback": "Exacto: en los cruces por cero incluso parece una línea plana."
             },
             {
@@ -65,7 +65,7 @@
             },
             {
               "id": "b",
-              "text": "Más de 16 kHz (ej. 20 kHz o 44.1 kHz).",
+              "text": "Más de 16 kHz.",
               "feedback": "Cumple fs > 2·fmax."
             },
             {

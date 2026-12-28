@@ -19,9 +19,21 @@
         {
           "prompt": "En una pila vacía haces push('A'), push('B'), pop(), push('C'). ¿Qué elemento queda en el tope?",
           "options": [
-            { "id": "a", "text": "'A', porque entró primero en la estructura.", "feedback": "La pila saca primero el último elemento ('B'), luego entra 'C'." },
-            { "id": "b", "text": "'C', porque fue el último en apilarse.", "feedback": "Exacto: el estado final es ['A', 'C'] con 'C' en el tope." },
-            { "id": "c", "text": "'B', aunque se ejecutó pop() antes de push('C').", "feedback": "pop() retiró 'B' de la pila." }
+            {
+              "id": "a",
+              "text": "'A', porque entró primero en la estructura.",
+              "feedback": "La pila saca primero el último elemento ('B'), luego entra 'C'."
+            },
+            {
+              "id": "b",
+              "text": "'C', porque fue el último en apilarse.",
+              "feedback": "Exacto: el estado final es ['A', 'C'] con 'C' en el tope."
+            },
+            {
+              "id": "c",
+              "text": "'B', aunque se ejecutó pop() antes de push('C').",
+              "feedback": "pop() retiró 'B' de la pila."
+            }
           ],
           "answer": "b"
         }
@@ -45,9 +57,21 @@
         {
           "prompt": "Tienes una cola de 100 000 paquetes por procesar en orden de llegada. ¿Qué estructura de la biblioteca estándar eliges?",
           "options": [
-            { "id": "a", "text": "collections.deque con append() y popleft() en O(1).", "feedback": "Evita mover 99 999 referencias en cada extracción." },
-            { "id": "b", "text": "list usando insert(0, x) y pop() en cada iteración.", "feedback": "insert(0, x) también desplaza toda la lista en O(n)." },
-            { "id": "c", "text": "set usando pop(), ya que garantiza orden FIFO estricto.", "feedback": "set no mantiene orden de inserción ni FIFO." }
+            {
+              "id": "a",
+              "text": "collections.deque con append() y popleft() en O(1).",
+              "feedback": "Evita mover 99 999 referencias en cada extracción."
+            },
+            {
+              "id": "b",
+              "text": "list usando insert(0, x) y pop() en cada iteración.",
+              "feedback": "insert(0, x) también desplaza toda la lista en O(n)."
+            },
+            {
+              "id": "c",
+              "text": "set usando pop(), ya que garantiza orden FIFO estricto.",
+              "feedback": "set no mantiene orden de inserción ni FIFO."
+            }
           ],
           "answer": "a"
         }

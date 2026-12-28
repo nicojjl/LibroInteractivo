@@ -32,7 +32,7 @@
             },
             {
               "id": "c",
-              "text": "Solo acepta conexiones locales desde la propia máquina.",
+              "text": "Solo acepta tráfico local (loopback).",
               "feedback": "Debes escuchar en la interfaz adecuada (o detrás de un proxy)."
             }
           ],
@@ -61,7 +61,7 @@
           "options": [
             {
               "id": "a",
-              "text": "PermissionError: '/etc/nexo/nexo.env'.",
+              "text": "PermissionError en nexo.env.",
               "feedback": "Exacto: apunta a revisar propietario y permisos de nexo.env."
             },
             {

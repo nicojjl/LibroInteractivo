@@ -46,7 +46,7 @@
           "options": [
             {
               "id": "a",
-              "text": "2FN, porque nombre_producto solo depende de producto_id.",
+              "text": "2FN, porque nombre_producto solo depende de una parte de la clave.",
               "feedback": "Dependencia parcial de una clave compuesta es la definición exacta de violar 2FN."
             },
             {

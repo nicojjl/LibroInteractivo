@@ -82,7 +82,7 @@
             },
             {
               "id": "c",
-              "text": "Mockea la propia función o solo verifica True.",
+              "text": "Simula la propia función o solo verifica True.",
               "feedback": "Si la prueba no ejercita la lógica real, pasa aunque el código falle."
             }
           ],
@@ -131,7 +131,7 @@
           "options": [
             {
               "id": "a",
-              "text": "Cuando suena técnicamente avanzada aunque no sepamos cómo medirla.",
+              "text": "Cuando suena técnicamente avanzada.",
               "feedback": "Una hipótesis no falsable solo hace perder tiempo."
             },
             {

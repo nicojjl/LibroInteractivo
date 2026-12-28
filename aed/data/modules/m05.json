@@ -19,9 +19,21 @@
         {
           "prompt": "En una red donde todos los enlaces tienen igual costo (1 salto), ¿qué recorrido garantiza encontrar el camino con menos saltos desde R1?",
           "options": [
-            { "id": "a", "text": "BFS, porque expande primero los vecinos a distancia 1, luego 2, etc.", "feedback": "La cola FIFO visita nodos en orden no decreciente de saltos." },
-            { "id": "b", "text": "DFS, porque explora primero el camino más largo posible.", "feedback": "DFS puede hallar primero una ruta con muchos saltos extra." },
-            { "id": "c", "text": "Ninguno: siempre se requiere programación dinámica cúbica.", "feedback": "Para grafos sin peso basta BFS en O(V + E)." }
+            {
+              "id": "a",
+              "text": "BFS, porque recorre vecinos capa por capa.",
+              "feedback": "La cola FIFO visita nodos en orden no decreciente de saltos."
+            },
+            {
+              "id": "b",
+              "text": "DFS, porque explora primero el camino más largo posible.",
+              "feedback": "DFS puede hallar primero una ruta con muchos saltos extra."
+            },
+            {
+              "id": "c",
+              "text": "Ninguno: siempre se requiere programación dinámica cúbica.",
+              "feedback": "Para grafos sin peso basta BFS en O(V + E)."
+            }
           ],
           "answer": "a"
         }
@@ -45,9 +57,21 @@
         {
           "prompt": "¿Por qué no debes aplicar Dijkstra estándar si el grafo contiene aristas con peso negativo?",
           "options": [
-            { "id": "a", "text": "Porque heapq en Python solo acepta enteros positivos mayores a cero.", "feedback": "heapq sí ordena números negativos; el fallo es matemático." },
-            { "id": "b", "text": "Porque una arista negativa puede reducir un camino hacia un nodo ya fijado.", "feedback": "Rompe el invariante voraz de optimalidad de Dijkstra." },
-            { "id": "c", "text": "Porque duplica la memoria del diccionario de distancias.", "feedback": "No duplica el diccionario." }
+            {
+              "id": "a",
+              "text": "Porque heapq en Python solo acepta enteros positivos mayores a cero.",
+              "feedback": "heapq sí ordena números negativos; el fallo es matemático."
+            },
+            {
+              "id": "b",
+              "text": "Una arista negativa abarata un nodo ya fijado.",
+              "feedback": "Rompe el invariante voraz de optimalidad de Dijkstra."
+            },
+            {
+              "id": "c",
+              "text": "Porque duplica la memoria del diccionario de distancias.",
+              "feedback": "No duplica el diccionario."
+            }
           ],
           "answer": "b"
         }

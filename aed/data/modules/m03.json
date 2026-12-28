@@ -19,9 +19,21 @@
         {
           "prompt": "Necesitas eliminar duplicados de una lista de 50 000 IPs conservando el orden de primera aparición. ¿Cómo lo haces en O(n)?",
           "options": [
-            { "id": "a", "text": "list(set(ips)), porque set siempre mantiene orden.", "feedback": "set no garantiza el orden original de aparición." },
-            { "id": "b", "text": "Comprobar if ip not in resultado en una lista nueva.", "feedback": "Eso es O(n²) al buscar linealmente cada vez." },
-            { "id": "c", "text": "list(dict.fromkeys(ips)) o usar un set auxiliar vistos.", "feedback": "Exacto: O(n) promedio y preserva la primera aparición." }
+            {
+              "id": "a",
+              "text": "list(set(ips)), porque set siempre mantiene orden.",
+              "feedback": "set no garantiza el orden original de aparición."
+            },
+            {
+              "id": "b",
+              "text": "Comprobar if ip not in resultado en una lista nueva.",
+              "feedback": "Eso es O(n²) al buscar linealmente cada vez."
+            },
+            {
+              "id": "c",
+              "text": "list(dict.fromkeys(ips)) o usar un set auxiliar vistos.",
+              "feedback": "Exacto: O(n) promedio y preserva la primera aparición."
+            }
           ],
           "answer": "c"
         }
@@ -44,9 +56,21 @@
         {
           "prompt": "¿En qué operación supera un árbol de búsqueda balanceado (BST/B-tree) a una tabla hash simple?",
           "options": [
-            { "id": "a", "text": "Consultar todas las claves dentro de un rango ordenado [a, b].", "feedback": "El orden natural del árbol permite recorrer solo ese tramo." },
-            { "id": "b", "text": "Comprobar pertenencia exacta de una única clave sin importar orden.", "feedback": "La tabla hash suele ganar con O(1) promedio." },
-            { "id": "c", "text": "Guardar elementos sin necesidad de que sean comparables con <.", "feedback": "Un árbol ordenado exige relación de orden; un hash solo igualdad/hash." }
+            {
+              "id": "a",
+              "text": "Consultar todas las claves dentro de un rango ordenado [a, b].",
+              "feedback": "El orden natural del árbol permite recorrer solo ese tramo."
+            },
+            {
+              "id": "b",
+              "text": "Comprobar pertenencia exacta de una única clave sin importar orden.",
+              "feedback": "La tabla hash suele ganar con O(1) promedio."
+            },
+            {
+              "id": "c",
+              "text": "Guardar elementos sin necesidad de que sean comparables con <.",
+              "feedback": "Un árbol ordenado exige relación de orden; un hash solo igualdad/hash."
+            }
           ],
           "answer": "a"
         }

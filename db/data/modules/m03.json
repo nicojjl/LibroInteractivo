@@ -126,7 +126,7 @@
             },
             {
               "id": "b",
-              "text": "2 filas: Electricidad y Diagnóstico (excluye NULL).",
+              "text": "2 filas: Electricidad y Diagnóstico (la fila NULL queda excluida).",
               "feedback": "Exacto: solo las comparaciones que resultan TRUE pasan el filtro WHERE."
             },
             {

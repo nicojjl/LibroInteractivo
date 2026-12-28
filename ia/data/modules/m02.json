@@ -54,7 +54,7 @@
             },
             {
               "id": "b",
-              "text": "Añadir búsqueda léxica (FTS/BM25) combinada con los embeddings vectoriales.",
+              "text": "Añadir búsqueda léxica (FTS/BM25) junto con los embeddings.",
               "feedback": "Exacto: los índices léxicos clavan códigos y términos literales."
             },
             {

@@ -106,7 +106,7 @@
             },
             {
               "id": "b",
-              "text": "Se mejora el rendimiento del navegador aunque cambien los parciales.",
+              "text": "Se mejora el rendimiento del navegador.",
               "feedback": "Solo genera desincronización y fallos en --check."
             },
             {

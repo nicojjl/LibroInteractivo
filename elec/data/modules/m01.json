@@ -65,7 +65,7 @@
             },
             {
               "id": "b",
-              "text": "Ocurre desbordamiento (overflow) y el patrón queda negativo (-106).",
+              "text": "Overflow: el resultado queda negativo (-106).",
               "feedback": "150 - 256 = -106."
             },
             {

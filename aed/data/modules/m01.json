@@ -19,18 +19,42 @@
         {
           "prompt": "Si duplicas n de 1 000 a 2 000 en un algoritmo con doble bucle sobre pares distintos, ¿qué ocurre con el número aproximado de comparaciones en el peor caso?",
           "options": [
-            { "id": "a", "text": "Se multiplica por cuatro (crecimiento cuadrático).", "feedback": "n*(n-1)/2 crece proporcional a n², así que (2n)² = 4n²." },
-            { "id": "b", "text": "Se duplica exactamente igual que la entrada.", "feedback": "Eso describe un recorrido lineal O(n), no pares anidados." },
-            { "id": "c", "text": "Se mantiene constante sin depender del tamaño n.", "feedback": "Solo las operaciones O(1) son independientes de n." }
+            {
+              "id": "a",
+              "text": "Se multiplica por cuatro al crecer n².",
+              "feedback": "n*(n-1)/2 crece proporcional a n², así que (2n)² = 4n²."
+            },
+            {
+              "id": "b",
+              "text": "Se duplica exactamente igual que la entrada.",
+              "feedback": "Eso describe un recorrido lineal O(n), no pares anidados."
+            },
+            {
+              "id": "c",
+              "text": "Se mantiene constante.",
+              "feedback": "Solo las operaciones O(1) son independientes de n."
+            }
           ],
           "answer": "a"
         },
         {
           "prompt": "¿Por qué conviene contar operaciones en un caso sin duplicados (peor caso)?",
           "options": [
-            { "id": "a", "text": "Porque Python prohíbe medir tiempo real con reloj en pruebas.", "feedback": "Sí se puede medir; el conteo evita ruido de CPU y caché." },
-            { "id": "b", "text": "Porque evita ilusionarse con salidas tempranas en entradas fáciles.", "feedback": "Un duplicado al principio oculta el costo real cuando no existe." },
-            { "id": "c", "text": "Porque siempre reduce automáticamente el uso de memoria RAM.", "feedback": "Contar operaciones analiza tiempo, no uso de memoria." }
+            {
+              "id": "a",
+              "text": "Porque Python prohíbe medir tiempo real con reloj en pruebas.",
+              "feedback": "Sí se puede medir; el conteo evita ruido de CPU y caché."
+            },
+            {
+              "id": "b",
+              "text": "Porque evita ilusionarse con salidas tempranas en entradas fáciles.",
+              "feedback": "Un duplicado al principio oculta el costo real cuando no existe."
+            },
+            {
+              "id": "c",
+              "text": "Porque siempre reduce automáticamente el uso de memoria RAM.",
+              "feedback": "Contar operaciones analiza tiempo, no uso de memoria."
+            }
           ],
           "answer": "b"
         }
@@ -48,11 +72,31 @@
             "«O(n log n)» habla de la tasa de crecimiento en el límite. «Caso esperado» asume una distribución de datos. «Tardó 4.2 ms» describe una corrida puntual en tu equipo. No los mezcles al justificar una decisión."
           ],
           "table": {
-            "headers": ["n", "O(n)", "O(n log₂ n)", "O(n²)"],
+            "headers": [
+              "n",
+              "O(n)",
+              "O(n log₂ n)",
+              "O(n²)"
+            ],
             "rows": [
-              ["10", "10", "~33", "100"],
-              ["1 000", "1 000", "~10 000", "1 000 000"],
-              ["10 000", "10 000", "~133 000", "100 000 000"]
+              [
+                "10",
+                "10",
+                "~33",
+                "100"
+              ],
+              [
+                "1 000",
+                "1 000",
+                "~10 000",
+                "1 000 000"
+              ],
+              [
+                "10 000",
+                "10 000",
+                "~133 000",
+                "100 000 000"
+              ]
             ]
           }
         }
@@ -61,9 +105,21 @@
         {
           "prompt": "Un algoritmo O(n²) tarda menos que uno O(n log n) cuando n = 8. ¿Es eso una contradicción?",
           "options": [
-            { "id": "a", "text": "Sí: Big-O prohíbe que un algoritmo cuadrático gane con n pequeño.", "feedback": "Big-O ignora constantes y comportamiento para entradas diminutas." },
-            { "id": "b", "text": "Sí: significa que el compilador de Python optimizó mal el bucle.", "feedback": "No depende de un error del intérprete sino de las constantes." },
-            { "id": "c", "text": "No: para n pequeño, las constantes pueden dominar sobre la tasa asintótica.", "feedback": "Exacto: Big-O predice escalado cuando n crece." }
+            {
+              "id": "a",
+              "text": "Sí: Big-O prohíbe que un algoritmo cuadrático gane con n pequeño.",
+              "feedback": "Big-O ignora constantes y comportamiento para entradas diminutas."
+            },
+            {
+              "id": "b",
+              "text": "Sí: significa que el compilador de Python optimizó mal el bucle.",
+              "feedback": "No depende de un error del intérprete sino de las constantes."
+            },
+            {
+              "id": "c",
+              "text": "No: para n pequeño dominan las constantes.",
+              "feedback": "Exacto: Big-O predice escalado cuando n crece."
+            }
           ],
           "answer": "c"
         }

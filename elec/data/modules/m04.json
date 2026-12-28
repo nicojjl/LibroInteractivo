@@ -64,7 +64,7 @@
             },
             {
               "id": "b",
-              "text": "Y=0 porque SEL=1 enruta D1.",
+              "text": "Y=0 (enruta D1).",
               "feedback": "Exacto."
             },
             {

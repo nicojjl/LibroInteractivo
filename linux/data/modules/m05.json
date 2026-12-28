@@ -32,7 +32,7 @@
             },
             {
               "id": "c",
-              "text": "La imagen es una plantilla inmutable; el contenedor es su instancia en ejecución.",
+              "text": "La imagen es plantilla; el contenedor, instancia viva.",
               "feedback": "Correcto."
             }
           ],
@@ -61,7 +61,7 @@
           "options": [
             {
               "id": "a",
-              "text": "Montar un volumen persistente o bind mount para /app/datos.",
+              "text": "Montar un volumen persistente en /app/datos.",
               "feedback": "El volumen desacopla los datos del ciclo de vida del contenedor."
             },
             {

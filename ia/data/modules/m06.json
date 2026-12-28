@@ -95,7 +95,7 @@
             },
             {
               "id": "c",
-              "text": "El mínimo observado, porque refleja la mejor capacidad del servidor.",
+              "text": "El mínimo observado.",
               "feedback": "El mínimo nunca detecta degradaciones de cola."
             }
           ],

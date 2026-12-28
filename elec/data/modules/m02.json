@@ -60,7 +60,7 @@
             },
             {
               "id": "c",
-              "text": "(T + M) · S'",
+              "text": "(T + M)·S'",
               "feedback": "Exacto: cualquiera de los dos activa, y S=1 fuerza 0."
             }
           ],
@@ -88,7 +88,7 @@
           "options": [
             {
               "id": "a",
-              "text": "A=0, B=1: (0+1)'=0 mientras 0'+1'=1.",
+              "text": "A=0, B=1.",
               "feedback": "Por De Morgan, (A+B)' equivale a A'·B', no a A'+B'."
             },
             {

@@ -27,7 +27,7 @@
             },
             {
               "id": "b",
-              "text": "Reduce las líneas a solo los 500 antes de ordenar y contar.",
+              "text": "Filtra solo los 500 antes de ordenar.",
               "feedback": "Ahorra CPU, memoria y ruido."
             },
             {
@@ -71,7 +71,7 @@
             },
             {
               "id": "c",
-              "text": "Lo divide en dos argumentos ('log' y 'final.txt') y falla.",
+              "text": "Lo parte en dos argumentos y falla.",
               "feedback": "Entrecomillar \"$src\" y \"$dst\" evita la división."
             }
           ],

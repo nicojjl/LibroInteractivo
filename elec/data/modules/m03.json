@@ -70,7 +70,7 @@
             },
             {
               "id": "c",
-              "text": "Para que celdas vecinas difieran en exactamente 1 bit (adyacencia lógica).",
+              "text": "Celdas vecinas difieren en 1 bit.",
               "feedback": "Así un par elimina exactamente una variable."
             }
           ],

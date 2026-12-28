@@ -45,7 +45,7 @@
             },
             {
               "id": "b",
-              "text": "Revertir solo la versión del servicio/código.",
+              "text": "Revertir solo la versión del servicio.",
               "feedback": "Recuperas disponibilidad sin perder datos recientes."
             },
             {
@@ -88,7 +88,7 @@
             },
             {
               "id": "c",
-              "text": "Hasta 12 horas (desde las 02:00 hasta las 14:00).",
+              "text": "Hasta 12 horas (de 02:00 a 14:00).",
               "feedback": "Exacto: esa ventana refleja el RPO real."
             }
           ],

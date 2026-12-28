@@ -26,7 +26,7 @@
             },
             {
               "id": "b",
-              "text": "4 flip-flops (2⁴=16 ≥ 12).",
+              "text": "4 flip-flops (2⁴≥12).",
               "feedback": "Exacto, sobran 4 estados no usados."
             },
             {
@@ -69,7 +69,7 @@
             },
             {
               "id": "c",
-              "text": "Para no quedarse bloqueada indefinidamente y volver a un estado seguro.",
+              "text": "Para volver a un estado seguro.",
               "feedback": "La auto-recuperación evita bloqueos físicos."
             }
           ],
