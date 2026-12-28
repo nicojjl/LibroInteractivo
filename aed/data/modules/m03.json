@@ -1,0 +1,56 @@
+{
+  "moduleId": "m03",
+  "lessons": [
+    {
+      "id": "aed-m03-l1",
+      "code": "M03·C1",
+      "title": "dict y set frente a listas con duplicados",
+      "objective": "Elegir entre pertenencia rápida O(1), conteo por clave y preservación de orden/duplicados.",
+      "sections": [
+        {
+          "heading": "Pertenencia, conteo y duplicados",
+          "paragraphs": [
+            "x in lista recorre O(n); x in conjunto (set) promedia O(1) por tabla hash, pero descarta duplicados. Un dict asocia clave única → valor (ideal para conteos e índices en memoria). Cuando el input está vacío, recuerda validar si devuelves {} o None explícitamente."
+          ],
+          "code": "def contar_etiquetas(tags):\n    conteo = {}\n    for t in tags:\n        conteo[t] = conteo.get(t, 0) + 1\n    return conteo"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Necesitas eliminar duplicados de una lista de 50 000 IPs conservando el orden de primera aparición. ¿Cómo lo haces en O(n)?",
+          "options": [
+            { "id": "a", "text": "list(set(ips)), porque set siempre mantiene orden.", "feedback": "set no garantiza el orden original de aparición." },
+            { "id": "b", "text": "Comprobar if ip not in resultado en una lista nueva.", "feedback": "Eso es O(n²) al buscar linealmente cada vez." },
+            { "id": "c", "text": "list(dict.fromkeys(ips)) o usar un set auxiliar vistos.", "feedback": "Exacto: O(n) promedio y preserva la primera aparición." }
+          ],
+          "answer": "c"
+        }
+      ]
+    },
+    {
+      "id": "aed-m03-l2",
+      "code": "M03·C2",
+      "title": "Árboles y recorridos ordenados",
+      "objective": "Distinguir cuándo un árbol ordenado supera a una tabla hash (rangos y sucesores).",
+      "sections": [
+        {
+          "heading": "Cuándo hash no basta",
+          "paragraphs": [
+            "Un dict es excelente para búsquedas exactas por clave (=), pero ineficiente para consultar «todos los valores entre 100 y 500 en orden». Los árboles de búsqueda balanceados (como los B-tree de SQLite) mantienen invariante ordenado y resuelven rangos en O(log n + k)."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "¿En qué operación supera un árbol de búsqueda balanceado (BST/B-tree) a una tabla hash simple?",
+          "options": [
+            { "id": "a", "text": "Consultar todas las claves dentro de un rango ordenado [a, b].", "feedback": "El orden natural del árbol permite recorrer solo ese tramo." },
+            { "id": "b", "text": "Comprobar pertenencia exacta de una única clave sin importar orden.", "feedback": "La tabla hash suele ganar con O(1) promedio." },
+            { "id": "c", "text": "Guardar elementos sin necesidad de que sean comparables con <.", "feedback": "Un árbol ordenado exige relación de orden; un hash solo igualdad/hash." }
+          ],
+          "answer": "a"
+        }
+      ]
+    }
+  ]
+}

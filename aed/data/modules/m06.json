@@ -1,0 +1,56 @@
+{
+  "moduleId": "m06",
+  "lessons": [
+    {
+      "id": "aed-m06-l1",
+      "code": "M06·C1",
+      "title": "Recursión con subproblemas repetidos",
+      "objective": "Identificar cuándo la recursión ingenua recalcula los mismos estados exponencialmente.",
+      "sections": [
+        {
+          "heading": "El costo oculto de repetir subproblemas",
+          "paragraphs": [
+            "En problemas como subir escaleras (1 o 2 peldaños) o monedas mínimas, formas(n) = formas(n-1) + formas(n-2) recalcula formas(n-2), formas(n-3), etc. miles de veces sin caché, saltando a O(2^n)."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "¿Qué propiedad del problema permite aplicar programación dinámica sobre una recursión?",
+          "options": [
+            { "id": "a", "text": "Que todas las entradas sean cadenas de texto sin espacios.", "feedback": "No depende del tipo texto." },
+            { "id": "b", "text": "Que no exista ningún caso base en la definición recursiva.", "feedback": "Sin caso base la recursión nunca termina." },
+            { "id": "c", "text": "Subproblemas solapados y subestructura óptima.", "feedback": "Exacto: guardar resultados evita recalcular el mismo estado." }
+          ],
+          "answer": "c"
+        }
+      ]
+    },
+    {
+      "id": "aed-m06-l2",
+      "code": "M06·C2",
+      "title": "Memoización vs tabla bottom-up",
+      "objective": "Elegir entre caché top-down y tabla iterativa controlando estado inicial, transición y orden.",
+      "sections": [
+        {
+          "heading": "Dos formas equivalentes de evitar trabajo repetido",
+          "paragraphs": [
+            "Memoización (top-down, ej. lru_cache) resuelve solo los estados realmente visitados. Tabla bottom-up llena un arreglo en orden de dependencia y evita el límite de recursión de Python (1000 marcos)."
+          ],
+          "code": "def formas_dp(n):\n    if n <= 1:\n        return 1\n    a, b = 1, 1\n    for _ in range(2, n + 1):\n        a, b = b, a + b\n    return b"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "¿Cuál ventaja concreta ofrece una tabla bottom-up iterativa frente a recursión con memoización cuando n = 5 000?",
+          "options": [
+            { "id": "a", "text": "Evita alcanzar el límite de pila de recursión (RecursionError).", "feedback": "Exacto: un bucle for usa pila O(1) de llamadas." },
+            { "id": "b", "text": "Convierte automáticamente un problema O(n) en O(1).", "feedback": "Sigue calculando n transiciones." },
+            { "id": "c", "text": "Permite omitir la definición del estado inicial.", "feedback": "Tanto DP como memoización necesitan casos base exactos." }
+          ],
+          "answer": "a"
+        }
+      ]
+    }
+  ]
+}

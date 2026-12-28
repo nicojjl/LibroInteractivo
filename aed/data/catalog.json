@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "welcomeId": "aed-bienvenida",
+  "finalExamId": "aed-examen-final",
+  "title": "Algoritmos y estructuras de datos",
+  "modules": [
+    { "id": "m01", "code": "M01", "title": "Costo y complejidad", "summary": "Conteo de operaciones, duplicación de entrada y caso esperado vs peor caso.", "dataFile": "aed/data/modules/m01.json", "examId": "aed-m01-examen", "lessons": [ { "id": "aed-m01-l1", "code": "M01·C1", "title": "Contar operaciones antes de Big-O" }, { "id": "aed-m01-l2", "code": "M01·C2", "title": "Duplicar la entrada: peor caso vs medición" } ] },
+    { "id": "m02", "code": "M02", "title": "Arreglos, pilas y colas", "summary": "LIFO/FIFO, trazas paso a paso y costo real de pop(0) vs deque.", "dataFile": "aed/data/modules/m02.json", "examId": "aed-m02-examen", "lessons": [ { "id": "aed-m02-l1", "code": "M02·C1", "title": "Pilas (historial) y colas (llegada)" }, { "id": "aed-m02-l2", "code": "M02·C2", "title": "Costos reales y elección de estructura" } ] },
+    { "id": "m03", "code": "M03", "title": "Mapas, conjuntos y árboles", "summary": "Pertenencia O(1), conteos y árboles ordenados con casos borde.", "dataFile": "aed/data/modules/m03.json", "examId": "aed-m03-examen", "lessons": [ { "id": "aed-m03-l1", "code": "M03·C1", "title": "dict y set frente a listas con duplicados" }, { "id": "aed-m03-l2", "code": "M03·C2", "title": "Árboles y recorridos ordenados" } ] },
+    { "id": "m04", "code": "M04", "title": "Búsqueda, ordenamiento y estabilidad", "summary": "Lineal vs binaria y por qué importa preservar empates.", "dataFile": "aed/data/modules/m04.json", "examId": "aed-m04-examen", "lessons": [ { "id": "aed-m04-l1", "code": "M04·C1", "title": "Búsqueda lineal vs binaria" }, { "id": "aed-m04-l2", "code": "M04·C2", "title": "Ordenamiento y estabilidad con empates" } ] },
+    { "id": "m05", "code": "M05", "title": "Grafos en Telemática", "summary": "BFS, DFS y camino mínimo con pesos no negativos sobre redes ficticias.", "dataFile": "aed/data/modules/m05.json", "examId": "aed-m05-examen", "lessons": [ { "id": "aed-m05-l1", "code": "M05·C1", "title": "BFS, DFS y comparación de frontera" }, { "id": "aed-m05-l2", "code": "M05·C2", "title": "Caminos de costo mínimo (Dijkstra)" } ] },
+    { "id": "m06", "code": "M06", "title": "Recursión y programación dinámica", "summary": "Subproblemas repetidos, memoización y tabla iterativa.", "dataFile": "aed/data/modules/m06.json", "examId": "aed-m06-examen", "lessons": [ { "id": "aed-m06-l1", "code": "M06·C1", "title": "Recursión con subproblemas repetidos" }, { "id": "aed-m06-l2", "code": "M06·C2", "title": "Memoización vs tabla bottom-up" } ] }
+  ]
+}

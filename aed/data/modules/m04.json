@@ -1,0 +1,56 @@
+{
+  "moduleId": "m04",
+  "lessons": [
+    {
+      "id": "aed-m04-l1",
+      "code": "M04·C1",
+      "title": "Búsqueda lineal vs binaria",
+      "objective": "Comprobar el requisito de orden previo antes de usar búsqueda binaria (bisect).",
+      "sections": [
+        {
+          "heading": "Partir a la mitad exige datos ordenados",
+          "paragraphs": [
+            "La búsqueda binaria descarta la mitad del arreglo en cada paso: O(log n). Si buscas una sola vez en una lista desordenada de tamaño n, ordenar primero cuesta O(n log n) y sale más caro que un recorrido lineal O(n). Solo compensa si buscas repetidamente."
+          ],
+          "code": "from bisect import bisect_left\nxs = [10, 20, 35, 50, 90]\ni = bisect_left(xs, 35)\nencontrado = (i < len(xs) and xs[i] == 35)  # True"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Recibes una lista desordenada nueva y debes buscar un único valor una sola vez. ¿Qué opción minimiza el trabajo total?",
+          "options": [
+            { "id": "a", "text": "Ordenarla en O(n log n) y luego aplicar búsqueda binaria.", "feedback": "Pagarías O(n log n) solo para ahorrar O(n) en una única búsqueda." },
+            { "id": "b", "text": "Búsqueda lineal directa en O(n) sin ordenar la lista.", "feedback": "Exacto: toca cada elemento como máximo una vez." },
+            { "id": "c", "text": "Aplicar bisect_left directamente sin ordenar previamente.", "feedback": "Devuelve resultados erróneos porque viola el invariante de orden." }
+          ],
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "aed-m04-l2",
+      "code": "M04·C2",
+      "title": "Ordenamiento y estabilidad con empates",
+      "objective": "Predecir el orden de elementos empatados usando un algoritmo estable (Timsort de Python).",
+      "sections": [
+        {
+          "heading": "Qué significa estabilidad",
+          "paragraphs": [
+            "Un ordenamiento es estable si dos registros con igual clave conservan su orden relativo original. sorted() y list.sort() en Python usan Timsort (estable), por lo que puedes ordenar primero por criterio secundario (nombre) y luego por criterio primario (prioridad)."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Dos tickets empatan en prioridad 'ALTA': primero llegó TK-1 y después TK-2. Tras sorted(tickets, key=lambda t: t.prioridad), ¿qué garantiza la estabilidad?",
+          "options": [
+            { "id": "a", "text": "Que TK-2 aparecerá siempre antes que TK-1 al ser más reciente.", "feedback": "La estabilidad conserva el orden previo, no lo invierte." },
+            { "id": "b", "text": "Que Python eliminará uno de los dos por tener clave repetida.", "feedback": "Ordenar jamás elimina registros." },
+            { "id": "c", "text": "Que TK-1 seguirá apareciendo antes que TK-2.", "feedback": "Exacto: preserva el orden relativo en empates." }
+          ],
+          "answer": "c"
+        }
+      ]
+    }
+  ]
+}

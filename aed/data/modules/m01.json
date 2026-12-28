@@ -1,0 +1,73 @@
+{
+  "moduleId": "m01",
+  "lessons": [
+    {
+      "id": "aed-m01-l1",
+      "code": "M01·C1",
+      "title": "Contar operaciones antes de Big-O",
+      "objective": "Contar comparaciones reales en bucles simples y anidados antes de introducir notación asintótica.",
+      "sections": [
+        {
+          "heading": "Primero cuenta, luego nombra",
+          "paragraphs": [
+            "Antes de memorizar O(n) o O(n²), cuenta cuántas comparaciones ejecuta tu código cuando n = 10 y cuando n = 100. Si un bucle recorre todos los pares (i, j) para detectar SKUs repetidos, n = 100 hace ~4 950 comparaciones; n = 10 000 hace ~50 millones."
+          ],
+          "code": "def hay_duplicado_lento(items):\n    pasos = 0\n    for i in range(len(items)):\n        for j in range(i + 1, len(items)):\n            pasos += 1\n            if items[i] == items[j]:\n                return True, pasos\n    return False, pasos"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Si duplicas n de 1 000 a 2 000 en un algoritmo con doble bucle sobre pares distintos, ¿qué ocurre con el número aproximado de comparaciones en el peor caso?",
+          "options": [
+            { "id": "a", "text": "Se multiplica por cuatro (crecimiento cuadrático).", "feedback": "n*(n-1)/2 crece proporcional a n², así que (2n)² = 4n²." },
+            { "id": "b", "text": "Se duplica exactamente igual que la entrada.", "feedback": "Eso describe un recorrido lineal O(n), no pares anidados." },
+            { "id": "c", "text": "Se mantiene constante sin depender del tamaño n.", "feedback": "Solo las operaciones O(1) son independientes de n." }
+          ],
+          "answer": "a"
+        },
+        {
+          "prompt": "¿Por qué conviene contar operaciones en un caso sin duplicados (peor caso)?",
+          "options": [
+            { "id": "a", "text": "Porque Python prohíbe medir tiempo real con reloj en pruebas.", "feedback": "Sí se puede medir; el conteo evita ruido de CPU y caché." },
+            { "id": "b", "text": "Porque evita ilusionarse con salidas tempranas en entradas fáciles.", "feedback": "Un duplicado al principio oculta el costo real cuando no existe." },
+            { "id": "c", "text": "Porque siempre reduce automáticamente el uso de memoria RAM.", "feedback": "Contar operaciones analiza tiempo, no uso de memoria." }
+          ],
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "aed-m01-l2",
+      "code": "M01·C2",
+      "title": "Duplicar la entrada: peor caso vs medición",
+      "objective": "Distinguir cota asintótica teórica, comportamiento esperado y una medición concreta en una máquina.",
+      "sections": [
+        {
+          "heading": "Tres afirmaciones distintas",
+          "paragraphs": [
+            "«O(n log n)» habla de la tasa de crecimiento en el límite. «Caso esperado» asume una distribución de datos. «Tardó 4.2 ms» describe una corrida puntual en tu equipo. No los mezcles al justificar una decisión."
+          ],
+          "table": {
+            "headers": ["n", "O(n)", "O(n log₂ n)", "O(n²)"],
+            "rows": [
+              ["10", "10", "~33", "100"],
+              ["1 000", "1 000", "~10 000", "1 000 000"],
+              ["10 000", "10 000", "~133 000", "100 000 000"]
+            ]
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Un algoritmo O(n²) tarda menos que uno O(n log n) cuando n = 8. ¿Es eso una contradicción?",
+          "options": [
+            { "id": "a", "text": "Sí: Big-O prohíbe que un algoritmo cuadrático gane con n pequeño.", "feedback": "Big-O ignora constantes y comportamiento para entradas diminutas." },
+            { "id": "b", "text": "Sí: significa que el compilador de Python optimizó mal el bucle.", "feedback": "No depende de un error del intérprete sino de las constantes." },
+            { "id": "c", "text": "No: para n pequeño, las constantes pueden dominar sobre la tasa asintótica.", "feedback": "Exacto: Big-O predice escalado cuando n crece." }
+          ],
+          "answer": "c"
+        }
+      ]
+    }
+  ]
+}

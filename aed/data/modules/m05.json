@@ -1,0 +1,57 @@
+{
+  "moduleId": "m05",
+  "lessons": [
+    {
+      "id": "aed-m05-l1",
+      "code": "M05·C1",
+      "title": "BFS, DFS y comparación de frontera",
+      "objective": "Seguir la frontera y los nodos visitados en una red de routers ficticia.",
+      "sections": [
+        {
+          "heading": "Recorrido en anchura vs profundidad",
+          "paragraphs": [
+            "BFS usa una cola (FIFO) y explora capa por capa: garantiza el menor número de saltos en grafos sin peso. DFS usa una pila (LIFO / recursión) y baja por una rama antes de retroceder: útil para ciclos y conectividad."
+          ],
+          "widget": "graph-bfs-dfs"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "En una red donde todos los enlaces tienen igual costo (1 salto), ¿qué recorrido garantiza encontrar el camino con menos saltos desde R1?",
+          "options": [
+            { "id": "a", "text": "BFS, porque expande primero los vecinos a distancia 1, luego 2, etc.", "feedback": "La cola FIFO visita nodos en orden no decreciente de saltos." },
+            { "id": "b", "text": "DFS, porque explora primero el camino más largo posible.", "feedback": "DFS puede hallar primero una ruta con muchos saltos extra." },
+            { "id": "c", "text": "Ninguno: siempre se requiere programación dinámica cúbica.", "feedback": "Para grafos sin peso basta BFS en O(V + E)." }
+          ],
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "aed-m05-l2",
+      "code": "M05·C2",
+      "title": "Caminos de costo mínimo (Dijkstra)",
+      "objective": "Reconocer cuándo Dijkstra funciona (pesos no negativos) y por qué falla con pesos negativos.",
+      "sections": [
+        {
+          "heading": "La condición de pesos no negativos",
+          "paragraphs": [
+            "Como en OSPF (costo de enlace), Dijkstra usa una cola de prioridad (heapq) para fijar el nodo con menor costo acumulado. Ese compromiso es seguro solo si todos los pesos son >= 0; una arista negativa podría abaratar después un nodo ya cerrado."
+          ],
+          "code": "import heapq\ndef dijkstra(grafo, inicio):\n    dist = {inicio: 0}\n    pq = [(0, inicio)]\n    while pq:\n        d, u = heapq.heappop(pq)\n        if d > dist.get(u, float('inf')):\n            continue\n        for v, w in grafo.get(u, []):\n            nd = d + w\n            if nd < dist.get(v, float('inf')):\n                dist[v] = nd\n                heapq.heappush(pq, (nd, v))\n    return dist"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "¿Por qué no debes aplicar Dijkstra estándar si el grafo contiene aristas con peso negativo?",
+          "options": [
+            { "id": "a", "text": "Porque heapq en Python solo acepta enteros positivos mayores a cero.", "feedback": "heapq sí ordena números negativos; el fallo es matemático." },
+            { "id": "b", "text": "Porque una arista negativa puede reducir un camino hacia un nodo ya fijado.", "feedback": "Rompe el invariante voraz de optimalidad de Dijkstra." },
+            { "id": "c", "text": "Porque duplica la memoria del diccionario de distancias.", "feedback": "No duplica el diccionario." }
+          ],
+          "answer": "b"
+        }
+      ]
+    }
+  ]
+}
