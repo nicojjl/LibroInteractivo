@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Pruebas unitarias + Python real + Chromium 390px para Linux, Electrónica y Matemática aplicada.
+ * Pruebas unitarias + Python real + Chromium 390px para Linux y Electrónica digital.
  */
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -22,7 +22,7 @@ const startStatic = (root) => new Promise((res) => {
   s.listen(0, "127.0.0.1", () => res(s));
 });
 
-for (const [c, expMods] of [["linux", 6], ["elec", 6], ["mat", 4]]) {
+for (const [c, expMods] of [["linux", 6], ["elec", 6]]) {
   const cat = JSON.parse(fs.readFileSync(path.join(ROOT, `${c}/data/catalog.json`), "utf8"));
   const exs = JSON.parse(fs.readFileSync(path.join(ROOT, `${c}/data/exams.json`), "utf8")).exams;
   assert.equal(cat.modules.length, expMods, `${c} módulos`);
@@ -40,7 +40,6 @@ for (const [c, expMods] of [["linux", 6], ["elec", 6], ["mat", 4]]) {
 
 // Verificación matemática y lógica en Python real
 const pyCheck = `
-import math
 # Electrónica: C2 8 bits y De Morgan en las 4 combinaciones
 assert (0xFA - 256) == -6 and (0xFE - 256) == -2
 assert ((100 + 50) % 256) - 256 == -106
@@ -50,11 +49,7 @@ for A in (0,1):
         assert int(not (A or B)) == int((not A) and (not B))
 # Semisumador 1+1
 assert (1 ^ 1, 1 & 1) == (0, 1)
-# Matemática: sistema lineal 60+40=100, 60-40=20; EDO V(0)=10
-assert (60+40==100) and (60-40==20)
-assert math.isclose(10*math.exp(-0/2), 10.0)
-assert math.isclose(10*math.exp(-2/2), 10/math.e)
-print("Python Hub OK: C2/overflow, De Morgan, semisumador, balance lineal, EDO verificados.")
+print("Python Hub OK: C2/overflow, De Morgan y semisumador verificados.")
 `;
 const pr = spawnSync(PYTHON_BIN, ["-c", pyCheck], { encoding: "utf8" });
 assert.equal(pr.status, 0, pr.stderr);
@@ -85,25 +80,14 @@ try {
   await page.waitForSelector('[data-hub-widget="timing-svg"] svg');
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false, "Overflow elec timing");
 
-  // Matemática: SVG muestreo / aliasing
-  await page.goto(`${baseUrl}#mat-m04-l1`, { waitUntil: "domcontentloaded" });
-  await page.waitForSelector('[data-hub-widget="sampling-svg"] input[type="range"]');
-  await page.locator('[data-hub-widget="sampling-svg"] input[type="range"]').fill("4");
-  await page.locator('[data-hub-widget="sampling-svg"] input[type="range"]').dispatchEvent("input");
-  assert.match(await page.textContent('[data-hub-widget="sampling-svg"] figcaption'), /aliasing/i);
-  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false, "Overflow mat sampling");
-
   if (process.env.SAVE_HUB_SHOTS) {
     fs.mkdirSync(process.env.SAVE_HUB_SHOTS, { recursive: true });
-    await page.screenshot({ path: path.join(process.env.SAVE_HUB_SHOTS, "mat-muestreo-390.png"), fullPage: true });
-    await page.goto(`${baseUrl}#elec-m05-l2`, { waitUntil: "domcontentloaded" });
-    await page.waitForSelector('[data-hub-widget="timing-svg"] svg');
     await page.screenshot({ path: path.join(process.env.SAVE_HUB_SHOTS, "elec-timing-390.png"), fullPage: true });
     await page.evaluate(() => document.documentElement.setAttribute("data-theme", "coal"));
     await page.screenshot({ path: path.join(process.env.SAVE_HUB_SHOTS, "elec-timing-coal-390.png"), fullPage: true });
   }
   assert.deepEqual(errors, [], errors.join("\n"));
-  console.log("✅ test-cursos-hub.mjs Chromium OK (Linux pista, Electrónica C2 + timing SVG, Mate aliasing SVG, 390px sin overflow, 0 errores).");
+  console.log("✅ test-cursos-hub.mjs Chromium OK (Linux pista, Electrónica C2 + timing SVG, 390px sin overflow, 0 errores).");
 } finally {
   if (browser) await browser.close();
   srv.close();

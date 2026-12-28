@@ -1,7 +1,6 @@
 /* Motor diferido compartido para:
  *   - linux (Linux y operación de servicios)
  *   - elec  (Electrónica digital)
- *   - mat   (Matemática aplicada)
  * Reutiliza componentes, variables de tema y almacenamiento aislado pybook_<id>_progress_v1.
  */
 (function () {
@@ -11,7 +10,6 @@
   const COURSE_NAMES = {
     linux: "Linux y operación de servicios",
     elec: "Electrónica digital",
-    mat: "Matemática aplicada",
   };
   const modCache = new Map();
   const examCache = new Map();
@@ -140,40 +138,6 @@
     return fig;
   }
 
-  function renderSamplingSvg() {
-    const { html } = PyBook;
-    const box = el("div", { class: "hub-widget", "data-hub-widget": "sampling-svg" });
-    box.appendChild(el("h3", { style: "margin:0;", text: "Señal continua vs muestreo (2 ciclos de seno)" }));
-    const slider = el("input", { type: "range", min: "4", max: "24", step: "1", value: "12", "aria-label": "Cantidad de muestras en 2 ciclos" });
-    const lbl = el("span", { class: "hub-pill" });
-    const fig = el("figure", { class: "hub-figure" });
-    function draw() {
-      const k = Number(slider.value);
-      lbl.textContent = `${k} muestras (${(k / 2).toFixed(1)} por ciclo)`;
-      let cont = "";
-      for (let i = 0; i <= 120; i++) {
-        const x = 20 + (i / 120) * 500;
-        const y = 70 - Math.sin((i / 120) * Math.PI * 4) * 50;
-        cont += `${i === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)} `;
-      }
-      const pts = [];
-      let poly = "";
-      for (let j = 0; j < k; j++) {
-        const t = j / k;
-        const x = 20 + t * 500;
-        const y = 70 - Math.sin(t * Math.PI * 4) * 50;
-        pts.push(html`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="var(--accent)"/>`);
-        poly += `${j === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)} `;
-      }
-      const alias = k <= 4 ? " · Riesgo severo de aliasing (< 2 muestras/ciclo)" : k < 8 ? " · Muestreo escaso" : " · Forma recuperable";
-      PyBook.setSafeHtml(fig, html`<svg viewBox="0 0 540 140" role="img" aria-label="Comparación entre onda sinusoidal continua y ${k} muestras discretas"><line x1="20" y1="70" x2="520" y2="70" stroke="var(--border)" stroke-width="1"/><path d="${cont}" fill="none" stroke="var(--fg-muted)" stroke-width="1.6" stroke-dasharray="4 3"/><path d="${poly}" fill="none" stroke="var(--accent)" stroke-width="2"/>${pts}</svg><figcaption>Onda discontinua: señal real. Puntos/trazo sólido: reconstrucción lineal con ${k} muestras${alias}.</figcaption>`);
-    }
-    slider.addEventListener("input", draw);
-    box.append(el("div", { class: "hub-row" }, [slider, lbl]), fig);
-    draw();
-    return box;
-  }
-
   function flatRoutes(catalog) {
     const list = [];
     for (const m of catalog?.modules || []) {
@@ -250,7 +214,6 @@
       }
       if (sec.widget === "bin-hex-c2") sEl.appendChild(renderBinHexC2());
       if (sec.widget === "timing-svg") sEl.appendChild(renderTimingSvg());
-      if (sec.widget === "sampling-svg") sEl.appendChild(renderSamplingSvg());
       shell.appendChild(sEl);
     }
     if (lesson.quiz?.length) {
@@ -322,7 +285,7 @@
   }
 
   async function renderHubRoute(id, token) {
-    const m = /^(linux|elec|mat)-/.exec(id || "");
+    const m = /^(linux|elec)-/.exec(id || "");
     if (!m) return;
     const course = m[1];
     await loadCss("css/hub-courses.css");
@@ -353,7 +316,7 @@
 
   function toggleHubComplete() {
     const id = PyBook._ctx?.currentChapterId || "";
-    const m = /^(linux|elec|mat)-m\d+-l\d+$/.exec(id);
+    const m = /^(linux|elec)-m\d+-l\d+$/.exec(id);
     if (!m) return false;
     const c = m[1], s = getDone(c), added = !s.has(id);
     if (added) s.add(id); else s.delete(id);
@@ -367,5 +330,4 @@
   PyBook._toggleHubComplete = toggleHubComplete;
   PyBook._renderLinuxOutline = (cat) => renderOutline("linux", cat);
   PyBook._renderElecOutline = (cat) => renderOutline("elec", cat);
-  PyBook._renderMatOutline = (cat) => renderOutline("mat", cat);
 })();

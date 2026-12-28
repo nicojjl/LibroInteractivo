@@ -88,16 +88,16 @@
     const optDoneSet=getOptCompletedSet(),ol=ctx.optLessons||[],ot=ol.length||29,oc=ol.length?ol.filter((l)=>optDoneSet.has(l.id)).length:[...optDoneSet].filter((x)=>/^opt-o\d+-\d+$/.test(x)).length;
     if (els.optProgressSummary) { els.optProgressSummary.textContent=`Optimización: ${oc}/${ot}`; els.optProgressBar.style.width=`${Math.round((oc*100)/ot)}%`; }
     const sets = {};
-    for (const [p,l,list,dt] of [["tel335","Aplicación web",ctx.tel335Lessons,56],["redes","Redes",ctx.redesLessons,32],["db","Bases de datos",ctx.dbLessons,20],["ia","Ingeniería con IA",ctx.iaLessons,16],["aed","Algoritmos",ctx.aedLessons,12],["linux","Linux y servicios",ctx.linuxLessons,12],["elec","Electrónica digital",ctx.elecLessons,12],["mat","Matemática aplicada",ctx.matLessons,8]]) {
+    for (const [p,l,list,dt] of [["tel335","Aplicación web",ctx.tel335Lessons,56],["redes","Redes",ctx.redesLessons,32],["db","Bases de datos",ctx.dbLessons,20],["ia","Ingeniería con IA",ctx.iaLessons,16],["aed","Algoritmos",ctx.aedLessons,12],["linux","Linux y servicios",ctx.linuxLessons,12],["elec","Electrónica digital",ctx.elecLessons,12]]) {
       const ds=(sets[p]=new Set(PyBook.storage.get(`pybook_${p}_progress_v1`,[])||[])),s=document.getElementById(`${p}-progress-summary`);
       if (s) {
         const tot=list?.length||dt,cnt=list?list.filter((x)=>ds.has(x.id)).length:[...ds].filter((x)=>x.startsWith(`${p}-m`)&&/-l\d+$/.test(x)).length;
         s.textContent=`${l}: ${cnt}/${tot}`; document.getElementById(`${p}-progress-bar`).style.width=`${Math.round((cnt*100)/tot)}%`;
       }
     }
-    const id=ctx.currentChapterId||"",inglesMeta=englishLessons.find((l)=>l.id===id),pfxMatch=/^(tel335|redes|db|ia|aed|linux|elec|mat)-/.exec(id);
+    const id=ctx.currentChapterId||"",inglesMeta=englishLessons.find((l)=>l.id===id),pfxMatch=/^(tel335|redes|db|ia|aed|linux|elec)-/.exec(id);
     const isDone=inglesMeta?getInglesCompletedSet(inglesMeta.track).has(inglesMeta.lessonId):id.startsWith("opt-")?optDoneSet.has(id):pfxMatch?sets[pfxMatch[1]].has(id):completed.has(id);
-    els.markCompleteBtn.hidden=/^(ingles-(anki|certamenes)|optimizacion-bienvenida|(tel335|redes|db|ia|aed|linux|elec|mat)-(bienvenida|laboratorio|simulador-red|m\d+-(certamen|lab|examen)|examen-final|proyecto-final))$/.test(id);
+    els.markCompleteBtn.hidden=/^(ingles-(anki|certamenes)|optimizacion-bienvenida|(tel335|redes|db|ia|aed|linux|elec)-(bienvenida|laboratorio|simulador-red|m\d+-(certamen|lab|examen)|examen-final|proyecto-final))$/.test(id);
     els.markCompleteBtn.classList.toggle("completed", isDone);
     els.markCompleteBtn.setAttribute("aria-pressed", String(isDone));
     setCompletionLabel(els.markCompleteBtn, isDone);

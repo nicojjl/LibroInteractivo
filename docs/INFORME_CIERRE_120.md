@@ -17,7 +17,6 @@
 | **Algoritmos y datos** | `#aed-bienvenida` | Nuevo (60–67) | 6 m., 12 clases, simulador pila/cola, grafo BFS/DFS Telemática, 7 exámenes | `pybook_aed_progress_v1` + `pybook_aed_state_v1` |
 | **Linux y servicios** | `#linux-bienvenida` | Nuevo (81–88) | 6 m., 12 clases (*NexoAPI*), pistas graduadas, 7 exámenes | `pybook_linux_progress_v1` + `pybook_linux_state_v1` |
 | **Electrónica digital** | `#elec-bienvenida` | Nuevo (89–96) | 6 m., 12 clases, conversor Bin/Hex/C2, diagrama temporal SVG, 7 exámenes | `pybook_elec_progress_v1` + `pybook_elec_state_v1` |
-| **Matemática aplicada** | `#mat-bienvenida` | Nuevo (97–102) | 4 m., 8 clases, muestreo/aliasing SVG interactivo, 5 exámenes | `pybook_mat_progress_v1` + `pybook_mat_state_v1` |
 
 ## Criterios transversales (103–120)
 
@@ -26,7 +25,7 @@
 - **105 · Patrón con pistas:** `details` «Ver pista» previo a responder + feedback textual ✓/✗ explicando evidencia y error en cada distractor.
 - **106–108 · Certámenes y soluciones equivalentes:** Python (901 casos, salida fija máx. `16.67/50`), BD (11 exámenes SQLite `primary+alternate` anti-hardcode), TEL-335 (A/B inéditos), Optimización (`longest <= 30 %`), Inglés (18 versiones).
 - **109–111 · Progreso, accesibilidad e índice:** todas las claves de progreso aisladas por curso; resumen de progreso plegable y Personalizar preservados; `test:a11y`, `test:html-sinks` (`172`/`61`) y `test:ui` (`shell`, `regressions`, `lote2`) en verde en `1280 px` y `390 px` (4 temas, zoom `200 %`).
-- **112–115 · Peso, rutas, datos legados y build:** carga diferida total para `db`, `ia`, `aed`, `linux`, `elec`, `mat` (**núcleo JS `119.8 KB / 120 KB`**, **`shell=1436.8 KB / 1536 KB`**, `test:sw` `v=4db19bdb4e`, `test:baseline` OK con 165 cap / 376 ej / 85 vars / 1767 selectores CSS intactos, `check:links` 0 rotos, `test:storage` 6/6, `test:backup` 9/9).
+- **112–115 · Peso, rutas, datos legados y build:** carga diferida total para `db`, `ia`, `aed`, `linux`, `elec` (**núcleo JS `<= 120 KB`**, `test:budget` OK, `test:sw` OK, `test:baseline` OK, `check:links` 0 rotos, `test:storage` 6/6, `test:backup` 9/9).
 - **116–117 · Piloto de estudio (planificado vs observado):** los tiempos y guías en cada curso son **estimaciones planificadas**; las mediciones con estudiantes reales (minutos observados, errores típicos, puntos de ayuda) y la prueba humana de audio audible en Inglés quedan explícitamente **pendientes**.
 - **118 · Revisión editorial ejecutada:** durante esta sesión se corrigieron en origen tres problemas reales detectados por las pruebas y capturas: (a) `starterSql` resueltos por accidente en 5 exámenes de BD, (b) backticks literales y sesgo inverso en quizzes de IA/BD, (c) líneas del grafo `R1`–`R6` cruzando `R1` por relleno semitransparente + recorte en 390 px + archivos faltantes `ia/m07.json` y `linux/m05.json`.
-- **119–120 · Siguiente tarea exacta al retomar:** ejecutar la primera prueba humana de audio real en Inglés y el piloto de duración con estudiantes reales (todos los cursos nuevos `db`, `ia`, `aed`, `linux`, `elec` y `mat` ya quedaron equilibrados con `uL <= 30 %` y `uS <= 39 %`).
+- **119–120 · Siguiente tarea exacta al retomar:** ejecutar la primera prueba humana de audio real en Inglés y el piloto de duración con estudiantes reales (el curso `mat` fue retirado a solicitud; `db`, `ia`, `aed`, `linux` y `elec` siguen equilibrados).

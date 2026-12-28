@@ -1,4 +1,4 @@
-/* Estilos compartidos para Linux y servicios, Electrónica digital y Matemática aplicada.
+/* Estilos compartidos para Linux y servicios y Electrónica digital.
  * Usa exclusivamente variables de tema de LibroInteractivo (paper, light, coal, ayu).
  */
 .hub-shell { display: flex; flex-direction: column; gap: 1.45rem; max-width: 56rem; margin: 0 auto; }

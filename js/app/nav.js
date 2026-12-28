@@ -212,7 +212,7 @@
     const listeningHtml = renderInglesOutline(ctx.listeningManifest, "ingles-listening");
     const speakingHtml = renderInglesOutline(ctx.speakingManifest, "ingles-speaking");
     const m=navMessage("Cargando temario..."),ol=(f,c)=>PyBook[`_render${f}Outline`]?.(ctx[c])||raw("");
-    const courses=[["optimizacion","Optimización","Optimizacion","optCatalog"],["tel335","Aplicación web","Tel335","tel335Catalog","web"],["redes","Redes de computadoras","Redes","redesCatalog"],["db","Bases de datos","Db","dbCatalog"],["ia","Ingeniería con IA","Ia","iaCatalog"],["aed","Algoritmos y datos","Aed","aedCatalog"],["linux","Linux y servicios","Linux","linuxCatalog"],["elec","Electrónica digital","Elec","elecCatalog"],["mat","Matemática aplicada","Mat","matCatalog"]];
+    const courses=[["optimizacion","Optimización","Optimizacion","optCatalog"],["tel335","Aplicación web","Tel335","tel335Catalog","web"],["redes","Redes de computadoras","Redes","redesCatalog"],["db","Bases de datos","Db","dbCatalog"],["ia","Ingeniería con IA","Ia","iaCatalog"],["aed","Algoritmos y datos","Aed","aedCatalog"],["linux","Linux y servicios","Linux","linuxCatalog"],["elec","Electrónica digital","Elec","elecCatalog"]];
     const inglesBody=html`${[["texto","Inglés · Texto (A1–C2)",textoHtml.value?textoHtml:syllabusMessage("ingles","Sin lecciones de Texto."),"book"],["listening","Inglés · Listening (A1–C2)",listeningHtml.value?listeningHtml:syllabusMessage("listening","Próximamente."),"speaker"],["speaking","Inglés · Speaking (A1–C2)",speakingHtml.value?speakingHtml:syllabusMessage("speaking","Próximamente."),"microphone"],["examenes","Certámenes por destreza (MCER A1–C2)",html`<li><div class="nav-row"><a href="#ingles-certamenes" class="nav-label" data-id="ingles-certamenes">Elegir destreza o simulacro</a></div></li>`,"certamen"],["anki","Anki · Tarjetas de repaso (A1–C2)",html`<li><div class="nav-row"><a href="#ingles-anki" class="nav-label" data-id="ingles-anki">Abrir mazos y repaso</a></div></li>`,"review"]].map(([t,l,b,i])=>renderInglesTrack(`ingles-track-${t}`,l,b,{icon:i}))}`;
     PyBook.setSafeHtml(els.nav,html`<ul class="nav-list">${renderCourseRoot("course-python","Python",sidebarIcon("python"),tracksHtml)}${renderCourseRoot("course-ingles","Inglés",sidebarIcon("english"),inglesBody)}${courses.map(([id,l,f,c,ic])=>{const h=ol(f,c);return renderCourseRoot(`course-${id}`,l,sidebarIcon(ic||id),h.value?h:m);})}</ul>`);
   }
@@ -275,7 +275,7 @@
                 ensureManifest(track).then(refreshSidebar, refreshSidebar);
               }
             }
-            for (const [nid,ck,fn] of [["course-optimizacion","optCatalog","Optimizacion"],["course-tel335","tel335Catalog","Tel335"],["course-redes","redesCatalog","Redes"],["course-db","dbCatalog","Db"],["course-ia","iaCatalog","Ia"],["course-aed","aedCatalog","Aed"],["course-linux","linuxCatalog","Hub"],["course-elec","elecCatalog","Hub"],["course-mat","matCatalog","Hub"]]) {
+            for (const [nid,ck,fn] of [["course-optimizacion","optCatalog","Optimizacion"],["course-tel335","tel335Catalog","Tel335"],["course-redes","redesCatalog","Redes"],["course-db","dbCatalog","Db"],["course-ia","iaCatalog","Ia"],["course-aed","aedCatalog","Aed"],["course-linux","linuxCatalog","Hub"],["course-elec","elecCatalog","Hub"]]) {
               if (nodeId===nid&&!ctx[ck]) PyBook[`ensure${fn}Route`]?.().then(()=>PyBook[`_ensure${fn}Catalog`]?.(nid.slice(7))).then(refreshSidebar);
             }
             expandedNodes.add(nodeId);
