@@ -2397,29 +2397,37 @@ main:has(.welcome-page) > :is(.chapter-actions, .chapter-pager) { display: none;
   background: var(--code-card-bg);
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 1.15rem;
+  padding: clamp(0.85rem, 2vw, 1.15rem);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .opt-layout-grafico .opt-graph-stage {
   border-width: 2px;
   border-color: var(--accent);
-  padding: 1.35rem;
+  padding: clamp(0.9rem, 2vw, 1.25rem);
 }
 
 .opt-graph-canvas {
-  min-height: 240px;
+  min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   background: var(--bg);
   border: 1px dashed var(--control-border);
   border-radius: 10px;
-  padding: 1rem;
-  margin-bottom: 0.9rem;
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
   overflow-x: auto;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .opt-graph-canvas svg {
+  display: block;
+  width: auto;
   max-width: 100%;
   height: auto;
 }
@@ -2467,12 +2475,15 @@ main:has(.welcome-page) > :is(.chapter-actions, .chapter-pager) { display: none;
 .opt-formula-inline {
   font-family: "JetBrains Mono", Consolas, monospace;
   font-size: 0.86rem;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 .opt-table-wrap {
   width: 100%;
   max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   border: 1px solid var(--border);
@@ -2485,6 +2496,16 @@ main:has(.welcome-page) > :is(.chapter-actions, .chapter-pager) { display: none;
   border-collapse: collapse;
   font-size: 0.92rem;
   color: var(--fg);
+}
+
+@media (max-width: 600px) {
+  .opt-translation-table {
+    table-layout: fixed;
+  }
+  .opt-translation-table th,
+  .opt-translation-table td {
+    overflow-wrap: anywhere;
+  }
 }
 
 .opt-table th,
@@ -2700,7 +2721,7 @@ main:has(.welcome-page) > :is(.chapter-actions, .chapter-pager) { display: none;
 .opt-lp-svg {
   width: 100%;
   height: auto;
-  max-width: 460px;
+  max-width: 100%;
   display: block;
   background: var(--bg);
   border: 1px solid var(--border);
