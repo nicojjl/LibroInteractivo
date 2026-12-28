@@ -12,33 +12,13 @@
     }));
   }
 
-  function flattenInglesManifest(data, track = "texto") {
-    const list = [];
-    if (data && data.diagnostic && data.diagnostic.id) {
-      list.push({ ...data.diagnostic, track });
-    }
-    const levels = Array.isArray(data?.levels) ? data.levels : [];
-    for (const lvl of levels) {
-      for (const unit of lvl.units || []) {
-        for (const lesson of unit.lessons || []) {
-          list.push({
-            ...lesson,
-            track,
-            levelId: lvl.id,
-            levelCode: lvl.code,
-            unitId: unit.id
-          });
-        }
-      }
-    }
+  function flattenInglesManifest(data, track="texto") {
+    const list=[];
+    if (data?.diagnostic?.id) list.push({...data.diagnostic,track});
+    for (const lvl of Array.isArray(data?.levels)?data.levels:[]) for (const unit of lvl.units||[]) for (const lesson of unit.lessons||[]) list.push({...lesson,track,levelId:lvl.id,levelCode:lvl.code,unitId:unit.id});
     return list;
   }
-
-  const tracks = [
-    ["texto", "ingles", "lessons"],
-    ["listening", "listening", "listening"],
-    ["speaking", "speaking", "speaking"]
-  ];
+  const tracks=[["texto","ingles","lessons"],["listening","listening","listening"],["speaking","speaking","speaking"]];
 
   function ensureManifest([track, key, file]) {
     const ctx = PyBook._ctx;
@@ -231,16 +211,10 @@
     const textoHtml = renderInglesOutline(ctx.inglesManifest, "ingles");
     const listeningHtml = renderInglesOutline(ctx.listeningManifest, "ingles-listening");
     const speakingHtml = renderInglesOutline(ctx.speakingManifest, "ingles-speaking");
-    const [optHtml, telHtml, rdHtml, dbHtml, iaHtml, aeHtml] = [["Optimizacion","optCatalog"],["Tel335","tel335Catalog"],["Redes","redesCatalog"],["Db","dbCatalog"],["Ia","iaCatalog"],["Aed","aedCatalog"]].map(([f,c]) => PyBook[`_render${f}Outline`]?.(ctx[c]) || raw(""));
-    const inglesBody = html`${[
-      ["texto","Inglés · Texto (A1–C2)",textoHtml.value?textoHtml:syllabusMessage("ingles","Sin lecciones de Texto."),"book"],
-      ["listening","Inglés · Listening (A1–C2)",listeningHtml.value?listeningHtml:syllabusMessage("listening","Próximamente."),"speaker"],
-      ["speaking","Inglés · Speaking (A1–C2)",speakingHtml.value?speakingHtml:syllabusMessage("speaking","Próximamente."),"microphone"],
-      ["examenes","Certámenes por destreza (MCER A1–C2)",html`<li><div class="nav-row"><a href="#ingles-certamenes" class="nav-label" data-id="ingles-certamenes">Elegir destreza o simulacro</a></div></li>`,"certamen"],
-      ["anki","Anki · Tarjetas de repaso (A1–C2)",html`<li><div class="nav-row"><a href="#ingles-anki" class="nav-label" data-id="ingles-anki">Abrir mazos y repaso</a></div></li>`,"review"],
-    ].map(([t,l,b,i])=>renderInglesTrack(`ingles-track-${t}`,l,b,{icon:i}))}`;
-    const m = navMessage("Cargando temario...");
-    PyBook.setSafeHtml(els.nav, html`<ul class="nav-list">${renderCourseRoot("course-python","Python",sidebarIcon("python"),tracksHtml)}${renderCourseRoot("course-ingles","Inglés",sidebarIcon("english"),inglesBody)}${[["optimizacion","Optimización",optHtml],["tel335","Aplicación web",telHtml,"web"],["redes","Redes de computadoras",rdHtml],["db","Bases de datos",dbHtml],["ia","Ingeniería con IA",iaHtml],["aed","Algoritmos y datos",aeHtml]].map(([id,l,h,ic])=>renderCourseRoot(`course-${id}`,l,sidebarIcon(ic||id),h.value?h:m))}</ul>`);
+    const m=navMessage("Cargando temario..."),ol=(f,c)=>PyBook[`_render${f}Outline`]?.(ctx[c])||raw("");
+    const courses=[["optimizacion","Optimización","Optimizacion","optCatalog"],["tel335","Aplicación web","Tel335","tel335Catalog","web"],["redes","Redes de computadoras","Redes","redesCatalog"],["db","Bases de datos","Db","dbCatalog"],["ia","Ingeniería con IA","Ia","iaCatalog"],["aed","Algoritmos y datos","Aed","aedCatalog"],["linux","Linux y servicios","Linux","linuxCatalog"],["elec","Electrónica digital","Elec","elecCatalog"],["mat","Matemática aplicada","Mat","matCatalog"]];
+    const inglesBody=html`${[["texto","Inglés · Texto (A1–C2)",textoHtml.value?textoHtml:syllabusMessage("ingles","Sin lecciones de Texto."),"book"],["listening","Inglés · Listening (A1–C2)",listeningHtml.value?listeningHtml:syllabusMessage("listening","Próximamente."),"speaker"],["speaking","Inglés · Speaking (A1–C2)",speakingHtml.value?speakingHtml:syllabusMessage("speaking","Próximamente."),"microphone"],["examenes","Certámenes por destreza (MCER A1–C2)",html`<li><div class="nav-row"><a href="#ingles-certamenes" class="nav-label" data-id="ingles-certamenes">Elegir destreza o simulacro</a></div></li>`,"certamen"],["anki","Anki · Tarjetas de repaso (A1–C2)",html`<li><div class="nav-row"><a href="#ingles-anki" class="nav-label" data-id="ingles-anki">Abrir mazos y repaso</a></div></li>`,"review"]].map(([t,l,b,i])=>renderInglesTrack(`ingles-track-${t}`,l,b,{icon:i}))}`;
+    PyBook.setSafeHtml(els.nav,html`<ul class="nav-list">${renderCourseRoot("course-python","Python",sidebarIcon("python"),tracksHtml)}${renderCourseRoot("course-ingles","Inglés",sidebarIcon("english"),inglesBody)}${courses.map(([id,l,f,c,ic])=>{const h=ol(f,c);return renderCourseRoot(`course-${id}`,l,sidebarIcon(ic||id),h.value?h:m);})}</ul>`);
   }
 
   function setMainInert(state) {
@@ -301,8 +275,8 @@
                 ensureManifest(track).then(refreshSidebar, refreshSidebar);
               }
             }
-            for (const [nid, ck, fn] of [["course-optimizacion","optCatalog","Optimizacion"],["course-tel335","tel335Catalog","Tel335"],["course-redes","redesCatalog","Redes"],["course-db","dbCatalog","Db"],["course-ia","iaCatalog","Ia"],["course-aed","aedCatalog","Aed"]]) {
-              if (nodeId === nid && !ctx[ck]) PyBook[`ensure${fn}Route`]?.().then(() => PyBook[`_ensure${fn}Catalog`]?.()).then(refreshSidebar);
+            for (const [nid,ck,fn] of [["course-optimizacion","optCatalog","Optimizacion"],["course-tel335","tel335Catalog","Tel335"],["course-redes","redesCatalog","Redes"],["course-db","dbCatalog","Db"],["course-ia","iaCatalog","Ia"],["course-aed","aedCatalog","Aed"],["course-linux","linuxCatalog","Hub"],["course-elec","elecCatalog","Hub"],["course-mat","matCatalog","Hub"]]) {
+              if (nodeId===nid&&!ctx[ck]) PyBook[`ensure${fn}Route`]?.().then(()=>PyBook[`_ensure${fn}Catalog`]?.(nid.slice(7))).then(refreshSidebar);
             }
             expandedNodes.add(nodeId);
             group.classList.add("is-expanded");
