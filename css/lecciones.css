@@ -2224,8 +2224,16 @@ main:has(.welcome-page) > :is(.chapter-actions, .chapter-pager) { display: none;
   gap: 0.9rem;
 }
 
+.opt-lesson-shell {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
 .opt-meta-grid {
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  min-width: 0;
+  max-width: 100%;
 }
 
 .opt-module-card,
@@ -2234,6 +2242,9 @@ main:has(.welcome-page) > :is(.chapter-actions, .chapter-pager) { display: none;
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 0.9rem 1.1rem;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .opt-module-summary {
@@ -2323,7 +2334,9 @@ main:has(.welcome-page) > :is(.chapter-actions, .chapter-pager) { display: none;
   border: 1px solid var(--border);
   background: var(--callout-bg);
   color: var(--fg);
-  white-space: nowrap;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .opt-badge-official {
@@ -2353,11 +2366,25 @@ main:has(.welcome-page) > :is(.chapter-actions, .chapter-pager) { display: none;
 .opt-sections-flow {
   display: flex;
   flex-direction: column;
-  gap: 2.55rem;
+  gap: 1.25rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.opt-sections-flow > * {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-block: 0;
+}
+
+.opt-block:empty,
+.opt-cierre-note:empty {
+  display: none;
 }
 
 .opt-block-practica {
-  padding: 1.4rem 1.25rem;
+  padding: clamp(0.85rem, 2vw, 1.15rem);
 }
 
 .opt-focus-primary {
@@ -3224,12 +3251,13 @@ body[data-course="optimizacion"] math[display="block"] {
 }
 
 .opt-block-resumen {
-  padding: clamp(1rem, 3vw, 2rem);
+  margin-block: 0;
+  padding: clamp(0.9rem, 2vw, 1.25rem);
   border: 1px solid var(--border);
   border-inline-start: 0.35rem solid var(--accent);
-  border-radius: 0.9rem;
+  border-radius: 0.85rem;
   background: var(--code-card-bg);
-  box-shadow: 0 3px 8px #0001;
+  box-shadow: 0 2px 6px #0001;
 }
 
 .opt-block-resumen > h2 {
@@ -3269,8 +3297,8 @@ body[data-course="optimizacion"] math[display="block"] {
 }
 
 .opt-block-resumen .opt-cierre-note {
-  margin-block: 1rem;
-  padding: 0.75rem 0.9rem;
+  margin-block: 0.75rem;
+  padding: 0.65rem 0.85rem;
   border: 1px solid var(--border);
   border-radius: 0.6rem;
   background: var(--bg);
