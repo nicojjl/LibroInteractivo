@@ -37,6 +37,15 @@
   function saveState(st) {
     PyBook.storage?.set(STATE_KEY, st);
   }
+  PyBook._iaLabGet = (key, fallback) => {
+    const st = getState();
+    return Object.prototype.hasOwnProperty.call(st.lab, key) ? st.lab[key] : fallback;
+  };
+  PyBook._iaLabSet = (key, value) => {
+    const st = getState();
+    st.lab[key] = value;
+    saveState(st);
+  };
   function getOrCreateSeed(st, seedKey) {
     if (typeof st.quizSeeds[seedKey] === "number") return st.quizSeeds[seedKey];
     const seed = PyBook.hashSeed ? PyBook.hashSeed(`${seedKey}:${Date.now()}:${Math.random()}`) : 1;
@@ -411,7 +420,7 @@
     shell.appendChild(el("header", { class: "ia-lesson-header" }, [
       el("div", { class: "ia-meta-row", style: "margin:0 0 0.45rem;" }, [
         el("span", { class: "ia-pill", text: `${mod.code} · ${mod.title}` }),
-        el("span", { class: "ia-pill", text: `${lesson.code} · ${lesson.duration || "20 min"}` }),
+        el("span", { class: "ia-pill", text: lesson.durationSplit ? `${lesson.code} · ${lesson.durationSplit}` : `${lesson.code} · ${lesson.duration || "20 min"}` }),
       ]),
       el("h1", { style: "margin:0 0 0.35rem;", text: lesson.title }),
       el("p", { style: "margin:0;color:var(--fg-muted);", text: lesson.objective || "" }),
@@ -442,9 +451,13 @@
         const fig = renderDiagram(sec.diagram);
         if (fig) sEl.appendChild(fig);
       }
-      if (sec.widget?.type === "context-budget") sEl.appendChild(renderContextBudgetWidget(sec.widget));
-      if (sec.widget?.type === "diff-review") sEl.appendChild(renderDiffReviewWidget(sec.widget));
-      if (sec.widget?.type === "latency-p95") sEl.appendChild(renderLatencyWidget(sec.widget));
+      if (sec.widget?.type) {
+        const factory = PyBook._iaWidgets?.[sec.widget.type];
+        if (factory) sEl.appendChild(factory(sec.widget));
+        else if (sec.widget.type === "context-budget") sEl.appendChild(renderContextBudgetWidget(sec.widget));
+        else if (sec.widget.type === "diff-review") sEl.appendChild(renderDiffReviewWidget(sec.widget));
+        else if (sec.widget.type === "latency-p95") sEl.appendChild(renderLatencyWidget(sec.widget));
+      }
       shell.appendChild(sEl);
     }
 
@@ -633,6 +646,73 @@
       },
     });
     shell.appendChild(el("div", { class: "ia-btn-row" }, [submitBtn, retryBtn]));
+
+    // Caso práctico / rúbrica abierta (mayoría del puntaje en certámenes reconstruidos)
+    if (exam.appliedCase) {
+      const ac = exam.appliedCase;
+      const acCard = el("section", { class: "ia-card", "data-ia-exam-case": exam.id }, [
+        el("h2", { style: "margin:0;", text: ac.title || "Caso práctico evaluado (autoevaluación con rúbrica)" }),
+        el("div", { class: "ia-meta-row", style: "margin:0;" }, [
+          el("span", { class: "ia-pill", text: `Peso: ${ac.points || 60}/100 pts` }),
+          el("span", { class: "ia-pill", text: "Autoevaluación separada de las alternativas" }),
+        ]),
+        el("p", { style: "margin:0;font-size:0.9rem;", text: ac.prompt || "" }),
+      ]);
+      if (ac.context) acCard.appendChild(el("pre", { class: "ia-code-block", text: ac.context }));
+      const ansTa = el("textarea", {
+        class: "ia-textarea",
+        placeholder: ac.placeholder || "Redacta tu análisis, evidencia citada y justificación...",
+        "aria-label": ac.title || "Respuesta del caso práctico",
+      });
+      ansTa.value = String(st.notes[`exam:${exam.id}`] || "");
+      ansTa.addEventListener("input", () => {
+        const curSt = getState();
+        curSt.notes[`exam:${exam.id}`] = ansTa.value;
+        saveState(curSt);
+      });
+      acCard.appendChild(ansTa);
+
+      const caseTotal = el("span", { class: "ia-pill" });
+      function updateCaseTotal() {
+        const curSt = getState();
+        const pts = (ac.rubric || []).reduce((s, r) => s + Number(curSt.rubric[`${exam.id}:${r.id}`] || 0), 0);
+        const max = (ac.rubric || []).reduce((s, r) => s + Number(r.max || 20), 0);
+        caseTotal.textContent = `Rúbrica caso práctico: ${pts}/${max} pts`;
+      }
+      for (const r of ac.rubric || []) {
+        const max = Number(r.max || 20);
+        const half = Math.round(max / 2);
+        const sel = el("select", { class: "ia-select", style: "width:auto;min-width:8.5rem;", "aria-label": `Criterio ${r.title}` });
+        for (const [val, lbl] of [[0, `0 · Ausente`], [half, `${half} · Parcial`], [max, `${max} · Completo`]]) {
+          const o = el("option", { value: String(val), text: lbl });
+          if (Number(st.rubric[`${exam.id}:${r.id}`] || 0) === val) o.selected = true;
+          sel.appendChild(o);
+        }
+        sel.addEventListener("change", () => {
+          const curSt = getState();
+          curSt.rubric[`${exam.id}:${r.id}`] = Number(sel.value);
+          saveState(curSt);
+          updateCaseTotal();
+        });
+        acCard.appendChild(el("div", { class: "ia-rubric-row" }, [
+          el("div", { style: "flex:1;min-width:13rem;" }, [
+            el("strong", { text: r.title }),
+            el("div", { class: "ia-note-label", text: r.evidence }),
+          ]),
+          sel,
+        ]));
+      }
+      acCard.appendChild(el("div", { class: "ia-meta-row" }, [caseTotal]));
+      updateCaseTotal();
+      if (ac.solution) {
+        acCard.appendChild(el("details", { class: "ia-details" }, [
+          el("summary", { text: "Ver pauta de referencia del caso práctico" }),
+          el("p", { style: "margin:0.4rem 0 0;font-size:0.86rem;", text: ac.solution }),
+        ]));
+      }
+      shell.appendChild(acCard);
+    }
+
     article.textContent = "";
     article.appendChild(shell);
   }

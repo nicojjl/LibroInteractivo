@@ -5,19 +5,136 @@
       "id": "ia-m01-l1",
       "code": "M01·C1",
       "title": "LLM, tokens y ventana de contexto",
-      "duration": "20 min",
-      "objective": "Distinguir salida plausible de salida verificada y planificar el presupuesto de la ventana de contexto en NotaClave.",
+      "duration": "23 min",
+      "durationSplit": "Lectura: 9 min · Práctica: 14 min",
+      "objective": "Decidir qué evidencia conservar en un presupuesto limitado de contexto para depurar la búsqueda de NotaClave.",
       "sections": [
         {
-          "heading": "Un modelo predice tokens plausibles, no verdades verificadas",
+          "heading": "Tarea concreta en NotaClave: ¿qué le envías al modelo para corregir la búsqueda?",
           "paragraphs": [
-            "En nuestro proyecto evolutivo «NotaClave» (buscador de notas y catálogo Markdown), un modelo de lenguaje (LLM) procesa texto dividido en tokens (subpalabras) y genera el siguiente token más probable según su entrenamiento y el contexto recibido.",
-            "Por esa arquitectura, una respuesta redactada con seguridad puede inventar nombres de funciones, citas o números. La fluidez no equivale a exactitud: toda afirmación que afecte código, datos o usuarios necesita verificación externa."
+            "En NotaClave, un cambio reciente rompió la búsqueda de códigos con guion (por ejemplo, `ERR-42` devuelve 0 resultados). Tienes un diff del buscador, una salida de prueba fallida, un fragmento de documentación del índice y un registro completo de servidor.",
+            "Antes de pedir un parche, decide qué cabe en el contexto del modelo y qué evidencia no puede faltar. Un LLM predice el siguiente token a partir del texto recibido: si omites el caso fallido o la regla del índice, completará los huecos con suposiciones plausibles pero no verificadas."
+          ],
+          "widget": {
+            "type": "token-sample",
+            "title": "Qué es un token (ejemplo ilustrativo)",
+            "note": "Ejemplo didáctico: los tokenizadores reales varían según el modelo y el idioma (espacios, prefijos y guiones pueden agruparse distinto).",
+            "alt": "Segmentación ilustrativa de una consulta de NotaClave en subpalabras",
+            "tokens": ["buscar", "(\"E", "RR", "-", "42", "\")", " → ", "0", " result", "ados", " en ", "not", "as", ".md"]
+          }
+        },
+        {
+          "heading": "Ejemplo guiado: recorrido entrada → generación → verificación",
+          "paragraphs": [
+            "Avanza por los tres momentos del ciclo. Observa qué dato entra en cada paso y por qué la verificación siempre ocurre fuera del modelo."
+          ],
+          "widget": {
+            "type": "step-flow",
+            "id": "m01-l1-cycle",
+            "title": "Flujo: entrada, generación y verificación",
+            "intro": "Usa Siguiente, Anterior o Reiniciar. Cada paso cambia el estado y muestra los datos que intervienen.",
+            "textEquivalent": "1. Entrada: se reúnen reglas del proyecto, diff del buscador, prueba fallida y reserva de salida dentro del límite supuesto de 16 000 tokens. 2. Generación: el modelo produce un parche y una explicación token por token a partir de ese contexto. 3. Verificación: se ejecutan las pruebas reales y se revisa el diff contra el repositorio antes de aceptar.",
+            "steps": [
+              {
+                "title": "Entrada",
+                "short": "Armar contexto",
+                "actor": "Desarrollador / cliente",
+                "detail": "Seleccionas evidencia mínima suficiente (reglas, diff, prueba fallida) y reservas espacio aparte para los tokens de salida.",
+                "data": "Supuesto: 16 000 tokens totales\nEntrada: reglas (1 200) + diff (3 600) + prueba (1 400)\nReserva salida: 3 000\nMargen libre: 6 800",
+                "note": "Si superas el límite, el comportamiento depende del proveedor o cliente: algunos rechazan la petición con error, otros recortan el inicio o el final, y otros resumen previamente."
+              },
+              {
+                "title": "Generación",
+                "short": "Predecir tokens",
+                "actor": "Modelo (LLM)",
+                "detail": "El modelo estima probabilidades para el siguiente token. Puede redactar código limpio e inventar una función inexistente si le falta la firma real en la entrada.",
+                "data": "Salida candidata: ajustar tokenizer en buscar.js\npara conservar guiones en códigos (ERR-42).",
+                "note": "Que el parche parezca coherente no garantiza que pase la prueba ni que respete compatibilidad previa."
+              },
+              {
+                "title": "Verificación",
+                "short": "Comprobar fuera",
+                "actor": "Pruebas + revisión humana",
+                "detail": "Aplicas el parche en local, ejecutas la prueba fallida y los tests de regresión, y confirmas cada referencia de archivo o método citado.",
+                "data": "$ node tools/test-search.mjs\nERR-42 -> 1 coincidencia ✓\nbuscar sin tildes -> OK ✓",
+                "note": "Solo el resultado ejecutado y el código real convierten una hipótesis en evidencia."
+              }
+            ]
+          }
+        },
+        {
+          "heading": "Práctica guiada: decide qué incluir, resumir o descartar",
+          "paragraphs": [
+            "Supuesto del ejercicio: la ventana total disponible es de **16 000 tokens** (incluye entrada y reserva de salida). No todos los proveedores truncan igual al exceder el límite; por eso conviene mantener margen explícito en lugar de confiar en un recorte automático."
           ],
           "widget": {
             "type": "context-budget",
-            "title": "Simulador de presupuesto de contexto (16 000 tokens)",
-            "windowTokens": 16000
+            "id": "m01-l1-cards",
+            "title": "Triaje de contexto para depurar ERR-42 (supuesto: 16 000 tokens)",
+            "windowTokens": 16000,
+            "defaultOutputReserve": 3000,
+            "assumption": "Ajusta cada tarjeta entre Incluir, Resumir o Descartar y mueve la reserva de salida. Observa cómo cambia la evidencia disponible y el margen restante.",
+            "cards": [
+              {
+                "id": "rules",
+                "label": "Reglas del repo y contrato",
+                "desc": "Convenciones de búsqueda, manejo de tildes y compatibilidad de API.",
+                "fullTokens": 1400,
+                "summaryTokens": 600,
+                "critical": true,
+                "defaultMode": "include"
+              },
+              {
+                "id": "diff",
+                "label": "Diff del cambio en buscar.js",
+                "desc": "Líneas modificadas en la normalización y tokenización de consultas.",
+                "fullTokens": 3800,
+                "summaryTokens": 1200,
+                "critical": true,
+                "defaultMode": "include"
+              },
+              {
+                "id": "test",
+                "label": "Salida de la prueba fallida (ERR-42)",
+                "desc": "Entrada exacta, resultado esperado (1 nota) y obtenido (0 notas).",
+                "fullTokens": 1500,
+                "summaryTokens": 700,
+                "critical": true,
+                "defaultMode": "include"
+              },
+              {
+                "id": "docs",
+                "label": "Documentación completa del buscador",
+                "desc": "Manual extenso con ejemplos antiguos y notas de diseño.",
+                "fullTokens": 5200,
+                "summaryTokens": 1100,
+                "critical": false,
+                "defaultMode": "include"
+              },
+              {
+                "id": "logs",
+                "label": "Log completo del servidor (última hora)",
+                "desc": "Cientos de peticiones HTTP rutinarias sin relación con ERR-42.",
+                "fullTokens": 4800,
+                "summaryTokens": 500,
+                "critical": false,
+                "defaultMode": "include"
+              }
+            ]
+          }
+        },
+        {
+          "heading": "Caso nuevo: justifica qué conservarías",
+          "paragraphs": [
+            "Ahora aplica el mismo criterio sin ver antes la pauta. Distingue qué mantendrías literal, qué resumirías y qué descartarías."
+          ],
+          "widget": {
+            "type": "transfer-task",
+            "id": "m01-l1-transfer",
+            "title": "Transferencia: bug de exportación JSON en NotaClave",
+            "prompt": "Una usuaria reporta que al exportar notas con tildes se corrompe el archivo JSON. Con un presupuesto supuesto de 16 000 tokens (y 3 000 reservados para salida), tienes: (1) función exportar.js (1 800 tok), (2) caso mínimo que falla (900 tok), (3) hoja de estilos CSS del tema oscuro (6 500 tok), (4) historial de 20 commits antiguos no relacionados (5 400 tok) y (5) esquema JSON esperado (1 200 tok). ¿Qué conservas literal, qué descartas y qué margen te queda?",
+            "placeholder": "Escribe tu selección, la suma de entrada + salida, el margen y por qué...",
+            "solution": "Conserva literal: exportar.js (1 800), caso mínimo fallido (900) y esquema JSON esperado (1 200) → 3 900 tokens de entrada. Descarta CSS de tema oscuro (6 500) y los 20 commits antiguos (5 400), porque no afectan la codificación JSON. Total = 3 900 + 3 000 (salida) = 6 900 / 16 000 tokens (margen libre: 9 100 tokens)."
           }
         }
       ],
