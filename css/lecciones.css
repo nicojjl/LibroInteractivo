@@ -2353,7 +2353,11 @@ main:has(.welcome-page) > :is(.chapter-actions, .chapter-pager) { display: none;
 .opt-sections-flow {
   display: flex;
   flex-direction: column;
-  gap: 1.15rem;
+  gap: 2.55rem;
+}
+
+.opt-block-practica {
+  padding: 1.4rem 1.25rem;
 }
 
 .opt-focus-primary {

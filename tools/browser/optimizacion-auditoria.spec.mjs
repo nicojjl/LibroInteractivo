@@ -20,7 +20,7 @@ test("Rutas semanales de diagnóstico, clases, práctica, controles y proyectos"
     await test.step(`Semana ${week}`, async () => {
       for (const lesson of lessons.filter((entry) => entry.weeks.includes(week))) {
         await visit(lesson.id, lesson.title);
-        await expect(page.getByRole("region", { name: "Introducción" })).toBeVisible();
+        await expect(page.getByRole("region", { name: "Desarrollo del ejemplo" })).toBeVisible();
         await visit(lesson.practiceRoute, /Preparación|Banco/i);
       }
       for (const control of catalog.controls.filter((entry) => entry.week === week)) {

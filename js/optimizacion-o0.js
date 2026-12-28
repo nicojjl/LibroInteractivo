@@ -480,7 +480,7 @@
         ] },
         { title: "5. Añadir una segunda condición de capacidad", paragraphs: [
           "Agrega un segundo enlace independiente con ⟦x_1+3x_2≤12⟧. Sus cortes con los ejes son ⟦(12,0)⟧ y ⟦(0,4)⟧. Como el origen cumple ambas condiciones, la región válida es la intersección de los dos semiplanos.",
-          "Al igualar las dos fronteras (⟦x_2=10-2x_1⟧ en ⟦x_1+3x_2=12⟧), las rectas se cruzan en ⟦(3,6;2,8)⟧. Un plan como ⟦(4,3)⟧ consume 11 en el primer enlace y 13 en el segundo: queda fuera por ambos motivos, algo que conviene diagnosticar por separado.",
+          "Al igualar las dos fronteras (⟦x_2=10-2x_1⟧ en ⟦x_1+3x_2=12⟧), las rectas se cruzan en ⟦(3,6;2,8)⟧. Un plan como ⟦(4,3)⟧ consume 11 en el primer enlace y 13 en el segundo: queda fuera por ambos motivos, algo que conviene diagnosticar por separado para saber qué recurso conviene ampliar primero y cuánto margen falta en cada enlace.",
         ] },
       ],
       summary: [

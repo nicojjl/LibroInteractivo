@@ -167,7 +167,7 @@ test("Móvil, zoom, 4 temas, respaldo, reinicio y caché de Service Worker en Op
 
 test("Optimización muestra matrices, sistemas y fórmulas dinámicas con MathML", async ({ page }) => {
   await page.goto("/#opt-o0-1");
-  await expect(page.locator(".opt-question-heading")).toContainText("Pregunta inicial");
+  await expect(page.locator(".opt-question-heading")).toContainText("Situación problema");
   await expect(page.locator(".opt-formula-block math mtable").first()).toBeVisible();
   await expect(page.locator(".opt-system math mtr")).toHaveCount(2);
   await observar(page, "opt-o0-1-anim");
@@ -197,7 +197,7 @@ test("Cada clase de Optimización incluye una introducción desarrollada y un ci
   for (const { id, title, ejercicioComprobacion, sequence } of catalog.modules.flatMap(({ lessons }) => lessons)) {
     await page.evaluate((id) => { location.hash = id; }, id);
     await expect(page.locator("#chapter-article h1")).toHaveText(title);
-    const introduction = page.getByRole("region", { name: "Introducción" });
+    const introduction = page.getByRole("region", { name: "Desarrollo del ejemplo" });
     await expect(introduction).toBeVisible();
     await expect(page.locator(`[data-opt-activity="${ejercicioComprobacion}"]`)).toBeVisible();
     if (sequence) {
@@ -207,7 +207,7 @@ test("Cada clase de Optimización incluye una introducción desarrollada y un ci
       await expect(page.locator('[data-opt-section="problemaTransferencia"] details[open]')).toHaveCount(0);
     }
     await expect(introduction.locator(".opt-intro-reading h3").first()).toBeVisible();
-    await expect(introduction.locator(".opt-intro-map dd")).toHaveCount(3);
+    await expect(introduction.locator(".opt-intro-map dd")).toHaveCount(id === "opt-o0-2" ? 4 : 3);
     const paragraphs = await introduction.locator("p").allInnerTexts();
     expect(paragraphs.join(" ").trim().split(/\s+/).length, id).toBeGreaterThanOrEqual(600);
     const summary = page.locator(".opt-block-resumen");
@@ -245,7 +245,7 @@ test("Reproducir avanza y permite volver a ver la animación con movimiento redu
   await page.goto("/#opt-o0-1");
   await observar(page, "opt-o0-1-anim");
   const animation = page.locator("#opt-o0-1-anim");
-  await expect(page.getByRole("region", { name: "Introducción" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Desarrollo del ejemplo" })).toBeVisible();
   await animation.getByLabel("Velocidad").selectOption("2");
   await animation.getByRole("button", { name: /Reproducir/ }).click();
   await expect(animation.locator(".stepper-status")).toContainText("Paso 3 de 3");
@@ -261,7 +261,7 @@ test("Continuar marca la clase y el modelo de inventario conserva sus restriccio
   await expect(page.locator("#opt-progress-summary")).toContainText("1/29");
 
   await page.goto("/#opt-o1-2");
-  const intro = page.getByRole("region", { name: "Introducción" });
+  const intro = page.getByRole("region", { name: "Desarrollo del ejemplo" });
   await expect(intro).toBeVisible();
   expect((await intro.innerText()).trim().split(/\s+/).length).toBeGreaterThanOrEqual(600);
   await expect(page.locator(".opt-model-equations dt").filter({ hasText: "Sujeto a" })).toBeVisible();
@@ -332,8 +332,8 @@ test("Piloto O2 y O3 ofrece práctica gradual y mide densidad de lectura", async
     await page.evaluate((code) => { location.hash = "opt-" + code; }, code);
     await expect(page.locator("#chapter-article h1")).toContainText(code.toUpperCase());
     const shell = page.locator(".opt-sections-flow");
-    await expect(shell.getByRole("heading", { name: "Mapa de prerrequisitos" })).toBeVisible();
-    await expect(shell.getByRole("heading", { name: "Pregunta inicial" })).toBeVisible();
+    await expect(shell.locator('[data-opt-section="mapaPrerrequisitos"] summary')).toContainText("Prerrequisitos");
+    await expect(shell.getByRole("heading", { name: "Situación problema" })).toBeVisible();
     await expect(shell.getByRole("heading", { name: "Ejemplo resuelto" })).toBeVisible();
     await expect(shell.getByRole("heading", { name: "Completa el paso" })).toBeVisible();
     await expect(shell.locator('[data-opt-section="practicaGuiada"] .opt-hint-details')).toHaveCount(1);
@@ -452,7 +452,7 @@ async function observar(page, id) {
 
 test("El glosario se abre desde una clase y distingue Python de MathML", async ({ page }) => {
   await page.goto("/#opt-o5-1");
-  await page.getByRole("link", { name: "Glosario de Optimización" }).click();
+  await page.locator("#chapter-article").getByRole("link", { name: "Glosario", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Glosario de Optimización" })).toBeVisible();
   await expect(page.getByText("Incumbent", { exact: true })).toBeVisible();
   await expect(page.locator("article").locator("math msub").first()).toBeVisible();
@@ -465,9 +465,9 @@ test("El glosario se abre desde una clase y distingue Python de MathML", async (
 
 test("El esquema de semiplano se lee completo y el widget se alinea a ambos anchos", async ({ page }) => {
   await page.goto("/#opt-o0-2");
-  const intro = page.getByRole("region", { name: "Introducción" });
+  const intro = page.getByRole("region", { name: "Desarrollo del ejemplo" });
   const diagram = intro.getByRole("img", { name: /Región factible triangular/ });
-  await expect.poll(() => diagram.evaluate((image) => image.naturalWidth)).toBe(270);
+  await expect.poll(() => diagram.evaluate((image) => image.naturalWidth)).toBe(300);
   const gate = page.locator('[data-opt-prediction="opt-o0-2-anim"]');
   await gate.getByRole("textbox", { name: "Mi predicción" }).fill("El origen es factible.");
   await gate.getByRole("button", { name: "Observar" }).click();
