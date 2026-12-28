@@ -427,6 +427,79 @@ print(res.x, -res.fun)  # [15. 10.] 65.0</code></pre>
     update();
   }
 
+  function mountO11ObjectiveBuilder(root) {
+    if (!root) return;
+    const { html } = PyBook._ctx;
+    const plans = [
+      { id: "A", name: "Plan A", x1: 10, x2: 15 },
+      { id: "B", name: "Plan B", x1: 15, x2: 20 },
+      { id: "C", name: "Plan C (trampa)", x1: 22, x2: 15 },
+    ];
+    const evalPlan = ({ x1, x2 }) => {
+      const kwh = 4 * x1 + 2 * x2;
+      const cal = 2 * x1 + 3 * x2;
+      const minOk = x2 >= 5;
+      const feasible = x1 >= 0 && x2 >= 0 && kwh <= 100 && cal <= 90 && minOk;
+      return { zGpu: 50 * x1, zFpga: 40 * x2, z: 50 * x1 + 40 * x2, kwh, cal, minOk, feasible };
+    };
+    PyBook.setSafeHtml(
+      root,
+      html`
+        <div class="opt-visual-card" data-opt-objective-builder>
+          <p class="opt-review-kicker">Comparador interactivo · Cómo se construye el objetivo</p>
+          <p class="opt-visual-lead">Compara dos planes factibles (A y B) frente a un plan tentador pero inválido (C). Observa que <strong>puntaje Z</strong> y <strong>factibilidad</strong> se comprueban por separado:</p>
+          <div class="opt-obj-grid">
+            ${plans.map((p) => {
+              const r = evalPlan(p);
+              return html`
+                <div class="opt-obj-card ${r.feasible ? "is-feasible" : "is-infeasible"}">
+                  <div class="opt-obj-head">
+                    <strong>${p.name} · (${p.x1}, ${p.x2})</strong>
+                    <span class="opt-tag">${r.feasible ? "✓ Factible" : "✗ Infactible"}</span>
+                  </div>
+                  <p class="opt-obj-calc">GPU: <code>50 × ${p.x1} = ${r.zGpu}</code><br>FPGA: <code>40 × ${p.x2} = ${r.zFpga}</code><br><strong>Z = ${r.z} puntos</strong></p>
+                  <p class="opt-obj-check">${r.kwh}/100 kWh · ${r.cal}/90 min · FPGA ${p.x2} ≥ 5 h</p>
+                </div>
+              `;
+            })}
+          </div>
+          <div class="opt-mini-check" data-obj-check>
+            <p><strong>Decisión:</strong> Entre los planes <em>factibles</em> A y B, ¿cuál aporta mayor valor? (No elijas C aunque sume 1700 puntos.)</p>
+            <div class="opt-guided-actions">
+              <button type="button" class="code-btn" data-obj-pick="A">Plan A (1100 pts)</button>
+              <button type="button" class="code-btn" data-obj-pick="B">Plan B (1550 pts)</button>
+              <button type="button" class="code-btn" data-obj-pick="C">Plan C (1700 pts)</button>
+            </div>
+            <p class="opt-feedback" data-obj-fb aria-live="polite"></p>
+          </div>
+          <div class="opt-mini-check">
+            <p><strong>Cierre de transferencia:</strong> Si otro equipo administra CPU (<span data-opt-math>w_1</span> [h]) con <code>30</code> solicitudes/h y RAM (<span data-opt-math>w_2</span> [h]) con <code>45</code> solicitudes/h y busca <em>maximizar solicitudes</em>, escribe la expresión objetivo antes de revelar la solución:</p>
+            <textarea class="opt-solver-textarea" rows="2" aria-label="Expresión objetivo para CPU y RAM" placeholder="max Z = ..."></textarea>
+            <details class="opt-visual-alt"><summary>Comparar con la expresión resuelta</summary>
+              <p><span data-opt-math>\\max Z = 30w_1 + 45w_2\\;\\text{[solicitudes]}</span>. Cada aporte unitario multiplica su variable y suma en la misma unidad (solicitudes procesadas).</p>
+            </details>
+          </div>
+        </div>
+      `
+    );
+    const fb = root.querySelector("[data-obj-fb]");
+    root.querySelectorAll("[data-obj-pick]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const k = btn.dataset.objPick;
+        if (k === "B") {
+          fb.textContent = "✓ Correcto: Plan B es factible (100/100 kWh, 90/90 min, 20 ≥ 5 h) y supera a Plan A (1550 > 1100 puntos).";
+          fb.dataset.state = "ok";
+        } else if (k === "C") {
+          fb.textContent = "✗ Plan C tiene Z más alto (1700), pero es infactible: consume 118 kWh (> 100 kWh).";
+          fb.dataset.state = "err";
+        } else {
+          fb.textContent = "✗ Plan A es factible, pero obtiene menos puntos que Plan B (1100 < 1550).";
+          fb.dataset.state = "err";
+        }
+      });
+    });
+  }
+
   PyBook.optLessonSpecs["opt-o1-1"] = {
     introduccion: {
       heading: "Del problema a la formulación",
@@ -460,6 +533,7 @@ print(res.x, -res.fun)  # [15. 10.] 65.0</code></pre>
             "Puntaje alto y factibilidad son verificaciones distintas: una propuesta puede prometer más puntos y aun así quedar descartada si excede la energía o los minutos de calibración. Antes de confiar en un modelo, explica cada símbolo, rechaza un plan inválido y recalcula un plan válido.",
           ],
           summaryNote: "Verifica primero la factibilidad en todas las restricciones y recién después compara el valor de la función objetivo.",
+          mountId: "opt-o1-1-objective-builder",
         },
       ],
       summary: [
@@ -536,6 +610,7 @@ print(res.x, -res.fun)  # [15. 10.] 65.0</code></pre>
       PyBook.optTemplates.mountIntroGlossary(article, cat, spec.introduccion?.glossaryTerms);
       mountO11RelatoMap(article.querySelector("#opt-o1-1-relato-map"));
       mountO11ConstraintBuilder(article.querySelector("#opt-o1-1-constraint-builder"));
+      mountO11ObjectiveBuilder(article.querySelector("#opt-o1-1-objective-builder"));
       PyBook.optTemplates.mountOptStepper(article.querySelector("#opt-o1-1-anim"), O11_ANIMATION);
       mountO11Guided(article.querySelector("#opt-o1-1-prac"));
       mountO11Exercises(article.querySelector("#opt-o1-1-ejercicios"));
