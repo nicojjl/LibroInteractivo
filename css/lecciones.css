@@ -4596,6 +4596,14 @@ body[data-course="optimizacion"] math[display="block"] {
   margin-top: 0.25rem;
 }
 
+.tel335-io-metric {
+  padding: 0.35rem 0.55rem;
+  border-inline-start: 3px solid var(--accent);
+  background: var(--bg);
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
 .tel335-io-card .tel335-io-code,
 .tel335-io-card pre.code-block {
   margin: 0;

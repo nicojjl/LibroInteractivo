@@ -582,7 +582,10 @@
       const blocks = String(text || "").split(/\n+/).map((l) => l.trim()).filter(Boolean);
       return html`<div class="tel335-io-text">${blocks.map((line) => {
         const isLabel = /^[A-ZÁÉÍÓÚÑ][^:]{2,42}:$/.test(line);
-        return isLabel ? html`<p class="tel335-io-label">${line}</p>` : html`<p>${line}</p>`;
+        const isMetricOrReq = /(?:p95\s*<|req\/s|\b[245]\d{2}\b|>=?\s*\d+\s*px|\/api\/)/i.test(line);
+        return isLabel
+          ? html`<p class="tel335-io-label">${line}</p>`
+          : html`<p class="${isMetricOrReq ? "tel335-io-metric" : ""}">${line}</p>`;
       })}</div>`;
     }
 
