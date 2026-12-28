@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "title": "Progresión reproducible de subneteo y VLSM (papel y página)",
+  "description": "Tres variantes reproducibles por semilla sobre bloques /24. Ordena subredes de mayor a menor, justifica prefijo, calcula red, rango usable y broadcast, comprueba cero solapamientos y registra el espacio libre sobrante.",
+  "variants": [
+    {
+      "seed": "vlsm-2026-a",
+      "baseCidr": "192.168.10.0/24",
+      "totalAddresses": 256,
+      "needs": [
+        { "name": "Sala Principal", "hosts": 55 },
+        { "name": "Administración", "hosts": 25 },
+        { "name": "Enlace R1–R2", "hosts": 2 }
+      ],
+      "allocation": [
+        { "name": "Sala Principal", "prefix": 26, "size": 64, "network": "192.168.10.0", "firstUsable": "192.168.10.1", "lastUsable": "192.168.10.62", "broadcast": "192.168.10.63", "usable": 62 },
+        { "name": "Administración", "prefix": 27, "size": 32, "network": "192.168.10.64", "firstUsable": "192.168.10.65", "lastUsable": "192.168.10.94", "broadcast": "192.168.10.95", "usable": 30 },
+        { "name": "Enlace R1–R2", "prefix": 30, "size": 4, "network": "192.168.10.96", "firstUsable": "192.168.10.97", "lastUsable": "192.168.10.98", "broadcast": "192.168.10.99", "usable": 2 }
+      ],
+      "leftoverRange": "192.168.10.100 – 192.168.10.255",
+      "leftoverAddresses": 156,
+      "steps": [
+        "1. Ordena de mayor a menor: 55, 25, 2.",
+        "2. 55 hosts requieren >=57 dirs → 2^6=64 (/26, 62 usables) en .0–.63.",
+        "3. 25 hosts requieren >=27 dirs → 2^5=32 (/27, 30 usables) en .64–.95.",
+        "4. 2 hosts requieren >=4 dirs → 2^2=4 (/30, 2 usables) en .96–.99.",
+        "5. Comprueba cero solapamiento y registra 156 direcciones libres (.100–.255)."
+      ]
+    },
+    {
+      "seed": "vlsm-2026-b",
+      "baseCidr": "10.20.30.0/24",
+      "totalAddresses": 256,
+      "needs": [
+        { "name": "Laboratorio", "hosts": 100 },
+        { "name": "Docentes", "hosts": 40 },
+        { "name": "Servidores", "hosts": 12 }
+      ],
+      "allocation": [
+        { "name": "Laboratorio", "prefix": 25, "size": 128, "network": "10.20.30.0", "firstUsable": "10.20.30.1", "lastUsable": "10.20.30.126", "broadcast": "10.20.30.127", "usable": 126 },
+        { "name": "Docentes", "prefix": 26, "size": 64, "network": "10.20.30.128", "firstUsable": "10.20.30.129", "lastUsable": "10.20.30.190", "broadcast": "10.20.30.191", "usable": 62 },
+        { "name": "Servidores", "prefix": 28, "size": 16, "network": "10.20.30.192", "firstUsable": "10.20.30.193", "lastUsable": "10.20.30.206", "broadcast": "10.20.30.207", "usable": 14 }
+      ],
+      "leftoverRange": "10.20.30.208 – 10.20.30.255",
+      "leftoverAddresses": 48,
+      "steps": [
+        "1. Ordena de mayor a menor: 100, 40, 12.",
+        "2. 100 hosts → /25 (128, 126 usables) en .0–.127.",
+        "3. 40 hosts → /26 (64, 62 usables) en .128–.191.",
+        "4. 12 hosts → /28 (16, 14 usables) en .192–.207.",
+        "5. Espacio libre: 48 direcciones (.208–.255)."
+      ]
+    },
+    {
+      "seed": "vlsm-2026-c",
+      "baseCidr": "172.16.40.0/24",
+      "totalAddresses": 256,
+      "needs": [
+        { "name": "Wi-Fi Invitados", "hosts": 60 },
+        { "name": "Taller", "hosts": 28 },
+        { "name": "Gestión", "hosts": 10 },
+        { "name": "Enlace WAN", "hosts": 2 }
+      ],
+      "allocation": [
+        { "name": "Wi-Fi Invitados", "prefix": 26, "size": 64, "network": "172.16.40.0", "firstUsable": "172.16.40.1", "lastUsable": "172.16.40.62", "broadcast": "172.16.40.63", "usable": 62 },
+        { "name": "Taller", "prefix": 27, "size": 32, "network": "172.16.40.64", "firstUsable": "172.16.40.65", "lastUsable": "172.16.40.94", "broadcast": "172.16.40.95", "usable": 30 },
+        { "name": "Gestión", "prefix": 28, "size": 16, "network": "172.16.40.96", "firstUsable": "172.16.40.97", "lastUsable": "172.16.40.110", "broadcast": "172.16.40.111", "usable": 14 },
+        { "name": "Enlace WAN", "prefix": 30, "size": 4, "network": "172.16.40.112", "firstUsable": "172.16.40.113", "lastUsable": "172.16.40.114", "broadcast": "172.16.40.115", "usable": 2 }
+      ],
+      "leftoverRange": "172.16.40.116 – 172.16.40.255",
+      "leftoverAddresses": 140,
+      "steps": [
+        "1. Ordena: 60, 28, 10, 2.",
+        "2. 60 → /26 (.0–.63), 28 → /27 (.64–.95), 10 → /28 (.96–.111), 2 → /30 (.112–.115).",
+        "3. Libre: 140 direcciones (.116–.255)."
+      ]
+    }
+  ]
+}
