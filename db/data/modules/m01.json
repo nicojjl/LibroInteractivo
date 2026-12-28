@@ -133,13 +133,14 @@
           "callout": "Una regla no preguntada termina convertida en un NULL inesperado o en una migración costosa semanas después."
         },
         {
-          "heading": "Explora el esquema real en el laboratorio",
+          "heading": "Evolución completa: del enunciado al esquema con claves y restricciones",
           "paragraphs": [
-            "Antes de pasar a restricciones, inspecciona el resultado real de las tablas de Taller Nexo uniendo productos con categorías."
+            "Partimos de una regla de Taller Nexo: «Cada técnico atiende cero o varias órdenes; cada orden pertenece exactamente a un cliente y puede reservar un SKU único del catálogo». Traducimos cardinalidades y opcionalidad: cliente (1) → orden (0..N), técnico (0..1) → orden (0..N), orden (1) ↔ producto (1..N vía lineas_orden).",
+            "Claves candidatas en productos: `id` (subrogada, estable ante cambios de negocio) y `sku` (natural, UNIQUE NOT NULL). Elegimos `id` como PRIMARY KEY y `sku` como UNIQUE para evitar reescribir claves foráneas si cambia la nomenclatura del SKU.",
+            "Transferencia: en una tabla de inscripciones universitarias (estudiante, curso, semestre, nota), decide si la clave primaria debe ser `(estudiante_id, curso_id)` o `(estudiante_id, curso_id, semestre)` si un alumno puede reprobar y repetir el curso. Justifica qué fila válida y qué fila duplicada permite cada opción."
           ],
           "code": "SELECT p.sku, p.nombre, c.nombre AS categoria, p.stock\nFROM productos p\nJOIN categorias c ON c.id = p.categoria_id\nORDER BY p.sku;",
-          "tryInLab": true,
-          "scenarioId": "taller-base"
+          "callout": "Puedes ejecutar esta consulta en SQLite local o sobre los datos de db/data/scenarios.json (el laboratorio en navegador fue retirado)."
         }
       ],
       "quiz": [
