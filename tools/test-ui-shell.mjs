@@ -51,8 +51,12 @@ try {
   assert.equal(await page.getByRole("button", { name: "Electrónica digital", exact: true }).count(), 0);
   await python.click();
   await coursePanel.waitFor({ state: "visible" });
-  assert.ok((await coursePanel.boundingBox()).x >= (await sidebar.boundingBox()).width);
-  assert.equal(await coursePanel.evaluate((node) => getComputedStyle(node).borderRadius), "16px");
+  const sidebarBox = await sidebar.boundingBox();
+  const panelBox = await coursePanel.boundingBox();
+  assert.ok(Math.abs(panelBox.x - (sidebarBox.x + sidebarBox.width)) <= 1);
+  assert.ok(Math.abs(panelBox.width - sidebarBox.width) <= 1);
+  assert.ok(Math.abs(panelBox.y - sidebarBox.y) <= 1 && Math.abs(panelBox.height - sidebarBox.height) <= 1);
+  assert.equal(await coursePanel.evaluate((node) => getComputedStyle(node).borderRadius), "0px 16px");
   const basicTrack = coursePanel.getByRole("button", { name: "Python - Básico", exact: true });
   if (await basicTrack.getAttribute("aria-expanded") !== "true") await basicTrack.click();
   const module = coursePanel.locator('[data-node-id="mod-0"] > .nav-row > .nav-module-btn');

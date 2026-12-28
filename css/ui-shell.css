@@ -514,11 +514,54 @@ min-width: 560px;
 [data-theme="light"] .sidebar{--index-panel:#fff;--sidebar-bg:#f5f7f8;--sidebar-fg:#191c20;--sidebar-muted:#5b646d;--sidebar-border:#dce1e5;--sidebar-hover:#edf0f3;--sidebar-active-bg:#e8edf3;--sidebar-active-fg:#191c20}
 [data-theme="coal"] .sidebar,[data-theme="ayu"] .sidebar{--index-panel:#2b2f35;--sidebar-bg:#22252a;--sidebar-fg:#f1f2f4;--sidebar-muted:#b4bac1;--sidebar-border:#454b55;--sidebar-hover:#30353c;--sidebar-active-bg:#353e4b;--sidebar-active-fg:#f1f2f4;--sidebar-done:#9ad5ad}
 [data-theme="ayu"] .sidebar{--index-panel:#1c2533;--sidebar-bg:#141923;--sidebar-border:#354158;--sidebar-hover:#222c3d;--sidebar-active-bg:#26354c}
-.sidebar .sidebar-header{padding:12px 12px 8px;border-bottom:0;background:none}
-.sidebar #sidebar-close{display:grid;place-items:center;inline-size:32px;block-size:32px;inset:8px 12px auto auto;border:1px solid var(--sidebar-border);border-radius:8px;background:var(--index-panel)}
-.sidebar .sidebar-progress-toggle{justify-content:flex-start;gap:8px;border-color:var(--sidebar-border);background:var(--index-panel)}
+.sidebar .sidebar-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px 8px;
+  padding: 12px 12px 8px;
+  border-bottom: 0;
+  background: none;
+}
+.sidebar .sidebar-header .brand-link { padding-inline-end: 0; }
+.sidebar .sidebar-header > #sidebar-progress-panel { grid-area: 3 / 1 / auto / -1; }
+.sidebar #sidebar-close {
+  position: static;
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: 1px solid var(--sidebar-border);
+  border-radius: 12px;
+  color: var(--sidebar-muted);
+  background: var(--index-panel);
+  box-shadow: 0 1px 3px #0000000c;
+}
+.sidebar #sidebar-close svg { width: 24px; height: 24px; }
+.sidebar #sidebar-close:hover { background: var(--sidebar-hover); }
+.sidebar .sidebar-progress-toggle {
+  grid-column: 1 / -1;
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 46px;
+  padding-inline: 12px;
+  margin: 0;
+  font-size: 1rem;
+  border-color: var(--sidebar-border);
+  border-radius: 12px;
+  background: var(--index-panel);
+  box-shadow: 0 1px 3px #0000000c;
+}
+.sidebar .sidebar-progress-toggle > .sidebar-icon { inline-size: 24px; block-size: 24px; }
 .sidebar .sidebar-progress-toggle:hover{background:var(--sidebar-hover)}
-.sidebar .sidebar-progress-chevron{margin-inline-start:auto}
+.sidebar .sidebar-progress-chevron {
+  inline-size: 20px;
+  block-size: 20px;
+  flex: none;
+  margin-inline-start: auto;
+  color: var(--sidebar-muted);
+}
 .sidebar-section-label{margin:8px 16px 0;color:var(--sidebar-muted);font-size:.79rem;font-weight:600}
 .sidebar .chapter-nav{padding:4px 12px 12px;scrollbar-color:var(--sidebar-border) transparent}
 .chapter-nav .nav-course-root{padding:2px 6px;gap:0}
@@ -532,12 +575,11 @@ min-width: 560px;
 .sidebar .tool-tile{display:flex;align-items:center;min-block-size:34px;gap:8px;padding:4px 8px;background:var(--index-panel);text-align:left}
 .sidebar .tool-tile:hover{background:var(--sidebar-hover)}
 @media (min-width:901px){.chapter-nav > ul > .nav-group > .nav-children{display:none}
-.chapter-nav > ul > .course-panel-open > .nav-children{display:block;position:fixed;inset:12px auto 12px 292px;inline-size:290px;overflow:auto;margin:0;padding:12px;border:1px solid var(--sidebar-border);border-radius:16px;background:var(--index-panel);box-shadow:2px 4px 16px #0000001a}
+.chapter-nav > ul > .course-panel-open > .nav-children{display:block;position:fixed;inset:0 auto 0 292px;inline-size:292px;overflow:auto;margin:0;padding:12px;border:1px solid var(--sidebar-border);border-radius:0 16px 0 16px;background:var(--index-panel);box-shadow:2px 4px 16px #0000001a}
 .chapter-nav > ul > .course-panel-open > .nav-children::before{content:attr(aria-label);display:block;margin:4px 8px 12px;font-size:1.15rem;font-weight:700}
 }
 [data-sidebar-density="compact"] .nav-course-root > .nav-course-btn{min-height:32px}
 [data-sidebar-density="compact"] .nav-course-root .nav-course-btn > .sidebar-icon{inline-size:22px;block-size:22px}
  .nav-course-root .nav-course-btn .sidebar-icon:has(use[href$="#python"]){inline-size:28px;block-size:28px}
 [data-sidebar-density="compact"] .nav-course-root .nav-course-btn .sidebar-icon:has(use[href$="#python"]){inline-size:22px;block-size:22px}
-.sidebar .sidebar-progress-chevron{font-size:1rem;line-height:1}
 .sidebar .sidebar-progress-toggle[aria-expanded="true"] .sidebar-progress-chevron{transform:rotate(180deg)}
