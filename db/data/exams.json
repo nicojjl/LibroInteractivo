@@ -19,7 +19,13 @@
           "checkColumns": true,
           "explanation": "Usa INNER JOIN por categoria_id = c.id para evitar repetir el nombre de la categoría en productos."
         }
-      ]
+      ],
+      "equivalentsAccepted": "JOIN o INNER JOIN en cualquier orden de tablas; alias libres si los nombres de columna coinciden.",
+      "partialCreditRubric": {
+        "full": "100%: 3 columnas exactas, JOIN correcto y orden por sku en ambos datasets.",
+        "mid": "50%: JOIN correcto pero falta alias de columna u ORDER BY.",
+        "zero": "0%: producto cartesiano o tabla faltante."
+      }
     },
     {
       "id": "db-m02-examen",
@@ -38,7 +44,13 @@
           "expectConstraintError": true,
           "explanation": "Una consulta válida que viola CHECK o FOREIGN KEY devuelve IntegrityError, distinto de OperationalError."
         }
-      ]
+      ],
+      "equivalentsAccepted": "Violar CHECK (precio <= 0), UNIQUE (sku repetido) o FOREIGN KEY (categoria_id inexistente).",
+      "partialCreditRubric": {
+        "full": "100%: INSERT sintácticamente válido que dispara IntegrityError.",
+        "mid": "50%: identifica la restricción pero comete error de sintaxis (OperationalError).",
+        "zero": "0%: fila se inserta sin error."
+      }
     },
     {
       "id": "db-m03-examen",
@@ -57,7 +69,13 @@
           "orderMatters": true,
           "explanation": "En lógica trivaluada, NULL <> 'Mecánica' evalúa a UNKNOWN; debes añadir OR especialidad IS NULL."
         }
-      ]
+      ],
+      "equivalentsAccepted": "WHERE especialidad IS NULL OR especialidad <> 'Mecánica', o WHERE COALESCE(especialidad, '') <> 'Mecánica'.",
+      "partialCreditRubric": {
+        "full": "100%: incluye filas NULL y excluye 'Mecánica' en ambos datasets.",
+        "mid": "50%: filtra 'Mecánica' pero olvida los NULL.",
+        "zero": "0%: usa = NULL o invierte el filtro."
+      }
     },
     {
       "id": "db-m04-examen",
@@ -76,7 +94,13 @@
           "orderMatters": true,
           "explanation": "Mover p.stock > 0 de WHERE a ON evita descartar las categorías vacías o con stock 0."
         }
-      ]
+      ],
+      "equivalentsAccepted": "LEFT JOIN ... ON p.categoria_id = c.id AND p.stock > 0, o CTE filtrado antes del LEFT JOIN.",
+      "partialCreditRubric": {
+        "full": "100%: conserva categorías con 0 y pasa ambos datasets.",
+        "mid": "50%: conteo correcto en categorías con stock pero pierde vacías por WHERE.",
+        "zero": "0%: usa INNER JOIN o cuenta stock <= 0."
+      }
     },
     {
       "id": "db-m05-examen",
@@ -95,7 +119,13 @@
           "orderMatters": true,
           "explanation": "WHERE tipo = 'SALIDA' filtra filas antes de agrupar; HAVING SUM(cantidad) >= 5 filtra grupos ya sumados."
         }
-      ]
+      ],
+      "equivalentsAccepted": "WHERE + GROUP BY + HAVING, o CTE que primero filtra tipo = 'SALIDA' y luego filtra total_salidas >= 5.",
+      "partialCreditRubric": {
+        "full": "100%: separa WHERE (fila) y HAVING (grupo) con orden exacto.",
+        "mid": "50%: agrupa bien pero omite tipo='SALIDA' o >= 5.",
+        "zero": "0%: pone SUM() dentro de WHERE."
+      }
     },
     {
       "id": "db-m06-examen",
@@ -114,7 +144,13 @@
           "orderMatters": true,
           "explanation": "NOT EXISTS maneja valores NULL en movimientos.orden_id sin devolver un resultado vacío."
         }
-      ]
+      ],
+      "equivalentsAccepted": "NOT EXISTS (...), o LEFT JOIN ... WHERE m.orden_id IS NULL, o NOT IN con WHERE orden_id IS NOT NULL.",
+      "partialCreditRubric": {
+        "full": "100%: maneja NULL en movimientos.orden_id sin devolver vacío.",
+        "mid": "50%: lógica de exclusión correcta sin proteger NULL.",
+        "zero": "0%: devuelve órdenes con movimientos o conjunto vacío."
+      }
     },
     {
       "id": "db-m07-examen",
@@ -134,7 +170,13 @@
           "checkColumns": true,
           "explanation": "Al separar proveedores en 3FN, un JOIN por proveedor_id reconstruye el correo vigente sin duplicación."
         }
-      ]
+      ],
+      "equivalentsAccepted": "JOIN o INNER JOIN entre productos y proveedores por proveedor_id.",
+      "partialCreditRubric": {
+        "full": "100%: reconstruye sku y correo sin pérdida ni duplicados.",
+        "mid": "50%: une bien pero omite orden o columna.",
+        "zero": "0%: producto cartesiano o clave incorrecta."
+      }
     },
     {
       "id": "db-m08-examen",
@@ -153,7 +195,13 @@
           "orderMatters": true,
           "explanation": "La transacción garantiza que ambas cuentas cambien juntas preservando la suma total de inventario."
         }
-      ]
+      ],
+      "equivalentsAccepted": "Cualquier orden equivalente de los dos UPDATE dentro de BEGIN ... COMMIT.",
+      "partialCreditRubric": {
+        "full": "100%: atomicidad (BEGIN/COMMIT) y suma total de stock preservada.",
+        "mid": "50%: saldos correctos pero sin envolver en BEGIN/COMMIT.",
+        "zero": "0%: pierde o duplica unidades."
+      }
     },
     {
       "id": "db-m09-examen",
@@ -172,7 +220,13 @@
           "orderMatters": true,
           "explanation": "Un índice compuesto (estado, cliente, total) incluso permitiría resolver esta consulta como índice cubriente."
         }
-      ]
+      ],
+      "equivalentsAccepted": "WHERE estado = 'PAGADA' con GROUP BY cliente o CTE filtrado antes de agrupar.",
+      "partialCreditRubric": {
+        "full": "100%: total pagado correcto por cliente y orden solicitado.",
+        "mid": "50%: agrupa bien pero mezcla estados distintos de 'PAGADA'.",
+        "zero": "0%: sin GROUP BY o suma global errónea."
+      }
     },
     {
       "id": "db-m10-examen",
@@ -192,14 +246,20 @@
           "checkColumns": true,
           "explanation": "Proyectar columnas explícitas evita acoplar Python al orden físico de CREATE TABLE."
         }
-      ]
+      ],
+      "equivalentsAccepted": "Columnas explícitas y alias deficit con orden deficit DESC, sku ASC.",
+      "partialCreditRubric": {
+        "full": "100%: solo productos bajo mínimo, déficit positivo y orden exacto.",
+        "mid": "50%: cálculo correcto pero usa <= en lugar de < o sin orden.",
+        "zero": "0%: usa SELECT * o invierte resta."
+      }
     },
     {
       "id": "db-examen-final",
       "isFinal": true,
       "moduleCode": "FINAL",
       "title": "Examen final · Bases de datos y diseño de datos",
-      "description": "Dos consultas integradoras evaluadas en SQLite/WASM contra un dataset principal y un dataset oculto alternativo.",
+      "description": "Dos consultas integradoras resolubles con el esquema y los datos incluidos (dataset principal y alternativo anti-memorización).",
       "primaryDataset": "CREATE TABLE categorias (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL UNIQUE);\nCREATE TABLE productos (id INTEGER PRIMARY KEY, sku TEXT NOT NULL UNIQUE, nombre TEXT NOT NULL, categoria_id INTEGER NOT NULL REFERENCES categorias(id), stock INTEGER NOT NULL CHECK (stock >= 0));\nCREATE TABLE movimientos (id INTEGER PRIMARY KEY, producto_id INTEGER NOT NULL REFERENCES productos(id), tipo TEXT NOT NULL CHECK (tipo IN ('ENTRADA','SALIDA')), cantidad INTEGER NOT NULL CHECK (cantidad > 0));\nINSERT INTO categorias VALUES (1,'Eléctricas'),(2,'Medición'),(3,'Seguridad');\nINSERT INTO productos VALUES (1,'EL-1','Taladro',1,6),(2,'EL-2','Esmeril',1,2),(3,'MD-1','Multímetro',2,5);\nINSERT INTO movimientos VALUES (1,1,'ENTRADA',10),(2,1,'SALIDA',4),(3,2,'SALIDA',3),(4,2,'SALIDA',2),(5,3,'ENTRADA',5);",
       "alternateDataset": "CREATE TABLE categorias (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL UNIQUE);\nCREATE TABLE productos (id INTEGER PRIMARY KEY, sku TEXT NOT NULL UNIQUE, nombre TEXT NOT NULL, categoria_id INTEGER NOT NULL REFERENCES categorias(id), stock INTEGER NOT NULL CHECK (stock >= 0));\nCREATE TABLE movimientos (id INTEGER PRIMARY KEY, producto_id INTEGER NOT NULL REFERENCES productos(id), tipo TEXT NOT NULL CHECK (tipo IN ('ENTRADA','SALIDA')), cantidad INTEGER NOT NULL CHECK (cantidad > 0));\nINSERT INTO categorias VALUES (1,'Jardín'),(2,'Pintura'),(3,'Agua');\nINSERT INTO productos VALUES (1,'JR-1','Manguera',1,10),(2,'PT-1','Rodillo',2,4),(3,'PT-2','Brocha',2,1);\nINSERT INTO movimientos VALUES (1,1,'SALIDA',6),(2,2,'ENTRADA',8),(3,2,'SALIDA',4),(4,3,'SALIDA',2);",
       "tasks": [
@@ -223,7 +283,13 @@
           "checkColumns": true,
           "explanation": "Agregar en el CTE primero garantiza cardinalidad 1:1 al hacer LEFT JOIN con productos."
         }
-      ]
+      ],
+      "equivalentsAccepted": "CTE (WITH) o subconsulta agregada previamente; COALESCE o IFNULL para reemplazar NULL por 0.",
+      "partialCreditRubric": {
+        "full": "100%: ambas consultas pasan dataset principal y alternativo sin fan-out ni pérdida de vacías.",
+        "mid": "50%: resuelve una de las dos consultas o falla en manejo de 0/NULL.",
+        "zero": "0%: fan-out 1:N en ambas consultas."
+      }
     }
   ]
 }
