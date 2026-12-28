@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "id": "linux-lab-permisos-nexo",
+  "title": "Laboratorio reproducible: permisos mínimos y diagnóstico de arranque (NexoAPI)",
+  "environmentMode": "simulated",
+  "environmentNote": "Salidas simuladas y reproducibles: el navegador no ejecuta una terminal Linux real ni modifica un sistema de archivos del host.",
+  "initialState": {
+    "service": "nexoapi.service",
+    "serviceUser": "nexo",
+    "serviceGroup": "nexo",
+    "workingDir": "/root",
+    "files": [
+      {
+        "path": "/etc/nexo/nexo.env",
+        "owner": "root",
+        "group": "root",
+        "mode": "0600",
+        "contains": "DB_PASS=demo-redacted-example"
+      },
+      {
+        "path": "/etc/systemd/system/nexoapi.service",
+        "owner": "root",
+        "group": "root",
+        "mode": "0644",
+        "execStart": "/usr/bin/node ./srv/nexo/server.js"
+      },
+      {
+        "path": "/srv/nexo/server.js",
+        "owner": "root",
+        "group": "nexo",
+        "mode": "0640"
+      }
+    ],
+    "simulatedLogs": [
+      "oct 12 09:10:01 lab01 systemd[1]: Starting nexoapi.service...",
+      "oct 12 09:10:01 lab01 node[1420]: Error: Cannot find module '/root/srv/nexo/server.js'",
+      "oct 12 09:10:01 lab01 systemd[1]: nexoapi.service: Main process exited, code=exited, status=1/FAILURE",
+      "oct 12 09:10:02 lab01 nexo-check[1425]: EACCES: permission denied, open '/etc/nexo/nexo.env'"
+    ],
+    "usefulFirstLineIndex": 1
+  },
+  "task": {
+    "prompt": "NexoAPI no arranca. Identifica la primera línea útil del log, corrige la ruta relativa en la unidad systemd y aplica el mínimo privilegio en /etc/nexo/nexo.env para que el grupo nexo solo pueda leerlo (sin conceder acceso a otros ni usar 777).",
+    "requiredCommands": [
+      {
+        "command": "chown root:nexo /etc/nexo/nexo.env",
+        "purpose": "Permite que el grupo del servicio sea dueño de grupo del archivo de entorno."
+      },
+      {
+        "command": "chmod 640 /etc/nexo/nexo.env",
+        "purpose": "root: leer y escribir (6); grupo nexo: solo leer (4); otros: sin acceso (0)."
+      },
+      {
+        "command": "sed -i 's|./srv/nexo/server.js|/srv/nexo/server.js|' /etc/systemd/system/nexoapi.service",
+        "purpose": "Sustituye la ruta relativa por la ruta absoluta independiente de cwd."
+      },
+      {
+        "command": "systemctl daemon-reload && systemctl restart nexoapi.service",
+        "purpose": "Recarga la unidad modificada y reinicia el servicio."
+      }
+    ],
+    "rejectedAntiPatterns": [
+      { "mode": "0777", "reason": "Expone secretos a cualquier usuario local y otorga escritura/ejecución innecesarias." },
+      { "mode": "0644", "reason": "Permite a otros usuarios locales leer secretos del servicio." },
+      { "mode": "0600", "reason": "Bloquea al grupo nexo si el propietario sigue siendo root." }
+    ]
+  },
+  "expectedFinalState": {
+    "envOwner": "root",
+    "envGroup": "nexo",
+    "envMode": "0640",
+    "execStart": "/usr/bin/node /srv/nexo/server.js",
+    "simulatedVerification": [
+      "$ ls -l /etc/nexo/nexo.env\n-rw-r----- 1 root nexo 184 oct 12 09:14 /etc/nexo/nexo.env",
+      "$ sudo -u nexo test -r /etc/nexo/nexo.env && echo READ_OK\nREAD_OK",
+      "$ sudo -u nobody test -r /etc/nexo/nexo.env || echo OTHERS_DENIED\nOTHERS_DENIED",
+      "$ systemctl is-active nexoapi.service\nactive"
+    ]
+  }
+}
