@@ -1,4 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 194" role="img" aria-labelledby="titulo"><title id="titulo">ACL de acceso al servidor</title><rect width="360" height="194" rx="8" fill="#f7f1e7"/><g font-family="system-ui,sans-serif" font-size="14"><text x="16" y="25" font-weight="700" fill="#432c22">ACL de acceso al servidor</text>
-<rect x="16" y="37" width="328" height="34" rx="5" fill="#fffdfa" stroke="#cfc1af"/><text x="30" y="58" fill="#29231e">1. HTTPS desde Soporte · Permitir</text>
-<rect x="16" y="81" width="328" height="34" rx="5" fill="#fffdfa" stroke="#cfc1af"/><text x="30" y="102" fill="#29231e">2. Otro tráfico al servidor · Denegar</text>
-<rect x="16" y="125" width="328" height="34" rx="5" fill="#fffdfa" stroke="#cfc1af"/><text x="30" y="146" fill="#29231e">Sin coincidencia · Denegar</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 232" width="640" height="232" role="img" aria-labelledby="acl-title acl-desc">
+  <title id="acl-title">Evaluación de ACL defensiva: reglas y flujos de ejemplo</title>
+  <desc id="acl-desc">ACL extendida con una regla permit TCP 443 desde 10.10.20.0/24 hacia 10.50.0.10 y denegación implícita al final. Se evalúan tres flujos: HTTPS desde Soporte (Permitido), SSH desde Soporte (Denegado) y HTTPS desde otra subred (Denegado).</desc>
+  <style>
+    .bg{fill:#fbf7ee}.hdr{fill:#ead1c0;stroke:#963f0e;stroke-width:1.2}.row{fill:#fffaf2;stroke:#d6c7b2;stroke-width:1.1}.ok{fill:#2a5a24;font:700 11.5px system-ui,sans-serif}.no{fill:#963f0e;font:700 11.5px system-ui,sans-serif}.tx{fill:#2d251e;font:700 12px system-ui,sans-serif}.sm{fill:#4a3f35;font:500 11px system-ui,sans-serif}.code{fill:#2d251e;font:600 11px ui-monospace,monospace}
+    @media(prefers-color-scheme:dark){.bg{fill:#1e2024}.hdr{fill:#3f2d22;stroke:#f09c67}.row{fill:#262a30;stroke:#474d56}.ok{fill:#9cd994}.no{fill:#f09c67}.tx{fill:#eef1f4}.sm{fill:#cfd6df}.code{fill:#eef1f4}}
+  </style>
+  <rect class="bg" width="640" height="232" rx="12"/>
+  <text class="tx" x="320" y="24" text-anchor="middle">ACL defensiva · Primera coincidencia y denegación implícita</text>
+  <!-- Rules -->
+  <rect class="row" x="24" y="38" width="592" height="46" rx="6"/>
+  <text class="code" x="38" y="57">10  permit tcp 10.10.20.0 0.0.0.255 host 10.50.0.10 eq 443</text>
+  <text class="sm" x="38" y="75">(Implícita al final)  deny ip any any   ·   wildcard 0.0.0.255 = /24</text>
+
+  <!-- Flows table header -->
+  <rect class="hdr" x="24" y="98" width="592" height="28" rx="4"/>
+  <text class="tx" x="38" y="116">Flujo de ejemplo</text>
+  <text class="tx" x="290" y="116">Destino : puerto</text>
+  <text class="tx" x="455" y="116">Regla / resultado</text>
+
+  <rect class="row" x="24" y="128" width="592" height="28" rx="4"/>
+  <text class="sm" x="38" y="146">10.10.20.15 (Soporte)</text>
+  <text class="sm" x="290" y="146">10.50.0.10 : TCP/443</text>
+  <text class="ok" x="455" y="146">✓ PERMITIR (regla 10)</text>
+
+  <rect class="row" x="24" y="158" width="592" height="28" rx="4"/>
+  <text class="sm" x="38" y="176">10.10.20.15 (Soporte)</text>
+  <text class="sm" x="290" y="176">10.50.0.10 : TCP/22 (SSH)</text>
+  <text class="no" x="455" y="176">× DENEGAR (implícita)</text>
+
+  <rect class="row" x="24" y="188" width="592" height="28" rx="4"/>
+  <text class="sm" x="38" y="206">10.10.30.15 (Otra red)</text>
+  <text class="sm" x="290" y="206">10.50.0.10 : TCP/443</text>
+  <text class="no" x="455" y="206">× DENEGAR (implícita)</text>
+</svg>

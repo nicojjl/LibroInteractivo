@@ -114,7 +114,9 @@
           "2. OFFER · 3. REQUEST",
           "4. ACK (concesión)"
         ],
-        "alt": "El cliente descubre en difusión, el servidor ofrece una IP libre, el cliente la solicita y el servidor confirma con ACK."
+        "alt": "El cliente descubre en difusión, el servidor ofrece una IP libre, el cliente la solicita y el servidor confirma con ACK.",
+        "figure": "dhcp-dora",
+        "question": "¿Qué parámetros esenciales entrega DHCP además de la dirección IP?"
       },
       "demo": {
         "output": "[DHCP] DHCP DISCOVER -> SRV-Bib\n[DHCP] DHCP OFFER -> 192.168.60.100/24 (GW 192.168.60.1, DNS 192.168.60.5)\n[DHCP] DHCP ACK -> concesión activa",

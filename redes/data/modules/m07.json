@@ -211,7 +211,9 @@
           "2. NDP NS → / ← NA",
           "3. ICMPv6 Echo"
         ],
-        "alt": "IPv6 no usa ARP: verifica unicidad con DAD, resuelve MAC con NS/NA y luego envía ICMPv6."
+        "alt": "IPv6 no usa ARP: verifica unicidad con DAD, resuelve MAC con NS/NA y luego envía ICMPv6.",
+        "figure": "ndp-ipv6",
+        "question": "¿Qué mensajes NDP circulan antes del primer ICMPv6 Echo Request?"
       },
       "demo": {
         "output": "[NDP] NDP Neighbor Solicitation -> 2001:db8:40::20\n[NDP] NDP Neighbor Advertisement -> 02:BB:00:00:07:02",

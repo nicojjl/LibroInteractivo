@@ -38,7 +38,9 @@
           "6 bits de host",
           "64 direcciones (62 útiles)"
         ],
-        "alt": "En un prefijo /26 quedan 32 − 26 = 6 bits de host, lo que entrega 2⁶ = 64 direcciones totales (62 utilizables)."
+        "alt": "En un prefijo /26 quedan 32 − 26 = 6 bits de host, lo que entrega 2⁶ = 64 direcciones totales (62 utilizables).",
+        "figure": "bloques-ipv4",
+        "question": "¿En qué bloque /26 cae 192.168.10.70 y por qué sumar 1 bit al prefijo divide el bloque entre 2?"
       },
       "demo": {
         "output": "/24 -> 255.255.255.0   -> 2^8  = 256 (254 útiles)\n/25 -> 255.255.255.128 -> 2^7  = 128 (126 útiles)\n/26 -> 255.255.255.192 -> 2^6  =  64 ( 62 útiles)\n/27 -> 255.255.255.224 -> 2^5  =  32 ( 30 útiles)",
@@ -217,7 +219,9 @@
           "Frontera .63 | .64",
           "172.20.4.70/26 (red .64)"
         ],
-        "alt": "172.20.4.10 cae en 172.20.4.0/26 (.0–.63), mientras que 172.20.4.70 cae en 172.20.4.64/26 (.64–.127)."
+        "alt": "172.20.4.10 cae en 172.20.4.0/26 (.0–.63), mientras que 172.20.4.70 cae en 172.20.4.64/26 (.64–.127).",
+        "figure": "misma-subred",
+        "question": "Si Host A tiene /24 y Host B tiene /25, ¿qué rango considera local cada uno?"
       },
       "demo": {
         "output": "Dep-A1 (172.20.4.10/26) -> ping 172.20.4.70\nFallo (Sin puerta de enlace alcanzable): destinos en subredes /26 distintas.",

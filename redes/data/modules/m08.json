@@ -125,7 +125,9 @@
           "Hipótesis específica",
           "Prueba discriminante"
         ],
-        "alt": "Una hipótesis útil predice el resultado de una prueba concreta (por ejemplo, NXDOMAIN al consultar DNS)."
+        "alt": "Una hipótesis útil predice el resultado de una prueba concreta (por ejemplo, NXDOMAIN al consultar DNS).",
+        "figure": "orden-acl",
+        "question": "¿Qué le ocurre a un flujo SSH (TCP/22) si la ACL solo permite HTTPS (TCP/443) desde Soporte?"
       },
       "demo": {
         "output": "Síntoma : no abre intranet.taller.example\nPrueba  : ping 172.16.10.5 -> OK | nslookup intranet.taller.example -> NXDOMAIN\nCausa   : falta registro A en DNS (red y DHCP sanos)",
@@ -226,7 +228,9 @@
           "2. IP / DHCP / Rutas",
           "3. DNS / Servicios"
         ],
-        "alt": "Corregir primero las capas inferiores evita falsos negativos al probar los servicios de capa superior."
+        "alt": "Corregir primero las capas inferiores evita falsos negativos al probar los servicios de capa superior.",
+        "figure": "vpn-comparacion",
+        "question": "¿Qué propiedad de seguridad falta si un túnel GRE une dos sedes por Internet sin IPsec?"
       },
       "demo": {
         "output": "Orden aplicado en sede-taller.example:\n  1) Trunk allowed=15,25 -> OK\n  2) DHCP ACTIVO + dhcp renew -> OK\n  3) Registro A DNS -> OK",

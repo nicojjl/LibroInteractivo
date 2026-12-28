@@ -38,7 +38,9 @@
           "MAC Origen",
           "Paquete IP / Payload"
         ],
-        "alt": "Toda trama Ethernet lleva MAC destino y MAC origen antes del paquete IP encapsulado."
+        "alt": "Toda trama Ethernet lleva MAC destino y MAC origen antes del paquete IP encapsulado.",
+        "figure": "capas-encapsulacion",
+        "question": "¿Qué encabezado cambia al cruzar el router R1 y cuál se mantiene igual de extremo a extremo?"
       },
       "demo": {
         "output": "Host-X> ipconfig\nHost-X: IPv4 192.168.55.11/24 (static) · MAC 02:BB:00:00:02:01",

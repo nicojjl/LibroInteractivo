@@ -1,4 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 194" role="img" aria-labelledby="titulo"><title id="titulo">Destino 10.20.3.9</title><rect width="360" height="194" rx="8" fill="#f7f1e7"/><g font-family="system-ui,sans-serif" font-size="14"><text x="16" y="25" font-weight="700" fill="#432c22">Destino 10.20.3.9</text>
-<rect x="16" y="37" width="328" height="34" rx="5" fill="#fffdfa" stroke="#cfc1af"/><text x="30" y="58" fill="#29231e">0.0.0.0/0 · Coincide</text>
-<rect x="16" y="81" width="328" height="34" rx="5" fill="#fffdfa" stroke="#cfc1af"/><text x="30" y="102" fill="#29231e">10.20.0.0/16 · Coincide</text>
-<rect x="16" y="125" width="328" height="34" rx="5" fill="#e2efe8" stroke="#cfc1af"/><text x="30" y="146" fill="#29231e">10.20.3.0/24 · Seleccionada</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" width="640" height="220" role="img" aria-labelledby="sr-title sr-desc">
+  <title id="sr-title">Selección por prefijo más largo (LPM) para destino 10.20.3.9</title>
+  <desc id="sr-desc">Comparación de cuatro rutas instaladas frente al destino 10.20.3.9: 0.0.0.0/0 coincide (0 bits), 10.20.0.0/16 coincide (16 bits), 10.20.3.0/24 coincide (24 bits, gana) y 10.20.3.128/25 no coincide porque .9 es menor que .128.</desc>
+  <style>
+    .bg{fill:#fbf7ee}.row{fill:#fffaf2;stroke:#d6c7b2;stroke-width:1.2}.win{fill:#d7e3d4;stroke:#3b6b35;stroke-width:2}.no{fill:#f3ece1;stroke:#cbbca7;stroke-width:1;stroke-dasharray:4 3}.tx{fill:#2d251e;font:700 12px system-ui,sans-serif}.sm{fill:#4a3f35;font:500 11px system-ui,sans-serif}.ok{fill:#2a5a24;font:700 11.5px system-ui,sans-serif}.bar{fill:#3b6b35}
+    @media(prefers-color-scheme:dark){.bg{fill:#1e2024}.row{fill:#262a30;stroke:#474d56}.win{fill:#253726;stroke:#8ec487}.no{fill:#23262b;stroke:#505762}.tx{fill:#eef1f4}.sm{fill:#cfd6df}.ok{fill:#9cd994}.bar{fill:#8ec487}}
+  </style>
+  <rect class="bg" width="640" height="220" rx="12"/>
+  <text class="tx" x="320" y="26" text-anchor="middle">Búsqueda LPM para destino 10.20.3.9 (gana la mayor coincidencia)</text>
+  <rect class="row" x="24" y="44" width="592" height="32" rx="6"/>
+  <text class="tx" x="38" y="64">0.0.0.0/0 (ISP)</text>
+  <text class="sm" x="255" y="64">Coincide · 0 bits</text>
+  <rect class="bar" x="420" y="54" width="6" height="12" rx="2"/>
+  <text class="sm" x="602" y="64" text-anchor="end">Respaldo</text>
+
+  <rect class="row" x="24" y="84" width="592" height="32" rx="6"/>
+  <text class="tx" x="38" y="104">10.20.0.0/16 (Core-A)</text>
+  <text class="sm" x="255" y="104">Coincide · 16 bits</text>
+  <rect class="bar" x="420" y="94" width="76" height="12" rx="2"/>
+  <text class="sm" x="602" y="104" text-anchor="end">Superada</text>
+
+  <rect class="win" x="24" y="124" width="592" height="34" rx="6"/>
+  <text class="tx" x="38" y="145">10.20.3.0/24 (Sede-B)</text>
+  <text class="ok" x="255" y="145">Coincide · 24 bits ✓</text>
+  <rect class="bar" x="420" y="135" width="114" height="12" rx="2"/>
+  <text class="ok" x="602" y="145" text-anchor="end">GANADORA</text>
+
+  <rect class="no" x="24" y="166" width="592" height="32" rx="6"/>
+  <text class="sm" x="38" y="186">10.20.3.128/25 (Lab-C)</text>
+  <text class="sm" x="255" y="186">No coincide (.9 &lt; .128)</text>
+  <text class="sm" x="602" y="186" text-anchor="end">Descartada</text>
+</svg>

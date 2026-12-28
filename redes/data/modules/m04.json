@@ -232,7 +232,9 @@
           "Tránsito 10.10.10.0/30",
           "R-EdB: S .1.0/24 vía .10.1"
         ],
-        "alt": "R-EdA apunta hacia 10.10.10.2 para alcanzar 172.16.2.0/24 y R-EdB apunta hacia 10.10.10.1 para alcanzar 172.16.1.0/24."
+        "alt": "R-EdA apunta hacia 10.10.10.2 para alcanzar 172.16.2.0/24 y R-EdB apunta hacia 10.10.10.1 para alcanzar 172.16.1.0/24.",
+        "figure": "seleccion-ruta",
+        "question": "Con cuatro rutas instaladas, ¿qué fila gana para el destino 10.20.3.9?"
       },
       "demo": {
         "output": "R-EdA> show ip route\n  C  172.16.1.0/24 conectada (Gi0/0)\n  C  10.10.10.0/30 conectada (Gi0/1)\n  S  172.16.2.0/24 vía 10.10.10.2",
@@ -319,7 +321,9 @@
           "Retorno → R-EdB",
           "✗ Sin ruta a .1.0/24"
         ],
-        "alt": "La ida atraviesa R-EdA y R-EdB hasta PC-EdB, pero el Echo Reply muere en R-EdB por falta de ruta de retorno."
+        "alt": "La ida atraviesa R-EdA y R-EdB hasta PC-EdB, pero el Echo Reply muere en R-EdB por falta de ruta de retorno.",
+        "figure": "rutas-retorno",
+        "question": "Si R1 conoce la ruta a 10.2.0.0/24 pero R2 no conoce 10.1.0.0/24, ¿dónde se descarta el ping?"
       },
       "demo": {
         "output": "[ERROR] Retorno: Sin ruta\nSalió: R-EdB buscó una ruta hacia 172.16.1.10 en su tabla.\nRecibió: Paquete descartado en R-EdB.",

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" width="640" height="310" role="img" aria-labelledby="ms-title ms-desc">
+  <title id="ms-title">Comparación de máscaras asimétricas: 192.168.10.10/24 frente a 192.168.10.150/25</title>
+  <desc id="ms-desc">Host A (192.168.10.10/24) y Host B (192.168.10.150/25) conectados al mismo Switch-0 capa 2. A considera local todo el rango .0 a .255 y envía ARP directo por .150. B solo considera local .128 a .255, ve .10 como remoto e intenta responder por gateway.</desc>
+  <style>
+    .bg{fill:#fbf7ee}.card{fill:#fffaf2;stroke:#d6c7b2;stroke-width:1.4}.st{stroke:#4a3f35;stroke-width:1.8;fill:none}.tx{fill:#2d251e;font:600 13px system-ui,sans-serif}.sm{fill:#5c4e41;font:500 11.5px system-ui,sans-serif}.ac{fill:#963f0e;font:700 12px system-ui,sans-serif}.bar-a{fill:#ead1c0;stroke:#963f0e;stroke-width:1.4}.bar-b{fill:#d7e3d4;stroke:#3b6b35;stroke-width:1.4}.bar-off{fill:#efe7db;stroke:#c4b6a1;stroke-width:1;stroke-dasharray:4 3}.ll{stroke:#6c5c4c;stroke-width:1.8}.hl{fill:#963f0e}
+    @media(prefers-color-scheme:dark){.bg{fill:#1e2024}.card{fill:#262a30;stroke:#474d56}.st{stroke:#d7dde6}.tx{fill:#eef1f4}.sm{fill:#b2bac4}.ac{fill:#f09c67}.bar-a{fill:#3f2d22;stroke:#f09c67}.bar-b{fill:#253726;stroke:#8ec487}.bar-off{fill:#2a2e35;stroke:#575f6b}.ll{stroke:#9aa4b2}.hl{fill:#f09c67}}
+  </style>
+  <rect class="bg" width="640" height="310" rx="12"/>
+  <text class="tx" x="320" y="28" text-anchor="middle">Perspectiva asimétrica · Cada host aplica únicamente SU propia máscara</text>
+  <!-- Top row: Host A - Switch-0 - Host B -->
+  <line class="ll" x1="150" y1="78" x2="262" y2="78"/>
+  <line class="ll" x1="378" y1="78" x2="490" y2="78"/>
+  <circle class="hl" cx="150" cy="78" r="4"/>
+  <circle class="hl" cx="262" cy="78" r="4"/>
+  <circle class="hl" cx="378" cy="78" r="4"/>
+  <circle class="hl" cx="490" cy="78" r="4"/>
+  <!-- Host A box -->
+  <rect class="card" x="30" y="48" width="120" height="60" rx="8"/>
+  <text class="tx" x="90" y="72" text-anchor="middle">Host A</text>
+  <text class="ac" x="90" y="92" text-anchor="middle">192.168.10.10/24</text>
+  <!-- Switch-0 box -->
+  <rect class="card" x="262" y="52" width="116" height="52" rx="8"/>
+  <text class="tx" x="320" y="75" text-anchor="middle">Switch-0</text>
+  <text class="sm" x="320" y="93" text-anchor="middle">Capa 2 (sin IP)</text>
+  <!-- Host B box -->
+  <rect class="card" x="490" y="48" width="120" height="60" rx="8"/>
+  <text class="tx" x="550" y="72" text-anchor="middle">Host B</text>
+  <text class="ac" x="550" y="92" text-anchor="middle">192.168.10.150/25</text>
+
+  <!-- Ruler labels -->
+  <text class="sm" x="152" y="138">.0</text>
+  <text class="sm" x="380" y="138" text-anchor="middle">.128</text>
+  <text class="sm" x="608" y="138" text-anchor="end">.255</text>
+
+  <!-- Host A view -->
+  <rect class="card" x="30" y="146" width="580" height="68" rx="8"/>
+  <text class="tx" x="44" y="168">Vista de A (/24)</text>
+  <rect class="bar-a" x="152" y="154" width="450" height="24" rx="5"/>
+  <text class="sm" x="377" y="170" text-anchor="middle">Local: .0 – .255  (incluye a B = .150)</text>
+  <circle class="hl" cx="170" cy="166" r="4"/>
+  <circle class="st" cx="420" cy="166" r="4"/>
+  <text class="ac" x="44" y="198">Decisión A:</text>
+  <text class="sm" x="152" y="198">Cree que .150 es LOCAL → envía ARP directo por 192.168.10.150</text>
+
+  <!-- Host B view -->
+  <rect class="card" x="30" y="226" width="580" height="68" rx="8"/>
+  <text class="tx" x="44" y="248">Vista de B (/25)</text>
+  <rect class="bar-off" x="152" y="234" width="224" height="24" rx="5"/>
+  <text class="sm" x="264" y="250" text-anchor="middle">Remoto: .0 – .127 (A = .10)</text>
+  <rect class="bar-b" x="380" y="234" width="222" height="24" rx="5"/>
+  <text class="sm" x="491" y="250" text-anchor="middle">Local: .128 – .255 (B = .150)</text>
+  <circle class="hl" cx="170" cy="246" r="4"/>
+  <circle class="st" cx="420" cy="246" r="4"/>
+  <text class="ac" x="44" y="278">Decisión B:</text>
+  <text class="sm" x="152" y="278">Cree que .10 es REMOTO → intenta responder vía gateway (falla sin router)</text>
+</svg>
