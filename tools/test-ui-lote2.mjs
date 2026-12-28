@@ -81,7 +81,7 @@ try {
   await page.goto(`${base}/#tel335-bienvenida`, { waitUntil: "domcontentloaded" });
   await page.waitForSelector("#tel335-resume-btn");
   assert.equal(await page.locator("details[data-tel335-module]").count(), 14, "Debe mostrar los 14 módulos agrupados");
-  assert.equal(await page.locator(".opt-hero-actions a, .opt-hero-actions button").count(), 2, "Portada con 2 acciones principales");
+  assert.equal(await page.locator(".opt-hero-actions a, .opt-hero-actions button").count(), 1, "Portada con 1 acción principal tras retirar el boceto del simulador");
   assert.match((await page.locator("#tel335-resume-btn").innerText()).trim(), /Comenzar M01 · C1/);
 
   // Expandir y contraer todos
