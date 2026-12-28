@@ -28,8 +28,8 @@ export default {
       "enunciado": "Después de una pausa, reconstruye esta idea sin consultar tus apuntes.",
       "preguntas": [
         {
-          "pregunta": "¿Qué ordena sort_keys=True al convertir a JSON?",
-          "respuesta": "Las claves de los objetos."
+          "pregunta": "Elección de diseño: al exportar un registro de incidentes a JSON para comparar versiones en Git, ¿por qué activar `sort_keys=True`?",
+          "respuesta": "Produce un orden determinista de claves y evita diffs ruidosos causados solo por el orden de inserción en memoria."
         }
       ]
     },
@@ -42,8 +42,8 @@ export default {
           "respuesta": "Verdadero."
         },
         {
-          "pregunta": "¿Qué conviene devolver desde una función de procesamiento?",
-          "respuesta": "Datos que el llamador pueda reutilizar o presentar."
+          "pregunta": "Búsqueda de error: una función de conciliación imprime el resumen y devuelve `None`, obligando a los tests a capturar stdout. ¿Cómo se mejora?",
+          "respuesta": "Devolviendo un dict o lista estructurada desde el cálculo y dejando la impresión en la capa externa (CLI)."
         }
       ]
     },

@@ -28,8 +28,8 @@ export default {
       "enunciado": "Después de una pausa, reconstruye esta idea sin consultar tus apuntes.",
       "preguntas": [
         {
-          "pregunta": "¿Qué es un centinela?",
-          "respuesta": "Un valor de entrada que señala el término de la lectura."
+          "pregunta": "Traza: s = 0; datos = iter(['10', '20', 'FIN', '99']); while (x := next(datos)) != 'FIN': s += int(x). ¿Qué vale s al terminar?",
+          "respuesta": "Vale 30. El bucle se detiene al leer el centinela 'FIN' y nunca procesa '99' ni intenta convertir 'FIN' a entero."
         }
       ]
     },
@@ -42,8 +42,8 @@ export default {
           "respuesta": "Verdadero."
         },
         {
-          "pregunta": "¿Qué tipo devuelve input()?",
-          "respuesta": "str, aun cuando se escriban dígitos."
+          "pregunta": "Búsqueda de error: un bucle `while x != '0': x = input()` suma `total += int(x)` dentro del mismo cuerpo antes de comprobar si x == '0' (o 'FIN'). ¿Qué fallo provoca?",
+          "respuesta": "Procesa el centinela como dato real (o lanza ValueError si no es numérico). Conviene leer antes del while y volver a leer al final de cada iteración."
         }
       ]
     },

@@ -28,8 +28,8 @@ export default {
       "enunciado": "Después de una pausa, reconstruye esta idea sin consultar tus apuntes.",
       "preguntas": [
         {
-          "pregunta": "¿Para qué sirven los parámetros en una sentencia SQL?",
-          "respuesta": "Para proporcionar los valores aparte del texto de la consulta."
+          "pregunta": "Búsqueda de error: una consulta usa `LEFT JOIN becas b ON f.id = b.facultad_id WHERE b.estado = 'activa'`. ¿Por qué desaparecen las facultades sin becas?",
+          "respuesta": "El filtro en WHERE descarta las filas con b.estado NULL generadas por el LEFT JOIN; el filtro debe ir dentro del `ON` o aceptar `b.estado IS NULL`."
         }
       ]
     },
@@ -42,8 +42,8 @@ export default {
           "respuesta": "Verdadero."
         },
         {
-          "pregunta": "¿Qué hace LEFT JOIN con filas sin coincidencia?",
-          "respuesta": "Conserva la fila izquierda y deja columnas derechas en NULL."
+          "pregunta": "Traza: en un traslado con dos UPDATE seguidos, el segundo falla por CHECK >= 0. ¿Qué ocurre si no usaste `BEGIN ... COMMIT` y `ROLLBACK`?",
+          "respuesta": "El primer UPDATE ya quedó confirmado y el balance global queda descuadrado; la transacción garantiza todo o nada."
         }
       ]
     },

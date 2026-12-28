@@ -28,8 +28,8 @@ export default {
       "enunciado": "Después de una pausa, reconstruye esta idea sin consultar tus apuntes.",
       "preguntas": [
         {
-          "pregunta": "¿Qué entrega get(clave, 0) para una clave nueva?",
-          "respuesta": "Entrega 0 y no agrega la clave."
+          "pregunta": "Traza: inv = {'norte': {'tuercas': 4}}; inv['norte']['tuercas'] = inv['norte'].get('tuercas', 0) + 3; print(inv['norte'].get('clavos', 0)). ¿Qué imprime y qué queda en inv['norte']?",
+          "respuesta": "Imprime 0 sin crear la clave 'clavos'. En inv['norte'] solo queda {'tuercas': 7} porque get() consulta sin mutar."
         }
       ]
     },
@@ -42,8 +42,8 @@ export default {
           "respuesta": "Falso. La segunda asignación cambia el valor de la primera."
         },
         {
-          "pregunta": "¿Cómo accedes a una clave dentro de otro diccionario?",
-          "respuesta": "Encadenando dos accesos por clave."
+          "pregunta": "Búsqueda de error: al conciliar dos depósitos con `for k in d1: diff[k] = d1[k] - d2[k]`, aparecen KeyError y faltan claves que solo existen en d2. ¿Cómo se corrige?",
+          "respuesta": "Recorriendo la unión `set(d1) | set(d2)` y leyendo ambos valores con `d1.get(k, 0) - d2.get(k, 0)`."
         }
       ]
     },

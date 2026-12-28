@@ -28,8 +28,8 @@ export default {
       "enunciado": "Después de una pausa, reconstruye esta idea sin consultar tus apuntes.",
       "preguntas": [
         {
-          "pregunta": "¿Qué hace yield?",
-          "respuesta": "Produce un valor y deja la función suspendida hasta la siguiente iteración."
+          "pregunta": "Traza: def gen(): yield 2; yield 5; g = gen(); print(list(g), list(g)). ¿Qué imprime?",
+          "respuesta": "Imprime [2, 5] [] porque un generador se consume una sola vez y no rebobina al volver a iterarlo."
         }
       ]
     },
@@ -42,8 +42,8 @@ export default {
           "respuesta": "Falso."
         },
         {
-          "pregunta": "¿Qué retiene una clausura?",
-          "respuesta": "Las referencias a variables externas que usa la función interna."
+          "pregunta": "Elección de diseño: para registrar cuántas operaciones usó una auditoría sin variables globales, ¿qué ventaja ofrece una clausura o un objeto dedicado?",
+          "respuesta": "Encapsula el contador por instancia/llamada evitando colisiones entre pruebas o auditorías concurrentes."
         }
       ]
     },

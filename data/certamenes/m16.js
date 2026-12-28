@@ -28,8 +28,8 @@ export default {
       "enunciado": "Después de una pausa, reconstruye esta idea sin consultar tus apuntes.",
       "preguntas": [
         {
-          "pregunta": "¿Qué operación retira por el extremo izquierdo de deque?",
-          "respuesta": "popleft()."
+          "pregunta": "Traza: d = deque([1, 2]); d.append(3); x = d.popleft(). ¿Qué vale x y qué queda en d? ¿Qué diferencia de costo tiene frente a `list.pop(0)`?",
+          "respuesta": "x = 1 y d = deque([2, 3]). deque.popleft() es O(1), mientras que list.pop(0) desplaza todos los elementos en O(n)."
         }
       ]
     },
@@ -42,8 +42,8 @@ export default {
           "respuesta": "Falso. Devuelve el punto anterior al primer duplicado."
         },
         {
-          "pregunta": "¿Qué orden necesita bisect_left?",
-          "respuesta": "Orden ascendente de los elementos."
+          "pregunta": "Búsqueda de error: un código busca un día con `bisect_left(datos, x)` sobre una lista sin ordenar. ¿Qué problema causa?",
+          "respuesta": "La búsqueda binaria asume orden creciente; sin orden devuelve un índice arbitrario incorrecto sin lanzar excepción."
         }
       ]
     },

@@ -28,8 +28,8 @@ export default {
       "enunciado": "Después de una pausa, reconstruye esta idea sin consultar tus apuntes.",
       "preguntas": [
         {
-          "pregunta": "¿Cuándo conviene un bloque with al abrir un archivo?",
-          "respuesta": "Cuando queremos que el recurso se cierre al salir del bloque."
+          "pregunta": "Búsqueda de error: al consolidar actas, un código captura `except Exception: pass` al abrir un archivo opcional. ¿Por qué es mejor capturar `FileNotFoundError` específicamente?",
+          "respuesta": "Capturar Exception oculta errores de permisos o JSON corrupto como si faltara el archivo; capturar FileNotFoundError solo tolera la ausencia esperada."
         }
       ]
     },
@@ -42,8 +42,8 @@ export default {
           "respuesta": "Verdadero."
         },
         {
-          "pregunta": "¿Qué error lanza int('x')?",
-          "respuesta": "ValueError."
+          "pregunta": "Traza: un registro de pesaje tiene `['12.5', 'err', '7.5']`. Si ignoras filas no numéricas con `try/except ValueError`, ¿qué suma y cuántos registros válidos quedan?",
+          "respuesta": "Suma 20.0 con 2 registros válidos ('err' lanza ValueError y se omite sin detener el resto del lote)."
         }
       ]
     },

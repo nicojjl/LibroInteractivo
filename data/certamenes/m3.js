@@ -28,8 +28,8 @@ export default {
       "enunciado": "Después de una pausa, reconstruye esta idea sin consultar tus apuntes.",
       "preguntas": [
         {
-          "pregunta": "¿Qué significa que el límite superior de range sea excluido?",
-          "respuesta": "Ese límite no se genera."
+          "pregunta": "Traza: total = 0; for tramo in [(2, 5), (5, 7)]: total += tramo[1] - tramo[0]. ¿Qué vale total y qué supuesto evita doble conteo?",
+          "respuesta": "Vale 5 (3 + 2). Como cada tupla es un tramo semiabierto [inicio, fin), el límite 5 no se cuenta dos veces al pasar de (2, 5) a (5, 7)."
         }
       ]
     },
@@ -42,8 +42,8 @@ export default {
           "respuesta": "Verdadero."
         },
         {
-          "pregunta": "¿Qué imprime list(range(2, 8, 3))?",
-          "respuesta": "[2, 5]."
+          "pregunta": "Búsqueda de error: al mover una cuadrícula con for dx, dy in pasos: x += dx; y += dy, un código usó range(len(pasos) - 1) y perdió el último movimiento. ¿Por qué y cómo se corrige?",
+          "respuesta": "range excluye el límite superior, así que len(pasos) - 1 se detiene antes del último índice. Se corrige iterando directamente `for dx, dy in pasos:` o usando range(len(pasos))."
         }
       ]
     },

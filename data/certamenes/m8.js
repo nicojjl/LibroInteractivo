@@ -28,8 +28,8 @@ export default {
       "enunciado": "Después de una pausa, reconstruye esta idea sin consultar tus apuntes.",
       "preguntas": [
         {
-          "pregunta": "¿Cuándo se inicializan los atributos de una instancia?",
-          "respuesta": "Habitualmente en __init__, al construir la instancia."
+          "pregunta": "Búsqueda de error: una clase `Sala` define `reservas = []` como atributo de clase en lugar de `self.reservas = []` en `__init__`. ¿Qué ocurre con dos salas distintas?",
+          "respuesta": "Ambas instancias comparten la misma lista en memoria; agregar una reserva en sala_a también aparece en sala_b."
         }
       ]
     },
@@ -42,8 +42,8 @@ export default {
           "respuesta": "Falso. Cada instancia tiene sus valores."
         },
         {
-          "pregunta": "¿A qué se refiere self?",
-          "respuesta": "A la instancia que recibe la llamada."
+          "pregunta": "Traza: si una batería inicia con carga=100 y su método `consumir(35)` resta solo si `carga >= 35`, ¿qué devuelve y qué carga queda tras tres llamadas seguidas?",
+          "respuesta": "1.ª llamada: 65, 2.ª: 30, 3.ª: se rechaza o queda en 30 sin permitir carga negativa porque 30 < 35."
         }
       ]
     },
