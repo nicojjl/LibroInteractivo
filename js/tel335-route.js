@@ -219,7 +219,7 @@
           <li>
             <div class="nav-row ${isCurrent ? "active" : ""}" data-chapter-row="${lesson.id}">
               <span class="nav-caret-spacer" aria-hidden="true"></span>
-              <a href="#${lesson.id}" class="nav-label" data-id="${lesson.id}"${raw(isCurrent ? ' aria-current="page"' : "")}>${lesson.shortTitle}</a>
+              <a href="#${lesson.id}" class="nav-label" data-id="${lesson.id}"${raw(isCurrent ? ' aria-current="page"' : "")}>${String(lesson.shortTitle || "").replace(/\s*\(\d+\s*min\)\s*$/i, "")}</a>
               <span class="nav-status-icon" aria-hidden="true">${mark}</span>
             </div>
           </li>
@@ -272,7 +272,7 @@
           <li class="opt-syllabus-item ${isDone ? "is-done" : ""}">
             <a href="#${lesson.id}" class="opt-syllabus-link">
               <span class="opt-syllabus-code">${lesson.code}</span>
-              <span class="opt-syllabus-title">${lesson.rawTitle} (${lesson.durationMinutes} min)</span>
+              <span class="opt-syllabus-title">${lesson.rawTitle}</span>
               <span class="opt-syllabus-status" aria-label="${isDone ? "Completada" : "Pendiente"}">${isDone ? "✓" : "→"}</span>
             </a>
           </li>
@@ -302,7 +302,7 @@
             <p class="opt-lead">${catalog.course.subtitle}</p>
             <div class="opt-stats-row">
               <span class="opt-stat-chip"><strong>Módulos:</strong> ${modules.length}</span>
-              <span class="opt-stat-chip"><strong>Clases:</strong> ${totalLessons} (${catalog.course.totalMinutes} min)</span>
+              <span class="opt-stat-chip"><strong>Clases:</strong> ${totalLessons}</span>
               <span class="opt-stat-chip"><strong>Progreso:</strong> ${doneLessons}/${totalLessons}</span>
             </div>
             <div class="opt-hero-actions">
@@ -668,19 +668,18 @@
             <h1>${lesson.rawTitle}</h1>
             <p class="opt-lead">${lesson.summary}</p>
             <div class="opt-stats-row">
-              ${estChips}
               <span class="opt-stat-chip">Ticket: <code>${lesson.problem.ticket}</code></span>
             </div>
           </header>
 
           <section class="callout">
-            <h2>1 · Planteamiento del problema (${ts.planteamiento} min)</h2>
+            <h2>1 · Planteamiento del problema</h2>
             <p><strong>${lesson.problem.title}.</strong> ${lesson.problem.body}</p>
           </section>
           ${evidenceBlock}
 
           <section>
-            <h2>2 · Explicación visual interactiva (${ts.explicacionVisual} min)</h2>
+            <h2>2 · Explicación visual interactiva</h2>
             ${buildDiagramSvg(lesson.diagram)}
             <div class="tel335-stepper-controls">${stepBtns}</div>
             <div id="tel335-step-panel" class="callout tel335-step-panel" role="status" aria-live="polite"></div>
@@ -691,7 +690,7 @@
           </section>
 
           <section>
-            <h2>3 · Comparativa y ejemplo (${ts.analisisCaso} min)</h2>
+            <h2>3 · Comparativa y ejemplo</h2>
             <h3>${lesson.analysis.title}</h3>
             <div class="tel335-table-wrap">
               <table class="tel335-table">
@@ -704,7 +703,7 @@
           </section>
 
           <section>
-            <h2>4 · Práctica y transferencia (${ts.practica} min)</h2>
+            <h2>4 · Práctica y transferencia</h2>
             ${transferBlock}
             <h3>Actividad A · ${lesson.practice.orderTitle}</h3>
             <p>Usa <strong>Subir</strong> y <strong>Bajar</strong> (compatible con teclado) para ordenar los pasos.</p>
