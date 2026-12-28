@@ -1,0 +1,272 @@
+#!/usr/bin/env node
+/**
+ * Pruebas exhaustivas de SQLite/WASM (ingles/js/vendor/sql-wasm.js) en Chromium real.
+ * Verifica:
+ *   - Cero descargas de Pyodide al abrir #db-laboratorio y al ejecutar SQL
+ *   - Descarga diferida de ingles/js/vendor/sql-wasm.wasm solo al ejecutar
+ *   - SELECT, INSERT, UPDATE, BEGIN/COMMIT/ROLLBACK (incluye CHECK fallido + ROLLBACK)
+ *   - Sesiones independientes, reinicio, tipos, PRAGMA foreign_keys = ON
+ *   - Clasificación IntegrityError (constraint) vs OperationalError (syntax)
+ *   - Cancelación/timeout con reinicio limpio del worker
+ *   - Calificación dual-dataset (primary + alternate, anti-hardcode, expectConstraintError)
+ *   - Funcionamiento bajo prefijo /LibroInteractivo/
+ *
+ * Uso: node tools/test-db-wasm.mjs
+ */
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import http from "node:http";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { chromium } from "@playwright/test";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const MIME = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "application/javascript; charset=utf-8",
+  ".mjs": "application/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".woff2": "font/woff2",
+  ".wasm": "application/wasm",
+  ".webmanifest": "application/manifest+json",
+};
+
+function startServer(prefix = "") {
+  const requests = [];
+  const server = http.createServer((req, res) => {
+    const rawUrl = (req.url || "/").split("?")[0];
+    let rel = decodeURIComponent(rawUrl);
+    if (prefix) {
+      if (!rel.startsWith(prefix)) { res.writeHead(404); res.end("Not found"); return; }
+      rel = rel.slice(prefix.length) || "/";
+    }
+    const clean = rel === "/" ? "index.html" : rel.replace(/^\/+/, "");
+    const fp = path.join(ROOT, clean);
+    if (!fp.startsWith(ROOT) || !fs.existsSync(fp) || fs.statSync(fp).isDirectory()) {
+      res.writeHead(404); res.end("Not found"); return;
+    }
+    requests.push({ path: rawUrl, status: 200 });
+    res.writeHead(200, {
+      "Content-Type": MIME[path.extname(fp).toLowerCase()] || "application/octet-stream",
+      "Cache-Control": "no-store",
+    });
+    fs.createReadStream(fp).pipe(res);
+  });
+  return new Promise((resolve) => server.listen(0, "127.0.0.1", () => resolve({ server, requests })));
+}
+
+async function runWorkerCall(page, msg) {
+  return page.evaluate((payload) => {
+    window.__testDbWorker ||= new Worker("js/db-sqlite-worker.js");
+    return new Promise((resolve, reject) => {
+      const w = window.__testDbWorker;
+      const id = (window.__testDbSeq = (window.__testDbSeq || 0) + 1);
+      const onMsg = (ev) => {
+        if (ev.data?.id !== id) return;
+        w.removeEventListener("message", onMsg);
+        if (ev.data.ok) resolve(ev.data.data);
+        else reject(new Error(ev.data.error));
+      };
+      w.addEventListener("message", onMsg);
+      w.postMessage({ ...payload, id });
+    });
+  }, msg);
+}
+
+const { server, requests } = await startServer("");
+const baseUrl = `http://127.0.0.1:${server.address().port}`;
+const browser = await chromium.launch({ headless: true });
+const errors = [];
+
+try {
+  // 1. Flujo real en #db-laboratorio con sesión limpia
+  const ctx = await browser.newContext({ serviceWorkers: "block" });
+  const page = await ctx.newPage();
+  page.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`));
+  page.on("console", (m) => { if (m.type() === "error") errors.push(`console: ${m.text()}`); });
+
+  await page.goto(`${baseUrl}/#db-laboratorio`, { waitUntil: "load" });
+  await page.locator("#db-run-btn").waitFor({ state: "visible" });
+  await page.waitForTimeout(250);
+
+  assert.equal(requests.filter((r) => /pyodide/i.test(r.path)).length, 0, "Abrir #db-laboratorio no debe pedir Pyodide");
+  assert.equal(requests.filter((r) => /sql-wasm\.wasm/i.test(r.path)).length, 0, "sql-wasm.wasm debe cargarse de forma diferida al ejecutar");
+
+  // Primera ejecución real
+  await page.locator("#db-run-btn").click();
+  await page.locator("#db-lab-status.is-ok").waitFor({ state: "visible", timeout: 15000 });
+  const pill = (await page.locator("#db-engine-pill").textContent()) || "";
+  assert.match(pill, /^SQLite 3\.\d+\.\d+ · WASM$/);
+  assert.equal(requests.filter((r) => /pyodide/i.test(r.path)).length, 0, "Ejecutar SQL no debe pedir Pyodide");
+  assert.ok(requests.some((r) => r.path.endsWith("/ingles/js/vendor/sql-wasm.wasm")), "Debe solicitar sql-wasm.wasm");
+
+  // Error de sintaxis
+  await page.fill("#db-sql-editor", "SELEC * FROM productos;");
+  await page.locator("#db-run-btn").click();
+  await page.locator("#db-lab-status.is-error-syntax").waitFor({ state: "visible" });
+  assert.match(await page.locator("#db-lab-status").textContent(), /OperationalError/);
+
+  // Transacciones: cambiar a transacciones-stock, BEGIN + UPDATE + CHECK fallido + ROLLBACK
+  await page.selectOption("#db-scenario-select", "transacciones-stock");
+  await page.fill(
+    "#db-sql-editor",
+    "BEGIN; UPDATE cuentas_stock SET stock = stock + 5 WHERE id = 2; UPDATE cuentas_stock SET stock = stock - 99 WHERE id = 1;"
+  );
+  await page.locator("#db-run-btn").click();
+  await page.locator("#db-lab-status.is-error-constraint").waitFor({ state: "visible" });
+  assert.match(await page.locator("#db-lab-status").textContent(), /IntegrityError/);
+
+  await page.fill("#db-sql-editor", "ROLLBACK; SELECT id, stock FROM cuentas_stock ORDER BY id;");
+  await page.locator("#db-run-btn").click();
+  await page.locator("#db-lab-status.is-ok").waitFor({ state: "visible" });
+  const tableText = await page.locator(".db-table").textContent();
+  assert.match(tableText, /10/); // stock inicial intacto tras ROLLBACK
+
+  // Reinicio del escenario
+  await page.locator("#db-reset-btn").click();
+  await page.waitForFunction(() => (document.querySelector("#db-lab-status")?.textContent || "").includes("restaurado"));
+
+  // 2. Contrato directo del worker (sesiones independientes, tipos, FK, COMMIT, truncamiento, grade)
+  const info = await runWorkerCall(page, { type: "init" });
+  assert.equal(info.ok, true);
+  assert.match(info.sqliteVersion, /^3\.\d+\.\d+/);
+
+  const setup = `
+    CREATE TABLE p (id INTEGER PRIMARY KEY, val INTEGER NOT NULL UNIQUE);
+    CREATE TABLE c (id INTEGER PRIMARY KEY, pid INTEGER REFERENCES p(id), note TEXT, amt REAL, raw BLOB);
+    INSERT INTO p VALUES (1, 100);
+  `;
+  await runWorkerCall(page, { type: "open", sessionId: "s1", setupSql: setup });
+  await runWorkerCall(page, { type: "open", sessionId: "s2", setupSql: setup });
+
+  // Sesiones independientes
+  const ins1 = await runWorkerCall(page, { type: "exec", sessionId: "s1", sql: "INSERT INTO p VALUES (2, 200);" });
+  assert.equal(ins1.ok, true);
+  assert.equal(ins1.rowsAffected, 1);
+  const cnt1 = await runWorkerCall(page, { type: "exec", sessionId: "s1", sql: "SELECT COUNT(*) AS n FROM p;" });
+  const cnt2 = await runWorkerCall(page, { type: "exec", sessionId: "s2", sql: "SELECT COUNT(*) AS n FROM p;" });
+  assert.equal(cnt1.rows[0][0], 2);
+  assert.equal(cnt2.rows[0][0], 1, "Las sesiones deben estar aisladas");
+
+  // PRAGMA foreign_keys = ON y clasificación constraint
+  const fkFail = await runWorkerCall(page, { type: "exec", sessionId: "s1", sql: "INSERT INTO c VALUES (1, 999, 'bad', 1.5, NULL);" });
+  assert.equal(fkFail.ok, false);
+  assert.equal(fkFail.errorKind, "constraint");
+  assert.equal(fkFail.errorType, "IntegrityError");
+
+  // Tipos (int, float, text, null, blob)
+  const typesRes = await runWorkerCall(page, {
+    type: "exec",
+    sessionId: "s1",
+    sql: "INSERT INTO c VALUES (1, 1, 'café;ok', 3.25, X'0A0B'); SELECT id, pid, note, amt, raw FROM c; -- trailing",
+  });
+  assert.equal(typesRes.ok, true);
+  assert.deepEqual(typesRes.rows[0], [1, 1, "café;ok", 3.25, "X'0a0b'"]);
+
+  // BEGIN -> inTransaction=true, COMMIT -> inTransaction=false
+  const bRes = await runWorkerCall(page, { type: "exec", sessionId: "s2", sql: "BEGIN; INSERT INTO p VALUES (3, 300);" });
+  assert.equal(bRes.inTransaction, true);
+  const cRes = await runWorkerCall(page, { type: "exec", sessionId: "s2", sql: "COMMIT;" });
+  assert.equal(cRes.inTransaction, false);
+  const afterCommit = await runWorkerCall(page, { type: "exec", sessionId: "s2", sql: "SELECT COUNT(*) FROM p;" });
+  assert.equal(afterCommit.rows[0][0], 2);
+
+  // Truncamiento maxRows=200
+  const bigRes = await runWorkerCall(page, {
+    type: "exec",
+    sessionId: "s2",
+    maxRows: 200,
+    sql: "WITH RECURSIVE cnt(x) AS (SELECT 1 UNION ALL SELECT x+1 FROM cnt WHERE x < 250) SELECT x FROM cnt;",
+  });
+  assert.equal(bigRes.ok, true);
+  assert.equal(bigRes.rows.length, 200);
+  assert.equal(bigRes.truncated, true);
+  assert.equal(bigRes.totalRows, 201);
+
+  // Reset de sesión
+  const resetRes = await runWorkerCall(page, { type: "reset", sessionId: "s2", setupSql: setup });
+  assert.equal(resetRes.ok, true);
+  assert.equal(resetRes.inTransaction, false);
+  const afterReset = await runWorkerCall(page, { type: "exec", sessionId: "s2", sql: "SELECT COUNT(*) FROM p;" });
+  assert.equal(afterReset.rows[0][0], 1);
+
+  // Calificación de TODOS los exámenes en db/data/exams.json con el worker real
+  const examsData = JSON.parse(fs.readFileSync(path.join(ROOT, "db/data/exams.json"), "utf8"));
+  for (const ex of examsData.exams) {
+    for (const task of ex.tasks) {
+      const graded = await runWorkerCall(page, {
+        type: "grade",
+        setupPrimary: ex.primaryDataset,
+        setupAlt: ex.alternateDataset,
+        studentSql: task.referenceSql,
+        refSql: task.referenceSql,
+        orderMatters: Boolean(task.orderMatters),
+        checkColumns: Boolean(task.checkColumns),
+        expectConstraintError: Boolean(task.expectConstraintError),
+      });
+      assert.equal(graded.ok, true, `Examen falló con solución de referencia: ${ex.id}:${task.id} -> ${graded.reason}`);
+    }
+  }
+  // Anti-hardcode en db-m01-examen
+  const m01 = examsData.exams.find((e) => e.id === "db-m01-examen");
+  const hard = await runWorkerCall(page, {
+    type: "grade",
+    setupPrimary: m01.primaryDataset,
+    setupAlt: m01.alternateDataset,
+    studentSql: "SELECT 'EL-1' AS sku, 'Taladro' AS nombre, 'Eléctricas' AS categoria UNION ALL SELECT 'EL-2','Esmeril','Eléctricas' UNION ALL SELECT 'MD-1','Multímetro','Medición'",
+    refSql: m01.tasks[0].referenceSql,
+    orderMatters: true,
+    checkColumns: true,
+    expectConstraintError: false,
+  });
+  assert.equal(hard.ok, false);
+  assert.equal(hard.primaryOk, true);
+  assert.equal(hard.alternateOk, false);
+
+  // Timeout / cancelación reiniciando el worker
+  await page.evaluate(() => { window.__DB_SQL_TIMEOUT_MS = 200; });
+  await page.fill(
+    "#db-sql-editor",
+    "WITH RECURSIVE inf(x) AS (SELECT 1 UNION ALL SELECT x+1 FROM inf WHERE x < 50000000) SELECT SUM(x) FROM inf;"
+  );
+  await page.locator("#db-run-btn").click();
+  await page.locator("#db-lab-status.is-error-syntax").waitFor({ state: "visible", timeout: 10000 });
+  assert.match(await page.locator("#db-lab-status").textContent(), /Tiempo límite excedido/i);
+  await page.evaluate(() => { window.__DB_SQL_TIMEOUT_MS = 15000; });
+  // Recuperación limpia tras timeout
+  await page.fill("#db-sql-editor", "SELECT 42 AS ok;");
+  await page.locator("#db-run-btn").click();
+  await page.locator("#db-lab-status.is-ok").waitFor({ state: "visible", timeout: 10000 });
+  assert.match(await page.locator(".db-table").textContent(), /42/);
+
+  await ctx.close();
+  server.close();
+
+  // 3. Prueba bajo prefijo /LibroInteractivo/ (simulando GitHub Pages)
+  const pagesSrv = await startServer("/LibroInteractivo");
+  const pagesBase = `http://127.0.0.1:${pagesSrv.server.address().port}/LibroInteractivo/`;
+  const pCtx = await browser.newContext({ serviceWorkers: "block" });
+  const pPage = await pCtx.newPage();
+  pPage.on("pageerror", (e) => errors.push(`pages pageerror: ${e.message}`));
+  pPage.on("console", (m) => { if (m.type() === "error") errors.push(`pages console: ${m.text()}`); });
+
+  await pPage.goto(`${pagesBase}#db-laboratorio`, { waitUntil: "load" });
+  await pPage.locator("#db-run-btn").click();
+  await pPage.locator("#db-lab-status.is-ok").waitFor({ state: "visible", timeout: 15000 });
+  assert.ok(
+    pagesSrv.requests.some((r) => r.path === "/LibroInteractivo/ingles/js/vendor/sql-wasm.wasm"),
+    "Bajo /LibroInteractivo/ debe resolver sql-wasm.wasm con prefijo"
+  );
+  assert.equal(pagesSrv.requests.filter((r) => /pyodide/i.test(r.path)).length, 0);
+  await pCtx.close();
+  pagesSrv.server.close();
+
+  assert.deepEqual(errors, [], `Errores detectados:\n${errors.join("\n")}`);
+  console.log(`✅ test-db-wasm OK (SQLite ${info.sqliteVersion}, ${examsData.exams.length} exámenes dual-dataset, transacciones, FK, truncamiento, timeout, /LibroInteractivo/, 0 Pyodide, 0 errores).`);
+} finally {
+  await browser.close();
+  try { server.close(); } catch {}
+}
