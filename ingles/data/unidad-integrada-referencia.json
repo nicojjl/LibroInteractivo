@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "ingles-integrada-b1-cita",
+  "level": "B1",
+  "title": "Integrated Reference Unit · Rescheduling an Appointment",
+  "scenario": "You need to move a dental check-up at Harbour Clinic while keeping the 24-hour notice rule and afternoon work constraints.",
+  "canDo": "Extract scheduling rules from a short notice, catch a live change in a phone message, propose a polite alternative orally, and transfer the same strategy to a lab delivery change.",
+  "stages": [
+    {
+      "stage": 1,
+      "skill": "Reading",
+      "purpose": "Extract the notice rule, clinic hours, and fee condition before listening.",
+      "text": "Harbour Clinic — Appointment Notice. Morning slots run from 08:30 to 12:00 and afternoon slots from 14:00 to 17:30 (Monday to Friday). You can reschedule free of charge up to 24 hours before your visit. Late changes incur a 20-unit fee unless you take an open cancellation on the same day. Please bring your clinic card and arrive ten minutes early.",
+      "glosses": {
+        "reschedule": "reprogramar una cita",
+        "incur": "generar un cargo",
+        "cancellation": "hueco liberado por cancelación"
+      },
+      "questions": [
+        {
+          "type": "detail",
+          "prompt": "Which condition lets you avoid the 20-unit fee if you change less than 24 hours ahead?",
+          "options": [
+            { "id": "a", "text": "Taking an open cancellation available on the same day.", "feedback": "Evidence: 'unless you take an open cancellation on the same day'." },
+            { "id": "b", "text": "Arriving ten minutes early to the original appointment.", "feedback": "That is a check-in rule, not a fee waiver." },
+            { "id": "c", "text": "Bringing a printed copy of your clinic card to reception.", "feedback": "That is required at arrival regardless of rescheduling." }
+          ],
+          "answer": "a"
+        },
+        {
+          "type": "main_idea",
+          "prompt": "What is the main purpose of the notice?",
+          "options": [
+            { "id": "a", "text": "To advertise a new weekend emergency dental service.", "feedback": "The notice explicitly says Monday to Friday." },
+            { "id": "b", "text": "To explain booking hours and rules for changing an appointment.", "feedback": "It covers slots, the 24-hour rule, fee waiver, and arrival." },
+            { "id": "c", "text": "To announce a permanent closure of the clinic.", "feedback": "No closure is mentioned." }
+          ],
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "stage": 2,
+      "skill": "Listening",
+      "purpose": "Catch which detail from the clinic voicemail changes your original plan.",
+      "transcriptRevealPolicy": "after_attempt",
+      "script": [
+        "Receptionist: Hello, this is Marta from Harbour Clinic calling about your Wednesday 10:00 check-up.",
+        "Receptionist: Dr. Patel has to attend a morning training session, so we moved morning appointments to Thursday 15:00 in Room 4 instead of Room 2.",
+        "Receptionist: If Thursday afternoon does not work, please call us back before 16:00 today so we can hold Friday at 09:00 with Dr. Gomez."
+      ],
+      "question": {
+        "prompt": "What happens if you cannot attend the new Thursday 15:00 slot in Room 4?",
+        "options": [
+          { "id": "a", "text": "You must pay the 20-unit fee immediately by phone.", "feedback": "The clinic initiated the change; no fee is charged." },
+          { "id": "b", "text": "Call back before 16:00 today to hold Friday at 09:00 with Dr. Gomez.", "feedback": "Evidence: 'call us back before 16:00 today so we can hold Friday at 09:00'." },
+          { "id": "c", "text": "Go to Room 2 on Wednesday as originally booked.", "feedback": "Dr. Patel is away in morning training." }
+        ],
+        "answer": "b"
+      }
+    },
+    {
+      "stage": 3,
+      "skill": "Speaking",
+      "prepSeconds": 30,
+      "responseSeconds": 60,
+      "prompt": "Leave a polite voicemail explaining you cannot attend Thursday 15:00, proposing Friday 09:00 with Dr. Gomez, confirming the room, and asking for SMS confirmation.",
+      "selfCheck": [
+        "State your name and original appointment clearly.",
+        "Decline Thursday 15:00 politely without sounding abrupt.",
+        "Propose Friday 09:00 with Dr. Gomez and verify the room.",
+        "Close with a callback number or confirmation request."
+      ],
+      "rubric": {
+        "levels": ["Basic (1): names a day but omits confirmation or tone is abrupt.", "Competent (3): covers refusal, alternative, and room clearly with minor pauses.", "Strong (5): natural signposting, polite register, accurate conditions, and clear closing."]
+      }
+    },
+    {
+      "stage": 4,
+      "skill": "Transfer",
+      "prompt": "New situation: your campus electronics lab delivery moves from Tuesday 11:00 (Gate A) to Wednesday 14:30 (Gate C). The warehouse requires 12-hour notice for changes. Write or record a 3-sentence response accepting or proposing a realistic alternative.",
+      "modelCue": "Include: (1) reference to the original Tuesday 11:00 order, (2) acknowledgment of Gate C / 12-hour rule, (3) clear confirmation or alternative slot."
+    }
+  ],
+  "ankiExpressions": [
+    { "expression": "reschedule free of charge", "meaningEs": "reprogramar sin costo", "example": "You can reschedule free of charge up to 24 hours ahead." },
+    { "expression": "open cancellation", "meaningEs": "cupo liberado por cancelación", "example": "We can offer you an open cancellation this afternoon." },
+    { "expression": "hold a slot", "meaningEs": "reservar o guardar un horario", "example": "Please call before 16:00 so we can hold Friday at 09:00." },
+    { "expression": "attend a session", "meaningEs": "asistir a una sesión", "example": "Dr. Patel has to attend a morning training session." }
+  ]
+}
