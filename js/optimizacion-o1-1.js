@@ -349,6 +349,84 @@ print(res.x, -res.fun)  # [15. 10.] 65.0</code></pre>
     });
   }
 
+  function mountO11ConstraintBuilder(root) {
+    if (!root) return;
+    const { html } = PyBook._ctx;
+    PyBook.setSafeHtml(
+      root,
+      html`
+        <div class="opt-visual-card" data-opt-constraint-builder>
+          <p class="opt-review-kicker">Visual interactivo · Cómo nace una restricción</p>
+          <p class="opt-visual-lead">Energía semanal disponible: <strong>100 kWh</strong>. Ajusta las horas de GPU (<span data-opt-math>x_1</span>) y FPGA (<span data-opt-math>x_2</span>) para ver consumo unitario → subtotal → suma frente al límite:</p>
+          <div class="opt-guided-actions" role="group" aria-label="Casos rápidos de energía">
+            <button type="button" class="code-btn" data-cb-preset="10,15">Interior (10, 15)</button>
+            <button type="button" class="code-btn" data-cb-preset="15,20">En el borde (15, 20)</button>
+            <button type="button" class="code-btn" data-cb-preset="22,15">Excede límite (22, 15)</button>
+          </div>
+          <div class="opt-cb-controls">
+            <label><span>Horas GPU (<span data-opt-math>x_1</span>): <strong data-cb-x1-val>10</strong> h</span>
+              <input type="range" min="0" max="30" step="1" value="10" data-cb-x1 />
+            </label>
+            <label><span>Horas FPGA (<span data-opt-math>x_2</span>): <strong data-cb-x2-val>15</strong> h</span>
+              <input type="range" min="0" max="30" step="1" value="15" data-cb-x2 />
+            </label>
+          </div>
+          <div class="opt-cb-breakdown" data-cb-breakdown role="status" aria-live="polite"></div>
+          <div class="opt-cb-meter" aria-hidden="true">
+            <div class="opt-cb-bar-gpu" data-cb-bar-gpu></div>
+            <div class="opt-cb-bar-fpga" data-cb-bar-fpga></div>
+          </div>
+          <p class="opt-cb-eq">Ecuación: <span data-opt-math>4x_1 + 2x_2 \\le 100\\;\\text{[kWh]}</span></p>
+        </div>
+      `
+    );
+    const rx1 = root.querySelector("[data-cb-x1]");
+    const rx2 = root.querySelector("[data-cb-x2]");
+    const vx1 = root.querySelector("[data-cb-x1-val]");
+    const vx2 = root.querySelector("[data-cb-x2-val]");
+    const out = root.querySelector("[data-cb-breakdown]");
+    const barG = root.querySelector("[data-cb-bar-gpu]");
+    const barF = root.querySelector("[data-cb-bar-fpga]");
+    const update = () => {
+      const x1 = Number(rx1.value);
+      const x2 = Number(rx2.value);
+      const g = 4 * x1;
+      const f = 2 * x2;
+      const sum = g + f;
+      const margin = 100 - sum;
+      vx1.textContent = String(x1);
+      vx2.textContent = String(x2);
+      const state = margin > 0 ? "ok" : margin === 0 ? "edge" : "over";
+      const label = margin > 0
+        ? `✓ Dentro del límite · margen disponible: ${margin} kWh`
+        : margin === 0
+          ? `= En el borde (restricción activa) · margen: 0 kWh`
+          : `✗ Excede la capacidad en ${Math.abs(margin)} kWh`;
+      barG.style.width = `${Math.min(100, g)}%`;
+      barF.style.width = `${Math.min(Math.max(0, 100 - g), f)}%`;
+      out.dataset.state = state;
+      PyBook.setSafeHtml(out, html`
+        <div class="opt-cb-steps">
+          <span>GPU: <code>4 kWh/h × ${x1} h = ${g} kWh</code></span>
+          <span>FPGA: <code>2 kWh/h × ${x2} h = ${f} kWh</code></span>
+          <span>Total: <code>${g} + ${f} = ${sum} kWh</code> vs <code>100 kWh</code></span>
+        </div>
+        <p class="opt-cb-status"><strong>${label}</strong></p>
+      `);
+    };
+    rx1.addEventListener("input", update);
+    rx2.addEventListener("input", update);
+    root.querySelectorAll("[data-cb-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const [a, b] = btn.dataset.cbPreset.split(",");
+        rx1.value = a;
+        rx2.value = b;
+        update();
+      });
+    });
+    update();
+  }
+
   PyBook.optLessonSpecs["opt-o1-1"] = {
     introduccion: {
       heading: "Del problema a la formulación",
@@ -372,6 +450,7 @@ print(res.x, -res.fun)  # [15. 10.] 65.0</code></pre>
             "El sentido de la desigualdad refleja la política operativa: «hasta 100» permite igualdad (≤), «al menos 5» admite el borde inferior (≥) y «exactamente» exige igualdad (=). Al reunir todas las reglas queda definido el conjunto factible: solo los planes que cumplen todas a la vez.",
           ],
           summaryNote: "Prueba siempre un valor pequeño y un valor en el borde contra la frase original para confirmar el sentido de ≤, ≥ o =.",
+          mountId: "opt-o1-1-constraint-builder",
         },
         {
           title: "3. Cómo se construye el objetivo",
@@ -456,6 +535,7 @@ print(res.x, -res.fun)  # [15. 10.] 65.0</code></pre>
       const spec = PyBook.optLessonSpecs["opt-o1-1"];
       PyBook.optTemplates.mountIntroGlossary(article, cat, spec.introduccion?.glossaryTerms);
       mountO11RelatoMap(article.querySelector("#opt-o1-1-relato-map"));
+      mountO11ConstraintBuilder(article.querySelector("#opt-o1-1-constraint-builder"));
       PyBook.optTemplates.mountOptStepper(article.querySelector("#opt-o1-1-anim"), O11_ANIMATION);
       mountO11Guided(article.querySelector("#opt-o1-1-prac"));
       mountO11Exercises(article.querySelector("#opt-o1-1-ejercicios"));

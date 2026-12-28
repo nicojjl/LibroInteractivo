@@ -3781,6 +3781,64 @@ body[data-course="optimizacion"] math[display="block"] {
   }
 }
 
+.opt-cb-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.65rem;
+}
+
+.opt-cb-controls label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+}
+
+.opt-cb-controls input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.opt-cb-breakdown {
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--code-card-bg);
+}
+
+.opt-cb-breakdown[data-state="ok"] { border-inline-start-color: var(--viz-add); }
+.opt-cb-breakdown[data-state="edge"] { border-inline-start-color: var(--viz-mod); }
+.opt-cb-breakdown[data-state="over"] { border-inline-start-color: var(--viz-del); }
+
+.opt-cb-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  font-size: 0.9rem;
+}
+
+.opt-cb-status {
+  margin: 0.35rem 0 0;
+  font-size: 0.92rem;
+}
+
+.opt-cb-meter {
+  display: flex;
+  height: 12px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--code-card-bg);
+}
+
+.opt-cb-bar-gpu { background: var(--accent); }
+.opt-cb-bar-fpga { background: var(--viz-copy); }
+
+.opt-cb-eq {
+  margin: 0;
+  font-size: 0.94rem;
+}
+
 .opt-intro-aside {
   display: grid;
   gap: 0.7rem;
