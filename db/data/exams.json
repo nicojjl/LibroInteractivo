@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "exams": [
+    {
+      "id": "db-m01-examen",
+      "moduleCode": "M01",
+      "title": "Examen M01 · Modelado de datos",
+      "description": "Verifica relaciones y consultas base sobre el modelo de Taller Nexo en dos conjuntos de datos distintos.",
+      "primaryDataset": "CREATE TABLE categorias (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL UNIQUE);\nCREATE TABLE productos (id INTEGER PRIMARY KEY, sku TEXT NOT NULL UNIQUE, nombre TEXT NOT NULL, categoria_id INTEGER NOT NULL REFERENCES categorias(id), stock INTEGER NOT NULL);\nINSERT INTO categorias VALUES (1,'Eléctricas'),(2,'Medición'),(3,'Seguridad');\nINSERT INTO productos VALUES (1,'EL-1','Taladro',1,5),(2,'EL-2','Esmeril',1,2),(3,'MD-1','Multímetro',2,4);",
+      "alternateDataset": "CREATE TABLE categorias (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL UNIQUE);\nCREATE TABLE productos (id INTEGER PRIMARY KEY, sku TEXT NOT NULL UNIQUE, nombre TEXT NOT NULL, categoria_id INTEGER NOT NULL REFERENCES categorias(id), stock INTEGER NOT NULL);\nINSERT INTO categorias VALUES (10,'Plomería'),(20,'Jardín'),(30,'Pintura');\nINSERT INTO productos VALUES (1,'PL-9','Llave inglesa',10,8),(2,'JR-3','Tijera poda',20,3),(3,'PL-2','Soplete',10,1),(4,'JR-7','Rociador',20,6);",
+      "tasks": [
+        {
+          "id": "t1",
+          "title": "Listar producto y nombre de categoría",
+          "prompt": "Devuelve las columnas sku, nombre y categoria (el nombre de la tabla categorias), ordenado por sku ascendente.",
+          "starterSql": "SELECT p.sku, p.nombre, '' AS categoria\nFROM productos p\nORDER BY p.sku;",
+          "referenceSql": "SELECT p.sku, p.nombre, c.nombre AS categoria FROM productos p JOIN categorias c ON c.id = p.categoria_id ORDER BY p.sku;",
+          "orderMatters": true,
+          "checkColumns": true,
+          "explanation": "Usa INNER JOIN por categoria_id = c.id para evitar repetir el nombre de la categoría en productos."
+        }
+      ]
+    },
+    {
+      "id": "db-m02-examen",
+      "moduleCode": "M02",
+      "title": "Examen M02 · Esquema y restricciones",
+      "description": "Comprueba integridad referencial con PRAGMA foreign_keys = ON.",
+      "primaryDataset": "CREATE TABLE categorias (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL UNIQUE);\nCREATE TABLE productos (id INTEGER PRIMARY KEY, sku TEXT NOT NULL UNIQUE, precio INTEGER NOT NULL CHECK (precio > 0), categoria_id INTEGER NOT NULL REFERENCES categorias(id));\nINSERT INTO categorias VALUES (1,'Eléctricas');\nINSERT INTO productos VALUES (1,'EL-1',50000,1);",
+      "alternateDataset": "CREATE TABLE categorias (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL UNIQUE);\nCREATE TABLE productos (id INTEGER PRIMARY KEY, sku TEXT NOT NULL UNIQUE, precio INTEGER NOT NULL CHECK (precio > 0), categoria_id INTEGER NOT NULL REFERENCES categorias(id));\nINSERT INTO categorias VALUES (5,'Fijación');\nINSERT INTO productos VALUES (1,'FJ-9',12000,5);",
+      "tasks": [
+        {
+          "id": "t1",
+          "title": "Provocar una violación de integridad real",
+          "prompt": "Escribe una sentencia INSERT en productos que sea sintácticamente válida pero sea rechazada por IntegrityError (precio <= 0 o categoria_id inexistente).",
+          "starterSql": "INSERT INTO productos (id, sku, precio, categoria_id) VALUES (99, 'TEST-1', 1000, 1);",
+          "referenceSql": "INSERT INTO productos (id, sku, precio, categoria_id) VALUES (99, 'TEST-1', -500, 999);",
+          "expectConstraintError": true,
+          "explanation": "Una consulta válida que viola CHECK o FOREIGN KEY devuelve IntegrityError, distinto de OperationalError."
+        }
+      ]
+    },
+    {
+      "id": "db-m03-examen",
+      "moduleCode": "M03",
+      "title": "Examen M03 · Consultas SELECT y NULL",
+      "description": "Filtra correctamente valores NULL sin perder filas válidas.",
+      "primaryDataset": "CREATE TABLE tecnicos (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL, especialidad TEXT);\nINSERT INTO tecnicos VALUES (1,'Camila','Electricidad'),(2,'Diego','Mecánica'),(3,'Lucía',NULL),(4,'Tomás','Diagnóstico');",
+      "alternateDataset": "CREATE TABLE tecnicos (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL, especialidad TEXT);\nINSERT INTO tecnicos VALUES (1,'Ana',NULL),(2,'Beto','Mecánica'),(3,'Ciro',NULL),(4,'Dora','Soldadura');",
+      "tasks": [
+        {
+          "id": "t1",
+          "title": "Técnicos que no son de Mecánica (incluyendo NULL)",
+          "prompt": "Devuelve el nombre de todos los técnicos cuya especialidad sea distinta de 'Mecánica' O sea NULL, ordenado alfabéticamente por nombre.",
+          "starterSql": "SELECT nombre FROM tecnicos WHERE especialidad <> 'Mecánica' ORDER BY nombre;",
+          "referenceSql": "SELECT nombre FROM tecnicos WHERE especialidad IS NULL OR especialidad <> 'Mecánica' ORDER BY nombre;",
+          "orderMatters": true,
+          "explanation": "En lógica trivaluada, NULL <> 'Mecánica' evalúa a UNKNOWN; debes añadir OR especialidad IS NULL."
+        }
+      ]
+    },
+    {
+      "id": "db-m04-examen",
+      "moduleCode": "M04",
+      "title": "Examen M04 · JOIN y cardinalidad",
+      "description": "Conserva categorías sin productos evitando filtros en WHERE que rompen LEFT JOIN.",
+      "primaryDataset": "CREATE TABLE categorias (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL);\nCREATE TABLE productos (id INTEGER PRIMARY KEY, categoria_id INTEGER NOT NULL, stock INTEGER NOT NULL);\nINSERT INTO categorias VALUES (1,'Eléctricas'),(2,'Seguridad'),(3,'Medición');\nINSERT INTO productos VALUES (1,1,0),(2,1,5),(3,3,2);",
+      "alternateDataset": "CREATE TABLE categorias (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL);\nCREATE TABLE productos (id INTEGER PRIMARY KEY, categoria_id INTEGER NOT NULL, stock INTEGER NOT NULL);\nINSERT INTO categorias VALUES (1,'Jardín'),(2,'Pintura'),(3,'Iluminación');\nINSERT INTO productos VALUES (1,1,0),(2,2,9);",
+      "tasks": [
+        {
+          "id": "t1",
+          "title": "Todas las categorías con stock disponible (> 0)",
+          "prompt": "Lista nombre de cada categoría y cuántos productos con stock > 0 tiene (0 si no tiene ninguno), ordenado por nombre.",
+          "starterSql": "SELECT c.nombre, COUNT(p.id) AS disponibles\nFROM categorias c\nLEFT JOIN productos p ON p.categoria_id = c.id\nWHERE p.stock > 0\nGROUP BY c.id, c.nombre\nORDER BY c.nombre;",
+          "referenceSql": "SELECT c.nombre, COUNT(p.id) AS disponibles FROM categorias c LEFT JOIN productos p ON p.categoria_id = c.id AND p.stock > 0 GROUP BY c.id, c.nombre ORDER BY c.nombre;",
+          "orderMatters": true,
+          "explanation": "Mover p.stock > 0 de WHERE a ON evita descartar las categorías vacías o con stock 0."
+        }
+      ]
+    },
+    {
+      "id": "db-m05-examen",
+      "moduleCode": "M05",
+      "title": "Examen M05 · GROUP BY y HAVING",
+      "description": "Combina WHERE (filas) y HAVING (grupos) sobre movimientos de inventario.",
+      "primaryDataset": "CREATE TABLE movimientos (id INTEGER PRIMARY KEY, sku TEXT NOT NULL, tipo TEXT NOT NULL, cantidad INTEGER NOT NULL);\nINSERT INTO movimientos VALUES (1,'EL-1','ENTRADA',10),(2,'EL-1','SALIDA',4),(3,'EL-1','SALIDA',3),(4,'MD-1','SALIDA',2),(5,'FJ-1','SALIDA',5);",
+      "alternateDataset": "CREATE TABLE movimientos (id INTEGER PRIMARY KEY, sku TEXT NOT NULL, tipo TEXT NOT NULL, cantidad INTEGER NOT NULL);\nINSERT INTO movimientos VALUES (1,'AA-1','ENTRADA',20),(2,'AA-1','SALIDA',1),(3,'BB-2','SALIDA',6),(4,'CC-3','SALIDA',3),(5,'CC-3','SALIDA',4);",
+      "tasks": [
+        {
+          "id": "t1",
+          "title": "Productos con salidas totales >= 5",
+          "prompt": "Devuelve sku y total_salidas para los SKU cuya suma de movimientos de tipo 'SALIDA' sea >= 5, ordenado por total_salidas DESC, sku ASC.",
+          "starterSql": "SELECT sku, SUM(cantidad) AS total_salidas\nFROM movimientos\nGROUP BY sku;",
+          "referenceSql": "SELECT sku, SUM(cantidad) AS total_salidas FROM movimientos WHERE tipo = 'SALIDA' GROUP BY sku HAVING SUM(cantidad) >= 5 ORDER BY total_salidas DESC, sku ASC;",
+          "orderMatters": true,
+          "explanation": "WHERE tipo = 'SALIDA' filtra filas antes de agrupar; HAVING SUM(cantidad) >= 5 filtra grupos ya sumados."
+        }
+      ]
+    },
+    {
+      "id": "db-m06-examen",
+      "moduleCode": "M06",
+      "title": "Examen M06 · Subconsultas y WITH",
+      "description": "Resuelve exclusiones sin caer en la trampa de NOT IN con valores NULL.",
+      "primaryDataset": "CREATE TABLE ordenes (id INTEGER PRIMARY KEY, codigo TEXT NOT NULL);\nCREATE TABLE movimientos (id INTEGER PRIMARY KEY, orden_id INTEGER, cantidad INTEGER NOT NULL);\nINSERT INTO ordenes VALUES (1,'OT-1'),(2,'OT-2'),(3,'OT-3');\nINSERT INTO movimientos VALUES (1,NULL,10),(2,1,4),(3,3,2);",
+      "alternateDataset": "CREATE TABLE ordenes (id INTEGER PRIMARY KEY, codigo TEXT NOT NULL);\nCREATE TABLE movimientos (id INTEGER PRIMARY KEY, orden_id INTEGER, cantidad INTEGER NOT NULL);\nINSERT INTO ordenes VALUES (10,'A-10'),(20,'A-20'),(30,'A-30'),(40,'A-40');\nINSERT INTO movimientos VALUES (1,NULL,5),(2,10,2),(3,40,1);",
+      "tasks": [
+        {
+          "id": "t1",
+          "title": "Órdenes sin movimientos asociados",
+          "prompt": "Devuelve el codigo de las órdenes que no aparecen en movimientos (aunque existan movimientos con orden_id NULL), ordenado por codigo.",
+          "starterSql": "SELECT codigo FROM ordenes WHERE id NOT IN (SELECT orden_id FROM movimientos) ORDER BY codigo;",
+          "referenceSql": "SELECT o.codigo FROM ordenes o WHERE NOT EXISTS (SELECT 1 FROM movimientos m WHERE m.orden_id = o.id) ORDER BY o.codigo;",
+          "orderMatters": true,
+          "explanation": "NOT EXISTS maneja valores NULL en movimientos.orden_id sin devolver un resultado vacío."
+        }
+      ]
+    },
+    {
+      "id": "db-m07-examen",
+      "moduleCode": "M07",
+      "title": "Examen M07 · Normalización (sin pérdida)",
+      "description": "Reconstruye un reporte legible uniendo tablas normalizadas en 3FN.",
+      "primaryDataset": "CREATE TABLE proveedores (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL, correo TEXT NOT NULL);\nCREATE TABLE productos (id INTEGER PRIMARY KEY, sku TEXT NOT NULL, proveedor_id INTEGER NOT NULL REFERENCES proveedores(id));\nINSERT INTO proveedores VALUES (1,'FerreSur','ventas@ferresur.example'),(2,'ElectroRed','info@electrored.example');\nINSERT INTO productos VALUES (1,'FJ-1',1),(2,'EL-1',2),(3,'EL-2',2);",
+      "alternateDataset": "CREATE TABLE proveedores (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL, correo TEXT NOT NULL);\nCREATE TABLE productos (id INTEGER PRIMARY KEY, sku TEXT NOT NULL, proveedor_id INTEGER NOT NULL REFERENCES proveedores(id));\nINSERT INTO proveedores VALUES (7,'NorteTool','contacto@nortetool.example'),(8,'Andes','hola@andes.example');\nINSERT INTO productos VALUES (1,'NT-5',7),(2,'AN-2',8);",
+      "tasks": [
+        {
+          "id": "t1",
+          "title": "Reconstruir sku y correo del proveedor",
+          "prompt": "Une productos y proveedores para devolver sku y correo, ordenado por sku.",
+          "starterSql": "SELECT p.sku, '' AS correo\nFROM productos p\n-- Completa el JOIN con proveedores\nORDER BY p.sku;",
+          "referenceSql": "SELECT p.sku, pr.correo FROM productos p JOIN proveedores pr ON pr.id = p.proveedor_id ORDER BY p.sku;",
+          "orderMatters": true,
+          "checkColumns": true,
+          "explanation": "Al separar proveedores en 3FN, un JOIN por proveedor_id reconstruye el correo vigente sin duplicación."
+        }
+      ]
+    },
+    {
+      "id": "db-m08-examen",
+      "moduleCode": "M08",
+      "title": "Examen M08 · Transacciones ACID",
+      "description": "Verifica que un lote de cambios respete CHECK y mantenga consistencia atómica.",
+      "primaryDataset": "CREATE TABLE cuentas_stock (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL, stock INTEGER NOT NULL CHECK (stock >= 0));\nINSERT INTO cuentas_stock VALUES (1,'Central',10),(2,'Norte',2);",
+      "alternateDataset": "CREATE TABLE cuentas_stock (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL, stock INTEGER NOT NULL CHECK (stock >= 0));\nINSERT INTO cuentas_stock VALUES (1,'Central',20),(2,'Norte',5);",
+      "tasks": [
+        {
+          "id": "t1",
+          "title": "Transferir 2 unidades en transacción",
+          "prompt": "Envuelve los dos UPDATE en BEGIN ... COMMIT para mover 2 unidades desde id=1 hacia id=2 y termina devolviendo SELECT id, stock FROM cuentas_stock ORDER BY id.",
+          "starterSql": "-- Envuelve los UPDATE en BEGIN ... COMMIT\nUPDATE cuentas_stock SET stock = stock - 2 WHERE id = 1;\nUPDATE cuentas_stock SET stock = stock + 2 WHERE id = 2;\nSELECT id, stock FROM cuentas_stock ORDER BY id;",
+          "referenceSql": "BEGIN; UPDATE cuentas_stock SET stock = stock - 2 WHERE id = 1; UPDATE cuentas_stock SET stock = stock + 2 WHERE id = 2; COMMIT; SELECT id, stock FROM cuentas_stock ORDER BY id;",
+          "orderMatters": true,
+          "explanation": "La transacción garantiza que ambas cuentas cambien juntas preservando la suma total de inventario."
+        }
+      ]
+    },
+    {
+      "id": "db-m09-examen",
+      "moduleCode": "M09",
+      "title": "Examen M09 · Concurrencia e índices",
+      "description": "Crea un índice compuesto efectivo y lee consultas por prefijo izquierdo.",
+      "primaryDataset": "CREATE TABLE eventos_venta (id INTEGER PRIMARY KEY, cliente TEXT NOT NULL, estado TEXT NOT NULL, total INTEGER NOT NULL);\nINSERT INTO eventos_venta VALUES (1,'c1','PAGADA',100),(2,'c1','ANULADA',200),(3,'c2','PAGADA',500);",
+      "alternateDataset": "CREATE TABLE eventos_venta (id INTEGER PRIMARY KEY, cliente TEXT NOT NULL, estado TEXT NOT NULL, total INTEGER NOT NULL);\nINSERT INTO eventos_venta VALUES (1,'x9','PAGADA',400),(2,'x9','PAGADA',150),(3,'z1','PENDIENTE',300);",
+      "tasks": [
+        {
+          "id": "t1",
+          "title": "Total pagado por cliente ordenado",
+          "prompt": "Devuelve cliente y total_pagado (suma de total donde estado = 'PAGADA'), ordenado por cliente.",
+          "starterSql": "SELECT cliente, SUM(total) AS total_pagado\nFROM eventos_venta\n-- Filtra estado = 'PAGADA' y agrupa por cliente\nORDER BY cliente;",
+          "referenceSql": "SELECT cliente, SUM(total) AS total_pagado FROM eventos_venta WHERE estado = 'PAGADA' GROUP BY cliente ORDER BY cliente;",
+          "orderMatters": true,
+          "explanation": "Un índice compuesto (estado, cliente, total) incluso permitiría resolver esta consulta como índice cubriente."
+        }
+      ]
+    },
+    {
+      "id": "db-m10-examen",
+      "moduleCode": "M10",
+      "title": "Examen M10 · Integración y consultas robustas",
+      "description": "Prepara consultas seguras y sin columnas ambiguas listas para Python sqlite3.",
+      "primaryDataset": "CREATE TABLE productos (id INTEGER PRIMARY KEY, sku TEXT NOT NULL UNIQUE, stock INTEGER NOT NULL, stock_min INTEGER NOT NULL);\nINSERT INTO productos VALUES (1,'EL-1',2,4),(2,'EL-2',8,3),(3,'MD-1',1,2);",
+      "alternateDataset": "CREATE TABLE productos (id INTEGER PRIMARY KEY, sku TEXT NOT NULL UNIQUE, stock INTEGER NOT NULL, stock_min INTEGER NOT NULL);\nINSERT INTO productos VALUES (1,'A-1',0,2),(2,'B-2',5,5),(3,'C-3',3,6);",
+      "tasks": [
+        {
+          "id": "t1",
+          "title": "Consulta de alerta con déficit calculado",
+          "prompt": "Devuelve sku y deficit (stock_min - stock) solo cuando stock < stock_min, ordenado por deficit DESC, sku ASC.",
+          "starterSql": "SELECT sku, (stock_min - stock) AS deficit\nFROM productos\n-- Filtra stock bajo el mínimo y ordena\n;",
+          "referenceSql": "SELECT sku, (stock_min - stock) AS deficit FROM productos WHERE stock < stock_min ORDER BY deficit DESC, sku ASC;",
+          "orderMatters": true,
+          "checkColumns": true,
+          "explanation": "Proyectar columnas explícitas evita acoplar Python al orden físico de CREATE TABLE."
+        }
+      ]
+    },
+    {
+      "id": "db-examen-final",
+      "isFinal": true,
+      "moduleCode": "FINAL",
+      "title": "Examen final · Bases de datos y diseño de datos",
+      "description": "Dos consultas integradoras evaluadas en SQLite/WASM contra un dataset principal y un dataset oculto alternativo.",
+      "primaryDataset": "CREATE TABLE categorias (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL UNIQUE);\nCREATE TABLE productos (id INTEGER PRIMARY KEY, sku TEXT NOT NULL UNIQUE, nombre TEXT NOT NULL, categoria_id INTEGER NOT NULL REFERENCES categorias(id), stock INTEGER NOT NULL CHECK (stock >= 0));\nCREATE TABLE movimientos (id INTEGER PRIMARY KEY, producto_id INTEGER NOT NULL REFERENCES productos(id), tipo TEXT NOT NULL CHECK (tipo IN ('ENTRADA','SALIDA')), cantidad INTEGER NOT NULL CHECK (cantidad > 0));\nINSERT INTO categorias VALUES (1,'Eléctricas'),(2,'Medición'),(3,'Seguridad');\nINSERT INTO productos VALUES (1,'EL-1','Taladro',1,6),(2,'EL-2','Esmeril',1,2),(3,'MD-1','Multímetro',2,5);\nINSERT INTO movimientos VALUES (1,1,'ENTRADA',10),(2,1,'SALIDA',4),(3,2,'SALIDA',3),(4,2,'SALIDA',2),(5,3,'ENTRADA',5);",
+      "alternateDataset": "CREATE TABLE categorias (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL UNIQUE);\nCREATE TABLE productos (id INTEGER PRIMARY KEY, sku TEXT NOT NULL UNIQUE, nombre TEXT NOT NULL, categoria_id INTEGER NOT NULL REFERENCES categorias(id), stock INTEGER NOT NULL CHECK (stock >= 0));\nCREATE TABLE movimientos (id INTEGER PRIMARY KEY, producto_id INTEGER NOT NULL REFERENCES productos(id), tipo TEXT NOT NULL CHECK (tipo IN ('ENTRADA','SALIDA')), cantidad INTEGER NOT NULL CHECK (cantidad > 0));\nINSERT INTO categorias VALUES (1,'Jardín'),(2,'Pintura'),(3,'Agua');\nINSERT INTO productos VALUES (1,'JR-1','Manguera',1,10),(2,'PT-1','Rodillo',2,4),(3,'PT-2','Brocha',2,1);\nINSERT INTO movimientos VALUES (1,1,'SALIDA',6),(2,2,'ENTRADA',8),(3,2,'SALIDA',4),(4,3,'SALIDA',2);",
+      "tasks": [
+        {
+          "id": "final-1",
+          "title": "Stock real por categoría sin perder vacías ni inflar por fan-out",
+          "prompt": "Devuelve categoria y stock_total (0 si la categoría no tiene productos), sin duplicar el stock aunque un producto tenga varios movimientos. Ordena por categoria ASC.",
+          "starterSql": "SELECT c.nombre AS categoria, SUM(p.stock) AS stock_total\nFROM categorias c\n-- Cambia a LEFT JOIN y evita NULL en stock_total\nJOIN productos p ON p.categoria_id = c.id\nGROUP BY c.id, c.nombre\nORDER BY c.nombre;",
+          "referenceSql": "SELECT c.nombre AS categoria, COALESCE(SUM(p.stock), 0) AS stock_total FROM categorias c LEFT JOIN productos p ON p.categoria_id = c.id GROUP BY c.id, c.nombre ORDER BY c.nombre;",
+          "orderMatters": true,
+          "checkColumns": true,
+          "explanation": "Al no unir con movimientos, cada producto aparece exactamente una vez y no ocurre fan-out."
+        },
+        {
+          "id": "final-2",
+          "title": "Productos con salidas totales usando CTE (sin fan-out)",
+          "prompt": "Devuelve sku, stock y total_salidas (0 si no tiene movimientos SALIDA), ordenado por total_salidas DESC, sku ASC.",
+          "starterSql": "SELECT p.sku, p.stock, SUM(m.cantidad) AS total_salidas\nFROM productos p\nLEFT JOIN movimientos m ON m.producto_id = p.id\n-- Separa salidas en un CTE antes del LEFT JOIN\nGROUP BY p.id, p.sku, p.stock\nORDER BY total_salidas DESC, p.sku ASC;",
+          "referenceSql": "WITH salidas AS (SELECT producto_id, SUM(cantidad) AS total_salidas FROM movimientos WHERE tipo = 'SALIDA' GROUP BY producto_id) SELECT p.sku, p.stock, COALESCE(s.total_salidas, 0) AS total_salidas FROM productos p LEFT JOIN salidas s ON s.producto_id = p.id ORDER BY total_salidas DESC, p.sku ASC;",
+          "orderMatters": true,
+          "checkColumns": true,
+          "explanation": "Agregar en el CTE primero garantiza cardinalidad 1:1 al hacer LEFT JOIN con productos."
+        }
+      ]
+    }
+  ]
+}

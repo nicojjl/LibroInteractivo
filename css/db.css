@@ -84,8 +84,9 @@
   border-radius: 10px;
   background: var(--code-card-bg);
   padding: 0.85rem;
+  overflow-x: auto;
 }
-.db-figure svg { width: 100%; height: auto; display: block; }
+.db-figure svg { width: 100%; min-width: 560px; height: auto; display: block; }
 .db-figure figcaption { margin-top: 0.55rem; font-size: 0.85rem; color: var(--fg-muted); }
 
 /* Laboratorio SQLite */
@@ -137,12 +138,17 @@
   font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
 }
 .db-btn-primary {
   background: var(--accent);
   border-color: var(--accent);
   color: #ffffff;
 }
+[data-theme="coal"] .db-btn-primary,
+[data-theme="ayu"] .db-btn-primary { color: var(--bg); }
 .db-btn-primary:hover { background: var(--accent-hover); }
 .db-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 .db-status {

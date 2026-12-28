@@ -1,0 +1,146 @@
+{
+  "moduleId": "m02",
+  "lessons": [
+    {
+      "id": "db-m02-l1",
+      "code": "M02·C1",
+      "title": "Claves primarias, NOT NULL, UNIQUE y CHECK",
+      "duration": "20 min",
+      "objective": "Mover las reglas de validez desde la memoria del equipo hacia el propio esquema SQL.",
+      "sections": [
+        {
+          "heading": "La base de datos como última línea de defensa",
+          "paragraphs": [
+            "Validar datos solo en el formulario o en el backend falla cuando otro script importa un CSV o dos procesos escriben a la vez. Las restricciones declarativas del esquema rechazan datos inválidos sin importar qué cliente se conecte.",
+            "En Taller Nexo combinamos PRIMARY KEY (identidad estable), NOT NULL (obligatorio), UNIQUE (sin duplicados, como sku o correo) y CHECK (rango o conjunto permitido, como precio > 0 o estado IN ('ABIERTA','CERRADA','CANCELADA'))."
+          ],
+          "code": "CREATE TABLE productos (\n  id INTEGER PRIMARY KEY,\n  sku TEXT NOT NULL UNIQUE,\n  precio INTEGER NOT NULL CHECK (precio > 0),\n  stock INTEGER NOT NULL DEFAULT 0 CHECK (stock >= 0)\n);"
+        },
+        {
+          "heading": "Diferencia entre error de sintaxis y de restricción",
+          "paragraphs": [
+            "Cuando SQLite rechaza una sentencia por estar mal escrita (por ejemplo SELEC), lanza OperationalError. Cuando la sintaxis es correcta pero el dato viola una regla del esquema (precio negativo, SKU repetido o FK inexistente), lanza IntegrityError.",
+            "Pruébalo en el laboratorio: el mensaje diferencia ambos tipos para que sepas si corregir la consulta o el dato."
+          ],
+          "code": "INSERT INTO productos (sku, nombre, categoria_id, proveedor_id, precio, stock, stock_min)\nVALUES ('EL-101', 'Duplicado', 1, 1, 1000, 1, 1);",
+          "tryInLab": true,
+          "scenarioId": "taller-base"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Al insertar un producto con precio = -500 en Taller Nexo, ¿qué error devuelve SQLite si la columna tiene CHECK (precio > 0)?",
+          "options": [
+            {
+              "id": "a",
+              "text": "OperationalError por sintaxis inválida en el signo menos.",
+              "feedback": "-500 es un literal entero sintácticamente válido."
+            },
+            {
+              "id": "b",
+              "text": "IntegrityError porque la fila viola la restricción CHECK.",
+              "feedback": "Exacto: la sintaxis es correcta, pero el dato infringe una regla de integridad."
+            },
+            {
+              "id": "c",
+              "text": "No devuelve error y guarda automáticamente 0.",
+              "feedback": "CHECK no corrige valores: rechaza la fila completa."
+            }
+          ],
+          "answer": "b"
+        },
+        {
+          "prompt": "¿Para qué sirve DEFAULT 0 junto con NOT NULL en la columna stock?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Impide que dos productos distintos tengan stock igual a 0 al crear registros nuevos.",
+              "feedback": "Eso lo haría UNIQUE, no DEFAULT."
+            },
+            {
+              "id": "b",
+              "text": "Convierte cualquier valor negativo en 0 automáticamente al insertar o actualizar filas.",
+              "feedback": "DEFAULT no modifica valores proporcionados ni reemplaza a CHECK."
+            },
+            {
+              "id": "c",
+              "text": "Asigna 0 si INSERT omite stock, pero sigue impidiendo insertar NULL.",
+              "feedback": "Correcto: DEFAULT actúa solo cuando no se provee columna; NOT NULL rechaza NULL."
+            }
+          ],
+          "answer": "c"
+        }
+      ]
+    },
+    {
+      "id": "db-m02-l2",
+      "code": "M02·C2",
+      "title": "FOREIGN KEY y PRAGMA foreign_keys = ON",
+      "duration": "20 min",
+      "objective": "Evitar filas huérfanas entendiendo por qué SQLite exige activar foreign_keys en cada conexión.",
+      "sections": [
+        {
+          "heading": "Detalle crítico de SQLite",
+          "paragraphs": [
+            "Por compatibilidad histórica, SQLite parsea las cláusulas REFERENCES pero NO aplica las claves foráneas hasta ejecutar PRAGMA foreign_keys = ON; en cada nueva conexión.",
+            "Nuestro laboratorio activa ese PRAGMA automáticamente al abrir y al reiniciar cada sesión. En aplicaciones reales en Python, es la primera línea que debe correr justo después de sqlite3.connect()."
+          ],
+          "code": "INSERT INTO productos (sku, nombre, categoria_id, proveedor_id, precio, stock, stock_min)\nVALUES ('ERR-99', 'Huérfano', 999, 1, 1000, 1, 1);",
+          "tryInLab": true,
+          "scenarioId": "taller-base"
+        },
+        {
+          "heading": "Elegir la acción ON DELETE correcta",
+          "paragraphs": [
+            "Al borrar una fila referenciada existen tres decisiones frecuentes: RESTRICT (bloquea el borrado si hay hijos, ideal para categorías con productos), SET NULL (deja sin referencia el hijo, como orden_id en movimientos) y CASCADE (borra los hijos automáticamente; úsalo con cuidado porque puede eliminar historial)."
+          ],
+          "callout": "Nunca uses ON DELETE CASCADE en tablas de auditoría o movimientos de inventario: borrar una orden eliminaría la traza de qué salió de bodega."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Un script inserta un movimiento con producto_id = 999 (inexistente) en SQLite y no ocurre ningún error. ¿Cuál es la causa más probable?",
+          "options": [
+            {
+              "id": "a",
+              "text": "La conexión no ejecutó PRAGMA foreign_keys = ON; antes del INSERT.",
+              "feedback": "En SQLite las claves foráneas vienen desactivadas por defecto en cada conexión nueva."
+            },
+            {
+              "id": "b",
+              "text": "Faltó crear un índice UNIQUE sobre la columna producto_id.",
+              "feedback": "Un índice UNIQUE no valida que el valor exista en la tabla padre."
+            },
+            {
+              "id": "c",
+              "text": "SQLite ignora las claves foráneas cuando las tablas tienen menos de 100 filas.",
+              "feedback": "No depende del número de filas; depende del PRAGMA por conexión."
+            }
+          ],
+          "answer": "a"
+        },
+        {
+          "prompt": "Si una orden se elimina, queremos conservar el registro histórico en movimientos pero con orden_id vacío. ¿Qué regla corresponde?",
+          "options": [
+            {
+              "id": "a",
+              "text": "ON DELETE CASCADE sobre la columna orden_id.",
+              "feedback": "Eliminaría el movimiento completo y perdería la contabilidad de stock."
+            },
+            {
+              "id": "b",
+              "text": "ON DELETE SET NULL (con orden_id permitiendo NULL).",
+              "feedback": "Preserva el movimiento y deja constancia de que la orden ya no existe."
+            },
+            {
+              "id": "c",
+              "text": "ON DELETE RESTRICT sobre la columna orden_id.",
+              "feedback": "Impediría borrar la orden mientras tenga movimientos."
+            }
+          ],
+          "answer": "b"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "moduleId": "m06",
+  "lessons": [
+    {
+      "id": "db-m06-l1",
+      "code": "M06·C1",
+      "title": "Subconsultas escalares, IN y EXISTS",
+      "duration": "20 min",
+      "objective": "Comparar filas contra un resultado derivado y evitar la trampa clásica de NOT IN con NULL.",
+      "sections": [
+        {
+          "heading": "Cuándo usar IN, EXISTS y por qué temer a NOT IN",
+          "paragraphs": [
+            "Una subconsulta escalar devuelve una sola fila y una sola columna (por ejemplo el precio promedio). Para comprobar pertenencia se usan IN o EXISTS. EXISTS se detiene apenas halla la primera coincidencia.",
+            "Cuidado con NOT IN: si la subconsulta contiene aunque sea un solo valor NULL (como orden_id NULL en movimientos de entrada), toda la expresión NOT IN devuelve UNKNOWN y la consulta retorna 0 filas. Usa NOT EXISTS para evitar ese fallo silencioso."
+          ],
+          "code": "SELECT p.sku, p.nombre\nFROM productos p\nWHERE NOT EXISTS (\n  SELECT 1 FROM movimientos m\n  WHERE m.producto_id = p.id AND m.tipo = 'SALIDA'\n)\nORDER BY p.sku;",
+          "tryInLab": true,
+          "scenarioId": "taller-base"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "La tabla movimientos tiene filas con orden_id = NULL. ¿Qué devuelve SELECT id FROM ordenes WHERE id NOT IN (SELECT orden_id FROM movimientos)?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Las órdenes sin movimientos, porque SQLite ignora NULL dentro de NOT IN automáticamente.",
+              "feedback": "NOT IN NO ignora NULL: id <> NULL produce UNKNOWN."
+            },
+            {
+              "id": "b",
+              "text": "Lanza IntegrityError en tiempo de ejecución al comparar enteros contra valores NULL.",
+              "feedback": "Es SQL válido; simplemente produce un resultado vacío silencioso."
+            },
+            {
+              "id": "c",
+              "text": "0 filas, porque un NULL hace que NOT IN nunca resulte TRUE.",
+              "feedback": "Exacto: siempre prefiere NOT EXISTS o filtra IS NOT NULL en la subconsulta."
+            }
+          ],
+          "answer": "c"
+        },
+        {
+          "prompt": "¿Cuál es la principal ventaja de usar una subconsulta con AVG(precio) frente a escribir un número fijo en WHERE?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Sigue dando el resultado correcto aunque cambien los precios o el dataset.",
+              "feedback": "Permite lógica dinámica independiente de los valores actuales."
+            },
+            {
+              "id": "b",
+              "text": "Evita necesitar una clave primaria declarada en la tabla productos al filtrar.",
+              "feedback": "No guarda relación con la clave primaria."
+            },
+            {
+              "id": "c",
+              "text": "Convierte automáticamente los precios NULL en cero antes de calcular el promedio.",
+              "feedback": "AVG ignora los NULL; no los convierte en cero."
+            }
+          ],
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "db-m06-l2",
+      "code": "M06·C2",
+      "title": "CTE con WITH para dividir el problema",
+      "duration": "20 min",
+      "objective": "Encadenar pasos claros y sin fan-out usando Common Table Expressions (WITH).",
+      "sections": [
+        {
+          "heading": "Leer una consulta compleja de arriba abajo",
+          "paragraphs": [
+            "En vez de anidar tres subconsultas dentro del FROM, WITH te permite nombrar cada paso intermedio como una tabla temporal de la consulta. Es el patrón ideal para evitar fan-out: agrega entradas y salidas por separado y luego únelas a productos."
+          ],
+          "code": "WITH salidas AS (\n  SELECT producto_id, SUM(cantidad) AS total_salidas\n  FROM movimientos\n  WHERE tipo = 'SALIDA'\n  GROUP BY producto_id\n)\nSELECT p.sku, p.nombre, p.stock, COALESCE(s.total_salidas, 0) AS total_salidas\nFROM productos p\nLEFT JOIN salidas s ON s.producto_id = p.id\nORDER BY total_salidas DESC, p.sku;",
+          "tryInLab": true,
+          "scenarioId": "taller-base"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "¿Qué ventaja directa ofrece agregar movimientos en un CTE antes de hacer LEFT JOIN con productos?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Guarda una tabla permanente en disco reutilizable por cualquier otra conexión futura.",
+              "feedback": "Un CTE vive únicamente durante la ejecución de esa sentencia."
+            },
+            {
+              "id": "b",
+              "text": "Produce máximo una fila por producto y evita duplicar p.stock.",
+              "feedback": "Separar agregación y unión elimina el riesgo de doble conteo."
+            },
+            {
+              "id": "c",
+              "text": "Desactiva temporalmente PRAGMA foreign_keys para acelerar la lectura en SQLite.",
+              "feedback": "Las lecturas no modifican ni desactivan claves foráneas."
+            }
+          ],
+          "answer": "b"
+        },
+        {
+          "prompt": "¿Cuál es la vida útil de una tabla definida con WITH?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Permanece en la base hasta que se ejecuta DROP TABLE explícitamente.",
+              "feedback": "Eso corresponde a tablas reales o temporales, no a CTE."
+            },
+            {
+              "id": "b",
+              "text": "Persiste durante toda la sesión abierta hasta cerrar la conexión SQLite.",
+              "feedback": "Solo existe dentro de la única sentencia SQL que la define."
+            },
+            {
+              "id": "c",
+              "text": "Solo durante la sentencia SQL inmediata que sigue al WITH.",
+              "feedback": "Correcto: es un alias estructurado para esa única consulta."
+            }
+          ],
+          "answer": "c"
+        }
+      ]
+    }
+  ]
+}

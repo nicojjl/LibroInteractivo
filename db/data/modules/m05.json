@@ -1,0 +1,130 @@
+{
+  "moduleId": "m05",
+  "lessons": [
+    {
+      "id": "db-m05-l1",
+      "code": "M05·C1",
+      "title": "COUNT, SUM, AVG y agrupaciones",
+      "duration": "20 min",
+      "objective": "Elegir la función agregada exacta y entender cómo trata los NULL.",
+      "sections": [
+        {
+          "heading": "COUNT(*) vs COUNT(columna)",
+          "paragraphs": [
+            "COUNT(*) cuenta filas del grupo, incluso si tienen NULL. COUNT(columna) cuenta solo filas donde esa columna NO es NULL. En un LEFT JOIN de categorías a productos, usar COUNT(*) devuelve 1 para «Seguridad» (la fila rellenada con NULL), mientras que COUNT(p.id) devuelve 0.",
+            "De forma similar, SUM y AVG ignoran los NULL. Si deseas tratar ausencias como cero en un promedio, usa COALESCE(col, 0) de manera explícita."
+          ],
+          "code": "SELECT c.nombre AS categoria,\n  COUNT(*) AS filas_join,\n  COUNT(p.id) AS productos_reales,\n  COALESCE(SUM(p.stock), 0) AS stock_total\nFROM categorias c\nLEFT JOIN productos p ON p.categoria_id = c.id\nGROUP BY c.id, c.nombre\nORDER BY productos_reales DESC, c.nombre;",
+          "tryInLab": true,
+          "scenarioId": "taller-base"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "La categoría Seguridad no tiene productos. Tras LEFT JOIN productos p ON ..., ¿qué devuelven COUNT(*) y COUNT(p.id)?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ambos devuelven 0 porque no existe ningún producto asociado.",
+              "feedback": "COUNT(*) cuenta la fila producida por el LEFT JOIN aunque p.* sea NULL."
+            },
+            {
+              "id": "b",
+              "text": "COUNT(*) devuelve 1 y COUNT(p.id) devuelve 0.",
+              "feedback": "Exacto: p.id es NULL en la fila sin pareja y COUNT(p.id) lo ignora."
+            },
+            {
+              "id": "c",
+              "text": "COUNT(*) devuelve 0 y COUNT(p.id) devuelve 1.",
+              "feedback": "Es exactamente al revés."
+            }
+          ],
+          "answer": "b"
+        },
+        {
+          "prompt": "¿Por qué conviene agrupar por (c.id, c.nombre) en lugar de solo c.nombre?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Porque así SUM devuelve 0 en lugar de NULL sin necesidad de usar COALESCE.",
+              "feedback": "GROUP BY no cambia el valor NULL de SUM cuando no hay filas."
+            },
+            {
+              "id": "b",
+              "text": "Porque SQLite prohíbe usar GROUP BY con columnas de texto sin incluir enteros.",
+              "feedback": "SQLite sí permite agrupar por TEXT."
+            },
+            {
+              "id": "c",
+              "text": "Evita fusionar registros distintos que compartan el mismo nombre.",
+              "feedback": "Incluir la PK en GROUP BY protege la identidad real del grupo."
+            }
+          ],
+          "answer": "c"
+        }
+      ]
+    },
+    {
+      "id": "db-m05-l2",
+      "code": "M05·C2",
+      "title": "WHERE frente a HAVING y grupos vacíos",
+      "duration": "20 min",
+      "objective": "Separar filtros por fila (antes de agrupar) de filtros por grupo (después de agrupar).",
+      "sections": [
+        {
+          "heading": "Dos momentos distintos del filtrado",
+          "paragraphs": [
+            "WHERE elimina filas individuales antes de formar grupos. HAVING elimina grupos enteros después de calcular COUNT, SUM o AVG. Filtrar condiciones de fila en WHERE (como m.tipo = 'SALIDA') es más claro y rápido porque reduce el trabajo de agrupación."
+          ],
+          "code": "SELECT p.sku, SUM(m.cantidad) AS total_salidas\nFROM productos p\nJOIN movimientos m ON m.producto_id = p.id\nWHERE m.tipo = 'SALIDA'\nGROUP BY p.id, p.sku\nHAVING SUM(m.cantidad) >= 3\nORDER BY total_salidas DESC;",
+          "tryInLab": true,
+          "scenarioId": "taller-base"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Deseas listar solo los productos que acumulan más de 3 unidades en movimientos de tipo SALIDA. ¿Cómo se reparten las condiciones?",
+          "options": [
+            {
+              "id": "a",
+              "text": "WHERE m.tipo = 'SALIDA' y HAVING SUM(m.cantidad) > 3.",
+              "feedback": "Filtra primero las filas de salida y después descarta grupos cuya suma no supera 3."
+            },
+            {
+              "id": "b",
+              "text": "WHERE SUM(m.cantidad) > 3 AND m.tipo = 'SALIDA'.",
+              "feedback": "WHERE no puede evaluar funciones agregadas como SUM porque aún no existen grupos."
+            },
+            {
+              "id": "c",
+              "text": "HAVING m.tipo = 'SALIDA' AND SUM(m.cantidad) > 3 sin WHERE.",
+              "feedback": "Mezcla una condición de fila en HAVING; falla o evalúa mal al agrupar por producto."
+            }
+          ],
+          "answer": "a"
+        },
+        {
+          "prompt": "Si una consulta ya tiene HAVING COUNT(p.id) >= 1 tras un LEFT JOIN, ¿qué ocurre con las categorías vacías?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Aparecen al final del reporte mostrando un 0 en el conteo de productos.",
+              "feedback": "HAVING >= 1 elimina los grupos con conteo 0."
+            },
+            {
+              "id": "b",
+              "text": "Se eliminan, produciendo el mismo efecto que un INNER JOIN.",
+              "feedback": "Correcto: filtrar grupos vacíos revierte el propósito del LEFT JOIN."
+            },
+            {
+              "id": "c",
+              "text": "Generan un error de integridad en SQLite porque COUNT no puede ser cero.",
+              "feedback": "Es válido; simplemente filtra esos grupos."
+            }
+          ],
+          "answer": "b"
+        }
+      ]
+    }
+  ]
+}

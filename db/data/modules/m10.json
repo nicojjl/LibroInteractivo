@@ -1,0 +1,126 @@
+{
+  "moduleId": "m10",
+  "lessons": [
+    {
+      "id": "db-m10-l1",
+      "code": "M10·C1",
+      "title": "sqlite3, context managers y parámetros ?",
+      "duration": "20 min",
+      "objective": "Conectar Python con SQLite de forma segura usando placeholders y transacciones automáticas.",
+      "sections": [
+        {
+          "heading": "Nunca interpoles texto del usuario en una sentencia SQL",
+          "paragraphs": [
+            "Usar f-strings como f\"WHERE sku = '{sku}'\" permite inyección SQL y rompe cuando un texto contiene apóstrofes. Con marcadores ?, SQLite compila la consulta primero y trata el parámetro exclusivamente como dato.",
+            "Además, el bloque with conn: hace COMMIT automático si no hay excepciones y ROLLBACK automático si ocurre un error dentro del bloque."
+          ],
+          "code": "import sqlite3\n\ndef buscar_producto(conn: sqlite3.Connection, sku: str):\n    conn.execute(\"PRAGMA foreign_keys = ON;\")\n    cur = conn.execute(\n        \"SELECT id, nombre, stock FROM productos WHERE sku = ?\",\n        (sku,),\n    )\n    return cur.fetchone()\n\ndef descontar_stock(conn: sqlite3.Connection, sku: str, cant: int):\n    with conn:  # COMMIT si todo sale bien, ROLLBACK si hay excepción\n        conn.execute(\n            \"UPDATE productos SET stock = stock - ? WHERE sku = ?\",\n            (cant, sku),\n        )"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "¿Por qué (sku,) lleva una coma al final al pasar un solo parámetro a conn.execute()?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Para crear una tupla de un elemento y no un string entre paréntesis.",
+              "feedback": "Sin coma, (sku) es un string y sqlite3 lo interpreta como una secuencia de caracteres."
+            },
+            {
+              "id": "b",
+              "text": "Para activar automáticamente el modo WAL solo en esa consulta puntual.",
+              "feedback": "No tiene relación con WAL."
+            },
+            {
+              "id": "c",
+              "text": "Para escapar comillas simples cuando se construye SQL con f-strings.",
+              "feedback": "Nunca se mezclan f-strings con marcadores de parámetro."
+            }
+          ],
+          "answer": "a"
+        },
+        {
+          "prompt": "¿Qué hace exactamente with conn: en el módulo estándar sqlite3 de Python?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Solo cierra el archivo de base de datos sin confirmar transacciones.",
+              "feedback": "Ojo: with conn: confirma/revierte la transacción; cerrar se hace con conn.close() o contextlib.closing."
+            },
+            {
+              "id": "b",
+              "text": "Hace COMMIT al salir sin error y ROLLBACK si hay excepción.",
+              "feedback": "Exacto: gestiona la transacción (no el cierre de la conexión)."
+            },
+            {
+              "id": "c",
+              "text": "Activa PRAGMA foreign_keys = ON automáticamente en cada sentencia SQL.",
+              "feedback": "Debes ejecutar PRAGMA foreign_keys = ON explícitamente tras conectar."
+            }
+          ],
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "db-m10-l2",
+      "code": "M10·C2",
+      "title": "IntegrityError, OperationalError y pruebas",
+      "duration": "20 min",
+      "objective": "Capturar errores específicos de sqlite3 y probar consultas con bases en memoria.",
+      "sections": [
+        {
+          "heading": "Probar lógica SQL sin depender de archivos externos",
+          "paragraphs": [
+            "Las pruebas unitarias con sqlite3.connect(':memory:') corren en milisegundos, no dejan basura en disco y verifican tanto casos válidos como violaciones reales de restricciones (usando assertRaises(sqlite3.IntegrityError))."
+          ],
+          "code": "import sqlite3\n\ntry:\n    with conn:\n        conn.execute(\n            \"INSERT INTO productos (sku, nombre, categoria_id, proveedor_id, precio, stock, stock_min) VALUES (?, ?, ?, ?, ?, ?, ?)\",\n            (\"EL-101\", \"Dup\", 1, 1, 1000, 1, 1),\n        )\nexcept sqlite3.IntegrityError:\n    print(\"SKU duplicado o clave foránea inválida\")\nexcept sqlite3.OperationalError as exc:\n    print(\"Error de sintaxis o bloqueo:\", exc)"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "En tu API de Taller Nexo, deseas devolver HTTP 409 Conflict si un SKU ya existe, y HTTP 500 si hay un bug en la consulta SQL. ¿Qué excepciones capturas?",
+          "options": [
+            {
+              "id": "a",
+              "text": "OperationalError → 409; ignorar IntegrityError y continuar el flujo.",
+              "feedback": "Ignorar IntegrityError rompe las garantías de integridad del dominio."
+            },
+            {
+              "id": "b",
+              "text": "Capturar Exception y devolver siempre HTTP 409 Conflict al cliente.",
+              "feedback": "Ocultaría errores de sintaxis o tablas faltantes como si fueran culpa del usuario."
+            },
+            {
+              "id": "c",
+              "text": "IntegrityError → 409; OperationalError → 500.",
+              "feedback": "Separar ambos errores distingue un conflicto de datos del usuario de un fallo técnico."
+            }
+          ],
+          "answer": "c"
+        },
+        {
+          "prompt": "¿Por qué sqlite3.connect(':memory:') es ideal para tests unitarios del esquema y consultas?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Aísla cada test en RAM y arranca en pocos milisegundos.",
+              "feedback": "Garantiza reproducibilidad total sin contaminar otros tests."
+            },
+            {
+              "id": "b",
+              "text": "Desactiva comprobaciones CHECK y FOREIGN KEY para simplificar pruebas.",
+              "feedback": "Ejecuta el SQLite real completo con todas sus restricciones."
+            },
+            {
+              "id": "c",
+              "text": "Persiste los datos entre distintas ejecuciones locales de pytest.",
+              "feedback": "La base en memoria desaparece al cerrar la conexión."
+            }
+          ],
+          "answer": "a"
+        }
+      ]
+    }
+  ]
+}

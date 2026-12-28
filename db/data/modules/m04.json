@@ -1,0 +1,131 @@
+{
+  "moduleId": "m04",
+  "lessons": [
+    {
+      "id": "db-m04-l1",
+      "code": "M04·C1",
+      "title": "INNER JOIN vs LEFT JOIN",
+      "duration": "20 min",
+      "objective": "Conservar filas sin pareja cuando importa reportar categorías o técnicos sin actividad.",
+      "sections": [
+        {
+          "heading": "La diferencia visible en Taller Nexo",
+          "paragraphs": [
+            "En Taller Nexo existe la categoría «Seguridad», pero todavía no tiene productos cargados. Con INNER JOIN desaparece del reporte; con LEFT JOIN permanece con columnas del producto en NULL.",
+            "Un error frecuente es filtrar la tabla derecha en WHERE (por ejemplo WHERE p.stock > 0): eso descarta los NULL que el LEFT JOIN acababa de preservar y lo convierte silenciosamente en un INNER JOIN. Si quieres conservar la izquierda, mueve el filtro al ON."
+          ],
+          "code": "SELECT c.nombre AS categoria, p.sku, p.stock\nFROM categorias c\nLEFT JOIN productos p ON p.categoria_id = c.id AND p.stock > 0\nORDER BY c.nombre, p.sku;",
+          "tryInLab": true,
+          "scenarioId": "taller-base"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Deseas listar TODAS las categorías junto con la cantidad de productos con precio mayor a 30000 (mostrando 0 si no tienen). ¿Dónde va la condición precio > 30000?",
+          "options": [
+            {
+              "id": "a",
+              "text": "En la cláusula ON del LEFT JOIN, conservando categorías sin pareja.",
+              "feedback": "Filtrar la tabla derecha dentro de ON mantiene las filas de la izquierda con NULL."
+            },
+            {
+              "id": "b",
+              "text": "En la cláusula WHERE, porque ON solo acepta igualdades entre claves primarias y foráneas.",
+              "feedback": "En WHERE se descartan las filas con NULL de categorías vacías."
+            },
+            {
+              "id": "c",
+              "text": "En ORDER BY, porque así el motor filtra los productos después de agrupar y contar.",
+              "feedback": "ORDER BY ordena la salida; no filtra filas del JOIN."
+            }
+          ],
+          "answer": "a"
+        },
+        {
+          "prompt": "¿Cuándo produce INNER JOIN el mismo resultado que LEFT JOIN?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Siempre que la tabla izquierda tenga menos filas que la tabla derecha al unirlas.",
+              "feedback": "El tamaño no garantiza que cada fila izquierda tenga coincidencia."
+            },
+            {
+              "id": "b",
+              "text": "Cuando toda fila izquierda tiene al menos una coincidencia en la derecha.",
+              "feedback": "Si no hay filas sin pareja, no hay filas que rellenar con NULL."
+            },
+            {
+              "id": "c",
+              "text": "Solo cuando ambas tablas comparten el mismo nombre para la columna de clave primaria.",
+              "feedback": "El nombre de la columna no afecta la semántica del JOIN."
+            }
+          ],
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "db-m04-l2",
+      "code": "M04·C2",
+      "title": "Cardinalidad y multiplicación de filas",
+      "duration": "20 min",
+      "objective": "Detectar cuándo un JOIN duplica métricas (fan-out) y corregirlo antes de sumar.",
+      "sections": [
+        {
+          "heading": "El bug silencioso del doble conteo",
+          "paragraphs": [
+            "Imagina unir productos (1 fila por SKU) con movimientos (varias filas por SKU) y luego calcular SUM(p.precio) o SUM(p.stock). Si el Taladro tiene 2 movimientos, su stock se sumará 2 veces aunque físicamente no se duplicó.",
+            "Antes de agregar tras un JOIN, verifica la granularidad: «¿qué representa exactamente una fila después del JOIN?». Si necesitas totales de dos tablas hijas distintas, agrega cada una por separado (por ejemplo con CTE) y únelas al final."
+          ],
+          "code": "SELECT p.sku, p.stock AS stock_real,\n  COUNT(m.id) AS num_movs,\n  SUM(p.stock) AS stock_inflado_por_fanout\nFROM productos p\nLEFT JOIN movimientos m ON m.producto_id = p.id\nGROUP BY p.id, p.sku, p.stock\nORDER BY p.sku;",
+          "tryInLab": true,
+          "scenarioId": "taller-base"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Una consulta une categorias → productos → movimientos y hace SUM(p.stock). ¿Por qué el total resulta mayor al stock real?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Porque SQLite suma tanto entradas como salidas al leer la columna p.stock del JOIN.",
+              "feedback": "p.stock proviene de productos, no de movimientos."
+            },
+            {
+              "id": "b",
+              "text": "Porque GROUP BY solo produce totales exactos cuando la consulta contiene un único JOIN.",
+              "feedback": "GROUP BY funciona con varios JOIN si la granularidad se controla bien."
+            },
+            {
+              "id": "c",
+              "text": "Porque cada producto se repite por movimiento y su stock se suma varias veces.",
+              "feedback": "Ese efecto se llama fan-out o multiplicación de filas en un JOIN 1:N."
+            }
+          ],
+          "answer": "c"
+        },
+        {
+          "prompt": "¿Cuál es la forma más limpia de calcular por producto tanto su stock actual como su total de unidades salidas?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Agregar movimientos en una subconsulta o CTE antes de unirla con productos.",
+              "feedback": "Garantiza relación 1:1 al unir y evita multiplicar p.stock."
+            },
+            {
+              "id": "b",
+              "text": "Multiplicar SUM(p.stock) por COUNT(DISTINCT m.id) dentro de la misma consulta agrupada.",
+              "feedback": "Eso infla aún más el resultado en lugar de corregirlo."
+            },
+            {
+              "id": "c",
+              "text": "Reemplazar LEFT JOIN por CROSS JOIN y dividir el total obtenido entre dos filas.",
+              "feedback": "CROSS JOIN genera el producto cartesiano completo."
+            }
+          ],
+          "answer": "a"
+        }
+      ]
+    }
+  ]
+}

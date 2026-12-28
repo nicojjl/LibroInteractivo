@@ -1,0 +1,150 @@
+{
+  "moduleId": "m07",
+  "lessons": [
+    {
+      "id": "db-m07-l1",
+      "code": "M07·C1",
+      "title": "Anomalías, 1FN y 2FN",
+      "duration": "20 min",
+      "objective": "Reconocer por qué una tabla plana sufre anomalías de inserción, actualización y borrado.",
+      "sections": [
+        {
+          "heading": "Las tres anomalías clásicas",
+          "paragraphs": [
+            "Anomalía de inserción: no puedes registrar un proveedor nuevo hasta que exista un producto suyo. Anomalía de actualización: cambias el correo de ElectroRed en una fila pero olvidas otra. Anomalía de borrado: al eliminar el último producto de una categoría, pierdes el nombre de la categoría.",
+            "1FN exige valores atómicos (nada de listas separadas por comas). 2FN exige que en claves compuestas cada atributo no clave dependa de TODA la clave, no solo de una parte."
+          ],
+          "table": {
+            "headers": [
+              "Forma normal",
+              "Regla clave",
+              "Error típico que elimina"
+            ],
+            "rows": [
+              [
+                "1FN",
+                "Una celda = un valor atómico",
+                "Guardar 'taladro, esmeril' en una columna"
+              ],
+              [
+                "2FN",
+                "Dependencia completa de la clave primaria",
+                "Guardar nombre_producto en (orden_id, producto_id)"
+              ],
+              [
+                "3FN",
+                "Sin dependencias transitivas entre no claves",
+                "Guardar correo_proveedor dentro de productos"
+              ]
+            ]
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "En una tabla detalle_orden con clave primaria compuesta (orden_id, producto_id), guardar nombre_producto dentro de la misma tabla viola principalmente:",
+          "options": [
+            {
+              "id": "a",
+              "text": "2FN, porque nombre_producto solo depende de producto_id.",
+              "feedback": "Dependencia parcial de una clave compuesta es la definición exacta de violar 2FN."
+            },
+            {
+              "id": "b",
+              "text": "1FN, porque el nombre puede contener espacios y guiones en la misma columna.",
+              "feedback": "Los espacios no rompen la atomicidad de un nombre."
+            },
+            {
+              "id": "c",
+              "text": "Ninguna forma normal, siempre que la tabla declare NOT NULL y clave primaria.",
+              "feedback": "NOT NULL no elimina la redundancia ni la anomalía de actualización."
+            }
+          ],
+          "answer": "a"
+        },
+        {
+          "prompt": "¿Cuál es un ejemplo de anomalía de borrado?",
+          "options": [
+            {
+              "id": "a",
+              "text": "No poder registrar una categoría vacía porque producto_id exige valor NOT NULL.",
+              "feedback": "Eso describe una anomalía de inserción."
+            },
+            {
+              "id": "b",
+              "text": "Borrar el último producto de una categoría hace perder el dato de la categoría.",
+              "feedback": "Exacto: se pierde información independiente al borrar la fila que la contenía."
+            },
+            {
+              "id": "c",
+              "text": "Olvidar el WHERE en un UPDATE y sobrescribir el precio de todo el catálogo.",
+              "feedback": "Eso es un error operativo de consulta, no una anomalía de normalización."
+            }
+          ],
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "db-m07-l2",
+      "code": "M07·C2",
+      "title": "3FN y descomposición sin pérdida",
+      "duration": "20 min",
+      "objective": "Separar dependencias transitivas conservando la capacidad de reconstruir el dato con JOIN.",
+      "sections": [
+        {
+          "heading": "Dependencia transitiva en Taller Nexo",
+          "paragraphs": [
+            "Si productos guarda proveedor_id y también correo_proveedor, entonces correo_proveedor depende de proveedor_id y solo indirectamente de productos.id. Al mover correo_proveedor a proveedores, un JOIN por proveedor_id reconstruye exactamente las filas originales sin pérdida ni duplicados.",
+            "Excepción intencional: el precio_unitario en un ítem histórico de factura SÍ se copia al momento de la venta, porque representa el precio histórico de esa transacción, no el precio vigente del catálogo."
+          ],
+          "callout": "Normaliza los datos maestros (catálogo, clientes, proveedores). Congela en tablas de hechos los valores históricos que no deben cambiar retroactivamente."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "¿En qué caso SÍ es correcto copiar el precio del producto dentro de la tabla lineas_venta aunque exista productos.precio?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nunca: cualquier copia de una columna viola 3FN y debe rechazarse en revisión.",
+              "feedback": "Un snapshot histórico de venta no es una dependencia transitiva del precio vigente."
+            },
+            {
+              "id": "b",
+              "text": "Para evitar declarar una clave foránea hacia la tabla productos y simplificar JOIN.",
+              "feedback": "La clave foránea sigue siendo necesaria para trazabilidad."
+            },
+            {
+              "id": "c",
+              "text": "Para congelar el precio histórico cobrado ese día en la venta.",
+              "feedback": "Correcto: el precio vendido depende de la línea de venta, no del precio actual."
+            }
+          ],
+          "answer": "c"
+        },
+        {
+          "prompt": "¿Qué garantiza una descomposición sin pérdida al pasar a 3FN?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Que al unir por la clave común se recuperen exactamente las filas originales.",
+              "feedback": "Exacto: la clave foránea preserva la relación original 1:1 hacia el proveedor."
+            },
+            {
+              "id": "b",
+              "text": "Que las tablas resultantes conserven exactamente el mismo número de filas y columnas.",
+              "feedback": "Una tabla padre de proveedores suele tener menos filas que productos."
+            },
+            {
+              "id": "c",
+              "text": "Que SQLite no necesite mantener índices internos sobre las claves primarias.",
+              "feedback": "Las claves primarias siguen indexadas automáticamente."
+            }
+          ],
+          "answer": "a"
+        }
+      ]
+    }
+  ]
+}

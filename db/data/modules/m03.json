@@ -1,0 +1,164 @@
+{
+  "moduleId": "m03",
+  "lessons": [
+    {
+      "id": "db-m03-l1",
+      "code": "M03·C1",
+      "title": "SELECT, WHERE, ORDER BY y LIMIT",
+      "duration": "20 min",
+      "objective": "Escribir consultas legibles, deterministas y acotadas sobre el catálogo de Taller Nexo.",
+      "sections": [
+        {
+          "heading": "Orden lógico de evaluación SQL",
+          "paragraphs": [
+            "Aunque escribimos SELECT primero, el motor procesa la consulta en otro orden: FROM elige la fuente, WHERE filtra filas, SELECT proyecta expresiones y alias, ORDER BY ordena y LIMIT recorta el resultado.",
+            "Por ese orden, en SQL estándar no conviene depender de un alias creado en SELECT dentro de la misma cláusula WHERE."
+          ],
+          "diagram": {
+            "type": "flow",
+            "alt": "Orden lógico: FROM -> WHERE -> SELECT -> ORDER BY -> LIMIT",
+            "caption": "Orden lógico en que SQL evalúa una consulta básica.",
+            "steps": [
+              {
+                "title": "1. FROM",
+                "detail": "Carga filas base"
+              },
+              {
+                "title": "2. WHERE",
+                "detail": "Filtra filas"
+              },
+              {
+                "title": "3. SELECT",
+                "detail": "Calcula columnas"
+              },
+              {
+                "title": "4. ORDER BY",
+                "detail": "Ordena salida"
+              },
+              {
+                "title": "5. LIMIT",
+                "detail": "Acota filas"
+              }
+            ]
+          }
+        },
+        {
+          "heading": "Ejemplo en Taller Nexo",
+          "paragraphs": [
+            "Para priorizar reposición, seleccionamos solo los productos cuyo stock cayó bajo el mínimo y ordenamos por urgencia. Añadir un segundo criterio (p.sku) vuelve el orden determinista cuando hay empates."
+          ],
+          "code": "SELECT sku, nombre, stock, stock_min, (stock_min - stock) AS faltan\nFROM productos\nWHERE stock < stock_min\nORDER BY faltan DESC, sku ASC\nLIMIT 5;",
+          "tryInLab": true,
+          "scenarioId": "taller-base"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "¿Por qué conviene incluir una columna única (como id o sku) al final de ORDER BY cuando usas LIMIT?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Reduce automáticamente a la mitad el tiempo de lectura de cualquier tabla.",
+              "feedback": "Un criterio extra solo ayuda al rendimiento si coincide con un índice adecuado."
+            },
+            {
+              "id": "b",
+              "text": "Evita que LIMIT devuelva valores NULL en las columnas seleccionadas.",
+              "feedback": "ORDER BY no filtra valores NULL; para eso existe WHERE ... IS NOT NULL."
+            },
+            {
+              "id": "c",
+              "text": "Hace que los empates tengan un orden estable y reproducible entre ejecuciones.",
+              "feedback": "Sin desempate explícito, dos filas iguales pueden alternar posición al paginar."
+            }
+          ],
+          "answer": "c"
+        },
+        {
+          "prompt": "¿Qué riesgo tiene usar SELECT * en código de producción?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Trae columnas innecesarias y puede romper clientes si cambia el esquema.",
+              "feedback": "Listar columnas explícitas deja un contrato claro y reduce E/S."
+            },
+            {
+              "id": "b",
+              "text": "Impide usar la cláusula WHERE con condiciones numéricas o alias en consultas complejas.",
+              "feedback": "SELECT * funciona con WHERE; el problema es mantenimiento y transferencia."
+            },
+            {
+              "id": "c",
+              "text": "Obliga a SQLite a ignorar cualquier índice existente aunque coincida con el filtro.",
+              "feedback": "No impide índices, aunque impide aprovechar índices cubrientes."
+            }
+          ],
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "db-m03-l2",
+      "code": "M03·C2",
+      "title": "NULL, IS NULL y COALESCE sin trampas",
+      "duration": "20 min",
+      "objective": "Operar correctamente con valores desconocidos en filtros, comparaciones y presentación.",
+      "sections": [
+        {
+          "heading": "Lógica trivaluada: TRUE, FALSE y UNKNOWN",
+          "paragraphs": [
+            "En SQL, NULL significa «valor ausente o desconocido», no cadena vacía ni cero. Por eso especialidad = NULL y especialidad != 'Mecánica' nunca devuelven TRUE para una fila con NULL: devuelven UNKNOWN, y WHERE solo conserva filas donde la condición es TRUE.",
+            "Para comprobar ausencia usa IS NULL o IS NOT NULL. Para mostrar un texto alternativo en la salida usa COALESCE(especialidad, 'General')."
+          ],
+          "code": "SELECT nombre, COALESCE(especialidad, 'Sin definir') AS area\nFROM tecnicos\nWHERE especialidad IS NULL OR especialidad <> 'Mecánica'\nORDER BY nombre;",
+          "tryInLab": true,
+          "scenarioId": "taller-base"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "La tabla tecnicos tiene 4 filas: Electricidad, Mecánica, NULL y Diagnóstico. ¿Cuántas filas devuelve WHERE especialidad <> 'Mecánica'?",
+          "options": [
+            {
+              "id": "a",
+              "text": "3 filas, porque NULL se evalúa como distinto de cualquier cadena de texto en SQL.",
+              "feedback": "En SQL, NULL <> 'Mecánica' evalúa a UNKNOWN y WHERE lo descarta."
+            },
+            {
+              "id": "b",
+              "text": "2 filas: Electricidad y Diagnóstico (excluye NULL).",
+              "feedback": "Exacto: solo las comparaciones que resultan TRUE pasan el filtro WHERE."
+            },
+            {
+              "id": "c",
+              "text": "4 filas, porque el operador <> ignora columnas de texto con valores opcionales.",
+              "feedback": "<> sí opera sobre texto y excluye 'Mecánica' y NULL."
+            }
+          ],
+          "answer": "b"
+        },
+        {
+          "prompt": "¿Cuál es la expresión correcta para obtener solo las órdenes sin técnico asignado?",
+          "options": [
+            {
+              "id": "a",
+              "text": "WHERE tecnico_id = NULL",
+              "feedback": "La igualdad con NULL siempre evalúa a UNKNOWN y devuelve 0 filas."
+            },
+            {
+              "id": "b",
+              "text": "WHERE tecnico_id = ''",
+              "feedback": "tecnico_id es entero; una cadena vacía no representa ausencia de clave foránea."
+            },
+            {
+              "id": "c",
+              "text": "WHERE tecnico_id IS NULL",
+              "feedback": "IS NULL es el operador correcto para detectar ausencia de valor."
+            }
+          ],
+          "answer": "c"
+        }
+      ]
+    }
+  ]
+}

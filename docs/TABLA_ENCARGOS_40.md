@@ -22,20 +22,20 @@
 
 | # | Encargo | Estado | Rutas principales | Commit | Evidencia |
 |---|---|---|---|---|---|
-| 09 | Integrar curso independiente `Bases de datos` (carga diferida) | Pendiente | `index.html`, `app.js`, `js/loader.js`, `js/app/nav.js`, `js/app/progress.js` | — | — |
-| 10 | Laboratorio SQLite/WASM en Web Worker (timeout, límite filas, cancelación) | Pendiente | `js/db-sqlite-worker.js`, `js/db-route.js`, `css/db.css` | — | — |
-| 11 | Persistencia aislada `pybook_db_lab_v1` y errores sintaxis vs restricción | Pendiente | `js/db-route.js`, `db/data/scenarios.json` | — | — |
-| 12 | M01 · Modelado de datos y proyecto inventario | Pendiente | `db/data/modules/m01.json` | — | — |
-| 13 | M02 · Esquema, claves y restricciones (`PRAGMA foreign_keys = ON`) | Pendiente | `db/data/modules/m02.json` | — | — |
-| 14 | M03 · Consultas `SELECT`, `WHERE`, `ORDER BY` y `NULL` | Pendiente | `db/data/modules/m03.json` | — | — |
-| 15 | M04 · `JOIN` y cardinalidad (1:N, N:M, fan-out) | Pendiente | `db/data/modules/m04.json` | — | — |
-| 16 | M05 · Agregación `GROUP BY` y `HAVING` | Pendiente | `db/data/modules/m05.json` | — | — |
-| 17 | M06 · Subconsultas y `WITH` (CTE) | Pendiente | `db/data/modules/m06.json` | — | — |
-| 18 | M07 · Normalización (1FN, 2FN, 3FN y anomalías) | Pendiente | `db/data/modules/m07.json` | — | — |
-| 19 | M08 · Transacciones ACID (`BEGIN`, `COMMIT`, `ROLLBACK`) | Pendiente | `db/data/modules/m08.json` | — | — |
-| 20 | M09 · Concurrencia e índices (`EXPLAIN QUERY PLAN`) | Pendiente | `db/data/modules/m09.json` | — | — |
-| 21 | M10 · Integración desde Python (`sqlite3`, consultas parametrizadas) | Pendiente | `db/data/modules/m10.json` | — | — |
-| 22 | Exámenes por módulo + examen final con datasets alternativos | Pendiente | `db/data/exams.json`, `tools/test-db.mjs` | — | — |
+| 09 | Integrar curso independiente `Bases de datos` (carga diferida) | Implementado | `index.html`, `app.js`, `js/loader.js`, `js/app/nav.js`, `js/app/progress.js` | `aec856a` | Núcleo JS `119.9 KB / 120 KB`, `shell=1434.2 KB / 1536 KB`. |
+| 10 | Laboratorio SQLite/WASM en Web Worker (timeout, límite filas, cancelación) | Implementado | `js/db-sqlite-worker.js`, `js/db-route.js`, `css/db.css` | `ea94b0e` | Worker Pyodide/SQLite3 con `worker.terminate()`, límite 200 filas y `PRAGMA foreign_keys = ON`. |
+| 11 | Persistencia aislada `pybook_db_lab_v1` y errores sintaxis vs restricción | Implementado | `js/db-route.js`, `db/data/scenarios.json` | `ea94b0e` | Probado borrador y cambio de escenario en Chromium; `OperationalError` vs `IntegrityError`. |
+| 12 | M01 · Modelado de datos y proyecto inventario | Implementado | `db/data/modules/m01.json` | pendiente SHA local | ER Taller Nexo + 2 clases + 2 quizzes equilibrados. |
+| 13 | M02 · Esquema, claves y restricciones (`PRAGMA foreign_keys = ON`) | Implementado | `db/data/modules/m02.json` | pendiente SHA local | PK, UNIQUE, CHECK, FK y `ON DELETE`. |
+| 14 | M03 · Consultas `SELECT`, `WHERE`, `ORDER BY` y `NULL` | Implementado | `db/data/modules/m03.json` | pendiente SHA local | Orden lógico SVG + lógica trivaluada de `NULL`. |
+| 15 | M04 · `JOIN` y cardinalidad (1:N, N:M, fan-out) | Implementado | `db/data/modules/m04.json` | pendiente SHA local | `LEFT JOIN` en `ON` vs `WHERE` y multiplicación de filas. |
+| 16 | M05 · Agregación `GROUP BY` y `HAVING` | Implementado | `db/data/modules/m05.json` | pendiente SHA local | `COUNT(*)` vs `COUNT(col)` y `WHERE` vs `HAVING`. |
+| 17 | M06 · Subconsultas y `WITH` (CTE) | Implementado | `db/data/modules/m06.json` | pendiente SHA local | `NOT EXISTS` vs `NOT IN` con `NULL` y CTE sin fan-out. |
+| 18 | M07 · Normalización (1FN, 2FN, 3FN y anomalías) | Implementado | `db/data/modules/m07.json` | pendiente SHA local | Anomalías, descomposición sin pérdida y excepción histórica. |
+| 19 | M08 · Transacciones ACID (`BEGIN`, `COMMIT`, `ROLLBACK`) | Implementado | `db/data/modules/m08.json` | pendiente SHA local | Escenario `transacciones-stock` + flujo SVG. |
+| 20 | M09 · Concurrencia e índices (`EXPLAIN QUERY PLAN`) | Implementado | `db/data/modules/m09.json` | pendiente SHA local | Escenario `indices-rendimiento` (600 filas CTE) + WAL. |
+| 21 | M10 · Integración desde Python (`sqlite3`, consultas parametrizadas) | Implementado | `db/data/modules/m10.json` | pendiente SHA local | Placeholders `?`, `with conn:` y pruebas `:memory:`. |
+| 22 | Exámenes por módulo + examen final con datasets alternativos | Implementado | `db/data/exams.json`, `tools/test-db.mjs` | pendiente SHA local | 11 exámenes validados en SQLite real (`primary+alternate` + anti-hardcode); quiz `a:14 b:13 c:13`, `uL=15.0%`. |
 
 ## Bloque C · Ingeniería de Software con IA (Encargos 23–40)
 

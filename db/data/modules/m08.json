@@ -1,0 +1,154 @@
+{
+  "moduleId": "m08",
+  "lessons": [
+    {
+      "id": "db-m08-l1",
+      "code": "M08·C1",
+      "title": "BEGIN, COMMIT y ROLLBACK en stock",
+      "duration": "20 min",
+      "objective": "Agrupar cambios dependientes para que todos se confirmen juntos o ninguno se aplique.",
+      "sections": [
+        {
+          "heading": "Transferir stock entre bodegas sin dejar estados a medias",
+          "paragraphs": [
+            "Descontar 3 unidades de Bodega Central y sumarlas a Taller Norte requiere dos sentencias UPDATE. Si la segunda falla (o se corta el proceso en medio), el inventario quedaría descuadrado.",
+            "Una transacción explícita agrupa ambos pasos: todo ocurre de forma atómica con COMMIT o se deshace por completo con ROLLBACK."
+          ],
+          "diagram": {
+            "type": "flow",
+            "alt": "BEGIN -> UPDATE origen -> UPDATE destino -> COMMIT o ROLLBACK",
+            "caption": "Flujo atómico de una transferencia de inventario.",
+            "steps": [
+              {
+                "title": "1. BEGIN",
+                "detail": "Abre transacción"
+              },
+              {
+                "title": "2. Descontar",
+                "detail": "Bodega origen"
+              },
+              {
+                "title": "3. Sumar",
+                "detail": "Taller destino"
+              },
+              {
+                "title": "4. COMMIT",
+                "detail": "Confirma todo"
+              },
+              {
+                "title": "ó ROLLBACK",
+                "detail": "Revierte todo"
+              }
+            ]
+          },
+          "code": "BEGIN;\nUPDATE cuentas_stock SET stock = stock - 3 WHERE id = 1;\nUPDATE cuentas_stock SET stock = stock + 3 WHERE id = 2;\nCOMMIT;\nSELECT * FROM cuentas_stock ORDER BY id;",
+          "tryInLab": true,
+          "scenarioId": "transacciones-stock"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Dentro de BEGIN, el primer UPDATE suma +5 a Taller Norte y el segundo intenta restar -99 a Bodega Central (falla por CHECK stock >= 0). ¿Qué debes hacer para no dejar stock inventado?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ejecutar COMMIT para guardar solo el primer UPDATE que no presentó error.",
+              "feedback": "Dejaría +5 unidades creadas de la nada en Taller Norte."
+            },
+            {
+              "id": "b",
+              "text": "Ejecutar ROLLBACK para revertir también el primer UPDATE.",
+              "feedback": "ROLLBACK devuelve la base de datos exactamente al estado previo al BEGIN."
+            },
+            {
+              "id": "c",
+              "text": "Desactivar CHECK temporalmente y reintentar únicamente el segundo UPDATE.",
+              "feedback": "Permitiría stock negativo y corrompería las reglas de negocio."
+            }
+          ],
+          "answer": "b"
+        },
+        {
+          "prompt": "¿Cuál de las cuatro propiedades ACID garantiza que una operación compuesta ocurra por completo o no ocurra en absoluto?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Aislamiento (Isolation).",
+              "feedback": "Aislamiento regula cómo interactúan transacciones concurrentes."
+            },
+            {
+              "id": "b",
+              "text": "Durabilidad (Durability).",
+              "feedback": "Durabilidad asegura que una transacción ya confirmada sobreviva a un fallo."
+            },
+            {
+              "id": "c",
+              "text": "Atomicidad (Atomicity).",
+              "feedback": "Exacto: todo o nada."
+            }
+          ],
+          "answer": "c"
+        }
+      ]
+    },
+    {
+      "id": "db-m08-l2",
+      "code": "M08·C2",
+      "title": "Propiedades ACID y recuperación",
+      "duration": "20 min",
+      "objective": "Explicar Consistencia, Aislamiento y Durabilidad en términos concretos de SQLite.",
+      "sections": [
+        {
+          "heading": "Qué significa cada letra en la práctica",
+          "paragraphs": [
+            "Atomicidad: todo o nada (ROLLBACK). Consistencia: la transacción deja vigentes todas las restricciones (PK, UNIQUE, CHECK, FK). Aislamiento: otras conexiones no ven tus cambios sin confirmar. Durabilidad: tras COMMIT, el registro se sincroniza en disco (o diario WAL) para sobrevivir a un reinicio."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Una conexión ejecuta BEGIN y actualiza un precio, pero aún no ha hecho COMMIT. ¿Qué debe ver una segunda conexión independiente que consulta esa fila?",
+          "options": [
+            {
+              "id": "a",
+              "text": "El precio anterior confirmado hasta que ocurra COMMIT.",
+              "feedback": "El aislamiento oculta los cambios provisionales a otros lectores."
+            },
+            {
+              "id": "b",
+              "text": "El precio nuevo todavía sin confirmar dentro de la otra conexión.",
+              "feedback": "Eso sería una lectura sucia (dirty read) que viola el aislamiento básico."
+            },
+            {
+              "id": "c",
+              "text": "Un valor NULL temporal mientras la transacción completa su escritura.",
+              "feedback": "Nunca se devuelve NULL como marcador de bloqueo."
+            }
+          ],
+          "answer": "a"
+        },
+        {
+          "prompt": "¿Cuándo se garantiza durabilidad de una transferencia en SQLite?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Apenas se ejecuta la sentencia BEGIN de apertura.",
+              "feedback": "BEGIN no confirma ni persiste ningún cambio."
+            },
+            {
+              "id": "b",
+              "text": "Cuando COMMIT retorna sin error.",
+              "feedback": "Exacto: tras COMMIT el cambio queda asegurado frente a fallos del proceso."
+            },
+            {
+              "id": "c",
+              "text": "Cuando termina el primer UPDATE sin error de sintaxis.",
+              "feedback": "Aún puede revertirse con ROLLBACK o un corte antes de confirmar."
+            }
+          ],
+          "answer": "b"
+        }
+      ]
+    }
+  ]
+}

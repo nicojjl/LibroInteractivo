@@ -1,0 +1,191 @@
+{
+  "moduleId": "m01",
+  "lessons": [
+    {
+      "id": "db-m01-l1",
+      "code": "M01·C1",
+      "title": "Entidades, atributos y relaciones",
+      "duration": "20 min",
+      "objective": "Separar sustantivos que merecen tabla propia de simples atributos y elegir cardinalidad 1:N o N:M en Taller Nexo.",
+      "sections": [
+        {
+          "heading": "Situación del proyecto: Taller Nexo",
+          "paragraphs": [
+            "Taller Nexo nació usando una hoja de cálculo donde cada fila mezclaba sucursal, categoría, proveedor, producto y cantidad retirada. Cuando cambió el correo del proveedor ElectroRed, hubo que editar doce filas y quedaron tres correos distintos.",
+            "Modelar datos consiste en representar las cosas independientes del dominio como entidades (tablas), sus propiedades como atributos (columnas) y sus vínculos como relaciones con cardinalidad explícita."
+          ],
+          "diagram": {
+            "type": "er-taller",
+            "alt": "Diagrama entidad-relación del Taller Nexo: categorias 1:N productos, proveedores 1:N productos, productos 1:N movimientos y ordenes 1:N movimientos.",
+            "caption": "Entidades centrales de Taller Nexo y sus relaciones uno a muchos (1:N)."
+          }
+        },
+        {
+          "heading": "Cómo distinguir atributo de entidad",
+          "paragraphs": [
+            "Si un dato se repite en muchas filas y tiene sus propias propiedades (por ejemplo, un proveedor tiene nombre y correo), conviene extraerlo a su propia tabla. Si solo describe un valor único del objeto (como el precio o el SKU de un producto), queda como columna.",
+            "Para relaciones muchos a muchos (N:M), como una orden que retira varios productos y un producto que aparece en varias órdenes, se crea una tabla intermedia o de hechos (en Taller Nexo, movimientos)."
+          ],
+          "table": {
+            "headers": [
+              "Cardinalidad",
+              "Ejemplo en Taller Nexo",
+              "Dónde va la clave foránea"
+            ],
+            "rows": [
+              [
+                "1 : N",
+                "Una categoría agrupa muchos productos",
+                "En productos (categoria_id)"
+              ],
+              [
+                "1 : N",
+                "Un proveedor surte muchos productos",
+                "En productos (proveedor_id)"
+              ],
+              [
+                "N : M",
+                "Órdenes ↔ Productos con cantidad y fecha",
+                "Tabla intermedia movimientos (orden_id, producto_id)"
+              ]
+            ]
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "En Taller Nexo, varios técnicos pueden trabajar en la misma orden y un técnico atiende varias órdenes. ¿Qué diseño lo representa correctamente?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Crear la tabla intermedia asignaciones con orden_id y tecnico_id como claves foráneas.",
+              "feedback": "Una tabla puente modela la relación N:M sin duplicar órdenes ni imponer un límite fijo."
+            },
+            {
+              "id": "b",
+              "text": "Agregar tecnico_1 y tecnico_2 en ordenes para evitar tablas extra y consultas JOIN.",
+              "feedback": "Limita la orden a dos técnicos y complica búsquedas por técnico."
+            },
+            {
+              "id": "c",
+              "text": "Guardar los nombres separados por comas en una columna de texto dentro de ordenes.",
+              "feedback": "Rompe la atomicidad e impide aplicar integridad referencial o JOIN simples."
+            }
+          ],
+          "answer": "a"
+        },
+        {
+          "prompt": "¿Por qué conviene separar proveedores en una tabla propia en lugar de copiar correo y nombre en cada producto?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Porque SQLite impide guardar correos con arroba dentro de una tabla de productos y exige tablas aparte.",
+              "feedback": "SQLite almacena cualquier texto válido; el motivo es integridad y no redundancia."
+            },
+            {
+              "id": "b",
+              "text": "Porque evita repetir datos del proveedor y actualiza su correo en un solo sitio.",
+              "feedback": "Centralizar el dato elimina inconsistencias cuando cambia el correo o teléfono."
+            },
+            {
+              "id": "c",
+              "text": "Porque duplicar columnas de texto obliga a crear índices únicos y bloquea los filtros por proveedor.",
+              "feedback": "Las columnas de texto no obligan a crear índices únicos."
+            }
+          ],
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "db-m01-l2",
+      "code": "M01·C2",
+      "title": "De requisitos ambiguos a diagrama ER",
+      "duration": "20 min",
+      "objective": "Detectar preguntas abiertas en un encargo real antes de escribir CREATE TABLE.",
+      "sections": [
+        {
+          "heading": "Convertir frases ambiguas en reglas de datos",
+          "paragraphs": [
+            "Cuando un cliente pide «registrar entradas y salidas de herramientas», faltan reglas que cambian el esquema: ¿una entrada pertenece siempre a una orden de trabajo?, ¿un producto puede quedarse sin stock?, ¿un movimiento se borra o se revierte con un ajuste?",
+            "En Taller Nexo decidimos que orden_id en movimientos acepta NULL porque una reposición de bodega (ENTRADA) no pertenece a ninguna orden de reparación, mientras que una SALIDA sí suele asociarse a una orden."
+          ],
+          "table": {
+            "headers": [
+              "Pregunta de negocio",
+              "Impacto en el esquema"
+            ],
+            "rows": [
+              [
+                "¿Una entrada exige orden?",
+                "Si no, orden_id permite NULL"
+              ],
+              [
+                "¿Se puede repetir el SKU?",
+                "Si no, sku lleva restricción UNIQUE"
+              ],
+              [
+                "¿Se puede borrar una categoría con productos?",
+                "Define ON DELETE RESTRICT vs SET NULL"
+              ]
+            ]
+          },
+          "callout": "Una regla no preguntada termina convertida en un NULL inesperado o en una migración costosa semanas después."
+        },
+        {
+          "heading": "Explora el esquema real en el laboratorio",
+          "paragraphs": [
+            "Antes de pasar a restricciones, inspecciona el resultado real de las tablas de Taller Nexo uniendo productos con categorías."
+          ],
+          "code": "SELECT p.sku, p.nombre, c.nombre AS categoria, p.stock\nFROM productos p\nJOIN categorias c ON c.id = p.categoria_id\nORDER BY p.sku;",
+          "tryInLab": true,
+          "scenarioId": "taller-base"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Un requisito dice: «todo movimiento puede o no estar ligado a una orden de trabajo». ¿Qué definición refleja exactamente esa regla?",
+          "options": [
+            {
+              "id": "a",
+              "text": "orden_id TEXT NOT NULL, guardando la palabra 'ninguna' cuando falte la orden.",
+              "feedback": "Mezcla tipos y rompe la integridad referencial hacia ordenes(id)."
+            },
+            {
+              "id": "b",
+              "text": "orden_id INTEGER NOT NULL DEFAULT 0, usando cero para indicar sin orden.",
+              "feedback": "Choca con la clave foránea si no existe una orden ficticia con id 0."
+            },
+            {
+              "id": "c",
+              "text": "orden_id INTEGER NULL REFERENCES ordenes(id), permitiendo ausencias válidas.",
+              "feedback": "NULL modela correctamente que una entrada de bodega no tenga orden asociada."
+            }
+          ],
+          "answer": "c"
+        },
+        {
+          "prompt": "¿Cuál de las siguientes frases del cliente todavía es ambigua y requiere aclaración antes de definir el esquema?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Queremos guardar el historial reciente de precios de los productos.",
+              "feedback": "No precisa si se guarda solo el último precio, una tabla de vigencias ni cuánto tiempo."
+            },
+            {
+              "id": "b",
+              "text": "Cada categoría tiene un nombre obligatorio y distinto de las demás.",
+              "feedback": "Es clara: exige NOT NULL y UNIQUE."
+            },
+            {
+              "id": "c",
+              "text": "El SKU es único por producto y nunca cambia tras registrarse.",
+              "feedback": "Esta regla es precisa: define UNIQUE e inmutabilidad."
+            }
+          ],
+          "answer": "a"
+        }
+      ]
+    }
+  ]
+}

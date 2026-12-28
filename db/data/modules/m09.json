@@ -1,0 +1,129 @@
+{
+  "moduleId": "m09",
+  "lessons": [
+    {
+      "id": "db-m09-l1",
+      "code": "M09·C1",
+      "title": "Concurrencia, bloqueos y modo WAL",
+      "duration": "20 min",
+      "objective": "Entender por qué SQLite permite un solo escritor a la vez y cómo mejora el modo WAL.",
+      "sections": [
+        {
+          "heading": "Lectores y escritores en SQLite",
+          "paragraphs": [
+            "En modo journal tradicional (DELETE), un escritor bloquea a los lectores. Al activar PRAGMA journal_mode = WAL; (Write-Ahead Logging), múltiples lectores leen una foto consistente al mismo tiempo que un escritor añade cambios al archivo -wal.",
+            "Además, configurar PRAGMA busy_timeout = 5000; evita errores SQLITE_BUSY inmediatos cuando dos procesos intentan escribir casi simultáneamente."
+          ],
+          "callout": "Si tu app web tiene muchos escritores concurrentes distribuidos en varios servidores, evalúa un motor cliente-servidor (PostgreSQL). Para aplicaciones locales o carga moderada de escritura, SQLite en modo WAL es extraordinariamente sólido."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "¿Qué beneficio principal aporta activar PRAGMA journal_mode = WAL en SQLite?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Convierte SQLite en un motor distribuido entre varios servidores.",
+              "feedback": "SQLite sigue siendo una base de datos embebida en archivo local."
+            },
+            {
+              "id": "b",
+              "text": "Elimina la necesidad de usar transacciones BEGIN/COMMIT.",
+              "feedback": "Las transacciones siguen siendo esenciales para atomicidad."
+            },
+            {
+              "id": "c",
+              "text": "Permite lectores concurrentes sin bloquearse con un escritor activo.",
+              "feedback": "WAL separa lecturas y escrituras manteniendo consistencia de instantánea."
+            }
+          ],
+          "answer": "c"
+        },
+        {
+          "prompt": "¿Qué ocurre si dos escritores en Python chocan durante 50 ms con busy_timeout = 5000?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Espera hasta 5 segundos a que se libere el bloqueo antes de fallar.",
+              "feedback": "busy_timeout reintenta durante la ventana configurada."
+            },
+            {
+              "id": "b",
+              "text": "SQLite descarta silenciosamente la segunda escritura para evitar bloqueos largos.",
+              "feedback": "SQLite nunca descarta silenciosamente una transacción."
+            },
+            {
+              "id": "c",
+              "text": "Mezcla las dos escrituras fila por fila aunque estén dentro de una transacción.",
+              "feedback": "Las transacciones se serializan para preservar atomicidad."
+            }
+          ],
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "db-m09-l2",
+      "code": "M09·C2",
+      "title": "Índices B-tree y EXPLAIN QUERY PLAN",
+      "duration": "20 min",
+      "objective": "Diagnosticar un SCAN completo y comprobar con EXPLAIN QUERY PLAN el efecto de un índice.",
+      "sections": [
+        {
+          "heading": "Medir antes de adivinar",
+          "paragraphs": [
+            "Un índice B-tree permite ir directo a las filas buscadas en lugar de recorrer toda la tabla (SCAN TABLE). El orden de columnas en un índice compuesto importa: un índice en (cliente, estado) sirve para filtrar por cliente solo o por (cliente, estado), pero NO aprovecha el árbol completo si solo filtras por estado.",
+            "En el escenario indices-rendimiento puedes ejecutar EXPLAIN QUERY PLAN antes y después de crear el índice para ver el cambio real de SCAN a SEARCH."
+          ],
+          "code": "CREATE INDEX idx_ev_cliente_estado ON eventos_venta (cliente, estado);\nEXPLAIN QUERY PLAN\nSELECT id, cliente, total\nFROM eventos_venta\nWHERE cliente = 'cliente-042' AND estado = 'PAGADA';",
+          "tryInLab": true,
+          "scenarioId": "indices-rendimiento"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Existe el índice compuesto (cliente, estado). ¿Cuál de estas consultas aprovecha mejor ese índice según el prefijo izquierdo del B-tree?",
+          "options": [
+            {
+              "id": "a",
+              "text": "WHERE estado = 'PAGADA' (sin filtrar por cliente).",
+              "feedback": "Sin la columna líder (cliente), el índice no puede acotar directamente el rango."
+            },
+            {
+              "id": "b",
+              "text": "WHERE cliente = 'cliente-042' AND estado = 'PAGADA'.",
+              "feedback": "Exacto: usa ambas columnas en el orden exacto del índice."
+            },
+            {
+              "id": "c",
+              "text": "WHERE total > 5000 (no incluida en el índice).",
+              "feedback": "total no está en el índice; provoca un SCAN completo."
+            }
+          ],
+          "answer": "b"
+        },
+        {
+          "prompt": "¿Cuál es la desventaja de crear índices en absolutamente todas las columnas de una tabla?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Impide ejecutar consultas SELECT con múltiples JOIN y GROUP BY.",
+              "feedback": "Los índices no impiden JOIN."
+            },
+            {
+              "id": "b",
+              "text": "Provoca filas duplicadas cuando dos índices cubren las mismas columnas.",
+              "feedback": "Un índice jamás duplica filas del resultado."
+            },
+            {
+              "id": "c",
+              "text": "Aumenta espacio y ralentiza INSERT, UPDATE y DELETE.",
+              "feedback": "Cada escritura debe actualizar todos los índices afectados."
+            }
+          ],
+          "answer": "c"
+        }
+      ]
+    }
+  ]
+}
