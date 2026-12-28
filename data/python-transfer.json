@@ -1,0 +1,226 @@
+{
+  "version": 1,
+  "description": "Problemas de transferencia de Python (M1–M18). Combinan dos temas ya vistos sin nombrar en el enunciado qué herramienta usar. Cada módulo incluye una traza manual, una depuración y un problema de implementación con pistas graduadas (estrategia → paso) y casos borde verificables.",
+  "modes": {
+    "estudio": "Permite abrir la pista de estrategia, luego la pista de paso y finalmente la solución razonada.",
+    "sin_ayudas": "Oculta pistas y soluciones hasta registrar la respuesta o el código del intento."
+  },
+  "modules": [
+    {
+      "moduleId": "m1",
+      "topics": ["variables/strings", "aritmética"],
+      "trace": { "prompt": "c = '  hola  '; n = len(c.strip()) * 2 - 1. ¿Qué vale n?", "answer": "7", "why": "strip() deja 'hola' (4), por 2 es 8, menos 1 es 7." },
+      "debug": { "buggy": "precio = '120'\ntotal = precio + 30", "error": "TypeError al sumar texto con entero; convertir entrada con int(precio) antes de operar." },
+      "implement": {
+        "prompt": "Recibe dos líneas (nombre con espacios extra y cantidad). Imprime '<Nombre>: <total>' cobrando 500 por unidad y 0 si cantidad es '0'. No nombres qué método usar.",
+        "hints": ["Limpia los extremos y normaliza mayúsculas antes de armar la salida.", "Usa strip().title() y convierte la segunda línea a int."],
+        "reference": "def resolver(nombre, cant):\n    return f'{nombre.strip().title()}: {int(cant.strip()) * 500}'",
+        "tests": [["  ana  ", "3", "Ana: 1500"], ["LUIS", "0", "Luis: 0"]]
+      }
+    },
+    {
+      "moduleId": "m2",
+      "topics": ["listas", "strings"],
+      "trace": { "prompt": "xs = ['a', 'b', 'c']; ys = xs[:2]; ys.append('z'); print(len(xs), len(ys))", "answer": "3 3", "why": "El corte crea una lista nueva; mutar ys no modifica xs." },
+      "debug": { "buggy": "xs = [3, 1, 2]\nys = xs.sort()\nprint(ys[0])", "error": "sort() muta in-place y devuelve None; usa sorted(xs) para conservar xs y obtener la nueva lista." },
+      "implement": {
+        "prompt": "Dada una lista de etiquetas (pueden repetirse o venir vacías), devuelve las únicas no vacías en minúsculas conservando su primera aparición.",
+        "hints": ["Separa la limpieza de texto de la decisión de si ya apareció.", "Lleva un registro de vistas y añade solo elementos limpios no vacíos."],
+        "reference": "def resolver(tags):\n    out, seen = [], set()\n    for t in tags:\n        k = t.strip().lower()\n        if k and k not in seen:\n            seen.add(k); out.append(k)\n    return out",
+        "tests": [[["UX", " ", "ux", "Api"], ["ux", "api"]], [[], []]]
+      }
+    },
+    {
+      "moduleId": "m3",
+      "topics": ["bucles", "tuplas"],
+      "trace": { "prompt": "acc = 0\nfor a, b in [(1, 4), (4, 6)]:\n    acc += b - a\n# acc = ?", "answer": "5", "why": "Suma las longitudes (3 + 2) sin doble conteo del límite 4." },
+      "debug": { "buggy": "for i in range(len(xs) - 1):\n    total += xs[i]", "error": "range excluye el límite superior; omite el último elemento. Usar range(len(xs)) o iterar xs directamente." },
+      "implement": {
+        "prompt": "Recibe una lista de tramos (inicio, fin). Devuelve la suma de duraciones válidas ignorando tramos invertidos o vacíos (fin <= inicio).",
+        "hints": ["Filtra cada par comparando sus extremos antes de acumular.", "Si fin > inicio, suma fin - inicio."],
+        "reference": "def resolver(tramos):\n    return sum(b - a for a, b in tramos if b > a)",
+        "tests": [[[[2, 5], [5, 5], [9, 3], [1, 3]], 5], [[], 0]]
+      }
+    },
+    {
+      "moduleId": "m4",
+      "topics": ["condicionales", "listas"],
+      "trace": { "prompt": "pts = 75 -> si >=90 'A', elif >=70 'B', elif >=50 'C', else 'D'. Resultado:", "answer": "'B'", "why": "Las ramas elif son excluyentes y se evalúan de mayor a menor." },
+      "debug": { "buggy": "if x >= 50: g = 'C'\nelif x >= 90: g = 'A'", "error": "Orden invertido: 95 entra en >=50 y deja inalcanzable la rama >=90." },
+      "implement": {
+        "prompt": "Clasifica una lista de temperaturas en conteo (baja <0, normal 0..30, alta >30). Lista vacía devuelve (0, 0, 0).",
+        "hints": ["Recorre una vez clasificando cada lectura en exactamente un tramo.", "Usa tres contadores y una cadena if/elif/else ordenada."],
+        "reference": "def resolver(temps):\n    b = n = a = 0\n    for t in temps:\n        if t < 0: b += 1\n        elif t <= 30: n += 1\n        else: a += 1\n    return (b, n, a)",
+        "tests": [[[-2, 0, 30, 31], [1, 2, 1]], [[], [0, 0, 0]]]
+      }
+    },
+    {
+      "moduleId": "m5",
+      "topics": ["diccionarios", "bucles"],
+      "trace": { "prompt": "d = {'a': 1}; d['b'] = d.get('b', 0) + 2; d.get('c', 9). ¿Claves en d?", "answer": "['a', 'b']", "why": "get('c', 9) no inserta la clave 'c' en el diccionario." },
+      "debug": { "buggy": "for k in a:\n    diff[k] = a[k] - b[k]", "error": "Falla con KeyError si falta en b y omite claves exclusivas de b; usar unión de claves y .get(k, 0)." },
+      "implement": {
+        "prompt": "Dados dos inventarios (producto -> cantidad), devuelve solo los productos cuya diferencia entre el primero y el segundo no sea cero.",
+        "hints": ["Necesitas revisar todas las claves presentes en cualquiera de los dos registros.", "Itera sobre la unión de claves y omite diferencias iguales a 0."],
+        "reference": "def resolver(a, b):\n    out = {}\n    for k in set(a) | set(b):\n        delta = a.get(k, 0) - b.get(k, 0)\n        if delta != 0: out[k] = delta\n    return out",
+        "tests": [[{"x": 5, "y": 2}, {"y": 2, "z": 3}, {"x": 5, "z": -3}], [{}, {}, {}]]
+      }
+    },
+    {
+      "moduleId": "m6",
+      "topics": ["while/centinela", "validación"],
+      "trace": { "prompt": "seq = ['4', 'x', '6', 'FIN', '9']; suma enteros hasta 'FIN' ignorando no numéricos.", "answer": "10", "why": "Ignora 'x', suma 4+6 y se detiene al encontrar 'FIN' sin leer '9'." },
+      "debug": { "buggy": "x = ''\nwhile x != 'FIN':\n    x = next(it)\n    total += int(x)", "error": "Intenta convertir el centinela 'FIN' con int() antes de evaluar la condición del while." },
+      "implement": {
+        "prompt": "Procesa una secuencia de entradas hasta 'FIN' (sin asumir que siempre llega). Suma solo enteros positivos; ignora ceros, negativos y texto inválido.",
+        "hints": ["Detente en el centinela antes de intentar convertir el valor.", "Comprueba primero si el token es 'FIN' y usa try/except ValueError al convertir."],
+        "reference": "def resolver(tokens):\n    total = 0\n    for raw in tokens:\n        s = str(raw).strip()\n        if s == 'FIN': break\n        try: v = int(s)\n        except ValueError: continue\n        if v > 0: total += v\n    return total",
+        "tests": [[["3", "-2", "0", "err", "5", "FIN", "100"], 8], [["FIN"], 0]]
+      }
+    },
+    {
+      "moduleId": "m7",
+      "topics": ["funciones", "tuplas/intervalos"],
+      "trace": { "prompt": "solapa((1, 5), (5, 8)) con extremos semiabiertos [a, b).", "answer": "False", "why": "max(1,5) < min(5,8) es 5 < 5 -> False." },
+      "debug": { "buggy": "def total(xs=[]):\n    xs.append(1)\n    return len(xs)", "error": "Argumento por defecto mutable comparte la misma lista entre llamadas; usar None y crear lista nueva dentro." },
+      "implement": {
+        "prompt": "Dada una lista de reservas (inicio, fin), indica si existe algún par que se solape considerando [inicio, fin).",
+        "hints": ["Ordena los intervalos antes de compararlos consecutivamente.", "Dos intervalos consecutivos se solapan si inicio_actual < fin_anterior."],
+        "reference": "def resolver(reservas):\n    ord_r = sorted(reservas)\n    for i in range(1, len(ord_r)):\n        if ord_r[i][0] < ord_r[i-1][1]: return True\n    return False",
+        "tests": [[[[1, 3], [3, 5]], false], [[[1, 4], [2, 3]], true], [[], false]]
+      }
+    },
+    {
+      "moduleId": "m8",
+      "topics": ["clases", "diccionarios"],
+      "trace": { "prompt": "Batería inicia en 100; consumir(40), consumir(70) rechazado si no alcanza. Nivel final:", "answer": "60", "why": "40 deja 60; 70 > 60 así que mantiene 60 intacto." },
+      "debug": { "buggy": "class Sala:\n    items = []", "error": "Atributo mutable a nivel de clase compartido por todas las instancias; inicializar en __init__ con self.items = []." },
+      "implement": {
+        "prompt": "Simula operaciones ('+', id, n) y ('-', id, n) sobre contadores por id. Rechaza restas que dejen el valor negativo y devuelve el estado final.",
+        "hints": ["Protege el invariante >= 0 antes de actualizar el estado.", "Solo resta si actual >= n; en caso contrario deja el valor previo."],
+        "reference": "def resolver(ops):\n    st = {}\n    for op, k, n in ops:\n        cur = st.get(k, 0)\n        if op == '+' and n >= 0: st[k] = cur + n\n        elif op == '-' and 0 <= n <= cur: st[k] = cur - n\n    return st",
+        "tests": [[[["+", "a", 5], ["-", "a", 8], ["-", "a", 2]], {"a": 3}], [[], {}]]
+      }
+    },
+    {
+      "moduleId": "m9",
+      "topics": ["excepciones", "parsing"],
+      "trace": { "prompt": "Convierte ['10', 'mal', '5'] ignorando solo ValueError.", "answer": "[10, 5]", "why": "Solo se descartan los elementos no convertibles sin ocultar otros errores." },
+      "debug": { "buggy": "try:\n    data = json.load(f)\nexcept Exception:\n    data = {}", "error": "Captura demasiado amplia: oculta PermissionError o JSON corrupto como si fuera vacío." },
+      "implement": {
+        "prompt": "Parsea pares 'clave=valor' enteros. Devuelve (dict_valido, cantidad_invalidos) ignorando líneas sin '=' o con valor no entero.",
+        "hints": ["Valida primero el separador y luego la conversión numérica de forma específica.", "Usa split('=', 1) y captura únicamente ValueError."],
+        "reference": "def resolver(lineas):\n    ok, bad = {}, 0\n    for ln in lineas:\n        if '=' not in ln: bad += 1; continue\n        k, v = ln.split('=', 1)\n        k = k.strip()\n        try:\n            if not k: raise ValueError\n            ok[k] = int(v.strip())\n        except ValueError: bad += 1\n    return (ok, bad)",
+        "tests": [[["a=1", "sin_igual", "b=x", "=2", "c=3"], [{"a": 1, "c": 3}, 3]]]
+      }
+    },
+    {
+      "moduleId": "m10",
+      "topics": ["pruebas", "bordes"],
+      "trace": { "prompt": "Multa si dias > 7. Probar dias=7 distingue `>` de `>=`.", "answer": "0 vs multa", "why": "El borde exacto es donde las dos implementaciones divergen." },
+      "debug": { "buggy": "assert calcular(5) == 0  # unico test", "error": "Un caso interior lejos del límite nunca detecta errores de off-by-one en dias=7." },
+      "implement": {
+        "prompt": "Devuelve una función de cálculo de multa (0 si dias <= 7, 100 por cada día extra) y verifica los bordes 0, 7 y 8.",
+        "hints": ["Asegura que los valores negativos o menores al umbral nunca resten dinero.", "Usa max(0, dias - 7) * 100."],
+        "reference": "def resolver(dias):\n    return max(0, dias - 7) * 100",
+        "tests": [[0, 0], [7, 0], [8, 100], [-3, 0]]
+      }
+    },
+    {
+      "moduleId": "m11",
+      "topics": ["comprensiones", "diccionarios"],
+      "trace": { "prompt": "list(zip([1,2], ['a','b','c']))", "answer": "[(1, 'a'), (2, 'b')]", "why": "zip trunca a la secuencia más corta sin advertencia." },
+      "debug": { "buggy": "dict(zip(ids, nombres))  # len distinta", "error": "Pierde silenciosamente elementos sobrantes; comprobar longitudes o emparejar por identificador." },
+      "implement": {
+        "prompt": "Cruza una lista de órdenes (id, monto) con pagos (id, pagado) y devuelve los ids con saldo pendiente > 0 ordenados.",
+        "hints": ["Construye un índice rápido por id antes de comparar.", "Agrupa los montos pagados con dict.get(id, 0) y filtra saldo > 0."],
+        "reference": "def resolver(ordenes, pagos):\n    pag = {}\n    for oid, m in pagos: pag[oid] = pag.get(oid, 0) + m\n    return sorted(oid for oid, m in ordenes if m > pag.get(oid, 0))",
+        "tests": [[[[1, 100], [2, 50], [3, 80]], [[1, 100], [3, 20]], [2, 3]]]
+      }
+    },
+    {
+      "moduleId": "m12",
+      "topics": ["generadores", "clausuras"],
+      "trace": { "prompt": "g = (x*x for x in [1,2]); print(list(g), list(g))", "answer": "[1, 4] []", "why": "Un generador agotado no reinicia su iteración." },
+      "debug": { "buggy": "def stats(seq):\n    return sum(seq) / len(list(seq))", "error": "sum(seq) agota el generador antes de len(list(seq)), provocando ZeroDivisionError." },
+      "implement": {
+        "prompt": "Calcula (total, conteo) de un iterable consumiéndolo en una sola pasada; si está vacío devuelve (0, 0).",
+        "hints": ["Evita convertir todo a lista si no es necesario y recorre una sola vez.", "Acumula suma y contador dentro del mismo ciclo."],
+        "reference": "def resolver(it):\n    s = c = 0\n    for x in it: s += x; c += 1\n    return (s, c)",
+        "tests": [[[1, 2, 3], [6, 3]], [[], [0, 0]]]
+      }
+    },
+    {
+      "moduleId": "m13",
+      "topics": ["POO avanzada", "pila/historial"],
+      "trace": { "prompt": "Dos @dataclass Punto(1,2): `p1 == p2` e `p1 is p2`", "answer": "True y False", "why": "Igualdad por valor vs identidad de objeto." },
+      "debug": { "buggy": "def deshacer(self): return self.hist.pop()", "error": "Lanza IndexError si el historial está vacío; comprobar si hay estado previo." },
+      "implement": {
+        "prompt": "Aplica una lista de comandos ('set', v) y ('undo', None) iniciando en 0. Si 'undo' ocurre sin historial previo, conserva el valor actual.",
+        "hints": ["Guarda el estado anterior antes de aplicar cada cambio.", "Protege pop() comprobando que la pila no esté vacía."],
+        "reference": "def resolver(cmds):\n    cur, hist = 0, []\n    for op, v in cmds:\n        if op == 'set': hist.append(cur); cur = v\n        elif op == 'undo' and hist: cur = hist.pop()\n    return cur",
+        "tests": [[[["undo", null], ["set", 5], ["set", 9], ["undo", null]], 5]]
+      }
+    },
+    {
+      "moduleId": "m14",
+      "topics": ["CSV/JSON", "fechas"],
+      "trace": { "prompt": "date(2024, 2, 28) + timedelta(days=1) en año bisiesto", "answer": "2024-02-29", "why": "timedelta respeta automáticamente años bisiestos y cambios de mes." },
+      "debug": { "buggy": "campos = linea.split(',')", "error": "Rompe campos entre comillas que contienen comas internas; usar el módulo csv." },
+      "implement": {
+        "prompt": "Suma los valores enteros válidos de la columna 1 de filas CSV en texto respetando comillas. Ignora filas vacías o mal formadas.",
+        "hints": ["Separa correctamente comillas con el lector estándar antes de convertir.", "Usa csv.reader(lineas) y omite filas con <2 columnas o ValueError."],
+        "reference": "import csv\ndef resolver(lineas):\n    tot = 0\n    for row in csv.reader(lineas):\n        if len(row) < 2: continue\n        try: tot += int(row[1].strip())\n        except ValueError: pass\n    return tot",
+        "tests": [[["\"A, Norte\",10", "", "\"B\",mal", "C,5"], 15]]
+      }
+    },
+    {
+      "moduleId": "m15",
+      "topics": ["rutas/CLI", "configuración"],
+      "trace": { "prompt": "Path('a/b/c.tar.gz').suffix vs .name", "answer": "'.gz' y 'c.tar.gz'", "why": "suffix devuelve únicamente la última extensión." },
+      "debug": { "buggy": "ruta = carpeta + '/' + nombre", "error": "Concatenar separadores a mano es frágil entre SO; preferir pathlib." },
+      "implement": {
+        "prompt": "Dada una lista de nombres de archivo y extensiones permitidas (sin distinguir mayúsculas), devuelve los nombres aceptados en orden.",
+        "hints": ["Normaliza la extensión antes de comparar contra el conjunto permitido.", "Usa suffix.lower() con Path."],
+        "reference": "from pathlib import PurePosixPath\ndef resolver(files, exts):\n    ok = {e.lower() for e in exts}\n    return [f for f in files if PurePosixPath(f).suffix.lower() in ok]",
+        "tests": [[["a.MD", "b.tmp", "c.json"], [".md", ".json"], ["a.MD", "c.json"]]]
+      }
+    },
+    {
+      "moduleId": "m16",
+      "topics": ["BFS/deque", "conjuntos"],
+      "trace": { "prompt": "deque([10, 20]); popleft() y append(30)", "answer": "retira 10, queda [20, 30]", "why": "FIFO en O(1) en ambos extremos." },
+      "debug": { "buggy": "bisect_left(datos_desordenados, x)", "error": "La búsqueda binaria requiere datos ordenados previamente." },
+      "implement": {
+        "prompt": "Dado un grafo no dirigido pequeño (adyacencia dict) y nodos origen/destino, devuelve la distancia mínima en aristas o -1 si no hay camino.",
+        "hints": ["Explora por niveles marcando visitados al encolar, no al desencolar.", "Usa una cola FIFO con (nodo, dist) y un set de visitados."],
+        "reference": "from collections import deque\ndef resolver(g, s, t):\n    if s == t: return 0\n    q, seen = deque([(s, 0)]), {s}\n    while q:\n        u, d = q.popleft()\n        for v in g.get(u, []):\n            if v == t: return d + 1\n            if v not in seen: seen.add(v); q.append((v, d + 1))\n    return -1",
+        "tests": [[{"a": ["b"], "b": ["c"], "c": []}, "a", "c", 2], [{"a": []}, "a", "z", -1]]
+      }
+    },
+    {
+      "moduleId": "m17",
+      "topics": ["regex", "validación"],
+      "trace": { "prompt": "re.fullmatch(r'v\\d+\\.\\d+', 'v1.2x')", "answer": "None", "why": "fullmatch exige coincidir con toda la cadena, no solo un prefijo." },
+      "debug": { "buggy": "re.match(r'[0-9]+', '12abc')  # usado como validación total", "error": "match acepta sufijos inválidos; usar fullmatch para validación completa." },
+      "implement": {
+        "prompt": "Extrae códigos únicos en formato 'ERR-' seguido de exactamente 3 dígitos ASCII, devolviéndolos en orden de aparición.",
+        "hints": ["Cuida los límites de palabra para no aceptar ERR-1234.", "Usa \\bERR-[0-9]{3}\\b y conserva únicos en orden."],
+        "reference": "import re\ndef resolver(texto):\n    out, seen = [], set()\n    for m in re.findall(r'\\bERR-[0-9]{3}\\b', texto):\n        if m not in seen: seen.add(m); out.append(m)\n    return out",
+        "tests": [["Fallo ERR-042 y ERR-1234 luego ERR-042 y ERR-908.", ["ERR-042", "ERR-908"]]]
+      }
+    },
+    {
+      "moduleId": "m18",
+      "topics": ["ordenamiento/rendimiento", "caché"],
+      "trace": { "prompt": "gather(lenta, rapida) retorna ['A', 'B'] aunque rapida termine primero.", "answer": "['A', 'B']", "why": "gather conserva el orden de las tareas recibidas." },
+      "debug": { "buggy": "cache[clave] = val  # sin límite ni invalidación", "error": "Crece sin cota en memoria y sirve datos obsoletos tras una actualización." },
+      "implement": {
+        "prompt": "Simula una caché con invalidación por clave: lista de ('get', k) / ('put', k, v) / ('del', k). Devuelve (hits, misses) sobre los 'get'.",
+        "hints": ["Separa la existencia de la clave del valor almacenado (un valor puede ser None o 0).", "Usa `k in cache` para contar hits sin confundir valores falsy."],
+        "reference": "def resolver(ops):\n    c, h, m = {}, 0, 0\n    for op in ops:\n        if op[0] == 'put': c[op[1]] = op[2]\n        elif op[0] == 'del': c.pop(op[1], None)\n        elif op[0] == 'get':\n            if op[1] in c: h += 1\n            else: m += 1\n    return (h, m)",
+        "tests": [[[["put", "a", 0], ["get", "a"], ["del", "a"], ["get", "a"]], [1, 1]]]
+      }
+    }
+  ]
+}
