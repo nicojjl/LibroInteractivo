@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "title": "Entregas pequeñas verificables · Aplicación web (M01–M14)",
+  "apiContractPilot": {
+    "moduleId": "m05",
+    "endpoint": "POST /api/notas",
+    "description": "Completa la validación del contrato de entrada antes de guardar. Explica el código HTTP devuelto para un caso válido y uno inválido.",
+    "validatorJs": "function validarNota(body) { if (!body || typeof body !== 'object') return { status: 400, error: 'Cuerpo JSON requerido' }; const titulo = typeof body.titulo === 'string' ? body.titulo.trim() : ''; if (titulo.length < 3 || titulo.length > 80) return { status: 400, error: 'titulo debe tener 3..80 caracteres' }; if (!Array.isArray(body.tags) || body.tags.some(t => typeof t !== 'string')) return { status: 400, error: 'tags debe ser arreglo de strings' }; return { status: 201, data: { titulo, tags: [...new Set(body.tags.map(t => t.trim().toLowerCase()).filter(Boolean))] } }; }",
+    "cases": [
+      { "label": "Válido", "input": { "titulo": "  Resumen API  ", "tags": ["REST", "rest", ""] }, "expectedStatus": 201, "explanation": "201 Created: entrada válida, normaliza espacios y deduplica etiquetas." },
+      { "label": "Título corto", "input": { "titulo": "ok", "tags": [] }, "expectedStatus": 400, "explanation": "400 Bad Request: incumple longitud mínima (3) antes de tocar la base de datos." },
+      { "label": "Tags inválidos", "input": { "titulo": "Nota válida", "tags": "rest" }, "expectedStatus": 400, "explanation": "400 Bad Request: tags no es un arreglo de cadenas." }
+    ]
+  },
+  "modules": [
+    { "moduleId": "m01", "kind": "decision", "deliverable": "Definir 3 criterios de aceptación medibles para el MVP y descartar 1 función fuera de alcance con justificación." },
+    { "moduleId": "m02", "kind": "trace", "deliverable": "Trazar URL → DNS → TLS → HTTP GET → respuesta 200/304 explicando qué cabecera controla caché." },
+    { "moduleId": "m03", "kind": "audit", "deliverable": "Auditar un formulario HTML verificando <label for>, orden de Tab, foco visible y contraste >= 4.5:1." },
+    { "moduleId": "m04", "kind": "code", "deliverable": "Implementar filtro de lista + estado vacío y error de fetch sin mutar el arreglo original." },
+    { "moduleId": "m05", "kind": "api", "deliverable": "Completar validarNota() para POST /api/notas y explicar respuestas 201 vs 400 con casos válido e inválido." },
+    { "moduleId": "m06", "kind": "data", "deliverable": "Justificar SQL vs documentos para pedidos con ítems y proponer índice para la consulta principal." },
+    { "moduleId": "m07", "kind": "design", "deliverable": "Decidir PWA vs Android nativo usando 3 restricciones reales (offline, permisos, distribución)." },
+    { "moduleId": "m08", "kind": "resilience", "deliverable": "Especificar estados carga/vacío/error y clave de idempotencia ante reintento duplicado." },
+    { "moduleId": "m09", "kind": "process", "deliverable": "Partir un requisito en 2 commits independientes y redactar revisión de diff con criterio verificable." },
+    { "moduleId": "m10", "kind": "qa", "deliverable": "Escribir caso unitario + caso de contrato + caso de navegador con evidencia reproducible." },
+    { "moduleId": "m11", "kind": "security", "deliverable": "Completar tabla de permisos por rol y prueba negativa de acceso a recurso ajeno (403)." },
+    { "moduleId": "m12", "kind": "ops", "deliverable": "Definir presupuesto de carga, alerta de latencia p95 y procedimiento de rollback comprobable." },
+    { "moduleId": "m13", "kind": "business", "deliverable": "Calcular margen unitario con soporte (precio - costo directo - soporte) y justificar hipótesis a validar en entrevista." },
+    { "moduleId": "m14", "kind": "defense", "deliverable": "Defender arquitectura y alcance en 1 página respondiendo 2 objeciones técnicas/comerciales con evidencia." }
+  ]
+}
