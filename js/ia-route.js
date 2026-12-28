@@ -27,12 +27,30 @@
         rubric: raw.rubric && typeof raw.rubric === "object" ? raw.rubric : {},
         notes: raw.notes && typeof raw.notes === "object" ? raw.notes : {},
         exams: raw.exams && typeof raw.exams === "object" ? raw.exams : {},
+        quizSeeds: raw.quizSeeds && typeof raw.quizSeeds === "object" ? raw.quizSeeds : {},
+        quizAnswers: raw.quizAnswers && typeof raw.quizAnswers === "object" ? raw.quizAnswers : {},
+        lab: raw.lab && typeof raw.lab === "object" ? raw.lab : {},
       };
     }
-    return { rubric: {}, notes: {}, exams: {} };
+    return { rubric: {}, notes: {}, exams: {}, quizSeeds: {}, quizAnswers: {}, lab: {} };
   }
   function saveState(st) {
     PyBook.storage?.set(STATE_KEY, st);
+  }
+  function getOrCreateSeed(st, seedKey) {
+    if (typeof st.quizSeeds[seedKey] === "number") return st.quizSeeds[seedKey];
+    const seed = PyBook.hashSeed ? PyBook.hashSeed(`${seedKey}:${Date.now()}:${Math.random()}`) : 1;
+    st.quizSeeds[seedKey] = seed;
+    saveState(st);
+    return seed;
+  }
+  function orderedOptions(options, seed) {
+    return PyBook.shuffleOptionsSeeded ? PyBook.shuffleOptionsSeeded(options, seed) : (options || []).slice();
+  }
+  function gradeOption(question, selectedId) {
+    if (PyBook.gradeByStableId) return PyBook.gradeByStableId(question, selectedId);
+    const opt = (question.options || []).find((o) => String(o.id) === String(selectedId)) || null;
+    return { ok: Boolean(opt) && String(opt.id) === String(question.answer), option: opt, feedback: opt?.feedback || "" };
   }
 
   function loadCss(rel) {
@@ -340,28 +358,49 @@
   }
 
   function renderQuizList(questions, prefix) {
+    const st = getState();
     const wrap = el("section", { class: "ia-section" }, [el("h2", { text: "Comprobación rápida" })]);
     for (const [qi, q] of questions.entries()) {
-      const card = el("div", { class: "ia-quiz-card", "data-ia-quiz": `${prefix}-${qi}` });
+      const qKey = `${prefix}:${q.id || qi}`;
+      const seed = getOrCreateSeed(st, `q:${qKey}`);
+      const shownOpts = orderedOptions(q.options, seed);
+      const savedId = st.quizAnswers[qKey];
+      const card = el("div", { class: "ia-quiz-card", "data-ia-quiz": `${prefix}-${qi}`, "data-ia-seed": String(seed) });
       card.appendChild(el("p", { style: "margin:0;font-weight:600;", text: `${qi + 1}. ${q.prompt}` }));
       const opts = el("div", { class: "ia-quiz-options" });
-      const fb = el("div", { class: "ia-feedback", hidden: true });
-      for (const opt of q.options) {
+      const fb = el("div", { class: "ia-feedback", hidden: true, role: "status", "aria-live": "polite" });
+
+      function applyChoice(optId, persist) {
+        const res = gradeOption(q, optId);
+        opts.querySelectorAll(".ia-quiz-opt").forEach((b) => {
+          const isThis = b.dataset.optId === String(optId);
+          b.classList.remove("is-correct", "is-wrong");
+          b.setAttribute("aria-pressed", isThis ? "true" : "false");
+          if (isThis) b.classList.add(res.ok ? "is-correct" : "is-wrong");
+        });
+        fb.hidden = false;
+        fb.textContent = `${res.ok ? "✓ Correcto. " : "✗ Revisa esto. "}${res.feedback}`;
+        if (persist) {
+          const curSt = getState();
+          curSt.quizAnswers[qKey] = String(optId);
+          saveState(curSt);
+        }
+      }
+
+      for (const [oi, opt] of shownOpts.entries()) {
+        const letter = String.fromCharCode(65 + oi);
         const btn = el("button", {
           type: "button",
           class: "ia-quiz-opt",
-          text: opt.text,
-          onclick: () => {
-            opts.querySelectorAll(".ia-quiz-opt").forEach((b) => b.classList.remove("is-correct", "is-wrong"));
-            const ok = opt.id === q.answer;
-            btn.classList.add(ok ? "is-correct" : "is-wrong");
-            fb.hidden = false;
-            fb.textContent = `${ok ? "✓ Correcto. " : "✗ Revisa esto. "}${opt.feedback || ""}`;
-          },
+          "data-opt-id": String(opt.id),
+          "aria-pressed": "false",
+          text: `${letter}. ${opt.text}`,
+          onclick: () => applyChoice(opt.id, true),
         });
         opts.appendChild(btn);
       }
       card.append(opts, fb);
+      if (savedId !== undefined) applyChoice(savedId, false);
       wrap.appendChild(card);
     }
     return wrap;
@@ -506,36 +545,57 @@
       return;
     }
     const prevExam = st.exams[id] || { passed: false };
+    const attemptSeed = typeof prevExam.orderSeed === "number"
+      ? prevExam.orderSeed
+      : getOrCreateSeed(st, `exam:${id}`);
+    const savedChoices = prevExam.chosenById && typeof prevExam.chosenById === "object"
+      ? { ...prevExam.chosenById }
+      : {};
+    const statusLabel = prevExam.passed
+      ? `Aprobado ✓${typeof prevExam.hits === "number" ? ` (${prevExam.hits}/${prevExam.total})` : ""}`
+      : (typeof prevExam.hits === "number" ? `Intento anterior: ${prevExam.hits}/${prevExam.total}` : "Pendiente");
     shell.appendChild(el("section", { class: "ia-hero" }, [
       el("p", { class: "ia-hero-kicker", text: `Examen de módulo · ${exam.moduleCode}` }),
       el("h1", { text: exam.title }),
       el("p", { text: exam.description }),
-      el("div", { class: "ia-meta-row" }, [el("span", { class: "ia-pill", id: "ia-exam-status", text: prevExam.passed ? "Aprobado ✓" : "Pendiente" })]),
+      el("div", { class: "ia-meta-row" }, [el("span", { class: "ia-pill", id: "ia-exam-status", text: statusLabel })]),
     ]));
     const statusPill = shell.querySelector("#ia-exam-status");
-    const chosen = {};
+    const chosen = { ...savedChoices };
     for (const [qi, q] of exam.questions.entries()) {
-      const card = el("div", { class: "ia-quiz-card", "data-ia-exam-q": q.id || String(qi) });
+      const qId = String(q.id || qi);
+      const qSeed = PyBook.hashSeed ? PyBook.hashSeed(`${attemptSeed}:${qId}`) : attemptSeed + qi;
+      const shownOpts = orderedOptions(q.options, qSeed);
+      const card = el("div", { class: "ia-quiz-card", "data-ia-exam-q": qId, "data-ia-seed": String(qSeed) });
       card.appendChild(el("p", { style: "margin:0;font-weight:600;", text: `${qi + 1}. ${q.prompt}` }));
       const opts = el("div", { class: "ia-quiz-options" });
-      const fb = el("div", { class: "ia-feedback", hidden: true });
-      for (const opt of q.options) {
+      const fb = el("div", { class: "ia-feedback", hidden: true, role: "status", "aria-live": "polite" });
+      const applyExamChoice = (optId) => {
+        chosen[qId] = String(optId);
+        const res = gradeOption(q, optId);
+        opts.querySelectorAll(".ia-quiz-opt").forEach((b) => {
+          const isThis = b.dataset.optId === String(optId);
+          b.classList.remove("is-correct", "is-wrong");
+          b.setAttribute("aria-pressed", isThis ? "true" : "false");
+          if (isThis) b.classList.add(res.ok ? "is-correct" : "is-wrong");
+        });
+        fb.hidden = false;
+        fb.textContent = `${res.ok ? "✓ Correcto. " : "✗ Revisa esto. "}${res.feedback}`;
+      };
+      for (const [oi, opt] of shownOpts.entries()) {
+        const letter = String.fromCharCode(65 + oi);
         const btn = el("button", {
           type: "button",
           class: "ia-quiz-opt",
-          text: opt.text,
-          onclick: () => {
-            chosen[qi] = opt.id;
-            opts.querySelectorAll(".ia-quiz-opt").forEach((b) => b.classList.remove("is-correct", "is-wrong"));
-            const ok = opt.id === q.answer;
-            btn.classList.add(ok ? "is-correct" : "is-wrong");
-            fb.hidden = false;
-            fb.textContent = `${ok ? "✓ Correcto. " : "✗ Revisa esto. "}${opt.feedback || ""}`;
-          },
+          "data-opt-id": String(opt.id),
+          "aria-pressed": "false",
+          text: `${letter}. ${opt.text}`,
+          onclick: () => applyExamChoice(opt.id),
         });
         opts.appendChild(btn);
       }
       card.append(opts, fb);
+      if (savedChoices[qId] !== undefined) applyExamChoice(savedChoices[qId]);
       shell.appendChild(card);
     }
     const submitBtn = el("button", {
@@ -543,16 +603,36 @@
       class: "ia-btn ia-btn-primary",
       text: "Registrar resultado del examen",
       onclick: () => {
-        const hits = exam.questions.filter((q, qi) => chosen[qi] === q.answer).length;
+        const hits = exam.questions.filter((q, qi) => gradeOption(q, chosen[String(q.id || qi)]).ok).length;
         const passed = hits === exam.questions.length;
         const curSt = getState();
-        curSt.exams[id] = { passed, hits, total: exam.questions.length, updatedAt: new Date().toISOString() };
+        curSt.exams[id] = {
+          passed,
+          hits,
+          total: exam.questions.length,
+          orderSeed: attemptSeed,
+          chosenById: { ...chosen },
+          updatedAt: new Date().toISOString(),
+        };
         saveState(curSt);
         statusPill.textContent = passed ? `Aprobado ✓ (${hits}/${exam.questions.length})` : `Resultado: ${hits}/${exam.questions.length} (requiere 100%)`;
         PyBook.nav?.renderSidebar?.();
       },
     });
-    shell.appendChild(el("div", { class: "ia-btn-row" }, [submitBtn]));
+    const retryBtn = el("button", {
+      type: "button",
+      class: "ia-btn",
+      text: "Reintentar con nuevo orden",
+      onclick: () => {
+        const curSt = getState();
+        const nextSeed = PyBook.hashSeed ? PyBook.hashSeed(`exam:${id}:${Date.now()}:${Math.random()}`) : Date.now();
+        curSt.quizSeeds[`exam:${id}`] = nextSeed;
+        curSt.exams[id] = { passed: prevExam.passed, hits: prevExam.hits, total: prevExam.total, orderSeed: nextSeed, chosenById: {}, updatedAt: prevExam.updatedAt || null };
+        saveState(curSt);
+        renderExamOrProject(article, id);
+      },
+    });
+    shell.appendChild(el("div", { class: "ia-btn-row" }, [submitBtn, retryBtn]));
     article.textContent = "";
     article.appendChild(shell);
   }

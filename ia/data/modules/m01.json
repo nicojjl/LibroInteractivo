@@ -23,43 +23,45 @@
       ],
       "quiz": [
         {
-          "prompt": "Un LLM entrega una explicación clara de una API y menciona el método buscar_hibrido(). ¿Qué paso corresponde antes de usarlo en NotaClave?",
+          "id": "m01-l1-q1",
+          "prompt": "Un LLM entrega una explicación coherente de la búsqueda de NotaClave y menciona el método buscar_hibrido(). ¿Qué paso corresponde antes de llamarlo?",
           "options": [
             {
               "id": "a",
-              "text": "Comprobar que exista en el repositorio o documentación.",
-              "feedback": "La verificación externa separa salida plausible de una API real."
+              "text": "Comprobar en el repositorio y las pruebas si existe esa firma exacta.",
+              "feedback": "La verificación externa distingue una API real de un nombre plausible generado por el modelo."
             },
             {
               "id": "b",
-              "text": "Aumentar la temperatura del modelo.",
-              "feedback": "Subir la temperatura añade aleatoriedad; no verifica hechos."
+              "text": "Subir la temperatura para que el modelo contraste varias alternativas.",
+              "feedback": "Más temperatura incrementa aleatoriedad en el muestreo; no consulta el código real."
             },
             {
               "id": "c",
-              "text": "Confiar en el nombre porque la respuesta incluye un ejemplo ordenado.",
-              "feedback": "Un modelo puede inventar ejemplos completos para métodos inexistentes."
+              "text": "Copiar el ejemplo porque incluye parámetros y tipos bien formateados.",
+              "feedback": "El formato ordenado solo refleja patrones frecuentes del entrenamiento, no existencia real."
             }
           ],
           "answer": "a"
         },
         {
-          "prompt": "Si el prompt de sistema, el RAG y el diff superan la ventana de contexto, ¿qué riesgo real ocurre?",
+          "id": "m01-l1-q2",
+          "prompt": "Si el prompt de sistema, las notas recuperadas y el diff superan el límite de 16 000 tokens de un flujo, ¿qué riesgo principal aparece?",
           "options": [
             {
               "id": "a",
-              "text": "El sistema activa automáticamente un índice SQL.",
-              "feedback": "El modelo no crea índices SQL por su cuenta."
+              "text": "La API omite siempre la primera instrucción y responde con el resto.",
+              "feedback": "No todos los sistemas truncan del mismo modo: algunos recortan el inicio, otros el final y otros rechazan la petición."
             },
             {
               "id": "b",
-              "text": "Se truncan instrucciones o fragmentos clave y cae la precisión.",
-              "feedback": "Exacto: perder reglas o líneas del diff produce respuestas incompletas."
+              "text": "El sistema puede rechazar la solicitud o perder contexto crítico al recortar.",
+              "feedback": "Exacto: exceder el presupuesto arriesga errores HTTP o pérdida de reglas y evidencia necesaria."
             },
             {
               "id": "c",
-              "text": "El navegador convierte los tokens extra en comentarios HTML visibles.",
-              "feedback": "La ventana de contexto es un límite de la API del modelo, no del DOM."
+              "text": "El modelo comprime automáticamente el diff sin perder ningún detalle técnico.",
+              "feedback": "Los LLM no aplican compresión sin pérdida al superar su ventana; recortan o fallan según el proveedor."
             }
           ],
           "answer": "b"
@@ -102,43 +104,45 @@
       ],
       "quiz": [
         {
+          "id": "m01-l2-q1",
           "prompt": "¿Cuándo se considera realmente válida una cita generada por el asistente de NotaClave?",
           "options": [
             {
               "id": "a",
-              "text": "Cuando el enlace tiene un formato Markdown correcto y un título coherente.",
-              "feedback": "Un enlace bien formateado puede apuntar a un archivo que no respalda la frase."
+              "text": "Cuando el enlace tiene formato Markdown válido y coincide con un archivo real.",
+              "feedback": "Un archivo existente puede no contener ni respaldar la afirmación citada."
             },
             {
               "id": "b",
-              "text": "Cuando aparece al menos dos veces dentro de la misma respuesta del modelo.",
-              "feedback": "La repetición no valida la existencia ni el contenido de la fuente."
+              "text": "Cuando la misma referencia aparece confirmada en dos párrafos de la respuesta.",
+              "feedback": "Que el modelo se repita a sí mismo no añade evidencia externa verificable."
             },
             {
               "id": "c",
-              "text": "Cuando la fuente existe y su contenido respalda la afirmación.",
-              "feedback": "Exacto: existencia + soporte semántico."
+              "text": "Cuando la fuente existe y el fragmento citado sostiene realmente lo afirmado.",
+              "feedback": "Exacto: se requieren existencia y soporte literal o verificable en la fuente."
             }
           ],
           "answer": "c"
         },
         {
+          "id": "m01-l2-q2",
           "prompt": "Un resumen dice: «la migración bajó el tiempo a 40 ms según notas/perf.md», pero ese archivo no contiene ninguna cifra. ¿Cómo clasificas esa frase?",
           "options": [
             {
               "id": "a",
-              "text": "Afirmación sin respaldo (cifra inventada) que debe retirarse o medirse en prueba.",
-              "feedback": "No se puede publicar una métrica inventada aunque el archivo sí exista."
+              "text": "Sin respaldo: la cifra no consta en la fuente y debe medirse o marcarse pendiente.",
+              "feedback": "Exacto: la existencia del archivo no valida una cifra que no figura en él."
             },
             {
               "id": "b",
-              "text": "Aproximación válida mientras se mantenga dentro del orden de magnitud.",
-              "feedback": "Sin medición registrada no existe orden de magnitud verificable."
+              "text": "Aproximación aceptable si el resumen aclara que proviene de un archivo de rendimiento.",
+              "feedback": "Citar un documento sin el dato no convierte una estimación inventada en medición."
             },
             {
               "id": "c",
-              "text": "Problema exclusivo del CSS de la tabla de resultados en móvil.",
-              "feedback": "Es un error de veracidad del contenido, no de estilos."
+              "text": "Error menor de edición que se resuelve quitando el número de línea del enlace.",
+              "feedback": "Quitar la línea oculta el fallo de trazabilidad en lugar de corregir el hecho."
             }
           ],
           "answer": "a"

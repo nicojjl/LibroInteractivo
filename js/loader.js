@@ -195,7 +195,7 @@
   PyBook.ensureTel335Route=()=>PyBook._renderTel335Route?Promise.resolve():ensureGroup("t3",["js/tel335-route.js"]);
   PyBook.ensureRedesRoute=()=>PyBook._renderRedesRoute?Promise.resolve():ensureGroup("rd",["js/redes-route.js"]);
   PyBook.ensureDbRoute=()=>PyBook._renderDbRoute?Promise.resolve():ensureGroup("db",["js/db-route.js"]);
-  PyBook.ensureIaRoute=()=>PyBook._renderIaRoute?Promise.resolve():ensureGroup("ia",["js/ia-route.js"]);
+  PyBook.ensureIaRoute=()=>PyBook._renderIaRoute?Promise.resolve():ensureGroup("ia",["js/quiz-shuffle.js","js/ia-route.js"]);
   PyBook.ensureAedRoute=()=>PyBook._renderAedRoute?Promise.resolve():ensureGroup("ae",["js/aed-route.js"]);
   PyBook.ensureHubRoute=()=>PyBook._renderHubRoute?Promise.resolve():ensureGroup("hb",["js/hub-course.js"]);
   PyBook.ensureBackup = () => {

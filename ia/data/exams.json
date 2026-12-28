@@ -8,22 +8,23 @@
       "description": "Confirma tu criterio sobre tokens, límites de contexto y verificación de fuentes.",
       "questions": [
         {
+          "id": "m01-ex-q1",
           "prompt": "Un modelo cita el archivo docs/arquitectura.md#L12 pero esa línea no contiene la regla afirmada. ¿Qué procede?",
           "options": [
             {
               "id": "a",
-              "text": "Retirar la afirmación o reemplazarla por evidencia verificada.",
-              "feedback": "Una cita que no sostiene la frase invalida la afirmación."
+              "text": "Retirar la afirmación o reemplazarla por evidencia verificada en el código.",
+              "feedback": "Una cita que no sostiene la frase invalida la afirmación hasta aportar evidencia real."
             },
             {
               "id": "b",
-              "text": "Mantener la cita porque el archivo sí existe en el repositorio.",
-              "feedback": "Existencia del archivo no equivale a soporte literal."
+              "text": "Mantener la afirmación si el archivo docs/arquitectura.md existe en el repo.",
+              "feedback": "La existencia del archivo no demuestra que respalde la regla citada."
             },
             {
               "id": "c",
-              "text": "Cambiar el número de línea a L1 para generalizar la referencia.",
-              "feedback": "Falsifica aún más la trazabilidad."
+              "text": "Cambiar el ancla a L1 para dejar una referencia general al mismo documento.",
+              "feedback": "Generalizar el ancla oculta que el dato no fue encontrado en la fuente."
             }
           ],
           "answer": "a"
