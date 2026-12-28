@@ -240,6 +240,29 @@
         fb3.dataset.state = "err";
       }
     });
+
+    const extra = document.createElement("section");
+    extra.className = "opt-card";
+    PyBook.setSafeHtml(
+      extra,
+      html`
+        <h3>4. Produce el modelo desde cero y transfiere a otro contexto</h3>
+        <p>Antes de abrir la pauta, escribe las <strong>variables y unidades</strong>, el <strong>dominio</strong>, las <strong>restricciones</strong> y el <strong>objetivo</strong> para este encargo de respaldo:</p>
+        <p>Un centro de notas asigna cuotas de respaldo diario (<span data-opt-math>y_1</span> [GB]) y archivo semanal (<span data-opt-math>y_2</span> [GB]). Cada GB diario tarda <code>2 min</code> de ventana rápida y <code>1 min</code> de disco; cada GB de archivo tarda <code>1 min</code> de ventana rápida y <code>2 min</code> de disco. Hay <code>40 min</code> de ventana rápida, <code>35 min</code> de disco y una cuota mínima de <code>5 GB</code> diarios. El valor por GB es <code>3</code> (diario) y <code>2</code> (archivo).</p>
+        <textarea class="opt-input" rows="4" aria-label="Formulación completa de respaldo" placeholder="Variables y unidades:&#10;Dominio:&#10;Restricciones:&#10;Objetivo:"></textarea>
+        <details class="opt-details" style="margin-top:0.6rem;">
+          <summary>Comparar con la pauta (incluye formulaciones equivalentes y Python)</summary>
+          <p><strong>Variables:</strong> <span data-opt-math>y_1</span> [GB respaldo diario], <span data-opt-math>y_2</span> [GB archivo semanal]. <strong>Dominio:</strong> <span data-opt-math>y_1, y_2 \\ge 0</span>.</p>
+          <p><strong>Modelo:</strong> <span data-opt-math>\\max Z = 3y_1 + 2y_2</span> sujeto a <span data-opt-math>2y_1 + y_2 \\le 40</span> [min], <span data-opt-math>y_1 + 2y_2 \\le 35</span> [min], <span data-opt-math>y_1 \\ge 5</span> [GB].</p>
+          <p><strong>Formulaciones equivalentes válidas:</strong> reescalar una fila por una constante positiva (<span data-opt-math>2y_1 + y_2 \\le 40</span> ≡ <span data-opt-math>\\tfrac{1}{30}y_1 + \\tfrac{1}{60}y_2 \\le \\tfrac{2}{3}</span> en horas), o escribir <span data-opt-math>-y_1 \\le -5</span> en lugar de <span data-opt-math>y_1 \\ge 5</span>, o minimizar <span data-opt-math>-3y_1 - 2y_2</span>.</p>
+          <p><strong>Verificación numérica:</strong> candidatos (5, 15) → Z=45 (factible); (20, 0) → Z=60 (factible); óptimo <strong>(15, 10)</strong> → ventana 40/40 min, disco 35/35 min, diario 15 ≥ 5 GB, <strong>Z* = 65</strong>.</p>
+          <pre class="opt-code"><code>from scipy.optimize import linprog
+res = linprog(c=[-3, -2], A_ub=[[2, 1], [1, 2], [-1, 0]], b_ub=[40, 35, -5], bounds=[(0, None), (0, None)])
+print(res.x, -res.fun)  # [15. 10.] 65.0</code></pre>
+        </details>
+      `
+    );
+    root.appendChild(extra);
   }
 
   PyBook.optLessonSpecs["opt-o1-1"] = {
