@@ -350,30 +350,58 @@
       "id": "ia-m07-examen",
       "moduleCode": "M07",
       "title": "Examen M07 · Seguridad y privacidad",
-      "description": "Refuerza fronteras de confianza y protección de secretos.",
+      "description": "30 pts en alternativas + 70 pts en auditoría de permisos, minimización y prueba negativa.",
       "questions": [
         {
+          "id": "m07-ex-q1",
           "prompt": "¿Cuál práctica protege mejor frente a prompt injection indirecta en documentos RAG?",
           "options": [
             {
               "id": "a",
-              "text": "Mínimo privilegio en herramientas y validación estricta fuera del modelo.",
-              "feedback": "Impone seguridad real en código determinista."
+              "text": "Pedir con énfasis en el prompt que el modelo ignore instrucciones sospechosas.",
+              "feedback": "No constituye una barrera determinista confiable ante contenido malicioso."
             },
             {
               "id": "b",
-              "text": "Pedir amablemente al modelo que ignore documentos sospechosos.",
-              "feedback": "No constituye una barrera técnica confiable."
+              "text": "Guardar secretos en Base64 dentro del prompt de sistema del servidor.",
+              "feedback": "Base64 es reversible y expone el secreto dentro del contexto del modelo."
             },
             {
               "id": "c",
-              "text": "Guardar secretos en Base64 dentro del prompt de sistema.",
-              "feedback": "Base64 es reversible y expone el secreto."
+              "text": "Mínimo privilegio en herramientas y validación estricta fuera del modelo.",
+              "feedback": "Exacto: impone seguridad verificable en código determinista."
             }
           ],
-          "answer": "a"
+          "answer": "c"
         }
-      ]
+      ],
+      "appliedCase": {
+        "title": "Caso nuevo · Auditoría de integración «Resumir hilo» en NotaClave",
+        "points": 70,
+        "prompt": "Una propuesta de integración pide acceso `notes:read_all`, `notes:write_all`, `logs:send_raw` y `env:read` para resumir 1 nota elegida por el usuario. Explica: (1) quién lee y quién escribe, (2) qué datos cruzan la frontera y qué debe eliminarse, (3) permisos mínimos propuestos, y (4) qué prueba negativa con datos ficticios demuestra que el permiso funciona.",
+        "placeholder": "1) Quién lee/escribe:\n2) Minimización de datos:\n3) Permisos mínimos:\n4) Prueba negativa:",
+        "rubric": [
+          {
+            "id": "boundary",
+            "title": "1. Fronteras y quién lee/escribe (25 pts)",
+            "max": 25,
+            "evidence": "Distingue lectura exclusiva de la nota elegida, escritura solo confirmada por el usuario y cero acceso a env o logs crudos."
+          },
+          {
+            "id": "min",
+            "title": "2. Minimización de datos (20 pts)",
+            "max": 20,
+            "evidence": "Excluye notas privadas, tokens, correos y logs con datos sensibles del payload externo."
+          },
+          {
+            "id": "neg",
+            "title": "3. Prueba negativa verificable (25 pts)",
+            "max": 25,
+            "evidence": "Describe un test con datos ficticios comprobando rechazo de escritura/env y ausencia de secretos en la solicitud saliente."
+          }
+        ],
+        "solution": "Lectura: solo la nota activa seleccionada. Escritura: ninguna del servicio externo (solo el usuario guarda el resumen local). Datos que cruzan: únicamente cuerpo necesario de esa nota sin correos, tokens ni notas ajenas. Permisos mínimos: scope note:read_selected. Prueba negativa: intentar leer otra nota o env:read desde la integración devuelve 403/error y una inspección del payload con token ficticio confirma 0 fugas."
+      }
     },
     {
       "id": "ia-m08-examen",
