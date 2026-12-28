@@ -13,8 +13,30 @@
           "heading": "Pesos de los ocho bits",
           "text": "Cada octeto IPv4 reúne 8 bits ordenados de izquierda (más significativo) a derecha (menos significativo). La suma máxima es 128+64+32+16+8+4+2+1 = 255.",
           "table": {
-            "headers": ["Posición", "b7", "b6", "b5", "b4", "b3", "b2", "b1", "b0"],
-            "rows": [["Peso", "128", "64", "32", "16", "8", "4", "2", "1"]]
+            "headers": [
+              "Posición",
+              "b7",
+              "b6",
+              "b5",
+              "b4",
+              "b3",
+              "b2",
+              "b1",
+              "b0"
+            ],
+            "rows": [
+              [
+                "Peso",
+                "128",
+                "64",
+                "32",
+                "16",
+                "8",
+                "4",
+                "2",
+                "1"
+              ]
+            ]
           }
         },
         {
@@ -29,10 +51,29 @@
       "exercise": {
         "prompt": "Si aplicas la máscara 224 (11100000) sobre el octeto 100 (01100100), ¿qué valor queda tras la operación AND?",
         "options": [
-          { "id": "a", "text": "64", "ok": false, "fb": "64 corresponde a la máscara 192 (11000000). Falta conservar el bit de peso 32." },
-          { "id": "b", "text": "96", "ok": true, "fb": "Correcto: 01100100 AND 11100000 = 01100000 = 64 + 32 = 96." },
-          { "id": "c", "text": "100", "ok": false, "fb": "100 incluye el bit de peso 4, que la máscara 224 pone en cero." }
+          {
+            "id": "a",
+            "text": "64",
+            "ok": false,
+            "fb": "64 corresponde a la máscara 192 (11000000). Falta conservar el bit de peso 32."
+          },
+          {
+            "id": "b",
+            "text": "96",
+            "ok": true,
+            "fb": "Correcto: 01100100 AND 11100000 = 01100000 = 64 + 32 = 96."
+          },
+          {
+            "id": "c",
+            "text": "100",
+            "ok": false,
+            "fb": "100 incluye el bit de peso 4, que la máscara 224 pone en cero."
+          }
         ]
+      },
+      "lessonRef": {
+        "id": "redes-m03-l1",
+        "label": "M03 · C1 · Prefijo y bits"
       }
     },
     {
@@ -46,11 +87,39 @@
         {
           "heading": "De bits de red a máscara decimal y tamaño de bloque",
           "table": {
-            "headers": ["Prefijo", "Último octeto en binario", "Máscara decimal", "Bits de host (h)", "Bloque (2^h)", "Hosts útiles"],
+            "headers": [
+              "Prefijo",
+              "Último octeto en binario",
+              "Máscara decimal",
+              "Bits de host (h)",
+              "Bloque (2^h)",
+              "Hosts útiles"
+            ],
             "rows": [
-              ["/24", "00000000", "255.255.255.0", "8", "256", "254"],
-              ["/26", "11000000", "255.255.255.192", "6", "64", "62"],
-              ["/27", "11100000", "255.255.255.224", "5", "32", "30"]
+              [
+                "/24",
+                "00000000",
+                "255.255.255.0",
+                "8",
+                "256",
+                "254"
+              ],
+              [
+                "/26",
+                "11000000",
+                "255.255.255.192",
+                "6",
+                "64",
+                "62"
+              ],
+              [
+                "/27",
+                "11100000",
+                "255.255.255.224",
+                "5",
+                "32",
+                "30"
+              ]
             ]
           }
         },
@@ -62,10 +131,29 @@
       "exercise": {
         "prompt": "Si una red /26 admite 62 hosts útiles, ¿cuántos hosts útiles admite una /27?",
         "options": [
-          { "id": "a", "text": "30 hosts útiles (bloque de 32 menos red y broadcast).", "ok": true, "fb": "Exacto: 2^5 = 32 direcciones totales y 32 − 2 = 30 utilizables." },
-          { "id": "b", "text": "31 hosts útiles (bloque de 32 menos la red).", "ok": false, "fb": "Debes descontar también la dirección de broadcast." },
-          { "id": "c", "text": "61 hosts útiles (solo se pierde una dirección).", "ok": false, "fb": "Sumar un bit al prefijo divide el bloque a la mitad, no resta uno." }
+          {
+            "id": "a",
+            "text": "30 hosts útiles (bloque de 32 menos red y broadcast).",
+            "ok": true,
+            "fb": "Exacto: 2^5 = 32 direcciones totales y 32 − 2 = 30 utilizables."
+          },
+          {
+            "id": "b",
+            "text": "31 hosts útiles (bloque de 32 menos la red).",
+            "ok": false,
+            "fb": "Debes descontar también la dirección de broadcast."
+          },
+          {
+            "id": "c",
+            "text": "61 hosts útiles (solo se pierde una dirección).",
+            "ok": false,
+            "fb": "Sumar un bit al prefijo divide el bloque a la mitad, no resta uno."
+          }
         ]
+      },
+      "lessonRef": {
+        "id": "redes-m03-l1",
+        "label": "M03 · C1 · Prefijo y bits"
       }
     },
     {
@@ -92,10 +180,29 @@
       "exercise": {
         "prompt": "¿Es válida 192.168.10.128/26 como dirección IP de un PC?",
         "options": [
-          { "id": "a", "text": "Sí, porque 128 está en la mitad del rango /24.", "ok": false, "fb": "En un /26 los cortes son cada 64, no cada 256." },
-          { "id": "b", "text": "No, porque es la dirección de broadcast de .64/26.", "ok": false, "fb": "El broadcast de .64/26 es .127; .128 inicia el bloque siguiente." },
-          { "id": "c", "text": "No, porque tiene todos los bits de host en 0: es la dirección de red de .128/26.", "ok": true, "fb": "Correcto: en /26, 128 = 10|000000 marca el inicio del bloque [128..191]." }
+          {
+            "id": "a",
+            "text": "Sí, porque 128 está en la mitad del rango /24.",
+            "ok": false,
+            "fb": "En un /26 los cortes son cada 64, no cada 256."
+          },
+          {
+            "id": "b",
+            "text": "No, porque es la dirección de broadcast de .64/26.",
+            "ok": false,
+            "fb": "El broadcast de .64/26 es .127; .128 inicia el bloque siguiente."
+          },
+          {
+            "id": "c",
+            "text": "No, porque tiene todos los bits de host en 0: es la dirección de red de .128/26.",
+            "ok": true,
+            "fb": "Correcto: en /26, 128 = 10|000000 marca el inicio del bloque [128..191]."
+          }
         ]
+      },
+      "lessonRef": {
+        "id": "redes-m03-l2",
+        "label": "M03 · C2 · Red y broadcast"
       }
     },
     {
@@ -104,16 +211,31 @@
       "group": "IPv4 y subredes",
       "title": "¿Están dos equipos en la misma subred?",
       "summary": "Compara IPs visualmente parecidas y razona qué pasa cuando ambos extremos tienen máscaras distintas.",
-      "figure": "primera-lan",
+      "figure": "misma-subred",
       "question": "Si A tiene 192.168.10.10/24 y B tiene 192.168.10.150/25, ¿qué considera local cada equipo?",
       "sections": [
         {
           "heading": "Caso 1: direcciones parecidas en bloques distintos (/26)",
           "table": {
-            "headers": ["Equipo", "IP / prefijo", "Bloque calculado", "¿Misma subred?"],
+            "headers": [
+              "Equipo",
+              "IP / prefijo",
+              "Bloque calculado",
+              "¿Misma subred?"
+            ],
             "rows": [
-              ["PC-1", "192.168.10.62/26", "192.168.10.0 – .63 (red .0)", "No: .62 y .65 están separadas"],
-              ["PC-2", "192.168.10.65/26", "192.168.10.64 – .127 (red .64)", "Requieren router aunque disten solo 3"]
+              [
+                "PC-1",
+                "192.168.10.62/26",
+                "192.168.10.0 – .63 (red .0)",
+                "No: .62 y .65 están separadas"
+              ],
+              [
+                "PC-2",
+                "192.168.10.65/26",
+                "192.168.10.64 – .127 (red .64)",
+                "Requieren router aunque disten solo 3"
+              ]
             ]
           }
         },
@@ -121,10 +243,25 @@
           "heading": "Caso 2: máscaras distintas en ambos extremos",
           "text": "Cada equipo aplica SU PROPIA máscara tanto a su IP como a la IP destino. Nunca conoce la máscara configurada en el otro extremo.",
           "table": {
-            "headers": ["Extremo", "Configuración", "Rango que cree local", "Decisión sobre el otro"],
+            "headers": [
+              "Extremo",
+              "Configuración",
+              "Rango que cree local",
+              "Decisión sobre el otro"
+            ],
             "rows": [
-              ["Host A", "192.168.10.10/24", ".0 – .255", "Cree que .150 es LOCAL (envía ARP por .150)"],
-              ["Host B", "192.168.10.150/25", ".128 – .255", "Cree que .10 es REMOTO (responde vía gateway)"]
+              [
+                "Host A",
+                "192.168.10.10/24",
+                ".0 – .255",
+                "Cree que .150 es LOCAL (envía ARP por .150)"
+              ],
+              [
+                "Host B",
+                "192.168.10.150/25",
+                ".128 – .255",
+                "Cree que .10 es REMOTO (responde vía gateway)"
+              ]
             ]
           }
         }
@@ -132,10 +269,29 @@
       "exercise": {
         "prompt": "En el caso asimétrico (A es /24, B es /25), ¿por qué puede fallar la comunicación aunque no haya router?",
         "options": [
-          { "id": "a", "text": "Porque A envía directo en L2 mientras B intenta devolver la respuesta a un gateway.", "ok": true, "fb": "Exacto: cada extremo calcula localidad con su propia máscara y toman decisiones opuestas." },
-          { "id": "b", "text": "Porque el switch L2 descarta paquetes de hosts con prefijos distintos.", "ok": false, "fb": "El switch solo lee direcciones MAC, nunca prefijos IP." },
-          { "id": "c", "text": "Porque TCP negocia automáticamente la máscara más larga.", "ok": false, "fb": "Las máscaras no se negocian entre hosts." }
+          {
+            "id": "a",
+            "text": "Porque A envía directo en L2 mientras B intenta devolver la respuesta a un gateway.",
+            "ok": true,
+            "fb": "Exacto: cada extremo calcula localidad con su propia máscara y toman decisiones opuestas."
+          },
+          {
+            "id": "b",
+            "text": "Porque el switch L2 descarta paquetes de hosts con prefijos distintos.",
+            "ok": false,
+            "fb": "El switch solo lee direcciones MAC, nunca prefijos IP."
+          },
+          {
+            "id": "c",
+            "text": "Porque TCP negocia automáticamente la máscara más larga.",
+            "ok": false,
+            "fb": "Las máscaras no se negocian entre hosts."
+          }
         ]
+      },
+      "lessonRef": {
+        "id": "redes-m03-l3",
+        "label": "M03 · C3 · Rangos utilizables"
       }
     },
     {
@@ -149,11 +305,35 @@
         {
           "heading": "Paso 1: ordenar de mayor a menor y elegir prefijo",
           "table": {
-            "headers": ["Grupo", "Hosts pedidos", "Bloque mínimo", "Prefijo", "Plan A (contiguo)"],
+            "headers": [
+              "Grupo",
+              "Hosts pedidos",
+              "Bloque mínimo",
+              "Prefijo",
+              "Plan A (contiguo)"
+            ],
             "rows": [
-              ["Soporte", "60", "64 (62 útiles)", "/26", "192.168.50.0/26 (.0 – .63)"],
-              ["Ventas", "25", "32 (30 útiles)", "/27", "192.168.50.64/27 (.64 – .95)"],
-              ["Gestión", "12", "16 (14 útiles)", "/28", "192.168.50.96/28 (.96 – .111)"]
+              [
+                "Soporte",
+                "60",
+                "64 (62 útiles)",
+                "/26",
+                "192.168.50.0/26 (.0 – .63)"
+              ],
+              [
+                "Ventas",
+                "25",
+                "32 (30 útiles)",
+                "/27",
+                "192.168.50.64/27 (.64 – .95)"
+              ],
+              [
+                "Gestión",
+                "12",
+                "16 (14 útiles)",
+                "/28",
+                "192.168.50.96/28 (.96 – .111)"
+              ]
             ]
           }
         },
@@ -166,10 +346,29 @@
       "exercise": {
         "prompt": "¿Qué ocurre si ubicas Soporte (60 hosts) en 192.168.50.32/26?",
         "options": [
-          { "id": "a", "text": "Funciona igual porque 32 + 64 = 96 cabe en el /24.", "ok": false, "fb": "Un /26 siempre debe iniciar en un múltiplo de 64 (.0, .64, .128 o .192)." },
-          { "id": "b", "text": "Es inválido: 32 no es múltiplo de 64 y la subred real colapsa al bloque .0/26.", "ok": true, "fb": "Correcto: los bits de red de un /26 fijan las fronteras únicamente en múltiplos de 64." },
-          { "id": "c", "text": "Convierte automáticamente la red en un /27.", "ok": false, "fb": "La máscara no cambia sola para acomodar el inicio." }
+          {
+            "id": "a",
+            "text": "Funciona igual porque 32 + 64 = 96 cabe en el /24.",
+            "ok": false,
+            "fb": "Un /26 siempre debe iniciar en un múltiplo de 64 (.0, .64, .128 o .192)."
+          },
+          {
+            "id": "b",
+            "text": "Es inválido: 32 no es múltiplo de 64 y la subred real colapsa al bloque .0/26.",
+            "ok": true,
+            "fb": "Correcto: los bits de red de un /26 fijan las fronteras únicamente en múltiplos de 64."
+          },
+          {
+            "id": "c",
+            "text": "Convierte automáticamente la red en un /27.",
+            "ok": false,
+            "fb": "La máscara no cambia sola para acomodar el inicio."
+          }
         ]
+      },
+      "lessonRef": {
+        "id": "redes-m03-l4",
+        "label": "M03 · C4 · Reparto de un bloque"
       }
     },
     {
@@ -183,12 +382,32 @@
         {
           "heading": "Rangos y alcances vigentes (CIDR, sin clases A/B/C)",
           "table": {
-            "headers": ["Rango", "Tipo / RFC", "Alcance y uso"],
+            "headers": [
+              "Rango",
+              "Tipo / RFC",
+              "Alcance y uso"
+            ],
             "rows": [
-              ["10.0.0.0/8 · 172.16.0.0/12 · 192.168.0.0/16", "Privada (RFC 1918)", "Redes internas; no enrutable en Internet pública (usa NAT al salir)."],
-              ["127.0.0.0/8", "Loopback", "Pruebas locales en el propio sistema operativo."],
-              ["169.254.0.0/16", "Link-local (APIPA)", "Autoconfiguración de enlace cuando falla DHCP."],
-              ["192.0.2.0/24 · 198.51.100.0/24 · 203.0.113.0/24", "Documentación (RFC 5737)", "Ejemplos técnicos y laboratorios sin usar IPs reales."]
+              [
+                "10.0.0.0/8 · 172.16.0.0/12 · 192.168.0.0/16",
+                "Privada (RFC 1918)",
+                "Redes internas; no enrutable en Internet pública (usa NAT al salir)."
+              ],
+              [
+                "127.0.0.0/8",
+                "Loopback",
+                "Pruebas locales en el propio sistema operativo."
+              ],
+              [
+                "169.254.0.0/16",
+                "Link-local (APIPA)",
+                "Autoconfiguración de enlace cuando falla DHCP."
+              ],
+              [
+                "192.0.2.0/24 · 198.51.100.0/24 · 203.0.113.0/24",
+                "Documentación (RFC 5737)",
+                "Ejemplos técnicos y laboratorios sin usar IPs reales."
+              ]
             ]
           }
         },
@@ -200,10 +419,29 @@
       "exercise": {
         "prompt": "Un PC recién encendido muestra la IP 169.254.44.18/16 y no navega. ¿Qué diagnóstico corresponde?",
         "options": [
-          { "id": "a", "text": "Recibió una IP pública temporal del ISP.", "ok": false, "fb": "169.254.0.0/16 no es pública ni sale a Internet." },
-          { "id": "b", "text": "Es una dirección privada válida de Clase B.", "ok": false, "fb": "Las privadas RFC 1918 son 10/8, 172.16/12 y 192.168/16." },
-          { "id": "c", "text": "Se autoconfiguró en link-local (APIPA) porque no obtuvo respuesta DHCP.", "ok": true, "fb": "Exacto: conviene revisar conectividad al servidor DHCP." }
+          {
+            "id": "a",
+            "text": "Recibió una IP pública temporal del ISP.",
+            "ok": false,
+            "fb": "169.254.0.0/16 no es pública ni sale a Internet."
+          },
+          {
+            "id": "b",
+            "text": "Es una dirección privada válida de Clase B.",
+            "ok": false,
+            "fb": "Las privadas RFC 1918 son 10/8, 172.16/12 y 192.168/16."
+          },
+          {
+            "id": "c",
+            "text": "Se autoconfiguró en link-local (APIPA) porque no obtuvo respuesta DHCP.",
+            "ok": true,
+            "fb": "Exacto: conviene revisar conectividad al servidor DHCP."
+          }
         ]
+      },
+      "lessonRef": {
+        "id": "redes-m03-l3",
+        "label": "M03 · C3 · Rangos utilizables"
       }
     },
     {
@@ -226,10 +464,29 @@
       "exercise": {
         "prompt": "Un equipo 192.168.40.10/24 tiene configurado GW = 192.168.40.99 (IP inexistente). ¿Qué sigue operando?",
         "options": [
-          { "id": "a", "text": "El ping a otros hosts dentro de 192.168.40.0/24.", "ok": true, "fb": "Correcto: los destinos locales se resuelven directo por ARP sin usar el gateway." },
-          { "id": "b", "text": "El tráfico hacia Internet porque el switch corrige el gateway.", "ok": false, "fb": "Un switch L2 no redirige hacia routers ni corrige gateways." },
-          { "id": "c", "text": "Ninguna conexión funciona, ni siquiera en la LAN local.", "ok": false, "fb": "Un gateway erróneo afecta solo destinos fuera de la subred local." }
+          {
+            "id": "a",
+            "text": "El ping a otros hosts dentro de 192.168.40.0/24.",
+            "ok": true,
+            "fb": "Correcto: los destinos locales se resuelven directo por ARP sin usar el gateway."
+          },
+          {
+            "id": "b",
+            "text": "El tráfico hacia Internet porque el switch corrige el gateway.",
+            "ok": false,
+            "fb": "Un switch L2 no redirige hacia routers ni corrige gateways."
+          },
+          {
+            "id": "c",
+            "text": "Ninguna conexión funciona, ni siquiera en la LAN local.",
+            "ok": false,
+            "fb": "Un gateway erróneo afecta solo destinos fuera de la subred local."
+          }
         ]
+      },
+      "lessonRef": {
+        "id": "redes-m04-l1",
+        "label": "M04 · C1 · Local vs. remoto"
       }
     },
     {
@@ -243,12 +500,37 @@
         {
           "heading": "Tabla de rutas ejemplo (R1)",
           "table": {
-            "headers": ["Origen", "Destino / prefijo", "Siguiente salto", "Interfaz de salida"],
+            "headers": [
+              "Origen",
+              "Destino / prefijo",
+              "Siguiente salto",
+              "Interfaz de salida"
+            ],
             "rows": [
-              ["C (Conectada)", "10.1.0.0/24", "Directa", "Gi0/0 (LAN)"],
-              ["C (Conectada)", "10.255.0.0/30", "Directa", "Gi0/1 (WAN)"],
-              ["S (Estática)", "10.2.0.0/24", "10.255.0.2", "Gi0/1 (WAN)"],
-              ["S* (Por defecto)", "0.0.0.0/0", "10.255.0.2", "Gi0/1 (WAN)"]
+              [
+                "C (Conectada)",
+                "10.1.0.0/24",
+                "Directa",
+                "Gi0/0 (LAN)"
+              ],
+              [
+                "C (Conectada)",
+                "10.255.0.0/30",
+                "Directa",
+                "Gi0/1 (WAN)"
+              ],
+              [
+                "S (Estática)",
+                "10.2.0.0/24",
+                "10.255.0.2",
+                "Gi0/1 (WAN)"
+              ],
+              [
+                "S* (Por defecto)",
+                "0.0.0.0/0",
+                "10.255.0.2",
+                "Gi0/1 (WAN)"
+              ]
             ]
           }
         },
@@ -260,10 +542,29 @@
       "exercise": {
         "prompt": "¿Qué significa la letra 'C' en una tabla de enrutamiento?",
         "options": [
-          { "id": "a", "text": "Ruta crítica aprendida por Internet.", "ok": false, "fb": "No existe el código 'ruta crítica'." },
-          { "id": "b", "text": "Ruta conectada directamente a una interfaz activa del router.", "ok": true, "fb": "Exacto: el router la genera automáticamente al activar la interfaz con IP." },
-          { "id": "c", "text": "Ruta de respaldo comprimida.", "ok": false, "fb": "C siempre indica red directamente conectada." }
+          {
+            "id": "a",
+            "text": "Ruta crítica aprendida por Internet.",
+            "ok": false,
+            "fb": "No existe el código 'ruta crítica'."
+          },
+          {
+            "id": "b",
+            "text": "Ruta conectada directamente a una interfaz activa del router.",
+            "ok": true,
+            "fb": "Exacto: el router la genera automáticamente al activar la interfaz con IP."
+          },
+          {
+            "id": "c",
+            "text": "Ruta de respaldo comprimida.",
+            "ok": false,
+            "fb": "C siempre indica red directamente conectada."
+          }
         ]
+      },
+      "lessonRef": {
+        "id": "redes-m04-l2",
+        "label": "M04 · C2 · Interfaces del router"
       }
     },
     {
@@ -278,12 +579,37 @@
           "heading": "Búsqueda (lookup) frente a instalación previa",
           "text": "Primero el router decide qué rutas instalar en su tabla (comparando origen/distancia administrativa y métrica cuando hay dos rutas al MISMO prefijo). Una vez instaladas, al reenviar un paquete aplica coincidencia de prefijo más largo (LPM): gana la ruta con más bits coincidentes.",
           "table": {
-            "headers": ["Ruta en tabla", "Siguiente salto", "¿Coincide 10.20.4.200?", "¿Coincide 10.20.4.10?"],
+            "headers": [
+              "Ruta en tabla",
+              "Siguiente salto",
+              "¿Coincide 10.20.4.200?",
+              "¿Coincide 10.20.4.10?"
+            ],
             "rows": [
-              ["0.0.0.0/0 (default)", "ISP", "Sí (0 bits)", "Sí (0 bits)"],
-              ["10.20.0.0/16", "Core-A", "Sí (16 bits)", "Sí (16 bits)"],
-              ["10.20.4.0/24", "Sede-B", "Sí (24 bits)", "Sí (24 bits) ← gana"],
-              ["10.20.4.128/25", "Lab-C", "Sí (25 bits) ← gana", "No (.10 < .128)"]
+              [
+                "0.0.0.0/0 (default)",
+                "ISP",
+                "Sí (0 bits)",
+                "Sí (0 bits)"
+              ],
+              [
+                "10.20.0.0/16",
+                "Core-A",
+                "Sí (16 bits)",
+                "Sí (16 bits)"
+              ],
+              [
+                "10.20.4.0/24",
+                "Sede-B",
+                "Sí (24 bits)",
+                "Sí (24 bits) ← gana"
+              ],
+              [
+                "10.20.4.128/25",
+                "Lab-C",
+                "Sí (25 bits) ← gana",
+                "No (.10 < .128)"
+              ]
             ]
           }
         }
@@ -291,10 +617,29 @@
       "exercise": {
         "prompt": "Con la tabla anterior, ¿por qué siguiente salto saldrá un paquete destinado a 198.51.100.7?",
         "options": [
-          { "id": "a", "text": "Lab-C (/25).", "ok": false, "fb": "198.51.100.7 no coincide con 10.20.4.128/25." },
-          { "id": "b", "text": "Core-A (/16).", "ok": false, "fb": "198.51.100.7 no coincide con 10.20.0.0/16." },
-          { "id": "c", "text": "ISP (ruta por defecto 0.0.0.0/0).", "ok": true, "fb": "Correcto: al no coincidir ninguna ruta específica, se usa 0.0.0.0/0." }
+          {
+            "id": "a",
+            "text": "Lab-C (/25).",
+            "ok": false,
+            "fb": "198.51.100.7 no coincide con 10.20.4.128/25."
+          },
+          {
+            "id": "b",
+            "text": "Core-A (/16).",
+            "ok": false,
+            "fb": "198.51.100.7 no coincide con 10.20.0.0/16."
+          },
+          {
+            "id": "c",
+            "text": "ISP (ruta por defecto 0.0.0.0/0).",
+            "ok": true,
+            "fb": "Correcto: al no coincidir ninguna ruta específica, se usa 0.0.0.0/0."
+          }
         ]
+      },
+      "lessonRef": {
+        "id": "redes-m04-l3",
+        "label": "M04 · C3 · Rutas estáticas"
       }
     },
     {
@@ -318,10 +663,29 @@
       "exercise": {
         "prompt": "En un diagnóstico con R1 bien configurado y R2 sin ruta hacia 10.1.0.0/24, ¿qué afirmación es verdadera?",
         "options": [
-          { "id": "a", "text": "El Echo Request llega a PC-B, pero el Echo Reply se descarta en R2.", "ok": true, "fb": "Exacto: la comunicación IP es unidireccional en falla; se requiere ida y retorno." },
-          { "id": "b", "text": "El paquete nunca sale de PC-A.", "ok": false, "fb": "La ida sí tiene ruta completa hasta PC-B." },
-          { "id": "c", "text": "R2 envía automáticamente el paquete de vuelta al router por el que ingresó.", "ok": false, "fb": "Los routers deciden el reenvío únicamente consultando su tabla de rutas por IP destino." }
+          {
+            "id": "a",
+            "text": "El Echo Request llega a PC-B, pero el Echo Reply se descarta en R2.",
+            "ok": true,
+            "fb": "Exacto: la comunicación IP es unidireccional en falla; se requiere ida y retorno."
+          },
+          {
+            "id": "b",
+            "text": "El paquete nunca sale de PC-A.",
+            "ok": false,
+            "fb": "La ida sí tiene ruta completa hasta PC-B."
+          },
+          {
+            "id": "c",
+            "text": "R2 envía automáticamente el paquete de vuelta al router por el que ingresó.",
+            "ok": false,
+            "fb": "Los routers deciden el reenvío únicamente consultando su tabla de rutas por IP destino."
+          }
         ]
+      },
+      "lessonRef": {
+        "id": "redes-m04-l4",
+        "label": "M04 · C4 · Diagnóstico de retorno"
       }
     },
     {
@@ -335,11 +699,27 @@
         {
           "heading": "Comparación conceptual RIP vs. OSPF",
           "table": {
-            "headers": ["Aspecto", "RIP (vector distancia)", "OSPF (estado de enlace)"],
+            "headers": [
+              "Aspecto",
+              "RIP (vector distancia)",
+              "OSPF (estado de enlace)"
+            ],
             "rows": [
-              ["Información intercambiada", "Rutas resumidas a vecinos directos", "Estado de enlaces para construir mapa común"],
-              ["Métrica", "Cantidad de saltos (routers)", "Costo acumulado (ligado al ancho de banda)"],
-              ["Ejemplo 2 caminos", "Prefiere 2 saltos lentos antes que 3 rápidos", "Prefiere 3 saltos de fibra frente a 2 enlaces lentos"]
+              [
+                "Información intercambiada",
+                "Rutas resumidas a vecinos directos",
+                "Estado de enlaces para construir mapa común"
+              ],
+              [
+                "Métrica",
+                "Cantidad de saltos (routers)",
+                "Costo acumulado (ligado al ancho de banda)"
+              ],
+              [
+                "Ejemplo 2 caminos",
+                "Prefiere 2 saltos lentos antes que 3 rápidos",
+                "Prefiere 3 saltos de fibra frente a 2 enlaces lentos"
+              ]
             ]
           }
         },
@@ -351,10 +731,29 @@
       "exercise": {
         "prompt": "Si un enlace cae en una red con enrutamiento dinámico OSPF, ¿qué describe mejor la convergencia?",
         "options": [
-          { "id": "a", "text": "El apagado manual de todas las interfaces para evitar bucles.", "ok": false, "fb": "La convergencia ocurre de forma automática sin apagar la red." },
-          { "id": "b", "text": "El proceso mediante el cual los routers recalculan y estabilizan una ruta alternativa consistente.", "ok": true, "fb": "Correcto: los protocolos dinámicos actualizan las tablas automáticamente tras un cambio." },
-          { "id": "c", "text": "El cambio automático de direcciones IP en los PCs clientes.", "ok": false, "fb": "Las IP de los hosts no cambian al recalcular rutas." }
+          {
+            "id": "a",
+            "text": "El apagado manual de todas las interfaces para evitar bucles.",
+            "ok": false,
+            "fb": "La convergencia ocurre de forma automática sin apagar la red."
+          },
+          {
+            "id": "b",
+            "text": "El proceso mediante el cual los routers recalculan y estabilizan una ruta alternativa consistente.",
+            "ok": true,
+            "fb": "Correcto: los protocolos dinámicos actualizan las tablas automáticamente tras un cambio."
+          },
+          {
+            "id": "c",
+            "text": "El cambio automático de direcciones IP en los PCs clientes.",
+            "ok": false,
+            "fb": "Las IP de los hosts no cambian al recalcular rutas."
+          }
         ]
+      },
+      "lessonRef": {
+        "id": "redes-m04-l3",
+        "label": "M04 · C3 · Rutas estáticas"
       }
     },
     {
@@ -368,11 +767,35 @@
         {
           "heading": "Tabla por salto (PC-A → R1 → R2 → PC-B)",
           "table": {
-            "headers": ["Tramo", "IP orig → dest", "MAC orig → dest", "Interfaz salida", "TTL"],
+            "headers": [
+              "Tramo",
+              "IP orig → dest",
+              "MAC orig → dest",
+              "Interfaz salida",
+              "TTL"
+            ],
             "rows": [
-              ["PC-A → R1", "10.1.0.10 → 10.2.0.20", "MAC-A → MAC-R1-L", "PC-A Fa0", "64"],
-              ["R1 → R2", "10.1.0.10 → 10.2.0.20", "MAC-R1-W → MAC-R2-W", "R1 Gi0/1", "63"],
-              ["R2 → PC-B", "10.1.0.10 → 10.2.0.20", "MAC-R2-L → MAC-B", "R2 Gi0/0", "62"]
+              [
+                "PC-A → R1",
+                "10.1.0.10 → 10.2.0.20",
+                "MAC-A → MAC-R1-L",
+                "PC-A Fa0",
+                "64"
+              ],
+              [
+                "R1 → R2",
+                "10.1.0.10 → 10.2.0.20",
+                "MAC-R1-W → MAC-R2-W",
+                "R1 Gi0/1",
+                "63"
+              ],
+              [
+                "R2 → PC-B",
+                "10.1.0.10 → 10.2.0.20",
+                "MAC-R2-L → MAC-B",
+                "R2 Gi0/0",
+                "62"
+              ]
             ]
           }
         },
@@ -384,10 +807,29 @@
       "exercise": {
         "prompt": "Cuando R1 reenvía un paquete IP desde la LAN hacia R2, ¿qué par de datos modifica?",
         "options": [
-          { "id": "a", "text": "Reescribe las direcciones IP origen y destino.", "ok": false, "fb": "Sin NAT, las IP origen y destino se mantienen extremo a extremo." },
-          { "id": "b", "text": "Cambia la IP origen pero mantiene el TTL fijo.", "ok": false, "fb": "Cada salto de router siempre decrementa el TTL." },
-          { "id": "c", "text": "Reemplaza las MAC de capa 2 por las del siguiente enlace y decrementa TTL en 1.", "ok": true, "fb": "Exacto: L2 cambia en cada enlace; las IP extremo a extremo se conservan." }
+          {
+            "id": "a",
+            "text": "Reescribe las direcciones IP origen y destino.",
+            "ok": false,
+            "fb": "Sin NAT, las IP origen y destino se mantienen extremo a extremo."
+          },
+          {
+            "id": "b",
+            "text": "Cambia la IP origen pero mantiene el TTL fijo.",
+            "ok": false,
+            "fb": "Cada salto de router siempre decrementa el TTL."
+          },
+          {
+            "id": "c",
+            "text": "Reemplaza las MAC de capa 2 por las del siguiente enlace y decrementa TTL en 1.",
+            "ok": true,
+            "fb": "Exacto: L2 cambia en cada enlace; las IP extremo a extremo se conservan."
+          }
         ]
+      },
+      "lessonRef": {
+        "id": "redes-m04-l4",
+        "label": "M04 · C4 · Diagnóstico de retorno"
       }
     },
     {
@@ -401,10 +843,22 @@
         {
           "heading": "Antes y después de separar en VLAN 10 y VLAN 20",
           "table": {
-            "headers": ["Escenario", "Quién recibe un ARP Request de PC-V10-1", "Dominios de broadcast"],
+            "headers": [
+              "Escenario",
+              "Quién recibe un ARP Request de PC-V10-1",
+              "Dominios de broadcast"
+            ],
             "rows": [
-              ["Sin VLAN (todos en VLAN 1)", "Todos los puertos del switch (V10 y V20)", "1 solo dominio grande"],
-              ["Con VLAN 10 y VLAN 20", "Solo los demás puertos de VLAN 10", "2 dominios separados"]
+              [
+                "Sin VLAN (todos en VLAN 1)",
+                "Todos los puertos del switch (V10 y V20)",
+                "1 solo dominio grande"
+              ],
+              [
+                "Con VLAN 10 y VLAN 20",
+                "Solo los demás puertos de VLAN 10",
+                "2 dominios separados"
+              ]
             ]
           }
         },
@@ -416,10 +870,29 @@
       "exercise": {
         "prompt": "PC-1 (VLAN 10) envía un broadcast ARP en un switch con PC-2 (VLAN 10) y PC-3 (VLAN 20). ¿Quién lo recibe?",
         "options": [
-          { "id": "a", "text": "Solo PC-2 (misma VLAN 10).", "ok": true, "fb": "Correcto: el switch confina las difusiones dentro de cada VLAN." },
-          { "id": "b", "text": "PC-2 y PC-3 por estar conectados físicamente al mismo switch.", "ok": false, "fb": "Las VLAN separan lógicamente un mismo switch físico." },
-          { "id": "c", "text": "Solo PC-3 porque la difusión salta entre VLANs.", "ok": false, "fb": "Nunca cruza de VLAN sin enrutamiento de capa 3." }
+          {
+            "id": "a",
+            "text": "Solo PC-2 (misma VLAN 10).",
+            "ok": true,
+            "fb": "Correcto: el switch confina las difusiones dentro de cada VLAN."
+          },
+          {
+            "id": "b",
+            "text": "PC-2 y PC-3 por estar conectados físicamente al mismo switch.",
+            "ok": false,
+            "fb": "Las VLAN separan lógicamente un mismo switch físico."
+          },
+          {
+            "id": "c",
+            "text": "Solo PC-3 porque la difusión salta entre VLANs.",
+            "ok": false,
+            "fb": "Nunca cruza de VLAN sin enrutamiento de capa 3."
+          }
         ]
+      },
+      "lessonRef": {
+        "id": "redes-m05-l1",
+        "label": "M05 · C1 · Dominios de broadcast"
       }
     },
     {
@@ -443,10 +916,29 @@
       "exercise": {
         "prompt": "¿Qué dispositivos ven normalmente la etiqueta 802.1Q de 4 bytes?",
         "options": [
-          { "id": "a", "text": "Solo los PCs de destino en puertos de acceso.", "ok": false, "fb": "Los puertos de acceso quitan la etiqueta antes de entregar al PC." },
-          { "id": "b", "text": "Los switches al cruzar el enlace troncal.", "ok": true, "fb": "Exacto: la etiqueta 802.1Q identifica la VLAN mientras cruza el trunk." },
-          { "id": "c", "text": "Únicamente los servidores DNS externos.", "ok": false, "fb": "DNS opera en capa de aplicación sobre IP, lejos de las etiquetas L2." }
+          {
+            "id": "a",
+            "text": "Solo los PCs de destino en puertos de acceso.",
+            "ok": false,
+            "fb": "Los puertos de acceso quitan la etiqueta antes de entregar al PC."
+          },
+          {
+            "id": "b",
+            "text": "Los switches al cruzar el enlace troncal.",
+            "ok": true,
+            "fb": "Exacto: la etiqueta 802.1Q identifica la VLAN mientras cruza el trunk."
+          },
+          {
+            "id": "c",
+            "text": "Únicamente los servidores DNS externos.",
+            "ok": false,
+            "fb": "DNS opera en capa de aplicación sobre IP, lejos de las etiquetas L2."
+          }
         ]
+      },
+      "lessonRef": {
+        "id": "redes-m05-l3",
+        "label": "M05 · C3 · Enlaces troncales"
       }
     },
     {
@@ -470,10 +962,29 @@
       "exercise": {
         "prompt": "¿Qué información esencial puede entregar DHCP además de la dirección IP?",
         "options": [
-          { "id": "a", "text": "Contraseña del router y claves privadas TLS.", "ok": false, "fb": "DHCP nunca distribuye credenciales ni claves." },
-          { "id": "b", "text": "Únicamente la dirección MAC del servidor.", "ok": false, "fb": "La MAC no es un parámetro lógico de configuración IP." },
-          { "id": "c", "text": "Máscara, puerta de enlace (gateway), servidor DNS y tiempo de concesión.", "ok": true, "fb": "Correcto: sin esos parámetros el host queda incompleto para salir de su subred o resolver nombres." }
+          {
+            "id": "a",
+            "text": "Contraseña del router y claves privadas TLS.",
+            "ok": false,
+            "fb": "DHCP nunca distribuye credenciales ni claves."
+          },
+          {
+            "id": "b",
+            "text": "Únicamente la dirección MAC del servidor.",
+            "ok": false,
+            "fb": "La MAC no es un parámetro lógico de configuración IP."
+          },
+          {
+            "id": "c",
+            "text": "Máscara, puerta de enlace (gateway), servidor DNS y tiempo de concesión.",
+            "ok": true,
+            "fb": "Correcto: sin esos parámetros el host queda incompleto para salir de su subred o resolver nombres."
+          }
         ]
+      },
+      "lessonRef": {
+        "id": "redes-m06-l2",
+        "label": "M06 · C2 · DHCP local"
       }
     },
     {
@@ -487,10 +998,25 @@
         {
           "heading": "Dos casos reales contrastados",
           "table": {
-            "headers": ["Caso", "Prueba ping IP", "Consulta DNS", "Causa / siguiente paso"],
+            "headers": [
+              "Caso",
+              "Prueba ping IP",
+              "Consulta DNS",
+              "Causa / siguiente paso"
+            ],
             "rows": [
-              ["A: no resuelve", "ping 203.0.113.42 → OK", "biblio.example → NXDOMAIN", "Falta el registro A (o nombre mal escrito); revisar zona autoritativa."],
-              ["B: IP errónea", "ping 203.0.113.88 → OK", "biblio.example → 203.0.113.42 (TTL 86400)", "Registro A desactualizado o caché con TTL largo; actualizar registro y esperar TTL."]
+              [
+                "A: no resuelve",
+                "ping 203.0.113.42 → OK",
+                "biblio.example → NXDOMAIN",
+                "Falta el registro A (o nombre mal escrito); revisar zona autoritativa."
+              ],
+              [
+                "B: IP errónea",
+                "ping 203.0.113.88 → OK",
+                "biblio.example → 203.0.113.42 (TTL 86400)",
+                "Registro A desactualizado o caché con TTL largo; actualizar registro y esperar TTL."
+              ]
             ]
           }
         },
@@ -502,10 +1028,29 @@
       "exercise": {
         "prompt": "Un usuario llega por IP (203.0.113.88) pero `dig app.faronorte.example` devuelve `203.0.113.42`. ¿Qué ocurre?",
         "options": [
-          { "id": "a", "text": "Hay un corte de cable en el switch de acceso.", "ok": false, "fb": "Si responde por IP, la conectividad física y L3 funcionan." },
-          { "id": "b", "text": "El registro DNS A o la caché todavía apuntan a la IP antigua.", "ok": true, "fb": "Exacto: toca comprobar el registro A en el autoritativo y el TTL restante." },
-          { "id": "c", "text": "El protocolo ICMP está bloqueando las consultas DNS.", "ok": false, "fb": "ICMP no bloquea DNS." }
+          {
+            "id": "a",
+            "text": "Hay un corte de cable en el switch de acceso.",
+            "ok": false,
+            "fb": "Si responde por IP, la conectividad física y L3 funcionan."
+          },
+          {
+            "id": "b",
+            "text": "El registro DNS A o la caché todavía apuntan a la IP antigua.",
+            "ok": true,
+            "fb": "Exacto: toca comprobar el registro A en el autoritativo y el TTL restante."
+          },
+          {
+            "id": "c",
+            "text": "El protocolo ICMP está bloqueando las consultas DNS.",
+            "ok": false,
+            "fb": "ICMP no bloquea DNS."
+          }
         ]
+      },
+      "lessonRef": {
+        "id": "redes-m06-l3",
+        "label": "M06 · C3 · DNS básico"
       }
     },
     {
@@ -519,13 +1064,31 @@
         {
           "heading": "Conceptos clave de ACL",
           "table": {
-            "headers": ["Concepto", "Qué significa en la práctica"],
+            "headers": [
+              "Concepto",
+              "Qué significa en la práctica"
+            ],
             "rows": [
-              ["Primera coincidencia", "La ACL se lee de arriba abajo y se detiene en la primera regla que calza."],
-              ["Denegación implícita", "Al final de toda ACL existe un deny any oculto: lo no permitido se bloquea."],
-              ["Estándar vs. extendida", "Estándar filtra solo IP origen; extendida filtra origen, destino, protocolo y puerto."],
-              ["Wildcard", "Inversa de la máscara: 0.0.0.255 equivale a /24 (exige coincidir los primeros 3 octetos)."],
-              ["Dirección (in / out)", "in evalúa el tráfico que entra a la interfaz antes de enrutar; out al salir."]
+              [
+                "Primera coincidencia",
+                "La ACL se lee de arriba abajo y se detiene en la primera regla que calza."
+              ],
+              [
+                "Denegación implícita",
+                "Al final de toda ACL existe un deny any oculto: lo no permitido se bloquea."
+              ],
+              [
+                "Estándar vs. extendida",
+                "Estándar filtra solo IP origen; extendida filtra origen, destino, protocolo y puerto."
+              ],
+              [
+                "Wildcard",
+                "Inversa de la máscara: 0.0.0.255 equivale a /24 (exige coincidir los primeros 3 octetos)."
+              ],
+              [
+                "Dirección (in / out)",
+                "in evalúa el tráfico que entra a la interfaz antes de enrutar; out al salir."
+              ]
             ]
           }
         },
@@ -536,11 +1099,31 @@
         {
           "heading": "Evaluación de flujos",
           "table": {
-            "headers": ["Origen", "Destino", "Servicio", "Resultado"],
+            "headers": [
+              "Origen",
+              "Destino",
+              "Servicio",
+              "Resultado"
+            ],
             "rows": [
-              ["10.10.20.15", "10.50.0.10", "HTTPS (TCP/443)", "Permitido (regla 10)"],
-              ["10.10.20.15", "10.50.0.10", "SSH (TCP/22)", "Denegado (implícita)"],
-              ["10.10.30.15", "10.50.0.10", "HTTPS (TCP/443)", "Denegado (implícita: otra subred)"]
+              [
+                "10.10.20.15",
+                "10.50.0.10",
+                "HTTPS (TCP/443)",
+                "Permitido (regla 10)"
+              ],
+              [
+                "10.10.20.15",
+                "10.50.0.10",
+                "SSH (TCP/22)",
+                "Denegado (implícita)"
+              ],
+              [
+                "10.10.30.15",
+                "10.50.0.10",
+                "HTTPS (TCP/443)",
+                "Denegado (implícita: otra subred)"
+              ]
             ]
           }
         }
@@ -548,10 +1131,29 @@
       "exercise": {
         "prompt": "En la ACL anterior, ¿qué wildcard coincide exactamente con la subred 10.10.20.0/24?",
         "options": [
-          { "id": "a", "text": "255.255.255.0", "ok": false, "fb": "Esa es la máscara de subred normal, no la máscara wildcard." },
-          { "id": "b", "text": "0.0.0.255", "ok": true, "fb": "Correcto: 0 exige coincidencia exacta y 255 ignora el último octeto." },
-          { "id": "c", "text": "0.0.255.255", "ok": false, "fb": "0.0.255.255 equivale a un /16." }
+          {
+            "id": "a",
+            "text": "255.255.255.0",
+            "ok": false,
+            "fb": "Esa es la máscara de subred normal, no la máscara wildcard."
+          },
+          {
+            "id": "b",
+            "text": "0.0.0.255",
+            "ok": true,
+            "fb": "Correcto: 0 exige coincidencia exacta y 255 ignora el último octeto."
+          },
+          {
+            "id": "c",
+            "text": "0.0.255.255",
+            "ok": false,
+            "fb": "0.0.255.255 equivale a un /16."
+          }
         ]
+      },
+      "lessonRef": {
+        "id": "redes-m08-l2",
+        "label": "M08 · C2 · Hipótesis y ACL"
       }
     },
     {
@@ -566,10 +1168,22 @@
         {
           "heading": "Comparación directa",
           "table": {
-            "headers": ["Tipo", "Extremos", "Cuándo se usa"],
+            "headers": [
+              "Tipo",
+              "Extremos",
+              "Cuándo se usa"
+            ],
             "rows": [
-              ["Sitio a sitio", "Router Sede A ↔ Router Sede B", "Conexión permanente entre oficinas o sucursales."],
-              ["Acceso remoto", "Equipo usuario ↔ Gateway VPN", "Trabajadores remotos bajo demanda desde redes públicas."]
+              [
+                "Sitio a sitio",
+                "Router Sede A ↔ Router Sede B",
+                "Conexión permanente entre oficinas o sucursales."
+              ],
+              [
+                "Acceso remoto",
+                "Equipo usuario ↔ Gateway VPN",
+                "Trabajadores remotos bajo demanda desde redes públicas."
+              ]
             ]
           }
         },
@@ -581,10 +1195,29 @@
       "exercise": {
         "prompt": "¿Qué propiedad crítica NO entrega GRE por sí solo al atravesar Internet?",
         "options": [
-          { "id": "a", "text": "Encapsular paquetes IP dentro de otro encabezado IP.", "ok": false, "fb": "Encapsular sí es exactamente lo que hace GRE." },
-          { "id": "b", "text": "Crear un enlace lógico punto a punto entre dos routers.", "ok": false, "fb": "GRE crea ese túnel lógico." },
-          { "id": "c", "text": "Confidencialidad (cifrado) e integridad frente a interceptación.", "ok": true, "fb": "Exacto: para proteger el contenido se necesita IPsec u otro protocolo cifrado." }
+          {
+            "id": "a",
+            "text": "Encapsular paquetes IP dentro de otro encabezado IP.",
+            "ok": false,
+            "fb": "Encapsular sí es exactamente lo que hace GRE."
+          },
+          {
+            "id": "b",
+            "text": "Crear un enlace lógico punto a punto entre dos routers.",
+            "ok": false,
+            "fb": "GRE crea ese túnel lógico."
+          },
+          {
+            "id": "c",
+            "text": "Confidencialidad (cifrado) e integridad frente a interceptación.",
+            "ok": true,
+            "fb": "Exacto: para proteger el contenido se necesita IPsec u otro protocolo cifrado."
+          }
         ]
+      },
+      "lessonRef": {
+        "id": "redes-m08-l3",
+        "label": "M08 · C3 · Reparación y VPN"
       }
     },
     {
@@ -598,11 +1231,27 @@
         {
           "heading": "Distinción de las tres leyes (fuentes oficiales BCN / Ley Chile)",
           "table": {
-            "headers": ["Norma", "Foco principal", "Qué orienta tu trabajo técnico"],
+            "headers": [
+              "Norma",
+              "Foco principal",
+              "Qué orienta tu trabajo técnico"
+            ],
             "rows": [
-              ["Ley N° 21.663 (Marco de Ciberseguridad)", "Prevención, gestión de riesgos, respuesta y notificación ante incidentes (ANCI / CSIRT) para servicios esenciales y OIV.", "Implementar controles permanentes, reportar incidentes oportunamente y contener daños."],
-              ["Ley N° 21.719 (Protección de Datos Personales)", "Tratamiento lícito, finalidad, proporcionalidad/minimización, seguridad y derechos de titulares (crea la Agencia de Protección de Datos).", "Minimizar datos en logs y capturas, usar solo lo necesario para el diagnóstico y proteger su confidencialidad."],
-              ["Ley N° 21.459 (Delitos Informáticos)", "Tipifica conductas sin autorización: acceso ilícito, interceptación ilícita, ataque a integridad de datos o sistemas, falsificación, fraude, receptación y abuso de dispositivos.", "Nunca acceder a sistemas ni interceptar tráfico no público sin autorización expresa y documentada."]
+              [
+                "Ley N° 21.663 (Marco de Ciberseguridad)",
+                "Prevención, gestión de riesgos, respuesta y notificación ante incidentes (ANCI / CSIRT) para servicios esenciales y OIV.",
+                "Implementar controles permanentes, reportar incidentes oportunamente y contener daños."
+              ],
+              [
+                "Ley N° 21.719 (Protección de Datos Personales)",
+                "Tratamiento lícito, finalidad, proporcionalidad/minimización, seguridad y derechos de titulares (crea la Agencia de Protección de Datos).",
+                "Minimizar datos en logs y capturas, usar solo lo necesario para el diagnóstico y proteger su confidencialidad."
+              ],
+              [
+                "Ley N° 21.459 (Delitos Informáticos)",
+                "Tipifica conductas sin autorización: acceso ilícito, interceptación ilícita, ataque a integridad de datos o sistemas, falsificación, fraude, receptación y abuso de dispositivos.",
+                "Nunca acceder a sistemas ni interceptar tráfico no público sin autorización expresa y documentada."
+              ]
             ]
           }
         },
@@ -613,11 +1262,23 @@
         {
           "heading": "Fuentes oficiales consultadas",
           "table": {
-            "headers": ["Ley", "Referencia oficial"],
+            "headers": [
+              "Ley",
+              "Referencia oficial"
+            ],
             "rows": [
-              ["Ley 21.663", "Biblioteca del Congreso Nacional de Chile (Ley Chile — https://www.bcn.cl/leychile), Ley Marco de Ciberseguridad y ANCI."],
-              ["Ley 21.719", "Biblioteca del Congreso Nacional de Chile (Ley Chile — https://www.bcn.cl/leychile), reforma Ley 19.628 sobre Protección de Datos Personales."],
-              ["Ley 21.459", "Biblioteca del Congreso Nacional de Chile (Ley Chile — https://www.bcn.cl/leychile), Establece Normas sobre Delitos Informáticos (estándar Convenio de Budapest)."]
+              [
+                "Ley 21.663",
+                "Biblioteca del Congreso Nacional de Chile (Ley Chile — https://www.bcn.cl/leychile), Ley Marco de Ciberseguridad y ANCI."
+              ],
+              [
+                "Ley 21.719",
+                "Biblioteca del Congreso Nacional de Chile (Ley Chile — https://www.bcn.cl/leychile), reforma Ley 19.628 sobre Protección de Datos Personales."
+              ],
+              [
+                "Ley 21.459",
+                "Biblioteca del Congreso Nacional de Chile (Ley Chile — https://www.bcn.cl/leychile), Establece Normas sobre Delitos Informáticos (estándar Convenio de Budapest)."
+              ]
             ]
           }
         }
@@ -625,10 +1286,29 @@
       "exercise": {
         "prompt": "En el caso ficticio, descubres que necesitas revisar registros de otro departamento fuera de tu permiso actual. ¿Qué corresponde hacer?",
         "options": [
-          { "id": "a", "text": "Usar una cuenta compartida de soporte para no retrasar el diagnóstico.", "ok": false, "fb": "Exceder la autorización rompe trazabilidad y puede constituir acceso ilícito." },
-          { "id": "b", "text": "Solicitar autorización formal acotada al alcance y revisar solo los campos mínimos necesarios.", "ok": true, "fb": "Exacto: alinea autorización (21.459), minimización de datos (21.719) y control de incidentes (21.663)." },
-          { "id": "c", "text": "Exportar toda la base de usuarios a tu laptop personal para analizarla con calma.", "ok": false, "fb": "Viola proporcionalidad, minimización y seguridad de datos personales." }
+          {
+            "id": "a",
+            "text": "Usar una cuenta compartida de soporte para no retrasar el diagnóstico.",
+            "ok": false,
+            "fb": "Exceder la autorización rompe trazabilidad y puede constituir acceso ilícito."
+          },
+          {
+            "id": "b",
+            "text": "Solicitar autorización formal acotada al alcance y revisar solo los campos mínimos necesarios.",
+            "ok": true,
+            "fb": "Exacto: alinea autorización (21.459), minimización de datos (21.719) y control de incidentes (21.663)."
+          },
+          {
+            "id": "c",
+            "text": "Exportar toda la base de usuarios a tu laptop personal para analizarla con calma.",
+            "ok": false,
+            "fb": "Viola proporcionalidad, minimización y seguridad de datos personales."
+          }
         ]
+      },
+      "lessonRef": {
+        "id": "redes-m08-l3",
+        "label": "M08 · C3 · Reparación y marco legal"
       }
     }
   ]

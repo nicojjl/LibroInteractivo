@@ -1,42 +1,50 @@
 # Matriz de auditoría de autoaprendizaje · Redes de computadoras
 
-Evaluación del bloque de guías prácticas (`19–44`), casos de mesa (`45`), ayuda graduada (`46`), banco de errores (`47`), repasos intercalados (`48`), casos integradores (`50`) y certamen final de diagnóstico (`51`) para confirmar que cada tema permite aprender de forma autónoma: **mecanismo + predicción + evidencia + transferencia a otro caso**.
+Evaluación completa de las **32 clases** (`M01–M08`), las **26 guías prácticas** (`19–44`) y las actividades de cierre (`45–51`). Cada fila comprueba el ciclo autónomo: **mecanismo explicado + predicción + evidencia + transferencia a otro caso**.
 
-| Tema / Guía | Habilidad que enseña | Mecanismo | Predicción / evidencia | Actividad que demuestra dominio |
-| :--- | :--- | :--- | :--- | :--- |
-| 19 · Binario con el tamaño justo | Convertir octetos y aplicar máscara AND | Tabla de pesos + 2 conversiones + AND | Cálculo en bits de `.70 AND .192` | Quiz: `100 AND 224 = 96` |
-| 20 · Máscara y prefijo | Derivar `/24`, `/26`, `/27` y explicar división por 2 | Relación `red + host = 32` | Tabla comparativa de `2^h` | Quiz: hosts útiles en `/27` |
-| 21 · Red, broadcast y hosts | Calcular rangos y reconocer bordes | Bloque + comprobación en bits | Borde `.128/26` | Quiz: validez de `.128/26` como host |
-| 22 · ¿Misma subred? | Comparar prefijos propios en ambos extremos | Figura `primera-lan.svg` + tabla asimétrica | Caso `/24` frente a `/25` | Quiz: por qué falla la comunicación asimétrica |
-| 23 · VLSM por capacidad | Ordenar grupos, alinear múltiplos y validar planes | Tabla de 3 grupos + Plan B alternativo | Comprobación de solapamientos | Quiz: error de alinear `/26` en `.32` |
-| 24 · Públicas, privadas y especiales | Clasificar alcances bajo CIDR sin clases A/B/C | Tabla RFC 1918 / loopback / link-local / 5737 | Escenario APIPA `169.254.44.18` | Quiz: diagnóstico de dirección link-local |
-| 25 · Puerta de enlace desde el host | Decidir ARP al destino vs. ARP al gateway | Regla de comparación con prefijo local | Gateway erróneo `.99` | Quiz: qué conexiones siguen funcionando |
-| 26 · Leer una tabla de rutas | Interpretar `C`, `S`, `S*`, salto e interfaz | Tabla R1 con 4 rutas | Trazado de 3 destinos | Quiz: significado del código `C` |
-| 27 · Prefijo más largo (LPM) | Elegir ruta más específica tras instalación | Tabla con `/0`, `/16`, `/24`, `/25` | Destinos `.200` vs `.10` | Quiz: destino sin coincidencia específica |
-| 28 · Rutas estáticas y retorno | Diagnosticar falta de ruta de retorno | Figura `rutas-retorno.svg` | Ida OK / descarte en R2 | Quiz: punto exacto de descarte |
-| 29 · Enrutamiento dinámico | Comparar saltos (RIP) vs. costo (OSPF) | Tabla conceptual + convergencia | Caída de enlace principal | Quiz: definición de convergencia |
-| 30 · Rastreo entre redes | Separar L2 (MAC por tramo) de L3 (IP) y TTL | Tabla por salto `PC-A → R1 → R2 → PC-B` | Comportamiento TTL=0 | Quiz: qué modifica R1 al reenviar |
-| 31 · Qué separa una VLAN | Distinguir dominio broadcast de subred IP | Tabla antes/después (VLAN 1 vs. 10/20) | Alcance de ARP Request | Quiz: quién recibe broadcast en VLAN 10 |
-| 32 · Acceso y troncales | Ubicar etiqueta 802.1Q y efecto de `allowed` | Figura `vlan-y-troncal.svg` | Tramo exacto con etiqueta | Quiz: qué equipo lee etiqueta 802.1Q |
-| 33 · Secuencia DHCP DORA | Explicar parámetros entregados además de IP | Figura `dhcp-dora.svg` | Concesión válida con GW erróneo | Quiz: parámetros que entrega DHCP |
-| 34 · DNS con dos fallos | Distinguir `NXDOMAIN` de registro A antiguo | Tabla contrastada + salida `dig` | Ping por IP OK vs. nombre erróneo | Quiz: diagnóstico ante IP antigua en `dig` |
-| 35 · ACL defensiva | Evaluar primera coincidencia, wildcard y `in`/`out` | Tabla de conceptos + ACL HTTPS + flujos | Matriz de 3 flujos | Quiz: wildcard de `/24` |
-| 36 · VPN sitio a sitio y remoto | Separar encapsulación (GRE) de cifrado (IPsec) | Figura `vpn-comparacion.svg` | Comparación de extremos | Quiz: propiedad ausente en GRE puro |
-| 37 · Marco chileno (21.663/719/459) | Delimitar autorización, minimización y reporte | Tabla oficial BCN + caso ficticio | Límite de acceso a logs | Quiz: acción correcta ante permiso insuficiente |
-| 38 · Comprimir y expandir IPv6 | Quitar ceros a la izquierda y usar `::` una vez | Pasos + caso inválido con doble `::` | Equivalencia por expansión | Quiz: identificar representación inválida |
-| 39 · `/64` y alcance link-local | Interpretar `fe80::` con identificador de interfaz | Tabla de 2 interfaces (`eth0`, `eth1`) | Selección de enlace | Quiz: por qué se exige `%interfaz` |
-| 40 · Descubrimiento de vecinos NDP | Diferenciar NS/NA multicast y DAD de ARP | Figura `ndp-ipv6.svg` | Eventos previos a ping IPv6 | Quiz: papel de DAD antes de asignar IP |
-| 41 · Diagnóstico doble pila | Evaluar IPv4 e IPv6 de forma independiente | Dos escenarios opuestos (solo v4 / solo v6) | Tabla de pruebas por pila | Quiz: validez de prueba positiva en una sola pila |
-| 42 · Rutina por capas | Elegir primera prueba que discrimine causas | Síntoma «no abre el portal» + árbol | Bifurcación según resultado | Quiz: prueba que separa L3 de DNS |
-| 43 · Salidas anotadas | Extraer el campo exacto que respalda la hipótesis | `ipconfig`, MAC, rutas y `dig` anotados | Evidencia textual obligatoria | Quiz: citar línea que prueba ruta faltante |
-| 44 · Confirmar reparación | Registrar síntoma → causa → cambio → regresión | Caso troncal VLAN 20 restaurada | Prueba positiva + aislamiento | Quiz: verificación completa de troncal |
+## A. Las 32 clases troncales (`M01–M08`)
 
-## Cobertura práctica y evaluativa (`45–52`)
+| Ruta | Mecanismo explicado | Predicción antes del resultado | Evidencia | Ejercicio de transferencia | Estado |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `#redes-m01-l1` | PAN/LAN/WAN, roles switch/router/AP, OSI y TCP/IP | Puertos ocupados antes de conectar Est-C | `show vlan brief` | Calcular capacidad al sumar 6 PCs | Cumple (ampliada) |
+| `#redes-m01-l2` | Cobre UTP/STP, T568A/B, fibra monomodo/multimodo (`medio-fibra-optica.png`) | Error esperado sin cable | Salida `ping` L2/L1 vs. UP | Elegir medio para 450 m exterior | Cumple (ampliada) |
+| `#redes-m01-l3` | Pesos binarios, prefijo `/24` y `/26`, operación AND | Localidad de `.130/26` y conflicto duplicado | Figura `primera-lan.svg` + AND | Clasificar IP duplicada y `/26` | Cumple (ampliada) |
+| `#redes-m01-l4` | Qué valida `ping` (L1–L3) + TCP vs. UDP | Por qué responde `ping` y falla web | Salida ICMP Reply | Justificar UDP en DHCP/DNS | Cumple (ampliada) |
+| `#redes-m02-l1` | Encapsulación por capas, PDU y cambio de MAC en router | Qué encabezado cambia en R1 | `capas-encapsulacion.svg` | Explicar MAC destino = R2 | Cumple (ampliada) |
+| `#redes-m02-l2` | Aprender por MAC origen, inundar y reenviar unicast | Puertos de salida con tabla vacía/parcial | Traza tabla MAC paso a paso | Predecir envío PC-2 → PC-3 | Cumple (ampliada) |
+| `#redes-m02-l3` | ARP broadcast request / unicast reply + caché local | Por qué el 2.º ping omite ARP | `arp-y-ping.svg` + `arp -a` | Diagnosticar falta de ARP Reply | Cumple (ampliada) |
+| `#redes-m02-l4` | ICMP Echo/Unreachable/Time Exceeded + TTL | TTL esperado tras 2 saltos | Salida `Reply ... TTL=64` | Diferenciar timeout de host apagado | Cumple (ampliada) |
+| `#redes-m03-l1` | Relación `n + h = 32`, `2^h`, máscara por resta | Efecto de pasar `/27 → /26` | `bloques-ipv4.svg` | Derivar máscara y bloque de `/28` | Cumple (ampliada) |
+| `#redes-m03-l2` | Red (host=0), broadcast (host=1), `/30` y borde `.128` | Clasificar `.127/26` vs. `.129/26` | Comprobación en bits | Justificar `/30` entre routers | Cumple (ampliada) |
+| `#redes-m03-l3` | Capacidad mínima, RFC 1918/5737/APIPA y asimetría | Comunicación `/24` frente a `/25` | `misma-subred.svg` | Diagnosticar `169.254.*` | Cumple (ampliada) |
+| `#redes-m03-l4` | VLSM mayor a menor, alineación y Plan A/B | Invalidez de `.32/26` | Tabla de rangos alineados | Ubicar sala de 30 hosts en reserva | Cumple (ampliada) |
+| `#redes-m04-l1` | Decisión local/remota en el host y ARP al gateway | Qué tráfico sobrevive sin gateway | Comparación IP local vs. remota | Detectar gateway fuera de subred | Cumple (ampliada) |
+| `#redes-m04-l2` | `administratively down`, `down/down`, `up/up` y `/30` | Cuándo aparece la ruta `C` | `show ip interface brief` | Detectar `.1/30` vs. `.5/30` | Cumple (ampliada) |
+| `#redes-m04-l3` | Rutas `C`/`S`/`S*`, LPM y RIP vs. OSPF | Elección ante 2 saltos lentos vs. 3 fibra | `seleccion-ruta.svg` (tabla LPM) | Elegir salto para `198.51.100.7` | Cumple (ampliada) |
+| `#redes-m04-l4` | Simetría ida/retorno y `TTL = 0` ante bucles | Si llega Echo Request sin retorno | `rutas-retorno.svg` + tabla salto | Escribir `ip route` de retorno en R2 | Cumple (ampliada) |
+| `#redes-m05-l1` | Dominio broadcast L2 vs. subred L3 | Equipos que oyen ARP tras segmentar | Tabla antes/después V1 vs. V30/40 | Explicar fallo con misma IP y distinta VLAN | Cumple (ampliada) |
+| `#redes-m05-l2` | Puerto de acceso sin etiqueta vs. VLAN 1 por defecto | Si el PC necesita saber su VLAN | `show vlan brief` | Corregir puerto olvidado en VLAN 1 | Cumple (ampliada) |
+| `#redes-m05-l3` | Etiqueta 802.1Q en troncal y efecto de `allowed` | Tramo exacto con etiqueta 802.1Q | `vlan-y-troncal.svg` | Qué comando revisar con trunk `UP` | Cumple (ampliada) |
+| `#redes-m05-l4` | Matriz de verificación: 2 positivas + 1 negativa | Por qué no basta un solo `ping` | Plantilla síntoma → cierre | Detectar regresión tras editar `allowed` | Cumple (ampliada) |
+| `#redes-m06-l1` | Estática (infraestructura) vs. DHCP (clientes) y APIPA | Por qué el ámbito evita `.1–.99` | Plan `.5` estática + `.100–.120` | Diagnosticar `169.254.44.18` | Cumple (ampliada) |
+| `#redes-m06-l2` | DORA sobre UDP 67/68 y parámetros extra | Por qué `REQUEST` va en broadcast | `dhcp-dora.svg` + concesión | Resolver GW `.250` entregado por DHCP | Cumple (ampliada) |
+| `#redes-m06-l3` | Registros `A`/`AAAA`/`CNAME`/`MX`, TTL y `NXDOMAIN` | Capas ya probadas si `ping` IP OK | Salida `dig` con TTL 86400 | Planificar baja de TTL antes de migrar | Cumple (ampliada) |
+| `#redes-m06-l4` | Orden `ipconfig → ping GW/IP → dig/TCP 443` | Si revisar DNS cuando falla GW | Árbol de decisión 3 pasos | Elegir primera prueba discriminante | Cumple (ampliada) |
+| `#redes-m07-l1` | Reglas RFC 5952, ceros a la izquierda y un solo `::` | Por qué `::1::5` es inválida | Expansión a 8 hextetos | Expandir `fe80::10` y validar equivalencia | Cumple (ampliada) |
+| `#redes-m07-l2` | Prefijo `/64`, `fe80::/10` no enrutable y `%interfaz` | Cuál destino exige `%eth0` | Tabla `eth0` vs. `eth1` | Explicar alcance de `fe80::10` | Cumple (ampliada) |
+| `#redes-m07-l3` | NDP (NS multicast / NA unicast) y DAD | Eventos previos al 1.º ICMPv6 | `ndp-ipv6.svg` | Qué evita DAD ante IPv6 duplicada | Cumple (ampliada) |
+| `#redes-m07-l4` | Doble pila independiente (solo v4 vs. solo v6) | Si `ping` IPv4 valida IPv6 | Tabla Red A vs. Red B | Descartar cable cuando IPv6 sí pasa | Cumple (ampliada) |
+| `#redes-m08-l1` | Inventario verificado vs. plano antiguo | En cuál fuente confiar | Cita de discrepancia real | Listar 4 salidas mínimas de inventario | Cumple (ampliada) |
+| `#redes-m08-l2` | Hipótesis falsables + ACL (1.ª coincidencia/wildcard) | Flujo SSH ante ACL solo HTTPS | `orden-acl.svg` (tabla flujos) | Evaluar wildcard `/24` y `in`/`out` | Cumple (ampliada) |
+| `#redes-m08-l3` | Reparación ascendente + VPN (GRE vs. IPsec) | Riesgo de GRE puro en Internet | `vpn-comparacion.svg` | Justificar 1 cambio a la vez | Cumple (ampliada) |
+| `#redes-m08-l4` | Regresión + marco chileno (21.663/719/459) | Límites antes de capturar logs | Fuentes oficiales BCN + plantilla | Distinguir prueba de humo vs. regresión | Cumple (ampliada) |
 
-- **#45 Casos de mesa (`#redes-casos-mesa`):** 3 escenarios completos sin simulador con topología, configuración, registros y solución razonada.
-- **#46 Ayuda graduada (`#redes-ayuda-graduada`):** progresión *completo → incompleto con pistas → autónomo* en subredes, rutas y VLAN.
-- **#47 Banco de errores frecuentes (`#redes-errores`):** 6 errores clásicos con síntoma, prueba discriminante e indicio engañoso.
-- **#48 Repasos intercalados:** integrados en `#redes-casos-mesa` y `#redes-certamen-diagnostico` (distinguiendo VLAN vs. prefijo IP, retorno vs. gateway, DNS vs. ACL).
-- **#49 Distractores plausibles:** revisados en las guías `38–44` con retroalimentación que invalida cada opción con el dato concreto.
-- **#50 Casos integradores M01–M08 (`#redes-integradores`):** 8 casos nuevos con requisitos, rúbrica por criterio, solución y alternativas aceptadas.
-- **#51 Certamen final de diagnóstico (`#redes-certamen-diagnostico`):** 2 variantes equivalentes (A y B) con plano, inventario, salidas y 4 fallos independientes (direccionamiento, VLAN, enrutamiento, DNS).
+## B. Guías prácticas (`19–44`) y evaluaciones (`45–51`)
+
+- **26 guías (`#redes-guia-19`..`#redes-guia-44`):** todas enlazadas desde la clase que introduce su concepto (`relatedGuides`) y con enlace de vuelta (`lessonRef`). Distractores revisados con feedback que explica qué dato invalida cada opción.
+- **#45 Casos de mesa e intercalados (`#redes-casos-mesa`):** 3 escenarios completos sin simulador con registros `show vlan brief`, `show ip route` y `dig`, predicción y solución desplegable.
+- **#46 Ayuda graduada (`#redes-ayuda-graduada`):** progresión *completo → incompleto (pista + solución desplegable) → autónomo (solución desplegable separada)*.
+- **#47 Banco de errores frecuentes (`#redes-errores`):** 6 fallos clásicos con síntoma, prueba discriminante e indicio engañoso.
+- **#48 Repasos intercalados:** presentes en las **32 clases** (`interleavedReview`) y en `#redes-casos-mesa`.
+- **#50 Casos integradores M01–M08 (`#redes-integradores`):** 8 casos completos con topología/inventario, evidencia, consigna, rúbrica, solución razonada oculta tras `<details>` y alternativas válidas.
+- **#51 Certamen final de diagnóstico (`#redes-certamen-diagnostico`):** variantes A (Oficina Norte) y B (Oficina Sur) con plano, inventario **sin pistas de la respuesta**, salidas reales (`ipconfig`, `show interfaces trunk`, `show ip route`, `dig`, `ping`), rúbrica y pauta desplegable.
