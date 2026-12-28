@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "project": "Pulso — Tablero de Tickets de Soporte",
+  "purpose": "Hilo conductor ficticio que conecta los 14 módulos (56 clases) de Aplicación web sin alterar las claves de progreso ni los certámenes existentes.",
+  "stages": [
+    { "modules": ["M01"], "itemRef": 75, "milestone": "Del encargo al MVP", "visibleChange": "Definir alcance, requisitos y criterios de aceptación de «Pulso» (listar, crear y cerrar tickets ficticios con datos .example)." },
+    { "modules": ["M02"], "itemRef": 78, "milestone": "Recorrido HTTP y red", "visibleChange": "Trazar URL -> DNS -> TLS -> GET /tickets -> 200 OK y diagnosticar si un error nació en navegador, contrato o servidor." },
+    { "modules": ["M03"], "itemRef": 76, "milestone": "HTML semántico y CSS adaptable", "visibleChange": "Construir lista y formulario accesible de tickets con estados :focus-visible y vista correcta a 390 px y zoom 200 %." },
+    { "modules": ["M04"], "itemRef": 77, "milestone": "Estado, eventos y persistencia", "visibleChange": "Conectar evento submit -> validación -> actualización de DOM -> localStorage -> recuperación al recargar." },
+    { "modules": ["M05", "M06"], "itemRef": 78, "milestone": "API REST, JSON y persistencia", "visibleChange": "Diseñar contrato POST/GET/PATCH /tickets (201, 400, 404, 409) y modelo de documentos con índices." },
+    { "modules": ["M07", "M08"], "itemRef": 80, "milestone": "Continuidad hacia móvil y sin conexión", "visibleChange": "Adaptar «Pulso» a cliente Android/móvil con estados de carga/error/vacío, reintentos e idempotencia ante duplicados." },
+    { "modules": ["M09", "M10"], "itemRef": 79, "milestone": "Calidad, pruebas y teclado", "visibleChange": "Reproducir y corregir un fallo de foco por teclado, cubrir flujos con pruebas automáticas y revisar diffs pequeños." },
+    { "modules": ["M11", "M12"], "itemRef": 79, "milestone": "Seguridad defensiva y operación", "visibleChange": "Proteger sesiones/secretos, registrar métricas observables y planificar respaldo/reversión." },
+    { "modules": ["M13", "M14"], "itemRef": 80, "milestone": "Entrega, métricas y defensa", "visibleChange": "Justificar costo/valor, impacto de cambios nuevos y validar entrega completa sin exigir proyecto evaluado." }
+  ]
+}

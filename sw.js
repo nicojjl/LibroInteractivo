@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "d2ca2715e8";
+const CACHE_VERSION = "6ac15b4108";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -10,7 +10,7 @@ const CRITICAL_SHELL = new Set(["index.html", "app.js", "data/manifest.js", "sty
 const SHELL_PENDING = new URL(".sw-shell-pending", self.registration.scope).href;
 const PRECACHE_SHELL = [
   "./",
-  "app.js?v=29cd2aa8",
+  "app.js?v=1fb77603",
   "assets/fonts/jetbrains-mono-latin-400-normal.woff2",
   "assets/fonts/jetbrains-mono-latin-500-normal.woff2",
   "assets/fonts/jetbrains-mono-latin-600-normal.woff2",
@@ -63,14 +63,14 @@ const PRECACHE_SHELL = [
   "index.html",
   "js/app/certamen.js?v=6f159c1d",
   "js/app/html.js?v=0f1fdb13",
-  "js/app/nav.js?v=0c44be83",
-  "js/app/progress.js?v=2233503c",
+  "js/app/nav.js?v=358ed130",
+  "js/app/progress.js?v=56e3dc27",
   "js/app/render.js?v=d5cd3f4f",
   "js/app/search.js?v=48432bcd",
   "js/app/theme.js?v=ce82f99a",
   "js/app/toast.js?v=220d1015",
   "js/lenguajes.js?v=2cc33c56",
-  "js/loader.js?v=8c05d4e8",
+  "js/loader.js?v=ef3cddd2",
   "js/m2-l1-pilot.js?v=6126cb40",
   "js/seo-redirect.js",
   "js/storage.js?v=43b3a06a",
@@ -342,6 +342,7 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/data/speaking-dictionary.json",
   "ingles/data/speaking-lexicon.json",
   "ingles/data/speaking.json",
+  "ingles/data/unidad-integrada-referencia.json",
   "ingles/diagnostico.html",
   "ingles/examenes/index.html",
   "ingles/index.html",

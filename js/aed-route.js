@@ -130,7 +130,7 @@
         const fill = n === active ? "var(--accent)" : visited.has(n) ? "var(--accent-soft)" : "var(--bg)";
         const stroke = visited.has(n) ? "var(--accent)" : "var(--control-border)";
         const tfill = n === active ? "var(--bg)" : "var(--fg)";
-        return html`<circle cx="${x}" cy="${y}" r="22" fill="${fill}" stroke="${stroke}" stroke-width="2"/><text x="${x}" y="${y+4}" text-anchor="middle" fill="${tfill}" font-size="12" font-weight="700">${n}</text>`;
+        return html`<circle cx="${x}" cy="${y}" r="22" fill="var(--bg)"/><circle cx="${x}" cy="${y}" r="22" fill="${fill}" stroke="${stroke}" stroke-width="2"/><text x="${x}" y="${y+4}" text-anchor="middle" fill="${tfill}" font-size="13" font-weight="700">${n}</text>`;
       });
       PyBook.setSafeHtml(fig, html`<svg viewBox="0 0 570 180" role="img" aria-label="Grafo de routers R1 a R6 con pesos de enlace">${edgeSvg}${nodeSvg}</svg><figcaption>Enlace ponderado (pesos no negativos). Nodo activo: ${active}.</figcaption>`);
       status.textContent = `${mode.toUpperCase()} · Paso ${step + 1}/${order.length} · Visitados: ${order.slice(0, step + 1).join(" → ")}`;
