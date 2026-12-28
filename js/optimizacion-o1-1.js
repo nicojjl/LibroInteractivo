@@ -292,7 +292,16 @@ print(res.x, -res.fun)  # [15. 10.] 65.0</code></pre>
     layoutMode: "modelamiento",
     preguntaInicial: {
       prompt: "¿Cuántas horas semanales conviene asignar a nodos GPU (x1) y a nodos FPGA (x2) en un clúster de laboratorio para maximizar el puntaje de cómputo sin exceder la energía ni el tiempo de calibración?",
-      context: "Dispones de 100 kWh semanales (GPU consume 4 kWh/h y FPGA 2 kWh/h), 90 minutos de calibración técnica (GPU exige 2 min/h y FPGA 3 min/h) y un contrato de telemetría que obliga a operar al menos 5 horas de FPGA. Cada hora GPU aporta 50 puntos y cada hora FPGA aporta 40 puntos.",
+      context: "Consulta los consumos por hora, los aportes y las condiciones semanales en la tabla antes de escribir el modelo:",
+      dataTable: {
+        caption: "Parámetros semanales del clúster GPU / FPGA (sin revelar el modelo ni el óptimo)",
+        columns: ["Tecnología", "Energía (disponible: 100 kWh/sem)", "Calibración (disponible: 90 min/sem)", "Reserva mínima semanal", "Aporte de cómputo"],
+        rows: [
+          ["Nodos GPU (x1)", "4 kWh por hora", "2 min por hora", "Sin mínimo adicional", "50 puntos por hora"],
+          ["Nodos FPGA (x2)", "2 kWh por hora", "3 min por hora", "Al menos 5 h (contrato telemetría)", "40 puntos por hora"],
+        ],
+        note: "Las cantidades de horas semanales se expresan en la misma escala de turno (no pueden ser negativas).",
+      },
     },
     notacion: {
       summary: "Separamos primero los parámetros fijos, luego las variables continuas no negativas, después las restricciones con unidades homogéneas y finalmente la función objetivo.",

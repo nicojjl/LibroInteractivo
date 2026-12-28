@@ -293,6 +293,28 @@
             </header>
             <p class="opt-question-prompt">${pilot?.motivation || q.prompt}</p>
             ${q.context ? html`<p class="opt-question-context">${q.context}</p>` : ""}
+            ${q.dataTable ? html`
+              <div class="opt-table-wrap opt-data-table-wrap" role="region" aria-label="${q.dataTable.caption || "Datos del problema"}">
+                <table class="opt-table opt-data-table">
+                  ${q.dataTable.caption ? html`<caption>${q.dataTable.caption}</caption>` : ""}
+                  <thead>
+                    <tr>
+                      ${q.dataTable.columns.map((col) => html`<th scope="col">${col}</th>`)}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${q.dataTable.rows.map((row) => html`
+                      <tr>
+                        ${row.map((cell, idx) => idx === 0
+                          ? html`<th scope="row">${cell}</th>`
+                          : html`<td data-label="${q.dataTable.columns[idx]}">${cell}</td>`)}
+                      </tr>
+                    `)}
+                  </tbody>
+                </table>
+              </div>
+              ${q.dataTable.note ? html`<p class="opt-data-table-note">${q.dataTable.note}</p>` : ""}
+            ` : ""}
             ${q.translationRows ? renderTranslationTable(html, q.translationRows) : ""}
           </section>
         `;
