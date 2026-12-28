@@ -137,8 +137,10 @@
       html`<li><div class="nav-row ${cur === GUIAS_INDEX_ID || /^redes-(guia-\d+|casos-mesa|ayuda-graduada|errores|integradores|certamen-diagnostico)$/.test(cur || "") ? "active" : ""}" data-chapter-row="${GUIAS_INDEX_ID}"><span class="nav-caret-spacer" aria-hidden="true"></span><a href="#${GUIAS_INDEX_ID}" class="nav-label" data-id="${GUIAS_INDEX_ID}"${raw(cur === GUIAS_INDEX_ID ? ' aria-current="page"' : "")}>Guías y casos (19–52)</a></div></li>`,
     ];
 
+    const modCode = (m) => (m.code || "M01").toLowerCase();
     for (const mod of catalog.modules || []) {
-      const exp = expandedNodes.has(mod.id) || cur === mod.labId || mod.lessons.some((l) => l.id === cur);
+      const targetId = `redes-integrador-${modCode(mod)}`;
+      const exp = expandedNodes.has(mod.id) || cur === mod.labId || cur === targetId || mod.lessons.some((l) => l.id === cur);
       const rows = mod.lessons.map((l) => html`
         <li><div class="nav-row ${cur === l.id ? "active" : ""}" data-chapter-row="${l.id}">
           <span class="nav-caret-spacer" aria-hidden="true"></span>
@@ -147,9 +149,9 @@
         </div></li>
       `);
       rows.push(html`
-        <li><div class="nav-row ${cur === mod.labId ? "active" : ""}" data-chapter-row="${mod.labId}">
+        <li><div class="nav-row ${cur === targetId ? "active" : ""}" data-chapter-row="${targetId}">
           <span class="nav-caret-spacer" aria-hidden="true"></span>
-          <a href="#redes-integradores" class="nav-label" data-id="redes-integradores">Caso integrador · ${mod.code}</a>
+          <a href="#${targetId}" class="nav-label" data-id="${targetId}"${raw(cur === targetId ? ' aria-current="page"' : "")}>Caso integrador · ${mod.code}</a>
           <span class="nav-status-icon" aria-hidden="true">${done.has(mod.labId) ? "✓" : ""}</span>
         </div></li>
       `);
@@ -174,7 +176,7 @@
         <h3>${m.title}</h3>
         <p>${m.description}</p>
         <ul>${m.lessons.map((l) => html`<li><a href="#${l.id}">${l.shortTitle}</a> ${done.has(l.id) ? "✓" : ""}</li>`)}</ul>
-        <p><a class="code-btn" href="#redes-integradores">Caso integrador · ${m.code}</a></p>
+        <p><a class="code-btn" href="#redes-integrador-${m.code.toLowerCase()}">Caso integrador · ${m.code}</a></p>
       </article>
     `);
     PyBook.setSafeHtml(
@@ -234,6 +236,62 @@
     });
   }
 
+  function buildFigureDetails(fig) {
+    const { html } = PyBook;
+    if (fig === "capas-encapsulacion") {
+      return html`
+        <ul class="redes-flow-steps redes-fig-notes">
+          <li><span class="redes-flow-num" aria-hidden="true">1</span><span><strong>Tramo A → R1 (LAN):</strong> L2 <code>MAC-A → MAC-R1-L</code> · IP <code>10.1.0.10 → 10.2.0.20</code> · <strong>TTL 64</strong> · TCP <code>51420 → 443</code></span></li>
+          <li><span class="redes-flow-num" aria-hidden="true">2</span><span><strong>Tramo R1 → R2 (WAN):</strong> L2 <em>nueva</em> <code>MAC-R1-W → MAC-R2-W</code> · IP <em>igual</em> <code>10.1.0.10 → 10.2.0.20</code> · <strong>TTL 63 (−1)</strong> · TCP <em>igual</em></span></li>
+        </ul>
+        <p class="redes-fig-hint">Sin NAT, las IP de los extremos permanecen intactas; al cruzar cada router cambian las MAC del enlace y baja el TTL.</p>
+      `;
+    }
+    if (fig === "bloques-ipv4") {
+      return html`
+        <ul class="redes-flow-steps redes-fig-notes">
+          <li><span class="redes-flow-num" aria-hidden="true">/24</span><span><code>255.255.255.0</code> · 256 dirs (.0–.255) · <strong>254 útiles</strong></span></li>
+          <li><span class="redes-flow-num" aria-hidden="true">/25</span><span><code>255.255.255.128</code> · 2×128 (.0–.127, .128–.255) · <strong>126 útiles</strong></span></li>
+          <li><span class="redes-flow-num" aria-hidden="true">/26</span><span><code>255.255.255.192</code> · 4×64 (<strong>.64–.127 ★ incluye .70</strong>) · <strong>62 útiles</strong></span></li>
+          <li><span class="redes-flow-num" aria-hidden="true">/27</span><span><code>255.255.255.224</code> · 8×32 (múltiplos de 32) · <strong>30 útiles</strong></span></li>
+        </ul>
+      `;
+    }
+    if (fig === "orden-acl") {
+      return html`
+        <div class="redes-fig-notes">
+          <pre class="redes-pre"><code>10 permit tcp 10.10.20.0 0.0.0.255 host 10.50.0.10 eq 443
+# implícita final: deny ip any any (wildcard 0.0.0.255 = /24)</code></pre>
+          <ul class="redes-flow-steps">
+            <li><span class="redes-flow-num" aria-hidden="true">✓</span><span><strong>PERMITIR (regla 10):</strong> <code>10.10.20.15</code> → <code>10.50.0.10:443</code> (HTTPS Soporte)</span></li>
+            <li><span class="redes-flow-num" aria-hidden="true">×</span><span><strong>DENEGAR (implícita):</strong> <code>10.10.20.15</code> → <code>10.50.0.10:22</code> (SSH)</span></li>
+            <li><span class="redes-flow-num" aria-hidden="true">×</span><span><strong>DENEGAR (implícita):</strong> <code>10.10.30.15</code> → <code>10.50.0.10:443</code> (otra subred)</span></li>
+          </ul>
+        </div>
+      `;
+    }
+    if (fig === "dhcp-dora") {
+      return html`
+        <ul class="redes-flow-steps redes-fig-notes">
+          <li><span class="redes-flow-num" aria-hidden="true">1</span><span><strong>DISCOVER</strong> (UDP 68→67, broadcast <code>255.255.255.255</code>)</span></li>
+          <li><span class="redes-flow-num" aria-hidden="true">2</span><span><strong>OFFER</strong> propone IP, máscara, gateway, DNS y tiempo de concesión</span></li>
+          <li><span class="redes-flow-num" aria-hidden="true">3</span><span><strong>REQUEST</strong> (broadcast) confirma qué servidor se acepta</span></li>
+          <li><span class="redes-flow-num" aria-hidden="true">4</span><span><strong>ACK</strong> activa la concesión; sin gateway válido solo funciona la LAN</span></li>
+        </ul>
+      `;
+    }
+    if (fig === "ndp-ipv6") {
+      return html`
+        <ul class="redes-flow-steps redes-fig-notes">
+          <li><span class="redes-flow-num" aria-hidden="true">1</span><span><strong>DAD:</strong> NS con origen <code>::</code> hacia <code>ff02::1:ffXX:XXXX</code> para descartar IPv6 duplicada</span></li>
+          <li><span class="redes-flow-num" aria-hidden="true">2</span><span><strong>NS multicast:</strong> consulta qué MAC tiene la IPv6 destino (solo la oyen últimos 24 bits)</span></li>
+          <li><span class="redes-flow-num" aria-hidden="true">3</span><span><strong>NA unicast:</strong> el destino responde su MAC; recién entonces sale ICMPv6 Echo Request</span></li>
+        </ul>
+      `;
+    }
+    return "";
+  }
+
   function buildLessonSvg(lesson) {
     const { html } = PyBook;
     const fig = lesson.visual?.figure;
@@ -244,6 +302,7 @@
           <div class="rfig-host" data-rfig-src="${src}">
             <img src="${src}" alt="${lesson.visual?.alt || lesson.visual?.title || lesson.rawTitle}" class="rfig-fallback" loading="lazy" />
           </div>
+          ${buildFigureDetails(fig)}
           ${lesson.visual?.question ? html`<figcaption class="rfig-caption"><strong>Pregunta que responde:</strong> ${lesson.visual.question}</figcaption>` : ""}
         </figure>
       `;
@@ -287,7 +346,7 @@
             <h1>${modHeading}</h1>
             <p class="redes-lead">El simulador interactivo y su motor WASM fueron retirados. Las topologías, los iconos SVG y todo tu progreso guardado se conservan.</p>
             <div class="redes-guides-bar">
-              <a class="code-btn opt-primary-btn" href="#redes-integradores">Abrir caso integrador (${mod ? mod.code : "M01–M08"})</a>
+              <a class="code-btn opt-primary-btn" href="#redes-integrador-${mod ? mod.code.toLowerCase() : "m01"}">Abrir caso integrador (${mod ? mod.code : "M01"})</a>
               <a class="code-btn" href="#redes-casos-mesa">Casos de mesa (45 y 48)</a>
               <a class="code-btn" href="#redes-certamen-diagnostico">Certamen final (A/B)</a>
               <a class="code-btn" href="#${WELCOME_ID}">Volver al programa</a>
@@ -346,7 +405,7 @@
             <p class="redes-lead">${lesson.summary}</p>
             <div class="redes-chips">
               <span class="redes-chip">Planificación: ${lesson.plannedMinutes} min (pendiente piloto humano)</span>
-              <span class="redes-chip"><a href="#redes-integradores">Caso integrador · ${mod.code}</a></span>
+              <span class="redes-chip"><a href="#redes-integrador-${mod.code.toLowerCase()}">Caso integrador · ${mod.code}</a></span>
               <span class="redes-chip"><a href="#${GUIAS_INDEX_ID}">Guías (19–52)</a></span>
             </div>
             ${guidesHtml}
@@ -401,7 +460,7 @@
                   </ol>
                 `
               : html`<ol>${(lesson.guided || []).map((s) => html`<li>${s}</li>`)}</ol>`}
-            <p class="redes-practice-note">Practica sin simulador en <a href="#redes-casos-mesa">Casos de mesa (45)</a>, <a href="#redes-ayuda-graduada">Ayuda graduada (46)</a> y el <a href="#redes-integradores">Caso integrador · ${mod.code}</a>.</p>
+            <p class="redes-practice-note">Practica sin simulador en <a href="#redes-casos-mesa">Casos de mesa (45)</a>, <a href="#redes-ayuda-graduada">Ayuda graduada (46)</a> y el <a href="#redes-integrador-${mod.code.toLowerCase()}">Caso integrador · ${mod.code}</a>.</p>
           </section>
 
           ${interleavedHtml}
@@ -510,6 +569,7 @@
               <div class="rfig-host" data-rfig-src="redes/figuras/${guia.figure}.svg">
                 <img src="redes/figuras/${guia.figure}.svg" alt="${guia.title}" class="rfig-fallback" loading="lazy" />
               </div>
+              ${buildFigureDetails(guia.figure)}
               <figcaption class="rfig-caption"><strong>Pregunta que responde:</strong> ${guia.question}</figcaption>
             </figure>
           </section>
@@ -636,25 +696,36 @@
           </div>
         </section>
       `;
-    } else if (chapterId === "redes-integradores") {
-      title = "Redes · Casos integradores M01–M08 (50)";
+    } else if (chapterId === "redes-integradores" || /^redes-integrador-m0[1-8]$/.test(chapterId)) {
+      const targetCode = /^redes-integrador-(m0[1-8])$/.exec(chapterId)?.[1]?.toUpperCase() || null;
+      title = targetCode ? `Redes · Caso integrador ${targetCode}` : "Redes · Casos integradores M01–M08 (50)";
       body = html`
         <header class="redes-hero">
           <p class="redes-eyebrow"><a href="#${GUIAS_INDEX_ID}">Guías y casos</a> · Rúbricas y alternativas</p>
           <h1>50. Casos integradores por módulo (M01–M08)</h1>
           <p class="redes-lead">Cada caso incluye topología o inventario, evidencia, consigna, rúbrica por criterio, solución desplegable y alternativas aceptadas.</p>
+          <div class="redes-guides-bar" aria-label="Saltar a módulo">
+            ${(adv.integradores || []).map((i) => {
+              const code = (i.mod || "").slice(0, 3).toLowerCase();
+              return html`<a class="code-btn ${targetCode && code.toUpperCase() === targetCode ? "opt-primary-btn" : ""}" href="#redes-integrador-${code}">${code.toUpperCase()}</a>`;
+            })}
+          </div>
         </header>
-        ${(adv.integradores || []).map((i) => html`
-          <section class="redes-block">
-            <h2>${i.mod}${i.title ? ` · ${i.title}` : ""}</h2>
-            ${i.topology ? html`<p><strong>Topología / inventario:</strong> ${i.topology}</p>` : ""}
-            ${i.evidence ? html`<pre class="redes-pre"><code>${i.evidence}</code></pre>` : ""}
-            <p><strong>Consigna:</strong> ${i.case}</p>
-            <p><strong>Rúbrica:</strong> ${i.rubric}</p>
-            <p><strong>Alternativas aceptadas:</strong> ${i.alt}</p>
-            ${i.solution ? html`<details class="redes-details"><summary>Ver solución razonada</summary><p>${i.solution}</p></details>` : ""}
-          </section>
-        `)}
+        ${(adv.integradores || []).map((i) => {
+          const code = (i.mod || "").slice(0, 3).toLowerCase();
+          const isTarget = targetCode && code.toUpperCase() === targetCode;
+          return html`
+            <section class="redes-block ${isTarget ? "is-target" : ""}" id="redes-integrador-${code}">
+              <h2>${i.mod}${i.title ? ` · ${i.title}` : ""}</h2>
+              ${i.topology ? html`<p><strong>Topología / inventario:</strong> ${i.topology}</p>` : ""}
+              ${i.evidence ? html`<pre class="redes-pre"><code>${i.evidence}</code></pre>` : ""}
+              <p><strong>Consigna:</strong> ${i.case}</p>
+              <p><strong>Rúbrica:</strong> ${i.rubric}</p>
+              <p><strong>Alternativas aceptadas:</strong> ${i.alt}</p>
+              ${i.solution ? html`<details class="redes-details"><summary>Ver solución razonada</summary><p>${i.solution}</p></details>` : ""}
+            </section>
+          `;
+        })}
       `;
     } else if (chapterId === "redes-certamen-diagnostico") {
       title = "Redes · Certamen final de diagnóstico (51)";
@@ -692,7 +763,7 @@
     clearActive();
     const { els, expandedNodes } = ctx;
     loadCss("css/redes.css");
-    const isAdv = /^redes-(casos-mesa|ayuda-graduada|errores|integradores|certamen-diagnostico)$/.test(chapterId);
+    const isAdv = /^redes-(casos-mesa|ayuda-graduada|errores|integradores|integrador-m0[1-8]|certamen-diagnostico)$/.test(chapterId);
     const catalog = await ensureRedesCatalog();
     if (myToken !== undefined && myToken !== ctx.activeRenderToken) return false;
 
@@ -743,8 +814,15 @@
     const wasInitial = ctx.isInitialPageLoad;
     ctx.isInitialPageLoad = false;
     if (!wasInitial) {
-      const h1 = els.article?.querySelector("h1");
-      if (h1) { h1.setAttribute("tabindex", "-1"); h1.focus({ preventScroll: true }); }
+      const targetEl = /^redes-integrador-m0[1-8]$/.test(chapterId) ? els.article?.querySelector(`#${chapterId}`) : null;
+      if (targetEl) {
+        targetEl.setAttribute("tabindex", "-1");
+        targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        targetEl.focus({ preventScroll: true });
+      } else {
+        const h1 = els.article?.querySelector("h1");
+        if (h1) { h1.setAttribute("tabindex", "-1"); h1.focus({ preventScroll: true }); }
+      }
       PyBook.announce?.(`Vista cargada: ${pageTitle}`);
     }
     return true;

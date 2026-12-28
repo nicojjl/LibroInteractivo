@@ -4,7 +4,10 @@
     {
       "num": 38,
       "id": "redes-guia-38",
-      "lessonRef": { "id": "redes-m07-l1", "label": "M07 · C1 · Formato IPv6" },
+      "lessonRef": {
+        "id": "redes-m07-l1",
+        "label": "M07 · C1 · Formato IPv6"
+      },
       "group": "IPv6 y diagnóstico integrado",
       "title": "Leer y comprimir direcciones IPv6",
       "summary": "Quitar ceros a la izquierda, usar :: una sola vez, expandir para comparar equivalencia e identificar formas ambiguas.",
@@ -26,16 +29,34 @@
       "exercise": {
         "prompt": "¿Cuál de las siguientes direcciones IPv6 es INVÁLIDA por ambigüedad?",
         "options": [
-          { "id": "a", "text": "2001:db8:0:0::1", "ok": false, "fb": "Válida: solo aparece :: una vez; expandida equivale a 2001:0db8:0000:0000:0000:0000:0000:0001." },
-          { "id": "b", "text": "2001:db8::1::5", "ok": true, "fb": "Correcto: usar :: dos veces impide determinar cuántos hextetos de ceros corresponden a cada posición." },
-          { "id": "c", "text": "fe80::1", "ok": false, "fb": "Válida: el único :: comprime seis hextetos de ceros intermedios." }
+          {
+            "id": "a",
+            "text": "2001:db8:0:0::1",
+            "ok": false,
+            "fb": "Válida: solo aparece :: una vez; expandida equivale a 2001:0db8:0000:0000:0000:0000:0000:0001."
+          },
+          {
+            "id": "b",
+            "text": "2001:db8::1::5",
+            "ok": true,
+            "fb": "Correcto: usar :: dos veces impide determinar cuántos hextetos de ceros corresponden a cada posición."
+          },
+          {
+            "id": "c",
+            "text": "fe80::1",
+            "ok": false,
+            "fb": "Válida: el único :: comprime seis hextetos de ceros intermedios."
+          }
         ]
       }
     },
     {
       "num": 39,
       "id": "redes-guia-39",
-      "lessonRef": { "id": "redes-m07-l2", "label": "M07 · C2 · /64 y link-local" },
+      "lessonRef": {
+        "id": "redes-m07-l2",
+        "label": "M07 · C2 · /64 y link-local"
+      },
       "group": "IPv6 y diagnóstico integrado",
       "title": "Prefijo /64 y alcance link-local",
       "summary": "Por qué fe80::1 requiere indicar la interfaz (%eth0 vs. %eth1) cuando el equipo tiene varios enlaces.",
@@ -44,10 +65,25 @@
         {
           "heading": "Dos interfaces con el mismo prefijo link-local",
           "table": {
-            "headers": ["Interfaz", "Dirección global (/64)", "Dirección link-local", "Alcance válido"],
+            "headers": [
+              "Interfaz",
+              "Dirección global (/64)",
+              "Dirección link-local",
+              "Alcance válido"
+            ],
             "rows": [
-              ["eth0 (LAN A)", "2001:db8:10::10/64", "fe80::10%eth0", "Solo equipos conectados a eth0"],
-              ["eth1 (LAN B)", "2001:db8:20::10/64", "fe80::10%eth1", "Solo equipos conectados a eth1"]
+              [
+                "eth0 (LAN A)",
+                "2001:db8:10::10/64",
+                "fe80::10%eth0",
+                "Solo equipos conectados a eth0"
+              ],
+              [
+                "eth1 (LAN B)",
+                "2001:db8:20::10/64",
+                "fe80::10%eth1",
+                "Solo equipos conectados a eth1"
+              ]
             ]
           }
         },
@@ -59,16 +95,34 @@
       "exercise": {
         "prompt": "Deseas probar conectividad contra el router vecino 2001:db8:10::1 y contra su dirección fe80::1 en eth0. ¿Qué destino exige especificar interfaz?",
         "options": [
-          { "id": "a", "text": "Únicamente fe80::1 (alcance link-local), porque el prefijo se repite en cada enlace.", "ok": true, "fb": "Exacto: las direcciones globales /64 son únicas por subred; solo link-local requiere zona (%eth0)." },
-          { "id": "b", "text": "Únicamente 2001:db8:10::1, porque las direcciones globales son ambiguas.", "ok": false, "fb": "El prefijo global 2001:db8:10::/64 identifica de forma única a la LAN A en la tabla de rutas." },
-          { "id": "c", "text": "Ninguna dirección IPv6 permite usar identificador de interfaz.", "ok": false, "fb": "Las herramientas estándar aceptan %eth0 o %en0 para destinos link-local." }
+          {
+            "id": "a",
+            "text": "Solo fe80::1 (se repite en cada enlace local).",
+            "ok": true,
+            "fb": "Exacto: las direcciones globales /64 son únicas por subred; solo link-local requiere zona (%eth0)."
+          },
+          {
+            "id": "b",
+            "text": "Solo 2001:db8:10::1 (las globales son ambiguas).",
+            "ok": false,
+            "fb": "El prefijo global 2001:db8:10::/64 identifica de forma única a la LAN A en la tabla de rutas."
+          },
+          {
+            "id": "c",
+            "text": "Ninguna IPv6 admite identificador de interfaz.",
+            "ok": false,
+            "fb": "Las herramientas estándar aceptan %eth0 o %en0 para destinos link-local."
+          }
         ]
       }
     },
     {
       "num": 40,
       "id": "redes-guia-40",
-      "lessonRef": { "id": "redes-m07-l3", "label": "M07 · C3 · Vecinos NDP y DAD" },
+      "lessonRef": {
+        "id": "redes-m07-l3",
+        "label": "M07 · C3 · Vecinos NDP y DAD"
+      },
       "group": "IPv6 y diagnóstico integrado",
       "title": "Descubrimiento de vecinos (NDP) y DAD",
       "summary": "Neighbor Solicitation multicast, Neighbor Advertisement unicast, detección de direcciones duplicadas y comparación con ARP.",
@@ -87,16 +141,34 @@
       "exercise": {
         "prompt": "¿Cuál es la diferencia correcta entre ARP (IPv4) y NDP (IPv6)?",
         "options": [
-          { "id": "a", "text": "ARP cifra la dirección MAC y NDP transmite la MAC por TCP.", "ok": false, "fb": "Ninguno cifra la resolución de vecinos ni usa TCP." },
-          { "id": "b", "text": "ARP usa broadcast IPv4; NDP usa multicast solicited-node sobre ICMPv6 e incluye DAD.", "ok": true, "fb": "Correcto: NDP reemplaza ARP usando mensajes ICMPv6 (NS/NA) más selectivos." },
-          { "id": "c", "text": "NDP solo funciona a través de routers externos y nunca en una LAN.", "ok": false, "fb": "NDP opera precisamente en el enlace local (LAN)." }
+          {
+            "id": "a",
+            "text": "ARP cifra la MAC y NDP usa TCP.",
+            "ok": false,
+            "fb": "Ninguno cifra la resolución de vecinos ni usa TCP."
+          },
+          {
+            "id": "b",
+            "text": "ARP usa broadcast; NDP usa multicast y DAD.",
+            "ok": true,
+            "fb": "Correcto: NDP reemplaza ARP usando mensajes ICMPv6 (NS/NA) más selectivos."
+          },
+          {
+            "id": "c",
+            "text": "NDP solo funciona entre routers externos.",
+            "ok": false,
+            "fb": "NDP opera precisamente en el enlace local (LAN)."
+          }
         ]
       }
     },
     {
       "num": 41,
       "id": "redes-guia-41",
-      "lessonRef": { "id": "redes-m07-l4", "label": "M07 · C4 · Doble pila" },
+      "lessonRef": {
+        "id": "redes-m07-l4",
+        "label": "M07 · C4 · Doble pila"
+      },
       "group": "IPv6 y diagnóstico integrado",
       "title": "Diagnóstico en doble pila (IPv4 + IPv6)",
       "summary": "Dos redes contrastadas donde solo una pila funciona; un éxito en IPv4 no valida IPv6 ni viceversa.",
@@ -105,10 +177,25 @@
         {
           "heading": "Registro obligatorio por pila",
           "table": {
-            "headers": ["Caso", "Pila IPv4", "Pila IPv6", "Conclusión independiente"],
+            "headers": [
+              "Caso",
+              "Pila IPv4",
+              "Pila IPv6",
+              "Conclusión independiente"
+            ],
             "rows": [
-              ["Red A", "192.168.10.10/24 · Ping OK", "Sin dirección global (solo fe80::) · Ping falla", "Enlace físico OK; falta configurar IPv6 o SLAAC/DHCPv6."],
-              ["Red B", "GW 192.168.20.99 (erróneo) · Ping remoto falla", "2001:db8:20::10/64 · GW fe80::1 · Ping OK", "Enlace e IPv6 OK; corregir únicamente el gateway IPv4."]
+              [
+                "Red A",
+                "192.168.10.10/24 · Ping OK",
+                "Sin dirección global (solo fe80::) · Ping falla",
+                "Enlace físico OK; falta configurar IPv6 o SLAAC/DHCPv6."
+              ],
+              [
+                "Red B",
+                "GW 192.168.20.99 (erróneo) · Ping remoto falla",
+                "2001:db8:20::10/64 · GW fe80::1 · Ping OK",
+                "Enlace e IPv6 OK; corregir únicamente el gateway IPv4."
+              ]
             ]
           }
         }
@@ -116,16 +203,34 @@
       "exercise": {
         "prompt": "En un servidor de doble pila, `ping 203.0.113.10` responde con 0% de pérdida. ¿Qué concluyes sobre IPv6?",
         "options": [
-          { "id": "a", "text": "Que el servicio IPv6 también está operativo porque comparten el mismo cable.", "ok": false, "fb": "Un cable activo solo acredita capa 1; ambas pilas tienen direcciones y rutas separadas." },
-          { "id": "b", "text": "Que IPv6 está bloqueado automáticamente por ICMPv4.", "ok": false, "fb": "Las pilas IPv4 e IPv6 funcionan en paralelo sin bloquearse mutuamente." },
-          { "id": "c", "text": "Nada aún: solo queda verificada IPv4 y falta probar dirección, ruta y alcance IPv6.", "ok": true, "fb": "Exacto: cada pila debe comprobarse por separado con sus propias direcciones y pruebas." }
+          {
+            "id": "a",
+            "text": "Que IPv6 también opera por usar el mismo cable.",
+            "ok": false,
+            "fb": "Un cable activo solo acredita capa 1; ambas pilas tienen direcciones y rutas separadas."
+          },
+          {
+            "id": "b",
+            "text": "Que ICMPv4 bloquea el tráfico de IPv6.",
+            "ok": false,
+            "fb": "Las pilas IPv4 e IPv6 funcionan en paralelo sin bloquearse mutuamente."
+          },
+          {
+            "id": "c",
+            "text": "Nada: falta probar dirección y ruta IPv6.",
+            "ok": true,
+            "fb": "Exacto: cada pila debe comprobarse por separado con sus propias direcciones y pruebas."
+          }
         ]
       }
     },
     {
       "num": 42,
       "id": "redes-guia-42",
-      "lessonRef": { "id": "redes-m06-l4", "label": "M06 · C4 · Diagnóstico por capas" },
+      "lessonRef": {
+        "id": "redes-m06-l4",
+        "label": "M06 · C4 · Diagnóstico por capas"
+      },
       "group": "IPv6 y diagnóstico integrado",
       "title": "Rutina de diagnóstico por capas",
       "summary": "Síntoma 'no abre el portal': elige la primera prueba que separe dos causas plausibles y actualiza la hipótesis.",
@@ -138,11 +243,27 @@
         {
           "heading": "Árbol de decisión según el resultado de la primera prueba",
           "table": {
-            "headers": ["Prueba", "Si responde OK", "Si falla"],
+            "headers": [
+              "Prueba",
+              "Si responde OK",
+              "Si falla"
+            ],
             "rows": [
-              ["1. ping 203.0.113.50 (IP directa)", "L1–L3 funcionan → hipótesis siguiente: DNS o puerto TCP/443/ACL.", "Falla antes de DNS → hipótesis siguiente: gateway 192.168.30.1 o ruta en router."],
-              ["2a. dig portal.faronorte.example", "Resuelve .50 → probar TCP/443 (servicio o ACL).", "NXDOMAIN o IP distinta → corregir registro DNS o caché."],
-              ["2b. ping 192.168.30.1 (gateway)", "LAN OK → revisar tabla de rutas o retorno en router.", "LAN falla → revisar puerto/VLAN o enlace hacia el router."]
+              [
+                "1. ping 203.0.113.50 (IP directa)",
+                "L1–L3 funcionan → hipótesis siguiente: DNS o puerto TCP/443/ACL.",
+                "Falla antes de DNS → hipótesis siguiente: gateway 192.168.30.1 o ruta en router."
+              ],
+              [
+                "2a. dig portal.faronorte.example",
+                "Resuelve .50 → probar TCP/443 (servicio o ACL).",
+                "NXDOMAIN o IP distinta → corregir registro DNS o caché."
+              ],
+              [
+                "2b. ping 192.168.30.1 (gateway)",
+                "LAN OK → revisar tabla de rutas o retorno en router.",
+                "LAN falla → revisar puerto/VLAN o enlace hacia el router."
+              ]
             ]
           }
         }
@@ -150,16 +271,34 @@
       "exercise": {
         "prompt": "PC-1 tiene enlace UP y el usuario reporta 'no abre el portal'. Eliges `ping 203.0.113.50` y responde en 3 ms. ¿Cuál es la hipótesis siguiente más útil?",
         "options": [
-          { "id": "a", "text": "Descartar conectividad IP al portal y comprobar resolución DNS y acceso TCP/443.", "ok": true, "fb": "Correcto: el ping exitoso descarta fallos L1–L3 hacia la IP y orienta la prueba a DNS o servicio." },
-          { "id": "b", "text": "Cambiar el cable de red de PC-1 porque el enlace podría estar caído.", "ok": false, "fb": "El ping de 3 ms demuestra que el cable y el enlace local están operativos." },
-          { "id": "c", "text": "Reinstalar el sistema operativo del router central.", "ok": false, "fb": "No hay evidencia de fallo en el router; la ruta IP funciona correctamente." }
+          {
+            "id": "a",
+            "text": "Descartar L1–L3 y revisar DNS o TCP/443.",
+            "ok": true,
+            "fb": "Correcto: el ping exitoso descarta fallos L1–L3 hacia la IP y orienta la prueba a DNS o servicio."
+          },
+          {
+            "id": "b",
+            "text": "Cambiar el cable de PC-1 (enlace caído).",
+            "ok": false,
+            "fb": "El ping de 3 ms demuestra que el cable y el enlace local están operativos."
+          },
+          {
+            "id": "c",
+            "text": "Reinstalar el sistema del router central.",
+            "ok": false,
+            "fb": "No hay evidencia de fallo en el router; la ruta IP funciona correctamente."
+          }
         ]
       }
     },
     {
       "num": 43,
       "id": "redes-guia-43",
-      "lessonRef": { "id": "redes-m08-l1", "label": "M08 · C1 · Inventario" },
+      "lessonRef": {
+        "id": "redes-m08-l1",
+        "label": "M08 · C1 · Inventario"
+      },
       "group": "IPv6 y diagnóstico integrado",
       "title": "Interpretar salidas de diagnóstico",
       "summary": "Lee salidas reales anotadas de configuración IP, tabla MAC, tabla de rutas y consulta DNS citando el dato exacto.",
@@ -173,16 +312,34 @@
       "exercise": {
         "prompt": "Observas la salida [4]: `app.example. 86400 IN A 203.0.113.42` tras migrar el servidor a `203.0.113.88`. ¿Qué dato exacto respalda que el cambio puede tardar en verse?",
         "options": [
-          { "id": "a", "text": "El tipo de registro IN, porque impide actualizaciones.", "ok": false, "fb": "IN solo indica clase Internet; no define duración en caché." },
-          { "id": "b", "text": "El TTL de 86400 segundos (24 horas) junto a la IP antigua 203.0.113.42.", "ok": true, "fb": "Exacto: el número 86400 indica cuánto tiempo retendrán las cachés el valor anterior." },
-          { "id": "c", "text": "La palabra answer en el comando dig.", "ok": false, "fb": "+answer es una opción de formato de salida del comando, no un dato del registro." }
+          {
+            "id": "a",
+            "text": "La clase IN (impide actualizar la zona).",
+            "ok": false,
+            "fb": "IN solo indica clase Internet; no define duración en caché."
+          },
+          {
+            "id": "b",
+            "text": "TTL de 86400 s junto a la IP 203.0.113.42.",
+            "ok": true,
+            "fb": "Exacto: el número 86400 indica cuánto tiempo retendrán las cachés el valor anterior."
+          },
+          {
+            "id": "c",
+            "text": "La opción +answer del comando dig.",
+            "ok": false,
+            "fb": "+answer es una opción de formato de salida del comando, no un dato del registro."
+          }
         ]
       }
     },
     {
       "num": 44,
       "id": "redes-guia-44",
-      "lessonRef": { "id": "redes-m08-l4", "label": "M08 · C4 · Regresión e informe" },
+      "lessonRef": {
+        "id": "redes-m08-l4",
+        "label": "M08 · C4 · Regresión e informe"
+      },
       "group": "IPv6 y diagnóstico integrado",
       "title": "Confirmar una reparación y evitar regresiones",
       "summary": "Registra síntoma, causa, cambio y comprobación posterior positiva y de aislamiento.",
@@ -191,12 +348,27 @@
         {
           "heading": "Plantilla de cierre (ejemplo: troncal Gi0/1)",
           "table": {
-            "headers": ["Campo", "Registro verificado"],
+            "headers": [
+              "Campo",
+              "Registro verificado"
+            ],
             "rows": [
-              ["Síntoma", "PC-B1 (VLAN 20, SW-1) no alcanza a PC-B2 (VLAN 20, SW-2); VLAN 10 sí funciona."],
-              ["Causa", "Troncal Gi0/1 configurado con allowed=10 (omitió VLAN 20)."],
-              ["Cambio", "Actualizar troncal Gi0/1 en SW-1 y SW-2 a allowed=10,20."],
-              ["Comprobación posterior", "1) PC-B1 → PC-B2: OK.  2) PC-A1 → PC-A2: OK.  3) PC-A1 → PC-B2: BLOQUEADO (aislamiento intacto)."]
+              [
+                "Síntoma",
+                "PC-B1 (VLAN 20, SW-1) no alcanza a PC-B2 (VLAN 20, SW-2); VLAN 10 sí funciona."
+              ],
+              [
+                "Causa",
+                "Troncal Gi0/1 configurado con allowed=10 (omitió VLAN 20)."
+              ],
+              [
+                "Cambio",
+                "Actualizar troncal Gi0/1 en SW-1 y SW-2 a allowed=10,20."
+              ],
+              [
+                "Comprobación posterior",
+                "1) PC-B1 → PC-B2: OK.  2) PC-A1 → PC-A2: OK.  3) PC-A1 → PC-B2: BLOQUEADO (aislamiento intacto)."
+              ]
             ]
           }
         }
@@ -204,9 +376,24 @@
       "exercise": {
         "prompt": "¿Por qué no basta probar únicamente PC-B1 → PC-B2 después de reparar el troncal?",
         "options": [
-          { "id": "a", "text": "Porque podría haberse roto VLAN 10 o haberse mezclado ambas VLAN perdiendo el aislamiento.", "ok": true, "fb": "Correcto: una verificación completa confirma tanto la comunicación recuperada como la regresión cero en aislamiento." },
-          { "id": "b", "text": "Porque un único ping exitoso nunca funciona en enlaces troncales.", "ok": false, "fb": "Los pings sí operan en enlaces troncales cuando el tráfico pertenece a la misma VLAN." },
-          { "id": "c", "text": "Porque los switches borran la tabla de puertos tras cada ping.", "ok": false, "fb": "El ping no borra configuraciones ni tablas de puertos." }
+          {
+            "id": "a",
+            "text": "Podría romperse VLAN 10 o perderse el aislamiento.",
+            "ok": true,
+            "fb": "Correcto: una verificación completa confirma tanto la comunicación recuperada como la regresión cero en aislamiento."
+          },
+          {
+            "id": "b",
+            "text": "Un ping nunca funciona en enlaces troncales.",
+            "ok": false,
+            "fb": "Los pings sí operan en enlaces troncales cuando el tráfico pertenece a la misma VLAN."
+          },
+          {
+            "id": "c",
+            "text": "El switch borra su tabla tras cada ping.",
+            "ok": false,
+            "fb": "El ping no borra configuraciones ni tablas de puertos."
+          }
         ]
       }
     }
@@ -267,12 +454,42 @@
     }
   ],
   "bancoErrores": [
-    { "error": "Máscara equivocada", "symptom": "Dos PCs con IPs cercanas no se responden en la misma VLAN.", "test": "Comparar red calculada con el prefijo real de cada extremo.", "decoy": "El cable figura activo y el switch está encendido." },
-    { "error": "IP duplicada", "symptom": "Conectividad intermitente o pérdida alternada de paquetes.", "test": "Revisar tabla ARP/eventos DAD o desconectar un equipo y repetir ping.", "decoy": "A veces el ping sí responde (al equipo incorrecto)." },
-    { "error": "Gateway fuera de subred", "symptom": "LAN local funciona pero ningún destino remoto responde.", "test": "Verificar `ipconfig` y hacer ping directo a la IP del gateway.", "decoy": "Los pings locales entre PCs siguen dando 1 ms." },
-    { "error": "Ruta de retorno ausente", "symptom": "La ida llega al destino según trazas, pero el ping expira.", "test": "Revisar `show ip route` en el router remoto buscando la subred de origen.", "decoy": "El primer router tiene bien escrita la ruta de ida." },
-    { "error": "VLAN omitida en troncal", "symptom": "Un departamento cruza entre switches y otro queda cortado.", "test": "Inspeccionar `allowed=` en ambos extremos del enlace troncal.", "decoy": "El enlace troncal muestra estado UP." },
-    { "error": "DNS erróneo o caché vieja", "symptom": "Responde por IP directa pero falla o abre versión vieja por nombre.", "test": "Ejecutar `dig` / `nslookup` y comparar IP y TTL devueltos.", "decoy": "El servicio web está activo y responde por IP." }
+    {
+      "error": "Máscara equivocada",
+      "symptom": "Dos PCs con IPs cercanas no se responden en la misma VLAN.",
+      "test": "Comparar red calculada con el prefijo real de cada extremo.",
+      "decoy": "El cable figura activo y el switch está encendido."
+    },
+    {
+      "error": "IP duplicada",
+      "symptom": "Conectividad intermitente o pérdida alternada de paquetes.",
+      "test": "Revisar tabla ARP/eventos DAD o desconectar un equipo y repetir ping.",
+      "decoy": "A veces el ping sí responde (al equipo incorrecto)."
+    },
+    {
+      "error": "Gateway fuera de subred",
+      "symptom": "LAN local funciona pero ningún destino remoto responde.",
+      "test": "Verificar `ipconfig` y hacer ping directo a la IP del gateway.",
+      "decoy": "Los pings locales entre PCs siguen dando 1 ms."
+    },
+    {
+      "error": "Ruta de retorno ausente",
+      "symptom": "La ida llega al destino según trazas, pero el ping expira.",
+      "test": "Revisar `show ip route` en el router remoto buscando la subred de origen.",
+      "decoy": "El primer router tiene bien escrita la ruta de ida."
+    },
+    {
+      "error": "VLAN omitida en troncal",
+      "symptom": "Un departamento cruza entre switches y otro queda cortado.",
+      "test": "Inspeccionar `allowed=` en ambos extremos del enlace troncal.",
+      "decoy": "El enlace troncal muestra estado UP."
+    },
+    {
+      "error": "DNS erróneo o caché vieja",
+      "symptom": "Responde por IP directa pero falla o abre versión vieja por nombre.",
+      "test": "Ejecutar `dig` / `nslookup` y comparar IP y TTL devueltos.",
+      "decoy": "El servicio web está activo y responde por IP."
+    }
   ],
   "integradores": [
     {
@@ -361,29 +578,29 @@
       {
         "id": "A",
         "title": "Variante A · Oficina Norte",
-        "plano": "PC-Fin (VLAN 10) ─┐                                    ┌─ SRV-Portal (203.0.113.80)\n                  ├─ SW1 ══ Gi0/1 (trunk) ══ SW2 ─ R1 ─┤\nPC-Sup (VLAN 20) ─┘                                    └─ DNS (10.10.10.5)",
-        "inventory": "Equipos declarados por el cliente:\n  PC-Fin     : VLAN 10 · 10.10.10.10/25\n  PC-Sup     : VLAN 20 · 10.10.20.20/24\n  R1         : Gi0/0.10 = 10.10.10.1/25 · Gi0/0.20 = 10.10.20.1/24 · Gi0/1 = 203.0.113.1/24\n  SRV-Portal : 203.0.113.80/24 (TCP/443 activo)\n  DNS-Norte  : 10.10.10.5/25",
-        "outputs": "PC-Sup> ipconfig\n  IPv4 Address : 10.10.20.20   Mask: 255.255.255.0   GW: 10.10.20.250   DNS: 10.10.10.5\n\nSW1> show interfaces trunk\n  Gi0/1  802.1Q  allowed=10,20\nSW2> show interfaces trunk\n  Gi0/1  802.1Q  allowed=10\n\nR-Borde> show ip route (relevantes)\n  C 203.0.113.0/24 is directly connected, Gi0/1\n  S 10.10.10.0/25 via 172.16.0.1\n\nPC-Fin> dig +noall +answer portal.norte.example\n  portal.norte.example.  3600  IN  A  203.0.113.40\n\nPC-Fin> ping 203.0.113.80 → 0% loss (2 ms)",
-        "task": "Con el plano y las salidas anteriores: (1) identifica los 4 fallos independientes indicando la línea exacta que los demuestra, (2) ordena las reparaciones de menor a mayor capa y (3) especifica las pruebas positivas y de aislamiento que confirman la entrega.",
+        "plano": "PC-Fin (VLAN 10) ─┐                                    ┌─ DNS-Norte (10.10.10.5)\n                  ├─ SW1 ═ Gi0/1 trunk ═ SW2 ─ R1 ─┤\nPC-Sup (VLAN 20) ─┘                              │ Gi0/1 (172.16.0.1/30)\n                                                 │  enlace de tránsito 172.16.0.0/30\n                                                 │ Gi0/0 (172.16.0.2/30)\n                                              R-Borde ─ Gi0/1 (203.0.113.1/24) ─ SRV-Portal (203.0.113.80)",
+        "inventory": "Equipos e interfaces declarados:\n  PC-Fin     : VLAN 10 · 10.10.10.10/25 (GW 10.10.10.1)\n  PC-Sup     : VLAN 20 · 10.10.20.20/24\n  DNS-Norte  : VLAN 10 · 10.10.10.5/25\n  R1         : Gi0/0.10 = 10.10.10.1/25 · Gi0/0.20 = 10.10.20.1/24 · Gi0/1 = 172.16.0.1/30\n  R-Borde    : Gi0/0 = 172.16.0.2/30 · Gi0/1 = 203.0.113.1/24\n  SRV-Portal : 203.0.113.80/24 (servicio HTTPS TCP/443 activo)",
+        "outputs": "PC-Sup> ipconfig\n  IPv4 Address : 10.10.20.20   Mask: 255.255.255.0   GW: 10.10.20.250   DNS: 10.10.10.5\n\nSW1> show interfaces trunk\n  Gi0/1  802.1Q  allowed=10,20\nSW2> show interfaces trunk\n  Gi0/1  802.1Q  allowed=10\n\nR1> show ip route\n  C  10.10.10.0/25  directly connected, Gi0/0.10\n  C  10.10.20.0/24  directly connected, Gi0/0.20\n  C  172.16.0.0/30  directly connected, Gi0/1\n  S* 0.0.0.0/0      via 172.16.0.2\n\nR-Borde> show ip route\n  C  172.16.0.0/30  directly connected, Gi0/0\n  C  203.0.113.0/24 directly connected, Gi0/1\n  S  10.10.10.0/25  via 172.16.0.1\n\nPC-Fin> dig +noall +answer portal.norte.example\n  portal.norte.example.  3600  IN  A  203.0.113.40\n\nPC-Fin> ping 203.0.113.80 → 0% loss (2 ms, TTL=62)",
+        "task": "Con el plano, el inventario y las salidas (manteniendo la pauta cerrada): (1) identifica los 4 fallos independientes citando la línea exacta que los demuestra, (2) indica qué comando o cambio mínimo corrige cada uno en orden de capas (L2 → L3 → DNS) y (3) escribe las pruebas positivas y de aislamiento para cerrar el ticket.",
         "faults": [
-          "Direccionamiento: PC-Sup tiene gateway 10.10.20.250 en vez de 10.10.20.1 (según Gi0/0.20 de R1).",
-          "VLAN: falta VLAN 20 en el enlace troncal Gi0/1 de SW2 (allowed=10).",
-          "Enrutamiento: falta ruta de retorno en R-Borde hacia 10.10.20.0/24 (solo aparece S 10.10.10.0/25).",
-          "DNS: el registro A de portal.norte.example apunta a 203.0.113.40 en vez de 203.0.113.80 (TTL 3600 s)."
+          "L2 / VLAN: SW2 Gi0/1 solo permite VLAN 10 (allowed=10); falta añadir VLAN 20 para coincidir con SW1 (allowed=10,20).",
+          "L3 / Direccionamiento: PC-Sup usa GW 10.10.20.250, mientras R1 Gi0/0.20 tiene 10.10.20.1/24 (corregir GW a 10.10.20.1).",
+          "L3 / Enrutamiento: R-Borde solo tiene S 10.10.10.0/25 via 172.16.0.1; falta la ruta de retorno `ip route 10.10.20.0 255.255.255.0 172.16.0.1`.",
+          "DNS: `portal.norte.example` devuelve 203.0.113.40 (TTL 3600), pero SRV-Portal está en 203.0.113.80 (actualizar registro A y validar TTL/caché)."
         ]
       },
       {
         "id": "B",
         "title": "Variante B · Oficina Sur",
-        "plano": "PC-Adm (VLAN 30) ─┐                                    ┌─ SRV-App (198.51.100.80)\n                  ├─ SW-A ══ Gi0/1 (trunk) ══ SW-B ─ R-Sur ─┤\nPC-Ops (VLAN 40) ─┘                                    └─ DNS (10.30.10.5)",
-        "inventory": "Equipos declarados por el cliente:\n  PC-Adm   : VLAN 30 · 10.30.10.15/26\n  PC-Ops   : VLAN 40 · 10.30.40.70/26\n  R-Sur    : Gi0/0.30 = 10.30.10.1/26 · Gi0/0.40 = 10.30.40.65/26 · Gi0/1 = 198.51.100.1/24\n  SRV-App  : 198.51.100.80/24 (TCP/443 activo)\n  DNS-Sur  : 10.30.10.5/26",
-        "outputs": "PC-Ops> ipconfig\n  IPv4 Address : 10.30.40.70   Mask: 255.255.255.192   GW: 10.30.40.1   DNS: 10.30.10.5\n\nSW-A> show interfaces trunk\n  Gi0/1  802.1Q  allowed=30,40\nSW-B> show interfaces trunk\n  Gi0/1  802.1Q  allowed=30\n\nR-Edge> show ip route (relevantes)\n  C 198.51.100.0/24 is directly connected, Gi0/1\n  S 10.30.10.0/26 via 172.30.0.1\n\nPC-Adm> dig +noall +answer app.sur.example\n  ;; status: NXDOMAIN\n\nPC-Adm> ping 198.51.100.80 → 0% loss (2 ms)",
-        "task": "Con el plano y las salidas anteriores: (1) identifica los 4 fallos independientes indicando la línea exacta que los demuestra, (2) ordena las reparaciones de menor a mayor capa y (3) especifica las pruebas positivas y de aislamiento que confirman la entrega.",
+        "plano": "PC-Adm (VLAN 30) ─┐                                     ┌─ DNS-Sur (10.30.10.5)\n                  ├─ SW-A ═ Gi0/1 trunk ═ SW-B ─ R-Sur ─┤\nPC-Ops (VLAN 40) ─┘                               │ Gi0/1 (172.30.0.1/30)\n                                                  │  enlace de tránsito 172.30.0.0/30\n                                                  │ Gi0/0 (172.30.0.2/30)\n                                               R-Edge ─ Gi0/1 (198.51.100.1/24) ─ SRV-App (198.51.100.80)",
+        "inventory": "Equipos e interfaces declarados:\n  PC-Adm  : VLAN 30 · 10.30.10.15/26 (GW 10.30.10.1)\n  PC-Ops  : VLAN 40 · 10.30.40.70/26\n  DNS-Sur : VLAN 30 · 10.30.10.5/26\n  R-Sur   : Gi0/0.30 = 10.30.10.1/26 · Gi0/0.40 = 10.30.40.65/26 · Gi0/1 = 172.30.0.1/30\n  R-Edge  : Gi0/0 = 172.30.0.2/30 · Gi0/1 = 198.51.100.1/24\n  SRV-App : 198.51.100.80/24 (servicio HTTPS TCP/443 activo)",
+        "outputs": "PC-Ops> ipconfig\n  IPv4 Address : 10.30.40.70   Mask: 255.255.255.192   GW: 10.30.40.1   DNS: 10.30.10.5\n\nSW-A> show interfaces trunk\n  Gi0/1  802.1Q  allowed=30,40\nSW-B> show interfaces trunk\n  Gi0/1  802.1Q  allowed=30\n\nR-Sur> show ip route\n  C  10.30.10.0/26  directly connected, Gi0/0.30\n  C  10.30.40.64/26 directly connected, Gi0/0.40\n  C  172.30.0.0/30  directly connected, Gi0/1\n  S* 0.0.0.0/0      via 172.30.0.2\n\nR-Edge> show ip route\n  C  172.30.0.0/30  directly connected, Gi0/0\n  C  198.51.100.0/24 directly connected, Gi0/1\n  S  10.30.10.0/26  via 172.30.0.1\n\nPC-Adm> dig +noall +answer app.sur.example\n  ;; status: NXDOMAIN\n\nPC-Adm> ping 198.51.100.80 → 0% loss (2 ms, TTL=62)",
+        "task": "Con el plano, el inventario y las salidas (manteniendo la pauta cerrada): (1) identifica los 4 fallos independientes citando la línea exacta que los demuestra, (2) indica qué comando o cambio mínimo corrige cada uno en orden de capas (L2 → L3 → DNS) y (3) escribe las pruebas positivas y de aislamiento para cerrar el ticket.",
         "faults": [
-          "Direccionamiento: PC-Ops (.70/26) cae en el bloque .64/26 (.64–.127), pero usa gateway 10.30.40.1 fuera de su subred (debe ser 10.30.40.65 según R-Sur).",
-          "VLAN: falta VLAN 40 en el enlace troncal Gi0/1 de SW-B (allowed=30).",
-          "Enrutamiento: falta ruta de retorno en R-Edge hacia 10.30.40.64/26 (solo existe S 10.30.10.0/26).",
-          "DNS: falta el registro A de app.sur.example en la zona autoritativa (NXDOMAIN)."
+          "L2 / VLAN: SW-B Gi0/1 solo permite VLAN 30 (allowed=30); falta añadir VLAN 40 para coincidir con SW-A (allowed=30,40).",
+          "L3 / Direccionamiento: PC-Ops (10.30.40.70/26) vive en 10.30.40.64/26 (.64–.127), pero usa GW 10.30.40.1 (debe ser 10.30.40.65 según R-Sur Gi0/0.40).",
+          "L3 / Enrutamiento: R-Edge solo tiene S 10.30.10.0/26 via 172.30.0.1; falta la ruta de retorno `ip route 10.30.40.64 255.255.255.192 172.30.0.1`.",
+          "DNS: `app.sur.example` responde NXDOMAIN; falta crear el registro A apuntando a 198.51.100.80 en la zona autoritativa."
         ]
       }
     ],

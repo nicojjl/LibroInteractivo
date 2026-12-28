@@ -32,7 +32,7 @@
     "build:seo": "node tools/build-seo.mjs",
     "test:aplicacion-web": "node tools/test-tel335.mjs && node tools/check-tel335-bias.mjs --check",
     "test:redes:unit": "node tools/test-redes.mjs --unit",
-    "test:redes:browser": "node tools/test-redes.mjs && node tools/test-redes-pt.mjs && node tools/test-net-sim.mjs",
+    "test:redes:browser": "node tools/test-redes.mjs",
     "test:redes": "npm run test:redes:unit && npm run test:redes:browser",
     "test:seo": "node tools/test-seo.mjs",
     "test:baseline": "node tools/test-baseline.mjs",

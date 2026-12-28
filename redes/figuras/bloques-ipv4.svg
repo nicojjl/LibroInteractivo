@@ -1,48 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 245" width="640" height="245" role="img" aria-labelledby="bi-title bi-desc">
-  <title id="bi-title">Subdivisiones alineadas de 192.168.10.0/24 desde /24 hasta /27</title>
-  <desc id="bi-desc">Rangos alineados sobre el cuarto octeto de 0 a 255: /24 ocupa 0-255, /25 divide en 0-127 y 128-255, /26 divide en cuatro bloques de 64 (resaltando 64-127 donde cae .70) y /27 divide en ocho bloques de 32.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 198" width="420" height="198" role="img" aria-labelledby="bi-t bi-d">
+  <title id="bi-t">División alineada de un /24 en /25, /26 y /27</title>
+  <desc id="bi-d">Cada bit extra en el prefijo divide el bloque entre dos: /24 abarca 0-255, /25 divide en 0-127 y 128-255, /26 en cuatro bloques de 64 (resaltando 64-127 donde está .70) y /27 en ocho bloques de 32.</desc>
   <style>
-    .bg{fill:#fbf7ee}.box{fill:#fffaf2;stroke:#c9b8a1;stroke-width:1.2}.hi{fill:#ead1c0;stroke:#963f0e;stroke-width:2}.tx{fill:#2d251e;font:700 12px system-ui,sans-serif}.sm{fill:#4a3f35;font:500 10.5px system-ui,sans-serif}.ac{fill:#963f0e;font:700 11px system-ui,sans-serif}
+    .bg{fill:#fbf7ee}.box{fill:#fffaf2;stroke:#c9b8a1;stroke-width:1.4}.hi{fill:#ead1c0;stroke:#963f0e;stroke-width:2.2}.tx{fill:#2d251e;font:700 13px system-ui,sans-serif}.sm{fill:#4a3f35;font:600 11.5px system-ui,sans-serif}.ac{fill:#963f0e;font:700 12px system-ui,sans-serif}
     @media(prefers-color-scheme:dark){.bg{fill:#1e2024}.box{fill:#262a30;stroke:#555d69}.hi{fill:#3f2d22;stroke:#f09c67}.tx{fill:#eef1f4}.sm{fill:#cfd6df}.ac{fill:#f09c67}}
   </style>
-  <rect class="bg" width="640" height="245" rx="12"/>
-  <text class="tx" x="320" y="26" text-anchor="middle">Sumar 1 bit al prefijo divide cada bloque exactamente por 2</text>
-  <!-- Ruler -->
-  <text class="sm" x="96" y="48">0</text><text class="sm" x="222" y="48" text-anchor="middle">64</text><text class="sm" x="348" y="48" text-anchor="middle">128</text><text class="sm" x="474" y="48" text-anchor="middle">192</text><text class="sm" x="604" y="48" text-anchor="end">255</text>
+  <rect class="bg" width="420" height="198" rx="10"/>
+  <text class="sm" x="62" y="20">0</text><text class="sm" x="148" y="20" text-anchor="middle">64</text><text class="sm" x="234" y="20" text-anchor="middle">128</text><text class="sm" x="320" y="20" text-anchor="middle">192</text><text class="sm" x="406" y="20" text-anchor="end">255</text>
 
-  <!-- /24 -->
-  <text class="tx" x="24" y="74">/24 (256)</text>
-  <rect class="box" x="96" y="56" width="512" height="28" rx="4"/>
-  <text class="sm" x="352" y="74" text-anchor="middle">0 – 255  (254 hosts útiles)</text>
+  <text class="tx" x="12" y="48">/24</text>
+  <rect class="box" x="62" y="28" width="344" height="30" rx="5"/>
+  <text class="sm" x="234" y="48" text-anchor="middle">256 dirs (254 útiles)</text>
 
-  <!-- /25 -->
-  <text class="tx" x="24" y="114">/25 (128)</text>
-  <rect class="box" x="96" y="96" width="254" height="28" rx="4"/>
-  <text class="sm" x="223" y="114" text-anchor="middle">0 – 127 (126)</text>
-  <rect class="box" x="354" y="96" width="254" height="28" rx="4"/>
-  <text class="sm" x="481" y="114" text-anchor="middle">128 – 255 (126)</text>
+  <text class="tx" x="12" y="88">/25</text>
+  <rect class="box" x="62" y="68" width="169" height="30" rx="5"/><text class="sm" x="146" y="88" text-anchor="middle">0–127</text>
+  <rect class="box" x="237" y="68" width="169" height="30" rx="5"/><text class="sm" x="321" y="88" text-anchor="middle">128–255</text>
 
-  <!-- /26 -->
-  <text class="tx" x="24" y="154">/26 (64)</text>
-  <rect class="box" x="96" y="136" width="125" height="28" rx="4"/>
-  <text class="sm" x="158" y="154" text-anchor="middle">0 – 63</text>
-  <rect class="hi" x="225" y="136" width="125" height="28" rx="4"/>
-  <text class="ac" x="287" y="154" text-anchor="middle">64 – 127 ★ .70</text>
-  <rect class="box" x="354" y="136" width="125" height="28" rx="4"/>
-  <text class="sm" x="416" y="154" text-anchor="middle">128 – 191</text>
-  <rect class="box" x="483" y="136" width="125" height="28" rx="4"/>
-  <text class="sm" x="545" y="154" text-anchor="middle">192 – 255</text>
+  <text class="tx" x="12" y="128">/26</text>
+  <rect class="box" x="62" y="108" width="82" height="30" rx="5"/><text class="sm" x="103" y="128" text-anchor="middle">0–63</text>
+  <rect class="hi" x="149" y="108" width="82" height="30" rx="5"/><text class="ac" x="190" y="128" text-anchor="middle">64–127★</text>
+  <rect class="box" x="237" y="108" width="82" height="30" rx="5"/><text class="sm" x="278" y="128" text-anchor="middle">128–191</text>
+  <rect class="box" x="324" y="108" width="82" height="30" rx="5"/><text class="sm" x="365" y="128" text-anchor="middle">192–255</text>
 
-  <!-- /27 -->
-  <text class="tx" x="24" y="194">/27 (32)</text>
-  <rect class="box" x="96" y="176" width="61" height="28" rx="4"/><text class="sm" x="126" y="194" text-anchor="middle">0–31</text>
-  <rect class="box" x="160" y="176" width="61" height="28" rx="4"/><text class="sm" x="190" y="194" text-anchor="middle">32–63</text>
-  <rect class="box" x="225" y="176" width="61" height="28" rx="4"/><text class="sm" x="255" y="194" text-anchor="middle">64–95</text>
-  <rect class="box" x="289" y="176" width="61" height="28" rx="4"/><text class="sm" x="319" y="194" text-anchor="middle">96–127</text>
-  <rect class="box" x="354" y="176" width="61" height="28" rx="4"/><text class="sm" x="384" y="194" text-anchor="middle">128–159</text>
-  <rect class="box" x="418" y="176" width="61" height="28" rx="4"/><text class="sm" x="448" y="194" text-anchor="middle">160–191</text>
-  <rect class="box" x="483" y="176" width="61" height="28" rx="4"/><text class="sm" x="513" y="194" text-anchor="middle">192–223</text>
-  <rect class="box" x="547" y="176" width="61" height="28" rx="4"/><text class="sm" x="577" y="194" text-anchor="middle">224–255</text>
-
-  <text class="sm" x="320" y="228" text-anchor="middle">Cada prefijo solo puede iniciar en múltiplos exactos de su tamaño de bloque (nunca en .32/26).</text>
+  <text class="tx" x="12" y="168">/27</text>
+  <rect class="box" x="62" y="148" width="39" height="30" rx="4"/>
+  <rect class="box" x="105" y="148" width="39" height="30" rx="4"/>
+  <rect class="box" x="149" y="148" width="39" height="30" rx="4"/>
+  <rect class="box" x="192" y="148" width="39" height="30" rx="4"/>
+  <rect class="box" x="237" y="148" width="39" height="30" rx="4"/>
+  <rect class="box" x="280" y="148" width="39" height="30" rx="4"/>
+  <rect class="box" x="324" y="148" width="39" height="30" rx="4"/>
+  <rect class="box" x="367" y="148" width="39" height="30" rx="4"/>
+  <text class="sm" x="234" y="168" text-anchor="middle">8 bloques alineados de 32 (30 útiles c/u)</text>
 </svg>

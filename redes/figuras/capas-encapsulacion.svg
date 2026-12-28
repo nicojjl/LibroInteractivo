@@ -1,50 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270" width="640" height="270" role="img" aria-labelledby="ce-title ce-desc">
-  <title id="ce-title">Encapsulación por capas y cambio de encabezados al cruzar un router</title>
-  <desc id="ce-desc">En cada capa se agrega un encabezado: Aplicación (HTTP), Transporte (TCP puertos), Internet (IP origen/destino y TTL), Enlace (MAC origen/destino y FCS). Al cruzar el router R1, las IP se conservan, TTL baja de 64 a 63 y las MAC cambian a las del siguiente enlace.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 205" width="420" height="205" role="img" aria-labelledby="ce-t ce-d">
+  <title id="ce-t">Encapsulación y cambio en router R1</title>
+  <desc id="ce-d">Al cruzar R1, el encabezado Ethernet (MAC) cambia al siguiente enlace y el TTL del paquete IP baja de 64 a 63, mientras las IP de extremo a extremo, TCP y HTTP permanecen intactos.</desc>
   <style>
-    .bg{fill:#fbf7ee}.card{fill:#fffaf2;stroke:#d6c7b2;stroke-width:1.4}.l2{fill:#ead1c0;stroke:#963f0e;stroke-width:1.4}.l3{fill:#dce7f2;stroke:#3b5d85;stroke-width:1.4}.l4{fill:#d7e3d4;stroke:#3b6b35;stroke-width:1.4}.l7{fill:#f3e9d2;stroke:#8a6b2e;stroke-width:1.4}.tx{fill:#2d251e;font:700 12px system-ui,sans-serif}.sm{fill:#4a3f35;font:500 11px system-ui,sans-serif}.ac{fill:#963f0e;font:700 11.5px system-ui,sans-serif}.ll{stroke:#963f0e;stroke-width:2}
-    @media(prefers-color-scheme:dark){.bg{fill:#1e2024}.card{fill:#262a30;stroke:#474d56}.l2{fill:#3f2d22;stroke:#f09c67}.l3{fill:#223042;stroke:#8cb8eb}.l4{fill:#253726;stroke:#8ec487}.l7{fill:#3b321e;stroke:#e0bc6a}.tx{fill:#eef1f4}.sm{fill:#cfd6df}.ac{fill:#f09c67}.ll{stroke:#f09c67}}
+    .bg{fill:#fbf7ee}.l2{fill:#ead1c0;stroke:#963f0e;stroke-width:1.8}.l3{fill:#dce7f2;stroke:#3b5d85;stroke-width:1.8}.l4{fill:#d7e3d4;stroke:#3b6b35;stroke-width:1.8}.tx{fill:#2d251e;font:700 13px system-ui,sans-serif}.sm{fill:#4a3f35;font:600 11.5px system-ui,sans-serif}.ac{fill:#963f0e;font:700 12.5px system-ui,sans-serif}.ll{stroke:#963f0e;stroke-width:2.5}
+    @media(prefers-color-scheme:dark){.bg{fill:#1e2024}.l2{fill:#3f2d22;stroke:#f09c67}.l3{fill:#223042;stroke:#8cb8eb}.l4{fill:#253726;stroke:#8ec487}.tx{fill:#eef1f4}.sm{fill:#cfd6df}.ac{fill:#f09c67}.ll{stroke:#f09c67}}
   </style>
-  <rect class="bg" width="640" height="270" rx="12"/>
-  <text class="tx" x="320" y="26" text-anchor="middle">Encapsulación en el origen (cada capa añade su encabezado)</text>
-  <!-- Tramo 1 -->
-  <text class="ac" x="26" y="54">Tramo 1 · Host A → R1 (LAN)</text>
-  <rect class="l2" x="26" y="64" width="132" height="44" rx="6"/>
-  <text class="tx" x="92" y="83" text-anchor="middle">Ethernet (L2)</text>
-  <text class="sm" x="92" y="99" text-anchor="middle">MAC A → MAC R1-L</text>
-  <rect class="l3" x="162" y="64" width="144" height="44" rx="6"/>
-  <text class="tx" x="234" y="83" text-anchor="middle">IP (L3) · TTL 64</text>
-  <text class="sm" x="234" y="99" text-anchor="middle">10.1.0.10 → 10.2.0.20</text>
-  <rect class="l4" x="310" y="64" width="118" height="44" rx="6"/>
-  <text class="tx" x="369" y="83" text-anchor="middle">TCP (L4)</text>
-  <text class="sm" x="369" y="99" text-anchor="middle">51420 → 443</text>
-  <rect class="l7" x="432" y="64" width="116" height="44" rx="6"/>
-  <text class="tx" x="490" y="83" text-anchor="middle">HTTP (L7)</text>
-  <text class="sm" x="490" y="99" text-anchor="middle">Datos GET /</text>
-  <rect class="l2" x="552" y="64" width="62" height="44" rx="6"/>
-  <text class="tx" x="583" y="90" text-anchor="middle">FCS</text>
+  <rect class="bg" width="420" height="205" rx="10"/>
+  <text class="ac" x="210" y="24" text-anchor="middle">Tramo 1 · Host A → R1</text>
+  <rect class="l2" x="14" y="34" width="110" height="44" rx="7"/>
+  <text class="tx" x="69" y="54" text-anchor="middle">L2 MAC</text>
+  <text class="sm" x="69" y="70" text-anchor="middle">A → R1</text>
+  <rect class="l3" x="132" y="34" width="136" height="44" rx="7"/>
+  <text class="tx" x="200" y="54" text-anchor="middle">IP · TTL 64</text>
+  <text class="sm" x="200" y="70" text-anchor="middle">Origen → Destino</text>
+  <rect class="l4" x="276" y="34" width="130" height="44" rx="7"/>
+  <text class="tx" x="341" y="54" text-anchor="middle">TCP + HTTP</text>
+  <text class="sm" x="341" y="70" text-anchor="middle">Sin cambios</text>
 
-  <!-- Router arrow -->
-  <line class="ll" x1="320" y1="118" x2="320" y2="152"/>
-  <polygon points="314,148 320,158 326,148" fill="#963f0e"/>
-  <rect class="card" x="165" y="122" width="310" height="28" rx="6"/>
-  <text class="tx" x="320" y="140" text-anchor="middle">R1: reescribe L2 (MAC) · decrementa TTL (64→63)</text>
+  <line class="ll" x1="210" y1="84" x2="210" y2="112"/>
+  <polygon points="204,108 210,118 216,108" fill="#963f0e"/>
+  <text class="ac" x="222" y="104">R1 reenvía</text>
 
-  <!-- Tramo 2 -->
-  <text class="ac" x="26" y="178">Tramo 2 · R1 → R2 (WAN)</text>
-  <rect class="l2" x="26" y="188" width="132" height="44" rx="6"/>
-  <text class="tx" x="92" y="207" text-anchor="middle">Ethernet NUEVO</text>
-  <text class="sm" x="92" y="223" text-anchor="middle">MAC R1-W → MAC R2-W</text>
-  <rect class="l3" x="162" y="188" width="144" height="44" rx="6"/>
-  <text class="tx" x="234" y="207" text-anchor="middle">IP (igual) · TTL 63</text>
-  <text class="sm" x="234" y="223" text-anchor="middle">10.1.0.10 → 10.2.0.20</text>
-  <rect class="l4" x="310" y="188" width="118" height="44" rx="6"/>
-  <text class="tx" x="369" y="207" text-anchor="middle">TCP (igual)</text>
-  <text class="sm" x="369" y="223" text-anchor="middle">51420 → 443</text>
-  <rect class="l7" x="432" y="188" width="116" height="44" rx="6"/>
-  <text class="tx" x="490" y="207" text-anchor="middle">HTTP (igual)</text>
-  <text class="sm" x="490" y="223" text-anchor="middle">Datos GET /</text>
-  <rect class="l2" x="552" y="188" width="62" height="44" rx="6"/>
-  <text class="tx" x="583" y="214" text-anchor="middle">FCS*</text>
-  <text class="sm" x="320" y="255" text-anchor="middle">Sin NAT: las IP se conservan de extremo a extremo; las MAC se renuevan en cada enlace.</text>
+  <text class="ac" x="210" y="138" text-anchor="middle">Tramo 2 · R1 → R2</text>
+  <rect class="l2" x="14" y="148" width="110" height="44" rx="7"/>
+  <text class="tx" x="69" y="168" text-anchor="middle">MAC nueva</text>
+  <text class="sm" x="69" y="184" text-anchor="middle">R1 → R2</text>
+  <rect class="l3" x="132" y="148" width="136" height="44" rx="7"/>
+  <text class="tx" x="200" y="168" text-anchor="middle">IP · TTL 63</text>
+  <text class="sm" x="200" y="184" text-anchor="middle">Mismas IP (-1 TTL)</text>
+  <rect class="l4" x="276" y="148" width="130" height="44" rx="7"/>
+  <text class="tx" x="341" y="168" text-anchor="middle">TCP + HTTP</text>
+  <text class="sm" x="341" y="184" text-anchor="middle">Sin cambios</text>
 </svg>

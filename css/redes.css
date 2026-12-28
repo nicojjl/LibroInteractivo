@@ -169,12 +169,13 @@
   flex: none;
   display: inline-grid;
   place-items: center;
-  width: 1.5rem;
-  height: 1.5rem;
+  min-width: 1.75rem;
+  height: 1.55rem;
+  padding: 0 0.35rem;
   border-radius: 999px;
   background: var(--accent);
   color: var(--bg);
-  font: 700 0.78rem/1 system-ui, sans-serif;
+  font: 700 0.76rem/1 system-ui, sans-serif;
 }
 
 .redes-guides-bar {
@@ -191,6 +192,21 @@
 
 .redes-retired-history {
   margin-top: 0.75rem;
+}
+
+.redes-fig-notes {
+  margin-top: 0.6rem;
+}
+
+.redes-fig-hint {
+  margin: 0.45rem 0 0;
+  font: 0.85rem/1.45 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--fg-muted);
+}
+
+.redes-block.is-target {
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
 }
 
 .rfig-svg .bg { fill: var(--bg); }

@@ -11,61 +11,6 @@
   let evalsCache = null;
   let activeExamTimerId = null;
   let activeExamStorageHandler = null;
-  let activeNetSimUnmount = null;
-  let netSimAssetsPromise = null;
-
-  function assetUrl(rel) {
-    const h = window.BOOK_MANIFEST?.assetHashes?.[rel];
-    return h ? `${rel}?v=${encodeURIComponent(h)}` : rel;
-  }
-
-  function loadCssOnce(rel) {
-    return new Promise((resolve) => {
-      if (document.querySelector(`link[data-netsim-css="${rel}"]`)) return resolve();
-      const link = document.createElement("link");
-      link.rel = "stylesheet";
-      link.href = assetUrl(rel);
-      link.dataset.netsimCss = rel;
-      link.onload = () => resolve();
-      link.onerror = () => resolve();
-      document.head.appendChild(link);
-    });
-  }
-
-  function loadScriptOnce(rel) {
-    return new Promise((resolve, reject) => {
-      if (document.querySelector(`script[data-netsim-js="${rel}"]`)) return resolve();
-      const sc = document.createElement("script");
-      sc.src = assetUrl(rel);
-      sc.async = false;
-      sc.dataset.netsimJs = rel;
-      sc.onload = () => resolve();
-      sc.onerror = () => reject(new Error(`No se pudo cargar ${rel}`));
-      document.head.appendChild(sc);
-    });
-  }
-
-  function ensureNetSimAssets() {
-    if (window.NetSimEngine && window.NetSimView) return Promise.resolve();
-    if (netSimAssetsPromise) return netSimAssetsPromise;
-    netSimAssetsPromise = Promise.all([
-      loadCssOnce("css/net-sim.css"),
-      loadScriptOnce("js/net-sim-engine.js"),
-    ])
-      .then(() => loadScriptOnce("js/net-sim-view.js"))
-      .catch((err) => {
-        netSimAssetsPromise = null;
-        throw err;
-      });
-    return netSimAssetsPromise;
-  }
-
-  function clearNetSim() {
-    if (typeof activeNetSimUnmount === "function") {
-      activeNetSimUnmount();
-      activeNetSimUnmount = null;
-    }
-  }
 
   const EXAM_ATTEMPTS_KEY = "pybook_tel335_certamen_v1";
   const EXAM_REVIEW_KEY = "pybook_tel335_self_review_v1";
@@ -1419,7 +1364,6 @@
     const ctx = PyBook._ctx;
     if (!ctx) return false;
     clearExamTimer();
-    clearNetSim();
     const { els, expandedNodes } = ctx;
     const catalog = await ensureTel335Catalog();
     if (myToken !== undefined && myToken !== ctx.activeRenderToken) return false;
@@ -1452,7 +1396,6 @@
           `
         );
       }
-      void ensureNetSimAssets;
       updateSidebarStats(catalog);
       PyBook.nav?.renderSidebar?.();
       PyBook.progress?.updateProgressUI?.();

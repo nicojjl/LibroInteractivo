@@ -133,19 +133,19 @@
         "options": [
           {
             "id": "a",
-            "text": "30 hosts útiles (bloque de 32 menos red y broadcast).",
+            "text": "30 hosts útiles (bloque 32 − 2).",
             "ok": true,
             "fb": "Exacto: 2^5 = 32 direcciones totales y 32 − 2 = 30 utilizables."
           },
           {
             "id": "b",
-            "text": "31 hosts útiles (bloque de 32 menos la red).",
+            "text": "31 hosts útiles (solo se resta la red).",
             "ok": false,
             "fb": "Debes descontar también la dirección de broadcast."
           },
           {
             "id": "c",
-            "text": "61 hosts útiles (solo se pierde una dirección).",
+            "text": "61 hosts útiles (solo se resta uno).",
             "ok": false,
             "fb": "Sumar un bit al prefijo divide el bloque a la mitad, no resta uno."
           }
@@ -182,19 +182,19 @@
         "options": [
           {
             "id": "a",
-            "text": "Sí, porque 128 está en la mitad del rango /24.",
+            "text": "Sí: 128 está a mitad de un /24.",
             "ok": false,
             "fb": "En un /26 los cortes son cada 64, no cada 256."
           },
           {
             "id": "b",
-            "text": "No, porque es la dirección de broadcast de .64/26.",
+            "text": "No: es el broadcast de .64/26.",
             "ok": false,
             "fb": "El broadcast de .64/26 es .127; .128 inicia el bloque siguiente."
           },
           {
             "id": "c",
-            "text": "No, porque tiene todos los bits de host en 0: es la dirección de red de .128/26.",
+            "text": "No: es la red del bloque .128/26 (host en 0).",
             "ok": true,
             "fb": "Correcto: en /26, 128 = 10|000000 marca el inicio del bloque [128..191]."
           }
@@ -271,19 +271,19 @@
         "options": [
           {
             "id": "a",
-            "text": "Porque A envía directo en L2 mientras B intenta devolver la respuesta a un gateway.",
+            "text": "A envía directo en L2 y B responde vía gateway.",
             "ok": true,
             "fb": "Exacto: cada extremo calcula localidad con su propia máscara y toman decisiones opuestas."
           },
           {
             "id": "b",
-            "text": "Porque el switch L2 descarta paquetes de hosts con prefijos distintos.",
+            "text": "El switch L2 descarta tramas entre prefijos distintos.",
             "ok": false,
             "fb": "El switch solo lee direcciones MAC, nunca prefijos IP."
           },
           {
             "id": "c",
-            "text": "Porque TCP negocia automáticamente la máscara más larga.",
+            "text": "TCP negocia la máscara más larga en el enlace.",
             "ok": false,
             "fb": "Las máscaras no se negocian entre hosts."
           }
@@ -348,19 +348,19 @@
         "options": [
           {
             "id": "a",
-            "text": "Funciona igual porque 32 + 64 = 96 cabe en el /24.",
+            "text": "Sí funciona porque 32 + 64 cabe en /24.",
             "ok": false,
             "fb": "Un /26 siempre debe iniciar en un múltiplo de 64 (.0, .64, .128 o .192)."
           },
           {
             "id": "b",
-            "text": "Es inválido: 32 no es múltiplo de 64 y la subred real colapsa al bloque .0/26.",
+            "text": "Inválido: 32 no es múltiplo de 64.",
             "ok": true,
             "fb": "Correcto: los bits de red de un /26 fijan las fronteras únicamente en múltiplos de 64."
           },
           {
             "id": "c",
-            "text": "Convierte automáticamente la red en un /27.",
+            "text": "Se convierte automáticamente en un /27.",
             "ok": false,
             "fb": "La máscara no cambia sola para acomodar el inicio."
           }
@@ -421,19 +421,19 @@
         "options": [
           {
             "id": "a",
-            "text": "Recibió una IP pública temporal del ISP.",
+            "text": "Es una IP pública temporal del ISP.",
             "ok": false,
             "fb": "169.254.0.0/16 no es pública ni sale a Internet."
           },
           {
             "id": "b",
-            "text": "Es una dirección privada válida de Clase B.",
+            "text": "Es una privada RFC 1918 de Clase B.",
             "ok": false,
             "fb": "Las privadas RFC 1918 son 10/8, 172.16/12 y 192.168/16."
           },
           {
             "id": "c",
-            "text": "Se autoconfiguró en link-local (APIPA) porque no obtuvo respuesta DHCP.",
+            "text": "Es APIPA (link-local) al fallar el servidor DHCP.",
             "ok": true,
             "fb": "Exacto: conviene revisar conectividad al servidor DHCP."
           }
@@ -550,13 +550,13 @@
           },
           {
             "id": "b",
-            "text": "Ruta conectada directamente a una interfaz activa del router.",
+            "text": "Ruta conectada directamente.",
             "ok": true,
             "fb": "Exacto: el router la genera automáticamente al activar la interfaz con IP."
           },
           {
             "id": "c",
-            "text": "Ruta de respaldo comprimida.",
+            "text": "Ruta de respaldo comprimida entre routers.",
             "ok": false,
             "fb": "C siempre indica red directamente conectada."
           }
@@ -619,13 +619,13 @@
         "options": [
           {
             "id": "a",
-            "text": "Lab-C (/25).",
+            "text": "Lab-C (10.20.4.128/25).",
             "ok": false,
             "fb": "198.51.100.7 no coincide con 10.20.4.128/25."
           },
           {
             "id": "b",
-            "text": "Core-A (/16).",
+            "text": "Core-A (10.20.0.0/16).",
             "ok": false,
             "fb": "198.51.100.7 no coincide con 10.20.0.0/16."
           },
@@ -733,19 +733,19 @@
         "options": [
           {
             "id": "a",
-            "text": "El apagado manual de todas las interfaces para evitar bucles.",
+            "text": "Apagar interfaces para evitar bucles.",
             "ok": false,
             "fb": "La convergencia ocurre de forma automática sin apagar la red."
           },
           {
             "id": "b",
-            "text": "El proceso mediante el cual los routers recalculan y estabilizan una ruta alternativa consistente.",
+            "text": "Recalcular una ruta alternativa estable.",
             "ok": true,
             "fb": "Correcto: los protocolos dinámicos actualizan las tablas automáticamente tras un cambio."
           },
           {
             "id": "c",
-            "text": "El cambio automático de direcciones IP en los PCs clientes.",
+            "text": "Cambiar las IP de los PCs automáticamente.",
             "ok": false,
             "fb": "Las IP de los hosts no cambian al recalcular rutas."
           }
@@ -809,19 +809,19 @@
         "options": [
           {
             "id": "a",
-            "text": "Reescribe las direcciones IP origen y destino.",
+            "text": "Cambia IP origen y destino en cada enlace.",
             "ok": false,
             "fb": "Sin NAT, las IP origen y destino se mantienen extremo a extremo."
           },
           {
             "id": "b",
-            "text": "Cambia la IP origen pero mantiene el TTL fijo.",
+            "text": "Cambia IP origen y mantiene el TTL intacto.",
             "ok": false,
             "fb": "Cada salto de router siempre decrementa el TTL."
           },
           {
             "id": "c",
-            "text": "Reemplaza las MAC de capa 2 por las del siguiente enlace y decrementa TTL en 1.",
+            "text": "Reemplaza MAC del enlace y baja TTL en 1.",
             "ok": true,
             "fb": "Exacto: L2 cambia en cada enlace; las IP extremo a extremo se conservan."
           }
@@ -964,19 +964,19 @@
         "options": [
           {
             "id": "a",
-            "text": "Contraseña del router y claves privadas TLS.",
+            "text": "Contraseña del router y claves TLS.",
             "ok": false,
             "fb": "DHCP nunca distribuye credenciales ni claves."
           },
           {
             "id": "b",
-            "text": "Únicamente la dirección MAC del servidor.",
+            "text": "Solo la MAC del servidor DHCP.",
             "ok": false,
             "fb": "La MAC no es un parámetro lógico de configuración IP."
           },
           {
             "id": "c",
-            "text": "Máscara, puerta de enlace (gateway), servidor DNS y tiempo de concesión.",
+            "text": "Máscara, gateway, DNS y concesión.",
             "ok": true,
             "fb": "Correcto: sin esos parámetros el host queda incompleto para salir de su subred o resolver nombres."
           }
@@ -1036,13 +1036,13 @@
           },
           {
             "id": "b",
-            "text": "El registro DNS A o la caché todavía apuntan a la IP antigua.",
+            "text": "El registro DNS A o la caché apuntan a la IP antigua.",
             "ok": true,
             "fb": "Exacto: toca comprobar el registro A en el autoritativo y el TTL restante."
           },
           {
             "id": "c",
-            "text": "El protocolo ICMP está bloqueando las consultas DNS.",
+            "text": "ICMP está bloqueando las consultas DNS.",
             "ok": false,
             "fb": "ICMP no bloquea DNS."
           }
@@ -1197,19 +1197,19 @@
         "options": [
           {
             "id": "a",
-            "text": "Encapsular paquetes IP dentro de otro encabezado IP.",
+            "text": "Encapsular paquetes IP en otro encabezado IP.",
             "ok": false,
             "fb": "Encapsular sí es exactamente lo que hace GRE."
           },
           {
             "id": "b",
-            "text": "Crear un enlace lógico punto a punto entre dos routers.",
+            "text": "Crear un túnel lógico punto a punto.",
             "ok": false,
             "fb": "GRE crea ese túnel lógico."
           },
           {
             "id": "c",
-            "text": "Confidencialidad (cifrado) e integridad frente a interceptación.",
+            "text": "Cifrado (confidencialidad) e integridad frente a terceros.",
             "ok": true,
             "fb": "Exacto: para proteger el contenido se necesita IPsec u otro protocolo cifrado."
           }
@@ -1288,19 +1288,19 @@
         "options": [
           {
             "id": "a",
-            "text": "Usar una cuenta compartida de soporte para no retrasar el diagnóstico.",
+            "text": "Usar una cuenta compartida para no retrasar.",
             "ok": false,
             "fb": "Exceder la autorización rompe trazabilidad y puede constituir acceso ilícito."
           },
           {
             "id": "b",
-            "text": "Solicitar autorización formal acotada al alcance y revisar solo los campos mínimos necesarios.",
+            "text": "Pedir autorización formal y ver campos mínimos.",
             "ok": true,
             "fb": "Exacto: alinea autorización (21.459), minimización de datos (21.719) y control de incidentes (21.663)."
           },
           {
             "id": "c",
-            "text": "Exportar toda la base de usuarios a tu laptop personal para analizarla con calma.",
+            "text": "Copiar la base completa al equipo personal.",
             "ok": false,
             "fb": "Viola proporcionalidad, minimización y seguridad de datos personales."
           }
