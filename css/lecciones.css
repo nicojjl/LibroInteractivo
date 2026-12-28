@@ -3025,11 +3025,11 @@ body[data-course="optimizacion"] math[display="block"] {
 }
 
 .opt-block-pregunta {
-  margin-block: 1rem;
-  padding: clamp(1rem, 3vw, 2rem);
+  margin-block: 0;
+  padding: clamp(0.9rem, 2vw, 1.25rem);
   border: 1px solid var(--border);
-  border-inline-start: 0.4rem solid var(--accent);
-  border-radius: 1rem;
+  border-inline-start: 0.35rem solid var(--accent);
+  border-radius: 0.85rem;
   background: var(--code-card-bg);
   box-shadow: 0 2px 5px #0001;
 }
@@ -3038,13 +3038,14 @@ body[data-course="optimizacion"] math[display="block"] {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.5rem;
 }
 
 .opt-question-heading h2 {
   padding: 0;
   margin: 0;
   border: 0;
+  font-size: 1.05rem;
 }
 
 .opt-question-heading > span,
@@ -3065,17 +3066,27 @@ body[data-course="optimizacion"] math[display="block"] {
 }
 
 .opt-question-prompt {
-  margin-block: 0.7em;
-  font-size: clamp(1.2rem, 2.1vw, 1.65rem);
-  line-height: 1.55;
+  margin-block: 0.55em 0.65em;
+  font-size: clamp(1rem, 1.15vw, 1.12rem);
+  line-height: 1.58;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+.opt-question-prompt :is(math, [data-opt-math]),
+.opt-question-context :is(math, [data-opt-math]) {
+  white-space: nowrap;
 }
 
 .opt-question-context,
 .opt-exercise-hint {
+  margin-block: 0;
   padding: 0.65rem 0.8rem;
   border: 1px solid var(--border);
   border-radius: 0.55rem;
   background: var(--bg);
+  font-size: 0.96rem;
+  line-height: 1.55;
 }
 
 .opt-block-autonomos .opt-ex-card {
