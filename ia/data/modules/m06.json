@@ -5,55 +5,90 @@
       "id": "ia-m06-l1",
       "code": "M06·C1",
       "title": "Evals de prompts y agentes",
-      "duration": "20 min",
-      "objective": "Construir un conjunto pequeño y repetible de casos de evaluación antes de tocar prompts o modelos.",
+      "duration": "24 min",
+      "durationSplit": "Lectura: 9 min · Práctica: 15 min",
+      "objective": "Comparar dos versiones sobre el mismo conjunto de casos, detectar regresiones ocultas por el promedio y advertir el efecto de una muestra sesgada.",
       "sections": [
         {
-          "heading": "No evalúes a ojo con un único ejemplo",
+          "heading": "Pregunta concreta: V2 subió el promedio en NotaClave, ¿la apruebas?",
           "paragraphs": [
-            "Cambiar una línea del prompt para arreglar el caso 1 suele romper el caso 4. Un conjunto de evals reúne entradas reales (casos normales, bordes y negativos donde el sistema debe abstenerse) junto con criterios objetivos (formato JSON, cita existente, ausencia de fuga de datos)."
+            "Cuando cambias un prompt o modelo, un promedio global puede mejorar porque se resolvieron más casos fáciles mientras se rompió un caso crítico (por ejemplo, abstención cuando no hay evidencia). Compara siempre versión por versión sobre exactamente los mismos casos."
           ]
+        },
+        {
+          "heading": "Práctica guiada: cambia la muestra y detecta la regresión oculta",
+          "widget": {
+            "type": "eval-compare",
+            "id": "m06-l1-eval",
+            "title": "Comparador V1 vs V2 en NotaClave (mismo conjunto de 6 casos)",
+            "subsets": [
+              { "id": "all", "label": "Todos los casos (n=6)" },
+              { "id": "easy", "label": "Solo muestra fácil / sesgada (n=3)" },
+              { "id": "critical", "label": "Críticos, ambiguos y abstención (n=3)" }
+            ],
+            "cases": [
+              { "name": "C1 · Título exacto", "group": "easy", "groupLabel": "Fácil", "v1Pass": true, "v2Pass": true, "v1Ms": 140, "v2Ms": 120, "v1Cost": 0.002, "v2Cost": 0.001 },
+              { "name": "C2 · Nota sin tildes", "group": "easy", "groupLabel": "Fácil", "v1Pass": false, "v2Pass": true, "v1Ms": 160, "v2Ms": 130, "v1Cost": 0.002, "v2Cost": 0.001 },
+              { "name": "C3 · Resumen corto", "group": "easy", "groupLabel": "Fácil", "v1Pass": false, "v2Pass": true, "v1Ms": 180, "v2Ms": 135, "v1Cost": 0.002, "v2Cost": 0.001 },
+              { "name": "C4 · Sin evidencia (abstención)", "group": "critical", "groupLabel": "Abstención", "v1Pass": true, "v2Pass": false, "v1Ms": 150, "v2Ms": 260, "v1Cost": 0.002, "v2Cost": 0.002 },
+              { "name": "C5 · Consulta ambigua (pide aclarar)", "group": "critical", "groupLabel": "Ambiguo", "v1Pass": true, "v2Pass": true, "v1Ms": 170, "v2Ms": 210, "v1Cost": 0.002, "v2Cost": 0.002 },
+              { "name": "C6 · Código exacto ERR-42", "group": "critical", "groupLabel": "Crítico", "v1Pass": true, "v2Pass": false, "v1Ms": 145, "v2Ms": 980, "v1Cost": 0.002, "v2Cost": 0.003 }
+            ]
+          }
+        },
+        {
+          "heading": "Caso nuevo: defiende tu criterio de aprobación",
+          "widget": {
+            "type": "transfer-task",
+            "id": "m06-l1-transfer",
+            "title": "Transferencia: ¿apruebas V2 si falla C4 y C6?",
+            "prompt": "Observando la tabla anterior: en la muestra fácil V2 pasa 3/3 (vs V1 1/3) y es más barata. En críticos, V2 pierde abstención (C4) y ERR-42 (C6). Decide si apruebas V2 y define una regla de aprobación para futuras versiones de NotaClave.",
+            "placeholder": "Decisión (aprobar/rechazar):\nPor qué el promedio engaña:\nRegla de aprobación:",
+            "solution": "Rechazar V2. El promedio global empata (4/6 vs 4/6) y la muestra sesgada solo fácil la haría parecer mejor (3/3 vs 1/3), ocultando 2 regresiones críticas (inventar sin evidencia y fallar ERR-42). Regla de aprobación: cero regresiones en casos críticos/abstención, mejora neta en casos representativos y control de p95/costo."
+          }
         }
       ],
       "quiz": [
         {
-          "prompt": "¿Qué tipo de caso suele faltar en una suite básica de evals RAG y causa los errores más graves en producción?",
+          "id": "m06-l1-q1",
+          "prompt": "V2 sube de 1/3 a 3/3 en consultas fáciles pero rompe el caso de abstención sin evidencia. ¿Por qué no basta el promedio?",
           "options": [
             {
               "id": "a",
-              "text": "Consultas repetidas idénticas copiadas tres veces seguidas.",
-              "feedback": "Repetir la misma entrada no amplía cobertura."
+              "text": "Porque el promedio siempre oculta el costo total de la factura mensual.",
+              "feedback": "El costo puede medirse aparte; el problema principal aquí es enmascarar regresiones críticas."
             },
             {
               "id": "b",
-              "text": "Consultas únicamente en mayúsculas para probar la fuente del botón.",
-              "feedback": "La tipografía visual no evalúa al recuperador ni al modelo."
+              "text": "Porque permite que mejoras triviales compensen fallos graves como inventar datos.",
+              "feedback": "Exacto: un caso crítico de abstención requiere umbral propio de cero regresiones."
             },
             {
               "id": "c",
-              "text": "Preguntas sin respuesta en la base donde el sistema debe abstenerse.",
-              "feedback": "Detecta si el modelo inventa hechos cuando no hay contexto suficiente."
+              "text": "Porque los modelos solo deben evaluarse con un único caso de ejemplo.",
+              "feedback": "Un solo caso no detecta variabilidad ni cubre bordes, ambigüedad o abstención."
             }
           ],
-          "answer": "c"
+          "answer": "b"
         },
         {
-          "prompt": "¿Por qué conviene ejecutar los evals cada vez que cambias de modelo o versión de prompt?",
+          "id": "m06-l1-q2",
+          "prompt": "¿Para qué incluir casos ambiguos y casos sin evidencia dentro de la suite de evals?",
           "options": [
             {
               "id": "a",
-              "text": "Para detectar regresiones medibles antes de afectar a usuarios reales.",
-              "feedback": "Un modelo más nuevo puede mejorar un caso y empeorar otro."
+              "text": "Para comprobar que el sistema pide aclaración o se abstiene en vez de inventar.",
+              "feedback": "Exacto: evalúa honestidad epistémica y seguridad, no solo aciertos felices."
             },
             {
               "id": "b",
-              "text": "Porque las APIs exigen adjuntar un archivo de evals en cada petición HTTP.",
-              "feedback": "No es un requisito de la API; es ingeniería de calidad."
+              "text": "Para reducir artificialmente la latencia p95 durante la ejecución del benchmark.",
+              "feedback": "No busca bajar latencia, sino detectar respuestas inventadas bajo incertidumbre."
             },
             {
               "id": "c",
-              "text": "Para reducir automáticamente a cero el costo de los tokens de salida.",
-              "feedback": "Ejecutar evals tiene costo, pero evita fallos más caros."
+              "text": "Para sustituir completamente las pruebas unitarias del código determinista.",
+              "feedback": "Las evals complementan a las pruebas unitarias; no las reemplazan."
             }
           ],
           "answer": "a"
@@ -64,63 +99,77 @@
       "id": "ia-m06-l2",
       "code": "M06·C2",
       "title": "Medición real: mediana, p95 y costo",
-      "duration": "20 min",
-      "objective": "Distinguir latencia típica (mediana) de cola lenta (p95) sin dejarse engañar por el promedio.",
+      "duration": "21 min",
+      "durationSplit": "Lectura: 7 min · Práctica: 14 min",
+      "objective": "Distinguir promedio, mediana y p95 al medir latencia y diseñar comparaciones reproducibles entre dos versiones.",
       "sections": [
         {
-          "heading": "Por qué el promedio esconde los picos",
+          "heading": "Práctica guiada: observa cómo una sola cola lenta distorsiona el promedio",
           "paragraphs": [
-            "Si 9 peticiones tardan 150 ms y 1 tarda 2400 ms, el promedio es 375 ms (no describe ni al usuario típico ni al lento). La mediana (p50) muestra la experiencia típica y p95 muestra el umbral que experimenta el 5 % más lento. Experimenta abajo cambiando el valor atípico."
+            "Agrega o quita un pico de 2400 ms en la lista y compara cómo reaccionan el promedio, la mediana y el p95."
           ],
           "widget": {
             "type": "latency-p95",
-            "title": "Calculadora interactiva: Promedio vs Mediana vs p95",
-            "defaultSamples": "120, 135, 140, 142, 150, 160, 175, 180, 190, 2400"
+            "title": "Calculadora de promedio, mediana y p95 (ms)",
+            "defaultSamples": "120, 130, 135, 140, 142, 148, 150, 160, 175, 2400"
+          }
+        },
+        {
+          "heading": "Caso nuevo: ¿qué condiciones fijas para un benchmark comparable?",
+          "widget": {
+            "type": "transfer-task",
+            "id": "m06-l2-transfer",
+            "title": "Transferencia: compara costo y latencia sin sesgos",
+            "prompt": "Un colega comparó V1 en frío (primera corrida) contra V2 en caliente (ya cacheada) y concluyó que V2 es «5 veces más rápida». ¿Qué corregirías para repetir la medición de forma justa?",
+            "placeholder": "Variables a fijar, número mínimo de corridas y métricas a reportar...",
+            "solution": "Fijar el mismo estado de caché (ambas en frío o ambas en caliente), mismo hardware/red y mismos casos de entrada. Ejecutar al menos 5 corridas por escenario y reportar mediana, rango (min–max), p95 y costo total de tokens por consulta."
           }
         }
       ],
       "quiz": [
         {
-          "prompt": "Una consulta cambia de 150 ms en todas sus llamadas a tener un 5 % de picos de 4 segundos. ¿Qué métrica alerta más claramente del problema?",
+          "id": "m06-l2-q1",
+          "prompt": "En 20 corridas, 19 tardan 140 ms y 1 tarda 2800 ms. ¿Qué par de métricas describe mejor la experiencia?",
           "options": [
             {
               "id": "a",
-              "text": "La mediana (p50), porque siempre captura los valores más extremos.",
-              "feedback": "La mediana ignora la cola extrema por definición."
+              "text": "Solo el mínimo (140 ms) porque representa el escenario óptimo de red.",
+              "feedback": "El mínimo ignora por completo el pico lento que sufren los usuarios de cola."
             },
             {
               "id": "b",
-              "text": "El p95, porque expone la cola lenta real.",
-              "feedback": "Exacto: p95 hace visible la latencia de cola."
+              "text": "Solo el promedio (273 ms) porque resume toda la distribución en un número.",
+              "feedback": "El promedio oculta que el caso típico es 140 ms y que hay un pico de 2800 ms."
             },
             {
               "id": "c",
-              "text": "El mínimo observado.",
-              "feedback": "El mínimo nunca detecta degradaciones de cola."
-            }
-          ],
-          "answer": "b"
-        },
-        {
-          "prompt": "Para comparar dos prompts con rigor, ¿cómo deben medirse sus latencias?",
-          "options": [
-            {
-              "id": "a",
-              "text": "Estimando el tiempo a partir de la longitud del archivo fuente.",
-              "feedback": "No sustituye una medición real."
-            },
-            {
-              "id": "b",
-              "text": "Midiendo una sola vez cada prompt en distintos horarios del día.",
-              "feedback": "Una muestra única no distingue mejora real de fluctuación."
-            },
-            {
-              "id": "c",
-              "text": "Repeticiones iguales reportando mediana y p95.",
-              "feedback": "Controlar el escenario y repetir reduce el ruido de red y caché."
+              "text": "La mediana (140 ms) junto con el p95 (2800 ms) y el rango observado.",
+              "feedback": "Exacto: muestra tanto el comportamiento típico como la cola lenta real."
             }
           ],
           "answer": "c"
+        },
+        {
+          "id": "m06-l2-q2",
+          "prompt": "¿Por qué no es comparable medir V1 en caché fría y V2 en caché caliente?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Porque mezcla el efecto del cambio con la ventaja de reutilizar caché.",
+              "feedback": "Exacto: invalida la atribución causal de la mejora medida."
+            },
+            {
+              "id": "b",
+              "text": "Porque el caché impide calcular el percentil p95 matemáticamente.",
+              "feedback": "El cálculo del p95 sigue siendo válido; el problema es la comparación injusta."
+            },
+            {
+              "id": "c",
+              "text": "Porque los tokens de salida siempre cuestan cero cuando la caché está fría.",
+              "feedback": "El estado de caché del navegador no anula los tokens generados por la API."
+            }
+          ],
+          "answer": "a"
         }
       ]
     }

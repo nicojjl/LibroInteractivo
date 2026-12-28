@@ -293,30 +293,58 @@
       "id": "ia-m06-examen",
       "moduleCode": "M06",
       "title": "Examen M06 · Evals y rendimiento",
-      "description": "Evalúa casos de regresión y lectura de mediana vs p95.",
+      "description": "30 pts en alternativas + 70 pts en diseño de suite de evals y criterio de aprobación.",
       "questions": [
         {
+          "id": "m06-ex-q1",
           "prompt": "En 20 peticiones, 19 tardan 100 ms y 1 tarda 3000 ms. ¿Qué describe mejor el impacto en cola?",
           "options": [
             {
               "id": "a",
-              "text": "La mediana (100 ms) como única métrica del tablero.",
-              "feedback": "Oculta completamente el pico de 3 segundos."
+              "text": "La mediana (100 ms) como única métrica visible del tablero.",
+              "feedback": "Oculta completamente el pico de 3 segundos que afecta a la cola."
             },
             {
               "id": "b",
-              "text": "El mínimo (100 ms), porque garantiza estabilidad futura.",
-              "feedback": "El mínimo jamás detecta colas lentas."
+              "text": "El p95 junto con la mediana para ver caso típico y extremo real.",
+              "feedback": "Exacto: distingue latencia habitual de picos críticos."
             },
             {
               "id": "c",
-              "text": "El p95 junto con la mediana para ver caso típico y extremo.",
-              "feedback": "Muestra ambos extremos sin distorsión."
+              "text": "El mínimo (100 ms) como garantía de estabilidad bajo carga alta.",
+              "feedback": "El mínimo jamás detecta regresiones ni colas lentas."
             }
           ],
-          "answer": "c"
+          "answer": "b"
         }
-      ]
+      ],
+      "appliedCase": {
+        "title": "Caso nuevo · Diseña la evaluación para el asistente de NotaClave",
+        "points": 70,
+        "prompt": "Vas a actualizar el prompt de NotaClave para reducir costos en 30 %. Diseña una suite mínima de evaluación (al menos 8 casos distribuidos entre normales, ambiguos, códigos exactos y abstención sin evidencia) y defiende un criterio cuantitativo de aprobación que impida regresiones ocultas por el promedio.",
+        "placeholder": "Casos (mín. 8 con categoría y criterio pasa/falla):\nProtocolo de latencia/costo:\nRegla de aprobación:",
+        "rubric": [
+          {
+            "id": "cases",
+            "title": "1. Cobertura de casos (25 pts)",
+            "max": 25,
+            "evidence": "Incluye casos normales, códigos exactos, ambiguos (pedir aclaración) y abstención sin evidencia con criterio observable."
+          },
+          {
+            "id": "perf",
+            "title": "2. Medición reproducible (25 pts)",
+            "max": 25,
+            "evidence": "Fija mismas condiciones/caché, varias corridas y reporta mediana, p95 y costo por consulta."
+          },
+          {
+            "id": "gate",
+            "title": "3. Criterio de aprobación (20 pts)",
+            "max": 20,
+            "evidence": "Exige 0 regresiones en abstención/críticos, sin empeorar p95 fuera de umbral, y evita decidir solo por promedio."
+          }
+        ],
+        "solution": "Suite (8 casos): 2 búsquedas literales/códigos (ERR-42, E-908), 2 sinónimos/paráfrasis, 2 ambiguas (espera pregunta aclaratoria), 2 sin evidencia (espera abstención sin inventar). Medición: 5 corridas por caso, mismo caché y dataset, reportando mediana, p95 y costo USD/tokens. Aprobación: 0 regresiones en abstención y códigos exactos, mejora o empate en el resto, p95 sin empeorar >15 % y ahorro real de costo."
+      }
     },
     {
       "id": "ia-m07-examen",
