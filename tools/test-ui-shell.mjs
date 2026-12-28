@@ -56,7 +56,7 @@ try {
   assert.ok(Math.abs(panelBox.x - (sidebarBox.x + sidebarBox.width)) <= 1);
   assert.ok(Math.abs(panelBox.width - sidebarBox.width) <= 1);
   assert.ok(Math.abs(panelBox.y - sidebarBox.y) <= 1 && Math.abs(panelBox.height - sidebarBox.height) <= 1);
-  assert.equal(await coursePanel.evaluate((node) => getComputedStyle(node).borderRadius), "0px 16px");
+  assert.equal(await coursePanel.evaluate((node) => getComputedStyle(node).borderRadius), "0px 16px 16px 0px");
   const basicTrack = coursePanel.getByRole("button", { name: "Python - Básico", exact: true });
   if (await basicTrack.getAttribute("aria-expanded") !== "true") await basicTrack.click();
   const module = coursePanel.locator('[data-node-id="mod-0"] > .nav-row > .nav-module-btn');

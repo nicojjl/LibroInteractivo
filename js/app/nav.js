@@ -206,7 +206,7 @@
     });
 
     const navMessage = (m) => html`<li><div class="nav-row"><span class="nav-caret-spacer" aria-hidden="true"></span><span class="nav-label">${m}</span></div></li>`;
-    const renderCourseRoot = (id, label, icon, body) => html`<li class="nav-group ${expandedNodes.has(id) ? "is-expanded" : ""}" data-node-id="${id}">${navRowBtns(id, expandedNodes.has(id), `curso ${label}`, html`${icon}<span>${label}</span>`, "is-module nav-track-row nav-course-root", "", "nav-module-btn nav-course-btn")}<ul id="nav-children-${id}" aria-label="${label}" class="nav-list nav-children">${body}</ul></li>`;
+    const renderCourseRoot = (id, label, icon, body) => html`<li class="nav-group ${expandedNodes.has(id) ? "is-expanded" : ""}" data-node-id="${id}">${navRowBtns(id, expandedNodes.has(id), `curso ${label}`, html`${icon}<span>${label}</span>`, "is-module nav-track-row nav-course-root", "", "nav-module-btn nav-course-btn")}<ul id="nav-children-${id}" aria-label="Temario de ${label}" class="nav-list nav-children">${body}</ul></li>`;
     const syllabusMessage = (k, e) => navMessage(ctx[`${k}ManifestFailed`] ? "No se pudo cargar el temario. Reabre para reintentar." : ctx[`${k}Manifest`] ? e : "Cargando temario...");
     const textoHtml = renderInglesOutline(ctx.inglesManifest, "ingles");
     const listeningHtml = renderInglesOutline(ctx.listeningManifest, "ingles-listening");

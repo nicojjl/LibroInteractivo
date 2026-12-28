@@ -186,9 +186,14 @@
     trigger.setAttribute("aria-label", "Personalizar libro");
     trigger.setAttribute("aria-expanded", "false");
     trigger.setAttribute("aria-controls", "ui-custom-panel");
-    trigger.append(el("span", "", "⚙"), el("span", "ui-custom-trigger-lbl", "Personalizar"));
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    const use = document.createElementNS(svg.namespaceURI, "use");
+    use.setAttribute("href", "assets/sidebar-icons.svg#settings");
+    svg.setAttribute("aria-hidden", "true");
+    svg.appendChild(use);
+    trigger.appendChild(svg);
     wrap.appendChild(trigger);
-    topRight.insertBefore(wrap, topRight.firstChild);
+    topRight.querySelector(".fov-picker").after(wrap);
 
     const panel = el("div", "ui-custom-panel");
     panel.id = "ui-custom-panel";

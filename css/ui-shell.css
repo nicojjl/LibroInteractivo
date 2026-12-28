@@ -510,9 +510,9 @@ min-width: 560px;
 }
 
 /* Course index and desktop syllabus panel. */
-.sidebar{--index-panel:#fffcf6;--sidebar-bg:#f6f1e8;--sidebar-fg:#29251e;--sidebar-muted:#665c50;--sidebar-border:#ded4c6;--sidebar-hover:#eee7dc;--sidebar-active-bg:#ebe3d6;--sidebar-active-fg:#29251e;--sidebar-done:#497359;border-radius:0;background-image:none;box-shadow:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+.sidebar{--index-panel:#fffcf6;--sidebar-bg:#f6f1e8;--sidebar-fg:#29251e;--sidebar-muted:#665c50;--sidebar-border:#ded4c6;--sidebar-hover:#eee7dc;--sidebar-active-bg:#ebe3d6;--sidebar-active-fg:#29251e;border-radius:0;background-image:none;box-shadow:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
 [data-theme="light"] .sidebar{--index-panel:#fff;--sidebar-bg:#f5f7f8;--sidebar-fg:#191c20;--sidebar-muted:#5b646d;--sidebar-border:#dce1e5;--sidebar-hover:#edf0f3;--sidebar-active-bg:#e8edf3;--sidebar-active-fg:#191c20}
-[data-theme="coal"] .sidebar,[data-theme="ayu"] .sidebar{--index-panel:#2b2f35;--sidebar-bg:#22252a;--sidebar-fg:#f1f2f4;--sidebar-muted:#b4bac1;--sidebar-border:#454b55;--sidebar-hover:#30353c;--sidebar-active-bg:#353e4b;--sidebar-active-fg:#f1f2f4;--sidebar-done:#9ad5ad}
+[data-theme="coal"] .sidebar,[data-theme="ayu"] .sidebar{--index-panel:#2b2f35;--sidebar-bg:#22252a;--sidebar-fg:#f1f2f4;--sidebar-muted:#b4bac1;--sidebar-border:#454b55;--sidebar-hover:#30353c;--sidebar-active-bg:#353e4b;--sidebar-active-fg:#f1f2f4}
 [data-theme="ayu"] .sidebar{--index-panel:#1c2533;--sidebar-bg:#141923;--sidebar-border:#354158;--sidebar-hover:#222c3d;--sidebar-active-bg:#26354c}
 .sidebar .sidebar-header {
   display: grid;
@@ -575,11 +575,129 @@ min-width: 560px;
 .sidebar .tool-tile{display:flex;align-items:center;min-block-size:34px;gap:8px;padding:4px 8px;background:var(--index-panel);text-align:left}
 .sidebar .tool-tile:hover{background:var(--sidebar-hover)}
 @media (min-width:901px){.chapter-nav > ul > .nav-group > .nav-children{display:none}
-.chapter-nav > ul > .course-panel-open > .nav-children{display:block;position:fixed;inset:0 auto 0 292px;inline-size:292px;overflow:auto;margin:0;padding:12px;border:1px solid var(--sidebar-border);border-radius:0 16px 0 16px;background:var(--index-panel);box-shadow:2px 4px 16px #0000001a}
-.chapter-nav > ul > .course-panel-open > .nav-children::before{content:attr(aria-label);display:block;margin:4px 8px 12px;font-size:1.15rem;font-weight:700}
+.chapter-nav > ul > .course-panel-open > .nav-children{display:block;position:fixed;inset:0 auto 0 292px;inline-size:292px;overflow:auto;margin:0;padding:12px;border:1px solid var(--sidebar-border);border-radius:0 16px 16px 0;background:var(--index-panel);box-shadow:2px 4px 16px #0000001a}
 }
 [data-sidebar-density="compact"] .nav-course-root > .nav-course-btn{min-height:32px}
 [data-sidebar-density="compact"] .nav-course-root .nav-course-btn > .sidebar-icon{inline-size:22px;block-size:22px}
  .nav-course-root .nav-course-btn .sidebar-icon:has(use[href$="#python"]){inline-size:28px;block-size:28px}
 [data-sidebar-density="compact"] .nav-course-root .nav-course-btn .sidebar-icon:has(use[href$="#python"]){inline-size:22px;block-size:22px}
 .sidebar .sidebar-progress-toggle[aria-expanded="true"] .sidebar-progress-chevron{transform:rotate(180deg)}
+
+/* Temario compartido: cada lista hija forma una rama continua. */
+.chapter-nav .nav-course-root + .nav-children {
+  --tree-line: color-mix(in srgb,var(--sidebar-muted) 32%,transparent);
+  --tree-dot: var(--sidebar-muted);
+}
+.chapter-nav .nav-course-root + .nav-children .nav-row {
+  min-height: 34px;
+  padding: 3px 0;
+  gap: 5px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.chapter-nav .nav-course-root + .nav-children :is(.nav-module-btn,.nav-label) {
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  line-height: 1.28;
+  font-size: .87rem;
+  font-weight: 500;
+}
+.chapter-nav .nav-course-root + .nav-children > li > .nav-row .nav-module-btn,
+.chapter-nav .nav-course-root + .nav-children :is(.nav-module-btn,.nav-label):hover,
+.chapter-nav .nav-course-root + .nav-children .nav-label[aria-current="page"] {
+  font-weight: 650;
+}
+.chapter-nav .nav-course-root + .nav-children .nav-row .sidebar-icon { width: 15px; height: 15px; }
+.chapter-nav .nav-course-root + .nav-children .nav-children {
+  margin: 0 0 4px 14px;
+  padding: 0 0 0 24px;
+}
+.chapter-nav .nav-course-root + .nav-children .nav-children > li {
+  position: relative;
+  margin-bottom: 0;
+}
+.chapter-nav .nav-course-root + .nav-children .nav-children > li::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -24px;
+  border-left: 1px solid var(--tree-line);
+  pointer-events: none;
+}
+.chapter-nav .nav-course-root + .nav-children .nav-children > li:last-child::before {
+  bottom: auto;
+  width: 10px;
+  height: 16px;
+  border-bottom: 1px solid var(--tree-line);
+  border-bottom-left-radius: 4px;
+}
+.chapter-nav .nav-course-root + .nav-children .nav-children > li > :is(.nav-row,.nav-label)::before {
+  content: "";
+  position: absolute;
+  left: -24px;
+  top: 16px;
+  width: 11px;
+  height: 1px;
+  background: var(--tree-line);
+  pointer-events: none;
+}
+.chapter-nav .nav-course-root + .nav-children .nav-children > li:last-child > :is(.nav-row,.nav-label)::before {
+  background: transparent;
+}
+.chapter-nav .nav-course-root + .nav-children .nav-children > li::after {
+  content: "";
+  position: absolute;
+  top: 15px;
+  left: -14px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--tree-dot);
+  pointer-events: none;
+}
+.chapter-nav .nav-course-root + .nav-children .nav-children .nav-caret-spacer { display: none; }
+.chapter-nav .nav-course-root + .nav-children .nav-children .nav-toggle-caret {
+  position: absolute;
+  inset: 2px auto auto -22px;
+  z-index: 1;
+  width: 20px;
+  height: 29px;
+  font-size: 0;
+  color: transparent;
+}
+.topbar-right { gap: 6px; }
+.topbar-right :is(#ui-custom-trigger,#motion-toggle,#pomodoro-toggle,.external-link) {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 38px;
+  block-size: 38px;
+  min-inline-size: 38px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb,currentColor 25%,transparent);
+  border-radius: 9px;
+  background: color-mix(in srgb,currentColor 4%,transparent);
+  box-shadow: none;
+  color: inherit;
+}
+.topbar-right :is(#ui-custom-trigger,#motion-toggle,#pomodoro-toggle,.external-link):hover {
+  background: color-mix(in srgb,currentColor 11%,transparent);
+}
+.topbar-right :is(#ui-custom-trigger,#motion-toggle,#pomodoro-toggle,.external-link) > svg {
+  width: 21px;
+  height: 21px;
+}
+.topbar-right .fov-toggle-btn { gap: 8px; padding-inline: 6px; border: 0; background: none; }
+.topbar-right #fov-pill { padding: 0; background: none; font-variant-numeric: tabular-nums; }
+[data-theme="ayu"] .topbar-right { color: #bac4d1; }
+[data-hide-pomodoro="1"] .topbar-right .pomodoro-picker,
+[data-hide-github="1"] .topbar-right .external-link { display: none; }
+@media (max-width: 480px) {
+  .topbar-right { gap: 3px; }
+  .topbar-right :is(#ui-custom-trigger,#motion-toggle,#pomodoro-toggle,.external-link) {
+    inline-size: 32px;
+    block-size: 32px;
+    min-inline-size: 32px;
+  }
+}

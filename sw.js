@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "2c75260330";
+const CACHE_VERSION = "9d9c7238fe";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -33,7 +33,7 @@ const PRECACHE_SHELL = [
   "blood/optimizacion/kernels.mjs",
   "css/lenguajes.css?v=67dd423f",
   "css/pasos-idea.css?v=1ff09ce1",
-  "css/ui-shell.css?v=0c718879",
+  "css/ui-shell.css?v=a3b70620",
   "data/certamenes/m1.js",
   "data/certamenes/m10.js",
   "data/certamenes/m11.js",
@@ -62,7 +62,7 @@ const PRECACHE_SHELL = [
   "index.html",
   "js/app/certamen.js?v=6f159c1d",
   "js/app/html.js?v=0f1fdb13",
-  "js/app/nav.js?v=fb23e0e5",
+  "js/app/nav.js?v=8e9550b5",
   "js/app/progress.js?v=3fe7e881",
   "js/app/render.js?v=d5cd3f4f",
   "js/app/search.js?v=48432bcd",
@@ -74,7 +74,7 @@ const PRECACHE_SHELL = [
   "js/seo-redirect.js",
   "js/storage.js?v=43b3a06a",
   "js/tel335-route.js",
-  "js/ui-shell.js?v=2a29562b",
+  "js/ui-shell.js?v=5fe84844",
   "manifest.webmanifest?v=062ac110",
   "optimizacion/data/caso-telematico.json",
   "optimizacion/data/encargos.json",
