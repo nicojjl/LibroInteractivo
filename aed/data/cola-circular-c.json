@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "title": "Cola circular en C y progresión a árboles, heaps y grafos",
+  "language": "c",
+  "memoryModel": {
+    "description": "Un arreglo contiguo de capacidad fija `cap` reservado en el heap con `malloc(cap * sizeof(int))` evita desplazar elementos en O(n) al desencolar. Dos índices (`head` y `tail`) avanzan módulo `cap`, y `count` desambigua los dos casos en que `head == tail`: cola vacía (`count == 0`) frente a cola llena (`count == cap`).",
+    "fields": [
+      { "name": "buf", "type": "int *", "role": "Bloque contiguo en heap de `cap` enteros; se libera con `free(buf)`." },
+      { "name": "cap", "type": "size_t", "role": "Capacidad máxima fija (> 0)." },
+      { "name": "head", "type": "size_t", "role": "Índice del próximo elemento a leer/retirar (frente FIFO)." },
+      { "name": "tail", "type": "size_t", "role": "Índice de la próxima celda libre donde escribir." },
+      { "name": "count", "type": "size_t", "role": "Cantidad actual de elementos válidos; distingue vacía de llena." }
+    ]
+  },
+  "invariant": {
+    "statement": "En todo estado estable: 0 <= count <= cap, 0 <= head < cap, 0 <= tail < cap, tail == (head + count) % cap, y los elementos en orden FIFO ocupan exactamente buf[(head + i) % cap] para 0 <= i < count.",
+    "whyItHolds": [
+      "Tras `init(cap)`: head = 0, tail = 0, count = 0 -> (0 + 0) % cap == 0.",
+      "Tras `enqueue(x)` (precondición count < cap): se escribe en `tail`, luego `tail' = (tail + 1) % cap` y `count' = count + 1`. Como `tail == (head + count) % cap`, `tail' == (head + count + 1) % cap == (head + count') % cap`.",
+      "Tras `dequeue(&out)` (precondición count > 0): se lee `head`, luego `head' = (head + 1) % cap` y `count' = count - 1`. Así `(head' + count') % cap == (head + 1 + count - 1) % cap == (head + count) % cap == tail`."
+    ],
+    "costs": {
+      "enqueue": "O(1) tiempo peor caso",
+      "dequeue": "O(1) tiempo peor caso",
+      "front": "O(1) tiempo peor caso",
+      "space": "O(cap) memoria contigua (sin fragmentación por nodo)"
+    }
+  },
+  "manualTraceCap4": [
+    { "step": 0, "op": "init(4)", "head": 0, "tail": 0, "count": 0, "buf": ["-", "-", "-", "-"], "note": "Vacía: dequeue debe fallar (retornar 0)." },
+    { "step": 1, "op": "enqueue(10)", "head": 0, "tail": 1, "count": 1, "buf": ["10", "-", "-", "-"], "note": "Escribe en buf[0], tail avanza a 1." },
+    { "step": 2, "op": "enqueue(20)", "head": 0, "tail": 2, "count": 2, "buf": ["10", "20", "-", "-"], "note": "FIFO: [10, 20]." },
+    { "step": 3, "op": "enqueue(30)", "head": 0, "tail": 3, "count": 3, "buf": ["10", "20", "30", "-"], "note": "FIFO: [10, 20, 30]." },
+    { "step": 4, "op": "enqueue(40)", "head": 0, "tail": 0, "count": 4, "buf": ["10", "20", "30", "40"], "note": "Wrap-around: (3+1)%4=0. head==tail pero count==4 -> llena." },
+    { "step": 5, "op": "enqueue(50)", "head": 0, "tail": 0, "count": 4, "buf": ["10", "20", "30", "40"], "note": "Rechazada (llena): no sobrescribe buf[0]." },
+    { "step": 6, "op": "dequeue()->10", "head": 1, "tail": 0, "count": 3, "buf": ["x", "20", "30", "40"], "note": "Libera físicamente la celda 0; head avanza a 1." },
+    { "step": 7, "op": "dequeue()->20", "head": 2, "tail": 0, "count": 2, "buf": ["x", "x", "30", "40"], "note": "FIFO: [30, 40]." },
+    { "step": 8, "op": "enqueue(50)", "head": 2, "tail": 1, "count": 3, "buf": ["50", "x", "30", "40"], "note": "Reutiliza buf[0]; tail envuelve a 1." },
+    { "step": 9, "op": "enqueue(60)", "head": 2, "tail": 2, "count": 4, "buf": ["50", "60", "30", "40"], "note": "Llena con wrap: orden lógico [30, 40, 50, 60]." }
+  ],
+  "cSource": "#include <assert.h>\n#include <stddef.h>\n#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct {\n    int *buf;\n    size_t cap;\n    size_t head;\n    size_t tail;\n    size_t count;\n} ColaCircular;\n\nstatic int cola_init(ColaCircular *q, size_t cap) {\n    if (cap == 0) return 0;\n    q->buf = (int *)malloc(cap * sizeof(int));\n    if (!q->buf) return 0;\n    q->cap = cap;\n    q->head = 0;\n    q->tail = 0;\n    q->count = 0;\n    return 1;\n}\n\nstatic void cola_free(ColaCircular *q) {\n    free(q->buf);\n    q->buf = NULL;\n    q->cap = q->head = q->tail = q->count = 0;\n}\n\nstatic int cola_enqueue(ColaCircular *q, int val) {\n    if (q->count == q->cap) return 0;\n    q->buf[q->tail] = val;\n    q->tail = (q->tail + 1) % q->cap;\n    q->count++;\n    return 1;\n}\n\nstatic int cola_dequeue(ColaCircular *q, int *out) {\n    if (q->count == 0) return 0;\n    *out = q->buf[q->head];\n    q->head = (q->head + 1) % q->cap;\n    q->count--;\n    return 1;\n}\n\nstatic void check_invariant(const ColaCircular *q) {\n    assert(q->count <= q->cap);\n    assert(q->head < q->cap);\n    assert(q->tail < q->cap);\n    assert(q->tail == (q->head + q->count) % q->cap);\n}\n\nint main(void) {\n    ColaCircular q;\n    int v = -1;\n\n    assert(cola_init(&q, 4) == 1);\n    check_invariant(&q);\n\n    /* Caso 1: cola vacia */\n    assert(cola_dequeue(&q, &v) == 0);\n\n    /* Caso 2: llenar hasta capacidad y probar rechazo cuando esta llena */\n    assert(cola_enqueue(&q, 10) == 1);\n    assert(cola_enqueue(&q, 20) == 1);\n    assert(cola_enqueue(&q, 30) == 1);\n    assert(cola_enqueue(&q, 40) == 1);\n    assert(q.head == 0 && q.tail == 0 && q.count == 4);\n    check_invariant(&q);\n    assert(cola_enqueue(&q, 50) == 0);\n\n    /* Caso 3: wrap-around reutilizando celdas 0 y 1 */\n    assert(cola_dequeue(&q, &v) == 1 && v == 10);\n    assert(cola_dequeue(&q, &v) == 1 && v == 20);\n    assert(cola_enqueue(&q, 50) == 1);\n    assert(cola_enqueue(&q, 60) == 1);\n    assert(q.head == 2 && q.tail == 2 && q.count == 4);\n    check_invariant(&q);\n\n    /* Orden FIFO completo tras wrap-around y regreso a vacia */\n    int expected[] = {30, 40, 50, 60};\n    for (size_t i = 0; i < 4; i++) {\n        assert(cola_dequeue(&q, &v) == 1 && v == expected[i]);\n        check_invariant(&q);\n    }\n    assert(cola_dequeue(&q, &v) == 0);\n\n    cola_free(&q);\n    printf(\"COLA_C_OK empty+full+wrap+fifo\\n\");\n    return 0;\n}\n",
+  "progression": [
+    {
+      "topic": "Árboles (BST y AVL)",
+      "prerequisite": "Arreglos, pilas/colas y recursión",
+      "invariant": "BST: para cada nodo x, toda clave en subárbol izquierdo < x < subárbol derecho. AVL añade |altura(izq) - altura(der)| <= 1.",
+      "why": "Mantiene búsqueda, inserción y borrado en O(log n) en lugar de degradarse a lista O(n) con entradas ordenadas.",
+      "costs": { "search": "O(h) -> O(log n) balanceado", "insert": "O(h)", "delete": "O(h)", "space": "O(n)" },
+      "keyTest": "Insertar [10, 20, 30, 40] y verificar altura: BST degenerado h=4 vs AVL rotado h=2."
+    },
+    {
+      "topic": "Heaps binarios (cola de prioridad)",
+      "prerequisite": "Árboles representados en arreglo contiguo (parent=(i-1)/2, left=2i+1, right=2i+2)",
+      "invariant": "Min-heap: árbol binario completo donde a[parent(i)] <= a[i] para todo i > 0.",
+      "why": "Permite extraer el mínimo en O(log n) con localidad de caché de arreglo y sin punteros; base de Dijkstra y planificadores.",
+      "costs": { "peekMin": "O(1)", "push": "O(log n)", "popMin": "O(log n)", "buildHeap": "O(n)", "space": "O(n)" },
+      "keyTest": "Insertar prioridades desordenadas, extraerlas y comprobar secuencia no decreciente + índice vacío final."
+    },
+    {
+      "topic": "Grafos (lista de adyacencia, BFS, DFS, Dijkstra)",
+      "prerequisite": "Cola FIFO (BFS), pila/recursión (DFS) y min-heap (Dijkstra)",
+      "invariant": "BFS visita vértices por distancia en saltos no decreciente (aristas sin peso). Dijkstra fija dist[u] definitiva solo cuando todos los pesos son >= 0.",
+      "why": "Modela topologías de red, dependencias y rutas de costo mínimo sin asumir ausencia de ciclos (conjunto `visitados`).",
+      "costs": { "bfs": "O(V + E)", "dfs": "O(V + E)", "dijkstraHeap": "O((V + E) log V)", "space": "O(V + E)" },
+      "keyTest": "Grafo con ciclo y grafo desconectado: evitar bucle infinito con `visitados` y demostrar por qué peso negativo invalida Dijkstra."
+    }
+  ]
+}
