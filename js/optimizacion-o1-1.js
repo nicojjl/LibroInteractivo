@@ -265,6 +265,90 @@ print(res.x, -res.fun)  # [15. 10.] 65.0</code></pre>
     root.appendChild(extra);
   }
 
+  function mountO11RelatoMap(root) {
+    if (!root) return;
+    const { html } = PyBook._ctx;
+    const items = [
+      { id: "gpu-h", phrase: "«horas semanales en GPU»", kind: "Decisión", symbol: "x₁ ≥ 0", unit: "h", why: "El equipo elige cuántas horas asignar; no es un dato fijo del problema." },
+      { id: "fpga-h", phrase: "«horas semanales en FPGA»", kind: "Decisión", symbol: "x₂ ≥ 0", unit: "h", why: "Segunda cantidad controlable; debe ser no negativa." },
+      { id: "gpu-kwh", phrase: "«GPU consume 4 kWh/h»", kind: "Valor dado (parámetro)", symbol: "a₁₁ = 4", unit: "kWh/h", why: "Proviene de la ficha técnica del equipo; no se elige al optimizar." },
+      { id: "cap-kwh", phrase: "«100 kWh semanales disponibles»", kind: "Límite / capacidad", symbol: "b₁ = 100", unit: "kWh", why: "Tope máximo del lado derecho; fija en qué unidad debe quedar la fila de energía." },
+      { id: "unit-min", phrase: "«minutos de calibración»", kind: "Unidad", symbol: "[min]", unit: "min", why: "Indica la escala de la fila de calibración; obliga a mantener consistencia dimensional." },
+      { id: "min-fpga", phrase: "«al menos 5 horas de FPGA»", kind: "Cuota mínima", symbol: "x₂ ≥ 5", unit: "h", why: "Restricción inferior (≥) impuesta por contrato de telemetría." },
+    ];
+    PyBook.setSafeHtml(
+      root,
+      html`
+        <div class="opt-visual-card" data-opt-relato-map>
+          <p class="opt-review-kicker">Mapa interactivo · Del relato a los símbolos</p>
+          <p class="opt-visual-lead">Selecciona cada frase del caso para ver si corresponde a una <strong>decisión</strong>, un <strong>valor dado</strong> o una <strong>unidad</strong>:</p>
+          <div class="opt-relato-grid">
+            <div class="opt-relato-list" role="group" aria-label="Frases del caso">
+              ${items.map((it, i) => html`
+                <button type="button" class="opt-relato-btn ${i === 0 ? "is-active" : ""}" data-relato-id="${it.id}" aria-pressed="${i === 0 ? "true" : "false"}">${it.phrase}</button>
+              `)}
+            </div>
+            <div class="opt-relato-detail" role="status" aria-live="polite" data-relato-detail></div>
+          </div>
+          <div class="opt-mini-check" data-relato-check>
+            <p><strong>Comprobación:</strong> En la frase <em>«FPGA exige 3 min/h»</em>, ¿qué es el número <code>3</code>?</p>
+            <div class="opt-guided-actions">
+              <button type="button" class="code-btn" data-rc-ans="dec">Decisión</button>
+              <button type="button" class="code-btn" data-rc-ans="param">Valor dado (parámetro)</button>
+              <button type="button" class="code-btn" data-rc-ans="unit">Unidad</button>
+            </div>
+            <p class="opt-feedback" data-rc-fb aria-live="polite"></p>
+          </div>
+          <details class="opt-visual-alt">
+            <summary>Ver correspondencia completa en tabla (alternativa textual)</summary>
+            <div class="opt-table-wrap">
+              <table class="opt-table">
+                <thead><tr><th scope="col">Frase</th><th scope="col">Tipo</th><th scope="col">Símbolo</th><th scope="col">Unidad</th></tr></thead>
+                <tbody>
+                  ${items.map((it) => html`<tr><th scope="row">${it.phrase}</th><td>${it.kind}</td><td><code>${it.symbol}</code></td><td><code>${it.unit}</code></td></tr>`)}
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      `
+    );
+    const detail = root.querySelector("[data-relato-detail]");
+    const drawDetail = (it) => {
+      PyBook.setSafeHtml(detail, html`
+        <p class="opt-relato-kind"><span class="opt-tag">${it.kind}</span> <code>${it.symbol}</code> <span class="opt-relato-unit">(${it.unit})</span></p>
+        <p><strong>${it.phrase}</strong></p>
+        <p>${it.why}</p>
+      `);
+    };
+    drawDetail(items[0]);
+    const btns = [...root.querySelectorAll("[data-relato-id]")];
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const it = items.find((x) => x.id === btn.dataset.relatoId);
+        if (!it) return;
+        btns.forEach((b) => { b.classList.toggle("is-active", b === btn); b.setAttribute("aria-pressed", String(b === btn)); });
+        drawDetail(it);
+      });
+    });
+    const rcFb = root.querySelector("[data-rc-fb]");
+    root.querySelectorAll("[data-rc-ans]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const a = b.dataset.rcAns;
+        if (a === "param") {
+          rcFb.textContent = "✓ Correcto: 3 es un valor dado (coeficiente fijo). La unidad es [min/h] y la decisión es x₂ [h].";
+          rcFb.dataset.state = "ok";
+        } else if (a === "unit") {
+          rcFb.textContent = "✗ No: [min/h] es la unidad; 3 es el valor numérico dado (parámetro).";
+          rcFb.dataset.state = "err";
+        } else {
+          rcFb.textContent = "✗ No: el equipo no puede elegir cuánto tiempo de calibración exige la FPGA; es un parámetro fijo.";
+          rcFb.dataset.state = "err";
+        }
+      });
+    });
+  }
+
   PyBook.optLessonSpecs["opt-o1-1"] = {
     introduccion: {
       heading: "Del problema a la formulación",
@@ -278,6 +362,7 @@ print(res.x, -res.fun)  # [15. 10.] 65.0</code></pre>
             "Cada variable necesita definición, unidad y dominio. Si repartes horas de uso, puedes usar valores continuos no negativos; si cuentas equipos completos, exige integralidad desde el principio porque cambia el tipo de modelo.",
           ],
           summaryNote: "Define primero la decisión con su unidad y dominio físico; nunca confundas un parámetro fijo con una incógnita.",
+          mountId: "opt-o1-1-relato-map",
         },
         {
           title: "2. Reglas, unidades y conjunto factible",
@@ -370,6 +455,7 @@ print(res.x, -res.fun)  # [15. 10.] 65.0</code></pre>
       const cat = PyBook._ctx?.optCatalog;
       const spec = PyBook.optLessonSpecs["opt-o1-1"];
       PyBook.optTemplates.mountIntroGlossary(article, cat, spec.introduccion?.glossaryTerms);
+      mountO11RelatoMap(article.querySelector("#opt-o1-1-relato-map"));
       PyBook.optTemplates.mountOptStepper(article.querySelector("#opt-o1-1-anim"), O11_ANIMATION);
       mountO11Guided(article.querySelector("#opt-o1-1-prac"));
       mountO11Exercises(article.querySelector("#opt-o1-1-ejercicios"));
