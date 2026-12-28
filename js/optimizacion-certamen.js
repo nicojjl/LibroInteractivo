@@ -454,6 +454,8 @@
         });
       }
 
+      PyBook.optMath?.mount(els.article);
+
       if (isRunning && shownAttempt) {
         const timerEl = els.article.querySelector("#opt-cf-timer");
         let previous = remainingSec;

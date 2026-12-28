@@ -2965,21 +2965,33 @@ main:has(.welcome-page) > :is(.chapter-actions, .chapter-pager) { display: none;
 }
 
 /* Optimización · Preparación por módulo y banco de ejercicios */
+.opt-lesson-section {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
 .opt-prep-ex-card {
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 1rem;
+  padding: clamp(0.85rem, 2vw, 1.15rem);
   background: var(--bg);
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.65rem;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 .opt-prep-ex-header h3 {
-  margin: 0.35rem 0 0;
-  font-size: 1rem;
+  margin: 0.3rem 0 0;
+  font-size: 1.02rem;
+  line-height: 1.35;
 }
 .opt-prep-statement {
   margin: 0;
+  font-size: 1rem;
   line-height: 1.55;
 }
 .opt-prep-fieldset {
@@ -2988,19 +3000,38 @@ main:has(.welcome-page) > :is(.chapter-actions, .chapter-pager) { display: none;
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.5rem;
 }
 .opt-prep-option {
   display: flex;
   align-items: flex-start;
-  gap: 0.5rem;
-  padding: 0.45rem 0.6rem;
+  gap: 0.55rem;
+  padding: 0.5rem 0.7rem;
   border: 1px solid var(--border);
   border-radius: 8px;
+  background: var(--code-card-bg);
   cursor: pointer;
+  line-height: 1.48;
+}
+.opt-prep-option:hover {
+  border-color: var(--accent);
+}
+.opt-prep-option:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-color: var(--accent);
 }
 .opt-prep-option input {
-  margin-top: 0.2rem;
+  margin-top: 0.25rem;
+}
+.opt-prep-ex-card pre {
+  margin: 0.3rem 0;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--code-card-bg);
+  overflow-x: auto;
+  font-size: 0.88rem;
 }
 .opt-prep-hints,
 .opt-prep-solution {

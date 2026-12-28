@@ -316,6 +316,7 @@
         `
       );
 
+      PyBook.optMath?.mount(els.article);
       const metricsPanel = els.article.querySelector("[data-opt-metrics]");
       PyBook.optMetrics?.render(metricsPanel, ctrl.code, activeVersion, questions);
       els.article.querySelectorAll("[data-ctrl-ver]").forEach((btn) => {
@@ -434,6 +435,7 @@
           nextSteps: [`Abre ${ctrl.code} y califica la Forma A o Forma B para registrar tu desempeño.`],
         };
     PyBook.setSafeHtml(els.article, PyBook.optTemplates.renderResult(catalog, spec));
+    PyBook.optMath?.mount(els.article);
   }
 
   PyBook.optControles = {
