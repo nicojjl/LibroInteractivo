@@ -231,12 +231,16 @@
     const textoHtml = renderInglesOutline(ctx.inglesManifest, "ingles");
     const listeningHtml = renderInglesOutline(ctx.listeningManifest, "ingles-listening");
     const speakingHtml = renderInglesOutline(ctx.speakingManifest, "ingles-speaking");
-    const optHtml = PyBook._renderOptimizacionOutline?.(ctx.optCatalog) || raw("");
-    const telHtml = PyBook._renderTel335Outline?.(ctx.tel335Catalog) || raw("");
-    const rdHtml = PyBook._renderRedesOutline?.(ctx.redesCatalog) || raw("");
-    const inglesBody = html`${renderInglesTrack("ingles-track-texto", "Inglés · Texto (A1–C2)", textoHtml.value ? textoHtml : syllabusMessage("ingles", "Sin lecciones de Texto."), { icon: "book" })}${renderInglesTrack("ingles-track-listening", "Inglés · Listening (A1–C2)", listeningHtml.value ? listeningHtml : syllabusMessage("listening", "Próximamente."), { icon: "speaker" })}${renderInglesTrack("ingles-track-speaking", "Inglés · Speaking (A1–C2)", speakingHtml.value ? speakingHtml : syllabusMessage("speaking", "Próximamente."), { icon: "microphone" })}${renderInglesTrack("ingles-track-examenes", "Certámenes por destreza (MCER A1–C2)", html`<li><div class="nav-row"><a href="#ingles-certamenes" class="nav-label" data-id="ingles-certamenes">Elegir destreza o simulacro</a></div></li>`, { icon: "certamen" })}${renderInglesTrack("ingles-track-anki", "Anki · Tarjetas de repaso (A1–C2)", html`<li><div class="nav-row"><a href="#ingles-anki" class="nav-label" data-id="ingles-anki">Abrir mazos y repaso</a></div></li>`, { icon: "review" })}`;
-    const loadMsg = navMessage("Cargando temario...");
-    PyBook.setSafeHtml(els.nav, html`<ul class="nav-list">${renderCourseRoot("course-python", "Python", sidebarIcon("python"), tracksHtml)}${renderCourseRoot("course-ingles", "Inglés", sidebarIcon("english"), inglesBody)}${renderCourseRoot("course-optimizacion", "Optimización", sidebarIcon("optimizacion"), optHtml.value ? optHtml : loadMsg)}${renderCourseRoot("course-tel335", "Aplicación web", sidebarIcon("web"), telHtml.value ? telHtml : loadMsg)}${renderCourseRoot("course-redes", "Redes de computadoras", sidebarIcon("redes"), rdHtml.value ? rdHtml : loadMsg)}</ul>`);
+    const [optHtml, telHtml, rdHtml, dbHtml, iaHtml] = [["Optimizacion","optCatalog"],["Tel335","tel335Catalog"],["Redes","redesCatalog"],["Db","dbCatalog"],["Ia","iaCatalog"]].map(([f,c]) => PyBook[`_render${f}Outline`]?.(ctx[c]) || raw(""));
+    const inglesBody = html`${[
+      ["texto", "Inglés · Texto (A1–C2)", textoHtml.value ? textoHtml : syllabusMessage("ingles", "Sin lecciones de Texto."), "book"],
+      ["listening", "Inglés · Listening (A1–C2)", listeningHtml.value ? listeningHtml : syllabusMessage("listening", "Próximamente."), "speaker"],
+      ["speaking", "Inglés · Speaking (A1–C2)", speakingHtml.value ? speakingHtml : syllabusMessage("speaking", "Próximamente."), "microphone"],
+      ["examenes", "Certámenes por destreza (MCER A1–C2)", html`<li><div class="nav-row"><a href="#ingles-certamenes" class="nav-label" data-id="ingles-certamenes">Elegir destreza o simulacro</a></div></li>`, "certamen"],
+      ["anki", "Anki · Tarjetas de repaso (A1–C2)", html`<li><div class="nav-row"><a href="#ingles-anki" class="nav-label" data-id="ingles-anki">Abrir mazos y repaso</a></div></li>`, "review"],
+    ].map(([t, l, b, icon]) => renderInglesTrack(`ingles-track-${t}`, l, b, { icon }))}`;
+    const m = navMessage("Cargando temario...");
+    PyBook.setSafeHtml(els.nav, html`<ul class="nav-list">${renderCourseRoot("course-python", "Python", sidebarIcon("python"), tracksHtml)}${renderCourseRoot("course-ingles", "Inglés", sidebarIcon("english"), inglesBody)}${[["optimizacion","Optimización",optHtml],["tel335","Aplicación web",telHtml,"web"],["redes","Redes de computadoras",rdHtml],["db","Bases de datos",dbHtml],["ia","Ingeniería con IA",iaHtml]].map(([id,l,h,ic])=>renderCourseRoot(`course-${id}`,l,sidebarIcon(ic||id),h.value?h:m))}</ul>`);
   }
 
   function setMainInert(state) {
@@ -297,7 +301,7 @@
                 ensureManifest(track).then(refreshSidebar, refreshSidebar);
               }
             }
-            for (const [nid, ck, fn] of [["course-optimizacion","optCatalog","Optimizacion"],["course-tel335","tel335Catalog","Tel335"],["course-redes","redesCatalog","Redes"]]) {
+            for (const [nid, ck, fn] of [["course-optimizacion","optCatalog","Optimizacion"],["course-tel335","tel335Catalog","Tel335"],["course-redes","redesCatalog","Redes"],["course-db","dbCatalog","Db"],["course-ia","iaCatalog","Ia"]]) {
               if (nodeId === nid && !ctx[ck]) PyBook[`ensure${fn}Route`]?.().then(() => PyBook[`_ensure${fn}Catalog`]?.()).then(refreshSidebar);
             }
             expandedNodes.add(nodeId);

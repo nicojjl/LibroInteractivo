@@ -194,6 +194,8 @@
   PyBook.ensureOptimizacionRoute = () => (PyBook._renderOptimizacionRoute ? Promise.resolve() : ensureGroup("opt", ["js/eval.js", ...["math","templates","o0","o1-1","o1-2-3","o2","o3","o4","o5","o6","o7","o8","o9","o10","o11","o12","options","prep","controles","proyectos","validator","certamen","repaso","solver","minilab","variantes","metricas","visualizaciones","route"].map((s)=>`js/optimizacion-${s}.js`)]));
   PyBook.ensureTel335Route=()=>PyBook._renderTel335Route?Promise.resolve():ensureGroup("t3",["js/tel335-route.js"]);
   PyBook.ensureRedesRoute=()=>PyBook._renderRedesRoute?Promise.resolve():ensureGroup("rd",["js/redes-route.js"]);
+  PyBook.ensureDbRoute=()=>PyBook._renderDbRoute?Promise.resolve():ensureGroup("db",["js/db-route.js"]);
+  PyBook.ensureIaRoute=()=>PyBook._renderIaRoute?Promise.resolve():ensureGroup("ia",["js/ia-route.js"]);
   PyBook.ensureBackup = () => {
     const ctrl = PyBook._ctx?.backupCtrl;
     if (ctrl) return Promise.resolve(ctrl);
