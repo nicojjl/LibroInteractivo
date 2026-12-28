@@ -407,89 +407,120 @@
       "id": "ia-m08-examen",
       "moduleCode": "M08",
       "title": "Examen M08 · CI, entrega y recuperación",
-      "description": "Cierra el ciclo de calidad con CI y reversión.",
+      "description": "30 pts en alternativas + 70 pts en decisión de compuerta, resumen de entrega y rollback verificable.",
       "questions": [
         {
+          "id": "m08-ex-q1",
           "prompt": "Al subir una versión nueva, las respuestas con citas válidas caen abruptamente. ¿Qué secuencia es correcta?",
           "options": [
             {
               "id": "a",
-              "text": "Esperar sin cambiar nada hasta el próximo sprint.",
-              "feedback": "Mantiene el servicio degradado sin justificación."
+              "text": "Esperar sin cambiar nada hasta el cierre del próximo ciclo de planificación.",
+              "feedback": "Mantiene el servicio degradado sin justificación técnica."
             },
             {
               "id": "b",
-              "text": "Revertir a la versión estable y sumar los casos fallidos a los evals.",
-              "feedback": "Restaura calidad rápido y previene recurrencia."
+              "text": "Revertir a la versión estable y sumar los casos fallidos a la suite de evals.",
+              "feedback": "Exacto: restaura el servicio rápido y previene la recurrencia del fallo."
             },
             {
               "id": "c",
-              "text": "Apagar los checks de CI para desplegar parches rápidos sin probar.",
-              "feedback": "Multiplica el riesgo de introducir fallos peores."
+              "text": "Apagar los checks de CI para desplegar parches rápidos sin ejecutar pruebas.",
+              "feedback": "Multiplica el riesgo de introducir regresiones aún más graves."
             }
           ],
           "answer": "b"
         }
-      ]
+      ],
+      "appliedCase": {
+        "title": "Caso nuevo · Compuerta de entrega y plan de rollback de NotaClave",
+        "points": 70,
+        "prompt": "Recibes una entrega `v2.2` (SHA `c4d5e6f`, previa estable `9f8e7d6`): las pruebas unitarias pasan, pero no hay evidencia de evals de abstención ni prueba negativa de permisos. Redacta: (1) decisión (aprobar/devolver/detener) con motivo, (2) resumen de entrega exigido y (3) procedimiento de rollback comprobable si v2.2 ya estuviera desplegada.",
+        "placeholder": "1) Decisión y motivo:\n2) Resumen de entrega exigido:\n3) Rollback + comprobación posterior:",
+        "rubric": [
+          {
+            "id": "gate",
+            "title": "1. Decisión de compuerta (20 pts)",
+            "max": 20,
+            "evidence": "Devuelve o detiene la publicación citando exactamente la evidencia faltante (evals de abstención + prueba negativa de permisos)."
+          },
+          {
+            "id": "summary",
+            "title": "2. Resumen trazable (25 pts)",
+            "max": 25,
+            "evidence": "Incluye SHA, cambios, pruebas ejecutadas, métricas medidas y limitaciones explícitas."
+          },
+          {
+            "id": "rollback",
+            "title": "3. Rollback verificable (25 pts)",
+            "max": 25,
+            "evidence": "Pasos concretos para restaurar 9f8e7d6, smoke check posterior que confirma recuperación y conversión del fallo en test."
+          }
+        ],
+        "solution": "Decisión: devolver (no publicar sin evals de abstención ni prueba negativa de permisos). Resumen exigido: SHA exacto, alcance del diff, lista de tests ejecutados y pendientes reales. Rollback: volver al build/SHA 9f8e7d6 (git revert c4d5e6f sin borrar datos), ejecutar smoke check de abstención, ERR-42 y prueba negativa de secretos, y fijar ambos como checks obligatorios en CI."
+      }
     }
   ],
   "finalProject": {
-    "title": "Proyecto final · Diseño verificable de NotaClave",
-    "brief": "Entrega un plan técnico y de calidad para llevar «NotaClave» (buscador de notas Markdown con asistente RAG) a producción con presupuesto de contexto, seguridad, evals y plan de reversión.",
+    "title": "Proyecto final · Entrega verificable de NotaClave (M01–M08)",
+    "brief": "Integra los artefactos de los 8 módulos para llevar «NotaClave» a producción evaluable exclusivamente a partir de la evidencia entregada: presupuesto de contexto, auditoría de afirmaciones, RAG/MCP de solo lectura, límites del agente, especificación/partición, revisión de diff, evals V1 vs V2 (mediana/p95), seguridad/privacidad y cierre con rollback.",
     "deliverables": [
-      "Especificación con al menos 4 criterios de aceptación verificables y 2 casos borde (incluyendo abstención sin evidencia).",
-      "Pipeline de recuperación híbrida (léxica FTS + embeddings) con trazabilidad de doc_id y validación de citas.",
-      "Contratos de herramientas con mínimo privilegio, validación determinista e idempotencia.",
-      "Suite de evals con >= 10 casos y medición de latencia con mediana y p95 sobre repeticiones controladas.",
-      "Plan de CI, revisión independiente, despliegue gradual y reversión ante regresión."
+      "M01 · Presupuesto de contexto (supuesto 16 000 tok con reserva de salida separada) y auditoría de 3 afirmaciones con citas exactas.",
+      "M02 · Pipeline RAG híbrido (FTS + embeddings) y contrato MCP de solo lectura con validación de parámetros.",
+      "M03 · Lectura de flujo afectado (entradas, efectos, pruebas), criterio de parada del agente y manejo de inyección como datos.",
+      "M04 · Especificación con criterios verificables, 2 casos borde y partición en tareas independientes/dependientes.",
+      "M05 · Revisión de diff legible (archivo, impacto, caso reproducible legacy y criterio de aceptación).",
+      "M06 · Suite de evals (>= 8 casos incl. abstención y ambiguos) + latencia mediana/p95 y costo bajo condiciones iguales.",
+      "M07 · Fronteras de confianza (quién lee/escribe, minimización de datos y prueba negativa con datos ficticios).",
+      "M08 · Resumen de entrega con SHA, limitaciones reales, compuerta CI y procedimiento de rollback comprobable."
     ],
     "rubric": [
       {
-        "id": "spec",
-        "title": "1. Requisitos y casos borde",
-        "evidence": "Criterios medibles, entrada/salida y política explícita de abstención."
+        "id": "m01_ctx",
+        "title": "1. Contexto y evidencia (M01)",
+        "evidence": "Separa entrada y salida, cita fuentes reales que sostienen cada frase y marca datos no medidos como pendientes."
       },
       {
-        "id": "rag",
-        "title": "2. Recuperación y grounding",
-        "evidence": "Justifica búsqueda híbrida, presupuesto de tokens y verificación literal de citas."
+        "id": "m02_rag",
+        "title": "2. RAG híbrido y contrato MCP (M02)",
+        "evidence": "Justifica búsqueda híbrida, diagnostica fallos por etapa y define herramienta de solo lectura."
       },
       {
-        "id": "sec",
-        "title": "3. Seguridad y guardrails",
-        "evidence": "Aísla datos externos, aplica mínimo privilegio y protege secretos/logs."
+        "id": "m03_04",
+        "title": "3. Agente, lectura, spec y partición (M03–M04)",
+        "evidence": "Documenta entradas/efectos, criterios medibles, casos borde y tareas independientes."
       },
       {
-        "id": "eval",
-        "title": "4. Evals y rendimiento (mediana/p95)",
-        "evidence": "Suite reproducible + comparación antes/después con mediana y p95."
+        "id": "m05_06",
+        "title": "4. Revisión de diff, evals y p95 (M05–M06)",
+        "evidence": "Detecta fallos en datos antiguos, evita promedios engañosos e incluye abstención y p95."
       },
       {
-        "id": "ops",
-        "title": "5. CI, revisión y rollback",
-        "evidence": "Checks automáticos, revisión independiente y procedimiento de reversión."
+        "id": "m07_08",
+        "title": "5. Seguridad, entrega y rollback (M07–M08)",
+        "evidence": "Mínimo privilegio con prueba negativa, resumen trazable y rollback con smoke check posterior."
       }
     ],
     "referenceDecisions": [
       {
-        "decision": "Búsqueda híbrida FTS5 + embeddings en lugar de solo vectores",
-        "why": "Los códigos exactos y nombres de función requieren coincidencia literal; los embeddings aportan paráfrasis. Combinar ambos eleva precisión sin inflar contexto."
+        "decision": "Búsqueda híbrida FTS + embeddings en lugar de solo vectores",
+        "why": "Los códigos exactos (ERR-42) exigen coincidencia literal; los embeddings aportan paráfrasis sin inflar contexto."
       },
       {
-        "decision": "Presupuesto fijo de ventana (ej. 16 000 tokens con 3 000 reservados a salida)",
-        "why": "Impide truncar silenciosamente reglas de seguridad o el último fragmento recuperado cuando crecen las notas."
+        "decision": "Presupuesto explícito (ej. 16 000 tokens con 3 000 de salida reservados)",
+        "why": "Evita asumir que todo proveedor trunca igual y garantiza margen para reglas y diff."
       },
       {
-        "decision": "Controles de seguridad en código servidor, no solo en prompt",
-        "why": "La prompt injection indirecta puede influir en el modelo; solo permisos mínimos y validación determinista acotan el radio de daño."
+        "decision": "Controles de seguridad e idempotencia en código servidor (no solo en prompt)",
+        "why": "Separa datos externos de instrucciones y acota el daño ante inyección indirecta."
       },
       {
-        "decision": "Evaluar mediana y p95 en lugar de promedio",
-        "why": "Los picos de latencia de una API LLM distorsionan el promedio y degradan a los usuarios de cola."
+        "decision": "Evaluar por caso (abstención, ambiguos, críticos) + mediana/p95",
+        "why": "Impide que mejoras en casos fáciles o promedios oculten regresiones graves."
       },
       {
-        "decision": "Rollback inmediato y conversión del fallo en test de eval",
-        "why": "Minimiza impacto en usuarios y asegura que la regresión no vuelva a pasar en futuros cambios de modelo o prompt."
+        "decision": "Compuerta de entrega con evidencia completa y rollback probado",
+        "why": "Permite aprobar, devolver o detener cambios con criterios objetivos y recuperar rápido."
       }
     ]
   }

@@ -5,58 +5,149 @@
       "id": "ia-m08-l1",
       "code": "M08·C1",
       "title": "CI y revisión independiente",
-      "duration": "20 min",
-      "objective": "Exigir evidencia automática (tests, linters, presupuestos) y revisión independiente antes de integrar cambios.",
+      "duration": "23 min",
+      "durationSplit": "Lectura: 8 min · Práctica: 15 min",
+      "objective": "Recorrer el ciclo completo de entrega de NotaClave y decidir si aprobar, devolver o detener una entrega con evidencia incompleta.",
       "sections": [
         {
-          "heading": "Quien genera el cambio no debe autoaprobarlo",
-          "paragraphs": [
-            "En flujos con IA, el pipeline de integración continua (CI) actúa como árbitro objetivo: compila derivados, corre pruebas unitarias y de navegador, comprueba presupuestos y verifica enlaces. Sumado a una revisión independiente del diff, atrapa suposiciones ciegas antes de llegar a main."
-          ]
+          "heading": "Recorrido completo: de la especificación a la recuperación",
+          "widget": {
+            "type": "step-flow",
+            "id": "m08-l1-delivery",
+            "title": "Pipeline de entrega verificable de NotaClave",
+            "intro": "Cada etapa exige un artefacto concreto antes de avanzar a la siguiente.",
+            "textEquivalent": "1. Especificación: criterios medibles y casos borde (M04). 2. Cambios: diff mínimo acotado al contrato (M03/M04). 3. Revisión: inspección independiente de código, permisos y datos legacy (M05/M07). 4. Pruebas y evals: unitarias, integración, E2E y suite de evals sin regresiones críticas (M01/M02/M06). 5. Entrega: resumen verificable con SHA, métricas y limitaciones. 6. Recuperación: rollback probado y conversión de incidentes en regresión.",
+            "steps": [
+              {
+                "title": "Especificación",
+                "short": "Criterios (M04)",
+                "actor": "Producto / Dev",
+                "detail": "Fija entradas, salidas, casos borde y restricciones antes de editar.",
+                "data": "Artefacto: criterios de aceptación + plan particionado"
+              },
+              {
+                "title": "Cambios acotados",
+                "short": "Diff mínimo (M03)",
+                "actor": "Autor",
+                "detail": "Commit pequeño por objetivo, sin refactors ajenos ni secretos.",
+                "data": "Artefacto: diff revisable + compatibilidad legacy"
+              },
+              {
+                "title": "Revisión independiente",
+                "short": "Código y permisos (M05/M07)",
+                "actor": "Revisor",
+                "detail": "Confirma que no hay inyecciones, permisos excesivos ni datos sin respaldo.",
+                "data": "Artefacto: veredicto con archivo, impacto y evidencia"
+              },
+              {
+                "title": "Pruebas y evals",
+                "short": "CI y p95 (M06)",
+                "actor": "CI / Benchmark",
+                "detail": "Verifica 0 regresiones en abstención/críticos, unit tests y latencia p95.",
+                "data": "Artefacto: log de tests + tabla V1 vs V2"
+              },
+              {
+                "title": "Entrega",
+                "short": "Resumen + SHA",
+                "actor": "Equipo",
+                "detail": "Publica SHA exacto, qué cambió, qué pruebas corrieron y limitaciones conocidas.",
+                "data": "Artefacto: notas de entrega trazables"
+              },
+              {
+                "title": "Recuperación",
+                "short": "Rollback comprobable",
+                "actor": "Operación",
+                "detail": "Procedimiento probado para volver a la versión estable y sumar el fallo a evals.",
+                "data": "Artefacto: comando de reversión + smoke check posterior"
+              }
+            ]
+          }
+        },
+        {
+          "heading": "Práctica guiada: entrega con evidencia incompleta",
+          "widget": {
+            "type": "decision-scenario",
+            "id": "m08-l1-gate",
+            "title": "Compuerta de entrega: ¿aprobar, devolver o detener?",
+            "context": "Recibes un PR de NotaClave con estos artefactos: diff de src/buscar.js (OK), nota «bajó la latencia 40 %» (sin archivo de benchmark), test de búsqueda en verde, pero faltan: (a) prueba de respaldo antiguo sin campo tags, (b) resultado de la suite de evals de abstención y (c) procedimiento de reversión. ¿Qué decides?",
+            "options": [
+              {
+                "id": "approve",
+                "text": "Aprobar y desplegar ahora porque el test principal de búsqueda pasó en verde.",
+                "ok": false,
+                "feedback": "El camino feliz no cubre datos legacy, abstención ni recuperación ante incidente."
+              },
+              {
+                "id": "return",
+                "text": "Devolver (no aprobar todavía) pidiendo la prueba legacy, los evals, el benchmark del 40 % y el plan de rollback.",
+                "ok": true,
+                "feedback": "Exacto: detiene la publicación hasta contar con evidencia verificable sin descartar el trabajo útil ya hecho."
+              },
+              {
+                "id": "stop",
+                "text": "Eliminar todo el repositorio y cancelar el proyecto NotaClave definitivamente.",
+                "ok": false,
+                "feedback": "Es desproporcionado: no hay daño irreversible que exija descartar el proyecto; basta devolver con lista exacta de faltantes."
+              }
+            ]
+          }
+        },
+        {
+          "heading": "Caso nuevo: redacta la decisión de compuerta",
+          "widget": {
+            "type": "transfer-task",
+            "id": "m08-l1-transfer",
+            "title": "Transferencia: decide sobre un PR con fuga de token ficticio",
+            "prompt": "Un PR de integración externa supera todos los tests funcionales, pero el log de CI muestra un token ficticio `TEST_KEY_123` enviado al servidor externo. ¿Apruebas, devuelves o detienes el despliegue inmediatamente? Justifica en 3 líneas qué evidencia falta y qué acciones inmediatas exiges.",
+            "placeholder": "Decisión (aprobar/devolver/detener):\nCausa y riesgo:\nEvidencia exigida para reintentar:",
+            "solution": "Detener inmediatamente (bloqueo de seguridad). Riesgo: exposición de credenciales reales en producción si se despliega. Exigir: (1) remover el envío del token y aplicar sanitización, (2) rotar la credencial si existiera alguna real, (3) agregar prueba negativa en CI que falle si un token ficticio aparece en el payload saliente."
+          }
         }
       ],
       "quiz": [
         {
-          "prompt": "Un agente asegura «todo funciona correctamente» sin ejecutar pruebas ni abrir el navegador. ¿Cómo se trata ese cambio?",
+          "id": "m08-l1-q1",
+          "prompt": "¿Por qué conviene exigir una revisión independiente antes de publicar un cambio generado con IA?",
           "options": [
             {
               "id": "a",
-              "text": "Aprobado si el diff tiene menos de cien líneas.",
-              "feedback": "Un diff de una línea puede romper producción."
+              "text": "Detecta supuestos omitidos, regresiones y permisos excesivos.",
+              "feedback": "Exacto: una segunda lectura con evidencia separa confianza aparente de calidad real."
             },
             {
               "id": "b",
-              "text": "No verificado: exigir tests y evidencia real.",
-              "feedback": "Las afirmaciones sin salida de prueba no acreditan funcionamiento."
+              "text": "Para reemplazar por completo las pruebas automáticas del pipeline de CI.",
+              "feedback": "Revisión y CI cumplen papeles complementarios; ninguna reemplaza a la otra."
             },
             {
               "id": "c",
-              "text": "Aprobado si la redacción del mensaje de commit es detallada.",
-              "feedback": "Un buen mensaje no sustituye pruebas."
+              "text": "Porque garantiza que el costo de tokens de la próxima versión será exactamente cero.",
+              "feedback": "La revisión controla calidad y seguridad, no elimina el costo de inferencia."
+            }
+          ],
+          "answer": "a"
+        },
+        {
+          "id": "m08-l1-q2",
+          "prompt": "Si un PR incluye la frase «bajó la latencia 40 %» sin adjuntar medición reproducible, ¿qué acción corresponde?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Aceptar la cifra como válida si el diff reduce algunas líneas de código.",
+              "feedback": "Menos líneas no demuestran mejora de latencia ni permiten validar el porcentaje."
+            },
+            {
+              "id": "b",
+              "text": "Devolver hasta adjuntar medición comparable o quitar la cifra.",
+              "feedback": "Exacto: toda métrica publicada en la entrega debe tener evidencia verificable."
+            },
+            {
+              "id": "c",
+              "text": "Mantener la cifra pero añadir un asterisco que diga «estimado informal».",
+              "feedback": "Una estimación sin respaldo sigue siendo una afirmación no verificada."
             }
           ],
           "answer": "b"
-        },
-        {
-          "prompt": "¿Por qué conviene ejecutar una revisión de código independiente además del autor (humano o IA)?",
-          "options": [
-            {
-              "id": "a",
-              "text": "Para duplicar automáticamente la velocidad de escritura del código.",
-              "feedback": "El objetivo es calidad y reducción de puntos ciegos, no velocidad bruta."
-            },
-            {
-              "id": "b",
-              "text": "Porque reemplaza por completo la necesidad de pruebas automatizadas.",
-              "feedback": "Revisión y pruebas se complementan; ninguna reemplaza a la otra."
-            },
-            {
-              "id": "c",
-              "text": "Una segunda mirada detecta sesgos del diseño.",
-              "feedback": "Exacto: separa la generación de la crítica técnica."
-            }
-          ],
-          "answer": "c"
         }
       ]
     },
@@ -64,58 +155,97 @@
       "id": "ia-m08-l2",
       "code": "M08·C2",
       "title": "Despliegue gradual y recuperación",
-      "duration": "20 min",
-      "objective": "Preparar reversiones rápidas, respaldos verificados y postmortems orientados a causa raíz.",
+      "duration": "23 min",
+      "durationSplit": "Lectura: 8 min · Práctica: 15 min",
+      "objective": "Escribir un resumen de entrega trazable y un procedimiento de recuperación (rollback) comprobable tras un incidente en NotaClave.",
       "sections": [
         {
-          "heading": "Planifica cómo volver atrás antes de publicar",
-          "paragraphs": [
-            "Todo despliegue debe responder: ¿qué métrica vigilo?, ¿cuál es el criterio para revertir? y ¿cómo vuelvo al estado anterior en minutos? Las migraciones de datos destructivas deben separarse del despliegue de código para permitir rollback seguro."
-          ]
+          "heading": "Plantilla mínima de entrega y rollback comprobable",
+          "table": {
+            "headers": [
+              "Sección",
+              "Qué debe incluir (verificable)"
+            ],
+            "rows": [
+              [
+                "Resumen de entrega",
+                "SHA publicado, cambios agrupados, pruebas ejecutadas (pasan/fallan) y limitaciones reales."
+              ],
+              [
+                "Señal de reversión",
+                "Umbral concreto (ej. regresión en ERR-42, caída de citas válidas o fuga en test negativo)."
+              ],
+              [
+                "Procedimiento de rollback",
+                "Comando exacto para volver al SHA/versión previa (ej. git revert o cambio de alias/despliegue) + quién ejecuta."
+              ],
+              [
+                "Comprobación posterior",
+                "Smoke check que confirma que la versión restaurada responde y pasa los casos críticos."
+              ],
+              [
+                "Prevención",
+                "Convertir el caso que causó el incidente en una nueva prueba permanente en CI o evals."
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Caso nuevo: cierra el ciclo completo de NotaClave",
+          "widget": {
+            "type": "transfer-task",
+            "id": "m08-l2-transfer",
+            "title": "Transferencia: resumen de entrega + rollback verificable",
+            "prompt": "Tras publicar la versión `v2.1` (SHA ficticio `a1b2c3d`, previa `9f8e7d6`), las respuestas de abstención caen de 2/2 a 0/2. Redacta: (1) resumen breve del incidente, (2) pasos exactos de rollback y (3) la comprobación posterior que demuestra recuperación y prevención.",
+            "placeholder": "1) Incidente y señal:\n2) Pasos de rollback:\n3) Comprobación posterior y prevención:",
+            "solution": "1) Incidente: v2.1 (a1b2c3d) rompió la abstención (0/2) respecto a v2.0 (9f8e7d6). 2) Rollback: revertir despliegue al SHA estable 9f8e7d6 (ej. git revert a1b2c3d o republicar build 9f8e7d6) sin tocar datos del usuario. 3) Comprobación posterior: ejecutar smoke check sobre los 2 casos de abstención (esperado 2/2) y ERR-42 (OK). Prevención: incorporar ambos casos como compuerta obligatoria en CI antes de volver a fusionar."
+          }
         }
       ],
       "quiz": [
         {
-          "prompt": "Tras desplegar una nueva versión del prompt en NotaClave, la tasa de citas inválidas sube de 1 % a 18 %. ¿Cuál es la acción inmediata más segura?",
+          "id": "m08-l2-q1",
+          "prompt": "¿Cuándo se considera realmente completada una recuperación (rollback) en NotaClave?",
           "options": [
             {
               "id": "a",
-              "text": "Revertir y sumar los fallos a los evals.",
-              "feedback": "Recupera el servicio y evita que la regresión vuelva a pasar."
+              "text": "Cuando se ejecuta el comando de reversión, aunque no se vuelva a probar el servicio.",
+              "feedback": "Revertir sin comprobar que el caso fallido se recuperó deja abierto el incidente."
             },
             {
               "id": "b",
-              "text": "Editar los logs para que muestren únicamente las respuestas exitosas.",
-              "feedback": "Ocultar fallos empeora el incidente y destruye observabilidad."
+              "text": "Cuando se borra el historial de commits para ocultar la versión defectuosa.",
+              "feedback": "Borrar historial destruye trazabilidad y dificulta aprender del incidente."
             },
             {
               "id": "c",
-              "text": "Dejarlo activo dos semanas más para reunir más ejemplos en producción.",
-              "feedback": "Prolonga el impacto sobre los usuarios cuando ya hay evidencia clara."
+              "text": "Al verificar el smoke check y sumar el fallo a los evals.",
+              "feedback": "Exacto: verificación posterior + prueba de regresión cierran el ciclo completo."
+            }
+          ],
+          "answer": "c"
+        },
+        {
+          "id": "m08-l2-q2",
+          "prompt": "¿Cuál es la ventaja principal de un despliegue gradual frente a publicar para el 100 % a la vez?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Limita el impacto y detecta fallos antes de exponer a todos.",
+              "feedback": "Exacto: reduce el radio de daño mientras se validan métricas reales."
+            },
+            {
+              "id": "b",
+              "text": "Elimina la necesidad de tener un plan de reversión o pruebas automáticas.",
+              "feedback": "Un despliegue gradual sigue necesitando monitoreo, tests y rollback."
+            },
+            {
+              "id": "c",
+              "text": "Garantiza que las respuestas del LLM nunca cambiarán con la misma entrada.",
+              "feedback": "Los modelos pueden seguir variando; el despliegue gradual solo limita exposición."
             }
           ],
           "answer": "a"
-        },
-        {
-          "prompt": "¿Cuál es el objetivo principal de un postmortem sin culpables?",
-          "options": [
-            {
-              "id": "a",
-              "text": "Asignar la culpa a una persona o modelo concreto y cerrar el ticket.",
-              "feedback": "No fortalece los procesos ni reduce la probabilidad de recurrencia."
-            },
-            {
-              "id": "b",
-              "text": "Documentar la causa técnica y añadir controles para evitar que se repita.",
-              "feedback": "Convierte el incidente en mejora duradera del sistema."
-            },
-            {
-              "id": "c",
-              "text": "Omitir el registro del tiempo de caída para proteger las métricas mensuales.",
-              "feedback": "Los datos honestos son esenciales para mejorar fiabilidad."
-            }
-          ],
-          "answer": "b"
         }
       ]
     }

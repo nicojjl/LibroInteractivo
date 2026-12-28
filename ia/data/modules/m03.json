@@ -140,7 +140,7 @@
             },
             {
               "id": "c",
-              "text": "Localizó la función responsable, su contrato y la prueba que reproduce el caso.",
+              "text": "Localizó la función exacta, su contrato y la prueba que reproduce el bug.",
               "feedback": "Exacto: causa, contrato y prueba permiten proponer un cambio mínimo y verificable."
             }
           ],
@@ -235,7 +235,7 @@
           "options": [
             {
               "id": "a",
-              "text": "Sus entradas, sus efectos secundarios y las pruebas que confirman consistencia.",
+              "text": "Entradas, efectos secundarios y pruebas que comprueban consistencia.",
               "feedback": "Exacto: evita cambios parciales que dejen el store y el índice desincronizados."
             },
             {

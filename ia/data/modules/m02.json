@@ -183,7 +183,7 @@
             },
             {
               "id": "c",
-              "text": "En el armado de contexto porque se perdió el fragmento que contenía el dato.",
+              "text": "En el contexto: se recortó el fragmento antes de llegar al modelo.",
               "feedback": "Exacto: el documento se recuperó, pero no llegó evidencia útil al modelo."
             }
           ],
@@ -195,7 +195,7 @@
           "options": [
             {
               "id": "a",
-              "text": "Para capturar tanto códigos exactos como preguntas expresadas con sinónimos.",
+              "text": "Para unir precisión literal (códigos) y sinónimos en lenguaje natural.",
               "feedback": "Exacto: FTS aporta precisión literal y los embeddings cubren paráfrasis."
             },
             {
@@ -321,7 +321,7 @@
             },
             {
               "id": "b",
-              "text": "En el servidor MCP y la conexión de datos mediante validación determinista.",
+              "text": "En el servidor MCP mediante validación determinista y solo lectura.",
               "feedback": "Exacto: la barrera técnica en el servidor resiste errores e inyecciones en el prompt."
             },
             {

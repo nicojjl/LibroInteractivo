@@ -114,7 +114,7 @@
           "options": [
             {
               "id": "a",
-              "text": "Porque evita refactors ajenos que rompen compatibilidad con datos guardados.",
+              "text": "Evita refactors ajenos que rompan compatibilidad con datos previos.",
               "feedback": "Exacto: acota el radio de cambio y protege contratos existentes."
             },
             {
@@ -218,7 +218,7 @@
             },
             {
               "id": "b",
-              "text": "Cuando comparten un contrato ya fijado y operan sobre archivos independientes.",
+              "text": "Si comparten contrato fijo y editan archivos independientes.",
               "feedback": "Exacto: minimiza dependencias ocultas y facilita revisar cada diff aparte."
             },
             {
@@ -245,7 +245,7 @@
             },
             {
               "id": "c",
-              "text": "Actualizar la especificación, ajustar el paso base y añadir una prueba del caso antiguo.",
+              "text": "Ajustar especificación, paso base y test del formato antiguo.",
               "feedback": "Exacto: mantiene coherencia entre contrato, implementación y verificación."
             }
           ],

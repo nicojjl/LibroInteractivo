@@ -56,12 +56,12 @@
           "options": [
             {
               "id": "a",
-              "text": "Mejora el rendimiento de lectura de CSS en pantallas pequeñas.",
+              "text": "Mejora el rendimiento de lectura de CSS en pantallas pequeñas del móvil.",
               "feedback": "No guarda relación con CSS ni aporta una mejora medible."
             },
             {
               "id": "b",
-              "text": "Falla con TypeError en respaldos anteriores donde falta la propiedad tags.",
+              "text": "Lanza TypeError en respaldos antiguos sin campo tags.",
               "feedback": "Exacto: el camino feliz oculta regresiones sobre datos históricos reales."
             },
             {
@@ -78,7 +78,7 @@
           "options": [
             {
               "id": "a",
-              "text": "Archivo, impacto real, caso reproducible y criterio concreto para aceptar el arreglo.",
+              "text": "Archivo, impacto, caso reproducible y criterio de aceptación.",
               "feedback": "Exacto: permite reproducir, corregir y verificar sin ida y vuelta ambigua."
             },
             {
@@ -197,7 +197,7 @@
             },
             {
               "id": "b",
-              "text": "Es rápida, reproducible y su resultado descarta al menos una hipótesis concreta.",
+              "text": "Es rápida, reproducible y descarta al menos una hipótesis.",
               "feedback": "Exacto: maximiza información obtenida con el mínimo cambio."
             },
             {
@@ -214,7 +214,7 @@
           "options": [
             {
               "id": "a",
-              "text": "Después de reproducir el síntoma y confirmar la causa con una comprobación.",
+              "text": "Tras reproducir el síntoma y confirmar la causa con evidencia.",
               "feedback": "Exacto: evita parches especulativos y facilita escribir el test de regresión."
             },
             {

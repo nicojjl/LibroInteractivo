@@ -91,7 +91,7 @@
             },
             {
               "id": "b",
-              "text": "Aislar la herramienta con permiso exclusivo sobre la carpeta pública permitida.",
+              "text": "Limitar la herramienta en código solo a la carpeta pública.",
               "feedback": "Exacto: aunque el modelo sea manipulado, el código servidor rechaza el acceso."
             },
             {
@@ -108,7 +108,7 @@
           "options": [
             {
               "id": "a",
-              "text": "El permiso estaba excesivamente amplio; debe restringirse y verificarse con prueba negativa.",
+              "text": "Permiso excesivo: restringir acceso y añadir prueba negativa.",
               "feedback": "Exacto: el código de la herramienta debe bloquear esa ruta aunque el prompt la pida."
             },
             {

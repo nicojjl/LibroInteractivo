@@ -25,9 +25,22 @@ Generado con `node tools/audit-question-banks.mjs` (comprobado sobre el estado i
 | Linux · práctica | practica-leccion | 12 | `{"a":4,"b":4,"c":4}` | 33.3 % | 33.3 % | **100 %** | 2/12 (16.7 %) | 0/12 (0 %) | ⚠️ SÍ |
 | Elec · práctica | practica-leccion | 12 | `{"a":4,"b":4,"c":4}` | 33.3 % | 33.3 % | **100 %** | 0/12 (0 %) | 5/12 (41.7 %) | ⚠️ SÍ |
 
-## 3. Criterio aplicado en Encargo 02
+## 3. Resultados tras reconstrucción de Ingeniería con IA (Encargos 02–11)
+
+| Banco | Tipo | Total | Claves | Azar esperado | Siempre A | Ciclo A–B–C | Única más larga | Empate más larga | Ciclo estricto |
+| --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| IA · práctica | practica-leccion | 32 | `{"a":14,"b":12,"c":6}` | 33.3 % | 43.8 % | **18.8 %** (antes 100 %) | **0/32 (0 %)** (antes 28.1 %) | 3/32 (9.4 %) | no |
+| IA · exámenes | certamen | 8 | `{"a":2,"c":3,"b":3}` | 33.3 % | **25.0 %** (antes 37.5 %) | **25.0 %** (antes 100 %) | **2/8 (25.0 %)** (antes 75 %) | 1/8 (12.5 %) | no |
+
+Además, las 8 evaluaciones de Ingeniería con IA ahora reservan **70/100 pts** para un caso nuevo evaluado con rúbrica independiente (y 30/100 pts en alternativas mezcladas por semilla).
+
+## 4. Criterio aplicado
 
 1. Se creó `js/quiz-shuffle.js` (cargado bajo demanda en `js/loader.js` para no aumentar el núcleo de 120 KB): mezcla determinista con semilla (`mulberry32` + `hashSeed`) y corrección estricta por ID estable (`gradeByStableId`), nunca por índice visual.
 2. En `js/ia-route.js`, tanto **práctica de lección** como **exámenes** persisten `quizSeeds`, `quizAnswers` y `exams[id].orderSeed` / `chosenById` en `pybook_ia_state_v1`, manteniendo compatibilidad con intentos previos guardados solo con `{ passed, hits, total, updatedAt }`.
-3. Se reescribieron los distractores de IA Módulo 1 (`ia/data/modules/m01.json` y `ia-m01-examen`) con errores reales plausibles y nivel de detalle comparable.
-4. Verificación: `node tools/test-quiz-shuffle.mjs` y `node tools/audit-question-banks.mjs`.
+3. Verificación: `node tools/test-quiz-shuffle.mjs` y `node tools/audit-question-banks.mjs --check-ia`.
+
+## 5. Pendientes reales fuera de IA
+
+- `BD · práctica`, `Linux · práctica`, `Elec · práctica` (ciclo estricto 100 % en fuente) y `AED · práctica` (84.6 %) quedan identificados para una futura extensión de `js/quiz-shuffle.js` y reescritura de distractores.
+- Los renderizadores compartidos `.quiz-option` (Python, Redes y Aplicación web) no fueron modificados en esta cola centrada en Ingeniería con IA.

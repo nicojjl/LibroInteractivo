@@ -60,7 +60,7 @@
             },
             {
               "id": "b",
-              "text": "Porque permite que mejoras triviales compensen fallos graves como inventar datos.",
+              "text": "Permite que mejoras fáciles oculten regresiones críticas.",
               "feedback": "Exacto: un caso crítico de abstención requiere umbral propio de cero regresiones."
             },
             {
