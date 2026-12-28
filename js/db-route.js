@@ -664,7 +664,7 @@
     const head = el("header", { class: "db-lesson-header" }, [
       el("div", { class: "db-lesson-meta" }, [
         el("span", { class: "db-pill", text: `${mod.code} · ${mod.title}` }),
-        el("span", { class: "db-pill", text: `${lesson.code} · ${lesson.duration || "20 min"}` }),
+        el("span", { class: "db-pill", text: lesson.code }),
       ]),
       el("h1", { text: lesson.title }),
       el("p", { style: "margin:0;color:var(--fg-muted);", text: lesson.objective || "" }),

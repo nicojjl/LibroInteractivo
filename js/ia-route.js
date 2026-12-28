@@ -420,7 +420,7 @@
     shell.appendChild(el("header", { class: "ia-lesson-header" }, [
       el("div", { class: "ia-meta-row", style: "margin:0 0 0.45rem;" }, [
         el("span", { class: "ia-pill", text: `${mod.code} · ${mod.title}` }),
-        el("span", { class: "ia-pill", text: lesson.durationSplit ? `${lesson.code} · ${lesson.durationSplit}` : `${lesson.code} · ${lesson.duration || "20 min"}` }),
+        el("span", { class: "ia-pill", text: lesson.code }),
       ]),
       el("h1", { style: "margin:0 0 0.35rem;", text: lesson.title }),
       el("p", { style: "margin:0;color:var(--fg-muted);", text: lesson.objective || "" }),

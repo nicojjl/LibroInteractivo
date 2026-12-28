@@ -404,7 +404,7 @@
             <h1>${lesson.rawTitle}</h1>
             <p class="redes-lead">${lesson.summary}</p>
             <div class="redes-chips">
-              <span class="redes-chip">Planificación: ${lesson.plannedMinutes} min (pendiente piloto humano)</span>
+              <span class="redes-chip">${lesson.code}</span>
               <span class="redes-chip"><a href="#redes-integrador-${mod.code.toLowerCase()}">Caso integrador · ${mod.code}</a></span>
               <span class="redes-chip"><a href="#${GUIAS_INDEX_ID}">Guías (19–52)</a></span>
             </div>
