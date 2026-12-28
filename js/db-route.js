@@ -359,7 +359,7 @@
     const done = getDoneSet();
     const cur = PyBook._ctx?.currentChapterId;
     const examResults = getLabState().examResults;
-    const welcomeRow = html`<li class="nav-chapter-row ${cur === WELCOME_ID ? "active" : ""}"><div class="nav-row"><a href="#${WELCOME_ID}" class="nav-label" data-id="${WELCOME_ID}">Inicio y proyecto Taller Nexo</a></div></li><li class="nav-chapter-row ${cur === LAB_ID ? "active" : ""}"><div class="nav-row"><a href="#${LAB_ID}" class="nav-label" data-id="${LAB_ID}">Laboratorio SQLite (WASM)</a></div></li>`;
+    const welcomeRow = html`<li class="nav-chapter-row ${cur === WELCOME_ID ? "active" : ""}"><div class="nav-row"><a href="#${WELCOME_ID}" class="nav-label" data-id="${WELCOME_ID}">Inicio y proyecto Taller Nexo</a></div></li>`;
     const mods = catalog.modules.map((mod) => {
       const lessons = (mod.lessons || []).map((l) => html`<li class="nav-chapter-row ${cur === l.id ? "active" : ""} ${done.has(l.id) ? "done" : ""}"><div class="nav-row"><a href="#${l.id}" class="nav-label" data-id="${l.id}">${l.code} · ${l.title}</a></div></li>`);
       const examPassed = examResults[mod.examId]?.passed;
@@ -384,10 +384,9 @@
     const hero = el("section", { class: "db-hero" }, [
       el("p", { class: "db-hero-kicker", text: "Curso práctico · Proyecto Taller Nexo" }),
       el("h1", { text: "Bases de datos y diseño de datos" }),
-      el("p", { text: "Aprende modelado relacional, SQL real, normalización, transacciones ACID, índices y uso seguro desde Python ejecutando consultas directamente en SQLite/WASM en tu navegador." }),
+      el("p", { text: "Aprende modelado relacional, consultas SQL, normalización, transacciones ACID, índices y uso seguro desde Python con esquemas pequeños, trazas verificadas y ejercicios con pauta (el laboratorio interactivo en navegador fue retirado; tu progreso e intentos se conservan)." }),
       el("div", { class: "db-hero-actions" }, [
-        el("a", { href: `#${LAB_ID}`, class: "db-btn db-btn-primary", text: "Abrir laboratorio SQLite" }),
-        el("a", { href: `#${catalog.modules[0].lessons[0].id}`, class: "db-btn", text: "Empezar M01 · C1" }),
+        el("a", { href: `#${catalog.modules[0].lessons[0].id}`, class: "db-btn db-btn-primary", text: "Empezar M01 · C1" }),
         el("a", { href: `#${FINAL_EXAM_ID}`, class: "db-btn", text: "Examen final" }),
       ]),
       el("div", { class: "db-meta-row" }, [
@@ -678,20 +677,22 @@
       if (sec.code) {
         sEl.appendChild(el("pre", { class: "db-code-block", text: sec.code }));
         if (sec.tryInLab) {
+          const statusNote = el("span", { class: "db-muted", role: "status", "aria-live": "polite" });
           sEl.appendChild(el("div", { class: "db-btn-row" }, [
             el("button", {
               type: "button",
               class: "db-btn",
-              text: "Probar en el laboratorio SQL",
-              onclick: () => {
-                const st = getLabState();
-                const scId = sec.scenarioId || "taller-base";
-                st.scenarioId = scId;
-                st.drafts[scId] = sec.code;
-                saveLabState(st);
-                window.location.hash = `#${LAB_ID}`;
+              text: "Copiar consulta (práctica local)",
+              onclick: async () => {
+                try {
+                  await navigator.clipboard?.writeText(sec.code);
+                  statusNote.textContent = "Consulta copiada para ejecutarla en SQLite local o comparar con la pauta.";
+                } catch {
+                  statusNote.textContent = "Selecciona y copia el bloque SQL de arriba para probarlo en tu SQLite local.";
+                }
               },
             }),
+            statusNote,
           ]));
         }
       }
@@ -887,9 +888,25 @@
       setPrevNext(null, routes[0]);
       renderWelcome(article, catalog);
     } else if (id === LAB_ID) {
-      setTopbar("Laboratorio SQLite · Taller Nexo");
+      setTopbar("Laboratorio SQLite retirado · Bases de datos");
       setPrevNext({ id: WELCOME_ID, title: "Portada BD" }, routes[0]);
-      await renderLab(article);
+      article.replaceChildren(
+        el("section", { class: "db-course-shell" }, [
+          el("div", { class: "db-hero" }, [
+            el("p", { class: "db-hero-kicker", text: "Aviso de ruta archivada" }),
+            el("h1", { text: "El laboratorio en navegador fue retirado" }),
+            el("p", { text: "Tu progreso, los resultados de exámenes y tus borradores guardados en este navegador permanecen intactos. Anki conserva su propio motor SQLite." }),
+            el("p", { text: "Continúa con los esquemas, ejemplos verificados y ejercicios con pauta directamente en las clases:" }),
+            el("div", { class: "db-hero-actions" }, [
+              el("a", { href: `#${WELCOME_ID}`, class: "db-btn db-btn-primary", text: "Ir a la portada de Bases de datos" }),
+              el("a", { href: `#${catalog.modules[0].lessons[0].id}`, class: "db-btn", text: "Empezar M01 · C1" }),
+              el("a", { href: "#db-m04-l1", class: "db-btn", text: "Práctica de JOIN (M04)" }),
+              el("a", { href: "#db-m08-l1", class: "db-btn", text: "Transacciones (M08)" }),
+              el("a", { href: `#${FINAL_EXAM_ID}`, class: "db-btn", text: "Examen final SQL" }),
+            ]),
+          ]),
+        ])
+      );
     } else if (id === FINAL_EXAM_ID || /^db-m\d+-examen$/.test(id)) {
       setTopbar(id === FINAL_EXAM_ID ? "Examen final SQL" : `Examen ${id.match(/m\d+/)[0].toUpperCase()} · BD`);
       const idx = routes.findIndex((r) => r.id === id);
