@@ -5,7 +5,7 @@
       "id": "ia-m01-examen",
       "moduleCode": "M01",
       "title": "Examen M01 · LLM, contexto y verificación",
-      "description": "Confirma tu criterio sobre tokens, límites de contexto y verificación de fuentes.",
+      "description": "30 pts en alternativas verificadas + 70 pts en un caso nuevo de auditoría de evidencia y presupuesto de contexto.",
       "questions": [
         {
           "id": "m01-ex-q1",
@@ -29,7 +29,35 @@
           ],
           "answer": "a"
         }
-      ]
+      ],
+      "appliedCase": {
+        "title": "Caso nuevo · Auditoría de resumen de caché en NotaClave",
+        "points": 70,
+        "prompt": "Evalúa las 3 frases del resumen automático usando solo los fragmentos entregados. Además, con un supuesto de 16 000 tokens y 3 000 de reserva de salida, indica qué incluirías y qué descartarías para validar la corrección.",
+        "context": "Resumen del modelo:\n1) «invalidarCacheNotas(id) borra entradas vencidas en storage.js#L18»\n2) «La política de expiración es de 24 h según README.md»\n3) «El consumo de RAM bajó 35 % en teléfonos antiguos»\n\nEvidencia ficticia:\n- storage.js (1 600 tok): export function limpiarCache(id) { delete cache[id]; }\n- README.md (900 tok): «La caché vive en memoria y se limpia manualmente al cerrar sesión.»\n- test-cache.log (1 100 tok): PASS limpiarCache borra clave solicitada.\n- css-temas.css (7 800 tok): estilos visuales.\n- changelog-viejo.md (6 400 tok): versiones 2022–2023.",
+        "placeholder": "Para cada frase: veredicto (aceptar/corregir/pendiente) + cita exacta + presupuesto de contexto...",
+        "rubric": [
+          {
+            "id": "ev",
+            "title": "1. Precisión de la evidencia (30 pts)",
+            "max": 30,
+            "evidence": "Detecta que invalidarCacheNotas no existe (es limpiarCache), que README contradice las 24 h y que el 35 % de RAM no tiene medición."
+          },
+          {
+            "id": "ver",
+            "title": "2. Veredicto y razonamiento (20 pts)",
+            "max": 20,
+            "evidence": "Asigna corregir a (1) y (2), y pendiente a (3), explicando qué prueba faltaría para validar el dato."
+          },
+          {
+            "id": "ctx",
+            "title": "3. Presupuesto de contexto (20 pts)",
+            "max": 20,
+            "evidence": "Conserva storage.js + README + test-cache.log (3 600 tok + 3 000 salida = 6 600 / 16 000, margen 9 400) y descarta CSS y changelog antiguo."
+          }
+        ],
+        "solution": "Frase 1: corregir (en storage.js la función real es limpiarCache(id), no invalidarCacheNotas(id)). Frase 2: corregir (README indica limpieza manual al cerrar sesión, no expiración de 24 h). Frase 3: pendiente (no hay medición de RAM en teléfonos antiguos). Contexto: incluir storage.js (1 600), README.md (900) y test-cache.log (1 100) = 3 600 entrada + 3 000 salida = 6 600 / 16 000 tokens (margen: 9 400). Descartar css-temas.css y changelog-viejo.md."
+      }
     },
     {
       "id": "ia-m02-examen",

@@ -189,33 +189,110 @@
       "id": "ia-m01-l2",
       "code": "M01·C2",
       "title": "Verificación de afirmaciones y citas",
-      "duration": "20 min",
-      "objective": "Separar hechos respaldados por fuentes concretas de extrapolaciones o citas fabricadas.",
+      "duration": "22 min",
+      "durationSplit": "Lectura: 8 min · Práctica: 14 min",
+      "objective": "Distinguir afirmaciones sustentadas, funciones inventadas y datos no verificables con el material disponible en NotaClave.",
       "sections": [
         {
-          "heading": "Protocolo mínimo de verificación",
+          "heading": "Pregunta concreta: ¿qué afirmación puedes aceptar en un PR de NotaClave?",
           "paragraphs": [
-            "Cuando NotaClave responde a una pregunta citando notas internas, cada afirmación debe mapearse a un fragmento real con identificador de documento y línea. Una cita válida no solo existe: realmente sostiene lo que dice el texto."
+            "Tras pedir ayuda a un modelo para diagnosticar el buscador de NotaClave, recibes tres frases plausibles escritas con tono técnico seguro. Tu trabajo es auditar cada una contra el repositorio, la documentación y la salida de prueba antes de fusionar nada."
           ],
           "table": {
             "headers": [
               "Tipo de afirmación",
-              "Verificación mínima"
+              "Evidencia mínima exigida",
+              "Decisión si falta soporte"
             ],
             "rows": [
               [
-                "Referencia a archivo o función",
-                "Búsqueda exacta en el repositorio / pruebas"
+                "Firma de función o archivo",
+                "Archivo y línea exactos en el repositorio",
+                "Corregir o retirar referencia"
               ],
               [
-                "Cita a una nota de NotaClave",
-                "Abrir doc_id y confirmar soporte literal"
+                "Comportamiento observado",
+                "Salida de prueba o comando reproducible",
+                "Corregir si contradice el test"
               ],
               [
-                "Cifra o rendimiento",
-                "Ejecutar benchmark reproducible y guardar salida"
+                "Métrica o estado externo",
+                "Log / benchmark con condiciones registradas",
+                "Dejar pendiente hasta medir"
               ]
             ]
+          }
+        },
+        {
+          "heading": "Ejemplo resuelto: una cita existente no siempre sostiene la frase",
+          "paragraphs": [
+            "Supón que una respuesta dice: «El buscador soporta sinónimos según docs/busqueda.md». Al abrir docs/busqueda.md solo ves la regla de normalización de tildes. Aunque el archivo existe, el soporte literal no existe: la decisión correcta es corregir (retirar la afirmación de sinónimos), no aceptar por el simple enlace."
+          ]
+        },
+        {
+          "heading": "Práctica guiada: audita tres respuestas sobre NotaClave",
+          "paragraphs": [
+            "Material ficticio rotulado del repositorio para este ejercicio. Para cada afirmación, elige la evidencia que corresponde y decide si se acepta, se corrige o se deja pendiente."
+          ],
+          "widget": {
+            "type": "evidence-check",
+            "id": "m01-l2-audit",
+            "title": "Auditoría de afirmaciones sobre NotaClave (datos ficticios)",
+            "intro": "Compara cada frase contra los fragmentos R1 (código), D1 (documentación) y T1 (salida de pruebas).",
+            "sources": [
+              {
+                "id": "R1",
+                "label": "Repo ficticio · src/buscar.js",
+                "excerpt": "export function buscarNotas(notas, q) {\n  const norm = quitarTildes(q).toLowerCase();\n  return notas.filter(n => n.textoKey.includes(norm));\n}"
+              },
+              {
+                "id": "D1",
+                "label": "Doc ficticia · docs/busqueda.md",
+                "excerpt": "El buscador ignora mayúsculas y tildes.\nNo incluye sinónimos ni búsqueda difusa.\nLímite visual: 20 resultados por consulta."
+              },
+              {
+                "id": "T1",
+                "label": "Test ficticio · npm run test:buscar",
+                "excerpt": "OK  consulta 'sintesis' encuentra 'Síntesis'\nERR consulta 'ERR-42' -> obtenido 0, esperado 1"
+              }
+            ],
+            "claims": [
+              {
+                "id": "c1",
+                "label": "Afirmación A (sustentada)",
+                "claim": "La función buscarNotas() normaliza tildes y minúsculas antes de filtrar, pero la prueba de ERR-42 está fallando.",
+                "expectedSource": "T1",
+                "expectedVerdict": "aceptar",
+                "explanation": "El código R1 muestra quitarTildes(q).toLowerCase() y la salida T1 confirma el fallo en ERR-42. También R1 sirve para la primera parte; la evidencia más fuerte del estado actual es T1 junto con R1."
+              },
+              {
+                "id": "c2",
+                "label": "Afirmación B (función inventada)",
+                "claim": "El problema se resuelve activando el parámetro difuso=true en buscarNotasHibrido() descrito en docs/busqueda.md.",
+                "expectedSource": "R1",
+                "expectedVerdict": "corregir",
+                "explanation": "Ni buscarNotasHibrido() existe en R1 ni la búsqueda difusa está soportada en D1 (que dice explícitamente lo contrario). Debe corregirse antes de escribir código."
+              },
+              {
+                "id": "c3",
+                "label": "Afirmación C (no verificable aún)",
+                "claim": "En producción con 50 000 notas, el p95 del buscador baja a 18 ms gracias al caché del CDN.",
+                "expectedSource": "ninguna",
+                "expectedVerdict": "pendiente",
+                "explanation": "Ningún fragmento (R1, D1 ni T1) contiene benchmarks con 50 000 notas ni datos de CDN. No se acepta ni se inventa una corrección: queda pendiente hasta medir."
+              }
+            ]
+          }
+        },
+        {
+          "heading": "Caso nuevo: audita un informe de caché",
+          "widget": {
+            "type": "transfer-task",
+            "id": "m01-l2-transfer",
+            "title": "Transferencia: verifica una nota de versión",
+            "prompt": "Una propuesta de changelog afirma: «Se activó caché offline para el historial de búsquedas usando IndexedDB y la recarga tarda 40 % menos». Solo tienes el diff de localStorage.js (no toca IndexedDB) y ningún benchmark. ¿Qué partes corriges, cuáles dejas pendientes y qué evidencia pedirías?",
+            "placeholder": "Distingue la afirmación falsa verificable del dato sin medir y lista la evidencia necesaria...",
+            "solution": "Corregir: la mención a IndexedDB contradice el diff real (solo toca localStorage.js). Dejar pendiente: «tarda 40 % menos», porque no hay medición antes/después; pedir al menos 5 corridas comparables en condiciones equivalentes (mediana, rango y estado de caché)."
           }
         }
       ],
