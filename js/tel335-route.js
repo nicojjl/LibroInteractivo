@@ -258,16 +258,8 @@
           </div>
         </li>
       `,
-      html`
-        <li>
-          <div class="nav-row ${isNetSim ? "active" : ""}" data-chapter-row="${NET_SIM_ID}">
-            <span class="nav-caret-spacer" aria-hidden="true"></span>
-            <a href="#${NET_SIM_ID}" class="nav-label" data-id="${NET_SIM_ID}"${raw(isNetSim ? ' aria-current="page"' : "")}>Simulador de red</a>
-            <span class="nav-status-icon" aria-hidden="true"></span>
-          </div>
-        </li>
-      `,
     ];
+    void isNetSim;
 
     for (const mod of catalog.modules || []) {
       const lessons = mod.lessons || [];
@@ -370,7 +362,6 @@
             </div>
             <div class="opt-hero-actions">
               <a href="#${nextLesson.id}" class="code-btn opt-primary-btn" id="tel335-resume-btn">${primaryCtaLabel}</a>
-              <a href="#${NET_SIM_ID}" class="code-btn">Simulador de red</a>
             </div>
           </header>
 
@@ -1437,21 +1428,31 @@
       ctx.currentChapterId = NET_SIM_ID;
       document.body.dataset.course = "tel335";
       expandedNodes.add("course-tel335");
-      const pageTitle = "Simulador de red · Nivel inicial";
+      const pageTitle = "Boceto retirado · Redes";
       if (els.topbarTitle) els.topbarTitle.textContent = pageTitle;
-      document.title = "Simulador de red — LibroInteractivo";
+      document.title = `${pageTitle} — LibroInteractivo`;
       setPrevNext({ id: WELCOME_ID, title: "Aplicación web · Programa" }, null);
       if (els.markCompleteBtn) els.markCompleteBtn.hidden = true;
       if (els.article) {
-        els.article.textContent = "Cargando simulador de red…";
-        try {
-          await ensureNetSimAssets();
-          if (myToken !== undefined && myToken !== ctx.activeRenderToken) return false;
-          activeNetSimUnmount = window.NetSimView?.mount?.(els.article, { announce: PyBook.announce }) || null;
-        } catch {
-          els.article.textContent = "No se pudo cargar el simulador de red. Intenta recargar la página.";
-        }
+        PyBook.setSafeHtml(
+          els.article,
+          ctx.html`
+            <div class="redes-shell">
+              <header class="redes-hero">
+                <p class="redes-eyebrow">Ruta archivada · Sin simulador interactivo</p>
+                <h1>El boceto inicial del simulador fue retirado</h1>
+                <p class="redes-lead">Los contenidos de redes se estudian ahora mediante las 32 clases ilustradas, las guías prácticas 19–44 y los casos de mesa sin motor ni WASM.</p>
+                <p style="margin-top:0.8rem">
+                  <a class="code-btn opt-primary-btn" href="#redes-m01-l3">Ir a M01 · C3 · IPv4 y máscara</a>
+                  <a class="code-btn" href="#redes-guias">Abrir guías y casos (19–52)</a>
+                  <a class="code-btn" href="#${WELCOME_ID}">Volver a Aplicación web</a>
+                </p>
+              </header>
+            </div>
+          `
+        );
       }
+      void ensureNetSimAssets;
       updateSidebarStats(catalog);
       PyBook.nav?.renderSidebar?.();
       PyBook.progress?.updateProgressUI?.();

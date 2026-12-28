@@ -36,9 +36,7 @@
   <rect class="card" x="30" y="146" width="580" height="68" rx="8"/>
   <text class="tx" x="44" y="168">Vista de A (/24)</text>
   <rect class="bar-a" x="152" y="154" width="450" height="24" rx="5"/>
-  <text class="sm" x="377" y="170" text-anchor="middle">Local: .0 – .255  (incluye a B = .150)</text>
-  <circle class="hl" cx="170" cy="166" r="4"/>
-  <circle class="st" cx="420" cy="166" r="4"/>
+  <text class="sm" x="377" y="170" text-anchor="middle">Local: .0 – .255  (incluye A = .10 y B = .150)</text>
   <text class="ac" x="44" y="198">Decisión A:</text>
   <text class="sm" x="152" y="198">Cree que .150 es LOCAL → envía ARP directo por 192.168.10.150</text>
 
@@ -49,8 +47,6 @@
   <text class="sm" x="264" y="250" text-anchor="middle">Remoto: .0 – .127 (A = .10)</text>
   <rect class="bar-b" x="380" y="234" width="222" height="24" rx="5"/>
   <text class="sm" x="491" y="250" text-anchor="middle">Local: .128 – .255 (B = .150)</text>
-  <circle class="hl" cx="170" cy="246" r="4"/>
-  <circle class="st" cx="420" cy="246" r="4"/>
   <text class="ac" x="44" y="278">Decisión B:</text>
   <text class="sm" x="152" y="278">Cree que .10 es REMOTO → intenta responder vía gateway (falla sin router)</text>
 </svg>

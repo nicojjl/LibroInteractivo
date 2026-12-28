@@ -135,15 +135,69 @@
 
 .rfig-caption {
   margin-top: 0.55rem;
-  font-size: 0.9rem;
-  line-height: 1.45;
+  font: 0.85rem/1.45 system-ui, -apple-system, 'Segoe UI', sans-serif;
   color: var(--fg);
-  text-align: center;
+  text-align: left;
+  padding: 0 0.25rem;
+}
+
+.redes-flow-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  list-style: none;
+  margin: 0;
+  padding: 0.65rem 0.75rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.redes-flow-steps li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--code-card-bg);
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.redes-flow-num {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--bg);
+  font: 700 0.78rem/1 system-ui, sans-serif;
+}
+
+.redes-guides-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.55rem;
+}
+
+.redes-interleaved {
+  border-inline-start: 3px solid var(--accent);
+  background: var(--callout-bg);
+}
+
+.redes-retired-history {
+  margin-top: 0.75rem;
 }
 
 .rfig-svg .bg { fill: var(--bg); }
 .rfig-svg .box,
-.rfig-svg .card { fill: var(--code-card-bg); stroke: var(--border); stroke-width: 1.2; }
+.rfig-svg .card,
+.rfig-svg .row { fill: var(--code-card-bg); stroke: var(--border); stroke-width: 1.2; }
+.rfig-svg .hdr { fill: var(--callout-bg); stroke: var(--accent); stroke-width: 1.2; }
 .rfig-svg .st { stroke: var(--fg); fill: var(--bg); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .rfig-svg .ln { stroke: var(--fg); fill: none; stroke-width: 1.4; }
 .rfig-svg .cab,
@@ -154,15 +208,31 @@
 .rfig-svg .trd { stroke: var(--accent); stroke-width: 2.2; stroke-dasharray: 6 4; fill: none; }
 .rfig-svg .tun { stroke: var(--accent); stroke-width: 3; stroke-dasharray: 6 4; fill: none; }
 .rfig-svg .ll { stroke: var(--fg); stroke-opacity: 0.35; stroke-dasharray: 4 4; stroke-width: 1.5; fill: none; }
-.rfig-svg .ah { fill: var(--accent); }
+.rfig-svg .ah,
+.rfig-svg .hl { fill: var(--accent); }
 .rfig-svg .dot { fill: var(--fg); }
 .rfig-svg .tx { fill: var(--fg); font-family: system-ui, sans-serif; font-size: 11.5px; }
+.rfig-svg .sm { fill: var(--fg-muted); font-family: system-ui, sans-serif; font-size: 11px; }
+.rfig-svg .ac { fill: var(--accent); font-family: system-ui, sans-serif; font-size: 11.5px; font-weight: 700; }
 .rfig-svg .hd { fill: var(--accent); font-family: system-ui, sans-serif; font-size: 12px; font-weight: 700; }
-.rfig-svg .mu { fill: var(--fg-muted); font-family: ui-monospace, monospace; font-size: 10.2px; }
+.rfig-svg .mu,
+.rfig-svg .code { fill: var(--fg-muted); font-family: ui-monospace, monospace; font-size: 10.5px; }
 .rfig-svg .bd { fill: var(--bg); stroke: var(--accent); stroke-width: 1.4; }
 .rfig-svg .bt { fill: var(--accent); font-family: system-ui, sans-serif; font-size: 11px; font-weight: 700; }
 .rfig-svg .ok { fill: var(--fg); font-family: system-ui, sans-serif; font-size: 11px; font-weight: 700; }
+.rfig-svg text.no,
 .rfig-svg .blk { fill: var(--accent); font-family: system-ui, sans-serif; font-size: 11px; font-weight: 700; }
+.rfig-svg .bar-a,
+.rfig-svg .hi,
+.rfig-svg .l2 { fill: var(--callout-bg); stroke: var(--accent); stroke-width: 1.5; }
+.rfig-svg .bar-b,
+.rfig-svg .win,
+.rfig-svg .l4 { fill: var(--code-card-bg); stroke: var(--fg); stroke-width: 1.6; }
+.rfig-svg .bar-off,
+.rfig-svg rect.no { fill: var(--bg); stroke: var(--border); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.rfig-svg .l3 { fill: var(--code-header-bg); stroke: var(--fg); stroke-width: 1.4; }
+.rfig-svg .l7 { fill: var(--code-card-bg); stroke: var(--accent); stroke-width: 1.3; stroke-dasharray: 4 2; }
+.rfig-svg .bar { fill: var(--accent); }
 
 .redes-table-wrap {
   overflow-x: auto;

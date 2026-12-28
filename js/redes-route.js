@@ -31,9 +31,6 @@
   }
 
   const moduleCache = new Map();
-  let labsCache = null;
-  let practiceCache = null;
-  let assetsPromise = null;
   let activeUnmount = null;
 
   function clearActive() {
@@ -56,32 +53,6 @@
     });
   }
 
-  function loadJs(rel) {
-    return new Promise((resolve, reject) => {
-      if (document.querySelector(`script[data-redes-js="${rel}"]`)) return resolve();
-      const s = document.createElement("script");
-      s.src = rel;
-      s.async = false;
-      s.dataset.redesJs = rel;
-      s.onload = resolve;
-      s.onerror = () => reject(new Error(`No se pudo cargar ${rel}`));
-      document.head.appendChild(s);
-    });
-  }
-
-  function ensureAssets() {
-    if (window.RedesEngine && window.RedesGrader && window.RedesLabView) return Promise.resolve();
-    if (assetsPromise) return assetsPromise;
-    assetsPromise = Promise.all([
-      loadCss("css/redes.css"),
-      loadCss("css/net-sim.css"),
-      loadJs("js/redes-engine.js"),
-    ])
-      .then(() => Promise.all([loadJs("js/redes-grader.js"), loadJs("js/redes-lab-view.js")]))
-      .catch((err) => { assetsPromise = null; throw err; });
-    return assetsPromise;
-  }
-
   function getDoneSet() {
     const raw = PyBook.storage?.get(PROGRESS_KEY, []);
     return new Set(Array.isArray(raw) ? raw : []);
@@ -94,12 +65,6 @@
   function getLabAttempts() {
     const raw = PyBook.storage?.get(LABS_KEY, {});
     return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
-  }
-
-  function saveLabAttempt(labId, data) {
-    const all = getLabAttempts();
-    all[labId] = data;
-    PyBook.storage?.set(LABS_KEY, all);
   }
 
   async function ensureRedesCatalog() {
@@ -122,24 +87,6 @@
     const data = await res.json();
     moduleCache.set(mod.id, data);
     return data;
-  }
-
-  async function ensureLabs(catalog) {
-    if (labsCache) return labsCache;
-    const res = await fetch(catalog.labsFile || "redes/data/labs.json");
-    if (!res.ok) throw new Error(`HTTP ${res.status} al cargar redes/data/labs.json`);
-    const data = await res.json();
-    labsCache = Array.isArray(data.labs) ? data.labs : [];
-    return labsCache;
-  }
-
-  async function ensurePracticeScenarios() {
-    if (practiceCache) return practiceCache;
-    const res = await fetch("redes/data/practice-scenarios.json");
-    if (!res.ok) throw new Error(`HTTP ${res.status} al cargar redes/data/practice-scenarios.json`);
-    const data = await res.json();
-    practiceCache = Array.isArray(data.scenarios) ? data.scenarios : [];
-    return practiceCache;
   }
 
   function flatRoutes(catalog) {
@@ -187,7 +134,6 @@
     const cur = ctx.currentChapterId;
     const parts = [
       html`<li><div class="nav-row ${cur === WELCOME_ID ? "active" : ""}" data-chapter-row="${WELCOME_ID}"><span class="nav-caret-spacer" aria-hidden="true"></span><a href="#${WELCOME_ID}" class="nav-label" data-id="${WELCOME_ID}"${raw(cur === WELCOME_ID ? ' aria-current="page"' : "")}>Programa</a></div></li>`,
-      html`<li><div class="nav-row ${cur === FREE_LAB_ID ? "active" : ""}" data-chapter-row="${FREE_LAB_ID}"><span class="nav-caret-spacer" aria-hidden="true"></span><a href="#${FREE_LAB_ID}" class="nav-label" data-id="${FREE_LAB_ID}"${raw(cur === FREE_LAB_ID ? ' aria-current="page"' : "")}>Laboratorio libre</a></div></li>`,
       html`<li><div class="nav-row ${cur === GUIAS_INDEX_ID || /^redes-(guia-\d+|casos-mesa|ayuda-graduada|errores|integradores|certamen-diagnostico)$/.test(cur || "") ? "active" : ""}" data-chapter-row="${GUIAS_INDEX_ID}"><span class="nav-caret-spacer" aria-hidden="true"></span><a href="#${GUIAS_INDEX_ID}" class="nav-label" data-id="${GUIAS_INDEX_ID}"${raw(cur === GUIAS_INDEX_ID ? ' aria-current="page"' : "")}>Guías y casos (19–52)</a></div></li>`,
     ];
 
@@ -203,7 +149,7 @@
       rows.push(html`
         <li><div class="nav-row ${cur === mod.labId ? "active" : ""}" data-chapter-row="${mod.labId}">
           <span class="nav-caret-spacer" aria-hidden="true"></span>
-          <a href="#${mod.labId}" class="nav-label" data-id="${mod.labId}"${raw(cur === mod.labId ? ' aria-current="page"' : "")}>${mod.labTitle}</a>
+          <a href="#redes-integradores" class="nav-label" data-id="redes-integradores">Caso integrador · ${mod.code}</a>
           <span class="nav-status-icon" aria-hidden="true">${done.has(mod.labId) ? "✓" : ""}</span>
         </div></li>
       `);
@@ -228,7 +174,7 @@
         <h3>${m.title}</h3>
         <p>${m.description}</p>
         <ul>${m.lessons.map((l) => html`<li><a href="#${l.id}">${l.shortTitle}</a> ${done.has(l.id) ? "✓" : ""}</li>`)}</ul>
-        <p><a class="code-btn" href="#${m.labId}">${m.labTitle}</a></p>
+        <p><a class="code-btn" href="#redes-integradores">Caso integrador · ${m.code}</a></p>
       </article>
     `);
     PyBook.setSafeHtml(
@@ -236,19 +182,20 @@
       html`
         <div class="redes-shell">
           <header class="redes-hero">
-            <p class="redes-eyebrow">Curso independiente · Simulación local</p>
+            <p class="redes-eyebrow">Curso independiente · Figuras SVG y casos de mesa</p>
             <h1>${catalog.course.title}</h1>
             <p class="redes-lead">${catalog.course.subtitle}</p>
             <div class="redes-chips">
               <span class="redes-chip">8 módulos · 32 clases</span>
-              <span class="redes-chip">8 certámenes prácticos (40/30/30)</span>
-              <span class="redes-chip">25–30 min planificados/clase (pendiente piloto humano)</span>
+              <span class="redes-chip">26 guías prácticas (19–44)</span>
+              <span class="redes-chip">8 casos integradores + certamen A/B</span>
+              <span class="redes-chip">Sin simulador ni descarga WASM</span>
             </div>
             <p style="margin-top:0.8rem">
               <a class="code-btn opt-primary-btn" href="#redes-m01-l1">Comenzar M01 · C1</a>
               <a class="code-btn" href="#${GUIAS_INDEX_ID}">Guías y casos (19–52)</a>
-              <a class="code-btn" href="#${FREE_LAB_ID}">Abrir laboratorio libre</a>
-              <a class="code-btn" href="#tel335-simulador-red">Ver boceto LAN inicial</a>
+              <a class="code-btn" href="#redes-integradores">Casos integradores (M01–M08)</a>
+              <a class="code-btn" href="#redes-certamen-diagnostico">Certamen final (A/B)</a>
             </p>
           </header>
           <section class="redes-grid" aria-label="Módulos del curso">${cards}</section>
@@ -259,7 +206,11 @@
     return "Redes de computadoras";
   }
 
-  const PILOT_FIGURES = new Set(["primera-lan", "arp-y-ping", "vlan-y-troncal", "rutas-retorno", "dhcp-dora", "vpn-comparacion", "ndp-ipv6"]);
+  const PILOT_FIGURES = new Set([
+    "primera-lan", "misma-subred", "arp-y-ping", "vlan-y-troncal",
+    "rutas-retorno", "dhcp-dora", "vpn-comparacion", "ndp-ipv6",
+    "capas-encapsulacion", "bloques-ipv4", "seleccion-ruta", "orden-acl",
+  ]);
 
   function hydratePilotFigures(root) {
     if (!root) return;
@@ -297,26 +248,60 @@
         </figure>
       `;
     }
-    const nodes = lesson.visual?.nodes || ["PC-1", "Switch-0", "PC-2"];
-    const stepW = 156;
-    const gap = 36;
-    const w = nodes.length * stepW + (nodes.length - 1) * gap + 48;
-    const items = nodes.map((label, i) => {
-      const x = 24 + i * (stepW + gap);
-      const arrow = i < nodes.length - 1
-        ? html`<line x1="${x + stepW}" y1="62" x2="${x + stepW + gap}" y2="62" stroke="#963f0e" stroke-width="2.5"/><polygon points="${x + stepW + gap - 6},57 ${x + stepW + gap},62 ${x + stepW + gap - 6},67" fill="#963f0e"/>`
-        : "";
-      return html`<rect x="${x}" y="30" width="${stepW}" height="64" rx="10" fill="var(--code-card-bg)" stroke="var(--accent)" stroke-width="1.8"/><text x="${x + stepW / 2}" y="67" text-anchor="middle" fill="var(--fg)" font-family="system-ui, sans-serif" font-size="13" font-weight="700">${label}</text>${arrow}`;
-    });
+    const nodes = lesson.visual?.nodes || [];
+    if (!nodes.length) return "";
     return html`
-      <div class="redes-svg-wrap">
-        <svg viewBox="0 0 ${w} 124" width="${w}" height="124" role="img" aria-label="${lesson.visual?.title || lesson.rawTitle}">
-          <title>${lesson.visual?.title || lesson.rawTitle}</title>
-          <desc>${lesson.visual?.alt || lesson.summary}</desc>
-          ${items}
-        </svg>
-      </div>
+      <ol class="redes-flow-steps" aria-label="${lesson.visual?.title || lesson.rawTitle}">
+        ${nodes.map((label, i) => html`<li><span class="redes-flow-num" aria-hidden="true">${i + 1}</span><span>${label}</span></li>`)}
+      </ol>
     `;
+  }
+
+  function renderRetiredSimulator(catalog, chapterId, mod) {
+    const { els, html } = PyBook._ctx;
+    const saved = getLabAttempts();
+    const attemptKeys = Object.keys(saved);
+    const done = getDoneSet();
+    const historyRows = attemptKeys.length
+      ? html`
+          <details class="redes-details redes-retired-history">
+            <summary>Ver historial guardado de intentos anteriores (${attemptKeys.length})</summary>
+            <ul>
+              ${attemptKeys.map((k) => {
+                const a = saved[k];
+                const score = a?.grade?.total ?? a?.score ?? null;
+                return html`<li><strong>${k}</strong>${score !== null ? ` · último puntaje: ${score}/100` : ""}</li>`;
+              })}
+            </ul>
+          </details>
+        `
+      : html`<p class="redes-practice-note">No hay intentos previos guardados en este navegador. Tu progreso de clases (${done.size} marcadas) permanece intacto.</p>`;
+
+    const modHeading = mod ? `${mod.code} · ${mod.labTitle}` : "Laboratorio libre";
+    PyBook.setSafeHtml(
+      els.article,
+      html`
+        <div class="redes-shell">
+          <header class="redes-hero">
+            <p class="redes-eyebrow">Ruta archivada · Simulador retirado</p>
+            <h1>${modHeading}</h1>
+            <p class="redes-lead">El simulador interactivo y su motor WASM fueron retirados. Las topologías, los iconos SVG y todo tu progreso guardado se conservan.</p>
+            <div class="redes-guides-bar">
+              <a class="code-btn opt-primary-btn" href="#redes-integradores">Abrir caso integrador (${mod ? mod.code : "M01–M08"})</a>
+              <a class="code-btn" href="#redes-casos-mesa">Casos de mesa (45 y 48)</a>
+              <a class="code-btn" href="#redes-certamen-diagnostico">Certamen final (A/B)</a>
+              <a class="code-btn" href="#${WELCOME_ID}">Volver al programa</a>
+            </div>
+          </header>
+          <section class="redes-block">
+            <h2>Progreso e historial preservados</h2>
+            ${historyRows}
+          </section>
+        </div>
+      `
+    );
+    setPrevNext({ id: WELCOME_ID, title: "Redes · Programa" }, { id: "redes-integradores", title: "Casos integradores (M01–M08)" });
+    return `Redes · Ruta archivada (${mod ? mod.code : "Laboratorio"})`;
   }
 
   function renderLesson(catalog, mod, lesson, prev, next) {
@@ -331,6 +316,25 @@
           </fieldset>
         `
       : "";
+    const guidesHtml = (lesson.relatedGuides || []).length
+      ? html`
+          <div class="redes-guides-bar" aria-label="Guías vinculadas">
+            ${lesson.relatedGuides.map((g) => html`<a class="code-btn" href="#${g.id}">Guía ${g.num} · ${g.title}</a>`)}
+          </div>
+        `
+      : "";
+    const interleavedHtml = lesson.interleavedReview
+      ? html`
+          <section class="redes-block redes-interleaved">
+            <h2>${lesson.interleavedReview.topic}</h2>
+            <p>${lesson.interleavedReview.question}</p>
+            <details class="redes-details">
+              <summary>Comprobar respuesta</summary>
+              <p>${lesson.interleavedReview.answer}</p>
+            </details>
+          </section>
+        `
+      : "";
 
     PyBook.setSafeHtml(
       els.article,
@@ -342,8 +346,10 @@
             <p class="redes-lead">${lesson.summary}</p>
             <div class="redes-chips">
               <span class="redes-chip">Planificación: ${lesson.plannedMinutes} min (pendiente piloto humano)</span>
-              <span class="redes-chip"><a href="#${mod.labId}">Ir al certamen del módulo</a></span>
+              <span class="redes-chip"><a href="#redes-integradores">Caso integrador · ${mod.code}</a></span>
+              <span class="redes-chip"><a href="#${GUIAS_INDEX_ID}">Guías (19–52)</a></span>
             </div>
+            ${guidesHtml}
           </header>
 
           <section class="redes-block">
@@ -371,7 +377,6 @@
           <section class="redes-block">
             <h2>2 · Esquema previo para predecir</h2>
             ${buildLessonSvg(lesson)}
-            <p class="redes-practice-note">Usa este esquema para predecir antes de abrir el escenario guiado en el paso 4.</p>
             <details class="redes-details">
               <summary>Alternativa textual equivalente</summary>
               <p>${lesson.visual?.alt}</p>
@@ -385,23 +390,21 @@
           </section>
 
           <section class="redes-block">
-            <h2>4 · Práctica guiada (predecir → ejecutar → observar → explicar)</h2>
+            <h2>4 · Actividad de mesa guiada (predecir → observar → explicar)</h2>
             ${lesson.practice
               ? html`
                   <ol class="redes-peoe">
                     <li><strong>Predecir:</strong> ${lesson.practice.predict}</li>
-                    <li><strong>Ejecutar:</strong> ${lesson.practice.execute}</li>
+                    <li><strong>Comprobar con la evidencia:</strong> ${lesson.practice.execute}</li>
                     <li><strong>Observar:</strong> ${lesson.practice.observe}</li>
                     <li><strong>Explicar:</strong> ${lesson.practice.explain}</li>
                   </ol>
-                  <p>
-                    <button type="button" class="code-btn opt-primary-btn" id="redes-open-practice" data-scenario-id="${lesson.practice.scenarioId}">Abrir escenario guiado (${lesson.practice.title})</button>
-                  </p>
-                  <div id="redes-practice-mount" aria-label="Simulador de práctica guiada"></div>
                 `
               : html`<ol>${(lesson.guided || []).map((s) => html`<li>${s}</li>`)}</ol>`}
-            <p class="redes-practice-note">Este escenario de práctica es distinto del certamen evaluado. <a href="#${mod.labId}">Ir al certamen del módulo cuando termines las 4 clases</a>.</p>
+            <p class="redes-practice-note">Practica sin simulador en <a href="#redes-casos-mesa">Casos de mesa (45)</a>, <a href="#redes-ayuda-graduada">Ayuda graduada (46)</a> y el <a href="#redes-integradores">Caso integrador · ${mod.code}</a>.</p>
           </section>
+
+          ${interleavedHtml}
 
           <section class="redes-block">
             <h2>5 · Reto sin guía</h2>
@@ -438,32 +441,6 @@
         });
       });
     }
-
-    els.article.querySelector("#redes-open-practice")?.addEventListener("click", async (e) => {
-      const btn = e.currentTarget;
-      const mountBox = els.article.querySelector("#redes-practice-mount");
-      const scenarioId = btn.getAttribute("data-scenario-id");
-      if (!mountBox || !scenarioId) return;
-      if (mountBox.dataset.mounted === "1") {
-        clearActive();
-        mountBox.replaceChildren();
-        mountBox.dataset.mounted = "0";
-        btn.textContent = `Abrir escenario guiado (${lesson.practice?.title || "práctica"})`;
-        return;
-      }
-      const scenarios = await ensurePracticeScenarios();
-      const sc = scenarios.find((x) => x.id === scenarioId);
-      if (!sc) return;
-      clearActive();
-      activeUnmount = window.RedesLabView.mount(mountBox, {
-        lab: sc,
-        isPractice: true,
-        announce: PyBook.announce,
-      });
-      mountBox.dataset.mounted = "1";
-      btn.textContent = "Ocultar escenario guiado";
-      PyBook.announce?.(`Escenario de práctica cargado: ${sc.title}`);
-    });
 
     els.article.querySelector("#redes-mark-btn")?.addEventListener("click", () => {
       toggleRedesComplete();
@@ -571,13 +548,15 @@
       html`
         <div class="redes-shell">
           <header class="redes-hero">
-            <p class="redes-eyebrow"><a href="#${GUIAS_INDEX_ID}">Guías prácticas</a> · ${guia.group} · Guía ${guia.num}</p>
+            <p class="redes-eyebrow"><a href="#${GUIAS_INDEX_ID}">Guías y casos</a> · ${guia.group} · Guía ${guia.num}</p>
             <h1>${guia.num}. ${guia.title}</h1>
             <p class="redes-lead">${guia.summary}</p>
+            ${guia.lessonRef ? html`<p style="margin-top:0.55rem"><a class="code-btn" href="#${guia.lessonRef.id}">← Volver al tema: ${guia.lessonRef.label}</a></p>` : ""}
           </header>
           ${figHtml}
           ${sectionsHtml}
           ${exHtml}
+          ${guia.lessonRef ? html`<p><a class="code-btn" href="#${guia.lessonRef.id}">← Volver a ${guia.lessonRef.label}</a></p>` : ""}
         </div>
       `
     );
@@ -626,7 +605,7 @@
         <header class="redes-hero">
           <p class="redes-eyebrow"><a href="#${GUIAS_INDEX_ID}">Guías y casos</a> · Progresión guiada</p>
           <h1>46. Ayuda graduada: subredes, rutas y VLAN</h1>
-          <p class="redes-lead">Primero un ejemplo completo, luego uno incompleto con pista y finalmente uno autónomo.</p>
+          <p class="redes-lead">Primero un ejemplo completo, luego uno incompleto con pista y finalmente uno autónomo con solución separada.</p>
         </header>
         ${(adv.ayudaGraduada || []).map((a) => html`
           <section class="redes-block">
@@ -634,7 +613,9 @@
             <p>${a.worked}</p>
             <p>${a.fadedPrompt}</p>
             <details class="redes-details"><summary>Ver pista</summary><p>${a.fadedHint}</p></details>
-            <p style="margin-top:0.5rem">${a.autonomous}</p>
+            ${a.fadedSolution ? html`<details class="redes-details"><summary>Ver solución del paso incompleto</summary><p>${a.fadedSolution}</p></details>` : ""}
+            <p style="margin-top:0.65rem"><strong>${a.autonomous}</strong></p>
+            ${a.autonomousSolution ? html`<details class="redes-details"><summary>Ver solución del ejercicio autónomo</summary><p>${a.autonomousSolution}</p></details>` : ""}
           </section>
         `)}
       `;
@@ -661,16 +642,19 @@
         <header class="redes-hero">
           <p class="redes-eyebrow"><a href="#${GUIAS_INDEX_ID}">Guías y casos</a> · Rúbricas y alternativas</p>
           <h1>50. Casos integradores por módulo (M01–M08)</h1>
-          <p class="redes-lead">Cada caso define requisitos explícitos, rúbrica por criterio y acepta alternativas equivalentes válidas.</p>
+          <p class="redes-lead">Cada caso incluye topología o inventario, evidencia, consigna, rúbrica por criterio, solución desplegable y alternativas aceptadas.</p>
         </header>
-        <section class="redes-block">
-          <div class="redes-table-wrap">
-            <table class="redes-table">
-              <thead><tr><th scope="col">Módulo</th><th scope="col">Caso y requisitos</th><th scope="col">Rúbrica</th><th scope="col">Alternativas aceptadas</th></tr></thead>
-              <tbody>${(adv.integradores || []).map((i) => html`<tr><td><strong>${i.mod}</strong></td><td>${i.case}</td><td>${i.rubric}</td><td>${i.alt}</td></tr>`)}</tbody>
-            </table>
-          </div>
-        </section>
+        ${(adv.integradores || []).map((i) => html`
+          <section class="redes-block">
+            <h2>${i.mod}${i.title ? ` · ${i.title}` : ""}</h2>
+            ${i.topology ? html`<p><strong>Topología / inventario:</strong> ${i.topology}</p>` : ""}
+            ${i.evidence ? html`<pre class="redes-pre"><code>${i.evidence}</code></pre>` : ""}
+            <p><strong>Consigna:</strong> ${i.case}</p>
+            <p><strong>Rúbrica:</strong> ${i.rubric}</p>
+            <p><strong>Alternativas aceptadas:</strong> ${i.alt}</p>
+            ${i.solution ? html`<details class="redes-details"><summary>Ver solución razonada</summary><p>${i.solution}</p></details>` : ""}
+          </section>
+        `)}
       `;
     } else if (chapterId === "redes-certamen-diagnostico") {
       title = "Redes · Certamen final de diagnóstico (51)";
@@ -679,13 +663,16 @@
         <header class="redes-hero">
           <p class="redes-eyebrow"><a href="#${GUIAS_INDEX_ID}">Guías y casos</a> · Evaluación final A/B</p>
           <h1>51. Certamen final de diagnóstico</h1>
-          <p class="redes-lead">Dos variantes equivalentes con cuatro fallos independientes: direccionamiento, VLAN, enrutamiento y DNS.</p>
+          <p class="redes-lead">Dos variantes equivalentes con plano, inventario sin pistas de la respuesta y salidas reales. Incluye cuatro fallos independientes: direccionamiento, VLAN, enrutamiento y DNS.</p>
           <p><strong>Rúbrica:</strong> ${cf.rubric}</p>
         </header>
         ${(cf.variants || []).map((v) => html`
           <section class="redes-block">
             <h2>${v.title}</h2>
+            ${v.plano ? html`<pre class="redes-pre" aria-label="Plano de red"><code>${v.plano}</code></pre>` : ""}
             <pre class="redes-pre"><code>${v.inventory}</code></pre>
+            ${v.outputs ? html`<pre class="redes-pre" aria-label="Salidas de diagnóstico"><code>${v.outputs}</code></pre>` : ""}
+            ${v.task ? html`<p><strong>Consigna:</strong> ${v.task}</p>` : ""}
             <details class="redes-details">
               <summary>Ver pauta de los 4 fallos (${v.id})</summary>
               <ul>${v.faults.map((f) => html`<li>${f}</li>`)}</ul>
@@ -704,27 +691,8 @@
     if (!ctx) return false;
     clearActive();
     const { els, expandedNodes } = ctx;
+    loadCss("css/redes.css");
     const isAdv = /^redes-(casos-mesa|ayuda-graduada|errores|integradores|certamen-diagnostico)$/.test(chapterId);
-    if (chapterId === GUIAS_INDEX_ID || /^redes-guia-\d+$/.test(chapterId) || isAdv) {
-      loadCss("css/redes.css");
-      const [catalog, guias, adv] = await Promise.all([ensureRedesCatalog(), ensureGuias(), ensureGuiasAdv()]);
-      if (myToken !== undefined && myToken !== ctx.activeRenderToken) return false;
-      ctx.currentChapterId = chapterId;
-      document.body.dataset.course = "redes";
-      expandedNodes.add("course-redes");
-      let pageTitle;
-      if (isAdv) {
-        pageTitle = renderAdvSection(chapterId, adv);
-      } else if (chapterId === GUIAS_INDEX_ID) {
-        pageTitle = renderGuiasIndex(guias);
-      } else {
-        const guia = guias.find((g) => g.id === chapterId);
-        pageTitle = guia ? renderGuiaDetail(guias, guia) : renderGuiasIndex(guias);
-      }
-      void catalog;
-      return pageTitle;
-    }
-    await ensureAssets();
     const catalog = await ensureRedesCatalog();
     if (myToken !== undefined && myToken !== ctx.activeRenderToken) return false;
 
@@ -733,34 +701,19 @@
     expandedNodes.add("course-redes");
 
     let pageTitle = "Redes de computadoras";
-    if (chapterId === WELCOME_ID) {
+    if (chapterId === GUIAS_INDEX_ID || /^redes-guia-\d+$/.test(chapterId) || isAdv) {
+      const [guias, adv] = await Promise.all([ensureGuias(), ensureGuiasAdv()]);
+      if (myToken !== undefined && myToken !== ctx.activeRenderToken) return false;
+      if (isAdv) pageTitle = renderAdvSection(chapterId, adv);
+      else if (chapterId === GUIAS_INDEX_ID) pageTitle = renderGuiasIndex(guias);
+      else {
+        const guia = guias.find((g) => g.id === chapterId);
+        pageTitle = guia ? renderGuiaDetail(guias, guia) : renderGuiasIndex(guias);
+      }
+    } else if (chapterId === WELCOME_ID) {
       pageTitle = renderWelcome(catalog);
     } else if (chapterId === FREE_LAB_ID) {
-      let wasmEngine = null;
-      try {
-        await loadJs("js/redes-wasm-bridge.js");
-        if (window.RedesWasmBridge) wasmEngine = await window.RedesWasmBridge.init();
-      } catch (err) {
-        console.warn("[redes-wasm] fallback a JS:", err?.message || err);
-        wasmEngine = null;
-      }
-      const activeEng = wasmEngine || window.RedesEngine;
-      const freeLab = {
-        id: FREE_LAB_ID,
-        code: "Laboratorio libre",
-        title: "Modo libre estilo Packet Tracer",
-        brief: "",
-        initialTopology: activeEng.createState({ nodes: [], links: [] }),
-        capabilities: { addPc: true, addSwitch: true, addRouter: true, addServer: true, addCloud: true, vlans: true, dhcpDns: true, ipv6: true },
-      };
-      activeUnmount = window.RedesLabView.mount(els.article, {
-        lab: freeLab,
-        isFreeLab: true,
-        engineOverride: wasmEngine,
-        announce: PyBook.announce,
-      });
-      setPrevNext({ id: WELCOME_ID, title: "Redes · Programa" }, null);
-      pageTitle = "Redes · Laboratorio libre";
+      pageTitle = renderRetiredSimulator(catalog, chapterId, null);
     } else {
       const routes = flatRoutes(catalog);
       const idx = routes.findIndex((r) => r.id === chapterId);
@@ -777,42 +730,7 @@
           const lesson = (modData.lessons || []).find((l) => l.id === entry.id);
           if (lesson) pageTitle = renderLesson(catalog, entry.mod, lesson, prev, next);
         } else {
-          const labs = await ensureLabs(catalog);
-          if (myToken !== undefined && myToken !== ctx.activeRenderToken) return false;
-          const lab = labs.find((x) => x.id === entry.id);
-          if (lab) {
-            const saved = getLabAttempts()[lab.id] || null;
-            let wasmV2 = null;
-            let wasmError = "";
-            try {
-              await loadJs("js/redes-wasm-bridge.js");
-              if (!window.RedesWasmBridge?.initV2) {
-                throw new Error("El adaptador Rust/WASM v2 no está disponible.");
-              }
-              wasmV2 = await window.RedesWasmBridge.initV2();
-            } catch (err) {
-              wasmError = err?.message || String(err);
-              console.warn(`[redes-wasm-v2] ${lab.id} sin fallback JS:`, wasmError);
-            }
-            activeUnmount = window.RedesLabView.mount(els.article, {
-              lab,
-              savedAttempt: saved,
-              engineOverride: wasmV2,
-              wasmError,
-              onRetryWasm: () => renderRedesRoute(chapterId, ctx.activeRenderToken),
-              onSave: (data) => saveLabAttempt(lab.id, data),
-              onComplete: () => {
-                const s = getDoneSet();
-                s.add(lab.id);
-                saveDoneSet(s);
-                updateSidebarStats(catalog);
-                PyBook.nav?.renderSidebar?.();
-              },
-              announce: PyBook.announce,
-            });
-            setPrevNext(prev, next);
-            pageTitle = `Redes · ${lab.title}`;
-          }
+          pageTitle = renderRetiredSimulator(catalog, chapterId, entry.mod);
         }
       }
     }
