@@ -178,30 +178,58 @@
       "id": "ia-m04-examen",
       "moduleCode": "M04",
       "title": "Examen M04 · Especificar y particionar",
-      "description": "Comprueba criterios de aceptación medibles y diffs pequeños.",
+      "description": "30 pts en alternativas + 70 pts en especificación verificable y partición ante nueva restricción.",
       "questions": [
         {
+          "id": "m04-ex-q1",
           "prompt": "¿Cuál encargo produce un diff más fácil de revisar y probar?",
           "options": [
             {
               "id": "a",
-              "text": "Filtrar por etiqueta en /buscar, máximo 20 filas y prueba unitaria de caso vacío.",
-              "feedback": "Acota alcance, contrato y verificación."
+              "text": "Mejorar toda la experiencia del buscador para que sea más rápida y moderna.",
+              "feedback": "No define alcance ni criterios comprobables."
             },
             {
               "id": "b",
-              "text": "Mejorar toda la experiencia del sitio para que se vea profesional.",
-              "feedback": "Demasiado amplio y subjetivo."
+              "text": "Cambiar backend, estilos, tipografías y despliegue dentro de un único commit.",
+              "feedback": "Mezcla cambios independientes e impide revertir parcialmente."
             },
             {
               "id": "c",
-              "text": "Cambiar backend, estilos, tipografías y despliegue en un único commit.",
-              "feedback": "Mezcla cambios no relacionados e impide revertir parcialmente."
+              "text": "Filtrar por etiqueta en /buscar, máximo 20 filas y prueba del caso vacío.",
+              "feedback": "Exacto: acota contrato, límite y verificación en un solo cambio."
             }
           ],
-          "answer": "a"
+          "answer": "c"
         }
-      ]
+      ],
+      "appliedCase": {
+        "title": "Caso nuevo · Especifica y particiona «notas fijadas» en NotaClave",
+        "points": 70,
+        "prompt": "Producto pide: «Permite fijar notas importantes arriba». Redacta: (1) 3 criterios de aceptación verificables + 2 casos borde, (2) partición en 3 tareas indicando qué depende de qué y qué va en paralelo, (3) cómo ajustas el plan si aparece la restricción «máximo 5 notas fijadas sin perder las anteriores».",
+        "placeholder": "1) Criterios + casos borde.\n2) Tareas y dependencias.\n3) Ajuste ante el límite de 5...",
+        "rubric": [
+          {
+            "id": "ac",
+            "title": "1. Criterios verificables y casos borde (25 pts)",
+            "max": 25,
+            "evidence": "Define orden observable, persistencia tras recarga y casos borde (0 fijadas, nota eliminada estando fijada)."
+          },
+          {
+            "id": "part",
+            "title": "2. Partición y dependencias (25 pts)",
+            "max": 25,
+            "evidence": "Separa contrato de datos base de UI y pruebas/doc independientes, justificando paralelismo."
+          },
+          {
+            "id": "change",
+            "title": "3. Ajuste por nueva restricción (20 pts)",
+            "max": 20,
+            "evidence": "Actualiza regla al máximo de 5 con comportamiento explícito (avisar al fijar la 6.ª, sin borrar datos previos) y prueba asociada."
+          }
+        ],
+        "solution": "Criterios: pinned:boolean (default false); las fijadas aparecen primero ordenadas por fecha; recargar conserva estado. Borde: 0 fijadas no cambia orden; borrar una fijada la quita sin error. Tareas: (1) modelo + normalizador default false (base); luego en paralelo (2) ordenamiento en lista + unit test y (3) botón Fijar/Soltar + doc/a11y. Nueva restricción (máx. 5): validar en la operación de fijar rechazando la 6.ª con mensaje claro, sin desfijar ni borrar notas existentes, más prueba de límite (5 OK, 6 rechazada)."
+      }
     },
     {
       "id": "ia-m05-examen",

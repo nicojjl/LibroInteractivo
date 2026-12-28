@@ -5,59 +5,130 @@
       "id": "ia-m04-l1",
       "code": "M04·C1",
       "title": "De encargo ambiguo a criterios verificables",
-      "duration": "20 min",
-      "objective": "Transformar una petición vaga en requisitos, casos borde y criterios de aceptación comprobables.",
+      "duration": "23 min",
+      "durationSplit": "Lectura: 8 min · Práctica: 15 min",
+      "objective": "Transformar un pedido ambiguo en NotaClave en comportamiento observable, ejemplos, casos borde y criterios de aceptación comprobables.",
       "sections": [
         {
-          "heading": "Ejemplo real en NotaClave",
+          "heading": "Pregunta concreta: ¿qué hace «hacer mejor el filtro de NotaClave»?",
           "paragraphs": [
-            "Encargo ambiguo: «haz que el buscador sea rápido y bueno». Encargo verificable: «ignora acentos y mayúsculas, devuelve máximo 20 resultados ordenados por relevancia, muestra estado vacío si no hay coincidencias y mantiene p95 < 150 ms con 500 notas»."
+            "Un pedido vago obliga al modelo a adivinar alcance, formato de salida y casos límite. Una especificación útil describe comportamiento observable que cualquier persona o prueba automatizada pueda verificar sin ambigüedad."
           ],
-          "callout": "Si no sabes cómo probar que una tarea terminó bien, tampoco sabrás evaluar si el diff de la IA cumple."
+          "table": {
+            "headers": [
+              "Elemento",
+              "Pedido ambiguo",
+              "Especificación verificable (NotaClave)"
+            ],
+            "rows": [
+              [
+                "Objetivo observable",
+                "«Mejora el filtro para que sea rápido y útil.»",
+                "«Filtrar notas por una etiqueta exacta (?tag=ux), devolviendo máximo 20 resultados.»"
+              ],
+              [
+                "Ejemplo concreto",
+                "Sin ejemplo.",
+                "«Con tag='UX' encuentra notas etiquetadas 'ux' (insensible a mayúsculas).»"
+              ],
+              [
+                "Casos borde",
+                "No mencionados.",
+                "«Sin coincidencias: lista vacía y mensaje '0 notas'; etiqueta vacía: muestra todas.»"
+              ],
+              [
+                "Restricción",
+                "«Sin romper nada.»",
+                "«No alterar el esquema JSON guardado en localStorage ni el tema oscuro.»"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Práctica guiada: elige el criterio verificable",
+          "widget": {
+            "type": "decision-scenario",
+            "id": "m04-l1-ac",
+            "title": "¿Qué criterio de aceptación permite decidir con certeza si el cambio está listo?",
+            "context": "Se pide agregar búsqueda por etiqueta en NotaClave.",
+            "options": [
+              {
+                "id": "vague",
+                "text": "El filtro funciona de forma intuitiva, limpia y con un diseño moderno.",
+                "ok": false,
+                "feedback": "«Intuitivo» y «moderno» son subjetivos; dos revisores pueden discrepar sin manera de comprobarlo."
+              },
+              {
+                "id": "tech",
+                "text": "Reescribir todo el componente con una librería nueva de filtrado.",
+                "ok": false,
+                "feedback": "Define una solución técnica innecesaria en vez del comportamiento observable esperado."
+              },
+              {
+                "id": "verif",
+                "text": "tag='ux' devuelve solo notas con esa etiqueta (sin distinguir tildes/mayúsculas) y tag sin matches devuelve [] y aviso.",
+                "ok": true,
+                "feedback": "Exacto: especifica entrada, salida, normalización y caso borde comprobables con una prueba."
+              }
+            ]
+          }
+        },
+        {
+          "heading": "Caso nuevo: redacta criterios para exportación de NotaClave",
+          "widget": {
+            "type": "transfer-task",
+            "id": "m04-l1-transfer",
+            "title": "Transferencia: convierte «permite exportar fácil» en criterios",
+            "prompt": "Un usuario pide: «Quiero exportar mis notas fácilmente». Redacta: (1) comportamiento observable, (2) un ejemplo de entrada/salida, (3) dos casos borde y (4) una restricción que proteja datos existentes.",
+            "placeholder": "Comportamiento:\nEjemplo:\nCasos borde (2):\nRestricción:",
+            "solution": "Comportamiento: botón «Exportar JSON» descarga un archivo UTF-8 con todas las notas actuales y versión de esquema. Ejemplo: 2 notas con tildes → archivo notas-YYYY-MM-DD.json válido al parsear con JSON.parse. Casos borde: 0 notas exporta {version:1, notas:[]} sin error; nota con comillas/saltos de línea conserva texto literal. Restricción: solo lectura, no modifica ni borra notas locales."
+          }
         }
       ],
       "quiz": [
         {
-          "prompt": "¿Cuál de estos criterios de aceptación es realmente verificable mediante prueba automatizada?",
+          "id": "m04-l1-q1",
+          "prompt": "¿Cuál frase funciona como criterio de aceptación comprobable en una prueba?",
           "options": [
             {
               "id": "a",
-              "text": "Buscar «arbol» devuelve «Árbol de índices» (máx. 20 filas).",
-              "feedback": "Define entrada, salida esperada y límite comprobable."
+              "text": "El exportador debe sentirse rápido y claro para cualquier persona nueva.",
+              "feedback": "No define umbral, entrada ni resultado verificable en un test."
             },
             {
               "id": "b",
-              "text": "El buscador se siente mucho más intuitivo y moderno para estudiar.",
-              "feedback": "Es subjetivo; requiere criterios observables."
+              "text": "Exportar 0 notas genera JSON válido con lista vacía y sin lanzar error.",
+              "feedback": "Exacto: permite escribir una aserción binaria pasa/falla."
             },
             {
               "id": "c",
-              "text": "El código queda suficientemente limpio.",
-              "feedback": "No especifica ninguna condición verificable."
-            }
-          ],
-          "answer": "a"
-        },
-        {
-          "prompt": "¿Por qué incluir un caso borde (ej. consulta vacía o con comillas) en la especificación inicial?",
-          "options": [
-            {
-              "id": "a",
-              "text": "Para duplicar la longitud del prompt y gastar menos memoria caché.",
-              "feedback": "No reduce memoria caché."
-            },
-            {
-              "id": "b",
-              "text": "Evita suposiciones silenciosas que producen errores.",
-              "feedback": "Explicitando el borde desde el inicio el diseño y los tests lo cubren."
-            },
-            {
-              "id": "c",
-              "text": "Para impedir que el modelo escriba funciones reutilizables.",
-              "feedback": "Al contrario, favorece interfaces claras."
+              "text": "Mejorar la calidad general del archivo exportar.js manteniendo buenas prácticas.",
+              "feedback": "Es un deseo vago sin comportamiento observable."
             }
           ],
           "answer": "b"
+        },
+        {
+          "id": "m04-l1-q2",
+          "prompt": "¿Por qué conviene incluir restricciones explícitas (qué NO cambiar) antes de delegar?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Porque evita refactors ajenos que rompen compatibilidad con datos guardados.",
+              "feedback": "Exacto: acota el radio de cambio y protege contratos existentes."
+            },
+            {
+              "id": "b",
+              "text": "Para impedir que el modelo ejecute pruebas sobre el caso principal.",
+              "feedback": "Las restricciones no limitan las pruebas; definen los límites del cambio."
+            },
+            {
+              "id": "c",
+              "text": "Porque el modelo ignora las restricciones salvo que se repitan tres veces.",
+              "feedback": "El objetivo es revisar el diff contra contratos explícitos, no repetir texto."
+            }
+          ],
+          "answer": "a"
         }
       ]
     },
@@ -65,58 +136,120 @@
       "id": "ia-m04-l2",
       "code": "M04·C2",
       "title": "Particionar tareas y acotar diffs",
-      "duration": "20 min",
-      "objective": "Dividir cambios grandes en lotes pequeños, revisables y reversibles.",
+      "duration": "22 min",
+      "durationSplit": "Lectura: 8 min · Práctica: 14 min",
+      "objective": "Comparar dos planes de implementación, separar tareas independientes de dependientes y ajustar el alcance cuando aparece una restricción nueva.",
       "sections": [
         {
-          "heading": "Diffs pequeños reducen fallos ocultos",
-          "paragraphs": [
-            "Mezclar refactorización, nueva función y cambio de estilos en un solo diff de 900 líneas vuelve difícil detectar errores. Divide por paso verificable: (1) esquema/contrato y test unitario, (2) lógica, (3) interfaz y prueba de navegador."
-          ]
+          "heading": "Ejemplo resuelto: comparar dos planes para añadir etiquetas a NotaClave",
+          "table": {
+            "headers": [
+              "Plan",
+              "Estructura",
+              "Qué se puede hacer en paralelo",
+              "Riesgo de revisión"
+            ],
+            "rows": [
+              [
+                "Plan A (un solo bloque)",
+                "Mezcla modelo de datos, filtro, UI, estilos y migración en 1 diff.",
+                "Nada; todo bloquea a todo.",
+                "Alto: difícil aislar regresiones o revertir parcialmente."
+              ],
+              [
+                "Plan B (particionado)",
+                "1) Contrato de datos + normalizador. 2) UI de chips (depende de 1). 3) Documentación y pruebas de UI (paralelo con 2 tras fijar contrato).",
+                "Tras fijar el contrato (paso 1), la doc y tests de esquema corren aparte de los estilos.",
+                "Bajo: cada diff es corto y reversible."
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Práctica guiada: llega una restricción nueva a mitad del trabajo",
+          "widget": {
+            "type": "decision-scenario",
+            "id": "m04-l2-scope",
+            "title": "Nueva restricción: compatibilidad con respaldos antiguos sin campo `tags`",
+            "context": "Ya iniciaste el paso 2 (UI de filtro por etiqueta). Producto informa que existen respaldos antiguos de NotaClave donde las notas no tienen propiedad `tags`.",
+            "options": [
+              {
+                "id": "ignore",
+                "text": "Seguir igual con el paso 2 y atender los respaldos antiguos en otro mes.",
+                "ok": false,
+                "feedback": "Podría lanzar TypeError al iterar sobre nota.tags indefinido en datos reales."
+              },
+              {
+                "id": "revise",
+                "text": "Revisar alcance: añadir normalización `tags ?? []` + test de respaldo antiguo antes de cerrar la UI.",
+                "ok": true,
+                "feedback": "Exacto: ajusta la dependencia base (contrato) con un diff mínimo y un test específico."
+              },
+              {
+                "id": "drop",
+                "text": "Obligar a todos los usuarios a borrar sus notas anteriores para importar de nuevo.",
+                "ok": false,
+                "feedback": "Destruye datos existentes cuando un valor por defecto seguro resuelve el problema."
+              }
+            ]
+          }
+        },
+        {
+          "heading": "Caso nuevo: particiona una nueva funcionalidad",
+          "widget": {
+            "type": "transfer-task",
+            "id": "m04-l2-transfer",
+            "title": "Transferencia: divide «notas archivadas» en tareas verificables",
+            "prompt": "Se pide añadir archivado de notas (ocultas de la lista principal, recuperables desde «Archivadas», sin romper búsquedas ni respaldos). Separa en 3 tareas: indica cuál va primero, cuáles pueden ejecutarse en paralelo después y qué prueba cierra cada una.",
+            "placeholder": "Tarea 1 (base):\nTarea 2 (paralela o dependiente):\nTarea 3:\nPruebas por tarea:",
+            "solution": "Tarea 1 (base): campo booleano archived con default false al leer respaldos previos + prueba de migración compatible. Tras fijar el contrato: Tarea 2 (lógica de filtro ocultar/mostrar archivadas en búsqueda + tests unitarios) y Tarea 3 (control UI «Archivar / Restaurar» + prueba de teclado/390 px) pueden avanzar en paralelo y cerrarse juntas."
+          }
         }
       ],
       "quiz": [
         {
-          "prompt": "¿Cuál es la principal ventaja de pedir tres commits pequeños en lugar de un único cambio masivo?",
+          "id": "m04-l2-q1",
+          "prompt": "¿Cuándo dos subtareas pueden ejecutarse de forma segura en paralelo?",
           "options": [
             {
               "id": "a",
-              "text": "Impide que Git ejecute pruebas automáticas en los archivos intermedios.",
-              "feedback": "Git y CI siguen probando cada cambio."
+              "text": "Cuando ambas modifican el mismo archivo central de estado sin acuerdo previo.",
+              "feedback": "Genera conflictos de integración y contratos incompatibles."
             },
             {
               "id": "b",
-              "text": "Elimina la necesidad de revisar el código antes de publicarlo.",
-              "feedback": "Toda modificación sigue requiriendo revisión."
+              "text": "Cuando comparten un contrato ya fijado y operan sobre archivos independientes.",
+              "feedback": "Exacto: minimiza dependencias ocultas y facilita revisar cada diff aparte."
             },
             {
               "id": "c",
-              "text": "Facilita revisar cada decisión, aislar regresiones y revertir un solo lote.",
-              "feedback": "Exacto: menor radio de impacto y depuración más rápida."
+              "text": "Cuando se omite la fase de pruebas hasta terminar todo el trimestre.",
+              "feedback": "Posponer pruebas oculta incompatibilidades entre las subtareas."
+            }
+          ],
+          "answer": "b"
+        },
+        {
+          "id": "m04-l2-q2",
+          "prompt": "¿Qué conviene hacer si surge una restricción de compatibilidad a mitad del desarrollo?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ignorar el caso hasta después del despliegue para no alterar el calendario.",
+              "feedback": "Arriesga fallos inmediatos con datos reales de usuarios existentes."
+            },
+            {
+              "id": "b",
+              "text": "Reescribir todo el proyecto para eliminar el formato de datos anterior.",
+              "feedback": "Amplía innecesariamente el riesgo y el tamaño del cambio."
+            },
+            {
+              "id": "c",
+              "text": "Actualizar la especificación, ajustar el paso base y añadir una prueba del caso antiguo.",
+              "feedback": "Exacto: mantiene coherencia entre contrato, implementación y verificación."
             }
           ],
           "answer": "c"
-        },
-        {
-          "prompt": "Un diff pedido para corregir un botón también reformatea 14 archivos no relacionados. ¿Qué conviene hacer?",
-          "options": [
-            {
-              "id": "a",
-              "text": "Rechazar el ruido extra y conservar solo el cambio necesario y sus pruebas.",
-              "feedback": "Minimiza conflictos y mantiene el historial legible."
-            },
-            {
-              "id": "b",
-              "text": "Aceptar todo porque el reformateo nunca altera el comportamiento en producción.",
-              "feedback": "Esconde el cambio real y complica revisiones y git blame."
-            },
-            {
-              "id": "c",
-              "text": "Ocultar los archivos extra añadiéndolos a .gitignore.",
-              "feedback": ".gitignore no aplica a archivos ya versionados y empeora el problema."
-            }
-          ],
-          "answer": "a"
         }
       ]
     }
