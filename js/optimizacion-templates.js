@@ -181,7 +181,7 @@
     return html`
       <div class="opt-simplex-panel">
         ${tableau.title ? html`<div class="opt-panel-title">${tableau.title}</div>` : ""}
-        <div class="opt-table-wrap">
+        <div class="opt-table-wrap" tabindex="0" role="region" aria-label="Tabla de simplex desplazable">
           <table class="opt-table opt-simplex-table">
             <thead>
               <tr>
@@ -229,7 +229,7 @@
         </div>
         ${vertices.length
           ? html`
-              <div class="opt-table-wrap">
+              <div class="opt-table-wrap" tabindex="0" role="region" aria-label="Tabla de simplex desplazable">
                 <table class="opt-table">
                   <thead>
                     <tr>
@@ -749,7 +749,7 @@
         </header>
         ${criteria.length
           ? html`
-              <div class="opt-table-wrap">
+              <div class="opt-table-wrap" tabindex="0" role="region" aria-label="Tabla de simplex desplazable">
                 <table class="opt-table">
                   <thead>
                     <tr>
@@ -821,7 +821,7 @@
             <ul>${(proj.deliverables || []).map((d) => html`<li>${d}</li>`)}</ul>
           </div>
         </section>
-        <div class="opt-table-wrap">
+        <div class="opt-table-wrap" tabindex="0" role="region" aria-label="Tabla de simplex desplazable">
           <table class="opt-table">
             <thead>
               <tr>

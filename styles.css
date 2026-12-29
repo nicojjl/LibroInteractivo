@@ -3563,6 +3563,27 @@ border-bottom: none;
 .opt-table td:last-child {
 border-right: none;
 }
+.opt-simplex-table caption {
+text-align: left;
+padding: 0.45rem 0.65rem;
+font-size: 0.86rem;
+font-weight: 600;
+color: var(--fg-muted);
+white-space: normal;
+}
+.opt-simplex-table th,
+.opt-simplex-table td {
+vertical-align: middle;
+font-variant-numeric: tabular-nums;
+text-align: center;
+}
+.opt-simplex-table tr > th:first-child {
+position: sticky;
+left: 0;
+z-index: 1;
+text-align: left;
+background: var(--table-header-bg);
+}
 .opt-simplex-table .is-pivot-row {
 background: var(--accent-soft);
 }
