@@ -84,6 +84,16 @@
       ["path", { d: "M2 5.5A2.5 2.5 0 0 1 4.5 3H12v17H4.5A2.5 2.5 0 0 0 2 22z" }],
       ["path", { d: "M22 5.5A2.5 2.5 0 0 0 19.5 3H12v17h7.5a2.5 2.5 0 0 1 2.5 2z" }],
     ],
+    volume: [
+      ["polygon", { points: "11 5 6 9 2 9 2 15 6 15 11 19 11 5" }],
+      ["path", { d: "M15.5 8.5a5 5 0 0 1 0 7" }],
+      ["path", { d: "M19 5a10 10 0 0 1 0 14" }],
+    ],
+    volumeMute: [
+      ["polygon", { points: "11 5 6 9 2 9 2 15 6 15 11 19 11 5" }],
+      ["line", { x1: "23", y1: "9", x2: "17", y2: "15" }],
+      ["line", { x1: "17", y1: "9", x2: "23", y2: "15" }],
+    ],
   });
 
   function createIcon(doc, name, className = "anki-ui-icon") {
@@ -505,7 +515,108 @@
       activeSession: null, // { deckId, cardIdSet, topicId, modeLabel, routeLabel, returnView }
       openTranslations: new Set(),
       pendingRevealAnim: false,
+      volumeOpen: false,
+      volumes: {
+        speech: 100,
+        file: 100,
+      },
     };
+
+    const VOL_KEY_SPEECH = "pybook_anki_vol_speech";
+    const VOL_KEY_FILE = "pybook_anki_vol_file";
+
+    function clampVolume(val, maxVal) {
+      const n = Number(val);
+      if (!Number.isFinite(n)) return 100;
+      return Math.max(0, Math.min(maxVal, Math.round(n)));
+    }
+
+    function loadSavedVolumes() {
+      const ls = (win && win.localStorage) || (typeof localStorage !== "undefined" ? localStorage : null);
+      if (!ls || typeof ls.getItem !== "function") return;
+      try {
+        const sp = ls.getItem(VOL_KEY_SPEECH);
+        if (sp !== null) state.volumes.speech = clampVolume(JSON.parse(sp), 100);
+      } catch {}
+      try {
+        const fl = ls.getItem(VOL_KEY_FILE);
+        if (fl !== null) state.volumes.file = clampVolume(JSON.parse(fl), 200);
+      } catch {}
+    }
+
+    function saveVolumePref(kind, val) {
+      const maxVal = kind === "file" ? 200 : 100;
+      const clamped = clampVolume(val, maxVal);
+      state.volumes[kind] = clamped;
+      const ls = (win && win.localStorage) || (typeof localStorage !== "undefined" ? localStorage : null);
+      if (!ls || typeof ls.setItem !== "function") return clamped;
+      try {
+        ls.setItem(kind === "file" ? VOL_KEY_FILE : VOL_KEY_SPEECH, JSON.stringify(clamped));
+      } catch {}
+      return clamped;
+    }
+
+    loadSavedVolumes();
+
+    let audioCtx = null;
+    const audioGainMap = new WeakMap();
+
+    function getAudioContext() {
+      if (audioCtx) return audioCtx;
+      const Ctor = (win && (win.AudioContext || win.webkitAudioContext))
+        || (typeof AudioContext !== "undefined" ? AudioContext : null);
+      if (!Ctor) return null;
+      try {
+        audioCtx = new Ctor();
+        return audioCtx;
+      } catch {
+        return null;
+      }
+    }
+
+    function ensureAudioGainChain(audioEl) {
+      if (!audioEl) return null;
+      if (audioGainMap.has(audioEl)) return audioGainMap.get(audioEl);
+      const ctx = getAudioContext();
+      if (!ctx || typeof ctx.createMediaElementSource !== "function" || typeof ctx.createGain !== "function") {
+        return null;
+      }
+      try {
+        const source = ctx.createMediaElementSource(audioEl);
+        const gainNode = ctx.createGain();
+        gainNode.gain.value = clampVolume(state.volumes.file, 200) / 100;
+        source.connect(gainNode);
+        gainNode.connect(ctx.destination);
+        const chain = { ctx, source, gainNode };
+        audioGainMap.set(audioEl, chain);
+        return chain;
+      } catch {
+        return null;
+      }
+    }
+
+    function applyFileVolume(audioEl, val) {
+      const chain = audioEl ? audioGainMap.get(audioEl) : null;
+      if (chain && chain.gainNode && chain.gainNode.gain) {
+        const clamped = clampVolume(val, 200);
+        try { audioEl.volume = 1; } catch {}
+        chain.gainNode.gain.value = clamped / 100;
+        return clamped;
+      }
+      const clamped = clampVolume(val, 100);
+      if (audioEl) {
+        try { audioEl.volume = clamped / 100; } catch {}
+      }
+      return clamped;
+    }
+
+    function isAudioGainSupported(audioEl) {
+      if (!audioEl) return false;
+      if (audioGainMap.has(audioEl)) return true;
+      const Ctor = (win && (win.AudioContext || win.webkitAudioContext))
+        || (typeof AudioContext !== "undefined" ? AudioContext : null);
+      return Boolean(Ctor);
+    }
 
     function announce(msg) {
       if (liveEl) liveEl.textContent = String(msg || "");
@@ -989,12 +1100,14 @@
     function resetListeningState() {
       stopListeningSpeech();
       stopActiveAudioEl();
+      state.volumeOpen = false;
       state.listening = {
         input: "",
         result: null,
         slowRate: state.listening ? Boolean(state.listening.slowRate) : false,
         audioError: false,
-        playback: { percent: 0, seconds: 0, active: false },
+        gainSupported: false,
+        playback: { percent: 0, seconds: 0, duration: 0, active: false, estimated: false },
       };
       state.activeAudioEl = null;
     }
@@ -1034,13 +1147,45 @@
 
     function updateListeningPlayback(playback) {
       state.listening.playback = playback;
+      const pct = Math.max(0, Math.min(100, Number(playback.percent) || 0));
       const meter = rootEl.querySelector?.(".anki-dictation-meter");
+      const fill = rootEl.querySelector?.(".anki-track-fill");
+      const dot = rootEl.querySelector?.(".anki-track-dot");
+      const seek = rootEl.querySelector?.(".anki-track-seek");
       const time = rootEl.querySelector?.(".anki-dictation-time");
       const player = rootEl.querySelector?.(".anki-dictation-player");
-      if (meter) meter.value = playback.percent;
-      const nextTime = listeningTime(playback.seconds);
+      if (meter) meter.value = pct;
+      if (fill && fill.style) fill.style.width = `${pct}%`;
+      if (dot && dot.style) dot.style.left = `${pct}%`;
+      if (seek && Number.isFinite(playback.duration) && playback.duration > 0) {
+        seek.max = String(playback.duration);
+        seek.value = String(Math.min(playback.duration, Math.max(0, Number(playback.seconds) || 0)));
+      }
+      const nextTime = Number.isFinite(playback.duration) && playback.duration > 0 && !playback.estimated
+        ? `${listeningTime(playback.seconds)} / ${listeningTime(playback.duration)}`
+        : listeningTime(playback.seconds);
       if (time && time.textContent !== nextTime) time.textContent = nextTime;
-      if (player) player.dataset.playing = String(playback.active);
+      if (player) player.dataset.playing = String(Boolean(playback.active));
+    }
+
+    function setListeningVolume(kind, rawValue) {
+      const hasGain = kind === "file" && state.activeAudioEl
+        ? Boolean(ensureAudioGainChain(state.activeAudioEl))
+        : false;
+      const maxVal = kind === "file" && (hasGain || state.listening.gainSupported) ? 200 : 100;
+      const next = saveVolumePref(kind, clampVolume(rawValue, maxVal));
+      if (kind === "file" && state.activeAudioEl) {
+        applyFileVolume(state.activeAudioEl, next);
+      } else if (kind === "speech" && listeningUtterance) {
+        try { listeningUtterance.volume = next / 100; } catch {}
+      }
+      const pctEl = rootEl.querySelector?.(".anki-volume-pct");
+      const readoutEl = rootEl.querySelector?.(".anki-volume-readout");
+      const sliderEl = rootEl.querySelector?.("#anki-volume-slider");
+      if (pctEl) pctEl.textContent = `${next}%`;
+      if (readoutEl) readoutEl.textContent = `${next}%`;
+      if (sliderEl) sliderEl.value = String(next);
+      return next;
     }
 
     function playListeningAudio(restart = false) {
@@ -1062,7 +1207,12 @@
         utterance.lang = voice?.lang || fields.speechLang;
         if (voice) utterance.voice = voice;
         utterance.rate = state.listening.slowRate ? 0.75 : 1;
+        const speechVol = clampVolume(state.volumes.speech, 100);
+        try { utterance.volume = speechVol / 100; } catch {}
         listeningUtterance = utterance;
+        if (restart) {
+          updateListeningPlayback({ percent: 0, seconds: 0, duration: 0, active: false, estimated: true });
+        }
         if (state.listening.audioError) {
           state.listening.audioError = false;
           render();
@@ -1099,23 +1249,23 @@
             }
             const elapsedSec = Math.max(0, (nowFn() - startedAtMs) / 1000);
             lastPercent = Math.max(lastPercent, estimatePercent(elapsedSec));
-            updateListeningPlayback({ percent: lastPercent, seconds: elapsedSec, active: true });
+            updateListeningPlayback({ percent: lastPercent, seconds: elapsedSec, duration: 0, active: true, estimated: true });
           }, 200);
-          updateListeningPlayback({ percent: 0, seconds: 0, active: true });
+          updateListeningPlayback({ percent: 0, seconds: 0, duration: 0, active: true, estimated: true });
         };
         utterance.onboundary = (event) => {
           if (listeningUtterance !== utterance) return;
           if (startedAtMs === null) return;
           const boundaryPercent = Math.min(98, (event?.charIndex || 0) / charLen * 100);
           lastPercent = Math.max(lastPercent, boundaryPercent);
-          updateListeningPlayback({ percent: lastPercent, seconds: resolveSpeechSeconds(event?.elapsedTime), active: true });
+          updateListeningPlayback({ percent: lastPercent, seconds: resolveSpeechSeconds(event?.elapsedTime), duration: 0, active: true, estimated: true });
         };
         const finish = (error, eventElapsed) => {
           if (listeningUtterance !== utterance) return;
           clearListeningTimer();
           listeningUtterance = null;
           const seconds = error ? 0 : resolveSpeechSeconds(eventElapsed);
-          updateListeningPlayback({ percent: error ? 0 : 100, seconds, active: false });
+          updateListeningPlayback({ percent: error ? 0 : 100, seconds, duration: 0, active: false, estimated: true });
           if (error) {
             state.listening.audioError = true;
             render();
@@ -1135,8 +1285,15 @@
       try {
         state.listening.audioError = false;
         audio.playbackRate = state.listening.slowRate ? 0.75 : 1;
+        const chain = ensureAudioGainChain(audio);
+        state.listening.gainSupported = Boolean(chain);
+        if (chain && chain.ctx && chain.ctx.state === "suspended" && typeof chain.ctx.resume === "function") {
+          Promise.resolve(chain.ctx.resume()).catch(() => {});
+        }
+        applyFileVolume(audio, state.volumes.file);
         if (restart && typeof audio.currentTime === "number") {
           audio.currentTime = 0;
+          updateListeningPlayback({ percent: 0, seconds: 0, duration: Number.isFinite(audio.duration) ? audio.duration : 0, active: true, estimated: false });
         }
         if (typeof audio.play === "function") {
           const p = audio.play();
@@ -1188,12 +1345,13 @@
           : "Revisa las diferencias y elige una calificación."
       );
       render();
+      animateAnswerReveal();
     }
 
     function motionAllowed() {
-      return !win.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+      return !win?.matchMedia?.("(prefers-reduced-motion: reduce)").matches
         && !doc.documentElement?.hasAttribute?.("data-motion-off")
-        && !win.frameElement?.ownerDocument?.documentElement?.hasAttribute?.("data-motion-off");
+        && !win?.frameElement?.ownerDocument?.documentElement?.hasAttribute?.("data-motion-off");
     }
 
     function bindCardSwipe(stage, reveal) {
@@ -2405,19 +2563,31 @@
               state.listening.audioError = true;
               render();
             });
-            const syncAudio = () => updateListeningPlayback({
-              percent: Number.isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.currentTime / audioEl.duration * 100 : 0,
-              seconds: audioEl.currentTime,
-              active: !audioEl.paused && !audioEl.ended,
-            });
-            for (const event of ["timeupdate", "play", "pause", "ended"]) audioEl.addEventListener(event, syncAudio);
+            const syncAudio = () => {
+              const dur = Number.isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : 0;
+              updateListeningPlayback({
+                percent: dur > 0 ? (audioEl.currentTime / dur) * 100 : 0,
+                seconds: audioEl.currentTime || 0,
+                duration: dur,
+                active: !audioEl.paused && !audioEl.ended,
+                estimated: false,
+              });
+            };
+            for (const event of ["timeupdate", "loadedmetadata", "play", "pause", "ended"]) audioEl.addEventListener(event, syncAudio);
             state.activeAudioEl = audioEl;
+            state.listening.gainSupported = isAudioGainSupported(audioEl);
+            applyFileVolume(audioEl, state.volumes.file);
           }
           audioEl.playbackRate = state.listening.slowRate ? 0.75 : 1;
         } else {
           state.activeAudioEl = null;
+          state.listening.gainSupported = false;
           if (!canPlay) state.listening.audioError = true;
         }
+
+        const volKind = audioEl ? "file" : "speech";
+        const volMax = volKind === "file" && state.listening.gainSupported ? 200 : 100;
+        const currentVol = clampVolume(state.volumes[volKind], volMax);
 
         const playBtn = el("button", {
           type: "button",
@@ -2443,27 +2613,147 @@
           disabled: !canPlay,
           className: "anki-btn",
           "aria-pressed": state.listening.slowRate ? "true" : "false",
-          textContent: state.listening.slowRate ? "Velocidad lenta (0.75×) ✓" : "Velocidad lenta (0.75×)",
+          textContent: state.listening.slowRate ? "0.75× Lento ✓" : "0.75× Lento",
         });
         slowBtn.addEventListener("click", toggleSlowRate);
 
-        const playback = state.listening.playback || { percent: 0, seconds: 0, active: false };
-        const waveformPlay = el("button", {
+        const volBtn = el("button", {
           type: "button",
-          className: "anki-dictation-play",
-          "aria-label": "Escuchar desde la barra",
-          disabled: !canPlay,
+          id: "anki-volume-toggle",
+          className: `anki-btn anki-volume-btn${state.volumeOpen ? " is-open" : ""}`,
+          "aria-expanded": state.volumeOpen ? "true" : "false",
+          "aria-controls": "anki-volume-popover",
+          "aria-label": `Volumen ${currentVol}%`,
+        }, [
+          createIcon(doc, currentVol === 0 ? "volumeMute" : "volume", "anki-ui-icon"),
+          el("span", { className: "anki-volume-pct", textContent: `${currentVol}%` }),
+        ]);
+        volBtn.addEventListener("click", () => {
+          state.volumeOpen = !state.volumeOpen;
+          render();
+          if (state.volumeOpen) {
+            if (motionAllowed()) {
+              rootEl.querySelector?.("#anki-volume-popover")?.animate?.(
+                [
+                  { opacity: 0, transform: "translateY(-4px)" },
+                  { opacity: 1, transform: "translateY(0)" },
+                ],
+                { duration: 160, easing: "ease-out" }
+              );
+            }
+            rootEl.querySelector?.("#anki-volume-slider")?.focus?.();
+          }
         });
-        waveformPlay.addEventListener("click", () => playListeningAudio(false));
-        const player = el("div", { className: "anki-dictation-player", "data-playing": String(playback.active) }, [
-          waveformPlay,
-          el("progress", { className: "anki-dictation-meter", max: "100", value: String(playback.percent), "aria-label": "Progreso de reproducción" }),
-          el("span", { className: "anki-dictation-time", textContent: listeningTime(playback.seconds) }),
+
+        const controlsRow = el("div", { className: "anki-listening-controls" }, [
+          playBtn, replayBtn, slowBtn, volBtn,
+        ]);
+
+        let volPopover = null;
+        if (state.volumeOpen) {
+          const slider = el("input", {
+            id: "anki-volume-slider",
+            type: "range",
+            min: "0",
+            max: String(volMax),
+            step: "5",
+            value: String(currentVol),
+            className: "anki-volume-slider",
+            "aria-label": volMax === 200 ? "Volumen del reproductor (0 a 200 %)" : "Volumen de la voz (0 a 100 %)",
+          });
+          slider.addEventListener("input", () => {
+            const updated = setListeningVolume(volKind, slider.value);
+            volBtn.setAttribute("aria-label", `Volumen ${updated}%`);
+          });
+          slider.addEventListener("keydown", (e) => {
+            if (e && e.key === "Escape") {
+              if (typeof e.preventDefault === "function") e.preventDefault();
+              state.volumeOpen = false;
+              render();
+              rootEl.querySelector?.("#anki-volume-toggle")?.focus?.();
+            }
+          });
+          const muteBtn = el("button", {
+            type: "button",
+            className: "anki-btn anki-volume-mute-btn",
+            "aria-label": currentVol === 0 ? "Restaurar volumen a 100%" : "Silenciar",
+            textContent: currentVol === 0 ? "100%" : "0%",
+          });
+          muteBtn.addEventListener("click", () => {
+            const target = currentVol === 0 ? 100 : 0;
+            setListeningVolume(volKind, target);
+            render();
+            rootEl.querySelector?.("#anki-volume-slider")?.focus?.();
+          });
+          volPopover = el("div", {
+            id: "anki-volume-popover",
+            className: "anki-volume-popover",
+            role: "region",
+            "aria-label": "Control de volumen",
+          }, [
+            el("span", { className: "anki-volume-label", textContent: volMax === 200 ? "Volumen (hasta 200%)" : "Volumen de voz" }),
+            slider,
+            el("span", { className: "anki-volume-readout", textContent: `${currentVol}%` }),
+            muteBtn,
+          ]);
+        }
+
+        const playback = state.listening.playback || { percent: 0, seconds: 0, duration: 0, active: false, estimated: !audioEl };
+        const canSeek = Boolean(audioEl) && Number.isFinite(playback.duration) && playback.duration > 0;
+        const pct = Math.max(0, Math.min(100, Number(playback.percent) || 0));
+        const timeLabel = canSeek
+          ? `${listeningTime(playback.seconds)} / ${listeningTime(playback.duration)}`
+          : listeningTime(playback.seconds);
+
+        const trackChildren = [
+          el("div", { className: "anki-track-rail" }, [
+            el("div", { className: "anki-track-fill", style: `width: ${pct}%` }),
+            el("span", { className: "anki-track-dot", style: `left: ${pct}%` }),
+          ]),
+          // Mantiene <progress> accesible para lectores y compatibilidad con pruebas existentes
+          el("progress", { className: "anki-dictation-meter sr-only", max: "100", value: String(pct), "aria-label": "Progreso de reproducción" }),
+        ];
+        if (canSeek) {
+          const seekEl = el("input", {
+            type: "range",
+            className: "anki-track-seek",
+            min: "0",
+            max: String(playback.duration),
+            step: "0.05",
+            value: String(Math.min(playback.duration, Math.max(0, Number(playback.seconds) || 0))),
+            "aria-label": "Posición de reproducción",
+          });
+          seekEl.addEventListener("input", () => {
+            const targetSec = Number(seekEl.value) || 0;
+            try { audioEl.currentTime = targetSec; } catch {}
+            updateListeningPlayback({
+              percent: playback.duration > 0 ? (targetSec / playback.duration) * 100 : 0,
+              seconds: targetSec,
+              duration: playback.duration,
+              active: !audioEl.paused && !audioEl.ended,
+              estimated: false,
+            });
+          });
+          trackChildren.push(seekEl);
+        }
+
+        const player = el("div", {
+          className: `anki-dictation-player${canSeek ? " is-seekable" : " is-estimated"}`,
+          "data-playing": String(Boolean(playback.active)),
+        }, [
+          el("div", { className: "anki-track-wrap" }, trackChildren),
+          el("div", { className: "anki-track-meta" }, [
+            el("span", { className: "anki-dictation-time", textContent: timeLabel }),
+            !canSeek && !audioEl
+              ? el("span", { className: "anki-estimated-label", textContent: "Avance estimado" })
+              : null,
+          ]),
         ]);
         stageChildren.push(
           el("p", { className: "anki-subtitle anki-dictation-instruction", textContent: "Escucha el audio y escribe exactamente lo que oyes:" }),
           el("div", { className: "anki-dictation-panel" }, [
-            el("div", { className: "anki-listening-controls" }, [playBtn, replayBtn, slowBtn]),
+            controlsRow,
+            volPopover,
             player,
           ])
         );
@@ -2487,35 +2777,39 @@
           );
         }
 
+        const inputEl = el("input", {
+          type: "text",
+          id: "anki-listening-input",
+          className: "anki-listening-input",
+          value: state.listening.input,
+          placeholder: "Escribe lo que escuchas...",
+          autocomplete: "off",
+          spellcheck: "false",
+          readonly: state.revealed ? "readonly" : null,
+          "aria-label": "Respuesta de escucha",
+        });
+        inputEl.addEventListener("input", () => {
+          if (!state.revealed) state.listening.input = inputEl.value;
+        });
+        inputEl.addEventListener("keydown", (e) => {
+          if (e && e.key === "Enter" && !state.revealed) {
+            if (typeof e.preventDefault === "function") e.preventDefault();
+            submitListeningAnswer(inputEl.value);
+          }
+        });
+        const checkBtn = el("button", {
+          type: "button",
+          id: "anki-listen-check",
+          className: "anki-btn anki-btn-primary",
+          disabled: state.revealed,
+          textContent: state.revealed ? "Comprobado" : "Comprobar",
+        });
+        checkBtn.addEventListener("click", () => {
+          if (!state.revealed) submitListeningAnswer(inputEl.value);
+        });
+        stageChildren.push(el("div", { className: "anki-listening-form" }, [inputEl, checkBtn]));
         if (!state.revealed) {
-          const inputEl = el("input", {
-            type: "text",
-            id: "anki-listening-input",
-            className: "anki-listening-input",
-            value: state.listening.input,
-            placeholder: "Escribe lo que escuchas...",
-            autocomplete: "off",
-            spellcheck: "false",
-            "aria-label": "Respuesta de escucha",
-          });
-          inputEl.addEventListener("input", () => {
-            state.listening.input = inputEl.value;
-          });
-          inputEl.addEventListener("keydown", (e) => {
-            if (e && e.key === "Enter") {
-              if (typeof e.preventDefault === "function") e.preventDefault();
-              submitListeningAnswer(inputEl.value);
-            }
-          });
-          const checkBtn = el("button", {
-            type: "button",
-            id: "anki-listen-check",
-            className: "anki-btn anki-btn-primary",
-            textContent: "Comprobar",
-          });
-          checkBtn.addEventListener("click", () => submitListeningAnswer(inputEl.value));
           stageChildren.push(
-            el("div", { className: "anki-listening-form" }, [inputEl, checkBtn]),
             el("p", { className: "anki-kbd-hint anki-dictation-hints" }, [
               "Atajos: ", el("kbd", { className: "anki-kbd", textContent: "Espacio" }), " para reproducir · ",
               el("kbd", { className: "anki-kbd", textContent: "Enter" }), " para comprobar.",
@@ -2860,6 +3154,7 @@
       confirmDeleteDeck,
       cancelApkgImport,
       submitListeningAnswer,
+      setListeningVolume,
       toggleSlowRate,
       retryListeningAudio,
       playListeningAudio,

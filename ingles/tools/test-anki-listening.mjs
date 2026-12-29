@@ -759,7 +759,7 @@ console.log("=== TESTS ANKI-LISTENING (FASE 6) ===");
   const audioBefore = app.state.activeAudioEl;
   audioBefore.currentTime = 5.4;
   (audioBefore.listeners.timeupdate || []).forEach((fn) => fn());
-  assert.equal(rootEl.querySelector(".anki-dictation-time").textContent, "0:05");
+  assert.equal(rootEl.querySelector(".anki-dictation-time").textContent, "0:05 / 0:12");
 
   // Cambiar a 0.75x conserva el elemento <audio> y la posición (5.4s)
   app.toggleSlowRate();
@@ -767,7 +767,7 @@ console.log("=== TESTS ANKI-LISTENING (FASE 6) ===");
   assert.equal(app.state.activeAudioEl.currentTime, 5.4, "Cambiar velocidad debe conservar la posición");
   assert.equal(app.state.activeAudioEl.playbackRate, 0.75);
   assert.equal(app.state.activeAudioEl.paused, false);
-  assert.equal(rootEl.querySelector(".anki-dictation-time").textContent, "0:05");
+  assert.equal(rootEl.querySelector(".anki-dictation-time").textContent, "0:05 / 0:12");
 
   // Volver a 1x también conserva la posición
   app.toggleSlowRate();
