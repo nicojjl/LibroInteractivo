@@ -80,6 +80,16 @@ export function computeSwPayload({ extraHashSalt = "" } = {}) {
   dataSet.add("js/tel335-route.js");
   dataSet.add("tel335/data/catalog.json");
   dataSet.add("tel335/data/evaluaciones.json");
+  const extraPracticeFiles = [
+    "data/python-transfer.json",
+    "redes/data/vlsm-practica.json",
+    "redes/data/tcp-retardo-diagnostico.json",
+    "tel335/data/entregas-pequenas.json",
+    "aed/data/cola-circular-c.json",
+    "linux/data/lab-permisos-servicios.json",
+    "db/data/ejercicios-recuperados.json",
+  ];
+  for (const rel of extraPracticeFiles) dataSet.add(rel);
   const dataList = [...dataSet].sort();
 
   const shellList = [...shellSet].sort();
@@ -96,6 +106,8 @@ export function computeSwPayload({ extraHashSalt = "" } = {}) {
     .update(fs.readFileSync(path.join(ROOT, "assets/optimizacion-blood.wasm")))
     .update(JSON.stringify((manifest.certamenModules || []).map(id =>
       fs.readFileSync(path.join(ROOT, "data/certamenes", `${id}.js`), "utf8"))))
+    .update(JSON.stringify(extraPracticeFiles.map(rel =>
+      fs.readFileSync(path.join(ROOT, rel), "utf8").replace(/\r\n/g, "\n"))))
     .update(fs.readFileSync(path.join(ROOT, "js/pyodide.worker.js")))
     .update(fs.readFileSync(path.join(ROOT, "ingles/js/speaking-engine.js")))
     .update(fs.readFileSync(path.join(ROOT, "ingles/js/speaking-score.js"), "utf8").replace(/\r\n/g, "\n"))

@@ -921,10 +921,30 @@
   let entregasCache = null;
   async function mountEntregasPequenas(article, mod) {
     const shell = article.querySelector(".tel335-shell") || article;
+    shell.querySelector("[data-tel335-offline='entrega']")?.remove();
     if (!entregasCache) {
-      const r = await fetch("tel335/data/entregas-pequenas.json");
-      if (!r.ok) return;
-      entregasCache = await r.json();
+      try {
+        const r = await fetch("tel335/data/entregas-pequenas.json");
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        entregasCache = await r.json();
+      } catch {
+        const box = document.createElement("section");
+        box.className = "tel335-card";
+        box.dataset.tel335Offline = "entrega";
+        box.setAttribute("role", "alert");
+        box.style.marginTop = "1.25rem";
+        const p = document.createElement("p");
+        p.textContent = "Esta entrega pequeña aún no está disponible sin conexión. Descarga el paquete offline o conéctate para reintentar.";
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "code-btn";
+        b.textContent = "Reintentar";
+        b.addEventListener("click", () => mountEntregasPequenas(article, mod));
+        box.append(p, b);
+        const fin = shell.querySelector("#tel335-finish-lesson")?.closest("section, footer, .tel335-footer");
+        if (fin && fin.parentNode === shell) shell.insertBefore(box, fin); else shell.append(box);
+        return;
+      }
     }
     const modKey = (mod.code || "").toLowerCase();
     const item = (entregasCache.modules || []).find((m) => m.moduleId === modKey);

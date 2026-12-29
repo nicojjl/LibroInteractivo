@@ -524,10 +524,29 @@
   async function mountVlsmPractice(article) {
     const shell = article.querySelector(".redes-shell");
     if (!shell) return;
+    shell.querySelector("[data-redes-offline='vlsm']")?.remove();
     if (!vlsmCache) {
-      const r = await fetch("redes/data/vlsm-practica.json");
-      if (!r.ok) return;
-      vlsmCache = await r.json();
+      try {
+        const r = await fetch("redes/data/vlsm-practica.json");
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        vlsmCache = await r.json();
+      } catch {
+        const box = document.createElement("section");
+        box.className = "redes-block";
+        box.dataset.redesOffline = "vlsm";
+        box.setAttribute("role", "alert");
+        const p = document.createElement("p");
+        p.textContent = "La práctica VLSM aún no está descargada para uso sin conexión.";
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "code-btn";
+        b.textContent = "Reintentar";
+        b.addEventListener("click", () => mountVlsmPractice(article));
+        box.append(p, b);
+        const mk = shell.querySelector("#redes-mark-btn")?.closest("section");
+        if (mk) shell.insertBefore(box, mk); else shell.append(box);
+        return;
+      }
     }
     const sec = document.createElement("section");
     sec.className = "redes-block";
@@ -597,10 +616,29 @@
   async function mountTcpRetardoPractice(article) {
     const shell = article.querySelector(".redes-shell");
     if (!shell) return;
+    shell.querySelector("[data-redes-offline='tcp-retardo']")?.remove();
     if (!tcpCache) {
-      const r = await fetch("redes/data/tcp-retardo-diagnostico.json");
-      if (!r.ok) return;
-      tcpCache = await r.json();
+      try {
+        const r = await fetch("redes/data/tcp-retardo-diagnostico.json");
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        tcpCache = await r.json();
+      } catch {
+        const box = document.createElement("section");
+        box.className = "redes-block";
+        box.dataset.redesOffline = "tcp-retardo";
+        box.setAttribute("role", "alert");
+        const p = document.createElement("p");
+        p.textContent = "La práctica de TCP y retardo aún no está descargada para uso sin conexión.";
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "code-btn";
+        b.textContent = "Reintentar";
+        b.addEventListener("click", () => mountTcpRetardoPractice(article));
+        box.append(p, b);
+        const mk = shell.querySelector("#redes-mark-btn")?.closest("section");
+        if (mk) shell.insertBefore(box, mk); else shell.append(box);
+        return;
+      }
     }
     const sec = document.createElement("section");
     sec.className = "redes-block";

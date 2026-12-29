@@ -299,10 +299,21 @@
 
   let linuxLabCache = null;
   async function mountLinuxLab(shell) {
+    shell.querySelector("[data-linux-offline='lab']")?.remove();
     if (!linuxLabCache) {
-      const r = await fetch("linux/data/lab-permisos-servicios.json");
-      if (!r.ok) return;
-      linuxLabCache = await r.json();
+      try {
+        const r = await fetch("linux/data/lab-permisos-servicios.json");
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        linuxLabCache = await r.json();
+      } catch {
+        const box = el("section", { class: "hub-sec", "data-linux-offline": "lab", role: "alert" }, [
+          el("p", { style: "margin:0;", text: "El laboratorio simulado NexoAPI aún no está disponible sin conexión. Descarga el paquete offline o conéctate para reintentar." }),
+          el("button", { type: "button", class: "hub-btn", text: "Reintentar", onclick: () => mountLinuxLab(shell) }),
+        ]);
+        const ft = shell.querySelector(".hub-footer");
+        if (ft) shell.insertBefore(box, ft); else shell.appendChild(box);
+        return;
+      }
     }
     const st = linuxLabCache.initialState || {};
     const task = linuxLabCache.task || {};

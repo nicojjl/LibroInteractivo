@@ -790,10 +790,21 @@
 
   let recoveredCache = null;
   async function mountRecoveredExercise(shell, exId) {
+    shell.querySelector(`[data-db-offline='${exId}']`)?.remove();
     if (!recoveredCache) {
-      const r = await fetch("db/data/ejercicios-recuperados.json");
-      if (!r.ok) return;
-      recoveredCache = await r.json();
+      try {
+        const r = await fetch("db/data/ejercicios-recuperados.json");
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        recoveredCache = await r.json();
+      } catch {
+        const box = el("section", { class: "db-section", "data-db-offline": exId, role: "alert" }, [
+          el("p", { style: "margin:0;", text: "Este ejercicio recuperado aún no está disponible sin conexión. Descarga el paquete offline o conéctate para reintentar." }),
+          el("button", { type: "button", class: "db-btn", text: "Reintentar", onclick: () => mountRecoveredExercise(shell, exId) }),
+        ]);
+        const ft = shell.querySelector(".db-footer") || shell.lastElementChild;
+        if (ft && ft.parentNode === shell) shell.insertBefore(box, ft); else shell.appendChild(box);
+        return;
+      }
     }
     const item = (recoveredCache.exercises || []).find((e) => e.id === exId);
     if (!item) return;

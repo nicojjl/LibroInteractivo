@@ -14,18 +14,33 @@
   let transferCache = null;
   async function loadTransferModule(id) {
     if (!transferCache) {
-      try {
-        const res = await fetch("data/python-transfer.json");
-        transferCache = res.ok ? await res.json() : { modules: [] };
-      } catch {
-        transferCache = { modules: [] };
-      }
+      const res = await fetch("data/python-transfer.json");
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      transferCache = await res.json();
     }
     return (transferCache.modules || []).find((m) => m.moduleId === id) || null;
   }
 
   function appendTransferPractice(article, id, signal) {
-    loadTransferModule(id).then((item) => {
+    article.querySelector(".py-transfer-offline")?.remove();
+    loadTransferModule(id).catch(() => {
+      if (signal?.aborted) return;
+      const box = document.createElement("section");
+      box.className = "py-transfer-offline";
+      box.setAttribute("role", "alert");
+      box.style.cssText = "margin-top:1.5rem;padding:1rem;border:1px solid var(--border);border-radius:10px;background:var(--surface);";
+      const p = document.createElement("p");
+      p.style.margin = "0 0 0.6rem";
+      p.textContent = "Esta práctica de transferencia aún no está disponible sin conexión. Conéctate o descarga el paquete offline e inténtalo de nuevo.";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "code-btn";
+      btn.textContent = "Reintentar";
+      btn.addEventListener("click", () => appendTransferPractice(article, id, signal), { signal });
+      box.append(p, btn);
+      article.append(box);
+      return null;
+    }).then((item) => {
       if (!item || signal?.aborted) return;
       const host = document.createElement("section");
       host.className = "py-transfer-section";

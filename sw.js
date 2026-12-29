@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "81166459bf";
+const CACHE_VERSION = "ff4dbdc01a";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -35,7 +35,7 @@ const PRECACHE_SHELL = [
   "css/pasos-idea.css?v=1ff09ce1",
   "css/ui-shell.css?v=1764be73",
   "data/glossary.json",
-  "data/manifest.js?v=679b975a",
+  "data/manifest.js?v=8c72cadc",
   "index.html",
   "js/app/certamen.js?v=6f159c1d",
   "js/app/html.js?v=0f1fdb13",
@@ -494,6 +494,7 @@ const OFFLINE_ENGLISH_ASSETS = [
 ];
 
 const OFFLINE_DATA_ASSETS = [
+  "aed/data/cola-circular-c.json",
   "css/pomodoro.css?v=014be2b4",
   "data/anim/m0.json?v=36b964e6",
   "data/anim/m1.json?v=ed40eaed",
@@ -603,6 +604,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod_evaluacion.js?v=3b0cfb46",
   "data/mod_portafolio.js?v=4ff98032",
   "data/mod_web.js?v=b01fa03f",
+  "data/python-transfer.json",
   "data/search-index.json?v=ad12b4c0",
   "data/solutions/mauto.js?v=fbfe1094",
   "data/solutions/mdatos.js?v=0f583876",
@@ -629,11 +631,12 @@ const OFFLINE_DATA_ASSETS = [
   "data/solutions/mod-9.js?v=3cdb4a79",
   "data/solutions/mportafolio.js?v=53a9baf8",
   "data/solutions/mweb.js?v=91c1d8ae",
+  "db/data/ejercicios-recuperados.json",
   "js/algo-sorter-logic.js?v=6fc51e3c",
   "js/backup.js?v=3afefc1b",
   "js/certamen-access.js?v=1d32ab2f",
   "js/certamen-grade.js?v=1abd10ca",
-  "js/certamen-route.js?v=2e621f07",
+  "js/certamen-route.js?v=169d2c5c",
   "js/certamen-session.js?v=75740289",
   "js/competencies.js?v=382b0f3e",
   "js/eval.js?v=dc6c5f5c",
@@ -668,7 +671,11 @@ const OFFLINE_DATA_ASSETS = [
   "js/widgets/mod8.js?v=2b0a6814",
   "js/widgets/mod9.js?v=41b021e0",
   "js/widgets/stepper.js?v=fce218f5",
+  "linux/data/lab-permisos-servicios.json",
+  "redes/data/tcp-retardo-diagnostico.json",
+  "redes/data/vlsm-practica.json",
   "tel335/data/catalog.json",
+  "tel335/data/entregas-pequenas.json",
   "tel335/data/evaluaciones.json"
 ];
 

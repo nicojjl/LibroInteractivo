@@ -8398,7 +8398,7 @@ window.BOOK_MANIFEST = {
     "js/backup.js": "3afefc1b",
     "js/certamen-access.js": "1d32ab2f",
     "js/certamen-grade.js": "1abd10ca",
-    "js/certamen-route.js": "2e621f07",
+    "js/certamen-route.js": "169d2c5c",
     "js/certamen-session.js": "75740289",
     "js/competencies.js": "382b0f3e",
     "js/eval.js": "dc6c5f5c",

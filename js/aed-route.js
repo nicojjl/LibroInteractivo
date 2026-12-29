@@ -312,10 +312,21 @@
 
   let colaCache = null;
   async function mountColaCircular(shell) {
+    shell.querySelector("[data-aed-offline='cola-circular']")?.remove();
     if (!colaCache) {
-      const r = await fetch("aed/data/cola-circular-c.json");
-      if (!r.ok) return;
-      colaCache = await r.json();
+      try {
+        const r = await fetch("aed/data/cola-circular-c.json");
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        colaCache = await r.json();
+      } catch {
+        const box = el("section", { class: "aed-section", "data-aed-offline": "cola-circular", role: "alert" }, [
+          el("p", { style: "margin:0;", text: "La práctica de cola circular en C aún no está disponible sin conexión. Descarga el paquete offline o conéctate para reintentar." }),
+          el("button", { type: "button", class: "aed-btn", text: "Reintentar", onclick: () => mountColaCircular(shell) }),
+        ]);
+        const ft = shell.querySelector(".aed-footer");
+        if (ft) shell.insertBefore(box, ft); else shell.appendChild(box);
+        return;
+      }
     }
     const sec = el("section", { class: "aed-section", "data-aed-practice": "cola-circular" });
     sec.appendChild(el("h2", { text: colaCache.title || "Cola circular en C" }));
