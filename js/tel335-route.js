@@ -752,6 +752,7 @@
       order: [...initialState.order],
       orderChecked: Boolean(initialState.orderChecked),
       answers: { ...initialState.answers },
+      quizSeed: initialState.quizSeed,
     };
 
     const stepPanel = article.querySelector("#tel335-step-panel");
