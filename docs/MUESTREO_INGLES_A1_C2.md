@@ -8,10 +8,10 @@ Muestreo ejecutado sobre `ingles/listening/*/u1-l1.html`, `ingles/speaking/*/u1-
 | --- | --- | --- | --- |
 | A1 | Detalle + guion tras intento + velocidad | Rúbrica/autoeval + ASR | 100 / 40 (`hello`, `goodbye`, `please`) |
 | A2 | Detalle + guion tras intento + velocidad | Rúbrica/autoeval + ASR | 100 / 40 (`airport`, `flight`, `luggage`) |
-| B1 | Detalle + guion tras intento + velocidad *(falta etiqueta explícita «idea general»)* | ASR presente *(sin rúbrica humana visible en la muestra)* | 100 / 40 (`achieve`, `ambition`, `application`) |
-| B2 | Detalle + guion tras intento + velocidad *(falta etiqueta explícita «idea general»)* | ASR presente → **añadida guía que separa cumplimiento/claridad/vocabulario de lo observable por ASR** | 100 / 40 (`acknowledge`, `advocate`, `allocate`) |
-| C1 | Idea general + detalle + guion + velocidad | ASR presente → **añadida guía que separa cumplimiento/claridad/vocabulario de lo observable por ASR** | 100 / 40 (`alleviate`, `amass`, `anomaly`) |
-| C2 | Idea general + detalle + guion + velocidad | ASR presente *(pendiente extender guía a C2/B1)* | 100 / 40 (`aberration`, `acrimonious`, `admonish`) |
+| B1 | Propósito inicial («idea general») + detalle + guion tras intento + velocidad | ASR presente → **añadida guía que separa cumplimiento/claridad/vocabulario de lo observable por ASR** | 100 / 40 (`achieve`, `ambition`, `application`) |
+| B2 | Propósito inicial («idea general») + detalle + guion tras intento + velocidad | ASR presente → **añadida guía que separa cumplimiento/claridad/vocabulario de lo observable por ASR** | 100 / 40 (`acknowledge`, `advocate`, `allocate`) |
+| C1 | Idea general + detalle + guion + velocidad *(revisión humana editorial de pasajes C1 sigue pendiente)* | ASR presente → **añadida guía que separa cumplimiento/claridad/vocabulario de lo observable por ASR** | 100 / 40 (`alleviate`, `amass`, `anomaly`) |
+| C2 | Idea general + detalle + guion + velocidad | ASR presente → **añadida guía que separa cumplimiento/claridad/vocabulario de lo observable por ASR** | 100 / 40 (`aberration`, `acrimonious`, `admonish`) |
 
 ## 2. Qué evidencia aporta cada destreza
 
@@ -21,6 +21,7 @@ Muestreo ejecutado sobre `ingles/listening/*/u1-l1.html`, `ingles/speaking/*/u1-
 
 ## 3. Verificación ejecutada
 
-- `npm run test:ingles:listening` → OK (62 lecciones A1–C2).
+- `npm run test:ingles:listening` → OK (62 lecciones A1–C2, WCAG AA).
 - `npm run test:ingles:speaking` → OK (62 lecciones, 64/64 `speaking-score`, 2572 palabras `speaking-lexicon`).
 - `npm run test:ingles:speech` → OK (7/7 `speech-recognition`).
+- *Pendiente honesto:* revisión editorial por una persona competente de los pasajes C1 marcados (sin reemplazar por validación automática) y comprobación audible humana del TTS en navegador real.
