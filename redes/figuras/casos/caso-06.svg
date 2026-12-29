@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 242" role="img" aria-labelledby="c06-t c06-d">
+  <title id="c06-t">Wi-Fi en dos plantas</title>
+  <desc id="c06-d">Dos pisos separados por losa de hormigón (-15 dB). AP-P1 (Ch 36) y AP-P2 (Ch 149) cableados por PoE al switch principal.</desc>
+  <g font-family="system-ui, sans-serif" font-size="11.5" fill="currentColor">
+    <rect x="8" y="8" width="664" height="200" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.28"/>
+    <rect x="24" y="20" width="632" height="76" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.45"/>
+    <text x="36" y="36" font-size="10.5" font-weight="700">Piso 2 · AP-P2 (5 GHz Ch 149) · 25 equipos</text>
+    <rect x="24" y="116" width="632" height="76" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.45"/>
+    <text x="36" y="132" font-size="10.5" font-weight="700">Piso 1 · AP-P1 (5 GHz Ch 36) · 20 equipos</text>
+    <line x1="24" y1="106" x2="656" y2="106" stroke="currentColor" stroke-width="5"/>
+    <text x="536" y="102" font-size="10" font-weight="700">Losa hormigón (-15 dB)</text>
+    <rect x="220" y="38" width="104" height="38" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <text x="272" y="54" text-anchor="middle" font-weight="700">AP-P2</text>
+    <text x="272" y="68" text-anchor="middle" font-size="10" fill-opacity="0.82">-56 dBm</text>
+    <rect x="220" y="134" width="104" height="38" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <text x="272" y="150" text-anchor="middle" font-weight="700">AP-P1</text>
+    <text x="272" y="164" text-anchor="middle" font-size="10" fill-opacity="0.82">-54 dBm</text>
+    <rect x="48" y="134" width="116" height="38" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <text x="106" y="150" text-anchor="middle" font-weight="700">SW-PoE 8p</text>
+    <text x="106" y="164" text-anchor="middle" font-size="10" fill-opacity="0.82">Cableado vert.</text>
+    <line x1="164" y1="153" x2="220" y2="153" stroke="currentColor" stroke-width="2" stroke-dasharray="5 3"/>
+    <text x="192" y="145" text-anchor="middle" font-size="10" font-weight="600">PoE</text>
+    <line x1="106" y1="134" x2="220" y2="57" stroke="currentColor" stroke-width="2" stroke-dasharray="5 3"/>
+    <text x="142" y="82" text-anchor="middle" font-size="10" font-weight="600">Subida PoE</text>
+    <rect x="490" y="134" width="120" height="38" rx="6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="4 3"/>
+    <text x="550" y="150" text-anchor="middle" font-weight="700">Router / ISP</text>
+    <text x="550" y="164" text-anchor="middle" font-size="10" fill-opacity="0.82">Enlace WAN</text>
+    <line x1="324" y1="153" x2="490" y2="153" stroke="currentColor" stroke-width="2" stroke-dasharray="8 3 2 3"/>
+    <text x="407" y="146" text-anchor="middle" font-size="10" font-weight="600">LAN→WAN</text>
+    
+  <g transform="translate(18,224)" font-size="10.5">
+    <line x1="0" y1="0" x2="28" y2="0" stroke="currentColor" stroke-width="2.2"/>
+    <text x="34" y="4">Datos LAN</text>
+    <line x1="112" y1="0" x2="140" y2="0" stroke="currentColor" stroke-width="2.2" stroke-dasharray="5 3"/>
+    <text x="146" y="4">Datos + PoE / Energía</text>
+    <line x1="286" y1="0" x2="314" y2="0" stroke="currentColor" stroke-width="2.2" stroke-dasharray="8 3 2 3"/>
+    <text x="320" y="4">WAN / Internet / Respaldo</text>
+  </g>
+  </g>
+</svg>

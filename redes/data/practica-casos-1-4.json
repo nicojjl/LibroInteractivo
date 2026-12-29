@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "batch": "1-4",
+  "references": [
+    { "label": "Cisco Business CBS110 (PoE)", "url": "https://team-development.cisco.com/c/en/us/support/smb/product-support/small-business/CBS110/CBS110-Resource-Center-Expanding-Networking.html" },
+    { "label": "Cisco WAP 100 Series (AP, gateway y Wi-Fi invitados)", "url": "https://www.cisco.com/c/en/us/products/collateral/wireless/small-business-100-series-wireless-access-points/datasheet-c78-736450.pdf" }
+  ],
+  "cases": [
+    {
+      "id": "rp-01",
+      "num": 1,
+      "level": "Inicial",
+      "title": "Cámaras PoE de una casa",
+      "figure": "redes/figuras/casos/caso-01.svg",
+      "problem": "Una vivienda necesita 4 cámaras IP exteriores grabando 24/7 sin llevar enchufes de energía al alero, manteniendo visualización remota autorizada y grabación continua aunque se corte Internet.",
+      "assumptions": "Supuestos del ejercicio (sin hardware requerido): 4 cámaras @ 4 Mbps y 12 W pico c/u; switch PoE de 8 puertos con presupuesto de 64 W; NVR con 1 disco de 4 TB (4 000 GB decimales); subred ficticia 192.168.10.0/24; respaldo UPS AC básico.",
+      "equipment": [
+        ["CAM-1..4", "Cámaras IP PoE", "Captura video 4 Mbps c/u; reciben energía por el mismo cable UTP."],
+        ["SW-PoE 8p", "Switch PoE administrable o no administrable", "Alimenta las 4 cámaras (48 W de 64 W) y conmuta video local hacia el NVR."],
+        ["NVR (4 TB)", "Grabador de video en red", "Graba 24/7 de forma local; independiente de Internet."],
+        ["Router", "Puerta de enlace LAN/WAN", "Asigna IP/DHCP, aplica control de acceso remoto y sale al ISP."],
+        ["UPS / Toma", "Respaldo eléctrico AC", "Mantiene SW-PoE y NVR encendidos ante microcortes."]
+      ],
+      "ports": [
+        ["CAM-1..4", "Eth0", "SW-PoE", "Gi1/1..Gi1/4", "Datos + PoE (48 W total)"],
+        ["NVR", "LAN1", "SW-PoE", "Gi1/5", "Datos LAN"],
+        ["SW-PoE", "Gi1/8", "Router", "LAN1", "Datos LAN"],
+        ["Router", "WAN", "ONT/ISP", "Eth", "WAN / Internet"],
+        ["UPS", "AC Out", "SW-PoE + NVR", "AC In", "Energía AC"]
+      ],
+      "studentDecisions": [
+        "¿Eliges switch PoE externo + NVR estándar o un NVR con puertos PoE integrados? Justifica según mantenimiento y ubicación del rack.",
+        "Calcula si 64 W alcanzan para 4 cámaras de 12 W pico y qué margen queda.",
+        "Estima cuántos días de retención ofrece un disco de 4 000 GB a 4 cámaras × 4 Mbps."
+      ],
+      "design": "Switch PoE externo frente a NVR con PoE propio: el switch externo facilita ubicar cámaras cerca del techo con un solo cable troncal al NVR y permite reemplazar el NVR sin recablear; un NVR con PoE integrado ahorra espacio y aísla automáticamente las cámaras del tráfico doméstico. Potencia: 4 × 12 W = 48 W (margen de 16 W = 25% sobre 64 W). Retención: 4 × 4 Mbps = 16 Mbps = 2 MB/s = 172.80 GB/día → 4 000 / 172.80 ≈ 23.1 días.",
+      "verification": "1) Desconectar el cable WAN del router y comprobar que las 4 cámaras siguen grabando en el NVR. 2) Verificar acceso remoto únicamente mediante cuenta autorizada/VPN (sin abrir RTSP directo a Internet). 3) Reiniciar SW-PoE y NVR y confirmar que vuelven a grabar sin intervención manual.",
+      "inducedFault": "Un instalador conecta CAM-4 al puerto Gi1/6 del switch sin PoE (o desactiva PoE en Gi1/4): la cámara no enciende ni obtiene IP aunque el cable esté firme. Pista: revisar presupuesto/estado PoE por puerto antes de cambiar IP.",
+      "rubric": "Diseño y tabla de puertos (35 pts), cálculo PoE + retención con unidades (30 pts), pruebas sin Internet/reinicio y detección de falla inducida (25 pts), análisis del caso alternativo (10 pts).",
+      "alternative": "Si el cliente amplía a 6 cámaras @ 6 Mbps e incluye 1 PTZ de 25 W: la potencia sube a 5×12 + 25 = 85 W (supera 64 W → obliga a cambiar el switch PoE o usar inyector dedicado) y la grabación sube a 388.80 GB/día (retención cae de 23.1 a 10.3 días, exigiendo mayor disco o bajar bitrate)."
+    },
+    {
+      "id": "rp-02",
+      "num": 2,
+      "level": "Inicial",
+      "title": "Alarma en un negocio",
+      "figure": "redes/figuras/casos/caso-02.svg",
+      "problem": "Un local comercial requiere alarma cableada/RF que siga protegiendo y notificando a la central aunque se corte la fibra óptica o la electricidad del barrio.",
+      "assumptions": "Supuestos ficticios: panel central de 18 W alimentado en 12 V DC con batería de 7 Ah (80% útil = 67.2 Wh); enlace primario Ethernet por router LAN; pasarela celular LTE con SIM de respaldo; aviso y confirmación ACK definidos por protocolo ficticio con la central.",
+      "equipment": [
+        ["Sensores", "Puerta, PIR y humo", "Detectan eventos físicos y reportan al panel (bus cableado o RF)."],
+        ["Panel Alarma", "Controlador principal", "Evalúa armado/desarmado, dispara sirena local y envía alertas IP/LTE."],
+        ["Batería 12 V / 7 Ah", "Respaldo DC", "Entrega ~67.2 Wh útiles (~3.73 h a 18 W) al caer la red AC."],
+        ["Router LAN", "Salida primaria WAN", "Provee Ethernet primario hacia la central de monitoreo."],
+        ["Pasarela LTE", "Respaldo celular", "Toma el relevo si cae Ethernet o el ISP principal."]
+      ],
+      "ports": [
+        ["Sensores", "Bus/RF", "Panel", "Zonas 1–8", "Señal + alimentación DC baja"],
+        ["Batería 12 V", "Bornes", "Panel", "DC In", "Energía respaldo"],
+        ["Panel", "Eth0", "Router LAN", "LAN2", "Datos LAN (aviso primario)"],
+        ["Router LAN", "WAN", "ISP", "Eth", "WAN / Internet"],
+        ["Panel", "Serial/LTE", "Pasarela LTE", "SIM", "WAN celular respaldo"]
+      ],
+      "studentDecisions": [
+        "Explica cuándo el panel usa Ethernet, cuándo opera solo localmente y qué función cumple la pasarela LTE.",
+        "Calcula la autonomía aproximada con batería de 12 V / 7 Ah (80% útil) a 18 W.",
+        "Compara aviso local (sirena) vs. respaldo celular frente al requisito de que nadie pueda silenciar la alerta cortando la fibra."
+      ],
+      "design": "El panel opera localmente ante cualquier disparo (sirena y registro de evento) sin depender de Internet. Usa Ethernet como canal primario económico con supervisión constante (heartbeat) y conmuta a la pasarela LTE si no recibe ACK de la central tras el umbral acordado. Autonomía: 12 V × 7 Ah × 0.8 = 67.2 Wh → 67.2 / 18 W ≈ 3.73 h.",
+      "verification": "Rol instalador en papel: 1) Desconectar WAN del router y simular apertura de puerta → verificar que falla Ethernet y el evento llega por LTE con número de ticket y confirmación ACK. 2) Cortar energía AC → confirmar transición inmediata a batería y notificación 'AC fail' sin perder supervisión. 3) Restaurar ambos y verificar vuelta a canal primario.",
+      "inducedFault": "La SIM de la pasarela LTE está activa para datos pero tiene bloqueado el APN de la central (o sin saldo): en operación normal todo figura 'verde' por Ethernet, y el fallo solo se descubre al cortar WAN. Solución: prueba periódica mensual forzada por LTE.",
+      "rubric": "Diferenciación sensores/panel/pasarela/router (30 pts), cálculo de autonomía (25 pts), ensayo WAN+energía con confirmación ACK y falla inducida (30 pts), caso alternativo (15 pts).",
+      "alternative": "Si se añade una sirena exterior y radio adicional (+6 W → 24 W totales): la batería pasa de 3.73 h a 67.2 / 24 = 2.80 h. Si el contrato exige 4 h de autonomía, se requiere batería de mayor capacidad (ej. ≥ 12 Ah) aunque el diseño Ethernet/LTE no cambie."
+    },
+    {
+      "id": "rp-03",
+      "num": 3,
+      "level": "Inicial",
+      "title": "Wi-Fi de invitados en un café",
+      "figure": "redes/figuras/casos/caso-03.svg",
+      "problem": "Un café ofrece Wi-Fi gratuito a clientes, pero necesita impedir que un invitado vea o acceda a la caja registradora, el PC del encargado o la impresora de comandas.",
+      "assumptions": "Supuestos ficticios: 1 router con subinterfaces/ACL, 1 switch administrable 802.1Q con PoE y 1 AP con doble SSID; VLAN 10 Personal (10.10.10.0/24) y VLAN 20 Invitados (10.10.20.0/24).",
+      "equipment": [
+        ["Router + ACL", "Gateway y firewall", "Enruta ambas VLAN hacia Internet y aplica política de separación."],
+        ["SW-PoE", "Switch 802.1Q", "Mantiene puerto troncal al router y AP, y puertos de acceso V10 para caja/impresora."],
+        ["AP-Café", "Punto de acceso doble SSID", "Emite SSID 'Cafe-Staff' (VLAN 10) y 'Cafe-Invitados' (VLAN 20) con aislamiento de clientes."],
+        ["Caja + Impresora", "Equipos operativos", "Conectados por cable en acceso VLAN 10."]
+      ],
+      "ports": [
+        ["Router", "Gi0/0 (802.1Q)", "SW-PoE", "Gi0/1", "Datos (troncal VLAN 10, 20)"],
+        ["SW-PoE", "Gi0/2", "AP-Café", "Eth0", "Datos + PoE (troncal V10, V20)"],
+        ["SW-PoE", "Gi0/3..4", "Caja / Impresora", "Eth0", "Datos (acceso VLAN 10)"],
+        ["Router", "WAN", "ISP", "Eth", "WAN / Internet"]
+      ],
+      "studentDecisions": [
+        "¿Dónde aplicas la política de separación (en el AP, en el switch o en el router) y por qué?",
+        "Completa la matriz de tráfico permitido/denegado entre Invitados, Personal, Impresora e Internet.",
+        "Decide si conviene activar aislamiento entre clientes (client isolation) en el SSID de invitados."
+      ],
+      "design": "La separación de capa 2 se hace con VLAN 10/20 en switch y AP; la política de capa 3 (qué subred habla con cuál) se aplica en el router/firewall con reglas first-match: R1 deny 10.10.20.0/24 → 10.10.10.0/24; R2 permit 10.10.20.0/24 → 0.0.0.0/0 (solo Internet); R3 permit 10.10.10.0/24 → any. Además se activa client isolation en el SSID de invitados para impedir tráfico lateral entre clientes.",
+      "verification": "1) Desde un teléfono en 'Cafe-Invitados', comprobar navegación web (salida a Internet OK). 2) Intentar ping o conexión a la IP de la caja e impresora en 10.10.10.0/24 (bloqueado por R1). 3) Desde el equipo del personal en VLAN 10, confirmar impresión normal y acceso a Internet.",
+      "inducedFault": "Alguien deja el puerto Gi0/2 del AP como acceso VLAN 10 en vez de troncal 802.1Q: los invitados pierden red o caen dentro de la VLAN 10 de caja e impresoras. Se detecta revisando la IP asignada a un invitado (10.10.10.x en lugar de 10.10.20.x).",
+      "rubric": "Diseño VLAN/troncal/PoE (30 pts), matriz y ubicación correcta de ACL (30 pts), pruebas de aislamiento y detección de falla inducida (25 pts), alternativa (15 pts).",
+      "alternative": "Si el café quiere un portal cautivo con cupón horario para invitados y límite de ancho de banda: la topología física y VLAN 10/20 se conservan iguales; solo se añade política de QoS/portal cautivo en el router/controlador sobre VLAN 20."
+    },
+    {
+      "id": "rp-04",
+      "num": 4,
+      "level": "Inicial",
+      "title": "Impresión en una oficina",
+      "figure": "redes/figuras/casos/caso-04.svg",
+      "problem": "Una oficina pequeña comparte una impresora de red entre varios puestos y sufre cortes frecuentes donde 'de repente nadie imprime' tras cortes de luz.",
+      "assumptions": "Supuestos ficticios: subred 10.20.1.0/24; router con DHCP; switch 24p sin PoE; PC-1 (.11), PC-2 (.12) e impresora con reserva DHCP fija 10.20.1.50 asociada a su MAC; alimentación AC independiente.",
+      "equipment": [
+        ["PC-1, PC-2", "Puestos autorizados", "Configurados para imprimir hacia IP fija 10.20.1.50 (puerto TCP 9100/IPP)."],
+        ["SW-Oficina", "Switch 24p sin PoE", "Interconecta ambos puestos, router e impresora."],
+        ["Impresora Red", "Equipo compartido", "Recibe energía AC propia y dirección estable por reserva DHCP."],
+        ["Router / DHCP", "Servidor DHCP local", "Mantiene tabla de reserva MAC → 10.20.1.50."]
+      ],
+      "ports": [
+        ["PC-1", "Eth0", "SW-Oficina", "Fa0/1", "Datos LAN"],
+        ["PC-2", "Eth0", "SW-Oficina", "Fa0/2", "Datos LAN"],
+        ["Impresora", "Eth0", "SW-Oficina", "Fa0/10", "Datos LAN"],
+        ["Router", "LAN1", "SW-Oficina", "Gi0/1", "Datos LAN"],
+        ["Toma AC", "AC", "Impresora", "AC In", "Energía AC"]
+      ],
+      "studentDecisions": [
+        "¿Eliges IP estática configurada en la impresora o reserva DHCP en el router? Indica ventajas de gestión de cada una.",
+        "Antes de leer la solución, escribe cómo distinguirías entre (a) impresora apagada, (b) IP cambiada y (c) cola detenida en el PC."
+      ],
+      "design": "Reserva DHCP por MAC → 10.20.1.50 en el router: evita conflictos con el pool dinámico, centraliza el inventario y se conserva al reiniciar la impresora. Contraste de señales: (a) equipo apagado: LED Fa0/10 apagado + sin ARP/ping; (b) IP cambiada: LED encendido pero .50 no responde y aparece otra IP en tabla de concesiones DHCP con la MAC de la impresora; (c) cola detenida: ping a .50 responde OK y TCP/9100 responde, pero los trabajos quedan 'en pausa/error' en el PC.",
+      "verification": "1) Comprobar estado físico Fa0/10 (up/up) y concesión fija .50. 2) Enviar página de prueba desde PC-1 y PC-2. 3) Reiniciar la impresora y verificar que conserva .50 y ambos puestos vuelven a imprimir.",
+      "inducedFault": "Se reemplazó el router sin migrar la reserva DHCP; la impresora tomó .73 mientras PC-1 y PC-2 siguen apuntando a .50. Se diagnostica comparando MAC en la tabla DHCP vs. la IP configurada en el puerto TCP/IP del PC.",
+      "rubric": "Asignación estable justificada (30 pts), tabla de contraste de las 3 señales (30 pts), prueba desde 2 puestos + falla inducida (25 pts), alternativa (15 pts).",
+      "alternative": "Si la oficina exige que invitados no puedan imprimir: se mantiene la reserva DHCP de la impresora pero se mueve a VLAN 10 separada de invitados (VLAN 20) con ACL en el router, combinando el patrón del Caso 3."
+    }
+  ]
+}

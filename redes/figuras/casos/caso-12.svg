@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 242" role="img" aria-labelledby="c12-t c12-d">
+  <title id="c12-t">Oficina que agrega un switch</title>
+  <desc id="c12-d">Switch A existente (16p, 15 ocupados) unido por un único enlace Gi0/16↔Gi0/16 a Switch B nuevo (8 PCs + 1 AP), evitando bucles.</desc>
+  <g font-family="system-ui, sans-serif" font-size="11.5" fill="currentColor">
+    <rect x="8" y="8" width="664" height="200" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.28"/>
+    <rect x="28" y="30" width="124" height="36" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <text x="90" y="45" text-anchor="middle" font-weight="700">Router LAN</text>
+    <text x="90" y="59" text-anchor="middle" font-size="10" fill-opacity="0.82">10.60.0.1/24</text>
+    <rect x="28" y="108" width="142" height="48" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <text x="99" y="129" text-anchor="middle" font-weight="700">SW-A (16p)</text>
+    <text x="99" y="143" text-anchor="middle" font-size="10" fill-opacity="0.82">14 PCs + Rtr + Uplink</text>
+    <line x1="90" y1="66" x2="90" y2="108" stroke="currentColor" stroke-width="2"/>
+    <text x="110" y="90" text-anchor="middle" font-size="10" font-weight="600">p15</text>
+    <rect x="296" y="108" width="142" height="48" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <text x="367" y="129" text-anchor="middle" font-weight="700">SW-B nuevo (16p)</text>
+    <text x="367" y="143" text-anchor="middle" font-size="10" fill-opacity="0.82">8 PCs + AP + Uplink</text>
+    <line x1="170" y1="132" x2="296" y2="132" stroke="currentColor" stroke-width="2"/>
+    <text x="233" y="122" text-anchor="middle" font-size="10" font-weight="600">1 Gbps · p16↔p16</text>
+    <line x1="170" y1="150" x2="296" y2="150" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <text x="233" y="166" text-anchor="middle" font-size="10">✕ NO duplicar cable sin STP/LACP</text>
+    <rect x="510" y="56" width="126" height="38" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <text x="573" y="72" text-anchor="middle" font-weight="700">8 PCs nuevos</text>
+    <text x="573" y="86" text-anchor="middle" font-size="10" fill-opacity="0.82">Puertos 1–8</text>
+    <rect x="510" y="132" width="126" height="38" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <text x="573" y="148" text-anchor="middle" font-weight="700">AP nuevo (PoE)</text>
+    <text x="573" y="162" text-anchor="middle" font-size="10" fill-opacity="0.82">Inyector/PoE p9</text>
+    <line x1="438" y1="120" x2="510" y2="75" stroke="currentColor" stroke-width="2"/>
+    <text x="474" y="92.5" text-anchor="middle" font-size="10" font-weight="600">8p</text>
+    <line x1="438" y1="144" x2="510" y2="151" stroke="currentColor" stroke-width="2" stroke-dasharray="5 3"/>
+    <text x="474" y="142.5" text-anchor="middle" font-size="10" font-weight="600">PoE</text>
+    
+  <g transform="translate(18,224)" font-size="10.5">
+    <line x1="0" y1="0" x2="28" y2="0" stroke="currentColor" stroke-width="2.2"/>
+    <text x="34" y="4">Datos LAN</text>
+    <line x1="112" y1="0" x2="140" y2="0" stroke="currentColor" stroke-width="2.2" stroke-dasharray="5 3"/>
+    <text x="146" y="4">Datos + PoE / Energía</text>
+    <line x1="286" y1="0" x2="314" y2="0" stroke="currentColor" stroke-width="2.2" stroke-dasharray="8 3 2 3"/>
+    <text x="320" y="4">WAN / Internet / Respaldo</text>
+  </g>
+  </g>
+</svg>
