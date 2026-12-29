@@ -16,8 +16,8 @@ console.log("=== TESTS UNITARIOS: Validador de Mazos Anki ===");
 test("Mazos A1 versionados cumplen IDs únicos, campos completos, autor/licencia y cero duplicados", () => {
   const res = validateDeckFiles(undefined, { requireAudio: true, allowPendingAudio: true });
   assert.equal(res.ok, true, JSON.stringify(res.results, null, 2));
-  assert.equal(res.results[0].count, 119);
-  assert.equal(res.results[1].count, 56);
+  assert.equal(res.results[0].count, 135);
+  assert.equal(res.results[1].count, 62);
 });
 
 test("Tema piloto «La casa» agrupa 30 palabras, 6 escenas <= 180 KB y 20 listening vinculados", () => {
@@ -208,13 +208,41 @@ test("Temario interno A1–C2 y 5 temas A1 listos reutilizan GUIDs existentes", 
       assert.ok(t.id && t.title && t.canDo, `Tema incompleto en ${lvl}`);
     }
   }
-  assert.equal(topicsFile.topics.length, 5, "A1 expone los 5 temas con contenido utilizable");
+  assert.equal(topicsFile.topics.length, 6, "A1 expone los 6 temas con contenido utilizable");
   for (const t of topicsFile.topics) {
     assert.ok(t.canDo && t.canDo.length > 15, `Falta canDo en ${t.id}`);
     const vList = Array.isArray(t.items) ? t.items.map((it) => it.guid) : (t.vocabGuids || []);
     assert.equal(new Set(vList).size, vList.length, `GUIDs vocab duplicados en ${t.id}`);
     for (const g of vList) assert.ok(vocabGuids.has(g), `GUID vocab inexistente ${g} en ${t.id}`);
     for (const g of t.listeningGuids || []) assert.ok(listenGuids.has(g), `GUID listening inexistente ${g} en ${t.id}`);
+  }
+});
+
+test("Todos los niveles A1–C2 exponen temas ready válidos sin duplicados", () => {
+  const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "../..");
+  for (const lvl of ["a1", "a2", "b1", "b2", "c1", "c2"]) {
+    const tData = JSON.parse(fs.readFileSync(path.join(root, `ingles/data/anki-${lvl}-topics.json`), "utf8"));
+    const vData = JSON.parse(fs.readFileSync(path.join(root, `ingles/data/anki-${lvl}-vocab.json`), "utf8"));
+    const lData = JSON.parse(fs.readFileSync(path.join(root, `ingles/data/anki-${lvl}-listening.json`), "utf8"));
+    const vGuids = new Set(vData.cards.map((c) => c.guid));
+    const lGuids = new Set(lData.cards.map((c) => c.guid));
+    assert.equal(tData.level, lvl.toUpperCase());
+    assert.ok(tData.topics.length >= 6, `${lvl.toUpperCase()} debe tener >= 6 temas`);
+    assert.equal(lData.audioMode, "browser");
+    for (const t of tData.topics) {
+      assert.equal(t.status || "ready", "ready");
+      const vList = [...new Set([...(t.vocabGuids || []), ...((t.items || []).map((i) => i.guid))])];
+      assert.ok(vList.length >= 12, `${lvl}:${t.id} debe tener >= 12 vocab`);
+      assert.ok((t.listeningGuids || []).length >= 5, `${lvl}:${t.id} debe tener >= 5 audio`);
+      for (const g of vList) assert.ok(vGuids.has(g), `Vocab inexistente ${g} en ${lvl}:${t.id}`);
+      for (const g of t.listeningGuids) assert.ok(lGuids.has(g), `Audio inexistente ${g} en ${lvl}:${t.id}`);
+      if (t.scenes) {
+        for (const rel of Object.values(t.scenes)) {
+          const abs = path.resolve(root, "ingles/anki", rel);
+          assert.ok(fs.existsSync(abs), `Falta SVG ${rel}`);
+        }
+      }
+    }
   }
 });
 
@@ -254,4 +282,4 @@ test("Temas B1 Preliminary cubren 8 áreas listas, SVG livianos y audio válido"
   }
 });
 
-console.log(`✅ ${passed}/9 pruebas de validador de mazos Anki pasaron.`);
+console.log(`✅ ${passed}/10 pruebas de validador de mazos Anki pasaron.`);

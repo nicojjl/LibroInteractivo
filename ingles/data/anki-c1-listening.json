@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "version": 2,
+  "version": 3,
   "deckId": "deck:c1-listening-40",
-  "title": "C1 · Listening avanzado y registro (40 tarjetas)",
+  "title": "C1 · Listening (46 tarjetas)",
   "description": "Cuarenta oraciones de nivel C1 con colocaciones, expresiones idiomáticas y variación de registro para escuchar y transcribir.",
   "level": "C1",
   "modelType": "listening",
@@ -455,6 +455,108 @@
       "translationEs": "La sensibilidad al matiz cultural es indispensable al traducir prosa idiomática.",
       "collocation": "cultural nuance / prove indispensable",
       "register": "formal / literario"
+    },
+    {
+      "guid": "c1l-041",
+      "level": "C1",
+      "activityType": "comprehension",
+      "speakerFormat": "Comité",
+      "target": "I share the panel's enthusiasm for broader access to public archives; however, I stop short of endorsing an immediate launch without a clear privacy caveat.",
+      "prompt": "¿Cuál es la postura exacta del hablante?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Acuerdo parcial: apoya la idea, pero exige resguardos de privacidad antes de lanzar."
+        },
+        {
+          "id": "b",
+          "text": "Rechazo absoluto al acceso público."
+        },
+        {
+          "id": "c",
+          "text": "Aprobación incondicional para lanzar hoy mismo."
+        }
+      ],
+      "correctOptionId": "a",
+      "answerExplanation": "Combina apoyo («share the panel's enthusiasm») con reserva explícita («stop short of endorsing... without a clear privacy caveat»).",
+      "translationEs": "Comparto el entusiasmo del panel por ampliar el acceso a los archivos públicos; sin embargo, no llego a respaldar un lanzamiento inmediato sin una salvedad clara sobre privacidad."
+    },
+    {
+      "guid": "c1l-042",
+      "level": "C1",
+      "activityType": "comprehension",
+      "speakerFormat": "Seminario",
+      "target": "Early numbers appear promising, yet it remains to be seen whether subsequent trials will bear out that trend once seasonal variance is controlled.",
+      "prompt": "¿Qué función comunicativa cumple el enunciado?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Celebrar una conclusión definitiva."
+        },
+        {
+          "id": "b",
+          "text": "Graduar la certeza y señalar que faltan pruebas antes de concluir."
+        },
+        {
+          "id": "c",
+          "text": "Descartar toda investigación futura."
+        }
+      ],
+      "correctOptionId": "b",
+      "answerExplanation": "Expresiones como «appear promising», «it remains to be seen» y «bear out» expresan cautela metodológica.",
+      "translationEs": "Las cifras iniciales parecen prometedoras, aunque queda por ver si los ensayos posteriores confirmarán esa tendencia una vez controlada la variación estacional."
+    },
+    {
+      "guid": "c1l-043",
+      "level": "C1",
+      "activityType": "comprehension",
+      "speakerFormat": "Reunión",
+      "target": "Calling last quarter's delay a seemingly trivial hiccup overlooks the downstream costs absorbed by support teams.",
+      "prompt": "¿Cuál es el propósito de usar «seemingly trivial»?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Restar importancia al problema."
+        },
+        {
+          "id": "b",
+          "text": "Ironizar o cuestionar la idea de que el retraso haya sido menor."
+        },
+        {
+          "id": "c",
+          "text": "Confirmar que no hubo costos adicionales."
+        }
+      ],
+      "correctOptionId": "b",
+      "answerExplanation": "Contrasta «seemingly trivial» con «overlooks the downstream costs» para señalar que el problema sí fue serio.",
+      "translationEs": "Llamar al retraso del trimestre pasado un contratiempo aparentemente trivial ignora los costos posteriores absorbidos por los equipos de soporte."
+    },
+    {
+      "guid": "c1l-044",
+      "level": "C1",
+      "target": "The pilot is encouraging, yet it is by no means conclusive.",
+      "acceptedAnswers": [
+        "The pilot is encouraging, yet it is by no means conclusive."
+      ],
+      "translationEs": "El piloto es alentador, aunque de ningún modo concluyente."
+    },
+    {
+      "guid": "c1l-045",
+      "level": "C1",
+      "target": "Notwithstanding earlier setbacks, the team delivered every milestone on schedule.",
+      "acceptedAnswers": [
+        "Notwithstanding earlier setbacks, the team delivered every milestone on schedule."
+      ],
+      "translationEs": "A pesar de los contratiempos previos, el equipo entregó cada hito a tiempo."
+    },
+    {
+      "guid": "c1l-046",
+      "level": "C1",
+      "target": "Avoid making categorical claims when the sample remains relatively small.",
+      "acceptedAnswers": [
+        "Avoid making categorical claims when the sample remains relatively small."
+      ],
+      "translationEs": "Evita hacer afirmaciones categóricas cuando la muestra sigue siendo relativamente pequeña."
     }
   ],
   "audioMode": "browser",

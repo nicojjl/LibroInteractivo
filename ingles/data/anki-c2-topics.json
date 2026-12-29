@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 2,
+  "level": "C2",
+  "deckId": "deck:c2-vocab-100",
+  "listeningDeckId": "deck:c2-listening-40",
+  "pronunciationVariants": [
+    "en-US",
+    "en-GB"
+  ],
+  "topics": [
+    {
+      "id": "connotacion",
+      "deckId": "deck:c2-vocab-100",
+      "listeningDeckId": "deck:c2-listening-40",
+      "title": "Connotación y elección precisa",
+      "status": "ready",
+      "canDo": "Elegir entre sinónimos cercanos según su carga valorativa y efecto en el lector.",
+      "vocabGuids": [
+        "c2v-001",
+        "c2v-002",
+        "c2v-004",
+        "c2v-005",
+        "c2v-006",
+        "c2v-011",
+        "c2v-012",
+        "c2v-014",
+        "c2v-016",
+        "c2v-018",
+        "c2v-020",
+        "c2v-023",
+        "c2v-031",
+        "c2v-036",
+        "c2v-039",
+        "c2v-101",
+        "c2v-102",
+        "c2v-105",
+        "c2v-106"
+      ],
+      "listeningGuids": [
+        "c2l-001",
+        "c2l-010",
+        "c2l-016",
+        "c2l-023",
+        "c2l-031",
+        "c2l-044",
+        "c2l-046"
+      ]
+    },
+    {
+      "id": "ironia-y-humor",
+      "deckId": "deck:c2-vocab-100",
+      "listeningDeckId": "deck:c2-listening-40",
+      "title": "Ironía, tono y distancia",
+      "status": "ready",
+      "canDo": "Detectar ironía, tono cortante, cortesía aparente y contraste entre forma y crítica.",
+      "vocabGuids": [
+        "c2v-003",
+        "c2v-007",
+        "c2v-009",
+        "c2v-017",
+        "c2v-021",
+        "c2v-022",
+        "c2v-032",
+        "c2v-033",
+        "c2v-041",
+        "c2v-043",
+        "c2v-049",
+        "c2v-053",
+        "c2v-066",
+        "c2v-071",
+        "c2v-073",
+        "c2v-103"
+      ],
+      "listeningGuids": [
+        "c2l-006",
+        "c2l-012",
+        "c2l-019",
+        "c2l-026",
+        "c2l-035",
+        "c2l-041"
+      ]
+    },
+    {
+      "id": "cambios-de-registro",
+      "deckId": "deck:c2-vocab-100",
+      "listeningDeckId": "deck:c2-listening-40",
+      "title": "Cambios de registro",
+      "status": "ready",
+      "canDo": "Alternar registro editorial, analítico y coloquial con intención y control de efecto.",
+      "vocabGuids": [
+        "c2v-010",
+        "c2v-019",
+        "c2v-024",
+        "c2v-027",
+        "c2v-030",
+        "c2v-038",
+        "c2v-045",
+        "c2v-046",
+        "c2v-060",
+        "c2v-061",
+        "c2v-067",
+        "c2v-069",
+        "c2v-070",
+        "c2v-077",
+        "c2v-104",
+        "c2v-107"
+      ],
+      "listeningGuids": [
+        "c2l-002",
+        "c2l-008",
+        "c2l-014",
+        "c2l-022",
+        "c2l-030",
+        "c2l-042"
+      ]
+    },
+    {
+      "id": "implicaturas",
+      "deckId": "deck:c2-vocab-100",
+      "listeningDeckId": "deck:c2-listening-40",
+      "title": "Implicaturas y dobles sentidos",
+      "status": "ready",
+      "canDo": "Inferir supuestos implícitos sin sobrerinterpretar y evaluar ambigüedad intencional.",
+      "vocabGuids": [
+        "c2v-029",
+        "c2v-034",
+        "c2v-035",
+        "c2v-044",
+        "c2v-058",
+        "c2v-059",
+        "c2v-063",
+        "c2v-065",
+        "c2v-068",
+        "c2v-072",
+        "c2v-082",
+        "c2v-083",
+        "c2v-084",
+        "c2v-086",
+        "c2v-099",
+        "c2v-111"
+      ],
+      "listeningGuids": [
+        "c2l-004",
+        "c2l-007",
+        "c2l-015",
+        "c2l-024",
+        "c2l-034",
+        "c2l-038"
+      ]
+    },
+    {
+      "id": "retorica",
+      "deckId": "deck:c2-vocab-100",
+      "listeningDeckId": "deck:c2-listening-40",
+      "title": "Retórica, argumentación y síntesis",
+      "status": "ready",
+      "canDo": "Construir síntesis matizadas y ponderar compensaciones con precisión retórica.",
+      "vocabGuids": [
+        "c2v-008",
+        "c2v-015",
+        "c2v-025",
+        "c2v-026",
+        "c2v-028",
+        "c2v-040",
+        "c2v-047",
+        "c2v-051",
+        "c2v-052",
+        "c2v-054",
+        "c2v-057",
+        "c2v-064",
+        "c2v-074",
+        "c2v-076",
+        "c2v-080",
+        "c2v-108",
+        "c2v-112"
+      ],
+      "listeningGuids": [
+        "c2l-003",
+        "c2l-009",
+        "c2l-017",
+        "c2l-028",
+        "c2l-036",
+        "c2l-045"
+      ]
+    },
+    {
+      "id": "idiomatismos",
+      "deckId": "deck:c2-vocab-100",
+      "listeningDeckId": "deck:c2-listening-40",
+      "title": "Idiomatismos y lenguaje figurado",
+      "status": "ready",
+      "canDo": "Usar e interpretar metáforas y locuciones idiomáticas solo cuando aportan precisión.",
+      "vocabGuids": [
+        "c2v-081",
+        "c2v-085",
+        "c2v-087",
+        "c2v-088",
+        "c2v-089",
+        "c2v-090",
+        "c2v-091",
+        "c2v-092",
+        "c2v-093",
+        "c2v-094",
+        "c2v-095",
+        "c2v-096",
+        "c2v-097",
+        "c2v-098",
+        "c2v-100",
+        "c2v-109",
+        "c2v-110"
+      ],
+      "listeningGuids": [
+        "c2l-005",
+        "c2l-011",
+        "c2l-020",
+        "c2l-029",
+        "c2l-037",
+        "c2l-043"
+      ]
+    }
+  ]
+}

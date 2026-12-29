@@ -10,87 +10,87 @@
         "id": "la-casa",
         "title": "La casa y sus objetos",
         "canDo": "Ubicar habitaciones, muebles y objetos cotidianos de la casa y reconocer dónde están en frases breves.",
-        "listeningGoal": "Ubicar un objeto y seguir indicaciones breves dentro de la casa.",
+        "listeningGoal": "Practicar comprensión y dictado de la casa y sus objetos.",
         "status": "ready"
       },
       {
         "id": "familia-y-personas",
         "title": "Familia y personas",
         "canDo": "Saludar, presentarte y reconocer quién es quién en la familia y en el entorno cercano.",
-        "listeningGoal": "Reconocer nombres, relaciones familiares y saludos básicos.",
+        "listeningGoal": "Practicar comprensión y dictado de familia y personas.",
         "status": "ready"
       },
       {
         "id": "rutina-y-horas",
         "title": "Rutina, horas y fechas",
         "canDo": "Hablar de acciones cotidianas, momentos del día, frecuencias y horas básicas.",
-        "listeningGoal": "Anotar una hora y detectar cuándo ocurre una actividad.",
+        "listeningGoal": "Practicar comprensión y dictado de rutina, horas y fechas.",
         "status": "ready"
       },
       {
         "id": "comida-y-compras",
         "title": "Comida y compras",
         "canDo": "Identificar alimentos y comidas diarias, expresar preferencias y entender preguntas de precio.",
-        "listeningGoal": "Entender un precio y reconocer pedidos sencillos.",
+        "listeningGoal": "Practicar comprensión y dictado de comida y compras.",
         "status": "ready"
       },
       {
         "id": "ciudad-y-direcciones",
         "title": "Ciudad y direcciones",
         "canDo": "Reconocer lugares de la ciudad, medios de transporte y seguir dos indicaciones simples.",
-        "listeningGoal": "Seguir dos indicaciones y ubicar un destino o transporte.",
+        "listeningGoal": "Practicar comprensión y dictado de ciudad y direcciones.",
         "status": "ready"
       },
       {
         "id": "ropa-clima-colores",
         "title": "Ropa, clima y colores",
         "canDo": "Reconocer prendas básicas, colores y clima para saber qué ropa se necesita.",
-        "listeningGoal": "Reconocer el clima mencionado y qué ropa hace falta.",
-        "status": "planned"
+        "listeningGoal": "Practicar comprensión y dictado de ropa, clima y colores.",
+        "status": "ready"
       }
     ],
     "A2": [
       {
         "id": "viajes-y-alojamiento",
         "title": "Viajes y alojamiento",
-        "canDo": "Resolver reservas, horarios de traslado y preguntas frecuentes en un viaje.",
-        "listeningGoal": "Entender una reserva y sus datos clave.",
-        "status": "planned"
+        "canDo": "Resolver reservas, pedir indicaciones y manejar datos básicos de un viaje.",
+        "listeningGoal": "Practicar comprensión y dictado de viajes y alojamiento.",
+        "status": "ready"
       },
       {
         "id": "restaurante",
         "title": "Restaurante y preferencias",
-        "canDo": "Pedir comida, aclarar restricciones y resolver cambios en un pedido.",
-        "listeningGoal": "Reconocer un cambio o preferencia en un pedido.",
-        "status": "planned"
+        "canDo": "Pedir comida, indicar restricciones y cambiar la hora de una reserva.",
+        "listeningGoal": "Practicar comprensión y dictado de restaurante y preferencias.",
+        "status": "ready"
       },
       {
         "id": "salud-y-citas",
         "title": "Salud y citas",
-        "canDo": "Describir síntomas simples, agendar una hora y seguir indicaciones médicas básicas.",
-        "listeningGoal": "Anotar instrucciones y horario de una cita.",
-        "status": "planned"
+        "canDo": "Describir molestias simples, cambiar una cita y anotar instrucciones médicas.",
+        "listeningGoal": "Practicar comprensión y dictado de salud y citas.",
+        "status": "ready"
       },
       {
         "id": "estudios-y-horarios",
         "title": "Estudios y horarios",
-        "canDo": "Organizar clases, tareas y cambios de horario con vocabulario cotidiano.",
-        "listeningGoal": "Detectar un cambio de horario o sala.",
-        "status": "planned"
+        "canDo": "Organizar clases, pedir explicaciones y detectar cambios de horario o sala.",
+        "listeningGoal": "Practicar comprensión y dictado de estudios y horarios.",
+        "status": "ready"
       },
       {
         "id": "compras-y-devoluciones",
         "title": "Compras y devoluciones",
-        "canDo": "Comparar opciones, pedir una talla o solicitar un cambio o devolución.",
-        "listeningGoal": "Identificar el motivo de un cambio o devolución.",
-        "status": "planned"
+        "canDo": "Comparar precios, pedir talla, entender condiciones y solicitar devolución básica.",
+        "listeningGoal": "Practicar comprensión y dictado de compras y devoluciones.",
+        "status": "ready"
       },
       {
         "id": "tiempo-libre-y-planes",
         "title": "Tiempo libre y planes",
-        "canDo": "Proponer, aceptar o reprogramar panoramas y actividades con amigos.",
-        "listeningGoal": "Confirmar planes, lugar y hora acordada.",
-        "status": "planned"
+        "canDo": "Invitar, contar experiencias pasadas y confirmar planes con hora y clima.",
+        "listeningGoal": "Practicar comprensión y dictado de tiempo libre y planes.",
+        "status": "ready"
       }
     ],
     "B1": [
@@ -155,132 +155,132 @@
       {
         "id": "argumentacion",
         "title": "Argumentación y debate",
-        "canDo": "Distinguir una tesis, la evidencia que la apoya y los contraargumentos.",
-        "listeningGoal": "Distinguir afirmaciones generales de ejemplos concretos.",
-        "status": "planned"
+        "canDo": "Distinguir tesis, evidencia y contraargumentos usando conectores y reformulación.",
+        "listeningGoal": "Practicar comprensión y dictado de argumentación y debate.",
+        "status": "ready"
       },
       {
         "id": "noticias-y-medios",
         "title": "Noticias y medios",
-        "canDo": "Resumir un hecho, separar datos verificables de valoración e identificar fuentes.",
-        "listeningGoal": "Recuperar datos clave de una explicación informativa.",
-        "status": "planned"
+        "canDo": "Evaluar fuentes, detectar titulares engañosos y separar datos de valoración.",
+        "listeningGoal": "Practicar comprensión y dictado de noticias y medios.",
+        "status": "ready"
       },
       {
         "id": "divulgacion-cientifica",
         "title": "Ciencia y divulgación",
-        "canDo": "Interpretar resultados, variables y límites de una conclusión divulgativa.",
-        "listeningGoal": "Separar hallazgo, método y límite en una explicación breve.",
-        "status": "planned"
+        "canDo": "Explicar hipótesis, métodos, resultados y límites con vocabulario preciso.",
+        "listeningGoal": "Practicar comprensión y dictado de ciencia y divulgación.",
+        "status": "ready"
       },
       {
         "id": "negociacion",
         "title": "Negociación y trabajo en equipo",
-        "canDo": "Negociar plazos, alcances y acuerdos explicitando concesiones.",
-        "listeningGoal": "Identificar qué alternativa se acepta y bajo qué condiciones.",
-        "status": "planned"
+        "canDo": "Negociar soluciones y condiciones explícitas equilibrando empleo y vida personal.",
+        "listeningGoal": "Practicar comprensión y dictado de negociación y trabajo en equipo.",
+        "status": "ready"
       },
       {
         "id": "ambiente-y-politicas",
         "title": "Ambiente y políticas públicas",
-        "canDo": "Analizar medidas, costos, impactos y objetivos de políticas públicas.",
-        "listeningGoal": "Reconocer tensiones entre metas y restricciones.",
-        "status": "planned"
+        "canDo": "Comparar medidas ambientales, consumo, costos e impactos de largo plazo.",
+        "listeningGoal": "Practicar comprensión y dictado de ambiente y políticas públicas.",
+        "status": "ready"
       },
       {
         "id": "proyectos-y-decisiones",
         "title": "Proyectos y decisiones técnicas",
-        "canDo": "Justificar decisiones técnicas comparando compensaciones y riesgos.",
-        "listeningGoal": "Identificar criterios decisivos y riesgos asumidos.",
-        "status": "planned"
+        "canDo": "Justificar compensaciones entre alcance, viabilidad, consistencia y desempeño.",
+        "listeningGoal": "Practicar comprensión y dictado de proyectos y decisiones técnicas.",
+        "status": "ready"
       }
     ],
     "C1": [
       {
         "id": "registro-academico",
         "title": "Registro académico y profesional",
-        "canDo": "Elegir formulaciones precisas según audiencia académica o profesional.",
-        "listeningGoal": "Detectar desajustes de registro y tono formal.",
-        "status": "planned"
+        "canDo": "Adaptar la precisión léxica y el nivel de formalidad a informes, comités y artículos.",
+        "listeningGoal": "Practicar comprensión y dictado de registro académico y profesional.",
+        "status": "ready"
       },
       {
         "id": "acuerdo-y-desacuerdo",
         "title": "Acuerdo y desacuerdo matizado",
-        "canDo": "Expresar reservas y suavizar críticas sin perder claridad.",
-        "listeningGoal": "Reconocer reservas o desacuerdos indirectos.",
-        "status": "planned"
+        "canDo": "Expresar reservas, acuerdo parcial y críticas fundamentadas sin sonar categórico.",
+        "listeningGoal": "Practicar comprensión y dictado de acuerdo y desacuerdo matizado.",
+        "status": "ready"
       },
       {
         "id": "evidencia-e-incertidumbre",
         "title": "Evidencia e incertidumbre",
-        "canDo": "Graduar certeza, hipótesis y cautela con marcadores precisos.",
-        "listeningGoal": "Distinguir certeza de especulación en un enunciado.",
-        "status": "planned"
+        "canDo": "Graduar certeza, atribuir resultados con cautela y detectar afirmaciones categóricas.",
+        "listeningGoal": "Practicar comprensión y dictado de evidencia e incertidumbre.",
+        "status": "ready"
       },
       {
         "id": "colocaciones",
         "title": "Colocaciones en contexto",
-        "canDo": "Combinar sustantivos, verbos y adjetivos con naturalidad en contexto.",
-        "listeningGoal": "Detectar combinaciones idiomáticas en uso real.",
-        "status": "planned"
+        "canDo": "Combinar verbos, sustantivos y locuciones con naturalidad en textos complejos.",
+        "listeningGoal": "Practicar comprensión y dictado de colocaciones en contexto.",
+        "status": "ready"
       },
       {
         "id": "presentaciones-y-preguntas",
         "title": "Presentaciones y preguntas",
-        "canDo": "Estructurar transiciones, matizar respuestas y manejar objeciones.",
-        "listeningGoal": "Identificar el foco real de una pregunta compleja.",
-        "status": "planned"
+        "canDo": "Estructurar transiciones, matizar respuestas y evaluar objeciones en público.",
+        "listeningGoal": "Practicar comprensión y dictado de presentaciones y preguntas.",
+        "status": "ready"
       },
       {
         "id": "lenguaje-indirecto",
         "title": "Implicaciones y lenguaje indirecto",
-        "canDo": "Interpretar lo que se sugiere sin afirmarse explícitamente.",
-        "listeningGoal": "Explicar qué sugiere un hablante a partir de pistas del texto.",
-        "status": "planned"
+        "canDo": "Interpretar ironía, postura implícita y locuciones idiomáticas en contexto.",
+        "listeningGoal": "Practicar comprensión y dictado de implicaciones y lenguaje indirecto.",
+        "status": "ready"
       }
     ],
     "C2": [
       {
         "id": "connotacion",
         "title": "Connotación y elección precisa",
-        "canDo": "Elegir entre sinónimos cercanos según matiz y valoración.",
-        "listeningGoal": "Distinguir sentidos cercanos por la carga connotativa.",
-        "status": "planned"
+        "canDo": "Elegir entre sinónimos cercanos según su carga valorativa y efecto en el lector.",
+        "listeningGoal": "Practicar comprensión y dictado de connotación y elección precisa.",
+        "status": "ready"
       },
       {
         "id": "ironia-y-humor",
-        "title": "Ironía y humor",
-        "canDo": "Reconocer ironía y contraste entre lo dicho y la intención comunicativa.",
-        "listeningGoal": "Interpretar ironía con pistas suficientes de contexto.",
-        "status": "planned"
+        "title": "Ironía, tono y distancia",
+        "canDo": "Detectar ironía, tono cortante, cortesía aparente y contraste entre forma y crítica.",
+        "listeningGoal": "Practicar comprensión y dictado de ironía, tono y distancia.",
+        "status": "ready"
       },
       {
         "id": "cambios-de-registro",
         "title": "Cambios de registro",
-        "canDo": "Alternar entre registros coloquial, profesional y elevado con intención.",
-        "listeningGoal": "Reconocer cambios de actitud o registro dentro de un diálogo.",
-        "status": "planned"
+        "canDo": "Alternar registro editorial, analítico y coloquial con intención y control de efecto.",
+        "listeningGoal": "Practicar comprensión y dictado de cambios de registro.",
+        "status": "ready"
       },
       {
         "id": "implicaturas",
         "title": "Implicaturas y dobles sentidos",
-        "canDo": "Inferir supuestos implícitos y dobles sentidos apoyados en evidencia.",
-        "listeningGoal": "Identificar la implicatura exacta sin sobrerinterpretar.",
-        "status": "planned"
+        "canDo": "Inferir supuestos implícitos sin sobrerinterpretar y evaluar ambigüedad intencional.",
+        "listeningGoal": "Practicar comprensión y dictado de implicaturas y dobles sentidos.",
+        "status": "ready"
       },
       {
         "id": "retorica",
-        "title": "Retórica y estilo",
-        "canDo": "Analizar cómo ritmo, énfasis y estructura moldean el efecto del mensaje.",
-        "listeningGoal": "Explicar cómo la elección verbal altera el tono.",
-        "status": "planned"
+        "title": "Retórica, argumentación y síntesis",
+        "canDo": "Construir síntesis matizadas y ponderar compensaciones con precisión retórica.",
+        "listeningGoal": "Practicar comprensión y dictado de retórica, argumentación y síntesis.",
+        "status": "ready"
       },
       {
         "id": "idiomatismos",
-        "title": "Idiomatismos según contexto",
-        "canDo": "Usar e interpretar expresiones idiomáticas sin forzarlas fuera de registro.",
-        "listeningGoal": "Reconocer el valor exacto de un idiomatismo según el contexto.",
-        "status": "planned"
+        "title": "Idiomatismos y lenguaje figurado",
+        "canDo": "Usar e interpretar metáforas y locuciones idiomáticas solo cuando aportan precisión.",
+        "listeningGoal": "Practicar comprensión y dictado de idiomatismos y lenguaje figurado.",
+        "status": "ready"
       }
     ]
   }

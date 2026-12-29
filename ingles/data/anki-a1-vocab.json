@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "version": 3,
+  "version": 4,
   "deckId": "deck:a1-vocab-100",
-  "title": "A1 · Vocabulario esencial (119 tarjetas)",
+  "title": "A1 · Vocabulario base (135 tarjetas)",
   "description": "Vocabulario fundamental de nivel A1 con significado en español, ejemplo en contexto y el tema visual «La casa».",
   "level": "A1",
   "modelType": "basic",
@@ -18,7 +18,6 @@
       "example": "Hello, my name is Clara.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Hello my name",
-      "phrasalVerb": "wake up (despertarse)",
       "wordFamily": "hello (interj/n), greeting (n), greet (v)",
       "exampleEs": "Hola, mi nombre es Clara.",
       "equivalentEs": "Hola"
@@ -31,7 +30,6 @@
       "example": "Goodbye, see you tomorrow morning!",
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "Goodbye see you",
-      "phrasalVerb": "get up (levantarse)",
       "wordFamily": "goodbye (interj/n), farewell (n)",
       "exampleEs": "¡Adiós, nos vemos mañana en la mañana!",
       "equivalentEs": "Adiós"
@@ -44,7 +42,6 @@
       "example": "Open the door, please.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "door please",
-      "phrasalVerb": "sit down (sentarse)",
       "wordFamily": "please (adv/v), pleasant (adj), pleasure (n)",
       "exampleEs": "Abre la puerta, por favor.",
       "equivalentEs": "por favor"
@@ -57,8 +54,6 @@
       "example": "Thank you for your help today.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Thank you for",
-      "phrasalVerb": "stand up (ponerse de pie)",
-      "wordFamily": "thank you (forma base), related thank forms",
       "exampleEs": "Gracias por tu ayuda hoy.",
       "equivalentEs": "Gracias"
     },
@@ -70,7 +65,6 @@
       "example": "Sorry, I am five minutes late.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Sorry I am",
-      "phrasalVerb": "turn on (encender)",
       "wordFamily": "sorry (adj), sorrow (n), sorrowful (adj)",
       "exampleEs": "Perdón, llego cinco minutos tarde.",
       "equivalentEs": "Perdón"
@@ -83,8 +77,6 @@
       "example": "Yes, I like tea with lemon.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Yes I like",
-      "phrasalVerb": "turn off (apagar)",
-      "wordFamily": "yes (forma base), related yes forms",
       "exampleEs": "Sí, me gusta el té con limón.",
       "equivalentEs": "Sí"
     },
@@ -96,8 +88,6 @@
       "example": "No, I do not have a car.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "No I do",
-      "phrasalVerb": "put on (ponerse ropa)",
-      "wordFamily": "no (forma base), related no forms",
       "exampleEs": "No, no tengo auto.",
       "equivalentEs": "No"
     },
@@ -109,8 +99,6 @@
       "example": "What is your first name?",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "first name",
-      "phrasalVerb": "take off (quitarse / despegar)",
-      "wordFamily": "name (forma base), related name forms",
       "exampleEs": "¿Cuál es tu primer nombre?",
       "equivalentEs": "nombre"
     },
@@ -122,8 +110,6 @@
       "example": "Daniel is my best friend.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "best friend",
-      "phrasalVerb": "look at (mirar)",
-      "wordFamily": "friend (forma base), related friend forms",
       "exampleEs": "Daniel es mi mejor amigo.",
       "equivalentEs": "amigo"
     },
@@ -135,7 +121,6 @@
       "example": "My family lives in a small town.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "My family lives in",
-      "phrasalVerb": "come in (entrar)",
       "wordFamily": "fami (adj), family (adv), faminess (n)",
       "exampleEs": "Mi familia vive en un pueblo pequeño.",
       "equivalentEs": "familia"
@@ -148,8 +133,6 @@
       "example": "My mother cooks dinner at seven.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "My mother cooks dinner",
-      "phrasalVerb": "wake up (despertarse)",
-      "wordFamily": "mother (forma base), related mother forms",
       "exampleEs": "Mi mamá cocina la cena a las siete.",
       "equivalentEs": "mamá"
     },
@@ -161,8 +144,6 @@
       "example": "My father works in a hospital.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "My father works in",
-      "phrasalVerb": "get up (levantarse)",
-      "wordFamily": "father (forma base), related father forms",
       "exampleEs": "Mi papá trabaja en un hospital.",
       "equivalentEs": "papá"
     },
@@ -174,8 +155,6 @@
       "example": "Her younger brother plays football.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "younger brother plays football",
-      "phrasalVerb": "sit down (sentarse)",
-      "wordFamily": "brother (forma base), related brother forms",
       "exampleEs": "Su hermano menor juega fútbol.",
       "equivalentEs": "hermano"
     },
@@ -187,8 +166,6 @@
       "example": "My sister studies art at university.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "My sister studies art",
-      "phrasalVerb": "stand up (ponerse de pie)",
-      "wordFamily": "sister (forma base), related sister forms",
       "exampleEs": "Mi hermana estudia arte en la universidad.",
       "equivalentEs": "hermana"
     },
@@ -200,8 +177,6 @@
       "example": "The teacher writes on the board.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "The teacher writes on",
-      "phrasalVerb": "turn on (encender)",
-      "wordFamily": "teacher (forma base), related teacher forms",
       "exampleEs": "El profesor escribe en la pizarra.",
       "equivalentEs": "profesor"
     },
@@ -213,8 +188,6 @@
       "example": "Today is a sunny Monday.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Today is a",
-      "phrasalVerb": "turn off (apagar)",
-      "wordFamily": "today (forma base), related today forms",
       "exampleEs": "Hoy es un lunes soleado.",
       "equivalentEs": "Hoy"
     },
@@ -226,8 +199,6 @@
       "example": "We have an English class tomorrow.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "class tomorrow",
-      "phrasalVerb": "put on (ponerse ropa)",
-      "wordFamily": "tomorrow (forma base), related tomorrow forms",
       "exampleEs": "Mañana tenemos clase de inglés.",
       "equivalentEs": "Mañana"
     },
@@ -239,8 +210,6 @@
       "example": "Yesterday I walked to the market.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Yesterday I walked",
-      "phrasalVerb": "take off (quitarse / despegar)",
-      "wordFamily": "yesterday (forma base), related yesterday forms",
       "exampleEs": "Ayer caminé al mercado.",
       "equivalentEs": "Ayer"
     },
@@ -252,8 +221,6 @@
       "example": "I drink coffee every morning.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "every morning",
-      "phrasalVerb": "look at (mirar)",
-      "wordFamily": "morning (forma base), related morning forms",
       "exampleEs": "Tomo café todas las mañanas.",
       "equivalentEs": "mañanas"
     },
@@ -265,8 +232,6 @@
       "example": "She reads in the afternoon.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the afternoon",
-      "phrasalVerb": "come in (entrar)",
-      "wordFamily": "afternoon (forma base), related afternoon forms",
       "exampleEs": "Ella lee en la tarde.",
       "equivalentEs": "tarde"
     },
@@ -278,8 +243,6 @@
       "example": "We watch a film in the evening.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the evening",
-      "phrasalVerb": "wake up (despertarse)",
-      "wordFamily": "evening (forma base), related evening forms",
       "exampleEs": "Vemos una película en la noche.",
       "equivalentEs": "noche"
     },
@@ -291,8 +254,6 @@
       "example": "Good night, sleep well.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Good night sleep well",
-      "phrasalVerb": "get up (levantarse)",
-      "wordFamily": "night (forma base), related night forms",
       "exampleEs": "Buenas noches, que duermas bien.",
       "equivalentEs": "noches",
       "translationNote": "En la despedida 'Good night', en español se usa la forma plural 'Buenas noches'."
@@ -305,8 +266,6 @@
       "example": "There are seven days in a week.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "a week",
-      "phrasalVerb": "sit down (sentarse)",
-      "wordFamily": "week (forma base), related week forms",
       "exampleEs": "Hay siete días en una semana.",
       "equivalentEs": "semana"
     },
@@ -318,8 +277,6 @@
       "example": "January is the first month of the year.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "first month of the",
-      "phrasalVerb": "stand up (ponerse de pie)",
-      "wordFamily": "month (forma base), related month forms",
       "exampleEs": "Enero es el primer mes del año.",
       "equivalentEs": "mes"
     },
@@ -331,8 +288,6 @@
       "example": "This year I want to learn English.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "This year I want",
-      "phrasalVerb": "turn on (encender)",
-      "wordFamily": "year (forma base), related year forms",
       "exampleEs": "Este año quiero aprender inglés.",
       "equivalentEs": "año"
     },
@@ -344,8 +299,6 @@
       "example": "The bus trip takes one hour.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "one hour",
-      "phrasalVerb": "turn off (apagar)",
-      "wordFamily": "hour (forma base), related hour forms",
       "exampleEs": "El viaje en bus dura una hora.",
       "equivalentEs": "hora"
     },
@@ -357,8 +310,6 @@
       "example": "Wait one minute, please.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "one minute please",
-      "phrasalVerb": "put on (ponerse ropa)",
-      "wordFamily": "minute (forma base), related minute forms",
       "exampleEs": "Espera un minuto, por favor.",
       "equivalentEs": "minuto"
     },
@@ -370,8 +321,6 @@
       "example": "I am ready to leave now.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "leave now",
-      "phrasalVerb": "take off (quitarse / despegar)",
-      "wordFamily": "now (forma base), related now forms",
       "exampleEs": "Estoy listo para salir ahora.",
       "equivalentEs": "ahora"
     },
@@ -383,8 +332,6 @@
       "example": "He always arrives on time.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "He always arrives on",
-      "phrasalVerb": "look at (mirar)",
-      "wordFamily": "always (forma base), related always forms",
       "exampleEs": "Él siempre llega a tiempo.",
       "equivalentEs": "siempre"
     },
@@ -396,8 +343,6 @@
       "example": "They never eat fast food.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "They never eat fast",
-      "phrasalVerb": "come in (entrar)",
-      "wordFamily": "never (forma base), related never forms",
       "exampleEs": "Ellos nunca comen comida rápida.",
       "equivalentEs": "nunca"
     },
@@ -409,8 +354,6 @@
       "example": "Their house has a green garden.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Their house has a",
-      "phrasalVerb": "wake up (despertarse)",
-      "wordFamily": "house (forma base), related house forms",
       "exampleEs": "Su casa tiene un jardín verde.",
       "equivalentEs": "casa"
     },
@@ -422,8 +365,6 @@
       "example": "My room is clean and bright.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "My room is clean",
-      "phrasalVerb": "get up (levantarse)",
-      "wordFamily": "room (forma base), related room forms",
       "exampleEs": "Mi habitación está limpia y luminosa.",
       "equivalentEs": "habitación"
     },
@@ -435,8 +376,6 @@
       "example": "The milk is in the kitchen.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the kitchen",
-      "phrasalVerb": "sit down (sentarse)",
-      "wordFamily": "kitchen (forma base), related kitchen forms",
       "exampleEs": "La leche está en la cocina.",
       "equivalentEs": "cocina"
     },
@@ -448,8 +387,6 @@
       "example": "I go to bed at ten o'clock.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "to bed at ten",
-      "phrasalVerb": "stand up (ponerse de pie)",
-      "wordFamily": "bed (forma base), related bed forms",
       "exampleEs": "Me voy a la cama a las diez en punto.",
       "equivalentEs": "cama"
     },
@@ -461,8 +398,6 @@
       "example": "Please sit on this chair.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "this chair",
-      "phrasalVerb": "turn on (encender)",
-      "wordFamily": "chair (forma base), related chair forms",
       "exampleEs": "Por favor, siéntate en esta silla.",
       "equivalentEs": "silla"
     },
@@ -474,8 +409,6 @@
       "example": "The keys are on the table.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the table",
-      "phrasalVerb": "turn off (apagar)",
-      "wordFamily": "table (forma base), related table forms",
       "exampleEs": "Las llaves están sobre la mesa.",
       "equivalentEs": "mesa"
     },
@@ -487,8 +420,6 @@
       "example": "Open the window for fresh air.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the window for fresh",
-      "phrasalVerb": "put on (ponerse ropa)",
-      "wordFamily": "window (forma base), related window forms",
       "exampleEs": "Abre la ventana para que entre aire fresco.",
       "equivalentEs": "ventana"
     },
@@ -500,8 +431,6 @@
       "example": "Close the front door quietly.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "front door quietly",
-      "phrasalVerb": "take off (quitarse / despegar)",
-      "wordFamily": "door (forma base), related door forms",
       "exampleEs": "Cierra la puerta de entrada sin hacer ruido.",
       "equivalentEs": "puerta"
     },
@@ -513,8 +442,6 @@
       "example": "I cannot find my house key.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "house key",
-      "phrasalVerb": "look at (mirar)",
-      "wordFamily": "key (forma base), related key forms",
       "exampleEs": "No puedo encontrar la llave de mi casa.",
       "equivalentEs": "llave"
     },
@@ -526,8 +453,6 @@
       "example": "Put your notebook inside your bag.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "your bag",
-      "phrasalVerb": "come in (entrar)",
-      "wordFamily": "bag (forma base), related bag forms",
       "exampleEs": "Guarda tu cuaderno dentro de tu bolso.",
       "equivalentEs": "bolso"
     },
@@ -539,8 +464,6 @@
       "example": "This book is easy to read.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "This book is easy",
-      "phrasalVerb": "wake up (despertarse)",
-      "wordFamily": "book (forma base), related book forms",
       "exampleEs": "Este libro es fácil de leer.",
       "equivalentEs": "libro"
     },
@@ -552,8 +475,6 @@
       "example": "Do you have a blue pen?",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "blue pen",
-      "phrasalVerb": "get up (levantarse)",
-      "wordFamily": "pen (forma base), related pen forms",
       "exampleEs": "¿Tienes un bolígrafo azul?",
       "equivalentEs": "bolígrafo"
     },
@@ -565,8 +486,6 @@
       "example": "My phone battery is low.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "My phone battery is",
-      "phrasalVerb": "sit down (sentarse)",
-      "wordFamily": "phone (forma base), related phone forms",
       "exampleEs": "La batería de mi teléfono está baja.",
       "equivalentEs": "teléfono"
     },
@@ -578,8 +497,6 @@
       "example": "Look at the clock on the wall.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the clock on the",
-      "phrasalVerb": "stand up (ponerse de pie)",
-      "wordFamily": "clock (forma base), related clock forms",
       "exampleEs": "Mira el reloj en la pared.",
       "equivalentEs": "reloj"
     },
@@ -591,8 +508,6 @@
       "example": "Turn on the light in the hall.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the light in the",
-      "phrasalVerb": "turn on (encender)",
-      "wordFamily": "light (forma base), related light forms",
       "exampleEs": "Enciende la luz del pasillo.",
       "equivalentEs": "luz"
     },
@@ -604,8 +519,6 @@
       "example": "I drink a glass of water.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "of water",
-      "phrasalVerb": "turn off (apagar)",
-      "wordFamily": "water (forma base), related water forms",
       "exampleEs": "Tomo un vaso de agua.",
       "equivalentEs": "agua"
     },
@@ -617,8 +530,6 @@
       "example": "We buy fresh bread every day.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "fresh bread every day",
-      "phrasalVerb": "put on (ponerse ropa)",
-      "wordFamily": "bread (forma base), related bread forms",
       "exampleEs": "Compramos pan fresco todos los días.",
       "equivalentEs": "pan"
     },
@@ -630,8 +541,6 @@
       "example": "She puts cold milk in her tea.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "cold milk in her",
-      "phrasalVerb": "take off (quitarse / despegar)",
-      "wordFamily": "milk (forma base), related milk forms",
       "exampleEs": "Ella le pone leche fría a su té.",
       "equivalentEs": "leche"
     },
@@ -643,8 +552,6 @@
       "example": "He drinks black coffee at work.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "black coffee at work",
-      "phrasalVerb": "look at (mirar)",
-      "wordFamily": "coffee (forma base), related coffee forms",
       "exampleEs": "Él toma café negro en el trabajo.",
       "equivalentEs": "café"
     },
@@ -656,8 +563,6 @@
       "example": "Would you like a cup of tea?",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "of tea",
-      "phrasalVerb": "come in (entrar)",
-      "wordFamily": "tea (forma base), related tea forms",
       "exampleEs": "¿Te gustaría una taza de té?",
       "equivalentEs": "té"
     },
@@ -669,8 +574,6 @@
       "example": "I eat a red apple for lunch.",
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "collocation": "red apple for lunch",
-      "phrasalVerb": "wake up (despertarse)",
-      "wordFamily": "apple (forma base), related apple forms",
       "exampleEs": "Como una manzana roja de almuerzo.",
       "equivalentEs": "manzana"
     },
@@ -682,8 +585,6 @@
       "example": "We cook rice with vegetables.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "cook rice with vegetables",
-      "phrasalVerb": "get up (levantarse)",
-      "wordFamily": "rice (forma base), related rice forms",
       "exampleEs": "Cocinamos arroz con verduras.",
       "equivalentEs": "arroz"
     },
@@ -694,9 +595,6 @@
       "meaningEs": "huevo",
       "example": "I have two eggs for breakfast.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "use \"egg\" in context / everyday egg",
-      "phrasalVerb": "sit down (sentarse)",
-      "wordFamily": "egg (forma base), related egg forms",
       "exampleEs": "Tomo dos huevos al desayuno.",
       "equivalentEs": "huevos",
       "matchForms": [
@@ -711,8 +609,6 @@
       "example": "This sandwich has tomato and cheese.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "and cheese",
-      "phrasalVerb": "stand up (ponerse de pie)",
-      "wordFamily": "cheese (forma base), related cheese forms",
       "exampleEs": "Este sándwich tiene tomate y queso.",
       "equivalentEs": "queso"
     },
@@ -724,8 +620,6 @@
       "example": "They eat grilled fish on Friday.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "grilled fish on Friday",
-      "phrasalVerb": "turn on (encender)",
-      "wordFamily": "fish (forma base), related fish forms",
       "exampleEs": "Ellos comen pescado a la plancha los viernes.",
       "equivalentEs": "pescado"
     },
@@ -737,8 +631,6 @@
       "example": "Breakfast is at seven thirty.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Breakfast is at",
-      "phrasalVerb": "turn off (apagar)",
-      "wordFamily": "breakfast (forma base), related breakfast forms",
       "exampleEs": "El desayuno es a las siete y media.",
       "equivalentEs": "desayuno"
     },
@@ -750,8 +642,6 @@
       "example": "What do you want for lunch?",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "for lunch",
-      "phrasalVerb": "put on (ponerse ropa)",
-      "wordFamily": "lunch (forma base), related lunch forms",
       "exampleEs": "¿Qué quieres de almuerzo?",
       "equivalentEs": "almuerzo"
     },
@@ -763,8 +653,6 @@
       "example": "We have dinner together at home.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "have dinner together at",
-      "phrasalVerb": "take off (quitarse / despegar)",
-      "wordFamily": "dinner (forma base), related dinner forms",
       "exampleEs": "Cenamos juntos en casa.",
       "equivalentEs": "Cenamos",
       "translationNote": "En inglés la expresión 'have dinner' se traduce naturalmente con el verbo 'cenar'."
@@ -777,8 +665,6 @@
       "example": "I take my coffee without sugar.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "without sugar",
-      "phrasalVerb": "look at (mirar)",
-      "wordFamily": "sugar (forma base), related sugar forms",
       "exampleEs": "Tomo mi café sin azúcar.",
       "equivalentEs": "azúcar"
     },
@@ -790,8 +676,6 @@
       "example": "Pass me the salt, please.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the salt please",
-      "phrasalVerb": "come in (entrar)",
-      "wordFamily": "salt (forma base), related salt forms",
       "exampleEs": "Pásame la sal, por favor.",
       "equivalentEs": "sal"
     },
@@ -803,8 +687,6 @@
       "example": "My school is on this street.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "this street",
-      "phrasalVerb": "wake up (despertarse)",
-      "wordFamily": "street (forma base), related street forms",
       "exampleEs": "Mi escuela está en esta calle.",
       "equivalentEs": "calle"
     },
@@ -816,8 +698,6 @@
       "example": "Santiago is a very big city.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "big city",
-      "phrasalVerb": "get up (levantarse)",
-      "wordFamily": "city (forma base), related city forms",
       "exampleEs": "Santiago es una ciudad muy grande.",
       "equivalentEs": "ciudad"
     },
@@ -829,8 +709,6 @@
       "example": "The children walk to school.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "to school",
-      "phrasalVerb": "sit down (sentarse)",
-      "wordFamily": "school (forma base), related school forms",
       "exampleEs": "Los niños caminan a la escuela.",
       "equivalentEs": "escuela"
     },
@@ -842,8 +720,6 @@
       "example": "She goes to work by train.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "to work by train",
-      "phrasalVerb": "stand up (ponerse de pie)",
-      "wordFamily": "work (forma base), related work forms",
       "exampleEs": "Ella va al trabajo en tren.",
       "equivalentEs": "trabajo"
     },
@@ -855,8 +731,6 @@
       "example": "The bread shop opens at eight.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "bread shop opens at",
-      "phrasalVerb": "turn on (encender)",
-      "wordFamily": "shop (forma base), related shop forms",
       "exampleEs": "La panadería abre a las ocho.",
       "equivalentEs": "panadería",
       "translationNote": "En este contexto, 'bread shop' equivale naturalmente a 'panadería'."
@@ -869,8 +743,6 @@
       "example": "We buy fruit at the market.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the market",
-      "phrasalVerb": "turn off (apagar)",
-      "wordFamily": "market (forma base), related market forms",
       "exampleEs": "Compramos fruta en el mercado.",
       "equivalentEs": "mercado"
     },
@@ -882,8 +754,6 @@
       "example": "The hospital is near the park.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "The hospital is near",
-      "phrasalVerb": "put on (ponerse ropa)",
-      "wordFamily": "hospital (adj), hospitally (adv), hospitality (n)",
       "exampleEs": "El hospital está cerca del parque.",
       "equivalentEs": "hospital"
     },
@@ -895,8 +765,6 @@
       "example": "People run in the park on Sunday.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the park on Sunday",
-      "phrasalVerb": "take off (quitarse / despegar)",
-      "wordFamily": "park (forma base), related park forms",
       "exampleEs": "La gente corre en el parque los domingos.",
       "equivalentEs": "parque"
     },
@@ -908,8 +776,6 @@
       "example": "I take the bus to the center.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the bus to the",
-      "phrasalVerb": "look at (mirar)",
-      "wordFamily": "bus (forma base), related bus forms",
       "exampleEs": "Tomo el bus al centro.",
       "equivalentEs": "bus"
     },
@@ -921,8 +787,6 @@
       "example": "The train leaves at nine o'clock.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "The train leaves at",
-      "phrasalVerb": "come in (entrar)",
-      "wordFamily": "train (forma base), related train forms",
       "exampleEs": "El tren sale a las nueve en punto.",
       "equivalentEs": "tren"
     },
@@ -934,8 +798,6 @@
       "example": "My uncle drives a small car.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "small car",
-      "phrasalVerb": "wake up (despertarse)",
-      "wordFamily": "car (forma base), related car forms",
       "exampleEs": "Mi tío maneja un auto pequeño.",
       "equivalentEs": "auto"
     },
@@ -947,8 +809,6 @@
       "example": "He rides his bicycle to class.",
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "his bicycle to class",
-      "phrasalVerb": "get up (levantarse)",
-      "wordFamily": "bicycle (forma base), related bicycle forms",
       "exampleEs": "Él va en su bicicleta a clases.",
       "equivalentEs": "bicicleta"
     },
@@ -960,8 +820,6 @@
       "example": "Meet me at the train station.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "train station",
-      "phrasalVerb": "sit down (sentarse)",
-      "wordFamily": "station (n), ste (v), stive (adj)",
       "exampleEs": "Nos vemos en la estación de tren.",
       "equivalentEs": "estación"
     },
@@ -973,8 +831,6 @@
       "example": "Buy a bus ticket before boarding.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "bus ticket before boarding",
-      "phrasalVerb": "stand up (ponerse de pie)",
-      "wordFamily": "ticket (forma base), related ticket forms",
       "exampleEs": "Compra un pasaje de bus antes de subir.",
       "equivalentEs": "pasaje"
     },
@@ -986,8 +842,6 @@
       "example": "We need a map of the city.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "a map of the",
-      "phrasalVerb": "turn on (encender)",
-      "wordFamily": "map (forma base), related map forms",
       "exampleEs": "Necesitamos un mapa de la ciudad.",
       "equivalentEs": "mapa"
     },
@@ -999,8 +853,6 @@
       "example": "We go to the beach in summer.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "We go to the",
-      "phrasalVerb": "turn off (apagar)",
-      "wordFamily": "go (forma base), related go forms",
       "exampleEs": "Vamos a la playa en verano.",
       "equivalentEs": "Vamos"
     },
@@ -1012,8 +864,6 @@
       "example": "Come here and look at this photo.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Come here and",
-      "phrasalVerb": "put on (ponerse ropa)",
-      "wordFamily": "come (forma base), related come forms",
       "exampleEs": "Ven acá y mira esta foto.",
       "equivalentEs": "Ven"
     },
@@ -1025,8 +875,6 @@
       "example": "I can see the mountains from here.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "can see the mountains",
-      "phrasalVerb": "take off (quitarse / despegar)",
-      "wordFamily": "see (forma base), related see forms",
       "exampleEs": "Puedo ver las montañas desde aquí.",
       "equivalentEs": "ver"
     },
@@ -1038,8 +886,6 @@
       "example": "Look at the blue sky today.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Look at the",
-      "phrasalVerb": "look at (mirar)",
-      "wordFamily": "look (forma base), related look forms",
       "exampleEs": "Mira el cielo azul hoy.",
       "equivalentEs": "Mira"
     },
@@ -1051,8 +897,6 @@
       "example": "Listen carefully to the audio.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Listen carefully to",
-      "phrasalVerb": "come in (entrar)",
-      "wordFamily": "listen (forma base), related listen forms",
       "exampleEs": "Escucha con atención el audio.",
       "equivalentEs": "Escucha"
     },
@@ -1064,8 +908,6 @@
       "example": "Do you speak Spanish or English?",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "you speak Spanish or",
-      "phrasalVerb": "wake up (despertarse)",
-      "wordFamily": "speak (forma base), related speak forms",
       "exampleEs": "¿Hablas español o inglés?",
       "equivalentEs": "Hablas"
     },
@@ -1077,8 +919,6 @@
       "example": "I read ten pages every night.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "I read ten pages",
-      "phrasalVerb": "get up (levantarse)",
-      "wordFamily": "read (forma base), related read forms",
       "exampleEs": "Leo diez páginas todas las noches.",
       "equivalentEs": "Leo"
     },
@@ -1090,8 +930,6 @@
       "example": "Write your answer in the box.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Write your answer",
-      "phrasalVerb": "sit down (sentarse)",
-      "wordFamily": "write (forma base), related write forms",
       "exampleEs": "Escribe tu respuesta en el recuadro.",
       "equivalentEs": "Escribe"
     },
@@ -1103,8 +941,6 @@
       "example": "We eat dinner at eight o'clock.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "We eat dinner at",
-      "phrasalVerb": "stand up (ponerse de pie)",
-      "wordFamily": "eat (forma base), related eat forms",
       "exampleEs": "Comemos a las ocho en punto.",
       "equivalentEs": "Comemos",
       "translationNote": "En Chile y gran parte de Latinoamérica, 'comer' en la noche equivale a cenar."
@@ -1117,8 +953,6 @@
       "example": "Drink plenty of water when walking.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Drink plenty of",
-      "phrasalVerb": "turn on (encender)",
-      "wordFamily": "drink (forma base), related drink forms",
       "exampleEs": "Toma mucha agua al caminar.",
       "equivalentEs": "Toma"
     },
@@ -1130,8 +964,6 @@
       "example": "Cats sleep many hours a day.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Cats sleep many hours",
-      "phrasalVerb": "turn off (apagar)",
-      "wordFamily": "sleep (forma base), related sleep forms",
       "exampleEs": "Los gatos duermen muchas horas al día.",
       "equivalentEs": "duermen"
     },
@@ -1143,8 +975,6 @@
       "example": "I need to buy a new notebook.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "to buy a new",
-      "phrasalVerb": "put on (ponerse ropa)",
-      "wordFamily": "buy (forma base), related buy forms",
       "exampleEs": "Necesito comprar un cuaderno nuevo.",
       "equivalentEs": "comprar"
     },
@@ -1156,8 +986,6 @@
       "example": "Can you help me with this bag?",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "you help me with",
-      "phrasalVerb": "take off (quitarse / despegar)",
-      "wordFamily": "help (forma base), related help forms",
       "exampleEs": "¿Me puedes ayudar con este bolso?",
       "equivalentEs": "ayudar"
     },
@@ -1169,8 +997,6 @@
       "example": "I like music and quiet mornings.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "I like music and",
-      "phrasalVerb": "look at (mirar)",
-      "wordFamily": "like (forma base), related like forms",
       "exampleEs": "Me gusta la música y las mañanas tranquilas.",
       "equivalentEs": "gusta"
     },
@@ -1182,8 +1008,6 @@
       "example": "They want a table near the window.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "They want a table",
-      "phrasalVerb": "come in (entrar)",
-      "wordFamily": "want (forma base), related want forms",
       "exampleEs": "Ellos quieren una mesa cerca de la ventana.",
       "equivalentEs": "quieren"
     },
@@ -1195,8 +1019,6 @@
       "example": "That is a very good idea.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "very good idea",
-      "phrasalVerb": "wake up (despertarse)",
-      "wordFamily": "good (forma base), related good forms",
       "exampleEs": "Esa es una muy buena idea.",
       "equivalentEs": "buena"
     },
@@ -1208,8 +1030,6 @@
       "example": "The weather is bad this afternoon.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "is bad this afternoon",
-      "phrasalVerb": "get up (levantarse)",
-      "wordFamily": "bad (forma base), related bad forms",
       "exampleEs": "El clima está malo esta tarde.",
       "equivalentEs": "malo"
     },
@@ -1221,8 +1041,6 @@
       "example": "They live in a big apartment.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "a big apartment",
-      "phrasalVerb": "sit down (sentarse)",
-      "wordFamily": "big (forma base), related big forms",
       "exampleEs": "Viven en un departamento grande.",
       "equivalentEs": "grande"
     },
@@ -1234,8 +1052,6 @@
       "example": "I have a small dog at home.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "a small dog at",
-      "phrasalVerb": "stand up (ponerse de pie)",
-      "wordFamily": "small (forma base), related small forms",
       "exampleEs": "Tengo un perro pequeño en casa.",
       "equivalentEs": "pequeño"
     },
@@ -1247,8 +1063,6 @@
       "example": "She has a new pair of shoes.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "a new pair of",
-      "phrasalVerb": "turn on (encender)",
-      "wordFamily": "new (forma base), related new forms",
       "exampleEs": "Ella tiene un par de zapatos nuevos.",
       "equivalentEs": "nuevos"
     },
@@ -1260,8 +1074,6 @@
       "example": "This is an old stone bridge.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "an old stone bridge",
-      "phrasalVerb": "turn off (apagar)",
-      "wordFamily": "old (forma base), related old forms",
       "exampleEs": "Este es un puente de piedra antiguo.",
       "equivalentEs": "antiguo"
     },
@@ -1273,8 +1085,6 @@
       "example": "Be careful, the soup is hot.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "is hot",
-      "phrasalVerb": "put on (ponerse ropa)",
-      "wordFamily": "hot (forma base), related hot forms",
       "exampleEs": "Ten cuidado, la sopa está caliente.",
       "equivalentEs": "caliente"
     },
@@ -1286,8 +1096,6 @@
       "example": "It is cold outside in winter.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "is cold outside in",
-      "phrasalVerb": "take off (quitarse / despegar)",
-      "wordFamily": "cold (forma base), related cold forms",
       "exampleEs": "Hace frío afuera en invierno.",
       "equivalentEs": "frío"
     },
@@ -1299,8 +1107,6 @@
       "example": "I am very happy to see you.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "very happy to see",
-      "phrasalVerb": "look at (mirar)",
-      "wordFamily": "happy (forma base), related happy forms",
       "exampleEs": "Estoy muy feliz de verte.",
       "equivalentEs": "feliz"
     },
@@ -1312,8 +1118,6 @@
       "example": "The first exercise is quite easy.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "quite easy",
-      "phrasalVerb": "come in (entrar)",
-      "wordFamily": "easy (forma base), related easy forms",
       "exampleEs": "El primer ejercicio es bastante fácil.",
       "equivalentEs": "fácil"
     },
@@ -1525,6 +1329,169 @@
       "collocation": "clean spoon",
       "exampleEs": "Usa una cuchara limpia para la sopa.",
       "equivalentEs": "cuchara"
+    },
+    {
+      "guid": "a1v-120",
+      "level": "A1",
+      "word": "coat",
+      "meaningEs": "abrigo",
+      "example": "Take your blue coat because it is cold outside.",
+      "exampleEs": "Lleva tu abrigo azul porque hace frío afuera.",
+      "equivalentEs": "abrigo",
+      "collocation": "winter coat / put on a coat"
+    },
+    {
+      "guid": "a1v-121",
+      "level": "A1",
+      "word": "scarf",
+      "meaningEs": "bufanda",
+      "example": "She wears a red scarf in winter.",
+      "exampleEs": "Ella usa una bufanda roja en invierno.",
+      "equivalentEs": "bufanda",
+      "collocation": "warm scarf / red scarf"
+    },
+    {
+      "guid": "a1v-122",
+      "level": "A1",
+      "word": "umbrella",
+      "meaningEs": "paraguas",
+      "example": "Bring an umbrella when it rains.",
+      "exampleEs": "Trae un paraguas cuando llueva.",
+      "equivalentEs": "paraguas",
+      "collocation": "yellow umbrella / open an umbrella"
+    },
+    {
+      "guid": "a1v-123",
+      "level": "A1",
+      "word": "boots",
+      "meaningEs": "botas",
+      "example": "These dark boots keep my feet dry.",
+      "exampleEs": "Estas botas oscuras mantienen mis pies secos.",
+      "equivalentEs": "botas",
+      "collocation": "rain boots / dark boots"
+    },
+    {
+      "guid": "a1v-124",
+      "level": "A1",
+      "word": "hat",
+      "meaningEs": "sombrero / gorro",
+      "example": "Put on a hat on sunny days.",
+      "exampleEs": "Ponte un sombrero en los días soleados.",
+      "equivalentEs": "sombrero",
+      "collocation": "sun hat / warm hat"
+    },
+    {
+      "guid": "a1v-125",
+      "level": "A1",
+      "word": "shirt",
+      "meaningEs": "camisa",
+      "example": "He wears a white shirt to class.",
+      "exampleEs": "Él usa una camisa blanca para ir a clase.",
+      "equivalentEs": "camisa",
+      "collocation": "white shirt / clean shirt"
+    },
+    {
+      "guid": "a1v-126",
+      "level": "A1",
+      "word": "dress",
+      "meaningEs": "vestido",
+      "example": "That green dress is very light for summer.",
+      "exampleEs": "Ese vestido verde es muy liviano para el verano.",
+      "equivalentEs": "vestido",
+      "collocation": "green dress / summer dress"
+    },
+    {
+      "guid": "a1v-127",
+      "level": "A1",
+      "word": "sunny",
+      "meaningEs": "soleado",
+      "example": "Today is sunny and warm in the afternoon.",
+      "exampleEs": "Hoy está soleado y cálido por la tarde.",
+      "equivalentEs": "soleado",
+      "collocation": "sunny day / sunny afternoon"
+    },
+    {
+      "guid": "a1v-128",
+      "level": "A1",
+      "word": "rainy",
+      "meaningEs": "lluvioso",
+      "example": "It is a rainy Monday, so take the bus.",
+      "exampleEs": "Es un lunes lluvioso, así que toma el bus.",
+      "equivalentEs": "lluvioso",
+      "collocation": "rainy day / rainy morning"
+    },
+    {
+      "guid": "a1v-129",
+      "level": "A1",
+      "word": "red",
+      "meaningEs": "rojo",
+      "example": "My scarf is red and very soft.",
+      "exampleEs": "Mi bufanda es roja y muy suave.",
+      "equivalentEs": "roja",
+      "matchForms": [
+        "red"
+      ],
+      "collocation": "red scarf / red bag"
+    },
+    {
+      "guid": "a1v-130",
+      "level": "A1",
+      "word": "blue",
+      "meaningEs": "azul",
+      "example": "He buys a blue coat for winter.",
+      "exampleEs": "Él compra un abrigo azul para el invierno.",
+      "equivalentEs": "azul",
+      "collocation": "blue coat / blue sky"
+    },
+    {
+      "guid": "a1v-131",
+      "level": "A1",
+      "word": "green",
+      "meaningEs": "verde",
+      "example": "The park is very green after the rain.",
+      "exampleEs": "El parque está muy verde después de la lluvia.",
+      "equivalentEs": "verde",
+      "collocation": "green dress / green park"
+    },
+    {
+      "guid": "a1v-132",
+      "level": "A1",
+      "word": "yellow",
+      "meaningEs": "amarillo",
+      "example": "Where is my yellow umbrella?",
+      "exampleEs": "¿Dónde está mi paraguas amarillo?",
+      "equivalentEs": "amarillo",
+      "collocation": "yellow umbrella / yellow sun"
+    },
+    {
+      "guid": "a1v-133",
+      "level": "A1",
+      "word": "white",
+      "meaningEs": "blanco",
+      "example": "She has a white shirt on the chair.",
+      "exampleEs": "Ella tiene una camisa blanca sobre la silla.",
+      "equivalentEs": "blanca",
+      "collocation": "white shirt / white window"
+    },
+    {
+      "guid": "a1v-134",
+      "level": "A1",
+      "word": "black",
+      "meaningEs": "negro",
+      "example": "My black boots are near the door.",
+      "exampleEs": "Mis botas negras están cerca de la puerta.",
+      "equivalentEs": "negras",
+      "collocation": "black boots / black bag"
+    },
+    {
+      "guid": "a1v-135",
+      "level": "A1",
+      "word": "warm",
+      "meaningEs": "abrigado / tibio",
+      "example": "Wear a warm hat when the wind is cold.",
+      "exampleEs": "Usa un gorro abrigado cuando el viento esté frío.",
+      "equivalentEs": "abrigado",
+      "collocation": "warm hat / warm water"
     }
   ]
 }

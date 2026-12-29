@@ -3,7 +3,10 @@
   "level": "A1",
   "deckId": "deck:a1-vocab-100",
   "listeningDeckId": "deck:a1-listening-40",
-  "pronunciationVariants": ["en-US", "en-GB"],
+  "pronunciationVariants": [
+    "en-US",
+    "en-GB"
+  ],
   "topics": [
     {
       "id": "la-casa",
@@ -12,11 +15,23 @@
       "title": "La casa y sus objetos",
       "canDo": "Ubicar habitaciones, muebles y objetos cotidianos de la casa y reconocer dónde están en frases breves.",
       "subtitle": "30 palabras en 6 escenas reutilizables + 20 ejercicios de dictado con la voz del navegador.",
-      "viewBox": { "width": 420, "height": 260 },
+      "viewBox": {
+        "width": 420,
+        "height": 260
+      },
       "groups": [
-        { "id": "habitaciones", "label": "Habitaciones y espacios" },
-        { "id": "muebles", "label": "Muebles" },
-        { "id": "objetos", "label": "Objetos cotidianos" }
+        {
+          "id": "habitaciones",
+          "label": "Habitaciones y espacios"
+        },
+        {
+          "id": "muebles",
+          "label": "Muebles"
+        },
+        {
+          "id": "objetos",
+          "label": "Objetos cotidianos"
+        }
       ],
       "scenes": {
         "exterior": "../assets/anki-topics/la-casa/exterior.svg",
@@ -27,45 +42,370 @@
         "bathroom": "../assets/anki-topics/la-casa/bathroom.svg"
       },
       "items": [
-        { "guid": "a1v-031", "group": "habitaciones", "scene": "exterior", "highlight": { "whole": true }, "alt": "Escena exterior completa de una vivienda con techo a dos aguas, dos pisos y acceso delantero." },
-        { "guid": "a1v-032", "group": "habitaciones", "scene": "exterior", "highlight": { "x": 110, "y": 93, "w": 114, "h": 50 }, "alt": "Vivienda en corte: se destaca el espacio interior cerrado del segundo piso a la izquierda." },
-        { "guid": "a1v-033", "group": "habitaciones", "scene": "kitchen", "highlight": { "whole": true }, "alt": "Escena completa del espacio donde se preparan comidas, con encimera, muebles y hornallas." },
-        { "guid": "a1v-101", "group": "habitaciones", "scene": "bedroom", "highlight": { "whole": true }, "alt": "Escena completa del espacio interior destinado a descansar, con cama, escritorio y ropero." },
-        { "guid": "a1v-102", "group": "habitaciones", "scene": "bathroom", "highlight": { "whole": true }, "alt": "Escena completa del espacio de aseo con ducha, lavamanos, espejo e inodoro." },
-        { "guid": "a1v-103", "group": "habitaciones", "scene": "living-room", "highlight": { "whole": true }, "alt": "Escena completa del espacio común para sentarse y conversar, con asientos acolchados y ventana." },
-        { "guid": "a1v-104", "group": "habitaciones", "scene": "dining-room", "highlight": { "whole": true }, "alt": "Escena completa del espacio preparado para comer alrededor de una superficie con sillas." },
-        { "guid": "a1v-105", "group": "habitaciones", "scene": "exterior", "highlight": { "x": 10, "y": 182, "w": 88, "h": 62 }, "alt": "Exterior de la vivienda: se destaca la zona verde con arbustos y flores a la izquierda." },
-        { "guid": "a1v-106", "group": "habitaciones", "scene": "exterior", "highlight": { "x": 110, "y": 149, "w": 68, "h": 50 }, "alt": "Vivienda en corte: se destaca el espacio interior de paso del primer piso a la izquierda del acceso." },
-        { "guid": "a1v-107", "group": "habitaciones", "scene": "exterior", "highlight": { "x": 228, "y": 92, "w": 120, "h": 58 }, "alt": "Exterior de la vivienda: se destaca la plataforma elevada con baranda en el segundo piso a la derecha." },
-
-        { "guid": "a1v-034", "group": "muebles", "scene": "bedroom", "highlight": { "x": 28, "y": 112, "w": 182, "h": 102 }, "alt": "Interior del dormitorio: se destaca el mueble grande y bajo con colchón y manta junto a la pared izquierda." },
-        { "guid": "a1v-035", "group": "muebles", "scene": "dining-room", "highlight": { "x": 266, "y": 108, "w": 66, "h": 114 }, "alt": "Interior del comedor: se destaca el asiento individual con respaldo ubicado a la derecha." },
-        { "guid": "a1v-036", "group": "muebles", "scene": "dining-room", "highlight": { "x": 80, "y": 138, "w": 224, "h": 88 }, "alt": "Interior del comedor: se destaca la superficie rectangular horizontal sostenida por patas al centro." },
-        { "guid": "a1v-108", "group": "muebles", "scene": "living-room", "highlight": { "x": 42, "y": 132, "w": 218, "h": 84 }, "alt": "Interior de la sala: se destaca el asiento largo y acolchado para varias personas al centro." },
-        { "guid": "a1v-109", "group": "muebles", "scene": "living-room", "highlight": { "x": 272, "y": 134, "w": 126, "h": 82 }, "alt": "Interior de la sala: se destaca el asiento acolchado individual con apoyabrazos a la derecha." },
-        { "guid": "a1v-110", "group": "muebles", "scene": "bedroom", "highlight": { "x": 212, "y": 138, "w": 108, "h": 78 }, "alt": "Interior del dormitorio: se destaca la superficie de trabajo con cajón ubicada entre la cama y el mueble alto." },
-        { "guid": "a1v-111", "group": "muebles", "scene": "bedroom", "highlight": { "x": 324, "y": 48, "w": 82, "h": 166 }, "alt": "Interior del dormitorio: se destaca el mueble alto con dos puertas verticales a la derecha." },
-        { "guid": "a1v-112", "group": "muebles", "scene": "living-room", "highlight": { "x": 236, "y": 46, "w": 156, "h": 58 }, "alt": "Interior de la sala: se destaca la tabla horizontal fijada en la pared derecha que sostiene libros y una planta." },
-        { "guid": "a1v-113", "group": "muebles", "scene": "kitchen", "highlight": { "x": 28, "y": 26, "w": 140, "h": 76 }, "alt": "Interior de la cocina: se destaca el compartimento cerrado con dos puertas fijado en la parte alta izquierda." },
-        { "guid": "a1v-114", "group": "muebles", "scene": "kitchen", "highlight": { "x": 320, "y": 150, "w": 74, "h": 86 }, "alt": "Interior de la cocina: se destaca el asiento alto sin respaldo ubicado a la derecha." },
-
-        { "guid": "a1v-037", "group": "objetos", "scene": "living-room", "highlight": { "x": 14, "y": 34, "w": 120, "h": 118 }, "alt": "Interior de la sala: se destaca la abertura de vidrio enmarcada en la pared izquierda con cortinas." },
-        { "guid": "a1v-038", "group": "objetos", "scene": "exterior", "highlight": { "x": 182, "y": 150, "w": 46, "h": 56 }, "alt": "Fachada principal: se destaca el panel vertical de madera con manilla que permite entrar y salir." },
-        { "guid": "a1v-039", "group": "objetos", "scene": "dining-room", "highlight": { "x": 238, "y": 118, "w": 50, "h": 28 }, "alt": "Sobre la superficie del comedor: se destaca el objeto metálico pequeño con anillo y dientes a la derecha." },
-        { "guid": "a1v-044", "group": "objetos", "scene": "living-room", "highlight": { "x": 148, "y": 54, "w": 56, "h": 56 }, "alt": "Pared de la sala: se destaca el objeto circular con dos agujas colgado entre la ventana y la repisa." },
-        { "guid": "a1v-045", "group": "objetos", "scene": "living-room", "highlight": { "x": 170, "y": 24, "w": 80, "h": 48 }, "alt": "Techo de la sala: se destaca la pantalla suspendida que ilumina hacia abajo." },
-        { "guid": "a1v-115", "group": "objetos", "scene": "bedroom", "highlight": { "x": 216, "y": 88, "w": 48, "h": 58 }, "alt": "Sobre el escritorio del dormitorio: se destaca el objeto con base, brazo y pantalla que alumbra la superficie." },
-        { "guid": "a1v-116", "group": "objetos", "scene": "bedroom", "highlight": { "x": 50, "y": 126, "w": 52, "h": 29 }, "alt": "En la cabecera de la cama: se destaca el objeto blando y rectangular donde se apoya la cabeza." },
-        { "guid": "a1v-117", "group": "objetos", "scene": "dining-room", "highlight": { "x": 128, "y": 126, "w": 72, "h": 22 }, "alt": "Sobre la superficie del comedor: se destaca la pieza plana y ovalada blanca en el centro izquierdo." },
-        { "guid": "a1v-118", "group": "objetos", "scene": "kitchen", "highlight": { "x": 118, "y": 100, "w": 56, "h": 48 }, "alt": "Sobre la encimera de la cocina: se destaca el recipiente pequeño con asa y vapor saliendo por arriba." },
-        { "guid": "a1v-119", "group": "objetos", "scene": "dining-room", "highlight": { "x": 198, "y": 120, "w": 44, "h": 26 }, "alt": "Sobre la superficie del comedor: se destaca el utensilio metálico con mango y punta cóncava junto al plato." }
+        {
+          "guid": "a1v-031",
+          "group": "habitaciones",
+          "scene": "exterior",
+          "highlight": {
+            "whole": true
+          },
+          "alt": "Escena exterior completa de una vivienda con techo a dos aguas, dos pisos y acceso delantero."
+        },
+        {
+          "guid": "a1v-032",
+          "group": "habitaciones",
+          "scene": "exterior",
+          "highlight": {
+            "x": 110,
+            "y": 93,
+            "w": 114,
+            "h": 50
+          },
+          "alt": "Vivienda en corte: se destaca el espacio interior cerrado del segundo piso a la izquierda."
+        },
+        {
+          "guid": "a1v-033",
+          "group": "habitaciones",
+          "scene": "kitchen",
+          "highlight": {
+            "whole": true
+          },
+          "alt": "Escena completa del espacio donde se preparan comidas, con encimera, muebles y hornallas."
+        },
+        {
+          "guid": "a1v-101",
+          "group": "habitaciones",
+          "scene": "bedroom",
+          "highlight": {
+            "whole": true
+          },
+          "alt": "Escena completa del espacio interior destinado a descansar, con cama, escritorio y ropero."
+        },
+        {
+          "guid": "a1v-102",
+          "group": "habitaciones",
+          "scene": "bathroom",
+          "highlight": {
+            "whole": true
+          },
+          "alt": "Escena completa del espacio de aseo con ducha, lavamanos, espejo e inodoro."
+        },
+        {
+          "guid": "a1v-103",
+          "group": "habitaciones",
+          "scene": "living-room",
+          "highlight": {
+            "whole": true
+          },
+          "alt": "Escena completa del espacio común para sentarse y conversar, con asientos acolchados y ventana."
+        },
+        {
+          "guid": "a1v-104",
+          "group": "habitaciones",
+          "scene": "dining-room",
+          "highlight": {
+            "whole": true
+          },
+          "alt": "Escena completa del espacio preparado para comer alrededor de una superficie con sillas."
+        },
+        {
+          "guid": "a1v-105",
+          "group": "habitaciones",
+          "scene": "exterior",
+          "highlight": {
+            "x": 10,
+            "y": 182,
+            "w": 88,
+            "h": 62
+          },
+          "alt": "Exterior de la vivienda: se destaca la zona verde con arbustos y flores a la izquierda."
+        },
+        {
+          "guid": "a1v-106",
+          "group": "habitaciones",
+          "scene": "exterior",
+          "highlight": {
+            "x": 110,
+            "y": 149,
+            "w": 68,
+            "h": 50
+          },
+          "alt": "Vivienda en corte: se destaca el espacio interior de paso del primer piso a la izquierda del acceso."
+        },
+        {
+          "guid": "a1v-107",
+          "group": "habitaciones",
+          "scene": "exterior",
+          "highlight": {
+            "x": 228,
+            "y": 92,
+            "w": 120,
+            "h": 58
+          },
+          "alt": "Exterior de la vivienda: se destaca la plataforma elevada con baranda en el segundo piso a la derecha."
+        },
+        {
+          "guid": "a1v-034",
+          "group": "muebles",
+          "scene": "bedroom",
+          "highlight": {
+            "x": 28,
+            "y": 112,
+            "w": 182,
+            "h": 102
+          },
+          "alt": "Interior del dormitorio: se destaca el mueble grande y bajo con colchón y manta junto a la pared izquierda."
+        },
+        {
+          "guid": "a1v-035",
+          "group": "muebles",
+          "scene": "dining-room",
+          "highlight": {
+            "x": 266,
+            "y": 108,
+            "w": 66,
+            "h": 114
+          },
+          "alt": "Interior del comedor: se destaca el asiento individual con respaldo ubicado a la derecha."
+        },
+        {
+          "guid": "a1v-036",
+          "group": "muebles",
+          "scene": "dining-room",
+          "highlight": {
+            "x": 80,
+            "y": 138,
+            "w": 224,
+            "h": 88
+          },
+          "alt": "Interior del comedor: se destaca la superficie rectangular horizontal sostenida por patas al centro."
+        },
+        {
+          "guid": "a1v-108",
+          "group": "muebles",
+          "scene": "living-room",
+          "highlight": {
+            "x": 42,
+            "y": 132,
+            "w": 218,
+            "h": 84
+          },
+          "alt": "Interior de la sala: se destaca el asiento largo y acolchado para varias personas al centro."
+        },
+        {
+          "guid": "a1v-109",
+          "group": "muebles",
+          "scene": "living-room",
+          "highlight": {
+            "x": 272,
+            "y": 134,
+            "w": 126,
+            "h": 82
+          },
+          "alt": "Interior de la sala: se destaca el asiento acolchado individual con apoyabrazos a la derecha."
+        },
+        {
+          "guid": "a1v-110",
+          "group": "muebles",
+          "scene": "bedroom",
+          "highlight": {
+            "x": 212,
+            "y": 138,
+            "w": 108,
+            "h": 78
+          },
+          "alt": "Interior del dormitorio: se destaca la superficie de trabajo con cajón ubicada entre la cama y el mueble alto."
+        },
+        {
+          "guid": "a1v-111",
+          "group": "muebles",
+          "scene": "bedroom",
+          "highlight": {
+            "x": 324,
+            "y": 48,
+            "w": 82,
+            "h": 166
+          },
+          "alt": "Interior del dormitorio: se destaca el mueble alto con dos puertas verticales a la derecha."
+        },
+        {
+          "guid": "a1v-112",
+          "group": "muebles",
+          "scene": "living-room",
+          "highlight": {
+            "x": 236,
+            "y": 46,
+            "w": 156,
+            "h": 58
+          },
+          "alt": "Interior de la sala: se destaca la tabla horizontal fijada en la pared derecha que sostiene libros y una planta."
+        },
+        {
+          "guid": "a1v-113",
+          "group": "muebles",
+          "scene": "kitchen",
+          "highlight": {
+            "x": 28,
+            "y": 26,
+            "w": 140,
+            "h": 76
+          },
+          "alt": "Interior de la cocina: se destaca el compartimento cerrado con dos puertas fijado en la parte alta izquierda."
+        },
+        {
+          "guid": "a1v-114",
+          "group": "muebles",
+          "scene": "kitchen",
+          "highlight": {
+            "x": 320,
+            "y": 150,
+            "w": 74,
+            "h": 86
+          },
+          "alt": "Interior de la cocina: se destaca el asiento alto sin respaldo ubicado a la derecha."
+        },
+        {
+          "guid": "a1v-037",
+          "group": "objetos",
+          "scene": "living-room",
+          "highlight": {
+            "x": 14,
+            "y": 34,
+            "w": 120,
+            "h": 118
+          },
+          "alt": "Interior de la sala: se destaca la abertura de vidrio enmarcada en la pared izquierda con cortinas."
+        },
+        {
+          "guid": "a1v-038",
+          "group": "objetos",
+          "scene": "exterior",
+          "highlight": {
+            "x": 182,
+            "y": 150,
+            "w": 46,
+            "h": 56
+          },
+          "alt": "Fachada principal: se destaca el panel vertical de madera con manilla que permite entrar y salir."
+        },
+        {
+          "guid": "a1v-039",
+          "group": "objetos",
+          "scene": "dining-room",
+          "highlight": {
+            "x": 238,
+            "y": 118,
+            "w": 50,
+            "h": 28
+          },
+          "alt": "Sobre la superficie del comedor: se destaca el objeto metálico pequeño con anillo y dientes a la derecha."
+        },
+        {
+          "guid": "a1v-044",
+          "group": "objetos",
+          "scene": "living-room",
+          "highlight": {
+            "x": 148,
+            "y": 54,
+            "w": 56,
+            "h": 56
+          },
+          "alt": "Pared de la sala: se destaca el objeto circular con dos agujas colgado entre la ventana y la repisa."
+        },
+        {
+          "guid": "a1v-045",
+          "group": "objetos",
+          "scene": "living-room",
+          "highlight": {
+            "x": 170,
+            "y": 24,
+            "w": 80,
+            "h": 48
+          },
+          "alt": "Techo de la sala: se destaca la pantalla suspendida que ilumina hacia abajo."
+        },
+        {
+          "guid": "a1v-115",
+          "group": "objetos",
+          "scene": "bedroom",
+          "highlight": {
+            "x": 216,
+            "y": 88,
+            "w": 48,
+            "h": 58
+          },
+          "alt": "Sobre el escritorio del dormitorio: se destaca el objeto con base, brazo y pantalla que alumbra la superficie."
+        },
+        {
+          "guid": "a1v-116",
+          "group": "objetos",
+          "scene": "bedroom",
+          "highlight": {
+            "x": 50,
+            "y": 126,
+            "w": 52,
+            "h": 29
+          },
+          "alt": "En la cabecera de la cama: se destaca el objeto blando y rectangular donde se apoya la cabeza."
+        },
+        {
+          "guid": "a1v-117",
+          "group": "objetos",
+          "scene": "dining-room",
+          "highlight": {
+            "x": 128,
+            "y": 126,
+            "w": 72,
+            "h": 22
+          },
+          "alt": "Sobre la superficie del comedor: se destaca la pieza plana y ovalada blanca en el centro izquierdo."
+        },
+        {
+          "guid": "a1v-118",
+          "group": "objetos",
+          "scene": "kitchen",
+          "highlight": {
+            "x": 118,
+            "y": 100,
+            "w": 56,
+            "h": 48
+          },
+          "alt": "Sobre la encimera de la cocina: se destaca el recipiente pequeño con asa y vapor saliendo por arriba."
+        },
+        {
+          "guid": "a1v-119",
+          "group": "objetos",
+          "scene": "dining-room",
+          "highlight": {
+            "x": 198,
+            "y": 120,
+            "w": 44,
+            "h": 26
+          },
+          "alt": "Sobre la superficie del comedor: se destaca el utensilio metálico con mango y punta cóncava junto al plato."
+        }
       ],
       "listeningGuids": [
-        "a1l-005", "a1l-024", "a1l-026", "a1l-031",
-        "a1l-041", "a1l-042", "a1l-043", "a1l-044",
-        "a1l-045", "a1l-046", "a1l-047", "a1l-048",
-        "a1l-049", "a1l-050", "a1l-051", "a1l-052",
-        "a1l-053", "a1l-054", "a1l-055", "a1l-056"
+        "a1l-005",
+        "a1l-024",
+        "a1l-026",
+        "a1l-031",
+        "a1l-041",
+        "a1l-042",
+        "a1l-043",
+        "a1l-044",
+        "a1l-045",
+        "a1l-046",
+        "a1l-047",
+        "a1l-048",
+        "a1l-049",
+        "a1l-050",
+        "a1l-051",
+        "a1l-052",
+        "a1l-053",
+        "a1l-054",
+        "a1l-055",
+        "a1l-056"
       ]
     },
     {
@@ -75,13 +415,33 @@
       "title": "Familia y personas",
       "canDo": "Saludar, presentarte y reconocer quién es quién en la familia y en el entorno cercano.",
       "vocabGuids": [
-        "a1v-001", "a1v-002", "a1v-003", "a1v-004", "a1v-005",
-        "a1v-008", "a1v-009", "a1v-010", "a1v-011", "a1v-012",
-        "a1v-013", "a1v-014", "a1v-015", "a1v-088", "a1v-099"
+        "a1v-001",
+        "a1v-002",
+        "a1v-003",
+        "a1v-004",
+        "a1v-005",
+        "a1v-008",
+        "a1v-009",
+        "a1v-010",
+        "a1v-011",
+        "a1v-012",
+        "a1v-013",
+        "a1v-014",
+        "a1v-015",
+        "a1v-088",
+        "a1v-099"
       ],
       "listeningGuids": [
-        "a1l-001", "a1l-002", "a1l-003", "a1l-004", "a1l-006",
-        "a1l-008", "a1l-012", "a1l-015", "a1l-029", "a1l-037"
+        "a1l-001",
+        "a1l-002",
+        "a1l-003",
+        "a1l-004",
+        "a1l-006",
+        "a1l-008",
+        "a1l-012",
+        "a1l-015",
+        "a1l-029",
+        "a1l-037"
       ]
     },
     {
@@ -91,15 +451,39 @@
       "title": "Rutina, horas y fechas",
       "canDo": "Hablar de acciones cotidianas, momentos del día, frecuencias y horas básicas.",
       "vocabGuids": [
-        "a1v-016", "a1v-017", "a1v-018", "a1v-019", "a1v-020",
-        "a1v-021", "a1v-022", "a1v-023", "a1v-024", "a1v-025",
-        "a1v-026", "a1v-027", "a1v-028", "a1v-029", "a1v-030",
-        "a1v-044", "a1v-080", "a1v-082", "a1v-083", "a1v-084",
-        "a1v-085", "a1v-086"
+        "a1v-016",
+        "a1v-017",
+        "a1v-018",
+        "a1v-019",
+        "a1v-020",
+        "a1v-021",
+        "a1v-022",
+        "a1v-023",
+        "a1v-024",
+        "a1v-025",
+        "a1v-026",
+        "a1v-027",
+        "a1v-028",
+        "a1v-029",
+        "a1v-030",
+        "a1v-044",
+        "a1v-080",
+        "a1v-082",
+        "a1v-083",
+        "a1v-084",
+        "a1v-085",
+        "a1v-086"
       ],
       "listeningGuids": [
-        "a1l-007", "a1l-009", "a1l-010", "a1l-018", "a1l-023",
-        "a1l-030", "a1l-033", "a1l-038", "a1l-040"
+        "a1l-007",
+        "a1l-009",
+        "a1l-010",
+        "a1l-018",
+        "a1l-023",
+        "a1l-030",
+        "a1l-033",
+        "a1l-038",
+        "a1l-040"
       ]
     },
     {
@@ -109,14 +493,36 @@
       "title": "Comida y compras",
       "canDo": "Identificar alimentos y comidas diarias, expresar preferencias y entender preguntas de precio.",
       "vocabGuids": [
-        "a1v-046", "a1v-047", "a1v-048", "a1v-049", "a1v-050",
-        "a1v-051", "a1v-052", "a1v-053", "a1v-054", "a1v-055",
-        "a1v-056", "a1v-057", "a1v-058", "a1v-059", "a1v-060",
-        "a1v-065", "a1v-066", "a1v-087", "a1v-097", "a1v-098"
+        "a1v-046",
+        "a1v-047",
+        "a1v-048",
+        "a1v-049",
+        "a1v-050",
+        "a1v-051",
+        "a1v-052",
+        "a1v-053",
+        "a1v-054",
+        "a1v-055",
+        "a1v-056",
+        "a1v-057",
+        "a1v-058",
+        "a1v-059",
+        "a1v-060",
+        "a1v-065",
+        "a1v-066",
+        "a1v-087",
+        "a1v-097",
+        "a1v-098"
       ],
       "listeningGuids": [
-        "a1l-007", "a1l-016", "a1l-021", "a1l-028",
-        "a1l-032", "a1l-033", "a1l-037", "a1l-039"
+        "a1l-007",
+        "a1l-016",
+        "a1l-021",
+        "a1l-028",
+        "a1l-032",
+        "a1l-033",
+        "a1l-037",
+        "a1l-039"
       ]
     },
     {
@@ -126,14 +532,84 @@
       "title": "Ciudad y direcciones",
       "canDo": "Reconocer lugares de la ciudad, medios de transporte y seguir dos indicaciones simples.",
       "vocabGuids": [
-        "a1v-061", "a1v-062", "a1v-063", "a1v-064", "a1v-065",
-        "a1v-066", "a1v-067", "a1v-068", "a1v-069", "a1v-070",
-        "a1v-071", "a1v-072", "a1v-073", "a1v-074", "a1v-075",
+        "a1v-061",
+        "a1v-062",
+        "a1v-063",
+        "a1v-064",
+        "a1v-065",
+        "a1v-066",
+        "a1v-067",
+        "a1v-068",
+        "a1v-069",
+        "a1v-070",
+        "a1v-071",
+        "a1v-072",
+        "a1v-073",
+        "a1v-074",
+        "a1v-075",
         "a1v-076"
       ],
       "listeningGuids": [
-        "a1l-011", "a1l-013", "a1l-014", "a1l-018",
-        "a1l-027", "a1l-030", "a1l-036"
+        "a1l-011",
+        "a1l-013",
+        "a1l-014",
+        "a1l-018",
+        "a1l-027",
+        "a1l-030",
+        "a1l-036"
+      ]
+    },
+    {
+      "id": "ropa-clima-colores",
+      "deckId": "deck:a1-vocab-100",
+      "listeningDeckId": "deck:a1-listening-40",
+      "title": "Ropa, clima y colores",
+      "status": "ready",
+      "canDo": "Reconocer prendas básicas, colores y clima para saber qué ropa se necesita.",
+      "scenes": {
+        "prendas": "../assets/anki-topics/a1/prendas-clima.svg"
+      },
+      "items": [
+        {
+          "guid": "a1v-120",
+          "group": "prendas",
+          "scene": "prendas",
+          "mode": "context",
+          "alt": "Abrigo azul, bufanda roja, paraguas amarillo, botas oscuras, sol y nube con lluvia."
+        },
+        {
+          "guid": "a1v-122",
+          "group": "prendas",
+          "scene": "prendas",
+          "mode": "context",
+          "alt": "Paraguas amarillo junto a nube con lluvia para días lluviosos."
+        }
+      ],
+      "vocabGuids": [
+        "a1v-120",
+        "a1v-121",
+        "a1v-122",
+        "a1v-123",
+        "a1v-124",
+        "a1v-125",
+        "a1v-126",
+        "a1v-127",
+        "a1v-128",
+        "a1v-129",
+        "a1v-130",
+        "a1v-131",
+        "a1v-132",
+        "a1v-133",
+        "a1v-134",
+        "a1v-135"
+      ],
+      "listeningGuids": [
+        "a1l-057",
+        "a1l-058",
+        "a1l-059",
+        "a1l-060",
+        "a1l-061",
+        "a1l-062"
       ]
     }
   ]

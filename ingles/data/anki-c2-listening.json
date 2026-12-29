@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "version": 2,
+  "version": 3,
   "deckId": "deck:c2-listening-40",
-  "title": "C2 · Listening maestría, registro y colocaciones (40 tarjetas)",
+  "title": "C2 · Listening (46 tarjetas)",
   "description": "Cuarenta oraciones de nivel C2 con léxico culto, locuciones idiomáticas y matices de registro para escuchar y transcribir.",
   "level": "C2",
   "modelType": "listening",
@@ -452,6 +452,108 @@
       "translationEs": "Esa travesía costera dejó un recuerdo imborrable que sobrevivió a cada penuria pasajera.",
       "collocation": "indelible memory",
       "register": "literario"
+    },
+    {
+      "guid": "c2l-041",
+      "level": "C2",
+      "activityType": "comprehension",
+      "speakerFormat": "Crítica",
+      "target": "Far be it from me to disparage their ambition, yet presenting a preliminary sketch as a definitive blueprint borders on the disingenuous.",
+      "prompt": "¿Cómo funciona el tono del hablante en esta intervención?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Suaviza la entrada con cortesía aparente antes de emitir una crítica severa."
+        },
+        {
+          "id": "b",
+          "text": "Elogia el plano como versión definitiva."
+        },
+        {
+          "id": "c",
+          "text": "Reconoce que no entiende el documento."
+        }
+      ],
+      "correctOptionId": "a",
+      "answerExplanation": "«Far be it from me to disparage...» abre de forma cortés, pero remata con «borders on the disingenuous».",
+      "translationEs": "Lejos de mí menospreciar su ambición, pero presentar un bosquejo preliminar como un plano definitivo roza lo deshonesto."
+    },
+    {
+      "guid": "c2l-042",
+      "level": "C2",
+      "activityType": "comprehension",
+      "speakerFormat": "Editorial",
+      "target": "The spokesperson's terse reply did little to temper expectations; on the contrary, it cast further doubt on whether an independent audit is forthcoming.",
+      "prompt": "¿Qué efecto produjo la respuesta del portavoz?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Aumentó la duda sobre una futura auditoría independiente."
+        },
+        {
+          "id": "b",
+          "text": "Calmó completamente las preocupaciones."
+        },
+        {
+          "id": "c",
+          "text": "Confirmó la fecha exacta de publicación."
+        }
+      ],
+      "correctOptionId": "a",
+      "answerExplanation": "El uso de «terse» (cortante) y «cast further doubt on» muestra que intensificó el escepticismo.",
+      "translationEs": "La respuesta cortante del portavoz poco hizo por moderar las expectativas; al contrario, sembró más dudas sobre si habrá una auditoría independiente."
+    },
+    {
+      "guid": "c2l-043",
+      "level": "C2",
+      "activityType": "comprehension",
+      "speakerFormat": "Síntesis",
+      "target": "With the benefit of hindsight, the migration proved a double-edged sword: latency plummeted, yet onboarding grew appreciably more complex.",
+      "prompt": "¿Qué resume la expresión «double-edged sword» en este caso?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Trajo un beneficio claro (menor latencia) y un costo simultáneo (mayor complejidad inicial)."
+        },
+        {
+          "id": "b",
+          "text": "Fue un fracaso absoluto sin mejoras."
+        },
+        {
+          "id": "c",
+          "text": "Eliminó todos los costos de aprendizaje."
+        }
+      ],
+      "correctOptionId": "a",
+      "answerExplanation": "Contrasta «latency plummeted» (ventaja) con «onboarding grew appreciably more complex» (costo).",
+      "translationEs": "En retrospectiva, la migración resultó un arma de doble filo: la latencia se desplomó, pero la inducción se volvió sensiblemente más compleja."
+    },
+    {
+      "guid": "c2l-044",
+      "level": "C2",
+      "target": "Good reviewers remain skeptical of hype without growing cynical about innovation.",
+      "acceptedAnswers": [
+        "Good reviewers remain skeptical of hype without growing cynical about innovation."
+      ],
+      "translationEs": "Los buenos revisores se mantienen escépticos ante la exageración sin volverse cínicos frente a la innovación."
+    },
+    {
+      "guid": "c2l-045",
+      "level": "C2",
+      "target": "A nuanced synthesis delineates exceptions instead of blurring the verdict.",
+      "acceptedAnswers": [
+        "A nuanced synthesis delineates exceptions instead of blurring the verdict."
+      ],
+      "translationEs": "Una síntesis matizada delimita excepciones en vez de difuminar el veredicto."
+    },
+    {
+      "guid": "c2l-046",
+      "level": "C2",
+      "target": "An assertive reply establishes clear boundaries without sounding aggressive.",
+      "acceptedAnswers": [
+        "An assertive reply establishes clear boundaries without sounding aggressive."
+      ],
+      "translationEs": "Una respuesta asertiva fija límites claros sin sonar agresiva."
     }
   ],
   "audioMode": "browser",

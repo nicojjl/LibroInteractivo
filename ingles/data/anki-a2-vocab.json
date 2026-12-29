@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "version": 2,
+  "version": 3,
   "deckId": "deck:a2-vocab-100",
-  "title": "A2 · Vocabulario cotidiano (100 tarjetas)",
+  "title": "A2 · Vocabulario cotidiano (112 tarjetas)",
   "description": "Cien palabras y expresiones de nivel A2 sobre viajes, rutina, clima, compras y verbos frecuentes, sin repetir vocabulario de A1. (ampliado con colocaciones, phrasal verbs, familias de palabras y listas abiertas).",
   "level": "A2",
   "modelType": "basic",
@@ -18,8 +18,6 @@
       "example": "We arrived at the airport two hours before the flight.",
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "the airport two hours",
-      "phrasalVerb": "look for (buscar)",
-      "wordFamily": "airport (forma base), related airport forms",
       "exampleEs": "Llegamos al aeropuerto dos horas antes del vuelo.",
       "equivalentEs": "aeropuerto"
     },
@@ -31,8 +29,6 @@
       "example": "Our flight to Madrid leaves at noon.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Our flight to Madrid",
-      "phrasalVerb": "find out (averiguar)",
-      "wordFamily": "flight (forma base), related flight forms",
       "exampleEs": "Nuestro vuelo a Madrid sale al mediodía.",
       "equivalentEs": "vuelo"
     },
@@ -44,8 +40,6 @@
       "example": "Please keep your luggage next to your seat.",
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "your luggage next to",
-      "phrasalVerb": "pick up (recoger)",
-      "wordFamily": "luggage (forma base), related luggage forms",
       "exampleEs": "Por favor, mantén tu equipaje junto a tu asiento.",
       "equivalentEs": "equipaje"
     },
@@ -57,8 +51,6 @@
       "example": "Do not forget to bring your passport.",
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "your passport",
-      "phrasalVerb": "give back (devolver)",
-      "wordFamily": "passport (forma base), related passport forms",
       "exampleEs": "No olvides traer tu pasaporte.",
       "equivalentEs": "pasaporte"
     },
@@ -70,8 +62,6 @@
       "example": "Walk across the bridge to reach the museum.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the bridge to reach",
-      "phrasalVerb": "write down (anotar)",
-      "wordFamily": "bridge (forma base), related bridge forms",
       "exampleEs": "Cruza el puente caminando para llegar al museo.",
       "equivalentEs": "puente"
     },
@@ -83,8 +73,6 @@
       "example": "There is a bakery on the corner of the street.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the corner of the",
-      "phrasalVerb": "go out (salir)",
-      "wordFamily": "corner (forma base), related corner forms",
       "exampleEs": "Hay una panadería en la esquina de la calle.",
       "equivalentEs": "esquina"
     },
@@ -96,8 +84,6 @@
       "example": "Heavy traffic made us ten minutes late.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Heavy traffic made us",
-      "phrasalVerb": "hang out (pasar el rato)",
-      "wordFamily": "traffic (forma base), related traffic forms",
       "exampleEs": "El tráfico intenso nos hizo llegar diez minutos tarde.",
       "equivalentEs": "tráfico"
     },
@@ -109,8 +95,6 @@
       "example": "Taking the subway is faster than driving.",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "collocation": "the subway is faster",
-      "phrasalVerb": "check in (registrarse)",
-      "wordFamily": "subway (forma base), related subway forms",
       "exampleEs": "Tomar el metro es más rápido que manejar.",
       "equivalentEs": "metro"
     },
@@ -122,8 +106,6 @@
       "example": "The train journey along the coast was relaxing.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "train journey along the",
-      "phrasalVerb": "clean up (ordenar)",
-      "wordFamily": "journey (forma base), related journey forms",
       "exampleEs": "El trayecto en tren por la costa fue relajante.",
       "equivalentEs": "trayecto"
     },
@@ -135,8 +117,6 @@
       "example": "Every passenger must wear a seat belt.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Every passenger must wear",
-      "phrasalVerb": "try on (probarse ropa)",
-      "wordFamily": "passenger (forma base), related passenger forms",
       "exampleEs": "Cada pasajero debe usar cinturón de seguridad.",
       "equivalentEs": "pasajero"
     },
@@ -148,8 +128,6 @@
       "example": "Our neighborhood has two parks and a library.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Our neighborhood has two",
-      "phrasalVerb": "look for (buscar)",
-      "wordFamily": "neighborhood (forma base), related neighborhood forms",
       "exampleEs": "Nuestro barrio tiene dos parques y una biblioteca.",
       "equivalentEs": "barrio"
     },
@@ -161,8 +139,6 @@
       "example": "I borrow two English novels from the library every month.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the library every month",
-      "phrasalVerb": "find out (averiguar)",
-      "wordFamily": "library (forma base), related library forms",
       "exampleEs": "Pido prestadas dos novelas en inglés en la biblioteca cada mes.",
       "equivalentEs": "biblioteca"
     },
@@ -174,8 +150,6 @@
       "example": "The history museum is free on Sunday mornings.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "history museum is free",
-      "phrasalVerb": "pick up (recoger)",
-      "wordFamily": "museum (forma base), related museum forms",
       "exampleEs": "El museo de historia es gratis los domingos en la mañana.",
       "equivalentEs": "museo"
     },
@@ -187,8 +161,6 @@
       "example": "She went to the pharmacy to buy medicine.",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "collocation": "the pharmacy to buy",
-      "phrasalVerb": "give back (devolver)",
-      "wordFamily": "pharmacy (forma base), related pharmacy forms",
       "exampleEs": "Ella fue a la farmacia a comprar remedios.",
       "equivalentEs": "farmacia"
     },
@@ -200,8 +172,6 @@
       "example": "Let us try that new Italian restaurant tonight.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Italian restaurant tonight",
-      "phrasalVerb": "write down (anotar)",
-      "wordFamily": "restaurant (forma base), related restaurant forms",
       "exampleEs": "Probemos ese nuevo restaurante italiano esta noche.",
       "equivalentEs": "restaurante"
     },
@@ -213,8 +183,6 @@
       "example": "Check your schedule before booking the meeting.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "your schedule before booking",
-      "phrasalVerb": "go out (salir)",
-      "wordFamily": "schedule (forma base), related schedule forms",
       "exampleEs": "Revisa tu horario antes de agendar la reunión.",
       "equivalentEs": "horario"
     },
@@ -226,8 +194,6 @@
       "example": "We have a short team meeting at nine.",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "collocation": "team meeting at nine",
-      "phrasalVerb": "hang out (pasar el rato)",
-      "wordFamily": "meeting (forma base), related meeting forms",
       "exampleEs": "Tenemos una reunión corta de equipo a las nueve.",
       "equivalentEs": "reunión"
     },
@@ -239,8 +205,6 @@
       "example": "He works in a bright office downtown.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "bright office downtown",
-      "phrasalVerb": "check in (registrarse)",
-      "wordFamily": "office (forma base), related office forms",
       "exampleEs": "Él trabaja en una oficina luminosa en el centro.",
       "equivalentEs": "oficina"
     },
@@ -252,8 +216,6 @@
       "example": "My colleague helped me finish the report.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "My colleague helped me",
-      "phrasalVerb": "clean up (ordenar)",
-      "wordFamily": "colleague (forma base), related colleague forms",
       "exampleEs": "Mi colega me ayudó a terminar el informe.",
       "equivalentEs": "colega"
     },
@@ -265,8 +227,6 @@
       "example": "Finish your homework before watching television.",
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "collocation": "your homework before watching",
-      "phrasalVerb": "try on (probarse ropa)",
-      "wordFamily": "homework (forma base), related homework forms",
       "exampleEs": "Termina tu tarea antes de ver televisión.",
       "equivalentEs": "tarea"
     },
@@ -278,8 +238,6 @@
       "example": "She studied all weekend for the biology exam.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "biology exam",
-      "phrasalVerb": "look for (buscar)",
-      "wordFamily": "exam (forma base), related exam forms",
       "exampleEs": "Ella estudió todo el fin de semana para el examen de biología.",
       "equivalentEs": "examen"
     },
@@ -291,8 +249,6 @@
       "example": "Write the new verbs in your notebook.",
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "your notebook",
-      "phrasalVerb": "find out (averiguar)",
-      "wordFamily": "notebook (forma base), related notebook forms",
       "exampleEs": "Escribe los verbos nuevos en tu cuaderno.",
       "equivalentEs": "cuaderno"
     },
@@ -304,8 +260,6 @@
       "example": "Use a dictionary when you see an unfamiliar word.",
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "collocation": "a dictionary when you",
-      "phrasalVerb": "pick up (recoger)",
-      "wordFamily": "dictionary (forma base), related dictionary forms",
       "exampleEs": "Usa un diccionario cuando veas una palabra desconocida.",
       "equivalentEs": "diccionario"
     },
@@ -317,8 +271,6 @@
       "example": "Making a mistake is normal when learning.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "a mistake is normal",
-      "phrasalVerb": "give back (devolver)",
-      "wordFamily": "mistake (forma base), related mistake forms",
       "exampleEs": "Cometer un error es normal al aprender.",
       "equivalentEs": "error"
     },
@@ -330,8 +282,6 @@
       "example": "Daily practice improves your pronunciation.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Daily practice improves your",
-      "phrasalVerb": "write down (anotar)",
-      "wordFamily": "practice (forma base), related practice forms",
       "exampleEs": "La práctica diaria mejora tu pronunciación.",
       "equivalentEs": "práctica"
     },
@@ -343,8 +293,6 @@
       "example": "Photography is my favorite weekend hobby.",
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "weekend hobby",
-      "phrasalVerb": "go out (salir)",
-      "wordFamily": "hobby (forma base), related hobby forms",
       "exampleEs": "La fotografía es mi pasatiempo favorito de fin de semana.",
       "equivalentEs": "pasatiempo"
     },
@@ -356,8 +304,6 @@
       "example": "We usually visit our grandparents on the weekend.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the weekend",
-      "phrasalVerb": "hang out (pasar el rato)",
-      "wordFamily": "weekend (forma base), related weekend forms",
       "exampleEs": "Normalmente visitamos a nuestros abuelos el fin de semana.",
       "equivalentEs": "fin de semana"
     },
@@ -369,8 +315,6 @@
       "example": "Are you traveling anywhere during the summer holiday?",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "summer holiday",
-      "phrasalVerb": "check in (registrarse)",
-      "wordFamily": "holiday (forma base), related holiday forms",
       "exampleEs": "¿Vas a viajar a algún lugar durante las vacaciones de verano?",
       "equivalentEs": "vacaciones"
     },
@@ -382,8 +326,6 @@
       "example": "I have a dentist appointment at four o'clock.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "dentist appointment at four",
-      "phrasalVerb": "clean up (ordenar)",
-      "wordFamily": "appoint (v), appointment (n), appointable (adj)",
       "exampleEs": "Tengo una cita con el dentista a las cuatro en punto.",
       "equivalentEs": "cita"
     },
@@ -395,8 +337,6 @@
       "example": "Leave a voice message if I do not answer.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "voice message if I",
-      "phrasalVerb": "try on (probarse ropa)",
-      "wordFamily": "message (forma base), related message forms",
       "exampleEs": "Deja un mensaje de voz si no contesto.",
       "equivalentEs": "mensaje"
     },
@@ -408,8 +348,6 @@
       "example": "The weather forecast says it will rain tomorrow.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "The weather forecast says",
-      "phrasalVerb": "look for (buscar)",
-      "wordFamily": "weather (forma base), related weather forms",
       "exampleEs": "El pronóstico del tiempo dice que va a llover mañana.",
       "equivalentEs": "tiempo"
     },
@@ -421,8 +359,6 @@
       "example": "Take an umbrella because the rain is getting stronger.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the rain is getting",
-      "phrasalVerb": "find out (averiguar)",
-      "wordFamily": "rain (forma base), related rain forms",
       "exampleEs": "Lleva un paraguas porque la lluvia se está poniendo más fuerte.",
       "equivalentEs": "lluvia"
     },
@@ -434,8 +370,6 @@
       "example": "A cold wind blew from the mountains.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "cold wind blew from",
-      "phrasalVerb": "pick up (recoger)",
-      "wordFamily": "wind (forma base), related wind forms",
       "exampleEs": "Un viento frío sopló desde las montañas.",
       "equivalentEs": "viento"
     },
@@ -446,9 +380,6 @@
       "meaningEs": "nube",
       "example": "Dark clouds covered the sky before the storm.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "use \"cloud\" in context / everyday cloud",
-      "phrasalVerb": "give back (devolver)",
-      "wordFamily": "cloud (forma base), related cloud forms",
       "exampleEs": "Nubes oscuras cubrieron el cielo antes de la tormenta.",
       "equivalentEs": "Nubes",
       "matchForms": [
@@ -463,8 +394,6 @@
       "example": "Children love playing in the snow in winter.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the snow in winter",
-      "phrasalVerb": "write down (anotar)",
-      "wordFamily": "snow (forma base), related snow forms",
       "exampleEs": "A los niños les encanta jugar en la nieve en invierno.",
       "equivalentEs": "nieve"
     },
@@ -476,8 +405,6 @@
       "example": "Spring is my favorite season because of the flowers.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "favorite season because of",
-      "phrasalVerb": "go out (salir)",
-      "wordFamily": "season (forma base), related season forms",
       "exampleEs": "La primavera es mi estación favorita por las flores.",
       "equivalentEs": "estación"
     },
@@ -489,8 +416,6 @@
       "example": "They hiked up the mountain early in the morning.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the mountain early in",
-      "phrasalVerb": "hang out (pasar el rato)",
-      "wordFamily": "mountain (forma base), related mountain forms",
       "exampleEs": "Subieron la montaña temprano en la mañana.",
       "equivalentEs": "montaña"
     },
@@ -502,8 +427,6 @@
       "example": "A clean river runs behind the village.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "clean river runs behind",
-      "phrasalVerb": "check in (registrarse)",
-      "wordFamily": "river (forma base), related river forms",
       "exampleEs": "Un río limpio corre detrás del pueblo.",
       "equivalentEs": "río"
     },
@@ -515,8 +438,6 @@
       "example": "We saw several birds walking through the forest.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the forest",
-      "phrasalVerb": "clean up (ordenar)",
-      "wordFamily": "forest (forma base), related forest forms",
       "exampleEs": "Vimos varios pájaros mientras caminábamos por el bosque.",
       "equivalentEs": "bosque"
     },
@@ -528,8 +449,6 @@
       "example": "Regular exercise is essential for good health.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "good health",
-      "phrasalVerb": "try on (probarse ropa)",
-      "wordFamily": "health (forma base), related health forms",
       "exampleEs": "El ejercicio regular es fundamental para una buena salud.",
       "equivalentEs": "salud"
     },
@@ -541,8 +460,6 @@
       "example": "Take this medicine after eating.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "this medicine after eating",
-      "phrasalVerb": "look for (buscar)",
-      "wordFamily": "medicine (forma base), related medicine forms",
       "exampleEs": "Toma este remedio después de comer.",
       "equivalentEs": "remedio"
     },
@@ -554,8 +471,6 @@
       "example": "I drank water and rested because of a headache.",
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "a headache",
-      "phrasalVerb": "find out (averiguar)",
-      "wordFamily": "headache (forma base), related headache forms",
       "exampleEs": "Tomé agua y descansé por un dolor de cabeza.",
       "equivalentEs": "dolor de cabeza"
     },
@@ -567,8 +482,6 @@
       "example": "She felt tired after working ten hours.",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "collocation": "felt tired after working",
-      "phrasalVerb": "pick up (recoger)",
-      "wordFamily": "tired (forma base), related tired forms",
       "exampleEs": "Ella se sintió cansada después de trabajar diez horas.",
       "equivalentEs": "cansada"
     },
@@ -580,8 +493,6 @@
       "example": "Let us cook pasta because everyone is hungry.",
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "is hungry",
-      "phrasalVerb": "give back (devolver)",
-      "wordFamily": "hungry (forma base), related hungry forms",
       "exampleEs": "Cocinemos pasta porque todos están con hambre.",
       "equivalentEs": "con hambre"
     },
@@ -593,8 +504,6 @@
       "example": "After running, I was very thirsty.",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "collocation": "very thirsty",
-      "phrasalVerb": "write down (anotar)",
-      "wordFamily": "thirsty (forma base), related thirsty forms",
       "exampleEs": "Después de correr, estaba muy sediento.",
       "equivalentEs": "sediento",
       "translationNote": "Aquí 'sediento' equivale a 'con sed' o 'tener mucha sed'."
@@ -607,8 +516,6 @@
       "example": "The price of fresh fruit is lower in summer.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "The price of fresh",
-      "phrasalVerb": "go out (salir)",
-      "wordFamily": "price (forma base), related price forms",
       "exampleEs": "El precio de la fruta fresca es más bajo en verano.",
       "equivalentEs": "precio"
     },
@@ -620,8 +527,6 @@
       "example": "We found a cheap hotel near the beach.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "a cheap hotel near",
-      "phrasalVerb": "hang out (pasar el rato)",
-      "wordFamily": "cheap (forma base), related cheap forms",
       "exampleEs": "Encontramos un hotel barato cerca de la playa.",
       "equivalentEs": "barato"
     },
@@ -633,8 +538,6 @@
       "example": "That leather jacket is too expensive for me.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "too expensive for me",
-      "phrasalVerb": "check in (registrarse)",
-      "wordFamily": "expensive (adj), expensively (adv), expensiveity (n)",
       "exampleEs": "Esa chaqueta de cuero es demasiado cara para mí.",
       "equivalentEs": "cara"
     },
@@ -646,8 +549,6 @@
       "example": "Keep the receipt in case you need to exchange it.",
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "the receipt in case",
-      "phrasalVerb": "clean up (ordenar)",
-      "wordFamily": "receipt (forma base), related receipt forms",
       "exampleEs": "Guarda la boleta por si necesitas cambiarlo.",
       "equivalentEs": "boleta"
     },
@@ -659,8 +560,6 @@
       "example": "He checked his wallet for some coins.",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "collocation": "his wallet for some",
-      "phrasalVerb": "try on (probarse ropa)",
-      "wordFamily": "wallet (forma base), related wallet forms",
       "exampleEs": "Revisó su billetera en busca de monedas.",
       "equivalentEs": "billetera"
     },
@@ -672,8 +571,6 @@
       "example": "This small café only accepts cash.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "accepts cash",
-      "phrasalVerb": "look for (buscar)",
-      "wordFamily": "cash (forma base), related cash forms",
       "exampleEs": "Este pequeño café solo acepta efectivo.",
       "equivalentEs": "efectivo"
     },
@@ -685,8 +582,6 @@
       "example": "Can I pay with a credit card here?",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "a credit card here",
-      "phrasalVerb": "find out (averiguar)",
-      "wordFamily": "credit card (forma base), related credit forms",
       "exampleEs": "¿Puedo pagar con tarjeta de crédito aquí?",
       "equivalentEs": "tarjeta de crédito"
     },
@@ -698,8 +593,6 @@
       "example": "Pack warm clothes for the trip south.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "warm clothes for the",
-      "phrasalVerb": "pick up (recoger)",
-      "wordFamily": "clothes (forma base), related clothes forms",
       "exampleEs": "Empaca ropa abrigada para el viaje al sur.",
       "equivalentEs": "ropa"
     },
@@ -711,8 +604,6 @@
       "example": "Put on your jacket before going outside.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "your jacket before going",
-      "phrasalVerb": "give back (devolver)",
-      "wordFamily": "jacket (forma base), related jacket forms",
       "exampleEs": "Ponte la chaqueta antes de salir.",
       "equivalentEs": "chaqueta"
     },
@@ -724,8 +615,6 @@
       "example": "These running shoes are very comfortable.",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "collocation": "running shoes are very",
-      "phrasalVerb": "write down (anotar)",
-      "wordFamily": "shoes (forma base), related shoes forms",
       "exampleEs": "Estas zapatillas para correr son muy cómodas.",
       "equivalentEs": "zapatillas",
       "translationNote": "'Running shoes' se traduce naturalmente como 'zapatillas para correr'."
@@ -738,8 +627,6 @@
       "example": "They rented a quiet apartment on the third floor.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "quiet apartment on the",
-      "phrasalVerb": "go out (salir)",
-      "wordFamily": "apart (v), apartment (n), apartable (adj)",
       "exampleEs": "Arrendaron un departamento tranquilo en el tercer piso.",
       "equivalentEs": "departamento"
     },
@@ -751,8 +638,6 @@
       "example": "We bought simple wooden furniture for the living room.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "wooden furniture for the",
-      "phrasalVerb": "hang out (pasar el rato)",
-      "wordFamily": "furniture (forma base), related furniture forms",
       "exampleEs": "Compramos muebles sencillos de madera para la sala.",
       "equivalentEs": "muebles"
     },
@@ -764,8 +649,6 @@
       "example": "Put the yogurt back in the fridge.",
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "the fridge",
-      "phrasalVerb": "check in (registrarse)",
-      "wordFamily": "fridge (forma base), related fridge forms",
       "exampleEs": "Vuelve a poner el yogur en el refrigerador.",
       "equivalentEs": "refrigerador"
     },
@@ -777,8 +660,6 @@
       "example": "There is a round mirror above the sink.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "round mirror above the",
-      "phrasalVerb": "clean up (ordenar)",
-      "wordFamily": "mirror (forma base), related mirror forms",
       "exampleEs": "Hay un espejo redondo sobre el lavamanos.",
       "equivalentEs": "espejo"
     },
@@ -790,8 +671,6 @@
       "example": "Please bring a clean towel to the pool.",
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "clean towel to the",
-      "phrasalVerb": "try on (probarse ropa)",
-      "wordFamily": "towel (forma base), related towel forms",
       "exampleEs": "Por favor, lleva una toalla limpia a la piscina.",
       "equivalentEs": "toalla"
     },
@@ -803,8 +682,6 @@
       "example": "What time does the bus arrive at the terminal?",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "bus arrive at the",
-      "phrasalVerb": "look for (buscar)",
-      "wordFamily": "arrive (adj), arrively (adv), arriveity (n)",
       "exampleEs": "¿A qué hora llega el bus al terminal?",
       "equivalentEs": "llega"
     },
@@ -816,8 +693,6 @@
       "example": "We need to leave home at seven sharp.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "to leave home at",
-      "phrasalVerb": "find out (averiguar)",
-      "wordFamily": "leave (forma base), related leave forms",
       "exampleEs": "Tenemos que salir de la casa a las siete en punto.",
       "equivalentEs": "salir"
     },
@@ -829,8 +704,6 @@
       "example": "She hopes to travel around South America next year.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "to travel around South",
-      "phrasalVerb": "pick up (recoger)",
-      "wordFamily": "travel (forma base), related travel forms",
       "exampleEs": "Ella espera viajar por Sudamérica el próximo año.",
       "equivalentEs": "viajar"
     },
@@ -842,8 +715,6 @@
       "example": "We will visit our cousins this Saturday.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "will visit our cousins",
-      "phrasalVerb": "give back (devolver)",
-      "wordFamily": "visit (forma base), related visit forms",
       "exampleEs": "Vamos a visitar a nuestros primos este sábado.",
       "equivalentEs": "visitar"
     },
@@ -855,8 +726,6 @@
       "example": "Let us invite Marta to the barbecue.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "us invite Marta to",
-      "phrasalVerb": "write down (anotar)",
-      "wordFamily": "invite (forma base), related invite forms",
       "exampleEs": "Invitemos a Marta al asado.",
       "equivalentEs": "Invitemos"
     },
@@ -868,8 +737,6 @@
       "example": "May I borrow your charger for ten minutes?",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "I borrow your charger",
-      "phrasalVerb": "go out (salir)",
-      "wordFamily": "borrow (forma base), related borrow forms",
       "exampleEs": "¿Puedo pedir prestado tu cargador por diez minutos?",
       "equivalentEs": "pedir prestado"
     },
@@ -881,8 +748,6 @@
       "example": "Can you lend me a pencil for the test?",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "you lend me a",
-      "phrasalVerb": "hang out (pasar el rato)",
-      "wordFamily": "lend (forma base), related lend forms",
       "exampleEs": "¿Me puedes prestar un lápiz para la prueba?",
       "equivalentEs": "prestar"
     },
@@ -894,8 +759,6 @@
       "example": "You can choose between tea or orange juice.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "can choose between tea",
-      "phrasalVerb": "check in (registrarse)",
-      "wordFamily": "choose (forma base), related choose forms",
       "exampleEs": "Puedes elegir entre té o jugo de naranja.",
       "equivalentEs": "elegir"
     },
@@ -907,8 +770,6 @@
       "example": "We need to decide where to stay tonight.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "to decide where to",
-      "phrasalVerb": "clean up (ordenar)",
-      "wordFamily": "decide (forma base), related decide forms",
       "exampleEs": "Tenemos que decidir dónde quedarnos esta noche.",
       "equivalentEs": "decidir"
     },
@@ -920,8 +781,6 @@
       "example": "Could you explain that grammar rule again?",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "you explain that grammar",
-      "phrasalVerb": "try on (probarse ropa)",
-      "wordFamily": "explain (forma base), related explain forms",
       "exampleEs": "¿Podrías explicar esa regla gramatical otra vez?",
       "equivalentEs": "explicar"
     },
@@ -933,8 +792,6 @@
       "example": "I cannot remember where I parked the bicycle.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "cannot remember where I",
-      "phrasalVerb": "look for (buscar)",
-      "wordFamily": "remember (forma base), related remember forms",
       "exampleEs": "No logro recordar dónde estacioné la bicicleta.",
       "equivalentEs": "recordar"
     },
@@ -946,8 +803,6 @@
       "example": "Do not forget to lock the back door.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "not forget to lock",
-      "phrasalVerb": "find out (averiguar)",
-      "wordFamily": "forget (forma base), related forget forms",
       "exampleEs": "No olvides cerrar con llave la puerta trasera.",
       "equivalentEs": "olvides"
     },
@@ -959,8 +814,6 @@
       "example": "He wants to learn how to cook Thai food.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "to learn how to",
-      "phrasalVerb": "pick up (recoger)",
-      "wordFamily": "learn (forma base), related learn forms",
       "exampleEs": "Él quiere aprender a cocinar comida tailandesa.",
       "equivalentEs": "aprender"
     },
@@ -972,8 +825,6 @@
       "example": "My sister will teach me to play the guitar.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "will teach me to",
-      "phrasalVerb": "give back (devolver)",
-      "wordFamily": "teach (forma base), related teach forms",
       "exampleEs": "Mi hermana me enseñará a tocar la guitarra.",
       "equivalentEs": "enseñará"
     },
@@ -985,8 +836,6 @@
       "example": "We spend two hours studying every evening.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "We spend two hours",
-      "phrasalVerb": "write down (anotar)",
-      "wordFamily": "spend (forma base), related spend forms",
       "exampleEs": "Pasamos dos horas estudiando todas las tardes.",
       "equivalentEs": "Pasamos"
     },
@@ -998,8 +847,6 @@
       "example": "I try to save part of my salary each month.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "to save part of",
-      "phrasalVerb": "go out (salir)",
-      "wordFamily": "save (forma base), related save forms",
       "exampleEs": "Intento ahorrar parte de mi sueldo cada mes.",
       "equivalentEs": "ahorrar"
     },
@@ -1011,8 +858,6 @@
       "example": "Can you fix the broken handle on the cupboard?",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "you fix the broken",
-      "phrasalVerb": "hang out (pasar el rato)",
-      "wordFamily": "fix (forma base), related fix forms",
       "exampleEs": "¿Puedes arreglar la manilla rota del mueble?",
       "equivalentEs": "arreglar"
     },
@@ -1024,8 +869,6 @@
       "example": "We clean the kitchen right after dinner.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "We clean the kitchen",
-      "phrasalVerb": "check in (registrarse)",
-      "wordFamily": "clean (forma base), related clean forms",
       "exampleEs": "Limpiamos la cocina justo después de cenar.",
       "equivalentEs": "Limpiamos"
     },
@@ -1037,8 +880,6 @@
       "example": "Wash your hands before preparing the salad.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Wash your hands",
-      "phrasalVerb": "clean up (ordenar)",
-      "wordFamily": "wash (forma base), related wash forms",
       "exampleEs": "Lávate las manos antes de preparar la ensalada.",
       "equivalentEs": "Lávate"
     },
@@ -1050,8 +891,6 @@
       "example": "I learned to cook vegetable soup last winter.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "to cook vegetable soup",
-      "phrasalVerb": "try on (probarse ropa)",
-      "wordFamily": "cook (forma base), related cook forms",
       "exampleEs": "Aprendí a cocinar sopa de verduras el invierno pasado.",
       "equivalentEs": "cocinar"
     },
@@ -1063,8 +902,6 @@
       "example": "Wait here while I buy the museum tickets.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Wait here while",
-      "phrasalVerb": "look for (buscar)",
-      "wordFamily": "wait (forma base), related wait forms",
       "exampleEs": "Espera aquí mientras compro las entradas del museo.",
       "equivalentEs": "Espera"
     },
@@ -1076,8 +913,6 @@
       "example": "We decided to stay one more night in Valparaíso.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "to stay one more",
-      "phrasalVerb": "find out (averiguar)",
-      "wordFamily": "stay (forma base), related stay forms",
       "exampleEs": "Decidimos quedarnos una noche más en Valparaíso.",
       "equivalentEs": "quedarnos"
     },
@@ -1089,8 +924,6 @@
       "example": "Did you enjoy the concert last night?",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "you enjoy the concert",
-      "phrasalVerb": "pick up (recoger)",
-      "wordFamily": "enjoy (forma base), related enjoy forms",
       "exampleEs": "¿Disfrutaste el concierto anoche?",
       "equivalentEs": "Disfrutaste"
     },
@@ -1102,8 +935,6 @@
       "example": "Let us prepare snacks for the road trip.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "us prepare snacks for",
-      "phrasalVerb": "give back (devolver)",
-      "wordFamily": "prepare (forma base), related prepare forms",
       "exampleEs": "Preparemos unos bocadillos para el viaje en auto.",
       "equivalentEs": "Preparemos"
     },
@@ -1115,8 +946,6 @@
       "example": "They always share their notes with classmates.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "always share their notes",
-      "phrasalVerb": "write down (anotar)",
-      "wordFamily": "share (forma base), related share forms",
       "exampleEs": "Siempre comparten sus apuntes con sus compañeros.",
       "equivalentEs": "comparten"
     },
@@ -1128,7 +957,6 @@
       "example": "If we wake up early, we will avoid the crowd.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "up early we will",
-      "phrasalVerb": "go out (salir)",
       "wordFamily": "ear (adj), early (adv), earness (n)",
       "exampleEs": "Si nos despertamos temprano, evitaremos la multitud.",
       "equivalentEs": "temprano"
@@ -1141,8 +969,6 @@
       "example": "Sorry I am late; the train stopped for ten minutes.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "am late the train",
-      "phrasalVerb": "hang out (pasar el rato)",
-      "wordFamily": "late (v), lation (n), lative (adj)",
       "exampleEs": "Perdón por llegar tarde; el tren se detuvo diez minutos.",
       "equivalentEs": "tarde"
     },
@@ -1154,8 +980,6 @@
       "example": "The package should arrive soon.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "arrive soon",
-      "phrasalVerb": "check in (registrarse)",
-      "wordFamily": "soon (forma base), related soon forms",
       "exampleEs": "El paquete debería llegar pronto.",
       "equivalentEs": "pronto"
     },
@@ -1167,8 +991,6 @@
       "example": "I have already finished reading that chapter.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "have already finished reading",
-      "phrasalVerb": "clean up (ordenar)",
-      "wordFamily": "already (forma base), related already forms",
       "exampleEs": "Ya terminé de leer ese capítulo.",
       "equivalentEs": "Ya"
     },
@@ -1180,8 +1002,6 @@
       "example": "She is still waiting for the email reply.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "is still waiting for",
-      "phrasalVerb": "try on (probarse ropa)",
-      "wordFamily": "still (forma base), related still forms",
       "exampleEs": "Ella todavía está esperando la respuesta del correo.",
       "equivalentEs": "todavía"
     },
@@ -1193,7 +1013,6 @@
       "example": "We usually walk to the market on Saturdays.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "We usually walk to",
-      "phrasalVerb": "look for (buscar)",
       "wordFamily": "usual (adj), usually (adv), usualness (n)",
       "exampleEs": "Por lo general, caminamos al mercado los sábados.",
       "equivalentEs": "Por lo general"
@@ -1206,8 +1025,6 @@
       "example": "Sometimes I listen to podcasts on the bus.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Sometimes I listen",
-      "phrasalVerb": "find out (averiguar)",
-      "wordFamily": "sometimes (forma base), related sometimes forms",
       "exampleEs": "A veces escucho podcasts en el bus.",
       "equivalentEs": "A veces"
     },
@@ -1219,8 +1036,6 @@
       "example": "The reading room is very quiet in the morning.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "very quiet in the",
-      "phrasalVerb": "pick up (recoger)",
-      "wordFamily": "quiet (forma base), related quiet forms",
       "exampleEs": "La sala de lectura es muy silenciosa en la mañana.",
       "equivalentEs": "silenciosa"
     },
@@ -1232,8 +1047,6 @@
       "example": "The avenue outside is too noisy at night.",
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "collocation": "too noisy at night",
-      "phrasalVerb": "give back (devolver)",
-      "wordFamily": "noisy (forma base), related noisy forms",
       "exampleEs": "La avenida de afuera es demasiado ruidosa en la noche.",
       "equivalentEs": "ruidosa"
     },
@@ -1245,8 +1058,6 @@
       "example": "The subway is crowded at eight in the morning.",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "collocation": "is crowded at eight",
-      "phrasalVerb": "write down (anotar)",
-      "wordFamily": "crowded (forma base), related crowded forms",
       "exampleEs": "El metro va lleno de gente a las ocho de la mañana.",
       "equivalentEs": "lleno de gente"
     },
@@ -1258,8 +1069,6 @@
       "example": "This armchair is really comfortable for reading.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "really comfortable for reading",
-      "phrasalVerb": "go out (salir)",
-      "wordFamily": "comfortable (forma base), related comfortable forms",
       "exampleEs": "Este sillón es realmente cómodo para leer.",
       "equivalentEs": "cómodo"
     },
@@ -1271,8 +1080,6 @@
       "example": "The listening section was more difficult than I expected.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "more difficult than I",
-      "phrasalVerb": "hang out (pasar el rato)",
-      "wordFamily": "difficult (forma base), related difficult forms",
       "exampleEs": "La sección de comprensión auditiva fue más difícil de lo que esperaba.",
       "equivalentEs": "difícil"
     },
@@ -1284,8 +1091,6 @@
       "example": "Drinking enough water is important during summer.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "is important during summer",
-      "phrasalVerb": "check in (registrarse)",
-      "wordFamily": "important (forma base), related important forms",
       "exampleEs": "Tomar suficiente agua es importante durante el verano.",
       "equivalentEs": "importante"
     },
@@ -1297,8 +1102,6 @@
       "example": "Each region has a different style of music.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "a different style of",
-      "phrasalVerb": "clean up (ordenar)",
-      "wordFamily": "different (forma base), related different forms",
       "exampleEs": "Cada región tiene un estilo de música diferente.",
       "equivalentEs": "diferente"
     },
@@ -1310,10 +1113,175 @@
       "example": "Let us practice the dialogue together.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "dialogue together",
-      "phrasalVerb": "try on (probarse ropa)",
-      "wordFamily": "together (forma base), related together forms",
       "exampleEs": "Practiquemos el diálogo juntos.",
       "equivalentEs": "juntos"
+    },
+    {
+      "guid": "a2v-101",
+      "level": "A2",
+      "word": "turn left at",
+      "meaningEs": "doblar a la izquierda en",
+      "example": "Turn left at the bridge and walk two minutes.",
+      "exampleEs": "Dobla a la izquierda en el puente y camina dos minutos.",
+      "equivalentEs": "Dobla a la izquierda en",
+      "collocation": "turn left at the corner",
+      "tags": [
+        "pedir indicaciones"
+      ]
+    },
+    {
+      "guid": "a2v-102",
+      "level": "A2",
+      "word": "as long as",
+      "meaningEs": "siempre que / con la condición de que",
+      "example": "You can return the shoes as long as you keep the receipt.",
+      "exampleEs": "Puedes devolver los zapatos siempre que guardes la boleta.",
+      "equivalentEs": "siempre que",
+      "collocation": "as long as you keep",
+      "tags": [
+        "condición"
+      ]
+    },
+    {
+      "guid": "a2v-103",
+      "level": "A2",
+      "word": "change my appointment",
+      "meaningEs": "cambiar mi cita / hora",
+      "example": "Hello, I need to change my appointment from Monday to Wednesday.",
+      "exampleEs": "Hola, necesito cambiar mi cita del lunes al miércoles.",
+      "equivalentEs": "cambiar mi cita",
+      "cardMode": "produce",
+      "prompt": "Completa la frase para reprogramar una hora médica: «Hello, I need to ___ from Monday to Wednesday.»",
+      "acceptedAnswers": [
+        "change my appointment",
+        "move my appointment"
+      ],
+      "tags": [
+        "reprogramar"
+      ]
+    },
+    {
+      "guid": "a2v-104",
+      "level": "A2",
+      "word": "not working",
+      "meaningEs": "no funciona / está malo",
+      "example": "The fridge in our apartment is not working properly.",
+      "exampleEs": "El refrigerador de nuestro departamento no funciona bien.",
+      "equivalentEs": "no funciona",
+      "collocation": "is not working",
+      "tags": [
+        "describir un desperfecto"
+      ]
+    },
+    {
+      "guid": "a2v-105",
+      "level": "A2",
+      "word": "bring back",
+      "meaningEs": "devolver a la tienda",
+      "example": "You can bring back the jacket within seven days.",
+      "exampleEs": "Puedes devolver la chaqueta dentro de siete días.",
+      "equivalentEs": "devolver",
+      "collocation": "bring back to the shop",
+      "tags": [
+        "condición"
+      ]
+    },
+    {
+      "guid": "a2v-106",
+      "level": "A2",
+      "word": "medium size",
+      "meaningEs": "talla mediana",
+      "example": "Do you have this shirt in a medium size?",
+      "exampleEs": "¿Tienen esta camisa en talla mediana?",
+      "equivalentEs": "talla mediana",
+      "collocation": "in a medium size",
+      "tags": [
+        "pedir en tienda"
+      ]
+    },
+    {
+      "guid": "a2v-107",
+      "level": "A2",
+      "word": "without",
+      "meaningEs": "sin (restricción en pedido)",
+      "example": "Can I get the salad without onions, please?",
+      "exampleEs": "¿Puede ser la ensalada sin cebolla, por favor?",
+      "equivalentEs": "sin",
+      "collocation": "without onions / without sugar",
+      "tags": [
+        "pedir en restaurante"
+      ]
+    },
+    {
+      "guid": "a2v-108",
+      "level": "A2",
+      "word": "would you like to",
+      "meaningEs": "¿te gustaría...?",
+      "example": "Would you like to visit the museum on Sunday?",
+      "exampleEs": "¿Te gustaría visitar el museo el domingo?",
+      "equivalentEs": "¿Te gustaría",
+      "collocation": "Would you like to + verb?",
+      "tags": [
+        "invitar"
+      ]
+    },
+    {
+      "guid": "a2v-109",
+      "level": "A2",
+      "word": "straight ahead",
+      "meaningEs": "derecho / todo recto",
+      "example": "Go straight ahead until you see the pharmacy.",
+      "exampleEs": "Sigue derecho hasta que veas la farmacia.",
+      "equivalentEs": "derecho",
+      "collocation": "go straight ahead",
+      "cardMode": "produce",
+      "prompt": "Completa la indicación: «Go ___ until you see the pharmacy.»",
+      "acceptedAnswers": [
+        "straight ahead",
+        "straight on"
+      ],
+      "tags": [
+        "pedir indicaciones"
+      ]
+    },
+    {
+      "guid": "a2v-110",
+      "level": "A2",
+      "word": "broken",
+      "meaningEs": "roto / averiado",
+      "example": "The mirror in the bathroom is broken.",
+      "exampleEs": "El espejo del baño está roto.",
+      "equivalentEs": "roto",
+      "collocation": "broken mirror / broken window",
+      "tags": [
+        "describir un desperfecto"
+      ]
+    },
+    {
+      "guid": "a2v-111",
+      "level": "A2",
+      "word": "last weekend",
+      "meaningEs": "el fin de semana pasado",
+      "example": "Last weekend we stayed in a quiet cabin near the river.",
+      "exampleEs": "El fin de semana pasado nos quedamos en una cabaña tranquila cerca del río.",
+      "equivalentEs": "El fin de semana pasado",
+      "collocation": "last weekend we",
+      "tags": [
+        "contar experiencia"
+      ]
+    },
+    {
+      "guid": "a2v-112",
+      "level": "A2",
+      "word": "room number",
+      "meaningEs": "número de sala o habitación",
+      "example": "Check the email for the new class room number.",
+      "exampleEs": "Revisa el correo para ver el nuevo número de sala.",
+      "equivalentEs": "número de sala",
+      "collocation": "new room number",
+      "tags": [
+        "horarios"
+      ]
     }
   ]
 }

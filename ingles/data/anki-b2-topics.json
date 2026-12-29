@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 2,
+  "level": "B2",
+  "deckId": "deck:b2-vocab-100",
+  "listeningDeckId": "deck:b2-listening-40",
+  "pronunciationVariants": [
+    "en-US",
+    "en-GB"
+  ],
+  "topics": [
+    {
+      "id": "argumentacion",
+      "deckId": "deck:b2-vocab-100",
+      "listeningDeckId": "deck:b2-listening-40",
+      "title": "Argumentación y debate",
+      "status": "ready",
+      "canDo": "Distinguir tesis, evidencia y contraargumentos usando conectores y reformulación.",
+      "vocabGuids": [
+        "b2v-001",
+        "b2v-002",
+        "b2v-004",
+        "b2v-008",
+        "b2v-009",
+        "b2v-010",
+        "b2v-011",
+        "b2v-012",
+        "b2v-013",
+        "b2v-014",
+        "b2v-015",
+        "b2v-016",
+        "b2v-017",
+        "b2v-018",
+        "b2v-019",
+        "b2v-020",
+        "b2v-102",
+        "b2v-104",
+        "b2v-107",
+        "b2v-111"
+      ],
+      "listeningGuids": [
+        "b2l-001",
+        "b2l-005",
+        "b2l-010",
+        "b2l-016",
+        "b2l-028",
+        "b2l-041"
+      ]
+    },
+    {
+      "id": "noticias-y-medios",
+      "deckId": "deck:b2-vocab-100",
+      "listeningDeckId": "deck:b2-listening-40",
+      "title": "Noticias y medios",
+      "status": "ready",
+      "canDo": "Evaluar fuentes, detectar titulares engañosos y separar datos de valoración.",
+      "vocabGuids": [
+        "b2v-006",
+        "b2v-007",
+        "b2v-041",
+        "b2v-051",
+        "b2v-053",
+        "b2v-054",
+        "b2v-069",
+        "b2v-070",
+        "b2v-077",
+        "b2v-082",
+        "b2v-084",
+        "b2v-087",
+        "b2v-106",
+        "b2v-109",
+        "b2v-112"
+      ],
+      "listeningGuids": [
+        "b2l-004",
+        "b2l-012",
+        "b2l-018",
+        "b2l-024",
+        "b2l-035",
+        "b2l-043",
+        "b2l-045"
+      ]
+    },
+    {
+      "id": "divulgacion-cientifica",
+      "deckId": "deck:b2-vocab-100",
+      "listeningDeckId": "deck:b2-listening-40",
+      "title": "Ciencia y divulgación",
+      "status": "ready",
+      "canDo": "Explicar hipótesis, métodos, resultados y límites con vocabulario preciso.",
+      "vocabGuids": [
+        "b2v-021",
+        "b2v-022",
+        "b2v-023",
+        "b2v-024",
+        "b2v-026",
+        "b2v-028",
+        "b2v-030",
+        "b2v-031",
+        "b2v-032",
+        "b2v-034",
+        "b2v-035",
+        "b2v-036",
+        "b2v-037",
+        "b2v-038",
+        "b2v-039",
+        "b2v-040",
+        "b2v-072"
+      ],
+      "listeningGuids": [
+        "b2l-003",
+        "b2l-008",
+        "b2l-014",
+        "b2l-021",
+        "b2l-029",
+        "b2l-036"
+      ]
+    },
+    {
+      "id": "negociacion",
+      "deckId": "deck:b2-vocab-100",
+      "listeningDeckId": "deck:b2-listening-40",
+      "title": "Negociación y trabajo en equipo",
+      "status": "ready",
+      "canDo": "Negociar soluciones y condiciones explícitas equilibrando empleo y vida personal.",
+      "vocabGuids": [
+        "b2v-043",
+        "b2v-044",
+        "b2v-045",
+        "b2v-046",
+        "b2v-047",
+        "b2v-048",
+        "b2v-049",
+        "b2v-050",
+        "b2v-056",
+        "b2v-057",
+        "b2v-058",
+        "b2v-059",
+        "b2v-065",
+        "b2v-068",
+        "b2v-101",
+        "b2v-103",
+        "b2v-110"
+      ],
+      "listeningGuids": [
+        "b2l-002",
+        "b2l-007",
+        "b2l-015",
+        "b2l-022",
+        "b2l-031",
+        "b2l-042"
+      ]
+    },
+    {
+      "id": "ambiente-y-politicas",
+      "deckId": "deck:b2-vocab-100",
+      "listeningDeckId": "deck:b2-listening-40",
+      "title": "Ambiente y políticas públicas",
+      "status": "ready",
+      "canDo": "Comparar medidas ambientales, consumo, costos e impactos de largo plazo.",
+      "vocabGuids": [
+        "b2v-003",
+        "b2v-029",
+        "b2v-033",
+        "b2v-052",
+        "b2v-055",
+        "b2v-060",
+        "b2v-071",
+        "b2v-073",
+        "b2v-078",
+        "b2v-080",
+        "b2v-085",
+        "b2v-086",
+        "b2v-090",
+        "b2v-091",
+        "b2v-105"
+      ],
+      "listeningGuids": [
+        "b2l-006",
+        "b2l-011",
+        "b2l-019",
+        "b2l-026",
+        "b2l-033",
+        "b2l-044"
+      ]
+    },
+    {
+      "id": "proyectos-y-decisiones",
+      "deckId": "deck:b2-vocab-100",
+      "listeningDeckId": "deck:b2-listening-40",
+      "title": "Proyectos y decisiones técnicas",
+      "status": "ready",
+      "canDo": "Justificar compensaciones entre alcance, viabilidad, consistencia y desempeño.",
+      "vocabGuids": [
+        "b2v-005",
+        "b2v-025",
+        "b2v-027",
+        "b2v-042",
+        "b2v-061",
+        "b2v-062",
+        "b2v-064",
+        "b2v-066",
+        "b2v-067",
+        "b2v-074",
+        "b2v-075",
+        "b2v-076",
+        "b2v-079",
+        "b2v-081",
+        "b2v-083",
+        "b2v-088",
+        "b2v-089",
+        "b2v-108"
+      ],
+      "listeningGuids": [
+        "b2l-009",
+        "b2l-013",
+        "b2l-020",
+        "b2l-027",
+        "b2l-039",
+        "b2l-046"
+      ]
+    }
+  ]
+}

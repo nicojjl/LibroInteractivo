@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "version": 3,
+  "version": 4,
   "deckId": "deck:a1-listening-40",
-  "title": "A1 · Listening escucha y escribe (56 tarjetas)",
+  "title": "A1 · Listening (62 tarjetas)",
   "description": "Frases breves de nivel A1 para escuchar sin texto previo y escribir lo que oyes, incluido el vocabulario de «La casa».",
   "level": "A1",
   "modelType": "listening",
@@ -533,6 +533,94 @@
         "Put the spoon next to the plate."
       ],
       "translationEs": "Pon la cuchara junto al plato."
+    },
+    {
+      "guid": "a1l-057",
+      "level": "A1",
+      "activityType": "comprehension",
+      "speakerFormat": "Aviso breve",
+      "target": "It is rainy today. Please take your yellow umbrella and your black boots.",
+      "prompt": "¿Qué objeto amarillo debes llevar?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un abrigo"
+        },
+        {
+          "id": "b",
+          "text": "Un paraguas"
+        },
+        {
+          "id": "c",
+          "text": "Una bufanda"
+        }
+      ],
+      "correctOptionId": "b",
+      "answerExplanation": "El audio dice «your yellow umbrella» (paraguas amarillo).",
+      "translationEs": "Hoy está lluvioso. Por favor lleva tu paraguas amarillo y tus botas negras."
+    },
+    {
+      "guid": "a1l-058",
+      "level": "A1",
+      "activityType": "comprehension",
+      "speakerFormat": "Frase corta",
+      "target": "My blue coat is on the chair, and my red scarf is on the bed.",
+      "prompt": "¿De qué color es la bufanda?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Azul"
+        },
+        {
+          "id": "b",
+          "text": "Roja"
+        },
+        {
+          "id": "c",
+          "text": "Verde"
+        }
+      ],
+      "correctOptionId": "b",
+      "answerExplanation": "«my red scarf is on the bed» confirma que la bufanda es roja.",
+      "translationEs": "Mi abrigo azul está sobre la silla y mi bufanda roja está sobre la cama."
+    },
+    {
+      "guid": "a1l-059",
+      "level": "A1",
+      "target": "It is sunny and warm this morning.",
+      "acceptedAnswers": [
+        "It is sunny and warm this morning.",
+        "It's sunny and warm this morning."
+      ],
+      "translationEs": "Está soleado y cálido esta mañana."
+    },
+    {
+      "guid": "a1l-060",
+      "level": "A1",
+      "target": "Take your green bag and your white shirt.",
+      "acceptedAnswers": [
+        "Take your green bag and your white shirt."
+      ],
+      "translationEs": "Lleva tu bolso verde y tu camisa blanca."
+    },
+    {
+      "guid": "a1l-061",
+      "level": "A1",
+      "target": "Put on a warm hat when it is cold.",
+      "acceptedAnswers": [
+        "Put on a warm hat when it is cold.",
+        "Put on a warm hat when it's cold."
+      ],
+      "translationEs": "Ponte un gorro abrigado cuando haga frío."
+    },
+    {
+      "guid": "a1l-062",
+      "level": "A1",
+      "target": "The yellow umbrella is near the door.",
+      "acceptedAnswers": [
+        "The yellow umbrella is near the door."
+      ],
+      "translationEs": "El paraguas amarillo está cerca de la puerta."
     }
   ],
   "audioMode": "browser",

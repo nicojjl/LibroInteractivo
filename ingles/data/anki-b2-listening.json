@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "version": 2,
+  "version": 3,
   "deckId": "deck:b2-listening-40",
-  "title": "B2 · Listening intermedio alto (40 tarjetas)",
+  "title": "B2 · Listening (46 tarjetas)",
   "description": "Cuarenta oraciones de nivel B2 con vocabulario analítico, tecnológico y conectores formales para escuchar y transcribir.",
   "level": "B2",
   "modelType": "listening",
@@ -381,6 +381,108 @@
         "Adequate preparation reduces anxiety and leads to more articulate responses under pressure."
       ],
       "translationEs": "Una preparación adecuada reduce la ansiedad y conduce a respuestas más articuladas bajo presión."
+    },
+    {
+      "guid": "b2l-041",
+      "level": "B2",
+      "activityType": "comprehension",
+      "speakerFormat": "Debate",
+      "target": "Speaker A: Remote work lowers commuting emissions and boosts focus. Speaker B: I acknowledge those benefits, yet without structured check-ins newer employees struggle to learn team habits.",
+      "prompt": "¿En qué discrepan exactamente los dos hablantes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ambos rechazan completamente el trabajo remoto."
+        },
+        {
+          "id": "b",
+          "text": "B reconoce las ventajas, pero advierte que sin reuniones guiadas los nuevos empleados aprenden menos."
+        },
+        {
+          "id": "c",
+          "text": "A sostiene que el trabajo remoto solo sirve para empresas grandes."
+        }
+      ],
+      "correctOptionId": "b",
+      "answerExplanation": "B usa «I acknowledge those benefits, yet...» para introducir el problema de aprendizaje de los nuevos empleados sin reuniones estructuradas.",
+      "translationEs": "Hablante A: El trabajo remoto reduce las emisiones de traslado y mejora el foco. Hablante B: Reconozco esos beneficios, pero sin reuniones estructuradas a los empleados nuevos les cuesta aprender los hábitos del equipo."
+    },
+    {
+      "guid": "b2l-042",
+      "level": "B2",
+      "activityType": "comprehension",
+      "speakerFormat": "Negociación",
+      "target": "We can cover the plumbing repair before Friday on condition that the landlord discounts the materials from next month's rent. Otherwise, we'll wait for the building's technician.",
+      "prompt": "¿Qué condición ponen para adelantar la reparación?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Descontar los materiales del próximo arriendo."
+        },
+        {
+          "id": "b",
+          "text": "Extender el contrato por dos años."
+        },
+        {
+          "id": "c",
+          "text": "Cambiar el departamento de piso."
+        }
+      ],
+      "correctOptionId": "a",
+      "answerExplanation": "La frase clave es «on condition that the landlord discounts the materials from next month's rent».",
+      "translationEs": "Podemos cubrir la reparación de gasfitería antes del viernes a condición de que el arrendador descuente los materiales del arriendo del próximo mes. Si no, esperaremos al técnico del edificio."
+    },
+    {
+      "guid": "b2l-043",
+      "level": "B2",
+      "activityType": "comprehension",
+      "speakerFormat": "Análisis",
+      "target": "Although the headline promised an instant drop in energy prices, the full study clarified that savings depend on replacing older heating systems over three years.",
+      "prompt": "¿Qué se puede inferir del contraste entre titular y estudio?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El titular exageró la rapidez de los ahorros."
+        },
+        {
+          "id": "b",
+          "text": "Los precios bajaron inmediatamente en todos los hogares."
+        },
+        {
+          "id": "c",
+          "text": "El estudio contradice por completo la eficiencia energética."
+        }
+      ],
+      "correctOptionId": "a",
+      "answerExplanation": "Mientras el titular prometió «an instant drop», el estudio aclara que toma «over three years» y requiere cambiar equipos.",
+      "translationEs": "Aunque el titular prometía una caída instantánea en los precios de la energía, el estudio completo aclaró que los ahorros dependen de reemplazar sistemas antiguos durante tres años."
+    },
+    {
+      "guid": "b2l-044",
+      "level": "B2",
+      "target": "In other words, the policy favors long-term sustainability over short-term savings.",
+      "acceptedAnswers": [
+        "In other words, the policy favors long-term sustainability over short-term savings."
+      ],
+      "translationEs": "En otras palabras, la política prioriza la sostenibilidad a largo plazo sobre el ahorro inmediato."
+    },
+    {
+      "guid": "b2l-045",
+      "level": "B2",
+      "target": "We must verify whether the article relies on a reliable primary source.",
+      "acceptedAnswers": [
+        "We must verify whether the article relies on a reliable primary source."
+      ],
+      "translationEs": "Debemos verificar si el artículo se basa en una fuente primaria confiable."
+    },
+    {
+      "guid": "b2l-046",
+      "level": "B2",
+      "target": "Every technical design involves a clear trade-off between speed and simplicity.",
+      "acceptedAnswers": [
+        "Every technical design involves a clear trade-off between speed and simplicity."
+      ],
+      "translationEs": "Cada diseño técnico implica una compensación clara entre velocidad y simplicidad."
     }
   ],
   "audioMode": "browser",

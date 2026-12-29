@@ -28,10 +28,11 @@ test("Anki reproduce, repite y ralentiza la voz de los seis niveles", async ({ p
   });
   await page.goto("/ingles/anki/index.html");
   for (const level of ["a1", "a2", "b1", "b2", "c1", "c2"]) {
-    await page.locator('[data-study-deck="deck:' + level + '-listening-40"]').click();
-    if (level === "a1" || level === "b1") {
-      await page.locator('[data-study-all="deck:' + level + '-listening-40"]').click();
+    const deckBtn = page.locator('[data-study-deck="deck:' + level + '-listening-40"]');
+    if ((await deckBtn.getAttribute("aria-expanded")) !== "true") {
+      await deckBtn.click();
     }
+    await page.locator('[data-study-all="deck:' + level + '-listening-40"]').click();
     const play = page.getByRole("button", { name: "Reproducir", exact: true });
     await expect(play).toBeEnabled();
     await page.locator(".anki-card-stage").click({ position: { x: 8, y: 8 } });
@@ -120,14 +121,10 @@ test("Dictado Anki con reloj controlado: corto/largo, 1x/0.75x, con/sin onbounda
     ["deck:c2-listening-40", false, false],
   ]) {
     const deckBtn = page.locator(`[data-study-deck="${deckId}"]`);
-    if (deckId === "deck:a1-listening-40") {
-      if ((await deckBtn.getAttribute("aria-expanded")) !== "true") {
-        await deckBtn.click();
-      }
-      await page.locator('[data-study-all="deck:a1-listening-40"]').click();
-    } else {
+    if ((await deckBtn.getAttribute("aria-expanded")) !== "true") {
       await deckBtn.click();
     }
+    await page.locator(`[data-study-all="${deckId}"]`).click();
     const slowBtn = page.getByRole("button", { name: /0\.75× Lento/ });
     const isSlow = (await slowBtn.getAttribute("aria-pressed")) === "true";
     if (isSlow !== slow) await slowBtn.click();

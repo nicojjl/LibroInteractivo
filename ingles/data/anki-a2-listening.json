@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "version": 2,
+  "version": 3,
   "deckId": "deck:a2-listening-40",
-  "title": "A2 · Listening cotidiano (40 tarjetas)",
+  "title": "A2 · Listening (46 tarjetas)",
   "description": "Cuarenta frases de nivel A2 para escuchar sin texto previo y transcribir con contracciones y vocabulario cotidiano.",
   "level": "A2",
   "modelType": "listening",
@@ -387,6 +387,109 @@
         "Thank you for teaching me how to cook this dish."
       ],
       "translationEs": "Gracias por enseñarme a cocinar este plato."
+    },
+    {
+      "guid": "a2l-041",
+      "level": "A2",
+      "activityType": "comprehension",
+      "speakerFormat": "Diálogo",
+      "target": "Hi, I booked a table for two at seven. Can we move it to seven thirty? Sure, but please arrive before seven forty, otherwise we give the table to another guest.",
+      "prompt": "¿A qué hora nueva es la reserva y cuál es la condición?",
+      "options": [
+        {
+          "id": "a",
+          "text": "7:30, llegando antes de las 7:40"
+        },
+        {
+          "id": "b",
+          "text": "7:00, sin límite de llegada"
+        },
+        {
+          "id": "c",
+          "text": "7:40, pagando un extra"
+        }
+      ],
+      "correctOptionId": "a",
+      "answerExplanation": "Cambian la mesa a las 7:30 con la condición: «please arrive before seven forty».",
+      "translationEs": "Hola, reservé una mesa para dos a las siete. ¿Podemos moverla a las siete y media? Claro, pero por favor lleguen antes de las siete y cuarenta; de lo contrario, le damos la mesa a otro cliente."
+    },
+    {
+      "guid": "a2l-042",
+      "level": "A2",
+      "activityType": "comprehension",
+      "speakerFormat": "Tienda",
+      "target": "Can I return these shoes? Yes, you can get your money back as long as you have the receipt and bring them back within ten days. Today is day six, so you are fine.",
+      "prompt": "¿Por qué sí puede devolver los zapatos?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Porque han pasado 6 días y el plazo es 10 (con boleta)."
+        },
+        {
+          "id": "b",
+          "text": "Porque no hace falta boleta."
+        },
+        {
+          "id": "c",
+          "text": "Porque solo se aceptan cambios el mismo día."
+        }
+      ],
+      "correctOptionId": "a",
+      "answerExplanation": "Pide boleta y plazo de 10 días: «Today is day six, so you are fine».",
+      "translationEs": "¿Puedo devolver estos zapatos? Sí, puede recuperar su dinero siempre que tenga la boleta y los traiga dentro de diez días. Hoy es el día seis, así que no hay problema."
+    },
+    {
+      "guid": "a2l-043",
+      "level": "A2",
+      "activityType": "comprehension",
+      "speakerFormat": "Clínica",
+      "target": "Your appointment with Dr. Vega moved from Tuesday at four to Wednesday at eleven in room twelve. Bring your ID card and arrive ten minutes early.",
+      "prompt": "¿Qué dos datos clave cambian en la cita?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pasa al miércoles a las 11:00 en la sala 12."
+        },
+        {
+          "id": "b",
+          "text": "Sigue el martes a las 4:00 en la sala 10."
+        },
+        {
+          "id": "c",
+          "text": "Se cancela hasta el próximo mes."
+        }
+      ],
+      "correctOptionId": "a",
+      "answerExplanation": "Indica día/hora («Wednesday at eleven») y sala («room twelve»).",
+      "translationEs": "Su cita con el Dr. Vega pasó del martes a las cuatro al miércoles a las once en la sala doce. Traiga su cédula y llegue diez minutos antes."
+    },
+    {
+      "guid": "a2l-044",
+      "level": "A2",
+      "target": "Go straight ahead and turn left at the bridge.",
+      "acceptedAnswers": [
+        "Go straight ahead and turn left at the bridge."
+      ],
+      "translationEs": "Sigue derecho y dobla a la izquierda en el puente."
+    },
+    {
+      "guid": "a2l-045",
+      "level": "A2",
+      "target": "The fridge is not working, so the milk is warm.",
+      "acceptedAnswers": [
+        "The fridge is not working, so the milk is warm.",
+        "The fridge isn't working, so the milk is warm."
+      ],
+      "translationEs": "El refrigerador no funciona, así que la leche está tibia."
+    },
+    {
+      "guid": "a2l-046",
+      "level": "A2",
+      "target": "Would you like to go to the library on Saturday morning?",
+      "acceptedAnswers": [
+        "Would you like to go to the library on Saturday morning?"
+      ],
+      "translationEs": "¿Te gustaría ir a la biblioteca el sábado por la mañana?"
     }
   ],
   "audioMode": "browser",
