@@ -10,6 +10,7 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
+const ankiDB = require("../js/anki-db.js");
 const ankiUI = require("../js/anki-ui.js");
 
 function createMemoryIndexedDB() {
@@ -261,7 +262,59 @@ async function run() {
     setTheme: (t) => { themeMem = t; },
   };
 
-  // 1. Primer arranque: crea mazo piloto de 10 tarjetas y muestra lista de mazos
+  const TEST_DECK_ID = "deck:test-a1-vocab";
+  function buildTestDeckPayload() {
+    const deck = {
+      id: TEST_DECK_ID,
+      title: "Vocabulario A1 de prueba",
+      description: "Mazo oficial simulado para pruebas de interfaz.",
+      level: "A1",
+      source: "builtin",
+      author: "LibroInteractivo",
+      license: "CC BY 4.0",
+      version: 1,
+    };
+    const notes = ankiUI.DEMO_CARDS_DATA.map((item) => ({
+      guid: item.guid,
+      modelType: "basic",
+      fields: { front: item.front, back: item.back, example: item.example },
+    }));
+    const cards = ankiUI.DEMO_CARDS_DATA.map((item) => {
+      const noteId = ankiDB.makeNoteId(TEST_DECK_ID, item.guid);
+      return {
+        id: ankiDB.makeCardId(noteId, 0),
+        noteId,
+        ord: 0,
+        kind: "basic",
+        front: item.front,
+        back: item.back,
+      };
+    });
+    return { deck, notes, cards, media: [], replaceContent: true };
+  }
+
+  // 0. Primer arranque vacío: NO crea deck:demo-a1-10
+  const doc0 = createMockDocument();
+  const app0 = await ankiUI.mount({
+    document: doc0,
+    window: { addEventListener() {} },
+    indexedDB: idb,
+    storage: mockStorage,
+    nowFn: () => T0,
+    dbName: "test_anki_ui",
+  });
+  assert.equal(app0.state.decks.length, 0, "Un perfil nuevo no debe crear el piloto demo-a1-10");
+  assert.equal(app0.state.deckDetails.has(ankiUI.DEMO_DECK_ID), false);
+  app0.destroy();
+  console.log("  ✅ Perfil nuevo no crea el mazo piloto deck:demo-a1-10");
+
+  // Sembrar un mazo oficial de prueba + el piloto histórico en IndexedDB
+  const seedDb = await ankiDB.openDatabase({ dbName: "test_anki_ui", indexedDB: idb });
+  await seedDb.upsertDeckContent(buildTestDeckPayload(), T0);
+  await seedDb.upsertDeckContent(ankiUI.buildDemoDeckPayload(), T0);
+  seedDb.close();
+
+  // 1. Arranque con piloto histórico + mazo válido: excluye el piloto de la vista y totales
   const doc1 = createMockDocument();
   const app1 = await ankiUI.mount({
     document: doc1,
@@ -273,16 +326,26 @@ async function run() {
   });
 
   assert.equal(app1.state.view, "decks");
-  assert.equal(app1.state.decks.length, 1);
-  const deckDetail = app1.state.deckDetails.get(ankiUI.DEMO_DECK_ID);
+  assert.equal(app1.state.decks.length, 1, "El piloto debe quedar excluido del catálogo visible");
+  assert.equal(app1.state.decks[0].id, TEST_DECK_ID);
+  assert.equal(app1.state.deckDetails.has(ankiUI.DEMO_DECK_ID), false);
+  assert.equal(app1.state.storageStats.deckCount, 1);
+  assert.equal(app1.state.storageStats.cardCount, 10);
+  const deckDetail = app1.state.deckDetails.get(TEST_DECK_ID);
   assert.equal(deckDetail.cards.length, 10);
   assert.equal(deckDetail.counts.newAvailable, 10);
   assert.equal(deckDetail.counts.learningDue, 0);
   assert.equal(deckDetail.counts.reviewAvailable, 0);
-  console.log("  ✅ Mazo piloto de 10 tarjetas creado con contadores iniciales (10/0/0)");
+  console.log("  ✅ Piloto histórico excluido de catálogo/totales; mazo válido visible (10/0/0)");
+
+  // Verificar que los datos históricos del piloto siguen intactos en IndexedDB
+  const checkDb = await ankiDB.openDatabase({ dbName: "test_anki_ui", indexedDB: idb });
+  const rawDecks = await checkDb.listDecks();
+  assert.ok(rawDecks.some((d) => d.id === ankiUI.DEMO_DECK_ID), "Los datos históricos del piloto deben conservarse en IndexedDB");
+  checkDb.close();
 
   // 2. Iniciar estudio y probar atajos de teclado (bloqueados en input/textarea/contenteditable)
-  app1.startStudy(ankiUI.DEMO_DECK_ID);
+  app1.startStudy(TEST_DECK_ID);
   assert.equal(app1.state.view, "study");
   assert.equal(app1.state.revealed, false);
 
@@ -306,13 +369,13 @@ async function run() {
   doc1.dispatchKey({ key: "4", target: { tagName: "BODY" }, preventDefault() {} });
   await new Promise((r) => setTimeout(r, 20));
   assert.equal(app1.state.sessionStats.reviewed, 1);
-  assert.equal(app1.state.deckDetails.get(ankiUI.DEMO_DECK_ID).counts.newAvailable, 9);
+  assert.equal(app1.state.deckDetails.get(TEST_DECK_ID).counts.newAvailable, 9);
   console.log("  ✅ Atajos Espacio y 1–4 funcionan y no se disparan dentro de campos editables");
 
   // 3. Deshacer última respuesta restaura contador a 10
   await app1.undoLast();
   assert.equal(app1.state.sessionStats.reviewed, 0);
-  assert.equal(app1.state.deckDetails.get(ankiUI.DEMO_DECK_ID).counts.newAvailable, 10);
+  assert.equal(app1.state.deckDetails.get(TEST_DECK_ID).counts.newAvailable, 10);
   console.log("  ✅ Deshacer en sesión restaura tarjeta y contadores");
 
   // 4. Completar las 10 tarjetas -> vista de resumen
@@ -336,9 +399,10 @@ async function run() {
     nowFn: () => T0 + 60000,
     dbName: "test_anki_ui",
   });
-  const reloadedCounts = app2.state.deckDetails.get(ankiUI.DEMO_DECK_ID).counts;
+  const reloadedCounts = app2.state.deckDetails.get(TEST_DECK_ID).counts;
   assert.equal(reloadedCounts.newAvailable, 0);
   assert.equal(app2.state.dailyTracker.newDone, 10);
+  assert.equal(app2.state.decks.length, 1);
   app2.destroy();
   console.log("  ✅ Recarga simulada conserva todo el avance en IndexedDB");
 

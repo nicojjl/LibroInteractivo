@@ -282,6 +282,19 @@ await test("Rechaza respaldos inválidos, versión no soportada o con claves __p
 
 await test("UI: borrado de mazo con confirmación, visualización de espacio y restauración", async () => {
   const idb = createMemoryIndexedDB();
+  const customDeckId = "deck:custom-ui-deck";
+  const noteId = ankiDB.makeNoteId(customDeckId, "u-1");
+  const seedDb = await ankiDB.openDatabase({ indexedDB: idb, dbName: "test_anki_ui_bkp" });
+  await seedDb.upsertDeckContent({
+    deck: { id: customDeckId, title: "Mazo importado de prueba", level: "B1", source: "apkg", version: 1 },
+    notes: [{ guid: "u-1", modelType: "basic", fields: { front: "bridge", back: "puente" } }],
+    cards: [{ id: ankiDB.makeCardId(noteId, 0), noteId, ord: 0, kind: "basic", front: "bridge", back: "puente" }],
+    media: [],
+  }, Date.UTC(2026, 11, 14, 12, 0, 0));
+  // Sembrar también el piloto histórico para comprobar que queda excluido de la vista y totales
+  await seedDb.upsertDeckContent(ankiUI.buildDemoDeckPayload(), Date.UTC(2026, 11, 14, 12, 0, 0));
+  seedDb.close();
+
   const { doc, container, announcer } = createFakeDom();
   doc.getElementById = (id) => {
     if (id === "anki-app") return container;
@@ -297,24 +310,28 @@ await test("UI: borrado de mazo con confirmación, visualización de espacio y r
   });
 
   assert.ok(app.state.storageStats);
+  assert.equal(app.state.storageStats.deckCount, 1, "El piloto histórico no debe contarse en el total visible");
+  assert.equal(app.state.storageStats.cardCount, 1, "Las tarjetas del piloto histórico no deben contarse en el total visible");
+  assert.equal(container.querySelector('[data-deck-id="deck:demo-a1-10"]'), null, "El piloto histórico no debe mostrarse");
   assert.ok(container.querySelector('[data-storage-summary="true"]'));
 
   const backupObj = await app.exportFullBackup();
-  assert.ok(backupObj && backupObj.counts.decks >= 1);
+  assert.ok(backupObj && backupObj.counts.decks === 2, "El respaldo conserva también el mazo histórico en IndexedDB");
 
-  const delBtn = container.querySelector('[data-delete-deck="deck:demo-a1-10"]');
+  const delBtn = container.querySelector(`[data-delete-deck="${customDeckId}"]`);
   assert.ok(delBtn);
   delBtn.click();
 
-  const confirmBtn = container.querySelector('[data-confirm-delete="deck:demo-a1-10"]');
+  const confirmBtn = container.querySelector(`[data-confirm-delete="${customDeckId}"]`);
   assert.ok(confirmBtn, "Debe mostrar confirmación antes de borrar");
-  await app.confirmDeleteDeck("deck:demo-a1-10");
+  await app.confirmDeleteDeck(customDeckId);
   assert.equal(app.state.decks.length, 0);
-  assert.equal(container.querySelector('[data-deck-id="deck:demo-a1-10"]'), null);
+  assert.equal(container.querySelector(`[data-deck-id="${customDeckId}"]`), null);
 
   await app.importFullBackupText(JSON.stringify(backupObj));
   assert.equal(app.state.decks.length, 1);
-  assert.ok(container.querySelector('[data-deck-id="deck:demo-a1-10"]'), "El respaldo debe restaurar el mazo borrado");
+  assert.ok(container.querySelector(`[data-deck-id="${customDeckId}"]`), "El respaldo debe restaurar el mazo borrado");
+  assert.equal(container.querySelector('[data-deck-id="deck:demo-a1-10"]'), null, "Al restaurar, el piloto histórico sigue oculto");
 });
 
 console.log(`✅ ${passed}/3 pruebas de respaldo y gestión de espacio pasaron.`);

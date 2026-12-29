@@ -39,6 +39,84 @@
   "use strict";
 
   const DEMO_DECK_ID = "deck:demo-a1-10";
+  const LEVEL_ORDER = Object.freeze(["A1", "B1", "C1", "A2", "B2", "C2"]);
+  const LEVEL_META = Object.freeze({
+    A1: { label: "Principiante", tone: "a1" },
+    A2: { label: "Elemental", tone: "a2" },
+    B1: { label: "Intermedio", tone: "b1" },
+    B2: { label: "Intermedio Alto", tone: "b2" },
+    C1: { label: "Avanzado", tone: "c1" },
+    C2: { label: "Maestría", tone: "c2" },
+  });
+
+  const ICON_PATHS = Object.freeze({
+    import: [
+      ["path", { d: "M12 3v12" }],
+      ["path", { d: "M7 10l5 5 5-5" }],
+      ["path", { d: "M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" }],
+    ],
+    export: [
+      ["path", { d: "M12 15V3" }],
+      ["path", { d: "M7 8l5-5 5 5" }],
+      ["path", { d: "M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" }],
+    ],
+    restore: [
+      ["path", { d: "M3 12a9 9 0 1 0 3-6.7L3 8" }],
+      ["path", { d: "M3 3v5h5" }],
+    ],
+    headphones: [
+      ["path", { d: "M4 13a8 8 0 0 1 16 0" }],
+      ["rect", { x: "3", y: "13", width: "4", height: "7", rx: "1.5" }],
+      ["rect", { x: "17", y: "13", width: "4", height: "7", rx: "1.5" }],
+    ],
+    book: [
+      ["path", { d: "M2 5.5A2.5 2.5 0 0 1 4.5 3H12v17H4.5A2.5 2.5 0 0 0 2 22z" }],
+      ["path", { d: "M22 5.5A2.5 2.5 0 0 0 19.5 3H12v17h7.5a2.5 2.5 0 0 1 2.5 2z" }],
+    ],
+  });
+
+  function createIcon(doc, name, className = "anki-ui-icon") {
+    const shapes = ICON_PATHS[name];
+    if (!shapes || typeof doc.createElementNS !== "function") return null;
+    const svg = doc.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "1.8");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("class", className);
+    for (const [tag, attrs] of shapes) {
+      const node = doc.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        node.setAttribute(k, v);
+      }
+      svg.appendChild(node);
+    }
+    return svg;
+  }
+
+  function isBuiltinOfficialDeck(deck) {
+    if (!deck || deck.id === DEMO_DECK_ID) return false;
+    return deck.source === "builtin" && Boolean(LEVEL_META[String(deck.level || "").toUpperCase()]);
+  }
+
+  function getDeckKindKey(deck, detail) {
+    const cards = detail && Array.isArray(detail.cards) ? detail.cards : [];
+    if (cards.some((c) => c && c.kind === "listening")) return "listening";
+    if (String(deck.id || "").includes("listening")) return "listening";
+    return "vocab";
+  }
+
+  function formatDeckStatusLine(counts) {
+    const parts = [];
+    if (counts.newAvailable > 0) parts.push(`Nuevas: ${counts.newAvailable}`);
+    if (counts.learningDue > 0) parts.push(`En aprendizaje: ${counts.learningDue}`);
+    if (counts.reviewAvailable > 0) parts.push(`Por repasar: ${counts.reviewAvailable}`);
+    return parts.length > 0 ? parts.join(" · ") : "Al día";
+  }
+
   const BUILTIN_DECK_URLS = Object.freeze([
     "../data/anki-a1-vocab.json",
     "../data/anki-a1-listening.json",
@@ -335,6 +413,7 @@
       activeAudioEl: null,
       storageStats: null,
       confirmDeleteDeckId: null,
+      limitsOpen: false,
     };
 
     function announce(msg) {
@@ -383,22 +462,23 @@
         decks = await state.db.listDecks();
       }
       const initialized = await state.db.getMeta("anki:initialized", false);
-      if ((!decks || decks.length === 0) && !initialized) {
-        await state.db.upsertDeckContent(buildDemoDeckPayload(), now);
-        await state.db.setMeta("anki:initialized", true);
-        decks = await state.db.listDecks();
-      } else if (decks && decks.length > 0 && !initialized) {
+      if (!initialized) {
         await state.db.setMeta("anki:initialized", true);
       }
-      state.decks = decks;
+      const allDecks = Array.isArray(decks) ? decks : [];
+      const retiredDemoRow = allDecks.find((d) => d.id === DEMO_DECK_ID) || null;
+      const visibleDecks = allDecks.filter((d) => d.id !== DEMO_DECK_ID);
+      state.decks = visibleDecks;
       state.deckDetails.clear();
 
-      for (const deck of decks) {
+      let visibleCardCount = 0;
+      for (const deck of visibleDecks) {
         const [cards, notes, reviewStates] = await Promise.all([
           state.db.getCardsByDeck(deck.id),
           state.db.getNotesByDeck(deck.id),
           state.db.getReviewStatesByDeck(deck.id),
         ]);
+        visibleCardCount += cards.length;
         const notesMap = new Map(notes.map((n) => [n.id, n]));
         const statesMap = new Map(reviewStates.map((s) => [s.cardId, s]));
         const counts = ankiScheduler.getDeckCounts(
@@ -411,7 +491,17 @@
         state.deckDetails.set(deck.id, { deck, cards, notesMap, statesMap, counts });
       }
       if (typeof state.db.getStorageStats === "function") {
-        state.storageStats = await state.db.getStorageStats();
+        const rawStats = await state.db.getStorageStats();
+        const perDeck = rawStats && rawStats.perDeckBytes ? rawStats.perDeckBytes : {};
+        const demoRowBytes = retiredDemoRow ? JSON.stringify(retiredDemoRow).length : 0;
+        const demoTotalBytes = (perDeck[DEMO_DECK_ID] || 0) + demoRowBytes;
+        const visibleTotalBytes = Math.max(0, Number(rawStats.totalBytes || 0) - demoTotalBytes);
+        state.storageStats = {
+          ...rawStats,
+          totalBytes: visibleTotalBytes,
+          deckCount: visibleDecks.length,
+          cardCount: visibleCardCount,
+        };
       }
     }
 
@@ -1160,6 +1250,27 @@
     }
 
     function renderDecksView() {
+      const visibleDecks = state.decks.filter((d) => d && d.id !== DEMO_DECK_ID);
+      const visibleDeckCount = state.storageStats ? state.storageStats.deckCount : visibleDecks.length;
+      const visibleCardCount = state.storageStats
+        ? state.storageStats.cardCount
+        : visibleDecks.reduce((sum, d) => sum + ((state.deckDetails.get(d.id)?.cards.length) || 0), 0);
+      const visibleBytes = state.storageStats ? state.storageStats.totalBytes : 0;
+      const deckWord = visibleDeckCount === 1 ? "mazo" : "mazos";
+      const cardWord = visibleCardCount === 1 ? "tarjeta" : "tarjetas";
+      const summaryText = state.storageStats
+        ? `Repaso espaciado local con FSRS. ${formatBytes(visibleBytes)} · ${visibleDeckCount} ${deckWord} · ${visibleCardCount} ${cardWord}.`
+        : `Repaso espaciado local con FSRS. ${visibleDeckCount} ${deckWord} · ${visibleCardCount} ${cardWord}.`;
+
+      const header = el("header", { className: "anki-home-header" }, [
+        el("h1", { className: "anki-title", textContent: "Anki · Tarjetas de repaso" }),
+        el("p", {
+          className: "anki-subtitle",
+          "data-storage-summary": "true",
+          textContent: summaryText,
+        }),
+      ]);
+
       const fileInput = el("input", {
         id: "anki-apkg-input",
         type: "file",
@@ -1174,11 +1285,13 @@
       });
       const importBtn = el("label", {
         for: "anki-apkg-input",
-        className: "anki-btn anki-btn-primary",
+        className: "anki-btn anki-btn-primary anki-action-import",
         role: "button",
         tabindex: "0",
-        textContent: "Importar .apkg",
-      });
+      }, [
+        createIcon(doc, "import"),
+        el("span", { textContent: "Importar .apkg" }),
+      ]);
       importBtn.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
@@ -1186,194 +1299,212 @@
         }
       });
 
-      const header = el("div", { className: "anki-header" }, [
-        el("div", {}, [
-          el("h1", { className: "anki-title", textContent: "Anki · Tarjetas de repaso" }),
-          el("p", {
-            className: "anki-subtitle",
-            textContent: "Repaso espaciado local con FSRS. Tus avances permanecen en este navegador.",
-          }),
-        ]),
-        el("div", { className: "anki-import-bar" }, [
-          fileInput,
-          importBtn,
-          (() => {
-            const expBtn = el("button", {
-              type: "button",
-              className: "anki-btn",
-              "data-action": "export-backup",
-              disabled: state.busy,
-              textContent: "Exportar respaldo",
-            });
-            expBtn.addEventListener("click", exportFullBackup);
-            return expBtn;
-          })(),
-          (() => {
-            const bkpInput = el("input", {
-              id: "anki-backup-input",
-              type: "file",
-              accept: ".json,application/json",
-              className: "anki-file-input",
-              disabled: state.busy,
-            });
-            bkpInput.addEventListener("change", () => {
-              const f = bkpInput.files && bkpInput.files[0];
-              if (f) importFullBackupFile(f);
-              bkpInput.value = "";
-            });
-            const bkpLbl = el("label", {
-              for: "anki-backup-input",
-              className: "anki-btn",
-              role: "button",
-              tabindex: "0",
-              textContent: "Restaurar respaldo",
-            });
-            bkpLbl.addEventListener("keydown", (e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                bkpInput.click();
-              }
-            });
-            return el("span", { className: "anki-backup-wrap" }, [bkpInput, bkpLbl]);
-          })(),
-        ]),
-      ]);
-
-      const newLimitInput = el("input", {
-        id: "anki-limit-new",
-        type: "number",
-        min: "0",
-        max: "500",
-        className: "anki-input",
-        value: String(state.limits.newPerDay),
-      });
-      const reviewLimitInput = el("input", {
-        id: "anki-limit-review",
-        type: "number",
-        min: "0",
-        max: "2000",
-        className: "anki-input",
-        value: String(state.limits.reviewPerDay),
-      });
-      const saveLimitsBtn = el("button", {
+      const expBtn = el("button", {
         type: "button",
-        className: "anki-btn",
-        textContent: "Aplicar límites",
-      });
-      saveLimitsBtn.addEventListener("click", () => {
-        saveLimits(Number(newLimitInput.value), Number(reviewLimitInput.value));
-      });
-
-      const limitsBar = el("section", { className: "anki-limits-bar", "aria-label": "Límites diarios" }, [
-        el("label", { className: "anki-field", for: "anki-limit-new", textContent: "Nuevas / día" }, [
-          newLimitInput,
-        ]),
-        el("label", { className: "anki-field", for: "anki-limit-review", textContent: "Repasos / día" }, [
-          reviewLimitInput,
-        ]),
-        saveLimitsBtn,
+        className: "anki-btn anki-btn-secondary",
+        "data-action": "export-backup",
+        "aria-label": "Exportar respaldo",
+        disabled: state.busy,
+      }, [
+        createIcon(doc, "export"),
+        el("span", { textContent: "Exportar" }),
       ]);
+      expBtn.addEventListener("click", exportFullBackup);
 
-      const list = el("ul", { className: "anki-deck-list" });
-      for (const deck of state.decks) {
-        const detail = state.deckDetails.get(deck.id);
-        const counts = detail.counts;
-        const studyBtn = el("button", {
-          type: "button",
-          className: counts.totalAvailable > 0 ? "anki-btn anki-btn-primary" : "anki-btn",
-          "data-study-deck": deck.id,
-          textContent: counts.totalAvailable > 0 ? "Estudiar" : "Al día (ver resumen)",
-        });
-        studyBtn.addEventListener("click", () => startStudy(deck.id));
-
-        const deckBytes = state.storageStats && state.storageStats.perDeckBytes
-          ? (state.storageStats.perDeckBytes[deck.id] || 0)
-          : 0;
-        const delBtn = el("button", {
-          type: "button",
-          className: "anki-btn anki-btn-danger",
-          "data-delete-deck": deck.id,
-          "aria-expanded": state.confirmDeleteDeckId === deck.id ? "true" : "false",
-          textContent: "Borrar",
-        });
-        delBtn.addEventListener("click", () => {
-          state.confirmDeleteDeckId = state.confirmDeleteDeckId === deck.id ? null : deck.id;
-          render();
-        });
-
-        const cardChildren = [
-          el("div", { className: "anki-deck-info" }, [
-            el("div", { className: "anki-deck-title-row" }, [
-              el("h2", { className: "anki-deck-title", textContent: deck.title }),
-              el("span", { className: "anki-level-pill", textContent: deck.level }),
-              el("span", { className: "anki-count-pill", textContent: formatBytes(deckBytes) }),
-            ]),
-            el("p", {
-              className: "anki-deck-desc",
-              textContent: deck.description || `${detail.cards.length} tarjetas`,
-            }),
-            el("div", { className: "anki-counts" }, [
-              el("span", { className: "anki-count-pill anki-count-new" }, [
-                "Nuevas: ",
-                el("strong", { textContent: String(counts.newAvailable) }),
-              ]),
-              el("span", { className: "anki-count-pill anki-count-learn" }, [
-                "En aprendizaje: ",
-                el("strong", { textContent: String(counts.learningDue) }),
-              ]),
-              el("span", { className: "anki-count-pill anki-count-review" }, [
-                "Por repasar: ",
-                el("strong", { textContent: String(counts.reviewAvailable) }),
-              ]),
-            ]),
-          ]),
-          el("div", { className: "anki-deck-actions" }, [studyBtn, delBtn]),
-        ];
-
-        if (state.confirmDeleteDeckId === deck.id) {
-          const confirmBtn = el("button", {
-            type: "button",
-            className: "anki-btn anki-btn-danger",
-            "data-confirm-delete": deck.id,
-            textContent: "Confirmar borrado",
-          });
-          confirmBtn.addEventListener("click", () => confirmDeleteDeck(deck.id));
-          const cancelDelBtn = el("button", {
-            type: "button",
-            className: "anki-btn",
-            "data-cancel-delete": deck.id,
-            textContent: "Cancelar",
-          });
-          cancelDelBtn.addEventListener("click", () => {
-            state.confirmDeleteDeckId = null;
-            render();
-          });
-          cardChildren.push(
-            el("div", { className: "anki-delete-confirm", role: "alertdialog", "aria-label": `Confirmar borrado de ${deck.title}` }, [
-              el("p", { textContent: `¿Borrar "${deck.title}", sus medios y todo su progreso?` }),
-              el("div", { className: "anki-delete-confirm-actions" }, [confirmBtn, cancelDelBtn]),
-            ])
-          );
+      const bkpInput = el("input", {
+        id: "anki-backup-input",
+        type: "file",
+        accept: ".json,application/json",
+        className: "anki-file-input",
+        disabled: state.busy,
+      });
+      bkpInput.addEventListener("change", () => {
+        const f = bkpInput.files && bkpInput.files[0];
+        if (f) importFullBackupFile(f);
+        bkpInput.value = "";
+      });
+      const bkpLbl = el("label", {
+        for: "anki-backup-input",
+        className: "anki-btn anki-btn-secondary",
+        role: "button",
+        tabindex: "0",
+        "aria-label": "Restaurar respaldo",
+      }, [
+        createIcon(doc, "restore"),
+        el("span", { textContent: "Restaurar" }),
+      ]);
+      bkpLbl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          bkpInput.click();
         }
+      });
 
-        const li = el("li", { className: "anki-deck-card", "data-deck-id": deck.id }, cardChildren);
-        list.appendChild(li);
+      const configBtn = el("button", {
+        type: "button",
+        id: "anki-limits-toggle",
+        className: "anki-btn anki-btn-secondary anki-config-btn",
+        "aria-expanded": state.limitsOpen ? "true" : "false",
+        "aria-controls": "anki-limits-panel",
+        textContent: "Configurar",
+      });
+      configBtn.addEventListener("click", () => {
+        state.limitsOpen = !state.limitsOpen;
+        render();
+        if (state.limitsOpen) {
+          doc.getElementById("anki-limit-new")?.focus?.();
+        }
+      });
+
+      const actionBarChildren = [
+        el("div", { className: "anki-toolbar-main" }, [
+          el("div", { className: "anki-import-bar" }, [
+            fileInput,
+            importBtn,
+            expBtn,
+            el("span", { className: "anki-backup-wrap" }, [bkpInput, bkpLbl]),
+          ]),
+          el("div", { className: "anki-toolbar-limits" }, [
+            el("span", {
+              className: "anki-limits-summary",
+              textContent: `Límite: ${state.limits.newPerDay} nuevas / ${state.limits.reviewPerDay} repasos`,
+            }),
+            configBtn,
+          ]),
+        ]),
+      ];
+
+      if (state.limitsOpen) {
+        const newLimitInput = el("input", {
+          id: "anki-limit-new",
+          type: "number",
+          min: "0",
+          max: "500",
+          className: "anki-input",
+          value: String(state.limits.newPerDay),
+        });
+        const reviewLimitInput = el("input", {
+          id: "anki-limit-review",
+          type: "number",
+          min: "0",
+          max: "2000",
+          className: "anki-input",
+          value: String(state.limits.reviewPerDay),
+        });
+        const saveLimitsBtn = el("button", {
+          type: "button",
+          className: "anki-btn anki-btn-primary",
+          textContent: "Aplicar límites",
+        });
+        const applyHandler = async () => {
+          await saveLimits(Number(newLimitInput.value), Number(reviewLimitInput.value));
+          state.limitsOpen = false;
+          render();
+          doc.getElementById("anki-limits-toggle")?.focus?.();
+        };
+        saveLimitsBtn.addEventListener("click", applyHandler);
+        const closeLimitsBtn = el("button", {
+          type: "button",
+          className: "anki-btn anki-btn-secondary",
+          textContent: "Cerrar",
+        });
+        closeLimitsBtn.addEventListener("click", () => {
+          state.limitsOpen = false;
+          render();
+          doc.getElementById("anki-limits-toggle")?.focus?.();
+        });
+        const panel = el("div", {
+          id: "anki-limits-panel",
+          className: "anki-limits-panel",
+          role: "region",
+          "aria-label": "Configurar límites diarios",
+        }, [
+          el("label", { className: "anki-field", for: "anki-limit-new", textContent: "Nuevas / día" }, [
+            newLimitInput,
+          ]),
+          el("label", { className: "anki-field", for: "anki-limit-review", textContent: "Repasos / día" }, [
+            reviewLimitInput,
+          ]),
+          el("div", { className: "anki-limits-panel-actions" }, [saveLimitsBtn, closeLimitsBtn]),
+        ]);
+        panel.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            e.preventDefault();
+            state.limitsOpen = false;
+            render();
+            doc.getElementById("anki-limits-toggle")?.focus?.();
+          }
+        });
+        actionBarChildren.push(panel);
       }
 
-      const blocks = [header];
-      if (state.storageStats) {
-        const s = state.storageStats;
-        const browserPart = s.browserEstimate && s.browserEstimate.supported && s.browserEstimate.quota
-          ? ` · Navegador: ${formatBytes(s.browserEstimate.usage)} / ${formatBytes(s.browserEstimate.quota)}`
-          : "";
-        blocks.push(
-          el("div", {
-            className: "anki-storage-bar",
-            "data-storage-summary": "true",
-            textContent: `Espacio usado en Anki: ${formatBytes(s.totalBytes)} (${formatBytes(s.mediaBytes)} en medios · ${s.deckCount} mazos · ${s.cardCount} tarjetas)${browserPart}`,
-          })
+      const toolbar = el("section", { className: "anki-toolbar", "aria-label": "Acciones y límites" }, actionBarChildren);
+
+      const officialByLevel = new Map();
+      const importedDecks = [];
+      for (const deck of visibleDecks) {
+        if (isBuiltinOfficialDeck(deck)) {
+          const lvl = String(deck.level).toUpperCase();
+          if (!officialByLevel.has(lvl)) officialByLevel.set(lvl, []);
+          officialByLevel.get(lvl).push(deck);
+        } else {
+          importedDecks.push(deck);
+        }
+      }
+
+      const levelGrid = el("div", { className: "anki-level-grid", role: "list", "aria-label": "Mazos por nivel MCER" });
+      for (const lvl of LEVEL_ORDER) {
+        const levelDecks = officialByLevel.get(lvl);
+        if (!levelDecks || levelDecks.length === 0) continue;
+        const meta = LEVEL_META[lvl] || { label: lvl, tone: "a1" };
+        const sortedDecks = [...levelDecks].sort((a, b) => {
+          const ka = getDeckKindKey(a, state.deckDetails.get(a.id)) === "listening" ? 0 : 1;
+          const kb = getDeckKindKey(b, state.deckDetails.get(b.id)) === "listening" ? 0 : 1;
+          return ka - kb;
+        });
+
+        const rows = sortedDecks.map((deck) => {
+          const detail = state.deckDetails.get(deck.id);
+          const counts = detail.counts;
+          const kindKey = getDeckKindKey(deck, detail);
+          const rowTitle = kindKey === "listening"
+            ? `Listening (${detail.cards.length} tarjetas)`
+            : `Vocabulario (${detail.cards.length} tarjetas)`;
+          const studyBtn = el("button", {
+            type: "button",
+            className: "anki-btn anki-btn-study",
+            "data-study-deck": deck.id,
+            textContent: counts.totalAvailable > 0 ? "Estudiar" : "Al día",
+          });
+          studyBtn.addEventListener("click", () => startStudy(deck.id));
+
+          return el("div", { className: "anki-deck-row", "data-deck-id": deck.id }, [
+            el("div", { className: "anki-deck-row-main" }, [
+              el("div", { className: "anki-deck-row-heading" }, [
+                createIcon(doc, kindKey === "listening" ? "headphones" : "book", "anki-row-icon"),
+                el("span", { className: "anki-deck-row-title", textContent: rowTitle }),
+              ]),
+              el("span", {
+                className: "anki-deck-row-status",
+                textContent: formatDeckStatusLine(counts),
+              }),
+            ]),
+            studyBtn,
+          ]);
+        });
+
+        levelGrid.appendChild(
+          el("article", { className: "anki-level-card", role: "listitem", "data-level-card": lvl }, [
+            el("div", { className: "anki-level-card-head" }, [
+              el("span", { className: `anki-level-badge anki-level-${meta.tone}`, textContent: lvl }),
+              el("h2", { className: "anki-level-label", textContent: meta.label }),
+            ]),
+            el("div", { className: "anki-level-rows" }, rows),
+          ])
         );
       }
+
+      const blocks = [header, toolbar];
       if (state.infoMsg) {
         blocks.push(el("div", { className: "anki-callout", role: "status", textContent: state.infoMsg }));
       }
@@ -1401,7 +1532,7 @@
         const cancelBtn = el("button", {
           type: "button",
           id: "anki-cancel-import",
-          className: "anki-btn",
+          className: "anki-btn anki-btn-secondary",
           disabled: state.busy,
           textContent: "Cancelar",
         });
@@ -1453,7 +1584,98 @@
         previewChildren.push(el("div", { className: "anki-session-meta" }, [confirmBtn, cancelBtn]));
         blocks.push(el("section", { className: "anki-preview-card", "aria-label": "Vista previa de importación" }, previewChildren));
       }
-      blocks.push(limitsBar, list);
+
+      if (levelGrid.children.length > 0) {
+        blocks.push(levelGrid);
+      }
+
+      if (importedDecks.length > 0) {
+        const importedList = el("ul", { className: "anki-deck-list" });
+        for (const deck of importedDecks) {
+          const detail = state.deckDetails.get(deck.id);
+          const counts = detail.counts;
+          const studyBtn = el("button", {
+            type: "button",
+            className: "anki-btn anki-btn-study",
+            "data-study-deck": deck.id,
+            textContent: counts.totalAvailable > 0 ? "Estudiar" : "Al día",
+          });
+          studyBtn.addEventListener("click", () => startStudy(deck.id));
+
+          const deckBytes = state.storageStats && state.storageStats.perDeckBytes
+            ? (state.storageStats.perDeckBytes[deck.id] || 0)
+            : 0;
+          const delBtn = el("button", {
+            type: "button",
+            className: "anki-btn anki-btn-danger",
+            "data-delete-deck": deck.id,
+            "aria-expanded": state.confirmDeleteDeckId === deck.id ? "true" : "false",
+            textContent: "Borrar",
+          });
+          delBtn.addEventListener("click", () => {
+            state.confirmDeleteDeckId = state.confirmDeleteDeckId === deck.id ? null : deck.id;
+            render();
+          });
+
+          const cardChildren = [
+            el("div", { className: "anki-deck-info" }, [
+              el("div", { className: "anki-deck-title-row" }, [
+                el("h3", { className: "anki-deck-title", textContent: deck.title }),
+                el("span", { className: "anki-level-pill", textContent: deck.level || "Importado" }),
+                el("span", { className: "anki-count-pill", textContent: `${detail.cards.length} tarjetas` }),
+                el("span", { className: "anki-count-pill", textContent: formatBytes(deckBytes) }),
+              ]),
+              deck.description ? el("p", { className: "anki-deck-desc", textContent: deck.description }) : null,
+              el("p", { className: "anki-deck-row-status", textContent: formatDeckStatusLine(counts) }),
+            ]),
+            el("div", { className: "anki-deck-actions" }, [studyBtn, delBtn]),
+          ];
+
+          if (state.confirmDeleteDeckId === deck.id) {
+            const confirmBtn = el("button", {
+              type: "button",
+              className: "anki-btn anki-btn-danger",
+              "data-confirm-delete": deck.id,
+              textContent: "Confirmar borrado",
+            });
+            confirmBtn.addEventListener("click", () => confirmDeleteDeck(deck.id));
+            const cancelDelBtn = el("button", {
+              type: "button",
+              className: "anki-btn anki-btn-secondary",
+              "data-cancel-delete": deck.id,
+              textContent: "Cancelar",
+            });
+            cancelDelBtn.addEventListener("click", () => {
+              state.confirmDeleteDeckId = null;
+              render();
+            });
+            cardChildren.push(
+              el("div", { className: "anki-delete-confirm", role: "alertdialog", "aria-label": `Confirmar borrado de ${deck.title}` }, [
+                el("p", { textContent: `¿Borrar "${deck.title}", sus medios y todo su progreso?` }),
+                el("div", { className: "anki-delete-confirm-actions" }, [confirmBtn, cancelDelBtn]),
+              ])
+            );
+          }
+
+          importedList.appendChild(el("li", { className: "anki-deck-card", "data-deck-id": deck.id }, cardChildren));
+        }
+
+        blocks.push(
+          el("section", { className: "anki-imported-section", "aria-label": "Mazos importados" }, [
+            el("h2", { className: "anki-section-title", textContent: "Mazos importados" }),
+            importedList,
+          ])
+        );
+      }
+
+      if (visibleDecks.length === 0) {
+        blocks.push(
+          el("div", { className: "anki-empty-state" }, [
+            el("p", { textContent: "No hay mazos disponibles todavía. Importa un archivo .apkg o restaura un respaldo para comenzar." }),
+          ])
+        );
+      }
+
       return blocks;
     }
 
