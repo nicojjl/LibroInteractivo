@@ -597,6 +597,41 @@
 </svg>`;
   }
 
+  const MISCONCEPTION_TARGETS = {
+    "alcance-local-vs-global": "m12-leccion-2",
+    "alias-o-referencia-compartida": "m1-leccion-2",
+    "argumento-por-defecto-mutable": "m7-leccion-2",
+    "colecciones-e-indices": "m2-leccion-1",
+    "complejidad-y-algoritmos": "m16-leccion-1",
+    "concurrencia-y-perfilado": "m18-leccion-1",
+    "confundir-asignacion-y-comparacion": "m4-leccion-1",
+    "confundir-retorno-y-print": "m7-leccion-2",
+    "confundir-tipo-str-y-numero": "m1-leccion-4",
+    "control-de-flujo-en-bucles": "m6-leccion-2",
+    "division-entera-vs-flotante": "m1-leccion-4",
+    "ejecucion-y-errores-basicos": "m1-leccion-1",
+    "evaluacion-booleana-y-cortocircuito": "m4-leccion-2",
+    "generadores-y-decoradores": "m12-leccion-3",
+    "ignorar-inmutabilidad": "m3-leccion-5",
+    "importacion-y-entorno": "m7-leccion-6",
+    "indice-base-uno-o-limite-exclusivo": "m2-leccion-1",
+    "lectura-y-escritura-de-archivos": "m9-leccion-1",
+    "logica-condicional": "m4-leccion-3",
+    "manejo-de-excepciones": "m9-leccion-3",
+    "manejo-de-excepciones-y-modulos": "m9-leccion-3",
+    "metodos-de-listas-in-place": "m2-leccion-2",
+    "mutar-lista-en-iteracion": "m3-leccion-2",
+    "pep8-y-legibilidad": "m8-leccion-6",
+    "poo-clase-vs-instancia": "m8-leccion-1",
+    "propiedades-de-conjuntos": "m11-leccion-2",
+    "pruebas-y-depuracion": "m10-leccion-1",
+    "regex-y-codificacion": "m17-leccion-2",
+    "sintaxis-antes-de-ejecucion": "m1-leccion-1",
+    "tipos-y-expresiones": "m1-leccion-4",
+    "uso-de-diccionarios-y-claves": "m5-leccion-1",
+    "uso-de-funciones-y-retorno": "m7-leccion-1",
+  };
+
   function resolveChapterHashForItem(itemId, manifestOverride) {
     const manifest =
       manifestOverride ||
@@ -680,6 +715,17 @@
       }
       return { hash: "#portada", label: `Quiz · ${rest}` };
     }
+    const bareCh = findCh(raw);
+    if (bareCh) return { hash: `#${bareCh.id}`, label: bareCh.title };
+    if (Object.prototype.hasOwnProperty.call(MISCONCEPTION_TARGETS, raw)) {
+      const targetId = MISCONCEPTION_TARGETS[raw];
+      const ch = findCh(targetId);
+      if (ch) return { hash: `#${ch.id}`, label: ch.title };
+      return { hash: `#${targetId}`, label: targetId };
+    }
+    if (/^m\d+-[a-z0-9-]+$/i.test(raw) || /^m(db|auto|web|datos|diag|exam|portafolio)-[a-z0-9-]+$/i.test(raw)) {
+      return { hash: `#${raw}`, label: raw };
+    }
     return { hash: "#portada", label: raw };
   }
 
@@ -735,7 +781,8 @@
             <h3 class="leitner-misc-title">🔍 Malentendidos frecuentes detectados</h3>
             <ul class="leitner-misc-list">${topMisc
               .map((m) => {
-                const target = m.lastChapter ? resolveChapterHashForItem(m.lastChapter) : null;
+                const targetId = MISCONCEPTION_TARGETS[m.tag] || m.lastChapter || "";
+                const target = targetId ? resolveChapterHashForItem(targetId) : null;
                 const link = target
                   ? PyBook.html`<a href="${target.hash}" class="leitner-item-link" data-leitner-nav="1">${target.label}</a>`
                   : "";
@@ -990,6 +1037,7 @@
     recordMisconception,
     getTopMisconceptions,
     resolveChapterHashForItem,
+    MISCONCEPTION_TARGETS,
     openLeitnerModal,
     buildCertificateSvg,
     computeCertCode,

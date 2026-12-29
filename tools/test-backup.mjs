@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const { evaluateBackupPrompt, createEvalStorageAdapter, resolveChapterHashForItem, THIRTY_DAYS_MS } = require("../js/backup.js");
+const { evaluateBackupPrompt, createEvalStorageAdapter, resolveChapterHashForItem, MISCONCEPTION_TARGETS, THIRTY_DAYS_MS } = require("../js/backup.js");
 const evalMod = require("../js/eval.js");
 
 console.log("=== TESTS UNITARIOS: RESPALDO PROACTIVO DE PROGRESO ===");
@@ -310,4 +310,22 @@ const badExamAnswers = JSON.stringify({
 assert.equal(enEval.importProgressSnapshot(badExamAnswers, enAdapter).ok, false, "Debe rechazar answers no array");
 console.log("  ✅ Respaldo de Inglés exporta, importa y valida readbook_exam_practice_v1");
 
-console.log("\n✅ 9/9 pruebas unitarias de respaldo proactivo, enlaces Leitner, Speaking, Exámenes y simetría pasaron.");
+// 10. Resolución de malentendidos e IDs planos en Leitner
+const manifestSample = {
+  chapters: [
+    { id: "m10-resumen", title: "Resumen del Módulo 10", moduleId: "mod-10" },
+    { id: "m10-leccion-1", title: "Módulo 10 · Lección 1", moduleId: "mod-10" },
+    { id: "m8-leccion-6", title: "Módulo 8 · Lección 6", moduleId: "mod-8" },
+  ],
+};
+assert.equal(resolveChapterHashForItem("m10-resumen", manifestSample).hash, "#m10-resumen");
+assert.equal(resolveChapterHashForItem("pruebas-y-depuracion", manifestSample).hash, "#m10-leccion-1");
+assert.equal(resolveChapterHashForItem("pep8-y-legibilidad", manifestSample).hash, "#m8-leccion-6");
+assert.ok(MISCONCEPTION_TARGETS && Object.keys(MISCONCEPTION_TARGETS).length >= 30);
+for (const [tag, targetId] of Object.entries(MISCONCEPTION_TARGETS)) {
+  const res = resolveChapterHashForItem(tag, manifestSample);
+  assert.equal(res.hash, `#${targetId}`, `Etiqueta ${tag} debe resolver a #${targetId}`);
+}
+console.log(`  ✅ MISCONCEPTION_TARGETS resuelve ${Object.keys(MISCONCEPTION_TARGETS).length} etiquetas y IDs planos sin caer en #portada`);
+
+console.log("\n✅ 10/10 pruebas unitarias de respaldo proactivo, enlaces Leitner, Speaking, Exámenes y simetría pasaron.");

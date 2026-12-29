@@ -68,90 +68,90 @@
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">1. ¿Con qué prefijo deben empezar los métodos dentro de <code>unittest.TestCase</code> para ejecutarse automáticamente?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «check_» no responde a lo planteado en «¿Con qué prefijo deben empezar los métodos dentro de unittest.TestCase para ejecutarse automáticamente?». La respuesta correcta se apoya en «test_» (revisa el Módulo 10)."><input type="radio" name="m10q1" value="a" /> <code>check_</code></label>
-            <label class="quiz-option" data-feedback="¡Correcto! «test_» es la respuesta exacta para: ¿Con qué prefijo deben empezar los métodos dentro de unittest.TestCase para ejecutarse automáticamente?"><input type="radio" name="m10q1" value="b" /> <code>test_</code></label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «run_» no responde a lo planteado en «¿Con qué prefijo deben empezar los métodos dentro de unittest.TestCase para ejecutarse automáticamente?». La respuesta correcta se apoya en «test_» (revisa el Módulo 10)."><input type="radio" name="m10q1" value="c" /> <code>run_</code></label>
+            <label class="quiz-option" data-misconception="pruebas-y-depuracion" data-feedback="Suena razonable en inglés, pero el descubridor de unittest solo busca métodos que empiecen por test_: def check_suma(self): jamás se ejecuta (Ran 0 tests)."><input type="radio" name="m10q1" value="a" /> <code>check_</code></label>
+            <label class="quiz-option" data-feedback="Correcto: TestLoader reconoce únicamente métodos cuyo nombre inicia con test_."><input type="radio" name="m10q1" value="b" /> <code>test_</code></label>
+            <label class="quiz-option" data-misconception="pruebas-y-depuracion" data-feedback="run_ lo usa el runner interno, no los casos individuales; un método run_suma(self) queda ignorado en silencio."><input type="radio" name="m10q1" value="c" /> <code>run_</code></label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="a">
           <div class="quiz-question-title">2. ¿Qué significa un punto (<code>.</code>) en la salida de <code>unittest</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="¡Correcto! «Prueba aprobada» es la respuesta exacta para: ¿Qué significa un punto (.) en la salida de unittest?"><input type="radio" name="m10q2" value="a" /> Prueba aprobada.</label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Que la prueba fue omitida» no responde a lo planteado en «¿Qué significa un punto (.) en la salida de unittest?». La respuesta correcta se apoya en «Prueba aprobada» (revisa el Módulo 10)."><input type="radio" name="m10q2" value="b" /> Que la prueba fue omitida.</label>
-            <label class="quiz-option" data-misconception="sintaxis-antes-de-ejecucion" data-feedback="Incorrecto: «Que ocurrió un error de sintaxis» no responde a lo planteado en «¿Qué significa un punto (.) en la salida de unittest?». La respuesta correcta se apoya en «Prueba aprobada» (revisa el Módulo 10)."><input type="radio" name="m10q2" value="c" /> Que ocurrió un error de sintaxis.</label>
+            <label class="quiz-option" data-feedback="Correcto: cada punto . indica un método test_* que terminó sin fallar aserciones ni lanzar excepciones inesperadas."><input type="radio" name="m10q2" value="a" /> Prueba aprobada.</label>
+            <label class="quiz-option" data-misconception="pruebas-y-depuracion" data-feedback="Una prueba omitida (@unittest.skip) se imprime como 's', no como punto."><input type="radio" name="m10q2" value="b" /> Que la prueba fue omitida.</label>
+            <label class="quiz-option" data-misconception="sintaxis-antes-de-ejecucion" data-feedback="Un error de sintaxis impide incluso cargar el módulo de pruebas y genera 'E' al importar, nunca '.'."><input type="radio" name="m10q2" value="c" /> Que ocurrió un error de sintaxis.</label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="c">
           <div class="quiz-question-title">3. ¿Cuál es la diferencia entre <code>F</code> y <code>E</code> en <code>unittest</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Son sinónimos» no responde a lo planteado en «¿Cuál es la diferencia entre F y E en unittest?». La respuesta correcta se apoya en «F es fallo de aserción; E es excepción» (revisa el Módulo 10)."><input type="radio" name="m10q3" value="a" /> Son sinónimos.</label>
-            <label class="quiz-option" data-misconception="sintaxis-antes-de-ejecucion" data-feedback="Incorrecto: «F es error de sintaxis y E es éxito» no responde a lo planteado en «¿Cuál es la diferencia entre F y E en unittest?». La respuesta correcta se apoya en «F es fallo de aserción; E es excepción» (revisa el Módulo 10)."><input type="radio" name="m10q3" value="b" /> <code>F</code> es error de sintaxis y <code>E</code> es éxito.</label>
-            <label class="quiz-option" data-feedback="¡Correcto! «F es fallo de aserción; E es excepción» es la respuesta exacta para: ¿Cuál es la diferencia entre F y E en unittest?"><input type="radio" name="m10q3" value="c" /> <code>F</code> es fallo de aserción; <code>E</code> es excepción.</label>
+            <label class="quiz-option" data-misconception="pruebas-y-depuracion" data-feedback="Distinguirlos ahorra tiempo al depurar: F señala una expectativa no cumplida (assert*); E señala un crash no capturado (ej. KeyError, ZeroDivisionError)."><input type="radio" name="m10q3" value="a" /> Son sinónimos.</label>
+            <label class="quiz-option" data-misconception="sintaxis-antes-de-ejecucion" data-feedback="Ninguno significa éxito (eso es '.'). F es AssertionError (FAIL) y E es excepción inesperada (ERROR)."><input type="radio" name="m10q3" value="b" /> <code>F</code> es error de sintaxis y <code>E</code> es éxito.</label>
+            <label class="quiz-option" data-feedback="Correcto: F (FAIL) ocurre cuando falla una aserción; E (ERROR) cuando se dispara una excepción no esperada."><input type="radio" name="m10q3" value="c" /> <code>F</code> es fallo de aserción; <code>E</code> es excepción.</label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">4. Si una prueba que representa un requisito correcto falla al cambiar tu función, ¿qué debes hacer?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Borrar la prueba» no responde a lo planteado en «Si una prueba que representa un requisito correcto falla al cambiar tu función, ¿qué debes hacer?». La respuesta correcta se apoya en «Corregir el código de la función para que cumpla el requisito» (revisa el Módulo 10)."><input type="radio" name="m10q4" value="a" /> Borrar la prueba.</label>
-            <label class="quiz-option" data-feedback="¡Correcto! «Corregir el código de la función para que cumpla el requisito» es la respuesta exacta para: Si una prueba que representa un requisito correcto falla al cambiar tu función, ¿qué debes hacer?"><input type="radio" name="m10q4" value="b" /> Corregir el código de la función para que cumpla el requisito.</label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Cambiar el valor esperado en la prueba para que coincida con el bug» no responde a lo planteado en «Si una prueba que representa un requisito correcto falla al cambiar tu función, ¿qué debes hacer?». La respuesta correcta se apoya en «Corregir el código de la función para que cumpla el requisito» (revisa el Módulo 10)."><input type="radio" name="m10q4" value="c" /> Cambiar el valor esperado en la prueba para que coincida con el bug.</label>
+            <label class="quiz-option" data-misconception="pruebas-y-depuracion" data-feedback="Borrar la prueba esconde la regresión y deja el bug en producción sin red de seguridad."><input type="radio" name="m10q4" value="a" /> Borrar la prueba.</label>
+            <label class="quiz-option" data-feedback="Correcto: si la prueba refleja el requisito real, el defecto está en la implementación y debes corregirlo hasta volver a verde."><input type="radio" name="m10q4" value="b" /> Corregir el código de la función para que cumpla el requisito.</label>
+            <label class="quiz-option" data-misconception="pruebas-y-depuracion" data-feedback="Adaptar la expectativa al valor incorrecto convierte la prueba en un espejo del bug y destruye su utilidad."><input type="radio" name="m10q4" value="c" /> Cambiar el valor esperado en la prueba para que coincida con el bug.</label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="a">
           <div class="quiz-question-title">5. ¿Qué método usas para comprobar que un elemento está dentro de una lista?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="¡Correcto! «self.assertIn(elemento, lista)» es la respuesta exacta para: ¿Qué método usas para comprobar que un elemento está dentro de una lista?"><input type="radio" name="m10q5" value="a" /> <code>self.assertIn(elemento, lista)</code></label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «self.assertEqual(elemento, lista)» no responde a lo planteado en «¿Qué método usas para comprobar que un elemento está dentro de una lista?». La respuesta correcta se apoya en «self.assertIn(elemento, lista)» (revisa el Módulo 10)."><input type="radio" name="m10q5" value="b" /> <code>self.assertEqual(elemento, lista)</code></label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «self.assertFalse(elemento)» no responde a lo planteado en «¿Qué método usas para comprobar que un elemento está dentro de una lista?». La respuesta correcta se apoya en «self.assertIn(elemento, lista)» (revisa el Módulo 10)."><input type="radio" name="m10q5" value="c" /> <code>self.assertFalse(elemento)</code></label>
+            <label class="quiz-option" data-feedback="Correcto: self.assertIn(x, xs) verifica pertenencia (x in xs) y muestra el contenido cuando falla."><input type="radio" name="m10q5" value="a" /> <code>self.assertIn(elemento, lista)</code></label>
+            <label class="quiz-option" data-misconception="pruebas-y-depuracion" data-feedback="assertEqual comprueba igualdad exacta, no pertenencia: assertEqual(2, [1, 2]) falla con AssertionError: 2 != [1, 2]."><input type="radio" name="m10q5" value="b" /> <code>self.assertEqual(elemento, lista)</code></label>
+            <label class="quiz-option" data-misconception="pruebas-y-depuracion" data-feedback="assertFalse(elemento) solo evalúa si elemento es falsy (0, '', []), sin siquiera mirar la lista."><input type="radio" name="m10q5" value="c" /> <code>self.assertFalse(elemento)</code></label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="c">
           <div class="quiz-question-title">6. ¿Cuándo se ejecuta el método <code>setUp(self)</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Solo una vez al final de todas las pruebas» no responde a lo planteado en «¿Cuándo se ejecuta el método setUp(self)?». La respuesta correcta se apoya en «Antes de cada método test_*» (revisa el Módulo 10)."><input type="radio" name="m10q6" value="a" /> Solo una vez al final de todas las pruebas.</label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Únicamente si una prueba falla» no responde a lo planteado en «¿Cuándo se ejecuta el método setUp(self)?». La respuesta correcta se apoya en «Antes de cada método test_*» (revisa el Módulo 10)."><input type="radio" name="m10q6" value="b" /> Únicamente si una prueba falla.</label>
-            <label class="quiz-option" data-feedback="¡Correcto! «Antes de cada método test_*» es la respuesta exacta para: ¿Cuándo se ejecuta el método setUp(self)?"><input type="radio" name="m10q6" value="c" /> Antes de cada método <code>test_*</code>.</label>
+            <label class="quiz-option" data-misconception="pruebas-y-depuracion" data-feedback="Al final se ejecuta tearDown/tearDownClass; setUp prepara un entorno limpio antes de cada prueba individual."><input type="radio" name="m10q6" value="a" /> Solo una vez al final de todas las pruebas.</label>
+            <label class="quiz-option" data-misconception="pruebas-y-depuracion" data-feedback="setUp no depende de fallos: corre siempre antes de cada test_* para evitar estado compartido entre pruebas."><input type="radio" name="m10q6" value="b" /> Únicamente si una prueba falla.</label>
+            <label class="quiz-option" data-feedback="Correcto: ejecutar setUp antes de cada test_* garantiza aislamiento entre casos."><input type="radio" name="m10q6" value="c" /> Antes de cada método <code>test_*</code>.</label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">7. ¿Por qué añadimos <code>argv=[""], exit=False</code> en <code>unittest.main(...)</code> en Pyodide?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Para desactivar las aserciones» no responde a lo planteado en «¿Por qué añadimos argv=[&quot;&quot;], exit=False en unittest.main(...) en Pyodide?». La respuesta correcta se apoya en «Evita leer argumentos CLI y lanzar SystemExit» (revisa el Módulo 10)."><input type="radio" name="m10q7" value="a" /> Para desactivar las aserciones.</label>
-            <label class="quiz-option" data-feedback="¡Correcto! «Evita leer argumentos CLI y lanzar SystemExit» es la respuesta exacta para: ¿Por qué añadimos argv=[&quot;&quot;], exit=False en unittest.main(...) en Pyodide?"><input type="radio" name="m10q7" value="b" /> Evita leer argumentos CLI y lanzar <code>SystemExit</code>.</label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Para que unittest ejecute únicamente la primera prueba definida en la clase» no responde a lo planteado en «¿Por qué añadimos argv=[&quot;&quot;], exit=False en unittest.main(...) en Pyodide?». La respuesta correcta se apoya en «Evita leer argumentos CLI y lanzar SystemExit» (revisa el Módulo 10)."><input type="radio" name="m10q7" value="c" /> Para que <code>unittest</code> ejecute únicamente la primera prueba definida en la clase.</label>
+            <label class="quiz-option" data-misconception="pruebas-y-depuracion" data-feedback="No desactiva ninguna aserción: las pruebas siguen verificando y reportando F o E normalmente."><input type="radio" name="m10q7" value="a" /> Para desactivar las aserciones.</label>
+            <label class="quiz-option" data-feedback="Correcto: en entornos interactivos sys.argv trae argumentos ajenos y exit=True cerraría el proceso con SystemExit."><input type="radio" name="m10q7" value="b" /> Evita leer argumentos CLI y lanzar <code>SystemExit</code>.</label>
+            <label class="quiz-option" data-misconception="pruebas-y-depuracion" data-feedback="No limita la ejecución a un solo test; unittest ejecuta todos los métodos test_* de la clase."><input type="radio" name="m10q7" value="c" /> Para que <code>unittest</code> ejecute únicamente la primera prueba definida en la clase.</label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="a">
           <div class="quiz-question-title">8. ¿Qué son los "casos límite" al diseñar pruebas?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="¡Correcto! «Entradas límite (vacío, cero o negativos)» es la respuesta exacta para: ¿Qué son los &quot;casos límite&quot; al diseñar pruebas?"><input type="radio" name="m10q8" value="a" /> Entradas límite (vacío, cero o negativos).</label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Pruebas que siempre deben fallar» no responde a lo planteado en «¿Qué son los &quot;casos límite&quot; al diseñar pruebas?». La respuesta correcta se apoya en «Entradas límite (vacío, cero o negativos)» (revisa el Módulo 10)."><input type="radio" name="m10q8" value="b" /> Pruebas que siempre deben fallar.</label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Comentarios al final del archivo» no responde a lo planteado en «¿Qué son los &quot;casos límite&quot; al diseñar pruebas?». La respuesta correcta se apoya en «Entradas límite (vacío, cero o negativos)» (revisa el Módulo 10)."><input type="radio" name="m10q8" value="c" /> Comentarios al final del archivo.</label>
+            <label class="quiz-option" data-feedback="Correcto: vacíos, cero, negativos, un solo elemento o valores máximos suelen revelar errores que los casos típicos ocultan."><input type="radio" name="m10q8" value="a" /> Entradas límite (vacío, cero o negativos).</label>
+            <label class="quiz-option" data-misconception="pruebas-y-depuracion" data-feedback="Un caso límite también debe definir un comportamiento correcto (retorno o excepción esperada), no fallar siempre."><input type="radio" name="m10q8" value="b" /> Pruebas que siempre deben fallar.</label>
+            <label class="quiz-option" data-misconception="pep8-y-legibilidad" data-feedback="Son entradas de prueba ejecutables, no notas o comentarios al pie."><input type="radio" name="m10q8" value="c" /> Comentarios al final del archivo.</label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="c">
           <div class="quiz-question-title">9. ¿Cuál es el ciclo clásico de TDD?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Escribir todo el programa y probarlo al mes siguiente» no responde a lo planteado en «¿Cuál es el ciclo clásico de TDD?». La respuesta correcta se apoya en «Rojo → Verde → Refactorizar» (revisa el Módulo 10)."><input type="radio" name="m10q9" value="a" /> Escribir todo el programa y probarlo al mes siguiente.</label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Borrar pruebas → Escribir código → Imprimir» no responde a lo planteado en «¿Cuál es el ciclo clásico de TDD?». La respuesta correcta se apoya en «Rojo → Verde → Refactorizar» (revisa el Módulo 10)."><input type="radio" name="m10q9" value="b" /> Borrar pruebas → Escribir código → Imprimir.</label>
-            <label class="quiz-option" data-feedback="¡Correcto! «Rojo → Verde → Refactorizar» es la respuesta exacta para: ¿Cuál es el ciclo clásico de TDD?"><input type="radio" name="m10q9" value="c" /> Rojo → Verde → Refactorizar.</label>
+            <label class="quiz-option" data-misconception="pruebas-y-depuracion" data-feedback="Dejar las pruebas para el final suele llevar a código acoplado difícil de testear y a tests tardíos."><input type="radio" name="m10q9" value="a" /> Escribir todo el programa y probarlo al mes siguiente.</label>
+            <label class="quiz-option" data-misconception="pruebas-y-depuracion" data-feedback="TDD conserva las pruebas y las hace crecer con cada requisito; nunca empieza borrándolas."><input type="radio" name="m10q9" value="b" /> Borrar pruebas → Escribir código → Imprimir.</label>
+            <label class="quiz-option" data-feedback="Correcto: escribir primero un test que falle (Rojo), hacerlo pasar con lo mínimo (Verde) y limpiar el diseño (Refactorizar)."><input type="radio" name="m10q9" value="c" /> Rojo → Verde → Refactorizar.</label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">10. ¿Qué método de <code>unittest</code> permite verificar que una función lanza una excepción concreta?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «self.assertError()» no responde a lo planteado en «¿Qué método de unittest permite verificar que una función lanza una excepción concreta?». La respuesta correcta se apoya en «self.assertRaises()» (revisa el Módulo 10)."><input type="radio" name="m10q10" value="a" /> <code>self.assertError()</code></label>
-            <label class="quiz-option" data-feedback="¡Correcto! «self.assertRaises()» es la respuesta exacta para: ¿Qué método de unittest permite verificar que una función lanza una excepción concreta?"><input type="radio" name="m10q10" value="b" /> <code>self.assertRaises()</code></label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «self.assertExcept()» no responde a lo planteado en «¿Qué método de unittest permite verificar que una función lanza una excepción concreta?». La respuesta correcta se apoya en «self.assertRaises()» (revisa el Módulo 10)."><input type="radio" name="m10q10" value="c" /> <code>self.assertExcept()</code></label>
+            <label class="quiz-option" data-misconception="pruebas-y-depuracion" data-feedback="Ese método no existe en unittest.TestCase: llamarlo lanza AttributeError: has no attribute 'assertError'."><input type="radio" name="m10q10" value="a" /> <code>self.assertError()</code></label>
+            <label class="quiz-option" data-feedback="Correcto: with self.assertRaises(ValueError): pasa solo si el bloque lanza la excepción indicada."><input type="radio" name="m10q10" value="b" /> <code>self.assertRaises()</code></label>
+            <label class="quiz-option" data-misconception="pruebas-y-depuracion" data-feedback="assertExcept tampoco existe en unittest.TestCase; la API oficial es assertRaises (o assertRaisesRegex)."><input type="radio" name="m10q10" value="c" /> <code>self.assertExcept()</code></label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 

@@ -15,7 +15,8 @@
   } = PyBook.widgets || {};
 
   function initMod9Widgets() {
-    const { escapeHtml, highlightPython, getCompletedSet, getSolvedSet } = PyBook;
+    const { escapeHtml, highlightPython, getCompletedSet } = PyBook;
+    const getSolvedSet = () => (typeof PyBook.getSolvedSet === "function" ? PyBook.getSolvedSet() : new Set());
     // 1. Diagrama interactivo de rutas (Lección 1)
     const treeBox = document.getElementById("m9-path-tree");
     if (treeBox) {

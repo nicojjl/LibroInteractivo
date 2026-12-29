@@ -14,7 +14,8 @@
   } = PyBook.widgets || {};
 
   function initMod12Widgets() {
-    const { escapeHtml, highlightPython, getCompletedSet, getSolvedSet } = PyBook;
+    const { escapeHtml, highlightPython, getCompletedSet } = PyBook;
+    const getSolvedSet = () => (typeof PyBook.getSolvedSet === "function" ? PyBook.getSolvedSet() : new Set());
     // 1. Visualizador LEGB (Lección 2)
     const legbBox = document.getElementById("m12-legb-viz");
     if (legbBox) {

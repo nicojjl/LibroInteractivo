@@ -14,7 +14,8 @@
   } = PyBook.widgets || {};
 
   function initMod13Widgets() {
-    const { escapeHtml, highlightPython, getCompletedSet, getSolvedSet } = PyBook;
+    const { escapeHtml, highlightPython, getCompletedSet } = PyBook;
+    const getSolvedSet = () => (typeof PyBook.getSolvedSet === "function" ? PyBook.getSolvedSet() : new Set());
     // 1. Demo Vector (Lección 1)
     const vecBox = document.getElementById("m13-vector-demo");
     if (vecBox) {

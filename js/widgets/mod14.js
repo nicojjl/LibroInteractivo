@@ -14,7 +14,8 @@
   } = PyBook.widgets || {};
 
   function initMod14Widgets() {
-    const { escapeHtml, highlightPython, getCompletedSet, getSolvedSet } = PyBook;
+    const { escapeHtml, highlightPython, getCompletedSet } = PyBook;
+    const getSolvedSet = () => (typeof PyBook.getSolvedSet === "function" ? PyBook.getSolvedSet() : new Set());
     // 1. Flujo try / except / else / finally (Lección 1)
     const finBox = document.getElementById("m14-finally-flow");
     if (finBox) {

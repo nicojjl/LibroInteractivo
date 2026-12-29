@@ -16,7 +16,8 @@
   } = PyBook.widgets || {};
 
   function initMod5Widgets() {
-    const { escapeHtml, highlightPython, getCompletedSet, getSolvedSet } = PyBook;
+    const { escapeHtml, highlightPython, getCompletedSet } = PyBook;
+    const getSolvedSet = () => (typeof PyBook.getSolvedSet === "function" ? PyBook.getSolvedSet() : new Set());
 
     // 1. Visualizador tarjeta diccionario (Lección 1)
     const cardBox = document.getElementById("m5-dict-card");

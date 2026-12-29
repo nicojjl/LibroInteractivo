@@ -68,90 +68,90 @@
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">1. ¿Qué convención de nombres se recomienda en <code>for ... in ...:</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Todo en mayúsculas» no responde a lo planteado en «¿Qué convención de nombres se recomienda en for ... in ...:?». La respuesta correcta se apoya en «Singular para el elemento y plural para la lista (for bus in buses:)» (revisa el Módulo 3)."><input type="radio" name="m3q1" value="a" /> Todo en mayúsculas.</label>
-            <label class="quiz-option" data-feedback="¡Correcto! «Singular para el elemento y plural para la lista (for bus in buses:)» es la respuesta exacta para: ¿Qué convención de nombres se recomienda en for ... in ...:?"><input type="radio" name="m3q1" value="b" /> Singular para el elemento y plural para la lista (<code>for bus in buses:</code>).</label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Usar siempre x e y» no responde a lo planteado en «¿Qué convención de nombres se recomienda en for ... in ...:?». La respuesta correcta se apoya en «Singular para el elemento y plural para la lista (for bus in buses:)» (revisa el Módulo 3)."><input type="radio" name="m3q1" value="c" /> Usar siempre <code>x</code> e <code>y</code>.</label>
+            <label class="quiz-option" data-misconception="pep8-y-legibilidad" data-feedback="PEP 8 reserva MAYÚSCULAS para constantes de módulo (ej. IVA = 0.19), no para variables locales de iteración."><input type="radio" name="m3q1" value="a" /> Todo en mayúsculas.</label>
+            <label class="quiz-option" data-feedback="Correcto: usar plural para la colección y singular para el elemento hace legible qué representa cada vuelta."><input type="radio" name="m3q1" value="b" /> Singular para el elemento y plural para la lista (<code>for bus in buses:</code>).</label>
+            <label class="quiz-option" data-misconception="pep8-y-legibilidad" data-feedback="Aunque x e y funcionan sintácticamente, ocultan el dominio del problema; nombres descriptivos evitan errores al leer el cuerpo del bucle."><input type="radio" name="m3q1" value="c" /> Usar siempre <code>x</code> e <code>y</code>.</label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="a">
           <div class="quiz-question-title">2. ¿Cuándo ocurre un error lógico de indentación después de un bucle <code>for</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="¡Correcto! «Cuando dejas indentada una línea que debía ejecutarse una sola vez al final» es la respuesta exacta para: ¿Cuándo ocurre un error lógico de indentación después de un bucle for?"><input type="radio" name="m3q2" value="a" /> Cuando dejas indentada una línea que debía ejecutarse una sola vez al final.</label>
-            <label class="quiz-option" data-misconception="sintaxis-antes-de-ejecucion" data-feedback="Incorrecto: «Cuando olvidas los dos puntos :» no responde a lo planteado en «¿Cuándo ocurre un error lógico de indentación después de un bucle for?». La respuesta correcta se apoya en «Cuando dejas indentada una línea que debía ejecutarse una sola vez al final» (revisa el Módulo 3)."><input type="radio" name="m3q2" value="b" /> Cuando olvidas los dos puntos <code>:</code>.</label>
-            <label class="quiz-option" data-misconception="sintaxis-antes-de-ejecucion" data-feedback="Incorrecto: «Cuando no indentas la primera línea del bucle» no responde a lo planteado en «¿Cuándo ocurre un error lógico de indentación después de un bucle for?». La respuesta correcta se apoya en «Cuando dejas indentada una línea que debía ejecutarse una sola vez al final» (revisa el Módulo 3)."><input type="radio" name="m3q2" value="c" /> Cuando no indentas la primera línea del bucle.</label>
+            <label class="quiz-option" data-feedback="Correcto: una línea con sangría de más corre dentro del bucle en cada iteración sin lanzar error de sintaxis, produciendo un bug lógico."><input type="radio" name="m3q2" value="a" /> Cuando dejas indentada una línea que debía ejecutarse una sola vez al final.</label>
+            <label class="quiz-option" data-misconception="sintaxis-antes-de-ejecucion" data-feedback="Olvidar los dos puntos : sí es un error, pero de sintaxis (SyntaxError: expected ':'), no un error lógico tras el bucle."><input type="radio" name="m3q2" value="b" /> Cuando olvidas los dos puntos <code>:</code>.</label>
+            <label class="quiz-option" data-misconception="sintaxis-antes-de-ejecucion" data-feedback="No indentar la primera línea del cuerpo detiene el programa antes de correr con IndentationError, no produce un error lógico silencioso."><input type="radio" name="m3q2" value="c" /> Cuando no indentas la primera línea del bucle.</label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="c">
           <div class="quiz-question-title">3. ¿Qué números genera <code>list(range(1, 5))</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «[1, 2, 3, 4, 5]» no responde a lo planteado en «¿Qué números genera list(range(1, 5))?». La respuesta correcta se apoya en «[1, 2, 3, 4]» (revisa el Módulo 3)."><input type="radio" name="m3q3" value="a" /> <code>[1, 2, 3, 4, 5]</code></label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «[0, 1, 2, 3, 4]» no responde a lo planteado en «¿Qué números genera list(range(1, 5))?». La respuesta correcta se apoya en «[1, 2, 3, 4]» (revisa el Módulo 3)."><input type="radio" name="m3q3" value="b" /> <code>[0, 1, 2, 3, 4]</code></label>
-            <label class="quiz-option" data-feedback="¡Correcto! «[1, 2, 3, 4]» es la respuesta exacta para: ¿Qué números genera list(range(1, 5))?"><input type="radio" name="m3q3" value="c" /> <code>[1, 2, 3, 4]</code></label>
+            <label class="quiz-option" data-misconception="indice-base-uno-o-limite-exclusivo" data-feedback="Es natural leer range(1, 5) como inclusivo en ambos extremos. En Python el límite superior es exclusivo: list(range(1, 5)) da [1, 2, 3, 4], sin el 5."><input type="radio" name="m3q3" value="a" /> <code>[1, 2, 3, 4, 5]</code></label>
+            <label class="quiz-option" data-misconception="indice-base-uno-o-limite-exclusivo" data-feedback="Ocurre al pensar en range(5), que sí parte en 0. Al pasar dos argumentos, el primero es el inicio: range(1, 5) parte en 1, no en 0."><input type="radio" name="m3q3" value="b" /> <code>[0, 1, 2, 3, 4]</code></label>
+            <label class="quiz-option" data-feedback="Correcto: start=1 (inclusivo) y stop=5 (exclusivo) generan los cuatro enteros 1, 2, 3 y 4."><input type="radio" name="m3q3" value="c" /> <code>[1, 2, 3, 4]</code></label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">4. ¿Qué hace el tercer argumento de <code>range(2, 11, 2)</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Repite la lista 2 veces» no responde a lo planteado en «¿Qué hace el tercer argumento de range(2, 11, 2)?». La respuesta correcta se apoya en «Indica el incremento o paso entre cada número» (revisa el Módulo 3)."><input type="radio" name="m3q4" value="a" /> Repite la lista 2 veces.</label>
-            <label class="quiz-option" data-feedback="¡Correcto! «Indica el incremento o paso entre cada número» es la respuesta exacta para: ¿Qué hace el tercer argumento de range(2, 11, 2)?"><input type="radio" name="m3q4" value="b" /> Indica el incremento o paso entre cada número.</label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Limita la lista a 2 elementos» no responde a lo planteado en «¿Qué hace el tercer argumento de range(2, 11, 2)?». La respuesta correcta se apoya en «Indica el incremento o paso entre cada número» (revisa el Módulo 3)."><input type="radio" name="m3q4" value="c" /> Limita la lista a 2 elementos.</label>
+            <label class="quiz-option" data-misconception="indice-base-uno-o-limite-exclusivo" data-feedback="Confunde el tercer parámetro con un multiplicador. En range(inicio, fin, paso), el 2 es el salto: list(range(2, 11, 2)) da [2, 4, 6, 8, 10]."><input type="radio" name="m3q4" value="a" /> Repite la lista 2 veces.</label>
+            <label class="quiz-option" data-feedback="Correcto: step=2 avanza de dos en dos desde 2 sin llegar a 11."><input type="radio" name="m3q4" value="b" /> Indica el incremento o paso entre cada número.</label>
+            <label class="quiz-option" data-misconception="indice-base-uno-o-limite-exclusivo" data-feedback="El 2 no es cantidad de elementos sino incremento: list(range(2, 11, 2)) tiene 5 elementos, no 2."><input type="radio" name="m3q4" value="c" /> Limita la lista a 2 elementos.</label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="a">
           <div class="quiz-question-title">5. ¿Qué función integrada devuelve la suma de todos los números de una lista?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="¡Correcto! «sum(lista)» es la respuesta exacta para: ¿Qué función integrada devuelve la suma de todos los números de una lista?"><input type="radio" name="m3q5" value="a" /> <code>sum(lista)</code></label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «len(lista)» no responde a lo planteado en «¿Qué función integrada devuelve la suma de todos los números de una lista?». La respuesta correcta se apoya en «sum(lista)» (revisa el Módulo 3)."><input type="radio" name="m3q5" value="b" /> <code>len(lista)</code></label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «max(lista)» no responde a lo planteado en «¿Qué función integrada devuelve la suma de todos los números de una lista?». La respuesta correcta se apoya en «sum(lista)» (revisa el Módulo 3)."><input type="radio" name="m3q5" value="c" /> <code>max(lista)</code></label>
+            <label class="quiz-option" data-feedback="Correcto: sum([1, 2, 3]) devuelve 6 (y admite un segundo argumento opcional para el valor inicial)."><input type="radio" name="m3q5" value="a" /> <code>sum(lista)</code></label>
+            <label class="quiz-option" data-misconception="metodos-de-listas-in-place" data-feedback="len() cuenta cuántos elementos hay, no su suma: len([10, 20]) devuelve 2, mientras sum([10, 20]) devuelve 30."><input type="radio" name="m3q5" value="b" /> <code>len(lista)</code></label>
+            <label class="quiz-option" data-misconception="metodos-de-listas-in-place" data-feedback="max() devuelve solo el valor mayor: max([10, 20]) es 20, no 30."><input type="radio" name="m3q5" value="c" /> <code>max(lista)</code></label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="c">
           <div class="quiz-question-title">6. ¿Qué devuelve <code>items[-3:]</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Los primeros 3 elementos» no responde a lo planteado en «¿Qué devuelve items[-3:]?». La respuesta correcta se apoya en «Los últimos 3 elementos de la lista» (revisa el Módulo 3)."><input type="radio" name="m3q6" value="a" /> Los primeros 3 elementos.</label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Solo el tercer elemento desde el final» no responde a lo planteado en «¿Qué devuelve items[-3:]?». La respuesta correcta se apoya en «Los últimos 3 elementos de la lista» (revisa el Módulo 3)."><input type="radio" name="m3q6" value="b" /> Solo el tercer elemento desde el final.</label>
-            <label class="quiz-option" data-feedback="¡Correcto! «Los últimos 3 elementos de la lista» es la respuesta exacta para: ¿Qué devuelve items[-3:]?"><input type="radio" name="m3q6" value="c" /> Los últimos 3 elementos de la lista.</label>
+            <label class="quiz-option" data-misconception="indice-base-uno-o-limite-exclusivo" data-feedback="El signo menos parece invertir un corte [:3]. En realidad -3 indica '3 posiciones antes del final' hasta el final: [1,2,3,4][-3:] devuelve [2, 3, 4]."><input type="radio" name="m3q6" value="a" /> Los primeros 3 elementos.</label>
+            <label class="quiz-option" data-misconception="indice-base-uno-o-limite-exclusivo" data-feedback="Eso sería items[-3] sin dos puntos. Los dos puntos crean una rebanada (lista): [1,2,3,4][-3:] es [2,3,4], no 2."><input type="radio" name="m3q6" value="b" /> Solo el tercer elemento desde el final.</label>
+            <label class="quiz-option" data-feedback="Correcto: la rebanada [-3:] empieza tres lugares desde el final y sigue hasta el término de la lista."><input type="radio" name="m3q6" value="c" /> Los últimos 3 elementos de la lista.</label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">7. ¿Cómo copias correctamente una lista para que sea independiente?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-misconception="alias-o-referencia-compartida" data-feedback="Incorrecto: «copia = original» no responde a lo planteado en «¿Cómo copias correctamente una lista para que sea independiente?». La respuesta correcta se apoya en «copia = original[:]» (revisa el Módulo 3)."><input type="radio" name="m3q7" value="a" /> <code>copia = original</code></label>
-            <label class="quiz-option" data-feedback="¡Correcto! «copia = original[:]» es la respuesta exacta para: ¿Cómo copias correctamente una lista para que sea independiente?"><input type="radio" name="m3q7" value="b" /> <code>copia = original[:]</code></label>
-            <label class="quiz-option" data-misconception="alias-o-referencia-compartida" data-feedback="Incorrecto: «copia = original[0]» no responde a lo planteado en «¿Cómo copias correctamente una lista para que sea independiente?». La respuesta correcta se apoya en «copia = original[:]» (revisa el Módulo 3)."><input type="radio" name="m3q7" value="c" /> <code>copia = original[0]</code></label>
+            <label class="quiz-option" data-misconception="alias-o-referencia-compartida" data-feedback="Parece crear una copia porque usa =. En Python solo crea otro nombre para el mismo objeto: si copia.append(9), original también cambia (original is copia es True)."><input type="radio" name="m3q7" value="a" /> <code>copia = original</code></label>
+            <label class="quiz-option" data-feedback="Correcto: original[:] (o original.copy() / list(original)) crea una lista superficialmente nueva con distinto id()."><input type="radio" name="m3q7" value="b" /> <code>copia = original[:]</code></label>
+            <label class="quiz-option" data-misconception="alias-o-referencia-compartida" data-feedback="Indexar con [0] extrae únicamente el primer elemento, no la lista: [10, 20][0] devuelve 10 (int), no [10, 20]."><input type="radio" name="m3q7" value="c" /> <code>copia = original[0]</code></label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="a">
           <div class="quiz-question-title">8. ¿Cómo se define una tupla de un solo elemento?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="¡Correcto! «(3,)» es la respuesta exacta para: ¿Cómo se define una tupla de un solo elemento?"><input type="radio" name="m3q8" value="a" /> <code>(3,)</code></label>
-            <label class="quiz-option" data-misconception="ignorar-inmutabilidad" data-feedback="Incorrecto: «(3)» no responde a lo planteado en «¿Cómo se define una tupla de un solo elemento?». La respuesta correcta se apoya en «(3,)» (revisa el Módulo 3)."><input type="radio" name="m3q8" value="b" /> <code>(3)</code></label>
-            <label class="quiz-option" data-misconception="ignorar-inmutabilidad" data-feedback="Incorrecto: «[3,]» no responde a lo planteado en «¿Cómo se define una tupla de un solo elemento?». La respuesta correcta se apoya en «(3,)» (revisa el Módulo 3)."><input type="radio" name="m3q8" value="c" /> <code>[3,]</code></label>
+            <label class="quiz-option" data-feedback="Correcto: es la coma la que define la tupla en Python; (3,) tiene type == tuple y len == 1."><input type="radio" name="m3q8" value="a" /> <code>(3,)</code></label>
+            <label class="quiz-option" data-misconception="ignorar-inmutabilidad" data-feedback="Los paréntesis solos agrupan expresiones aritméticas. type((3)) devuelve &lt;class 'int'&gt;, no &lt;class 'tuple'&gt;."><input type="radio" name="m3q8" value="b" /> <code>(3)</code></label>
+            <label class="quiz-option" data-misconception="ignorar-inmutabilidad" data-feedback="Los corchetes siempre crean una lista mutable aunque haya coma: type([3,]) devuelve &lt;class 'list'&gt;."><input type="radio" name="m3q8" value="c" /> <code>[3,]</code></label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="c">
           <div class="quiz-question-title">9. ¿Qué ocurre si intentas cambiar <code>tupla[0] = 99</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-misconception="ignorar-inmutabilidad" data-feedback="Incorrecto: «Se actualiza sin problemas» no responde a lo planteado en «¿Qué ocurre si intentas cambiar tupla[0] = 99?». La respuesta correcta se apoya en «Lanza TypeError porque las tuplas son inmutables» (revisa el Módulo 3)."><input type="radio" name="m3q9" value="a" /> Se actualiza sin problemas.</label>
-            <label class="quiz-option" data-misconception="alias-o-referencia-compartida" data-feedback="Incorrecto: «Crea una copia nueva automáticamente» no responde a lo planteado en «¿Qué ocurre si intentas cambiar tupla[0] = 99?». La respuesta correcta se apoya en «Lanza TypeError porque las tuplas son inmutables» (revisa el Módulo 3)."><input type="radio" name="m3q9" value="b" /> Crea una copia nueva automáticamente.</label>
-            <label class="quiz-option" data-feedback="¡Correcto! «Lanza TypeError porque las tuplas son inmutables» es la respuesta exacta para: ¿Qué ocurre si intentas cambiar tupla[0] = 99?"><input type="radio" name="m3q9" value="c" /> Lanza <code>TypeError</code> porque las tuplas son inmutables.</label>
+            <label class="quiz-option" data-misconception="ignorar-inmutabilidad" data-feedback="Es tentador tratar la tupla igual que una lista por usar corchetes [0]. Al intentar t = (1, 2); t[0] = 99 Python lanza TypeError: 'tuple' object does not support item assignment."><input type="radio" name="m3q9" value="a" /> Se actualiza sin problemas.</label>
+            <label class="quiz-option" data-misconception="ignorar-inmutabilidad" data-feedback="Python no clona colecciones en silencio al asignar por índice; mutar una tupla siempre falla con TypeError."><input type="radio" name="m3q9" value="b" /> Crea una copia nueva automáticamente.</label>
+            <label class="quiz-option" data-feedback="Correcto: una tupla no admite reasignación de posiciones; para otro valor debes construir una tupla nueva."><input type="radio" name="m3q9" value="c" /> Lanza <code>TypeError</code> porque las tuplas son inmutables.</label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">10. Según PEP 8, ¿cuántos espacios se usan por nivel de indentación y cuál es el límite clásico de caracteres por línea?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-misconception="sintaxis-antes-de-ejecucion" data-feedback="Incorrecto: «2 espacios y 120 caracteres» no responde a lo planteado en «Según PEP 8, ¿cuántos espacios se usan por nivel de indentación y cuál es el límite clásico de caracteres por línea?». La respuesta correcta se apoya en «4 espacios y 79 caracteres» (revisa el Módulo 3)."><input type="radio" name="m3q10" value="a" /> 2 espacios y 120 caracteres.</label>
-            <label class="quiz-option" data-feedback="¡Correcto! «4 espacios y 79 caracteres» es la respuesta exacta para: Según PEP 8, ¿cuántos espacios se usan por nivel de indentación y cuál es el límite clásico de caracteres por línea?"><input type="radio" name="m3q10" value="b" /> 4 espacios y 79 caracteres.</label>
-            <label class="quiz-option" data-misconception="sintaxis-antes-de-ejecucion" data-feedback="Incorrecto: «8 espacios y 60 caracteres» no responde a lo planteado en «Según PEP 8, ¿cuántos espacios se usan por nivel de indentación y cuál es el límite clásico de caracteres por línea?». La respuesta correcta se apoya en «4 espacios y 79 caracteres» (revisa el Módulo 3)."><input type="radio" name="m3q10" value="c" /> 8 espacios y 60 caracteres.</label>
+            <label class="quiz-option" data-misconception="pep8-y-legibilidad" data-feedback="2 espacios y 120 columnas vienen de guías de JS/Java. PEP 8 recomienda 4 espacios por nivel y 79 caracteres por línea de código (72 en comentarios/docstrings)."><input type="radio" name="m3q10" value="a" /> 2 espacios y 120 caracteres.</label>
+            <label class="quiz-option" data-feedback="Correcto: PEP 8 fija 4 espacios por nivel de sangría y un máximo clásico de 79 caracteres por línea."><input type="radio" name="m3q10" value="b" /> 4 espacios y 79 caracteres.</label>
+            <label class="quiz-option" data-misconception="pep8-y-legibilidad" data-feedback="8 espacios equivale a un tabulador ancho y consume rápido la línea; 4 espacios/79 caracteres es el estándar PEP 8."><input type="radio" name="m3q10" value="c" /> 8 espacios y 60 caracteres.</label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 

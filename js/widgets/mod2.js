@@ -166,7 +166,8 @@
   }
 
   function initMod2Widgets() {
-    const { escapeHtml, highlightPython, getCompletedSet, getSolvedSet } = PyBook;
+    const { escapeHtml, highlightPython, getCompletedSet } = PyBook;
+    const getSolvedSet = () => (typeof PyBook.getSolvedSet === "function" ? PyBook.getSolvedSet() : new Set());
 
     // 2. Demo de modificación en vivo (Lección 2)
     const mutBox = document.getElementById("m2-mutator-demo");

@@ -77,90 +77,90 @@
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">1. ¿Qué convención de nombres recomienda PEP 8 para las clases?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «snake_case» no responde a lo planteado en «¿Qué convención de nombres recomienda PEP 8 para las clases?». La respuesta correcta se apoya en «CamelCase» (revisa el Módulo 8)."><input type="radio" name="m8q1" value="a" /> <code>snake_case</code></label>
-            <label class="quiz-option" data-feedback="¡Correcto! «CamelCase» es la respuesta exacta para: ¿Qué convención de nombres recomienda PEP 8 para las clases?"><input type="radio" name="m8q1" value="b" /> <code>CamelCase</code></label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «MAYUSCULAS» no responde a lo planteado en «¿Qué convención de nombres recomienda PEP 8 para las clases?». La respuesta correcta se apoya en «CamelCase» (revisa el Módulo 8)."><input type="radio" name="m8q1" value="c" /> <code>MAYUSCULAS</code></label>
+            <label class="quiz-option" data-misconception="pep8-y-legibilidad" data-feedback="snake_case corresponde a variables, funciones, métodos y módulos, no a clases."><input type="radio" name="m8q1" value="a" /> <code>snake_case</code></label>
+            <label class="quiz-option" data-feedback="Correcto: PEP 8 recomienda CapWords/PascalCase para nombres de clases (ej. CuentaBancaria)."><input type="radio" name="m8q1" value="b" /> <code>CamelCase</code></label>
+            <label class="quiz-option" data-misconception="pep8-y-legibilidad" data-feedback="MAYÚSCULAS se reservan para constantes de módulo (ej. TASA_IVA), no para clases."><input type="radio" name="m8q1" value="c" /> <code>MAYUSCULAS</code></label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="a">
           <div class="quiz-question-title">2. ¿Cuándo se ejecuta el método <code>__init__()</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="¡Correcto! «Al crear cada nueva instancia» es la respuesta exacta para: ¿Cuándo se ejecuta el método __init__()?"><input type="radio" name="m8q2" value="a" /> Al crear cada nueva instancia.</label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Solo cuando lo llamas manualmente con obj.__init__()» no responde a lo planteado en «¿Cuándo se ejecuta el método __init__()?». La respuesta correcta se apoya en «Al crear cada nueva instancia» (revisa el Módulo 8)."><input type="radio" name="m8q2" value="b" /> Solo cuando lo llamas manualmente con <code>obj.__init__()</code>.</label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Únicamente al importar el módulo» no responde a lo planteado en «¿Cuándo se ejecuta el método __init__()?». La respuesta correcta se apoya en «Al crear cada nueva instancia» (revisa el Módulo 8)."><input type="radio" name="m8q2" value="c" /> Únicamente al importar el módulo.</label>
+            <label class="quiz-option" data-feedback="Correcto: Python invoca __init__ automáticamente cada vez que instancias la clase (ej. Perro('Luna'))."><input type="radio" name="m8q2" value="a" /> Al crear cada nueva instancia.</label>
+            <label class="quiz-option" data-misconception="poo-clase-vs-instancia" data-feedback="No hace falta llamarlo manualmente; al instanciar Perro('Luna'), Python ya ejecuta __init__(self, 'Luna')."><input type="radio" name="m8q2" value="b" /> Solo cuando lo llamas manualmente con <code>obj.__init__()</code>.</label>
+            <label class="quiz-option" data-misconception="poo-clase-vs-instancia" data-feedback="Al importar un módulo se ejecuta la definición class, pero __init__ solo corre al crear una instancia."><input type="radio" name="m8q2" value="c" /> Únicamente al importar el módulo.</label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="c">
           <div class="quiz-question-title">3. ¿Qué representa el parámetro <code>self</code> en un método de instancia?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «El nombre del archivo actual» no responde a lo planteado en «¿Qué representa el parámetro self en un método de instancia?». La respuesta correcta se apoya en «La instancia actual que llama al método» (revisa el Módulo 8)."><input type="radio" name="m8q3" value="a" /> El nombre del archivo actual.</label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Una palabra reservada obligatoria para importar módulos» no responde a lo planteado en «¿Qué representa el parámetro self en un método de instancia?». La respuesta correcta se apoya en «La instancia actual que llama al método» (revisa el Módulo 8)."><input type="radio" name="m8q3" value="b" /> Una palabra reservada obligatoria para importar módulos.</label>
-            <label class="quiz-option" data-feedback="¡Correcto! «La instancia actual que llama al método» es la respuesta exacta para: ¿Qué representa el parámetro self en un método de instancia?"><input type="radio" name="m8q3" value="c" /> La instancia actual que llama al método.</label>
+            <label class="quiz-option" data-misconception="poo-clase-vs-instancia" data-feedback="El nombre del archivo vive en __file__, no en self. self referencia al objeto concreto sobre el que invocaste el método."><input type="radio" name="m8q3" value="a" /> El nombre del archivo actual.</label>
+            <label class="quiz-option" data-misconception="poo-clase-vs-instancia" data-feedback="self no es palabra reservada (es una convención) y no tiene relación con importar módulos."><input type="radio" name="m8q3" value="b" /> Una palabra reservada obligatoria para importar módulos.</label>
+            <label class="quiz-option" data-feedback="Correcto: cuando ejecutas obj.metodo(x), Python pasa obj como primer argumento (self)."><input type="radio" name="m8q3" value="c" /> La instancia actual que llama al método.</label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">4. ¿Cuál es la ventaja principal de modificar un atributo mediante un método en lugar de hacerlo directamente?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Hace que el atributo sea invisible» no responde a lo planteado en «¿Cuál es la ventaja principal de modificar un atributo mediante un método en lugar de hacerlo directamente?». La respuesta correcta se apoya en «Permite validar antes de cambiar el dato» (revisa el Módulo 8)."><input type="radio" name="m8q4" value="a" /> Hace que el atributo sea invisible.</label>
-            <label class="quiz-option" data-feedback="¡Correcto! «Permite validar antes de cambiar el dato» es la respuesta exacta para: ¿Cuál es la ventaja principal de modificar un atributo mediante un método en lugar de hacerlo directamente?"><input type="radio" name="m8q4" value="b" /> Permite validar antes de cambiar el dato.</label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Es la única forma permitida en Python 3» no responde a lo planteado en «¿Cuál es la ventaja principal de modificar un atributo mediante un método en lugar de hacerlo directamente?». La respuesta correcta se apoya en «Permite validar antes de cambiar el dato» (revisa el Módulo 8)."><input type="radio" name="m8q4" value="c" /> Es la única forma permitida en Python 3.</label>
+            <label class="quiz-option" data-misconception="poo-clase-vs-instancia" data-feedback="Un método no vuelve privado ni invisible el atributo; en Python los atributos siguen siendo accesibles si no restringes la API."><input type="radio" name="m8q4" value="a" /> Hace que el atributo sea invisible.</label>
+            <label class="quiz-option" data-feedback="Correcto: centralizar el cambio en un método permite validar invariantes (ej. impedir saldo negativo o kilometraje menor)."><input type="radio" name="m8q4" value="b" /> Permite validar antes de cambiar el dato.</label>
+            <label class="quiz-option" data-misconception="poo-clase-vs-instancia" data-feedback="En Python 3 sí puedes asignar obj.attr = val directamente; usar método es una decisión de diseño para proteger reglas del dominio."><input type="radio" name="m8q4" value="c" /> Es la única forma permitida en Python 3.</label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="a">
           <div class="quiz-question-title">5. En una clase hija <code>class Hija(Padre):</code>, ¿para qué sirve <code>super().__init__(...)</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="¡Correcto! «Para invocar al __init__() del padre» es la respuesta exacta para: En una clase hija class Hija(Padre):, ¿para qué sirve super().__init__(...)?"><input type="radio" name="m8q5" value="a" /> Para invocar al <code>__init__()</code> del padre.</label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Para borrar los atributos heredados» no responde a lo planteado en «En una clase hija class Hija(Padre):, ¿para qué sirve super().__init__(...)?». La respuesta correcta se apoya en «Para invocar al __init__() del padre» (revisa el Módulo 8)."><input type="radio" name="m8q5" value="b" /> Para borrar los atributos heredados.</label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Para convertir la clase en un módulo» no responde a lo planteado en «En una clase hija class Hija(Padre):, ¿para qué sirve super().__init__(...)?». La respuesta correcta se apoya en «Para invocar al __init__() del padre» (revisa el Módulo 8)."><input type="radio" name="m8q5" value="c" /> Para convertir la clase en un módulo.</label>
+            <label class="quiz-option" data-feedback="Correcto: super().__init__(...) delega la inicialización de los atributos comunes a la superclase."><input type="radio" name="m8q5" value="a" /> Para invocar al <code>__init__()</code> del padre.</label>
+            <label class="quiz-option" data-misconception="poo-clase-vs-instancia" data-feedback="No borra atributos: al contrario, ejecuta el constructor del padre para inicializarlos."><input type="radio" name="m8q5" value="b" /> Para borrar los atributos heredados.</label>
+            <label class="quiz-option" data-misconception="importacion-y-entorno" data-feedback="super() resuelve herencia de clases, no transforma clases en módulos."><input type="radio" name="m8q5" value="c" /> Para convertir la clase en un módulo.</label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="c">
           <div class="quiz-question-title">6. ¿Qué ocurre cuando una clase hija define un método con el mismo nombre que uno de su clase padre?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-misconception="sintaxis-antes-de-ejecucion" data-feedback="Incorrecto: «Python lanza un SyntaxError» no responde a lo planteado en «¿Qué ocurre cuando una clase hija define un método con el mismo nombre que uno de su clase padre?». La respuesta correcta se apoya en «La hija sobrescribe el método sin alterar al padre» (revisa el Módulo 8)."><input type="radio" name="m8q6" value="a" /> Python lanza un <code>SyntaxError</code>.</label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Python ejecuta primero el método del padre y luego el de la hija» no responde a lo planteado en «¿Qué ocurre cuando una clase hija define un método con el mismo nombre que uno de su clase padre?». La respuesta correcta se apoya en «La hija sobrescribe el método sin alterar al padre» (revisa el Módulo 8)."><input type="radio" name="m8q6" value="b" /> Python ejecuta primero el método del padre y luego el de la hija.</label>
-            <label class="quiz-option" data-feedback="¡Correcto! «La hija sobrescribe el método sin alterar al padre» es la respuesta exacta para: ¿Qué ocurre cuando una clase hija define un método con el mismo nombre que uno de su clase padre?"><input type="radio" name="m8q6" value="c" /> La hija sobrescribe el método sin alterar al padre.</label>
+            <label class="quiz-option" data-misconception="poo-clase-vs-instancia" data-feedback="Redefinir un método en una subclase es polimorfismo normal (override) y no genera SyntaxError."><input type="radio" name="m8q6" value="a" /> Python lanza un <code>SyntaxError</code>.</label>
+            <label class="quiz-option" data-misconception="poo-clase-vs-instancia" data-feedback="Python no ejecuta el método del padre automáticamente; solo corre si la subclase llama explícitamente a super().metodo()."><input type="radio" name="m8q6" value="b" /> Python ejecuta primero el método del padre y luego el de la hija.</label>
+            <label class="quiz-option" data-feedback="Correcto: la subclase usa su propia versión del método mientras las instancias de la clase padre conservan la suya."><input type="radio" name="m8q6" value="c" /> La hija sobrescribe el método sin alterar al padre.</label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">7. Guardar <code>self.bateria = Bateria()</code> dentro de <code>CocheElectrico</code> es un ejemplo de:</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Sobrescritura múltiple» no responde a lo planteado en «Guardar self.bateria = Bateria() dentro de CocheElectrico es un ejemplo de:». La respuesta correcta se apoya en «Composición» (revisa el Módulo 8)."><input type="radio" name="m8q7" value="a" /> Sobrescritura múltiple.</label>
-            <label class="quiz-option" data-feedback="¡Correcto! «Composición» es la respuesta exacta para: Guardar self.bateria = Bateria() dentro de CocheElectrico es un ejemplo de:"><input type="radio" name="m8q7" value="b" /> Composición.</label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Importación circular» no responde a lo planteado en «Guardar self.bateria = Bateria() dentro de CocheElectrico es un ejemplo de:». La respuesta correcta se apoya en «Composición» (revisa el Módulo 8)."><input type="radio" name="m8q7" value="c" /> Importación circular.</label>
+            <label class="quiz-option" data-misconception="poo-clase-vs-instancia" data-feedback="La sobrescritura reemplaza un método heredado; aquí un objeto contiene una instancia de otro ('tiene una batería')."><input type="radio" name="m8q7" value="a" /> Sobrescritura múltiple.</label>
+            <label class="quiz-option" data-feedback="Correcto: composición significa modelar relaciones 'tiene-un' guardando objetos colaboradores como atributos."><input type="radio" name="m8q7" value="b" /> Composición.</label>
+            <label class="quiz-option" data-misconception="importacion-y-entorno" data-feedback="Una importación circular ocurre cuando A importa B y B importa A; guardar Bateria() dentro de CocheElectrico es composición."><input type="radio" name="m8q7" value="c" /> Importación circular.</label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="a">
           <div class="quiz-question-title">8. Si importas <code>import coche</code>, ¿cómo creas una instancia de <code>Coche</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="¡Correcto! «coche.Coche(&quot;audi&quot;, &quot;a4&quot;, 2024)» es la respuesta exacta para: Si importas import coche, ¿cómo creas una instancia de Coche?"><input type="radio" name="m8q8" value="a" /> <code>coche.Coche("audi", "a4", 2024)</code></label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Coche(&quot;audi&quot;, &quot;a4&quot;, 2024)» no responde a lo planteado en «Si importas import coche, ¿cómo creas una instancia de Coche?». La respuesta correcta se apoya en «coche.Coche(&quot;audi&quot;, &quot;a4&quot;, 2024)» (revisa el Módulo 8)."><input type="radio" name="m8q8" value="b" /> <code>Coche("audi", "a4", 2024)</code></label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «coche::Coche(&quot;audi&quot;, &quot;a4&quot;, 2024)» no responde a lo planteado en «Si importas import coche, ¿cómo creas una instancia de Coche?». La respuesta correcta se apoya en «coche.Coche(&quot;audi&quot;, &quot;a4&quot;, 2024)» (revisa el Módulo 8)."><input type="radio" name="m8q8" value="c" /> <code>coche::Coche("audi", "a4", 2024)</code></label>
+            <label class="quiz-option" data-feedback="Correcto: tras import coche, el nombre del módulo actúa como prefijo del espacio de nombres: coche.Coche(...)."><input type="radio" name="m8q8" value="a" /> <code>coche.Coche("audi", "a4", 2024)</code></label>
+            <label class="quiz-option" data-misconception="importacion-y-entorno" data-feedback="Coche(...) directo solo funciona si hiciste from coche import Coche; con import coche lanza NameError."><input type="radio" name="m8q8" value="b" /> <code>Coche("audi", "a4", 2024)</code></label>
+            <label class="quiz-option" data-misconception="sintaxis-antes-de-ejecucion" data-feedback="El operador :: es de C++/Rust; en Python se usa punto . y coche::Coche produce SyntaxError."><input type="radio" name="m8q8" value="c" /> <code>coche::Coche("audi", "a4", 2024)</code></label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="c">
           <div class="quiz-question-title">9. ¿Qué afirmación sobre la biblioteca estándar de Python es correcta?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Requiere instalar cada módulo con pip antes de importarlo» no responde a lo planteado en «¿Qué afirmación sobre la biblioteca estándar de Python es correcta?». La respuesta correcta se apoya en «Viene incluida con Python (como random o datetime)» (revisa el Módulo 8)."><input type="radio" name="m8q9" value="a" /> Requiere instalar cada módulo con <code>pip</code> antes de importarlo.</label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Solo contiene funciones matemáticas» no responde a lo planteado en «¿Qué afirmación sobre la biblioteca estándar de Python es correcta?». La respuesta correcta se apoya en «Viene incluida con Python (como random o datetime)» (revisa el Módulo 8)."><input type="radio" name="m8q9" value="b" /> Solo contiene funciones matemáticas.</label>
-            <label class="quiz-option" data-feedback="¡Correcto! «Viene incluida con Python (como random o datetime)» es la respuesta exacta para: ¿Qué afirmación sobre la biblioteca estándar de Python es correcta?"><input type="radio" name="m8q9" value="c" /> Viene incluida con Python (como <code>random</code> o <code>datetime</code>).</label>
+            <label class="quiz-option" data-misconception="importacion-y-entorno" data-feedback="Solo los paquetes de terceros requieren pip install. import random o import datetime funcionan desde una instalación limpia."><input type="radio" name="m8q9" value="a" /> Requiere instalar cada módulo con <code>pip</code> antes de importarlo.</label>
+            <label class="quiz-option" data-misconception="importacion-y-entorno" data-feedback="La biblioteca estándar incluye fechas, archivos, JSON, pruebas, regex, red y mucho más, no solo math."><input type="radio" name="m8q9" value="b" /> Solo contiene funciones matemáticas.</label>
+            <label class="quiz-option" data-feedback="Correcto: Python trae una amplia biblioteca estándar lista para importar sin instalar nada extra."><input type="radio" name="m8q9" value="c" /> Viene incluida con Python (como <code>random</code> o <code>datetime</code>).</label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">10. Según PEP 8, ¿en qué orden se colocan las importaciones al inicio de un archivo?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Primero los módulos propios y luego la biblioteca estándar» no responde a lo planteado en «Según PEP 8, ¿en qué orden se colocan las importaciones al inicio de un archivo?». La respuesta correcta se apoya en «Primero la biblioteca estándar, una línea en blanco y luego los módulos propios» (revisa el Módulo 8)."><input type="radio" name="m8q10" value="a" /> Primero los módulos propios y luego la biblioteca estándar.</label>
-            <label class="quiz-option" data-feedback="¡Correcto! «Primero la biblioteca estándar, una línea en blanco y luego los módulos propios» es la respuesta exacta para: Según PEP 8, ¿en qué orden se colocan las importaciones al inicio de un archivo?"><input type="radio" name="m8q10" value="b" /> Primero la biblioteca estándar, una línea en blanco y luego los módulos propios.</label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Debajo de las definiciones de clase» no responde a lo planteado en «Según PEP 8, ¿en qué orden se colocan las importaciones al inicio de un archivo?». La respuesta correcta se apoya en «Primero la biblioteca estándar, una línea en blanco y luego los módulos propios» (revisa el Módulo 8)."><input type="radio" name="m8q10" value="c" /> Debajo de las definiciones de clase.</label>
+            <label class="quiz-option" data-misconception="pep8-y-legibilidad" data-feedback="El orden PEP 8 va de lo más estándar a lo más local: biblioteca estándar, luego terceros, luego módulos propios."><input type="radio" name="m8q10" value="a" /> Primero los módulos propios y luego la biblioteca estándar.</label>
+            <label class="quiz-option" data-feedback="Correcto: separar biblioteca estándar, terceros y módulos propios con una línea en blanco facilita ver dependencias."><input type="radio" name="m8q10" value="b" /> Primero la biblioteca estándar, una línea en blanco y luego los módulos propios.</label>
+            <label class="quiz-option" data-misconception="pep8-y-legibilidad" data-feedback="Las importaciones van al inicio del archivo (después del docstring/comentarios iniciales), salvo excepciones muy justificadas."><input type="radio" name="m8q10" value="c" /> Debajo de las definiciones de clase.</label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 

@@ -164,13 +164,13 @@ print("Total boleta:", formatear_peso(4500))</textarea>
 
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">1. ¿Para qué sirve el bloque <code>if __name__ == "__main__":</code> dentro de un módulo?</p>
-          <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: las funciones del módulo se importan igual con o sin ese bloque.">
+          <label class="quiz-option" data-misconception="importacion-y-entorno" data-feedback="Incorrecto: las funciones del módulo se importan igual con o sin ese bloque.">
             <input type="radio" name="q-m7-6-1" value="a" /> Es obligatorio para poder usar <code>import</code>
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! Permite ejecutar pruebas solo al correr el archivo directamente, sin dispararlas al importarlo.">
             <input type="radio" name="q-m7-6-1" value="b" /> Evita ejecutar las pruebas locales cuando otro archivo importa el módulo
           </label>
-          <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: no cambia el rendimiento de las funciones importadas.">
+          <label class="quiz-option" data-misconception="importacion-y-entorno" data-feedback="Incorrecto: no cambia el rendimiento de las funciones importadas.">
             <input type="radio" name="q-m7-6-1" value="c" /> Acelera la carga del módulo evitando compilar las funciones hasta que se llamen
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -181,7 +181,7 @@ print("Total boleta:", formatear_peso(4500))</textarea>
           <label class="quiz-option" data-feedback="¡Correcto! int() lanza ValueError cuando el texto no representa un entero válido.">
             <input type="radio" name="q-m7-6-2" value="a" /> <code>ValueError</code>
           </label>
-          <label class="quiz-option" data-misconception="uso-de-diccionarios-y-claves" data-feedback="Incorrecto: NameError ocurre cuando usas una variable no definida.">
+          <label class="quiz-option" data-misconception="ejecucion-y-errores-basicos" data-feedback="Incorrecto: NameError ocurre cuando usas una variable no definida.">
             <input type="radio" name="q-m7-6-2" value="b" /> <code>NameError</code>
           </label>
           <label class="quiz-option" data-misconception="uso-de-diccionarios-y-claves" data-feedback="Incorrecto: KeyError ocurre al buscar una clave inexistente en un diccionario.">
@@ -192,7 +192,7 @@ print("Total boleta:", formatear_peso(4500))</textarea>
 
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">3. Escribes <code>from boletas import calcular_iva as iva</code>. ¿Cómo debes llamar a la función en tu código?</p>
-          <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: boletas no fue importado como nombre de módulo en este archivo.">
+          <label class="quiz-option" data-misconception="importacion-y-entorno" data-feedback="Incorrecto: boletas no fue importado como nombre de módulo en este archivo.">
             <input type="radio" name="q-m7-6-3" value="a" /> <code>boletas.calcular_iva(1000)</code>
           </label>
           <label class="quiz-option" data-misconception="alias-o-referencia-compartida" data-feedback="Incorrecto: al asignar el alias 'iva', el nombre original calcular_iva no se enlaza localmente.">

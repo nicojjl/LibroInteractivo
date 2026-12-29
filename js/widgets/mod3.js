@@ -15,7 +15,8 @@
   } = PyBook.widgets || {};
 
   function initMod3Widgets() {
-    const { escapeHtml, highlightPython, getCompletedSet, getSolvedSet } = PyBook;
+    const { escapeHtml, highlightPython, getCompletedSet } = PyBook;
+    const getSolvedSet = () => (typeof PyBook.getSolvedSet === "function" ? PyBook.getSolvedSet() : new Set());
 
     // 2. Demo dentro vs fuera del bucle (Lección 1)
     const indBox = document.getElementById("m3-indent-demo");

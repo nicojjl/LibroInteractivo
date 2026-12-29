@@ -15,7 +15,8 @@
   } = PyBook.widgets || {};
 
   function initMod11Widgets() {
-    const { escapeHtml, highlightPython, getCompletedSet, getSolvedSet } = PyBook;
+    const { escapeHtml, highlightPython, getCompletedSet } = PyBook;
+    const getSolvedSet = () => (typeof PyBook.getSolvedSet === "function" ? PyBook.getSolvedSet() : new Set());
     // 1. Antes y después (Lección 1)
     const baBox = document.getElementById("m11-before-after");
     if (baBox) {

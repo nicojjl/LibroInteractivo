@@ -79,90 +79,90 @@
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">1. ¿Qué palabra clave define una función en Python?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «function» no responde a lo planteado en «¿Qué palabra clave define una función en Python?». La respuesta correcta se apoya en «def» (revisa el Módulo 7)."><input type="radio" name="m7q1" value="a" /> <code>function</code></label>
-            <label class="quiz-option" data-feedback="¡Correcto! «def» es la respuesta exacta para: ¿Qué palabra clave define una función en Python?"><input type="radio" name="m7q1" value="b" /> <code>def</code></label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «fn» no responde a lo planteado en «¿Qué palabra clave define una función en Python?». La respuesta correcta se apoya en «def» (revisa el Módulo 7)."><input type="radio" name="m7q1" value="c" /> <code>fn</code></label>
+            <label class="quiz-option" data-misconception="uso-de-funciones-y-retorno" data-feedback="function viene de JavaScript/PHP. En Python es SyntaxError: escribir function f(): no es válido; se usa def."><input type="radio" name="m7q1" value="a" /> <code>function</code></label>
+            <label class="quiz-option" data-feedback="Correcto: def introduce la firma de la función seguida de paréntesis y dos puntos."><input type="radio" name="m7q1" value="b" /> <code>def</code></label>
+            <label class="quiz-option" data-misconception="uso-de-funciones-y-retorno" data-feedback="fn se usa en Rust. En Python fn f(): produce SyntaxError; la palabra clave reservada es def."><input type="radio" name="m7q1" value="c" /> <code>fn</code></label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="a">
           <div class="quiz-question-title">2. ¿Cuál es la diferencia entre parámetro y argumento?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="¡Correcto! «El parámetro es la variable en def; el argumento es el valor pasado al llamar» es la respuesta exacta para: ¿Cuál es la diferencia entre parámetro y argumento?"><input type="radio" name="m7q2" value="a" /> El parámetro es la variable en <code>def</code>; el argumento es el valor pasado al llamar.</label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Son sinónimos exactos que Python usa de forma indistinta en definición y llamada» no responde a lo planteado en «¿Cuál es la diferencia entre parámetro y argumento?». La respuesta correcta se apoya en «El parámetro es la variable en def; el argumento es el valor pasado al llamar» (revisa el Módulo 7)."><input type="radio" name="m7q2" value="b" /> Son sinónimos exactos que Python usa de forma indistinta en definición y llamada.</label>
-            <label class="quiz-option" data-misconception="alcance-local-vs-global" data-feedback="Incorrecto: «El parámetro solo existe en módulos externos; en funciones locales se llama argumento» no responde a lo planteado en «¿Cuál es la diferencia entre parámetro y argumento?». La respuesta correcta se apoya en «El parámetro es la variable en def; el argumento es el valor pasado al llamar» (revisa el Módulo 7)."><input type="radio" name="m7q2" value="c" /> El parámetro solo existe en módulos externos; en funciones locales se llama argumento.</label>
+            <label class="quiz-option" data-feedback="Correcto: el parámetro es el nombre declarado en def saludo(nombre):; el argumento es el valor real en saludo('Ana')."><input type="radio" name="m7q2" value="a" /> El parámetro es la variable en <code>def</code>; el argumento es el valor pasado al llamar.</label>
+            <label class="quiz-option" data-misconception="uso-de-funciones-y-retorno" data-feedback="Suelen usarse como sinónimos en charla informal, pero distinguirlos ayuda a leer tracebacks (ej. missing 1 required positional argument)."><input type="radio" name="m7q2" value="b" /> Son sinónimos exactos que Python usa de forma indistinta en definición y llamada.</label>
+            <label class="quiz-option" data-misconception="alcance-local-vs-global" data-feedback="Ambos conceptos existen en cualquier función local o importada; la diferencia es definición vs llamada, no origen del módulo."><input type="radio" name="m7q2" value="c" /> El parámetro solo existe en módulos externos; en funciones locales se llama argumento.</label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="c">
           <div class="quiz-question-title">3. ¿Dónde deben colocarse los parámetros con valor por defecto en <code>def</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Siempre al principio, antes de los parámetros obligatorios sin valor inicial» no responde a lo planteado en «¿Dónde deben colocarse los parámetros con valor por defecto en def?». La respuesta correcta se apoya en «Después de todos los parámetros sin valor por defecto» (revisa el Módulo 7)."><input type="radio" name="m7q3" value="a" /> Siempre al principio, antes de los parámetros obligatorios sin valor inicial.</label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «En cualquier posición de la firma, sin importar el orden respecto a los obligatorios» no responde a lo planteado en «¿Dónde deben colocarse los parámetros con valor por defecto en def?». La respuesta correcta se apoya en «Después de todos los parámetros sin valor por defecto» (revisa el Módulo 7)."><input type="radio" name="m7q3" value="b" /> En cualquier posición de la firma, sin importar el orden respecto a los obligatorios.</label>
-            <label class="quiz-option" data-feedback="¡Correcto! «Después de todos los parámetros sin valor por defecto» es la respuesta exacta para: ¿Dónde deben colocarse los parámetros con valor por defecto en def?"><input type="radio" name="m7q3" value="c" /> Después de todos los parámetros sin valor por defecto.</label>
+            <label class="quiz-option" data-misconception="uso-de-funciones-y-retorno" data-feedback="Python no permite poner un parámetro con valor por defecto antes de uno obligatorio: def f(a=1, b): lanza SyntaxError: parameter without a default follows parameter with a default."><input type="radio" name="m7q3" value="a" /> Siempre al principio, antes de los parámetros obligatorios sin valor inicial.</label>
+            <label class="quiz-option" data-misconception="uso-de-funciones-y-retorno" data-feedback="Por la misma regla posicional, Python exige agrupar los opcionales al final (o usar * para keyword-only)."><input type="radio" name="m7q3" value="b" /> En cualquier posición de la firma, sin importar el orden respecto a los obligatorios.</label>
+            <label class="quiz-option" data-feedback="Correcto: los parámetros posicionales obligatorios van primero y los que tienen valor por defecto después."><input type="radio" name="m7q3" value="c" /> Después de todos los parámetros sin valor por defecto.</label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">4. ¿Qué devuelve una función si no tiene sentencia <code>return</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «0» no responde a lo planteado en «¿Qué devuelve una función si no tiene sentencia return?». La respuesta correcta se apoya en «None» (revisa el Módulo 7)."><input type="radio" name="m7q4" value="a" /> <code>0</code></label>
-            <label class="quiz-option" data-feedback="¡Correcto! «None» es la respuesta exacta para: ¿Qué devuelve una función si no tiene sentencia return?"><input type="radio" name="m7q4" value="b" /> <code>None</code></label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «False» no responde a lo planteado en «¿Qué devuelve una función si no tiene sentencia return?». La respuesta correcta se apoya en «None» (revisa el Módulo 7)."><input type="radio" name="m7q4" value="c" /> <code>False</code></label>
+            <label class="quiz-option" data-misconception="confundir-retorno-y-print" data-feedback="Podría esperarse un cero neutro, pero Python no asume tipo numérico: def f(): pass; f() devuelve None (f() == 0 es False)."><input type="radio" name="m7q4" value="a" /> <code>0</code></label>
+            <label class="quiz-option" data-feedback="Correcto: toda función que termina sin ejecutar un return con expresión devuelve implícitamente None."><input type="radio" name="m7q4" value="b" /> <code>None</code></label>
+            <label class="quiz-option" data-misconception="confundir-retorno-y-print" data-feedback="None es falsy en un if, pero no es idéntico a False: (def f(): pass; f()) is False evalúa a False."><input type="radio" name="m7q4" value="c" /> <code>False</code></label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="a">
           <div class="quiz-question-title">5. ¿Cómo pasas una lista a una función evitando que modifique la original?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="¡Correcto! «mi_funcion(lista[:])» es la respuesta exacta para: ¿Cómo pasas una lista a una función evitando que modifique la original?"><input type="radio" name="m7q5" value="a" /> <code>mi_funcion(lista[:])</code></label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «mi_funcion(lista)» no responde a lo planteado en «¿Cómo pasas una lista a una función evitando que modifique la original?». La respuesta correcta se apoya en «mi_funcion(lista[:])» (revisa el Módulo 7)."><input type="radio" name="m7q5" value="b" /> <code>mi_funcion(lista)</code></label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «mi_funcion(*lista)» no responde a lo planteado en «¿Cómo pasas una lista a una función evitando que modifique la original?». La respuesta correcta se apoya en «mi_funcion(lista[:])» (revisa el Módulo 7)."><input type="radio" name="m7q5" value="c" /> <code>mi_funcion(*lista)</code></label>
+            <label class="quiz-option" data-feedback="Correcto: lista[:] (o list(lista)) entrega una copia superficial independiente para proteger la lista original de mutaciones."><input type="radio" name="m7q5" value="a" /> <code>mi_funcion(lista[:])</code></label>
+            <label class="quiz-option" data-misconception="alias-o-referencia-compartida" data-feedback="Al pasar lista directamente se comparte la misma referencia: si la función ejecuta .append(99), la lista del llamador también cambia."><input type="radio" name="m7q5" value="b" /> <code>mi_funcion(lista)</code></label>
+            <label class="quiz-option" data-misconception="uso-de-funciones-y-retorno" data-feedback="*lista desempaqueta cada elemento como argumento separado, no copia la lista: def f(xs): xs.append(1); f(*[2, 3]) lanza TypeError."><input type="radio" name="m7q5" value="c" /> <code>mi_funcion(*lista)</code></label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="c">
           <div class="quiz-question-title">6. ¿En qué tipo de dato agrupa Python los argumentos recibidos por <code>*args</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-misconception="ignorar-inmutabilidad" data-feedback="Incorrecto: «Una lista» no responde a lo planteado en «¿En qué tipo de dato agrupa Python los argumentos recibidos por *args?». La respuesta correcta se apoya en «Una tupla ordenada» (revisa el Módulo 7)."><input type="radio" name="m7q6" value="a" /> Una lista.</label>
-            <label class="quiz-option" data-misconception="ignorar-inmutabilidad" data-feedback="Incorrecto: «Un diccionario» no responde a lo planteado en «¿En qué tipo de dato agrupa Python los argumentos recibidos por *args?». La respuesta correcta se apoya en «Una tupla ordenada» (revisa el Módulo 7)."><input type="radio" name="m7q6" value="b" /> Un diccionario.</label>
-            <label class="quiz-option" data-feedback="¡Correcto! «Una tupla ordenada» es la respuesta exacta para: ¿En qué tipo de dato agrupa Python los argumentos recibidos por *args?"><input type="radio" name="m7q6" value="c" /> Una tupla ordenada.</label>
+            <label class="quiz-option" data-misconception="uso-de-funciones-y-retorno" data-feedback="Se asume lista por ser lo más habitual, pero Python empaqueta argumentos posicionales variables en una tupla inmutable: type(args) es &lt;class 'tuple'&gt;."><input type="radio" name="m7q6" value="a" /> Una lista.</label>
+            <label class="quiz-option" data-misconception="uso-de-diccionarios-y-claves" data-feedback="El diccionario lo usa **kwargs (pares clave=valor), no *args."><input type="radio" name="m7q6" value="b" /> Un diccionario.</label>
+            <label class="quiz-option" data-feedback="Correcto: *args agrupa los argumentos posicionales extra en una tupla respetando su orden."><input type="radio" name="m7q6" value="c" /> Una tupla ordenada.</label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">7. ¿En qué tipo de dato agrupa Python los pares recibidos por <code>**kwargs</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-misconception="ignorar-inmutabilidad" data-feedback="Incorrecto: «Una tupla» no responde a lo planteado en «¿En qué tipo de dato agrupa Python los pares recibidos por **kwargs?». La respuesta correcta se apoya en «Un diccionario» (revisa el Módulo 7)."><input type="radio" name="m7q7" value="a" /> Una tupla.</label>
-            <label class="quiz-option" data-feedback="¡Correcto! «Un diccionario» es la respuesta exacta para: ¿En qué tipo de dato agrupa Python los pares recibidos por **kwargs?"><input type="radio" name="m7q7" value="b" /> Un diccionario.</label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Un conjunto sin orden» no responde a lo planteado en «¿En qué tipo de dato agrupa Python los pares recibidos por **kwargs?». La respuesta correcta se apoya en «Un diccionario» (revisa el Módulo 7)."><input type="radio" name="m7q7" value="c" /> Un conjunto sin orden.</label>
+            <label class="quiz-option" data-misconception="uso-de-funciones-y-retorno" data-feedback="La tupla corresponde a *args (posicionales). En def f(**kw): print(type(kw)); f(a=1) imprime &lt;class 'dict'&gt;."><input type="radio" name="m7q7" value="a" /> Una tupla.</label>
+            <label class="quiz-option" data-feedback="Correcto: **kwargs reúne todos los argumentos con nombre extra en un diccionario {nombre: valor}."><input type="radio" name="m7q7" value="b" /> Un diccionario.</label>
+            <label class="quiz-option" data-misconception="propiedades-de-conjuntos" data-feedback="Un set no guarda asociaciones clave-valor; **kwargs necesita mapear cada nombre a su valor, por eso usa dict."><input type="radio" name="m7q7" value="c" /> Un conjunto sin orden.</label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="a">
           <div class="quiz-question-title">8. Tras <code>from pizza import hacer_pizza as hp</code>, ¿cómo llamas a la función?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="¡Correcto! «hp()» es la respuesta exacta para: Tras from pizza import hacer_pizza as hp, ¿cómo llamas a la función?"><input type="radio" name="m7q8" value="a" /> <code>hp()</code></label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «pizza.hp()» no responde a lo planteado en «Tras from pizza import hacer_pizza as hp, ¿cómo llamas a la función?». La respuesta correcta se apoya en «hp()» (revisa el Módulo 7)."><input type="radio" name="m7q8" value="b" /> <code>pizza.hp()</code></label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «hacer_pizza()» no responde a lo planteado en «Tras from pizza import hacer_pizza as hp, ¿cómo llamas a la función?». La respuesta correcta se apoya en «hp()» (revisa el Módulo 7)."><input type="radio" name="m7q8" value="c" /> <code>hacer_pizza()</code></label>
+            <label class="quiz-option" data-feedback="Correcto: 'as hp' crea solo el alias hp en el espacio de nombres actual."><input type="radio" name="m7q8" value="a" /> <code>hp()</code></label>
+            <label class="quiz-option" data-misconception="importacion-y-entorno" data-feedback="pizza no fue enlazado al usar from pizza import ...; llamar pizza.hp() lanza NameError: name 'pizza' is not defined."><input type="radio" name="m7q8" value="b" /> <code>pizza.hp()</code></label>
+            <label class="quiz-option" data-misconception="importacion-y-entorno" data-feedback="Al renombrar con as hp, el nombre original hacer_pizza no se importa: hacer_pizza() lanza NameError."><input type="radio" name="m7q8" value="c" /> <code>hacer_pizza()</code></label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="c">
           <div class="quiz-question-title">9. ¿Por qué no se recomienda <code>from modulo import *</code> en proyectos reales?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-misconception="sintaxis-antes-de-ejecucion" data-feedback="Incorrecto: «Porque la sintaxis de comodín fue eliminada en Python 3 y lanza un error de sintaxis» no responde a lo planteado en «¿Por qué no se recomienda from modulo import * en proyectos reales?». La respuesta correcta se apoya en «Porque puede provocar conflictos de nombres y hace el código menos legible» (revisa el Módulo 7)."><input type="radio" name="m7q9" value="a" /> Porque la sintaxis de comodín fue eliminada en Python 3 y lanza un error de sintaxis.</label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Porque sobrescribe el archivo del módulo original en disco al importar sus símbolos» no responde a lo planteado en «¿Por qué no se recomienda from modulo import * en proyectos reales?». La respuesta correcta se apoya en «Porque puede provocar conflictos de nombres y hace el código menos legible» (revisa el Módulo 7)."><input type="radio" name="m7q9" value="b" /> Porque sobrescribe el archivo del módulo original en disco al importar sus símbolos.</label>
-            <label class="quiz-option" data-feedback="¡Correcto! «Porque puede provocar conflictos de nombres y hace el código menos legible» es la respuesta exacta para: ¿Por qué no se recomienda from modulo import * en proyectos reales?"><input type="radio" name="m7q9" value="c" /> Porque puede provocar conflictos de nombres y hace el código menos legible.</label>
+            <label class="quiz-option" data-misconception="importacion-y-entorno" data-feedback="La sintaxis from m import * sigue existiendo en Python 3 (a nivel de módulo); se evita por legibilidad y colisiones, no porque sea SyntaxError."><input type="radio" name="m7q9" value="a" /> Porque la sintaxis de comodín fue eliminada en Python 3 y lanza un error de sintaxis.</label>
+            <label class="quiz-option" data-misconception="importacion-y-entorno" data-feedback="Importar nunca sobrescribe archivos en disco; el riesgo es pisar nombres en memoria dentro de tu propio archivo."><input type="radio" name="m7q9" value="b" /> Porque sobrescribe el archivo del módulo original en disco al importar sus símbolos.</label>
+            <label class="quiz-option" data-feedback="Correcto: ocultar qué nombres llegan al módulo dificulta rastrear su origen y puede sobrescribir funciones o variables existentes."><input type="radio" name="m7q9" value="c" /> Porque puede provocar conflictos de nombres y hace el código menos legible.</label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">10. Según PEP 8, ¿cómo se escribe un parámetro con valor por defecto?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «def fn(color = &quot;rojo&quot;):» no responde a lo planteado en «Según PEP 8, ¿cómo se escribe un parámetro con valor por defecto?». La respuesta correcta se apoya en «def fn(color=&quot;rojo&quot;):» (revisa el Módulo 7)."><input type="radio" name="m7q10" value="a" /> <code>def fn(color = "rojo"):</code></label>
-            <label class="quiz-option" data-feedback="¡Correcto! «def fn(color=&quot;rojo&quot;):» es la respuesta exacta para: Según PEP 8, ¿cómo se escribe un parámetro con valor por defecto?"><input type="radio" name="m7q10" value="b" /> <code>def fn(color="rojo"):</code></label>
-            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «def Fn(Color=&quot;rojo&quot;):» no responde a lo planteado en «Según PEP 8, ¿cómo se escribe un parámetro con valor por defecto?». La respuesta correcta se apoya en «def fn(color=&quot;rojo&quot;):» (revisa el Módulo 7)."><input type="radio" name="m7q10" value="c" /> <code>def Fn(Color="rojo"):</code></label>
+            <label class="quiz-option" data-misconception="pep8-y-legibilidad" data-feedback="Sintácticamente es válido, pero PEP 8 omite espacios alrededor de = en parámetros por defecto y argumentos con nombre."><input type="radio" name="m7q10" value="a" /> <code>def fn(color = "rojo"):</code></label>
+            <label class="quiz-option" data-feedback="Correcto: def fn(color='rojo'): sigue exactamente PEP 8 (sin espacios en = dentro de la firma)."><input type="radio" name="m7q10" value="b" /> <code>def fn(color="rojo"):</code></label>
+            <label class="quiz-option" data-misconception="pep8-y-legibilidad" data-feedback="PEP 8 usa snake_case para funciones y parámetros; PascalCase se reserva para clases."><input type="radio" name="m7q10" value="c" /> <code>def Fn(Color="rojo"):</code></label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 

@@ -16,7 +16,8 @@
   } = PyBook.widgets || {};
 
   function initMod7Widgets() {
-    const { escapeHtml, highlightPython, getCompletedSet, getSolvedSet } = PyBook;
+    const { escapeHtml, highlightPython, getCompletedSet } = PyBook;
+    const getSolvedSet = () => (typeof PyBook.getSolvedSet === "function" ? PyBook.getSolvedSet() : new Set());
 
     // 1. Flujo definir vs llamar (Lección 1)
     const flowFn = document.getElementById("m7-flow-fn");

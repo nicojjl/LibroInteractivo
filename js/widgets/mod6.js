@@ -16,7 +16,8 @@
   } = PyBook.widgets || {};
 
   function initMod6Widgets() {
-    const { escapeHtml, highlightPython, getCompletedSet, getSolvedSet } = PyBook;
+    const { escapeHtml, highlightPython, getCompletedSet } = PyBook;
+    const getSolvedSet = () => (typeof PyBook.getSolvedSet === "function" ? PyBook.getSolvedSet() : new Set());
 
     // 1. Calculadora de división larga // y % (Lección 1)
     const modBox = document.getElementById("m6-mod-calc");
