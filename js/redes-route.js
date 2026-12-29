@@ -190,6 +190,7 @@
     const parts = [
       html`<li><div class="nav-row ${cur === WELCOME_ID ? "active" : ""}" data-chapter-row="${WELCOME_ID}"><span class="nav-caret-spacer" aria-hidden="true"></span><a href="#${WELCOME_ID}" class="nav-label" data-id="${WELCOME_ID}"${raw(cur === WELCOME_ID ? ' aria-current="page"' : "")}>Programa</a></div></li>`,
       html`<li><div class="nav-row ${cur === GUIAS_INDEX_ID || /^redes-(guia-\d+|casos-mesa|ayuda-graduada|errores|integradores|certamen-diagnostico)$/.test(cur || "") ? "active" : ""}" data-chapter-row="${GUIAS_INDEX_ID}"><span class="nav-caret-spacer" aria-hidden="true"></span><a href="#${GUIAS_INDEX_ID}" class="nav-label" data-id="${GUIAS_INDEX_ID}"${raw(cur === GUIAS_INDEX_ID ? ' aria-current="page"' : "")}>Guías y casos (19–52)</a></div></li>`,
+      html`<li><div class="nav-row ${cur === "redes-practica-final" ? "active" : ""}" data-chapter-row="redes-practica-final"><span class="nav-caret-spacer" aria-hidden="true"></span><a href="#redes-practica-final" class="nav-label" data-id="redes-practica-final"${raw(cur === "redes-practica-final" ? ' aria-current="page"' : "")}>Redes en la práctica (12 casos)</a></div></li>`,
     ];
 
     const modCode = (m) => (m.code || "M01").toLowerCase();
@@ -1022,7 +1023,45 @@
     expandedNodes.add("course-redes");
 
     let pageTitle = "Redes de computadoras";
-    if (chapterId === GUIAS_INDEX_ID || /^redes-guia-\d+$/.test(chapterId) || isAdv) {
+    if (chapterId === "redes-practica-final") {
+      const r = await fetch("redes/data/practica-final.json");
+      if (!r.ok) throw new Error(`HTTP ${r.status} al cargar redes/data/practica-final.json`);
+      const pf = await r.json();
+      if (myToken !== undefined && myToken !== ctx.activeRenderToken) return false;
+      const { html } = ctx;
+      const body = html`
+        <header class="redes-hero">
+          <p class="redes-eyebrow"><a href="#${WELCOME_ID}">Redes</a> · Módulo opcional final</p>
+          <h1>${pf.title}</h1>
+          <p class="redes-lead">${pf.note}</p>
+        </header>
+        <section class="redes-block" aria-label="Índice de 12 encargos">
+          <h2>Índice de encargos (ordenados por dificultad)</h2>
+          <ol>${(pf.cases || []).map((c) => html`<li><a href="#${c.id}">${c.title}</a> <em>(${c.level})</em></li>`)}</ol>
+        </section>
+        ${(pf.cases || []).map((c) => html`
+          <section class="redes-block" id="${c.id}">
+            <h2>${c.title} · <em>${c.level}</em></h2>
+            <figure class="redes-fig"><img src="${c.figure}" alt="${c.title}" loading="lazy" /></figure>
+            <p><strong>Consigna:</strong> ${c.task}</p>
+            <p><strong>Rúbrica:</strong> ${c.rubric}</p>
+            <details class="redes-details"><summary>Ver pauta razonada</summary><p>${c.solution}</p></details>
+          </section>
+        `)}
+        ${pf.integrativeEval ? html`
+          <section class="redes-block" id="redes-practica-integradora">
+            <h2>${pf.integrativeEval.title}</h2>
+            <figure class="redes-fig"><img src="${pf.integrativeEval.figure}" alt="${pf.integrativeEval.title}" loading="lazy" /></figure>
+            <p>${pf.integrativeEval.scenario}</p>
+            <ol>${(pf.integrativeEval.tasks || []).map((t) => html`<li>${t}</li>`)}</ol>
+            <details class="redes-details"><summary>Ver pauta de la evaluación integradora</summary><p>${pf.integrativeEval.solution}</p></details>
+          </section>
+        ` : ""}
+      `;
+      PyBook.setSafeHtml(els.article, html`<div class="redes-shell">${body}</div>`);
+      setPrevNext({ id: GUIAS_INDEX_ID, title: "Guías y casos (19–52)" }, null);
+      pageTitle = pf.title || "Redes en la práctica";
+    } else if (chapterId === GUIAS_INDEX_ID || /^redes-guia-\d+$/.test(chapterId) || isAdv) {
       const [guias, adv] = await Promise.all([ensureGuias(), ensureGuiasAdv()]);
       if (myToken !== undefined && myToken !== ctx.activeRenderToken) return false;
       if (isAdv) pageTitle = renderAdvSection(chapterId, adv);
