@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 1,
+  "version": 2,
   "deckId": "deck:b1-vocab-100",
   "title": "B1 · Vocabulario intermedio (100 tarjetas)",
   "description": "Cien palabras de nivel B1 sobre trabajo, estudio, opinión, tecnología y conectores, sin repetir vocabulario de A1 ni A2. (ampliado con colocaciones, phrasal verbs, familias de palabras y listas abiertas).",
@@ -19,7 +19,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "to achieve her language",
       "phrasalVerb": "carry on (continuar)",
-      "wordFamily": "achieve (forma base), related achieve forms"
+      "wordFamily": "achieve (forma base), related achieve forms",
+      "exampleEs": "Ella trabajó duro para lograr sus metas con el idioma.",
+      "equivalentEs": "lograr"
     },
     {
       "guid": "b1v-002",
@@ -30,7 +32,9 @@
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "main ambition is to",
       "phrasalVerb": "give up (rendirse / dejar un hábito)",
-      "wordFamily": "ambition (n), ambie (v), ambiive (adj)"
+      "wordFamily": "ambition (n), ambie (v), ambiive (adj)",
+      "exampleEs": "Su principal ambición es diseñar sistemas de energía renovable.",
+      "equivalentEs": "ambición"
     },
     {
       "guid": "b1v-003",
@@ -41,7 +45,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "job application before Friday",
       "phrasalVerb": "look after (cuidar)",
-      "wordFamily": "application (n), applice (v), applicive (adj)"
+      "wordFamily": "application (n), applice (v), applicive (adj)",
+      "exampleEs": "Envía tu postulación laboral antes del viernes por la tarde.",
+      "equivalentEs": "postulación"
     },
     {
       "guid": "b1v-004",
@@ -52,7 +58,9 @@
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "collocation": "research assignment on climate",
       "phrasalVerb": "set up (instalar / montar)",
-      "wordFamily": "assign (v), assignment (n), assignable (adj)"
+      "wordFamily": "assign (v), assignment (n), assignable (adj)",
+      "exampleEs": "El profesor nos dio una tarea de investigación sobre el clima.",
+      "equivalentEs": "tarea"
     },
     {
       "guid": "b1v-005",
@@ -63,7 +71,12 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "use \"candidate\" in context / everyday candidate",
       "phrasalVerb": "work out (resolver / entrenar)",
-      "wordFamily": "candidate (v), candidation (n), candidative (adj)"
+      "wordFamily": "candidate (v), candidation (n), candidative (adj)",
+      "exampleEs": "Se entrevistó a tres candidatos para el puesto de coordinación.",
+      "equivalentEs": "candidatos",
+      "matchForms": [
+        "candidates"
+      ]
     },
     {
       "guid": "b1v-006",
@@ -74,7 +87,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "her career in journalism",
       "phrasalVerb": "run out of (quedarse sin)",
-      "wordFamily": "career (forma base), related career forms"
+      "wordFamily": "career (forma base), related career forms",
+      "exampleEs": "Comenzó su carrera en periodismo después de graduarse.",
+      "equivalentEs": "carrera"
     },
     {
       "guid": "b1v-007",
@@ -85,7 +100,9 @@
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "digital certificate upon finishing",
       "phrasalVerb": "turn up (aparecer / subir volumen)",
-      "wordFamily": "certificate (v), certification (n), certificative (adj)"
+      "wordFamily": "certificate (v), certification (n), certificative (adj)",
+      "exampleEs": "Recibirás un certificado digital al terminar el curso.",
+      "equivalentEs": "certificado"
     },
     {
       "guid": "b1v-008",
@@ -96,7 +113,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "big challenge at first",
       "phrasalVerb": "put off (posponer)",
-      "wordFamily": "challenge (forma base), related challenge forms"
+      "wordFamily": "challenge (forma base), related challenge forms",
+      "exampleEs": "Mudarse a una ciudad nueva fue un gran desafío al principio.",
+      "equivalentEs": "desafío"
     },
     {
       "guid": "b1v-009",
@@ -107,7 +126,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the conference",
       "phrasalVerb": "break down (averiarse)",
-      "wordFamily": "conference (forma base), related conference forms"
+      "wordFamily": "conference (forma base), related conference forms",
+      "exampleEs": "Investigadores de doce países asistieron a la conferencia.",
+      "equivalentEs": "conferencia"
     },
     {
       "guid": "b1v-010",
@@ -118,7 +139,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the contract before signing",
       "phrasalVerb": "get along with (llevarse bien)",
-      "wordFamily": "contract (forma base), related contract forms"
+      "wordFamily": "contract (forma base), related contract forms",
+      "exampleEs": "Lee cada cláusula del contrato antes de firmar.",
+      "equivalentEs": "contrato"
     },
     {
       "guid": "b1v-011",
@@ -129,7 +152,9 @@
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "collocation": "project deadline to next",
       "phrasalVerb": "carry on (continuar)",
-      "wordFamily": "deadline (forma base), related deadline forms"
+      "wordFamily": "deadline (forma base), related deadline forms",
+      "exampleEs": "Movimos la fecha límite del proyecto para el próximo miércoles.",
+      "equivalentEs": "fecha límite"
     },
     {
       "guid": "b1v-012",
@@ -140,7 +165,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "bachelors degree in civil",
       "phrasalVerb": "give up (rendirse / dejar un hábito)",
-      "wordFamily": "degree (forma base), related degree forms"
+      "wordFamily": "degree (forma base), related degree forms",
+      "exampleEs": "Tiene un título universitario en ingeniería civil.",
+      "equivalentEs": "título universitario"
     },
     {
       "guid": "b1v-013",
@@ -151,7 +178,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "resources department for details",
       "phrasalVerb": "look after (cuidar)",
-      "wordFamily": "depart (v), department (n), departable (adj)"
+      "wordFamily": "depart (v), department (n), departable (adj)",
+      "exampleEs": "Comunícate con el departamento de recursos humanos para más detalles.",
+      "equivalentEs": "departamento"
     },
     {
       "guid": "b1v-014",
@@ -162,7 +191,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "daily effort",
       "phrasalVerb": "set up (instalar / montar)",
-      "wordFamily": "effort (forma base), related effort forms"
+      "wordFamily": "effort (forma base), related effort forms",
+      "exampleEs": "Aprender una habilidad requiere un esfuerzo diario constante.",
+      "equivalentEs": "esfuerzo"
     },
     {
       "guid": "b1v-015",
@@ -173,7 +204,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Every employee has access",
       "phrasalVerb": "work out (resolver / entrenar)",
-      "wordFamily": "employee (forma base), related employee forms"
+      "wordFamily": "employee (forma base), related employee forms",
+      "exampleEs": "Cada empleado tiene acceso a la plataforma de capacitación.",
+      "equivalentEs": "empleado"
     },
     {
       "guid": "b1v-016",
@@ -184,7 +217,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "volunteer experience is helpful",
       "phrasalVerb": "run out of (quedarse sin)",
-      "wordFamily": "experience (forma base), related experience forms"
+      "wordFamily": "experience (forma base), related experience forms",
+      "exampleEs": "La experiencia previa como voluntario es útil para este puesto.",
+      "equivalentEs": "experiencia"
     },
     {
       "guid": "b1v-017",
@@ -195,7 +230,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "weekly goal for vocabulary",
       "phrasalVerb": "turn up (aparecer / subir volumen)",
-      "wordFamily": "goal (adj), goally (adv), goality (n)"
+      "wordFamily": "goal (adj), goally (adv), goality (n)",
+      "exampleEs": "Fija una meta semanal realista para repasar vocabulario.",
+      "equivalentEs": "meta"
     },
     {
       "guid": "b1v-018",
@@ -206,7 +243,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the interview",
       "phrasalVerb": "put off (posponer)",
-      "wordFamily": "interview (forma base), related interview forms"
+      "wordFamily": "interview (forma base), related interview forms",
+      "exampleEs": "Prepara dos ejemplos de trabajo en equipo para la entrevista.",
+      "equivalentEs": "entrevista"
     },
     {
       "guid": "b1v-019",
@@ -217,7 +256,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "great opportunity to practice",
       "phrasalVerb": "break down (averiarse)",
-      "wordFamily": "opportunity (forma base), related opportunity forms"
+      "wordFamily": "opportunity (forma base), related opportunity forms",
+      "exampleEs": "Este programa de intercambio es una gran oportunidad para practicar.",
+      "equivalentEs": "oportunidad"
     },
     {
       "guid": "b1v-020",
@@ -228,7 +269,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "communication skill",
       "phrasalVerb": "get along with (llevarse bien)",
-      "wordFamily": "skill (forma base), related skill forms"
+      "wordFamily": "skill (forma base), related skill forms",
+      "exampleEs": "La escucha activa es una valiosa habilidad de comunicación.",
+      "equivalentEs": "habilidad"
     },
     {
       "guid": "b1v-021",
@@ -239,7 +282,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "I agree with your",
       "phrasalVerb": "carry on (continuar)",
-      "wordFamily": "agree (forma base), related agree forms"
+      "wordFamily": "agree (forma base), related agree forms",
+      "exampleEs": "Estoy de acuerdo con tu propuesta de simplificar el formulario.",
+      "equivalentEs": "Estoy de acuerdo"
     },
     {
       "guid": "b1v-022",
@@ -250,7 +295,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "to apologize for missing",
       "phrasalVerb": "give up (rendirse / dejar un hábito)",
-      "wordFamily": "apologize (v), apologization (n)"
+      "wordFamily": "apologize (v), apologization (n)",
+      "exampleEs": "Llamó para disculparse por faltar a la sesión de la mañana.",
+      "equivalentEs": "disculparse"
     },
     {
       "guid": "b1v-023",
@@ -261,7 +308,12 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "use \"argue\" in context / everyday argue",
       "phrasalVerb": "look after (cuidar)",
-      "wordFamily": "argue (forma base), related argue forms"
+      "wordFamily": "argue (forma base), related argue forms",
+      "exampleEs": "El artículo argumenta que el transporte público reduce las emisiones.",
+      "equivalentEs": "argumenta",
+      "matchForms": [
+        "argues"
+      ]
     },
     {
       "guid": "b1v-024",
@@ -272,7 +324,9 @@
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "collocation": "you clarify what you",
       "phrasalVerb": "set up (instalar / montar)",
-      "wordFamily": "clarify (forma base), related clarify forms"
+      "wordFamily": "clarify (forma base), related clarify forms",
+      "exampleEs": "¿Podrías aclarar qué quisiste decir en el segundo párrafo?",
+      "equivalentEs": "aclarar"
     },
     {
       "guid": "b1v-025",
@@ -283,7 +337,12 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "use \"comment\" in context / everyday comment",
       "phrasalVerb": "work out (resolver / entrenar)",
-      "wordFamily": "com (v), comment (n), comable (adj)"
+      "wordFamily": "com (v), comment (n), comable (adj)",
+      "exampleEs": "Varios lectores dejaron comentarios reflexivos sobre el ensayo.",
+      "equivalentEs": "comentarios",
+      "matchForms": [
+        "comments"
+      ]
     },
     {
       "guid": "b1v-026",
@@ -294,7 +353,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Compare both schedules",
       "phrasalVerb": "run out of (quedarse sin)",
-      "wordFamily": "compare (forma base), related compare forms"
+      "wordFamily": "compare (forma base), related compare forms",
+      "exampleEs": "Compara ambos horarios antes de elegir un tren.",
+      "equivalentEs": "Compara"
     },
     {
       "guid": "b1v-027",
@@ -305,7 +366,12 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "use \"complain\" in context / everyday complain",
       "phrasalVerb": "turn up (aparecer / subir volumen)",
-      "wordFamily": "complain (forma base), related complain forms"
+      "wordFamily": "complain (forma base), related complain forms",
+      "exampleEs": "Los clientes se quejaron por el lento tiempo de entrega.",
+      "equivalentEs": "se quejaron",
+      "matchForms": [
+        "complained"
+      ]
     },
     {
       "guid": "b1v-028",
@@ -316,7 +382,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Please confirm your attendance",
       "phrasalVerb": "put off (posponer)",
-      "wordFamily": "confirm (forma base), related confirm forms"
+      "wordFamily": "confirm (forma base), related confirm forms",
+      "exampleEs": "Por favor, confirma tu asistencia respondiendo a este correo.",
+      "equivalentEs": "confirma"
     },
     {
       "guid": "b1v-029",
@@ -327,7 +395,12 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "use \"convince\" in context / everyday convince",
       "phrasalVerb": "break down (averiarse)",
-      "wordFamily": "convince (forma base), related convince forms"
+      "wordFamily": "convince (forma base), related convince forms",
+      "exampleEs": "Los datos convencieron al comité de financiar el proyecto piloto.",
+      "equivalentEs": "convencieron",
+      "matchForms": [
+        "convinced"
+      ]
     },
     {
       "guid": "b1v-030",
@@ -338,7 +411,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "lively debate on urban",
       "phrasalVerb": "get along with (llevarse bien)",
-      "wordFamily": "debate (v), debation (n), debative (adj)"
+      "wordFamily": "debate (v), debation (n), debative (adj)",
+      "exampleEs": "Los estudiantes sostuvieron un animado debate sobre el ciclismo urbano.",
+      "equivalentEs": "debate"
     },
     {
       "guid": "b1v-031",
@@ -349,7 +424,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Describe the main",
       "phrasalVerb": "carry on (continuar)",
-      "wordFamily": "describe (forma base), related describe forms"
+      "wordFamily": "describe (forma base), related describe forms",
+      "exampleEs": "Describe el problema principal en dos oraciones claras.",
+      "equivalentEs": "Describe"
     },
     {
       "guid": "b1v-032",
@@ -360,7 +437,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "us discuss the budget",
       "phrasalVerb": "give up (rendirse / dejar un hábito)",
-      "wordFamily": "discuss (forma base), related discuss forms"
+      "wordFamily": "discuss (forma base), related discuss forms",
+      "exampleEs": "Analicemos el presupuesto durante la llamada de mañana.",
+      "equivalentEs": "Analicemos"
     },
     {
       "guid": "b1v-033",
@@ -371,7 +450,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "teachers encourage students to",
       "phrasalVerb": "look after (cuidar)",
-      "wordFamily": "encourage (forma base), related encourage forms"
+      "wordFamily": "encourage (forma base), related encourage forms",
+      "exampleEs": "Los buenos profesores animan a los estudiantes a hacer preguntas.",
+      "equivalentEs": "animan"
     },
     {
       "guid": "b1v-034",
@@ -382,7 +463,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "she mention when the",
       "phrasalVerb": "set up (instalar / montar)",
-      "wordFamily": "mention (n), mene (v), menive (adj)"
+      "wordFamily": "mention (n), mene (v), menive (adj)",
+      "exampleEs": "¿Mencionó ella cuándo llegará el técnico de reparaciones?",
+      "equivalentEs": "Mencionó"
     },
     {
       "guid": "b1v-035",
@@ -393,7 +476,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "my opinion shorter lessons",
       "phrasalVerb": "work out (resolver / entrenar)",
-      "wordFamily": "opinion (forma base), related opinion forms"
+      "wordFamily": "opinion (forma base), related opinion forms",
+      "exampleEs": "En mi opinión, las lecciones más cortas son más fáciles de repasar.",
+      "equivalentEs": "opinión"
     },
     {
       "guid": "b1v-036",
@@ -404,7 +489,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "to persuade him to",
       "phrasalVerb": "run out of (quedarse sin)",
-      "wordFamily": "persuade (forma base), related persuade forms"
+      "wordFamily": "persuade (forma base), related persuade forms",
+      "exampleEs": "Lo intentaron persuadir de unirse al club de senderismo.",
+      "equivalentEs": "persuadir"
     },
     {
       "guid": "b1v-037",
@@ -415,7 +502,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Economists predict steady growth",
       "phrasalVerb": "turn up (aparecer / subir volumen)",
-      "wordFamily": "predict (forma base), related predict forms"
+      "wordFamily": "predict (forma base), related predict forms",
+      "exampleEs": "Los economistas pronostican un crecimiento estable durante el próximo trimestre.",
+      "equivalentEs": "pronostican"
     },
     {
       "guid": "b1v-038",
@@ -426,7 +515,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "strongly recommend backing up",
       "phrasalVerb": "put off (posponer)",
-      "wordFamily": "recommend (forma base), related recommend forms"
+      "wordFamily": "recommend (forma base), related recommend forms",
+      "exampleEs": "Recomiendo encarecidamente respaldar tus archivos cada semana.",
+      "equivalentEs": "Recomiendo"
     },
     {
       "guid": "b1v-039",
@@ -437,7 +528,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "I suggest taking notes",
       "phrasalVerb": "break down (averiarse)",
-      "wordFamily": "suggest (forma base), related suggest forms"
+      "wordFamily": "suggest (forma base), related suggest forms",
+      "exampleEs": "Sugiero tomar notas mientras escuchas la grabación.",
+      "equivalentEs": "Sugiero"
     },
     {
       "guid": "b1v-040",
@@ -448,7 +541,12 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "use \"warn\" in context / everyday warn",
       "phrasalVerb": "get along with (llevarse bien)",
-      "wordFamily": "warn (forma base), related warn forms"
+      "wordFamily": "warn (forma base), related warn forms",
+      "exampleEs": "El letrero advierte a los conductores sobre curvas cerradas más adelante.",
+      "equivalentEs": "advierte",
+      "matchForms": [
+        "warns"
+      ]
     },
     {
       "guid": "b1v-041",
@@ -459,7 +557,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the advantage of saving",
       "phrasalVerb": "carry on (continuar)",
-      "wordFamily": "advantage (forma base), related advantage forms"
+      "wordFamily": "advantage (forma base), related advantage forms",
+      "exampleEs": "Trabajar de forma remota tiene la ventaja de ahorrar tiempo de traslado.",
+      "equivalentEs": "ventaja"
     },
     {
       "guid": "b1v-042",
@@ -470,7 +570,9 @@
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "more affordable housing near",
       "phrasalVerb": "give up (rendirse / dejar un hábito)",
-      "wordFamily": "affordable (forma base), related affordable forms"
+      "wordFamily": "affordable (forma base), related affordable forms",
+      "exampleEs": "La ciudad necesita más viviendas asequibles cerca del transporte público.",
+      "equivalentEs": "asequibles"
     },
     {
       "guid": "b1v-043",
@@ -481,7 +583,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "The average temperature in",
       "phrasalVerb": "look after (cuidar)",
-      "wordFamily": "average (forma base), related average forms"
+      "wordFamily": "average (forma base), related average forms",
+      "exampleEs": "La temperatura promedio en enero es de veinticuatro grados.",
+      "equivalentEs": "promedio"
     },
     {
       "guid": "b1v-044",
@@ -492,7 +596,12 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "use \"benefit\" in context / everyday benefit",
       "phrasalVerb": "set up (instalar / montar)",
-      "wordFamily": "benefit (forma base), related benefit forms"
+      "wordFamily": "benefit (forma base), related benefit forms",
+      "exampleEs": "Caminar con regularidad aporta claros beneficios a la calidad del sueño.",
+      "equivalentEs": "beneficios",
+      "matchForms": [
+        "benefits"
+      ]
     },
     {
       "guid": "b1v-045",
@@ -503,7 +612,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "local community organized a",
       "phrasalVerb": "work out (resolver / entrenar)",
-      "wordFamily": "community (forma base), related community forms"
+      "wordFamily": "community (forma base), related community forms",
+      "exampleEs": "Nuestra comunidad local organizó un intercambio vecinal de libros.",
+      "equivalentEs": "comunidad"
     },
     {
       "guid": "b1v-046",
@@ -514,7 +625,9 @@
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "very convenient",
       "phrasalVerb": "run out of (quedarse sin)",
-      "wordFamily": "convenient (forma base), related convenient forms"
+      "wordFamily": "convenient (forma base), related convenient forms",
+      "exampleEs": "Tener un almacén abajo es muy práctico.",
+      "equivalentEs": "práctico"
     },
     {
       "guid": "b1v-047",
@@ -525,7 +638,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Chilean culture",
       "phrasalVerb": "turn up (aparecer / subir volumen)",
-      "wordFamily": "culture (forma base), related culture forms"
+      "wordFamily": "culture (forma base), related culture forms",
+      "exampleEs": "La música es una parte esencial de la cultura chilena.",
+      "equivalentEs": "cultura"
     },
     {
       "guid": "b1v-048",
@@ -536,7 +651,12 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "use \"customer\" in context / everyday customer",
       "phrasalVerb": "put off (posponer)",
-      "wordFamily": "customer (forma base), related customer forms"
+      "wordFamily": "customer (forma base), related customer forms",
+      "exampleEs": "La tienda ofrece reparaciones gratuitas para clientes habituales.",
+      "equivalentEs": "clientes",
+      "matchForms": [
+        "customers"
+      ]
     },
     {
       "guid": "b1v-049",
@@ -547,7 +667,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "your device before traveling",
       "phrasalVerb": "break down (averiarse)",
-      "wordFamily": "device (forma base), related device forms"
+      "wordFamily": "device (forma base), related device forms",
+      "exampleEs": "Actualiza el software de tu dispositivo antes de viajar.",
+      "equivalentEs": "dispositivo"
     },
     {
       "guid": "b1v-050",
@@ -558,7 +680,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Digital textbooks are",
       "phrasalVerb": "get along with (llevarse bien)",
-      "wordFamily": "digital (adj), digitally (adv), digitality (n)"
+      "wordFamily": "digital (adj), digitally (adv), digitality (n)",
+      "exampleEs": "Los libros de texto digitales son más livianos de llevar que los impresos.",
+      "equivalentEs": "digitales"
     },
     {
       "guid": "b1v-051",
@@ -569,7 +693,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "local environment",
       "phrasalVerb": "carry on (continuar)",
-      "wordFamily": "environ (v), environment (n), environable (adj)"
+      "wordFamily": "environ (v), environment (n), environable (adj)",
+      "exampleEs": "Reciclar ayuda a proteger el medioambiente local.",
+      "equivalentEs": "medioambiente"
     },
     {
       "guid": "b1v-052",
@@ -580,7 +706,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "camping equipment before leaving",
       "phrasalVerb": "give up (rendirse / dejar un hábito)",
-      "wordFamily": "equip (v), equipment (n), equipable (adj)"
+      "wordFamily": "equip (v), equipment (n), equipable (adj)",
+      "exampleEs": "Revisa el equipo de camping antes de salir de la ciudad.",
+      "equivalentEs": "equipo"
     },
     {
       "guid": "b1v-053",
@@ -591,7 +719,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "favorite feature of the",
       "phrasalVerb": "look after (cuidar)",
-      "wordFamily": "feature (forma base), related feature forms"
+      "wordFamily": "feature (forma base), related feature forms",
+      "exampleEs": "El modo sin conexión es mi función favorita de la aplicación.",
+      "equivalentEs": "función"
     },
     {
       "guid": "b1v-054",
@@ -602,7 +732,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "local government funded two",
       "phrasalVerb": "set up (instalar / montar)",
-      "wordFamily": "govern (v), government (n), governable (adj)"
+      "wordFamily": "govern (v), government (n), governable (adj)",
+      "exampleEs": "El gobierno local financió dos nuevas ciclovías.",
+      "equivalentEs": "gobierno"
     },
     {
       "guid": "b1v-055",
@@ -613,7 +745,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "energy industry has grown",
       "phrasalVerb": "work out (resolver / entrenar)",
-      "wordFamily": "industry (forma base), related industry forms"
+      "wordFamily": "industry (forma base), related industry forms",
+      "exampleEs": "La industria de la energía solar ha crecido rápidamente.",
+      "equivalentEs": "industria"
     },
     {
       "guid": "b1v-056",
@@ -624,7 +758,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the information using official",
       "phrasalVerb": "run out of (quedarse sin)",
-      "wordFamily": "information (n), informe (v), informive (adj)"
+      "wordFamily": "information (n), informe (v), informive (adj)",
+      "exampleEs": "Verifica la información usando fuentes oficiales.",
+      "equivalentEs": "información"
     },
     {
       "guid": "b1v-057",
@@ -635,7 +771,9 @@
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "collocation": "free internet access",
       "phrasalVerb": "turn up (aparecer / subir volumen)",
-      "wordFamily": "internet (forma base), related internet forms"
+      "wordFamily": "internet (forma base), related internet forms",
+      "exampleEs": "Las bibliotecas públicas ofrecen acceso gratuito a internet.",
+      "equivalentEs": "internet"
     },
     {
       "guid": "b1v-058",
@@ -646,7 +784,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "towns population doubled over",
       "phrasalVerb": "put off (posponer)",
-      "wordFamily": "population (n), popule (v), populive (adj)"
+      "wordFamily": "population (n), popule (v), populive (adj)",
+      "exampleEs": "La población del pueblo se duplicó en veinte años.",
+      "equivalentEs": "población"
     },
     {
       "guid": "b1v-059",
@@ -657,7 +797,9 @@
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "your privacy by keeping",
       "phrasalVerb": "break down (averiarse)",
-      "wordFamily": "privacy (forma base), related privacy forms"
+      "wordFamily": "privacy (forma base), related privacy forms",
+      "exampleEs": "Protege tu privacidad manteniendo tus copias de seguridad cifradas.",
+      "equivalentEs": "privacidad"
     },
     {
       "guid": "b1v-060",
@@ -668,7 +810,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "simple solution to the",
       "phrasalVerb": "get along with (llevarse bien)",
-      "wordFamily": "solution (n), solue (v), soluive (adj)"
+      "wordFamily": "solution (n), solue (v), soluive (adj)",
+      "exampleEs": "Encontramos una solución simple para el problema de almacenamiento.",
+      "equivalentEs": "solución"
     },
     {
       "guid": "b1v-061",
@@ -679,7 +823,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "to adapt to the",
       "phrasalVerb": "carry on (continuar)",
-      "wordFamily": "adapt (forma base), related adapt forms"
+      "wordFamily": "adapt (forma base), related adapt forms",
+      "exampleEs": "Tomó algunas semanas adaptarse al clima más frío.",
+      "equivalentEs": "adaptarse"
     },
     {
       "guid": "b1v-062",
@@ -690,7 +836,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "not afford a larger",
       "phrasalVerb": "give up (rendirse / dejar un hábito)",
-      "wordFamily": "afford (forma base), related afford forms"
+      "wordFamily": "afford (forma base), related afford forms",
+      "exampleEs": "No podían costearse un departamento más grande en el centro.",
+      "equivalentEs": "costearse"
     },
     {
       "guid": "b1v-063",
@@ -701,7 +849,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "to avoid rush-hour traffic",
       "phrasalVerb": "look after (cuidar)",
-      "wordFamily": "avoid (forma base), related avoid forms"
+      "wordFamily": "avoid (forma base), related avoid forms",
+      "exampleEs": "Sal temprano para evitar el tráfico de la hora punta.",
+      "equivalentEs": "evitar"
     },
     {
       "guid": "b1v-064",
@@ -712,7 +862,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "to behave calmly in",
       "phrasalVerb": "set up (instalar / montar)",
-      "wordFamily": "behave (forma base), related behave forms"
+      "wordFamily": "behave (forma base), related behave forms",
+      "exampleEs": "El perro sabe comportarse con calma en lugares concurridos.",
+      "equivalentEs": "comportarse"
     },
     {
       "guid": "b1v-065",
@@ -723,7 +875,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "to cancel the outdoor",
       "phrasalVerb": "work out (resolver / entrenar)",
-      "wordFamily": "cancel (forma base), related cancel forms"
+      "wordFamily": "cancel (forma base), related cancel forms",
+      "exampleEs": "Tuvieron que cancelar el concierto al aire libre debido a la lluvia.",
+      "equivalentEs": "cancelar"
     },
     {
       "guid": "b1v-066",
@@ -734,7 +888,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "to celebrate her graduation",
       "phrasalVerb": "run out of (quedarse sin)",
-      "wordFamily": "celebrate (v), celebration (n), celebrative (adj)"
+      "wordFamily": "celebrate (v), celebration (n), celebrative (adj)",
+      "exampleEs": "Nos reunimos en casa para celebrar su graduación.",
+      "equivalentEs": "celebrar"
     },
     {
       "guid": "b1v-067",
@@ -745,7 +901,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Volunteers collect old coats",
       "phrasalVerb": "turn up (aparecer / subir volumen)",
-      "wordFamily": "collect (forma base), related collect forms"
+      "wordFamily": "collect (forma base), related collect forms",
+      "exampleEs": "Los voluntarios recolectan abrigos usados cada otoño.",
+      "equivalentEs": "recolectan"
     },
     {
       "guid": "b1v-068",
@@ -756,7 +914,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "can concentrate",
       "phrasalVerb": "put off (posponer)",
-      "wordFamily": "concentrate (v), concentration (n), concentrative (adj)"
+      "wordFamily": "concentrate (v), concentration (n), concentrative (adj)",
+      "exampleEs": "Desactiva las notificaciones para poder concentrarte.",
+      "equivalentEs": "concentrarte"
     },
     {
       "guid": "b1v-069",
@@ -767,7 +927,12 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "use \"connect\" in context / everyday connect",
       "phrasalVerb": "break down (averiarse)",
-      "wordFamily": "connect (forma base), related connect forms"
+      "wordFamily": "connect (forma base), related connect forms",
+      "exampleEs": "Este cable conecta el monitor al computador portátil.",
+      "equivalentEs": "conecta",
+      "matchForms": [
+        "connects"
+      ]
     },
     {
       "guid": "b1v-070",
@@ -778,7 +943,12 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "use \"create\" in context / everyday create",
       "phrasalVerb": "get along with (llevarse bien)",
-      "wordFamily": "create (v), creation (n), creative (adj)"
+      "wordFamily": "create (v), creation (n), creative (adj)",
+      "exampleEs": "Ella creó un horario de estudio para todo el semestre.",
+      "equivalentEs": "creó",
+      "matchForms": [
+        "created"
+      ]
     },
     {
       "guid": "b1v-071",
@@ -789,7 +959,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "will deliver the parcel",
       "phrasalVerb": "carry on (continuar)",
-      "wordFamily": "deliver (forma base), related deliver forms"
+      "wordFamily": "deliver (forma base), related deliver forms",
+      "exampleEs": "El repartidor entregará el paquete antes del mediodía.",
+      "equivalentEs": "entregará"
     },
     {
       "guid": "b1v-072",
@@ -800,7 +972,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "plans depend on the",
       "phrasalVerb": "give up (rendirse / dejar un hábito)",
-      "wordFamily": "depend (forma base), related depend forms"
+      "wordFamily": "depend (forma base), related depend forms",
+      "exampleEs": "Nuestros planes de fin de semana dependen del clima en la montaña.",
+      "equivalentEs": "dependen"
     },
     {
       "guid": "b1v-073",
@@ -811,7 +985,12 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "use \"develop\" in context / everyday develop",
       "phrasalVerb": "look after (cuidar)",
-      "wordFamily": "develop (forma base), related develop forms"
+      "wordFamily": "develop (forma base), related develop forms",
+      "exampleEs": "El equipo desarrolló un método más rápido para ordenar archivos.",
+      "equivalentEs": "desarrolló",
+      "matchForms": [
+        "developed"
+      ]
     },
     {
       "guid": "b1v-074",
@@ -822,7 +1001,12 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "use \"discover\" in context / everyday discover",
       "phrasalVerb": "set up (instalar / montar)",
-      "wordFamily": "discover (forma base), related discover forms"
+      "wordFamily": "discover (forma base), related discover forms",
+      "exampleEs": "Descubrimos un sendero tranquilo detrás del lago.",
+      "equivalentEs": "Descubrimos",
+      "matchForms": [
+        "discovered"
+      ]
     },
     {
       "guid": "b1v-075",
@@ -833,7 +1017,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "will improve your fluency",
       "phrasalVerb": "work out (resolver / entrenar)",
-      "wordFamily": "improve (forma base), related improve forms"
+      "wordFamily": "improve (forma base), related improve forms",
+      "exampleEs": "Leer en voz alta todos los días mejorará tu fluidez.",
+      "equivalentEs": "mejorará"
     },
     {
       "guid": "b1v-076",
@@ -844,7 +1030,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "price include museum entry",
       "phrasalVerb": "run out of (quedarse sin)",
-      "wordFamily": "include (forma base), related include forms"
+      "wordFamily": "include (forma base), related include forms",
+      "exampleEs": "¿El precio de la entrada incluye el acceso al museo?",
+      "equivalentEs": "incluye"
     },
     {
       "guid": "b1v-077",
@@ -855,7 +1043,12 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "use \"manage\" in context / everyday manage",
       "phrasalVerb": "turn up (aparecer / subir volumen)",
-      "wordFamily": "manage (forma base), related manage forms"
+      "wordFamily": "manage (forma base), related manage forms",
+      "exampleEs": "Logró terminar las cuarenta tarjetas en diez minutos.",
+      "equivalentEs": "Logró",
+      "matchForms": [
+        "managed"
+      ]
     },
     {
       "guid": "b1v-078",
@@ -866,7 +1059,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "us organize the folders",
       "phrasalVerb": "put off (posponer)",
-      "wordFamily": "organize (v), organization (n)"
+      "wordFamily": "organize (v), organization (n)",
+      "exampleEs": "Organicemos las carpetas por tema y fecha.",
+      "equivalentEs": "Organicemos"
     },
     {
       "guid": "b1v-079",
@@ -877,7 +1072,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "helps protect your skin",
       "phrasalVerb": "break down (averiarse)",
-      "wordFamily": "protect (forma base), related protect forms"
+      "wordFamily": "protect (forma base), related protect forms",
+      "exampleEs": "El protector solar ayuda a proteger tu piel a gran altitud.",
+      "equivalentEs": "proteger"
     },
     {
       "guid": "b1v-080",
@@ -888,7 +1085,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "helps reduce energy use",
       "phrasalVerb": "get along with (llevarse bien)",
-      "wordFamily": "reduce (forma base), related reduce forms"
+      "wordFamily": "reduce (forma base), related reduce forms",
+      "exampleEs": "Apagar las luces que no se usan ayuda a reducir el consumo de energía.",
+      "equivalentEs": "reducir"
     },
     {
       "guid": "b1v-081",
@@ -899,7 +1098,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "is accurate and natural",
       "phrasalVerb": "carry on (continuar)",
-      "wordFamily": "accurate (v), accuration (n), accurative (adj)"
+      "wordFamily": "accurate (v), accuration (n), accurative (adj)",
+      "exampleEs": "Asegúrate de que la traducción sea precisa y natural.",
+      "equivalentEs": "precisa"
     },
     {
       "guid": "b1v-082",
@@ -910,7 +1111,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Although it was",
       "phrasalVerb": "give up (rendirse / dejar un hábito)",
-      "wordFamily": "although (forma base), related although forms"
+      "wordFamily": "although (forma base), related although forms",
+      "exampleEs": "Aunque estaba lloviendo, caminamos hasta la estación.",
+      "equivalentEs": "Aunque"
     },
     {
       "guid": "b1v-083",
@@ -921,7 +1124,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "felt anxious before giving",
       "phrasalVerb": "look after (cuidar)",
-      "wordFamily": "anxious (adj), anxiously (adv), anxiousity (n)"
+      "wordFamily": "anxious (adj), anxiously (adv), anxiousity (n)",
+      "exampleEs": "Se sintió ansioso antes de dar su primera presentación.",
+      "equivalentEs": "ansioso"
     },
     {
       "guid": "b1v-084",
@@ -932,7 +1137,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "more confident speaking English",
       "phrasalVerb": "set up (instalar / montar)",
-      "wordFamily": "confident (forma base), related confident forms"
+      "wordFamily": "confident (forma base), related confident forms",
+      "exampleEs": "La práctica la hizo sentirse más segura hablando inglés.",
+      "equivalentEs": "segura"
     },
     {
       "guid": "b1v-085",
@@ -943,7 +1150,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "naturally curious about how",
       "phrasalVerb": "work out (resolver / entrenar)",
-      "wordFamily": "curious (adj), curiously (adv), curiousity (n)"
+      "wordFamily": "curious (adj), curiously (adv), curiousity (n)",
+      "exampleEs": "Los niños son curiosos por naturaleza sobre cómo funcionan las máquinas.",
+      "equivalentEs": "curiosos"
     },
     {
       "guid": "b1v-086",
@@ -954,7 +1163,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "an efficient way to",
       "phrasalVerb": "run out of (quedarse sin)",
-      "wordFamily": "efficient (forma base), related efficient forms"
+      "wordFamily": "efficient (forma base), related efficient forms",
+      "exampleEs": "La repetición espaciada es una forma eficiente de retener palabras.",
+      "equivalentEs": "eficiente"
     },
     {
       "guid": "b1v-087",
@@ -965,7 +1176,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "are essential before updating",
       "phrasalVerb": "turn up (aparecer / subir volumen)",
-      "wordFamily": "essential (adj), essentially (adv), essentiality (n)"
+      "wordFamily": "essential (adj), essentially (adv), essentiality (n)",
+      "exampleEs": "Las copias de seguridad son esenciales antes de actualizar cualquier sistema.",
+      "equivalentEs": "esenciales"
     },
     {
       "guid": "b1v-088",
@@ -976,7 +1189,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "sounds familiar though I",
       "phrasalVerb": "put off (posponer)",
-      "wordFamily": "familiar (forma base), related familiar forms"
+      "wordFamily": "familiar (forma base), related familiar forms",
+      "exampleEs": "Esa melodía me suena familiar, aunque olvidé su nombre.",
+      "equivalentEs": "familiar"
     },
     {
       "guid": "b1v-089",
@@ -987,7 +1202,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "a flexible schedule on",
       "phrasalVerb": "break down (averiarse)",
-      "wordFamily": "flexible (forma base), related flexible forms"
+      "wordFamily": "flexible (forma base), related flexible forms",
+      "exampleEs": "Nuestro grupo de estudio tiene un horario flexible los viernes.",
+      "equivalentEs": "flexible"
     },
     {
       "guid": "b1v-090",
@@ -998,7 +1215,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "long however most students",
       "phrasalVerb": "get along with (llevarse bien)",
-      "wordFamily": "however (forma base), related however forms"
+      "wordFamily": "however (forma base), related however forms",
+      "exampleEs": "La prueba fue larga; sin embargo, la mayoría de los estudiantes terminó temprano.",
+      "equivalentEs": "sin embargo"
     },
     {
       "guid": "b1v-091",
@@ -1009,7 +1228,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Independent learners review",
       "phrasalVerb": "carry on (continuar)",
-      "wordFamily": "independent (forma base), related independent forms"
+      "wordFamily": "independent (forma base), related independent forms",
+      "exampleEs": "Los estudiantes independientes repasan sus propios errores.",
+      "equivalentEs": "independientes"
     },
     {
       "guid": "b1v-092",
@@ -1020,7 +1241,10 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "train instead of driving",
       "phrasalVerb": "give up (rendirse / dejar un hábito)",
-      "wordFamily": "instead (forma base), related instead forms"
+      "wordFamily": "instead (forma base), related instead forms",
+      "exampleEs": "Tomemos el tren en lugar de conducir hoy.",
+      "equivalentEs": "en lugar de",
+      "translationNote": "En la locución 'instead of', equivale a 'en lugar de' o 'en vez de'."
     },
     {
       "guid": "b1v-093",
@@ -1031,7 +1255,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "it necessary to bring",
       "phrasalVerb": "look after (cuidar)",
-      "wordFamily": "necessary (forma base), related necessary forms"
+      "wordFamily": "necessary (forma base), related necessary forms",
+      "exampleEs": "¿Es necesario llevar documento de identidad al examen?",
+      "equivalentEs": "necesario"
     },
     {
       "guid": "b1v-094",
@@ -1042,7 +1268,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "was obvious once we",
       "phrasalVerb": "set up (instalar / montar)",
-      "wordFamily": "obvious (adj), obviously (adv), obviousity (n)"
+      "wordFamily": "obvious (adj), obviously (adv), obviousity (n)",
+      "exampleEs": "El error de tipeo fue obvio apenas leímos la línea en voz alta.",
+      "equivalentEs": "obvio"
     },
     {
       "guid": "b1v-095",
@@ -1053,7 +1281,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Be patient with yourself",
       "phrasalVerb": "work out (resolver / entrenar)",
-      "wordFamily": "patient (forma base), related patient forms"
+      "wordFamily": "patient (forma base), related patient forms",
+      "exampleEs": "Sé paciente contigo mismo al aprender una nueva regla gramatical.",
+      "equivalentEs": "paciente"
     },
     {
       "guid": "b1v-096",
@@ -1064,7 +1294,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "it possible to reschedule",
       "phrasalVerb": "run out of (quedarse sin)",
-      "wordFamily": "possible (forma base), related possible forms"
+      "wordFamily": "possible (forma base), related possible forms",
+      "exampleEs": "¿Es posible reprogramar la llamada para el jueves?",
+      "equivalentEs": "posible"
     },
     {
       "guid": "b1v-097",
@@ -1075,7 +1307,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "prefers practical examples over",
       "phrasalVerb": "turn up (aparecer / subir volumen)",
-      "wordFamily": "practical (adj), practically (adv), practicality (n)"
+      "wordFamily": "practical (adj), practically (adv), practicality (n)",
+      "exampleEs": "Ella prefiere los ejemplos prácticos a las reglas abstractas.",
+      "equivalentEs": "prácticos"
     },
     {
       "guid": "b1v-098",
@@ -1086,7 +1320,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "a reliable internet connection",
       "phrasalVerb": "put off (posponer)",
-      "wordFamily": "reliable (forma base), related reliable forms"
+      "wordFamily": "reliable (forma base), related reliable forms",
+      "exampleEs": "Necesitamos una conexión a internet confiable para el taller.",
+      "equivalentEs": "confiable"
     },
     {
       "guid": "b1v-099",
@@ -1097,7 +1333,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "closed therefore we must",
       "phrasalVerb": "break down (averiarse)",
-      "wordFamily": "therefore (forma base), related therefore forms"
+      "wordFamily": "therefore (forma base), related therefore forms",
+      "exampleEs": "El puente está cerrado; por lo tanto, debemos tomar otra ruta.",
+      "equivalentEs": "por lo tanto"
     },
     {
       "guid": "b1v-100",
@@ -1108,7 +1346,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "was valuable for improving",
       "phrasalVerb": "get along with (llevarse bien)",
-      "wordFamily": "valuable (forma base), related valuable forms"
+      "wordFamily": "valuable (forma base), related valuable forms",
+      "exampleEs": "Tus comentarios fueron valiosos para mejorar la guía.",
+      "equivalentEs": "valiosos"
     }
   ]
 }

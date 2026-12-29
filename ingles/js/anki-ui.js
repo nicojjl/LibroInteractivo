@@ -72,6 +72,14 @@
       ["rect", { x: "3", y: "13", width: "4", height: "7", rx: "1.5" }],
       ["rect", { x: "17", y: "13", width: "4", height: "7", rx: "1.5" }],
     ],
+    translate: [
+      ["path", { d: "M4 5h8" }],
+      ["path", { d: "M8 3v2" }],
+      ["path", { d: "M5 5c0 4 2.5 7 6 8.5" }],
+      ["path", { d: "M11 5c-1 4-3.5 7-7 8.5" }],
+      ["path", { d: "M13 21l4-10 4 10" }],
+      ["path", { d: "M14.3 18h5.4" }],
+    ],
     book: [
       ["path", { d: "M2 5.5A2.5 2.5 0 0 1 4.5 3H12v17H4.5A2.5 2.5 0 0 0 2 22z" }],
       ["path", { d: "M22 5.5A2.5 2.5 0 0 0 19.5 3H12v17h7.5a2.5 2.5 0 0 1 2.5 2z" }],
@@ -98,6 +106,72 @@
       svg.appendChild(node);
     }
     return svg;
+  }
+
+  function escapeRegex(s) {
+    return String(s || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  function appendHighlightedText(doc, container, text, terms) {
+    const raw = String(text || "");
+    const list = [...new Set((terms || []).map((t) => String(t || "").trim()).filter(Boolean))]
+      .sort((a, b) => b.length - a.length);
+    if (!raw || list.length === 0) {
+      container.appendChild(doc.createTextNode(raw));
+      return;
+    }
+    const pattern = list.map(escapeRegex).join("|");
+    let rx;
+    try {
+      rx = new RegExp(`(?<![\\p{L}\\p{N}])(?:${pattern})(?![\\p{L}\\p{N}])`, "giu");
+    } catch {
+      rx = new RegExp(`\\b(?:${pattern})\\b`, "gi");
+    }
+    let last = 0;
+    let m;
+    while ((m = rx.exec(raw)) !== null) {
+      if (m[0].length === 0) {
+        rx.lastIndex += 1;
+        continue;
+      }
+      if (m.index > last) {
+        container.appendChild(doc.createTextNode(raw.slice(last, m.index)));
+      }
+      const u = doc.createElement("u");
+      u.className = "anki-term-underline";
+      u.textContent = m[0];
+      container.appendChild(u);
+      last = m.index + m[0].length;
+    }
+    if (last < raw.length) {
+      container.appendChild(doc.createTextNode(raw.slice(last)));
+    }
+  }
+
+  function extractExampleEntries(fields) {
+    const f = fields || {};
+    if (Array.isArray(f.examples) && f.examples.length > 0) {
+      return f.examples
+        .filter((it) => it && String(it.en || "").trim())
+        .map((it) => ({
+          en: String(it.en).trim(),
+          es: String(it.es || "").trim(),
+          equivalentEs: String(it.equivalentEs || "").trim(),
+          note: String(it.note || "").trim(),
+          matchForms: Array.isArray(it.matchForms) ? it.matchForms : null,
+        }));
+    }
+    const rawEn = String(f.exampleSentence || f.example || "")
+      .replace(/\s*·\s*Colocaciones:.*$/i, "")
+      .trim();
+    if (!rawEn) return [];
+    return [{
+      en: rawEn,
+      es: String(f.exampleEs || "").trim(),
+      equivalentEs: String(f.equivalentEs || "").trim(),
+      note: String(f.translationNote || "").trim(),
+      matchForms: Array.isArray(f.matchForms) ? f.matchForms : null,
+    }];
   }
 
   function isBuiltinOfficialDeck(deck) {
@@ -189,6 +263,11 @@
             ].filter(Boolean).join(" · "),
             collocation: item.collocation || "",
             exampleSentence: item.example || "",
+            exampleEs: item.exampleEs || "",
+            equivalentEs: item.equivalentEs || "",
+            translationNote: item.translationNote || "",
+            matchForms: Array.isArray(item.matchForms) ? item.matchForms : null,
+            examples: Array.isArray(item.examples) ? item.examples : null,
             ipa: item.ipa || "",
             register: item.register || "",
             level: item.level || deck.level,
@@ -424,6 +503,8 @@
       topicsWordsOpen: false,
       activeTopicGroup: "all",
       activeSession: null, // { deckId, cardIdSet, topicId, modeLabel, routeLabel, returnView }
+      openTranslations: new Set(),
+      pendingRevealAnim: false,
     };
 
     function announce(msg) {
@@ -1144,20 +1225,29 @@
       stage.addEventListener("lostpointercapture", finish);
     }
 
-    function animateCardIn() {
+    function animateAnswerReveal() {
       if (!motionAllowed()) return;
-      doc.getElementById("anki-app")?.querySelector?.(".anki-card-stage")?.animate?.(
-        [{ opacity: .78, translate: "15px 0" }, { opacity: 1, translate: "0 0" }],
-        { duration: 220, easing: "ease-out" }
-      );
+      const app = doc.getElementById("anki-app");
+      if (!app) return;
+      for (const sel of [".anki-card-answer", ".anki-ratings-grid"]) {
+        const node = app.querySelector?.(sel);
+        node?.animate?.(
+          [
+            { opacity: 0, transform: "translateY(8px)" },
+            { opacity: 1, transform: "translateY(0)" },
+          ],
+          { duration: 200, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+        );
+      }
     }
 
     function revealAnswer() {
       if (state.view !== "study" || !state.currentPick || state.revealed) return;
       state.revealed = true;
+      state.openTranslations.clear();
       announce("Respuesta mostrada.");
       render();
-      animateCardIn();
+      animateAnswerReveal();
     }
 
     async function submitRating(rating) {
@@ -1201,6 +1291,7 @@
 
         refreshDeckCounts(state.activeDeckId);
         state.revealed = false;
+        state.openTranslations.clear();
         resetListeningState();
         state.currentPick = ankiScheduler.pickNextCard(
           getActiveDeckCards(detail),
@@ -1218,7 +1309,6 @@
       } finally {
         state.busy = false;
         render();
-        if (!state.errorMsg && state.view === "study") animateCardIn();
       }
     }
 
@@ -2544,16 +2634,67 @@
           }
         } else {
           answerNodes.push(el("div", { className: "anki-meaning" }, [
+            el("span", { className: "anki-meaning-label", textContent: fields.exampleSentence || (Array.isArray(fields.examples) && fields.examples.length) ? "Significado" : "Respuesta" }),
             renderSafeRichContent(doc, win, card.back, state.activeCardMediaUrls, "anki-card-back"),
-            el("span", { className: "anki-meaning-label", textContent: fields.exampleSentence ? "Significado" : "Respuesta" }),
           ]));
         }
 
-        if (example) {
+        if (!isListening) {
+          const exampleEntries = extractExampleEntries(fields);
+          const baseTerms = [String(card.front || "").trim()].filter(Boolean);
+          if (exampleEntries.length > 0) {
+            const exList = el("div", { className: "anki-examples-list" });
+            exampleEntries.forEach((entry, idx) => {
+              const key = `${card.id}:${idx}`;
+              const isOpen = state.openTranslations.has(key);
+              const matchTerms = entry.matchForms && entry.matchForms.length > 0
+                ? [...entry.matchForms, ...baseTerms]
+                : baseTerms;
+              const enP = el("p", { className: "anki-card-example anki-example-en" });
+              appendHighlightedText(doc, enP, entry.en, matchTerms);
+
+              const rowChildren = [enP];
+              const boxId = `anki-tr-${idx}`;
+              if (entry.es) {
+                const trBtn = el("button", {
+                  type: "button",
+                  className: `anki-translate-btn${isOpen ? " is-open" : ""}`,
+                  "data-toggle-translation": String(idx),
+                  "aria-label": isOpen ? "Ocultar traducción de la frase" : "Mostrar traducción de la frase",
+                  "aria-expanded": isOpen ? "true" : "false",
+                  "aria-controls": boxId,
+                  title: isOpen ? "Ocultar traducción" : "Mostrar traducción de la frase",
+                }, [createIcon(doc, "translate", "anki-translate-icon")]);
+                trBtn.addEventListener("click", () => {
+                  if (state.openTranslations.has(key)) state.openTranslations.delete(key);
+                  else state.openTranslations.add(key);
+                  render();
+                  rootEl.querySelector?.(`[data-toggle-translation="${idx}"]`)?.focus?.();
+                });
+                rowChildren.push(trBtn);
+              }
+
+              const itemChildren = [el("div", { className: "anki-example-row" }, rowChildren)];
+              if (entry.es && isOpen) {
+                const esP = el("p", { className: "anki-translation-es" });
+                appendHighlightedText(doc, esP, entry.es, entry.equivalentEs ? [entry.equivalentEs] : []);
+                const boxChildren = [esP];
+                if (entry.note) {
+                  boxChildren.push(el("p", { className: "anki-translation-note", textContent: entry.note }));
+                }
+                itemChildren.push(
+                  el("div", { id: boxId, className: "anki-translation-box", role: "region", "aria-label": "Traducción de la frase" }, boxChildren)
+                );
+              }
+              exList.appendChild(el("div", { className: "anki-example-item" }, itemChildren));
+            });
+            answerNodes.push(exList);
+          }
+          if (collocation) {
+            answerNodes.push(el("p", { className: "anki-card-collocations", textContent: "Colocaciones: " + collocation }));
+          }
+        } else if (example) {
           answerNodes.push(el("p", { className: "anki-card-example", textContent: example }));
-        }
-        if (collocation && !example.includes("Colocaciones:")) {
-          answerNodes.push(el("p", { className: "anki-card-collocations", textContent: "Colocaciones: " + collocation }));
         }
         stageChildren.push(
           el("div", { className: "anki-card-answer" }, answerNodes),
@@ -2574,7 +2715,7 @@
         el("progress", { max: String(total), value: String(reviewed), "aria-label": "Tarjetas repasadas" }),
         el("span", { textContent: reviewed + " / " + total + " tarjetas" }),
       ]);
-      return [el("div", { className: "anki-study" }, [
+      return [el("div", { className: isListening ? "anki-study anki-study-listening" : "anki-study anki-study-vocab" }, [
         topBar, progress, el("div", { className: "anki-card-stack" }, [stage]),
       ])];
     }

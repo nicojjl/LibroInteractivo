@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 1,
+  "version": 2,
   "deckId": "deck:b2-vocab-100",
   "title": "B2 · Vocabulario intermedio alto (100 tarjetas)",
   "description": "Cien palabras de nivel B2 sobre análisis, tecnología, economía, procesos y matices discursivos, sin repetir vocabulario de A1–B1. (ampliado con colocaciones, phrasal verbs, familias de palabras y listas abiertas).",
@@ -19,7 +19,12 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "use \"acknowledge\" in context / everyday acknowledge",
       "phrasalVerb": "bring up (mencionar / criar)",
-      "wordFamily": "acknowledge (forma base), related acknowledge forms"
+      "wordFamily": "acknowledge (forma base), related acknowledge forms",
+      "exampleEs": "El informe reconoce varias limitaciones en el conjunto de datos inicial.",
+      "equivalentEs": "reconoce",
+      "matchForms": [
+        "acknowledges"
+      ]
     },
     {
       "guid": "b2v-002",
@@ -30,7 +35,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "planners advocate wider sidewalks",
       "phrasalVerb": "carry out (llevar a cabo)",
-      "wordFamily": "advocate (v), advocation (n), advocative (adj)"
+      "wordFamily": "advocate (v), advocation (n), advocative (adj)",
+      "exampleEs": "Los urbanistas promueven aceras más anchas cerca de los centros de transporte.",
+      "equivalentEs": "promueven"
     },
     {
       "guid": "b2v-003",
@@ -41,7 +48,9 @@
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "collocation": "to allocate extra funds",
       "phrasalVerb": "come across (encontrarse por casualidad)",
-      "wordFamily": "allocate (v), allocation (n), allocative (adj)"
+      "wordFamily": "allocate (v), allocation (n), allocative (adj)",
+      "exampleEs": "El consejo decidió asignar fondos adicionales a las bibliotecas públicas.",
+      "equivalentEs": "asignar"
     },
     {
       "guid": "b2v-004",
@@ -52,7 +61,9 @@
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "collocation": "somewhat ambiguous",
       "phrasalVerb": "cut down on (reducir el consumo)",
-      "wordFamily": "ambiguous (adj), ambiguously (adv), ambiguousity (n)"
+      "wordFamily": "ambiguous (adj), ambiguously (adv), ambiguousity (n)",
+      "exampleEs": "La redacción de esa cláusula es algo ambigua.",
+      "equivalentEs": "ambigua"
     },
     {
       "guid": "b2v-005",
@@ -63,7 +74,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Engineers anticipate higher demand",
       "phrasalVerb": "figure out (descifrar)",
-      "wordFamily": "anticipate (v), anticipation (n), anticipative (adj)"
+      "wordFamily": "anticipate (v), anticipation (n), anticipative (adj)",
+      "exampleEs": "Los ingenieros prevén una mayor demanda durante los meses de invierno.",
+      "equivalentEs": "prevén"
     },
     {
       "guid": "b2v-006",
@@ -74,7 +87,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "to assess the environmental",
       "phrasalVerb": "get over (superar)",
-      "wordFamily": "assess (forma base), related assess forms"
+      "wordFamily": "assess (forma base), related assess forms",
+      "exampleEs": "Necesitamos evaluar el impacto ambiental antes de construir.",
+      "equivalentEs": "evaluar"
     },
     {
       "guid": "b2v-007",
@@ -85,7 +100,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "not assume that every",
       "phrasalVerb": "keep up with (mantener el ritmo)",
-      "wordFamily": "assume (forma base), related assume forms"
+      "wordFamily": "assume (forma base), related assume forms",
+      "exampleEs": "No asumas que cada lector comparte los mismos conocimientos previos.",
+      "equivalentEs": "asumas"
     },
     {
       "guid": "b2v-008",
@@ -96,7 +113,9 @@
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "collocation": "a coherent argument backed",
       "phrasalVerb": "look forward to (esperar con ilusión)",
-      "wordFamily": "coherent (forma base), related coherent forms"
+      "wordFamily": "coherent (forma base), related coherent forms",
+      "exampleEs": "Presentó un argumento coherente respaldado por evidencia clara.",
+      "equivalentEs": "coherente"
     },
     {
       "guid": "b2v-009",
@@ -107,7 +126,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "a comprehensive overview of",
       "phrasalVerb": "make up for (compensar)",
-      "wordFamily": "comprehensive (adj), comprehensively (adv), comprehensiveity (n)"
+      "wordFamily": "comprehensive (adj), comprehensively (adv), comprehensiveity (n)",
+      "exampleEs": "La guía ofrece una visión general exhaustiva de las normas tributarias locales.",
+      "equivalentEs": "exhaustiva"
     },
     {
       "guid": "b2v-010",
@@ -118,7 +139,9 @@
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "collocation": "measurements contradict our earlier",
       "phrasalVerb": "take over (asumir el control)",
-      "wordFamily": "contradict (forma base), related contradict forms"
+      "wordFamily": "contradict (forma base), related contradict forms",
+      "exampleEs": "Las nuevas mediciones contradicen nuestra suposición anterior.",
+      "equivalentEs": "contradicen"
     },
     {
       "guid": "b2v-011",
@@ -129,7 +152,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "a controversial measure",
       "phrasalVerb": "bring up (mencionar / criar)",
-      "wordFamily": "controversial (adj), controversially (adv), controversiality (n)"
+      "wordFamily": "controversial (adj), controversially (adv), controversiality (n)",
+      "exampleEs": "El cobro por congestión resultó ser una medida polémica.",
+      "equivalentEs": "polémica"
     },
     {
       "guid": "b2v-012",
@@ -140,7 +165,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "transparent criteria",
       "phrasalVerb": "carry out (llevar a cabo)",
-      "wordFamily": "criteria (forma base), related criteria forms"
+      "wordFamily": "criteria (forma base), related criteria forms",
+      "exampleEs": "Selecciona la propuesta ganadora usando criterios transparentes.",
+      "equivalentEs": "criterios"
     },
     {
       "guid": "b2v-013",
@@ -151,7 +178,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "is crucial for preventing",
       "phrasalVerb": "come across (encontrarse por casualidad)",
-      "wordFamily": "crucial (adj), crucially (adv), cruciality (n)"
+      "wordFamily": "crucial (adj), crucially (adv), cruciality (n)",
+      "exampleEs": "Las pruebas tempranas son cruciales para prevenir fallas costosas.",
+      "equivalentEs": "cruciales"
     },
     {
       "guid": "b2v-014",
@@ -162,7 +191,12 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "use \"demonstrate\" in context / everyday demonstrate",
       "phrasalVerb": "cut down on (reducir el consumo)",
-      "wordFamily": "demonstrate (v), demonstration (n), demonstrative (adj)"
+      "wordFamily": "demonstrate (v), demonstration (n), demonstrative (adj)",
+      "exampleEs": "El experimento demuestra cómo la presión afecta el punto de ebullición.",
+      "equivalentEs": "demuestra",
+      "matchForms": [
+        "demonstrates"
+      ]
     },
     {
       "guid": "b2v-015",
@@ -173,7 +207,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "to distinguish between correlation",
       "phrasalVerb": "figure out (descifrar)",
-      "wordFamily": "distinguish (forma base), related distinguish forms"
+      "wordFamily": "distinguish (forma base), related distinguish forms",
+      "exampleEs": "Aprende a distinguir entre correlación y causalidad.",
+      "equivalentEs": "distinguir"
     },
     {
       "guid": "b2v-016",
@@ -184,7 +220,12 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "use \"emphasize\" in context / everyday emphasize",
       "phrasalVerb": "get over (superar)",
-      "wordFamily": "emphasize (v), emphasization (n)"
+      "wordFamily": "emphasize (v), emphasization (n)",
+      "exampleEs": "El instructor enfatizó el valor del repaso diario constante.",
+      "equivalentEs": "enfatizó",
+      "matchForms": [
+        "emphasized"
+      ]
     },
     {
       "guid": "b2v-017",
@@ -195,7 +236,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "us evaluate both alternatives",
       "phrasalVerb": "keep up with (mantener el ritmo)",
-      "wordFamily": "evaluate (v), evaluation (n), evaluative (adj)"
+      "wordFamily": "evaluate (v), evaluation (n), evaluative (adj)",
+      "exampleEs": "Evaluemos ambas alternativas después de que termine el piloto.",
+      "equivalentEs": "Evaluemos"
     },
     {
       "guid": "b2v-018",
@@ -206,7 +249,9 @@
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "collocation": "became evident that the",
       "phrasalVerb": "look forward to (esperar con ilusión)",
-      "wordFamily": "evident (forma base), related evident forms"
+      "wordFamily": "evident (forma base), related evident forms",
+      "exampleEs": "Se hizo evidente que el servidor antiguo no podía manejar la carga.",
+      "equivalentEs": "evidente"
     },
     {
       "guid": "b2v-019",
@@ -217,7 +262,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "necessarily imply lower cost",
       "phrasalVerb": "make up for (compensar)",
-      "wordFamily": "imp (adj), imply (adv), impness (n)"
+      "wordFamily": "imp (adj), imply (adv), impness (n)",
+      "exampleEs": "Una mayor eficiencia no implica necesariamente un menor costo.",
+      "equivalentEs": "implica"
     },
     {
       "guid": "b2v-020",
@@ -228,7 +275,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "you justify spending half",
       "phrasalVerb": "take over (asumir el control)",
-      "wordFamily": "justify (forma base), related justify forms"
+      "wordFamily": "justify (forma base), related justify forms",
+      "exampleEs": "¿Puedes justificar gastar la mitad del presupuesto en marketing?",
+      "equivalentEs": "justificar"
     },
     {
       "guid": "b2v-021",
@@ -239,7 +288,9 @@
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "collocation": "search algorithm ranks results",
       "phrasalVerb": "bring up (mencionar / criar)",
-      "wordFamily": "algorithm (forma base), related algorithm forms"
+      "wordFamily": "algorithm (forma base), related algorithm forms",
+      "exampleEs": "El algoritmo de búsqueda ordena los resultados por relevancia y actualidad.",
+      "equivalentEs": "algoritmo"
     },
     {
       "guid": "b2v-022",
@@ -250,7 +301,9 @@
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "collocation": "Autonomous sensors monitor",
       "phrasalVerb": "carry out (llevar a cabo)",
-      "wordFamily": "autonomous (adj), autonomously (adv), autonomousity (n)"
+      "wordFamily": "autonomous (adj), autonomously (adv), autonomousity (n)",
+      "exampleEs": "Sensores autónomos monitorean la humedad del suelo en todo el valle.",
+      "equivalentEs": "autónomos"
     },
     {
       "guid": "b2v-023",
@@ -261,7 +314,9 @@
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "collocation": "more bandwidth than plain",
       "phrasalVerb": "come across (encontrarse por casualidad)",
-      "wordFamily": "bandwidth (forma base), related bandwidth forms"
+      "wordFamily": "bandwidth (forma base), related bandwidth forms",
+      "exampleEs": "Las videollamadas consumen mucho más ancho de banda que el audio solo.",
+      "equivalentEs": "ancho de banda"
     },
     {
       "guid": "b2v-024",
@@ -272,7 +327,9 @@
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "is compatible with older",
       "phrasalVerb": "cut down on (reducir el consumo)",
-      "wordFamily": "compatible (forma base), related compatible forms"
+      "wordFamily": "compatible (forma base), related compatible forms",
+      "exampleEs": "Verifica si el nuevo controlador es compatible con hardware más antiguo.",
+      "equivalentEs": "compatible"
     },
     {
       "guid": "b2v-025",
@@ -283,7 +340,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Memory constraint forced us",
       "phrasalVerb": "figure out (descifrar)",
-      "wordFamily": "constraint (forma base), related constraint forms"
+      "wordFamily": "constraint (forma base), related constraint forms",
+      "exampleEs": "La restricción de memoria nos obligó a optimizar el cargador de imágenes.",
+      "equivalentEs": "restricción"
     },
     {
       "guid": "b2v-026",
@@ -294,7 +353,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "lightweight database",
       "phrasalVerb": "get over (superar)",
-      "wordFamily": "database (forma base), related database forms"
+      "wordFamily": "database (forma base), related database forms",
+      "exampleEs": "El almacenamiento local indexado funciona como una base de datos ligera.",
+      "equivalentEs": "base de datos"
     },
     {
       "guid": "b2v-027",
@@ -305,7 +366,9 @@
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "will deploy the updated",
       "phrasalVerb": "keep up with (mantener el ritmo)",
-      "wordFamily": "deploy (forma base), related deploy forms"
+      "wordFamily": "deploy (forma base), related deploy forms",
+      "exampleEs": "Desplegaremos la compilación actualizada después de ejecutar todas las verificaciones.",
+      "equivalentEs": "Desplegaremos"
     },
     {
       "guid": "b2v-028",
@@ -316,7 +379,9 @@
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "collocation": "Accurate diagnosis depends on",
       "phrasalVerb": "look forward to (esperar con ilusión)",
-      "wordFamily": "diagnosis (forma base), related diagnosis forms"
+      "wordFamily": "diagnosis (forma base), related diagnosis forms",
+      "exampleEs": "Un diagnóstico preciso depende de recopilar todos los síntomas.",
+      "equivalentEs": "diagnóstico"
     },
     {
       "guid": "b2v-029",
@@ -327,7 +392,12 @@
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "collocation": "use \"emission\" in context / everyday emission",
       "phrasalVerb": "make up for (compensar)",
-      "wordFamily": "emission (n), emise (v), emisive (adj)"
+      "wordFamily": "emission (n), emise (v), emisive (adj)",
+      "exampleEs": "Cambiar a buses eléctricos redujo las emisiones urbanas de carbono.",
+      "equivalentEs": "emisiones",
+      "matchForms": [
+        "emissions"
+      ]
     },
     {
       "guid": "b2v-030",
@@ -338,7 +408,9 @@
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "collocation": "Always encrypt sensitive backups",
       "phrasalVerb": "take over (asumir el control)",
-      "wordFamily": "encrypt (forma base), related encrypt forms"
+      "wordFamily": "encrypt (forma base), related encrypt forms",
+      "exampleEs": "Cifra siempre las copias de seguridad sensibles antes de subirlas.",
+      "equivalentEs": "Cifra"
     },
     {
       "guid": "b2v-031",
@@ -349,7 +421,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "This framework simplifies building",
       "phrasalVerb": "bring up (mencionar / criar)",
-      "wordFamily": "framework (forma base), related framework forms"
+      "wordFamily": "framework (forma base), related framework forms",
+      "exampleEs": "Este marco de trabajo simplifica la creación de formularios web accesibles.",
+      "equivalentEs": "marco de trabajo"
     },
     {
       "guid": "b2v-032",
@@ -360,7 +434,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "scientific hypothesis must be",
       "phrasalVerb": "carry out (llevar a cabo)",
-      "wordFamily": "hypothesis (forma base), related hypothesis forms"
+      "wordFamily": "hypothesis (forma base), related hypothesis forms",
+      "exampleEs": "Toda hipótesis científica debe ser comprobable mediante la observación.",
+      "equivalentEs": "hipótesis"
     },
     {
       "guid": "b2v-033",
@@ -371,7 +447,9 @@
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "rail infrastructure connects regional",
       "phrasalVerb": "come across (encontrarse por casualidad)",
-      "wordFamily": "infrastructure (forma base), related infrastructure forms"
+      "wordFamily": "infrastructure (forma base), related infrastructure forms",
+      "exampleEs": "Una infraestructura ferroviaria confiable conecta las ciudades regionales de manera eficiente.",
+      "equivalentEs": "infraestructura"
     },
     {
       "guid": "b2v-034",
@@ -382,7 +460,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "technical innovation",
       "phrasalVerb": "cut down on (reducir el consumo)",
-      "wordFamily": "innovation (n), innove (v), innovive (adj)"
+      "wordFamily": "innovation (n), innove (v), innovive (adj)",
+      "exampleEs": "El reciclaje de baterías es un área de rápida innovación técnica.",
+      "equivalentEs": "innovación"
     },
     {
       "guid": "b2v-035",
@@ -393,7 +473,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "locking mechanism prevents accidental",
       "phrasalVerb": "figure out (descifrar)",
-      "wordFamily": "mechanism (forma base), related mechanism forms"
+      "wordFamily": "mechanism (forma base), related mechanism forms",
+      "exampleEs": "El mecanismo de bloqueo evita la eliminación accidental de registros.",
+      "equivalentEs": "mecanismo"
     },
     {
       "guid": "b2v-036",
@@ -404,7 +486,9 @@
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "collocation": "to optimize page loading",
       "phrasalVerb": "get over (superar)",
-      "wordFamily": "optimize (v), optimization (n)"
+      "wordFamily": "optimize (v), optimization (n)",
+      "exampleEs": "Comprime los recursos estáticos para optimizar la velocidad de carga de la página.",
+      "equivalentEs": "optimizar"
     },
     {
       "guid": "b2v-037",
@@ -415,7 +499,9 @@
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "collocation": "spacing parameter without touching",
       "phrasalVerb": "keep up with (mantener el ritmo)",
-      "wordFamily": "parameter (forma base), related parameter forms"
+      "wordFamily": "parameter (forma base), related parameter forms",
+      "exampleEs": "Ajusta el parámetro de espaciado sin tocar la interfaz de usuario.",
+      "equivalentEs": "parámetro"
     },
     {
       "guid": "b2v-038",
@@ -426,7 +512,9 @@
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "collocation": "working prototype with twelve",
       "phrasalVerb": "look forward to (esperar con ilusión)",
-      "wordFamily": "prototype (forma base), related prototype forms"
+      "wordFamily": "prototype (forma base), related prototype forms",
+      "exampleEs": "Probaron un prototipo funcional con doce voluntarios.",
+      "equivalentEs": "prototipo"
     },
     {
       "guid": "b2v-039",
@@ -437,7 +525,9 @@
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "collocation": "can simulate a full",
       "phrasalVerb": "make up for (compensar)",
-      "wordFamily": "simulate (v), simulation (n), simulative (adj)"
+      "wordFamily": "simulate (v), simulation (n), simulative (adj)",
+      "exampleEs": "Podemos simular un año completo de repasos usando un reloj fijo.",
+      "equivalentEs": "simular"
     },
     {
       "guid": "b2v-040",
@@ -448,7 +538,9 @@
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "collocation": "alert threshold when disk",
       "phrasalVerb": "take over (asumir el control)",
-      "wordFamily": "threshold (forma base), related threshold forms"
+      "wordFamily": "threshold (forma base), related threshold forms",
+      "exampleEs": "Configura un umbral de alerta cuando el uso del disco supere el ochenta por ciento.",
+      "equivalentEs": "umbral"
     },
     {
       "guid": "b2v-041",
@@ -459,7 +551,9 @@
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "financial accountability",
       "phrasalVerb": "bring up (mencionar / criar)",
-      "wordFamily": "accountability (forma base), related accountability forms"
+      "wordFamily": "accountability (forma base), related accountability forms",
+      "exampleEs": "Las instituciones públicas requieren una clara rendición de cuentas financiera.",
+      "equivalentEs": "rendición de cuentas"
     },
     {
       "guid": "b2v-042",
@@ -470,7 +564,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the acquisition of three",
       "phrasalVerb": "carry out (llevar a cabo)",
-      "wordFamily": "acquisition (n), acquisie (v), acquisiive (adj)"
+      "wordFamily": "acquisition (n), acquisie (v), acquisiive (adj)",
+      "exampleEs": "El museo anunció la adquisición de tres mapas históricos.",
+      "equivalentEs": "adquisición"
     },
     {
       "guid": "b2v-043",
@@ -481,7 +577,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the agenda before the",
       "phrasalVerb": "come across (encontrarse por casualidad)",
-      "wordFamily": "agenda (forma base), related agenda forms"
+      "wordFamily": "agenda (forma base), related agenda forms",
+      "exampleEs": "Revisemos la agenda antes de que comience la reunión del directorio.",
+      "equivalentEs": "agenda"
     },
     {
       "guid": "b2v-044",
@@ -492,7 +590,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "major asset for any",
       "phrasalVerb": "cut down on (reducir el consumo)",
-      "wordFamily": "asset (forma base), related asset forms"
+      "wordFamily": "asset (forma base), related asset forms",
+      "exampleEs": "El personal bilingüe es un recurso valioso para cualquier equipo de atención al cliente.",
+      "equivalentEs": "recurso valioso"
     },
     {
       "guid": "b2v-045",
@@ -503,7 +603,9 @@
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "collocation": "independent audit verified all",
       "phrasalVerb": "figure out (descifrar)",
-      "wordFamily": "audit (forma base), related audit forms"
+      "wordFamily": "audit (forma base), related audit forms",
+      "exampleEs": "Una auditoría independiente verificó todas las cuentas trimestrales.",
+      "equivalentEs": "auditoría"
     },
     {
       "guid": "b2v-046",
@@ -514,7 +616,9 @@
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "baseline benchmark",
       "phrasalVerb": "get over (superar)",
-      "wordFamily": "benchmark (forma base), related benchmark forms"
+      "wordFamily": "benchmark (forma base), related benchmark forms",
+      "exampleEs": "Usa la tasa de retención del año pasado como nuestra referencia base.",
+      "equivalentEs": "referencia"
     },
     {
       "guid": "b2v-047",
@@ -525,7 +629,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "full capacity two days",
       "phrasalVerb": "keep up with (mantener el ritmo)",
-      "wordFamily": "capacity (forma base), related capacity forms"
+      "wordFamily": "capacity (forma base), related capacity forms",
+      "exampleEs": "El taller alcanzó su capacidad máxima dos días después de abrir.",
+      "equivalentEs": "capacidad"
     },
     {
       "guid": "b2v-048",
@@ -536,7 +642,12 @@
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "collocation": "use \"collaborate\" in context / everyday collaborate",
       "phrasalVerb": "look forward to (esperar con ilusión)",
-      "wordFamily": "collaborate (v), collaboration (n), collaborative (adj)"
+      "wordFamily": "collaborate (v), collaboration (n), collaborative (adj)",
+      "exampleEs": "Dos universidades colaboraron en el estudio sobre el agua costera.",
+      "equivalentEs": "colaboraron",
+      "matchForms": [
+        "collaborated"
+      ]
     },
     {
       "guid": "b2v-049",
@@ -547,7 +658,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Fair compensation helps retain",
       "phrasalVerb": "make up for (compensar)",
-      "wordFamily": "compensation (n), compense (v), compensive (adj)"
+      "wordFamily": "compensation (n), compense (v), compensive (adj)",
+      "exampleEs": "Una remuneración justa ayuda a retener a los técnicos con experiencia.",
+      "equivalentEs": "remuneración"
     },
     {
       "guid": "b2v-050",
@@ -558,7 +671,9 @@
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "collocation": "a consensus",
       "phrasalVerb": "take over (asumir el control)",
-      "wordFamily": "consensus (forma base), related consensus forms"
+      "wordFamily": "consensus (forma base), related consensus forms",
+      "exampleEs": "Tras una hora de debate, el grupo llegó a un consenso.",
+      "equivalentEs": "consenso"
     },
     {
       "guid": "b2v-051",
@@ -569,7 +684,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Consumer demand for",
       "phrasalVerb": "bring up (mencionar / criar)",
-      "wordFamily": "consumer (forma base), related consumer forms"
+      "wordFamily": "consumer (forma base), related consumer forms",
+      "exampleEs": "La demanda del consumidor por dispositivos electrónicos reparables sigue aumentando.",
+      "equivalentEs": "consumidor"
     },
     {
       "guid": "b2v-052",
@@ -580,7 +697,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "budget deficit by cutting",
       "phrasalVerb": "carry out (llevar a cabo)",
-      "wordFamily": "deficit (forma base), related deficit forms"
+      "wordFamily": "deficit (forma base), related deficit forms",
+      "exampleEs": "El municipio redujo su déficit presupuestario recortando el desperdicio.",
+      "equivalentEs": "déficit"
     },
     {
       "guid": "b2v-053",
@@ -591,7 +710,13 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "use \"diversity\" in context / everyday diversity",
       "phrasalVerb": "come across (encontrarse por casualidad)",
-      "wordFamily": "diversity (forma base), related diversity forms"
+      "wordFamily": "diversity (forma base), related diversity forms",
+      "exampleEs": "La biodiversidad protege a los ecosistemas frente a cambios climáticos bruscos.",
+      "equivalentEs": "biodiversidad",
+      "matchForms": [
+        "Biodiversity"
+      ],
+      "translationNote": "En la oración aparece el término compuesto 'Biodiversity' (biodiversidad) en lugar de 'diversity'."
     },
     {
       "guid": "b2v-054",
@@ -602,7 +727,9 @@
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "Educational equity ensures rural",
       "phrasalVerb": "cut down on (reducir el consumo)",
-      "wordFamily": "equity (forma base), related equity forms"
+      "wordFamily": "equity (forma base), related equity forms",
+      "exampleEs": "La equidad educativa garantiza que las escuelas rurales reciban recursos iguales.",
+      "equivalentEs": "equidad"
     },
     {
       "guid": "b2v-055",
@@ -613,7 +740,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Maintenance expenditure increased as",
       "phrasalVerb": "figure out (descifrar)",
-      "wordFamily": "expenditure (forma base), related expenditure forms"
+      "wordFamily": "expenditure (forma base), related expenditure forms",
+      "exampleEs": "El gasto en mantenimiento aumentó a medida que la flota envejecía.",
+      "equivalentEs": "gasto"
     },
     {
       "guid": "b2v-056",
@@ -624,7 +753,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "strong incentive to insulate",
       "phrasalVerb": "get over (superar)",
-      "wordFamily": "incentive (adj), incentively (adv), incentiveity (n)"
+      "wordFamily": "incentive (adj), incentively (adv), incentiveity (n)",
+      "exampleEs": "Los descuentos tributarios ofrecen un fuerte incentivo para aislar viviendas antiguas.",
+      "equivalentEs": "incentivo"
     },
     {
       "guid": "b2v-057",
@@ -635,7 +766,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "neighborhood initiative planted eighty",
       "phrasalVerb": "keep up with (mantener el ritmo)",
-      "wordFamily": "initiative (adj), initiatively (adv), initiativeity (n)"
+      "wordFamily": "initiative (adj), initiatively (adv), initiativeity (n)",
+      "exampleEs": "La iniciativa vecinal plantó ochenta árboles nativos.",
+      "equivalentEs": "iniciativa"
     },
     {
       "guid": "b2v-058",
@@ -646,7 +779,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the liability terms before",
       "phrasalVerb": "look forward to (esperar con ilusión)",
-      "wordFamily": "liability (forma base), related liability forms"
+      "wordFamily": "liability (forma base), related liability forms",
+      "exampleEs": "Revisa las cláusulas de responsabilidad legal antes de firmar el contrato de arriendo.",
+      "equivalentEs": "responsabilidad legal"
     },
     {
       "guid": "b2v-059",
@@ -657,7 +792,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "final outcome exceeded everyones",
       "phrasalVerb": "make up for (compensar)",
-      "wordFamily": "outcome (forma base), related outcome forms"
+      "wordFamily": "outcome (forma base), related outcome forms",
+      "exampleEs": "El resultado final superó las expectativas de todos.",
+      "equivalentEs": "resultado"
     },
     {
       "guid": "b2v-060",
@@ -668,7 +805,9 @@
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "collocation": "Long-term sustainability depends on",
       "phrasalVerb": "take over (asumir el control)",
-      "wordFamily": "sustainability (forma base), related sustainability forms"
+      "wordFamily": "sustainability (forma base), related sustainability forms",
+      "exampleEs": "La sostenibilidad a largo plazo depende de reutilizar materiales locales.",
+      "equivalentEs": "sostenibilidad"
     },
     {
       "guid": "b2v-061",
@@ -679,7 +818,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Children acquire pronunciation patterns",
       "phrasalVerb": "bring up (mencionar / criar)",
-      "wordFamily": "acquire (forma base), related acquire forms"
+      "wordFamily": "acquire (forma base), related acquire forms",
+      "exampleEs": "Los niños adquieren patrones de pronunciación notablemente rápido.",
+      "equivalentEs": "adquieren"
     },
     {
       "guid": "b2v-062",
@@ -690,7 +831,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "not alter the original",
       "phrasalVerb": "carry out (llevar a cabo)",
-      "wordFamily": "alter (forma base), related alter forms"
+      "wordFamily": "alter (forma base), related alter forms",
+      "exampleEs": "No modifiques el archivo original antes de guardar una copia de seguridad.",
+      "equivalentEs": "modifiques"
     },
     {
       "guid": "b2v-063",
@@ -701,7 +844,9 @@
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "helps cultivate a broader",
       "phrasalVerb": "come across (encontrarse por casualidad)",
-      "wordFamily": "cultivate (v), cultivation (n), cultivative (adj)"
+      "wordFamily": "cultivate (v), cultivation (n), cultivative (adj)",
+      "exampleEs": "Leer artículos variados ayuda a cultivar un vocabulario más amplio.",
+      "equivalentEs": "cultivar"
     },
     {
       "guid": "b2v-064",
@@ -712,7 +857,12 @@
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "use \"compile\" in context / everyday compile",
       "phrasalVerb": "cut down on (reducir el consumo)",
-      "wordFamily": "compile (forma base), related compile forms"
+      "wordFamily": "compile (forma base), related compile forms",
+      "exampleEs": "Recopilamos los comentarios de cuarenta participantes en una sola tabla.",
+      "equivalentEs": "Recopilamos",
+      "matchForms": [
+        "compiled"
+      ]
     },
     {
       "guid": "b2v-065",
@@ -723,7 +873,9 @@
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "collocation": "must comply with strict",
       "phrasalVerb": "figure out (descifrar)",
-      "wordFamily": "comp (adj), comply (adv), compness (n)"
+      "wordFamily": "comp (adj), comply (adv), compness (n)",
+      "exampleEs": "Todas las clínicas deben cumplir con estrictas normas de higiene.",
+      "equivalentEs": "cumplir"
     },
     {
       "guid": "b2v-066",
@@ -734,7 +886,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "authors conclude that shorter",
       "phrasalVerb": "get over (superar)",
-      "wordFamily": "conclude (forma base), related conclude forms"
+      "wordFamily": "conclude (forma base), related conclude forms",
+      "exampleEs": "Los autores concluyen que los intervalos más cortos ayudan a recordar.",
+      "equivalentEs": "concluyen"
     },
     {
       "guid": "b2v-067",
@@ -745,7 +899,12 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "use \"conduct\" in context / everyday conduct",
       "phrasalVerb": "keep up with (mantener el ritmo)",
-      "wordFamily": "conduct (forma base), related conduct forms"
+      "wordFamily": "conduct (forma base), related conduct forms",
+      "exampleEs": "Llevaron a cabo un ensayo ciego en tres escuelas.",
+      "equivalentEs": "Llevaron a cabo",
+      "matchForms": [
+        "conducted"
+      ]
     },
     {
       "guid": "b2v-068",
@@ -756,7 +915,9 @@
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "must confront rising summer",
       "phrasalVerb": "look forward to (esperar con ilusión)",
-      "wordFamily": "confront (forma base), related confront forms"
+      "wordFamily": "confront (forma base), related confront forms",
+      "exampleEs": "Las ciudades deben enfrentar el aumento de las temperaturas de verano de manera proactiva.",
+      "equivalentEs": "enfrentar"
     },
     {
       "guid": "b2v-069",
@@ -767,7 +928,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "chapters constitute the core",
       "phrasalVerb": "make up for (compensar)",
-      "wordFamily": "constitute (forma base), related constitute forms"
+      "wordFamily": "constitute (forma base), related constitute forms",
+      "exampleEs": "Estos doce capítulos constituyen el currículo central.",
+      "equivalentEs": "constituyen"
     },
     {
       "guid": "b2v-070",
@@ -778,7 +941,12 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "use \"contribute\" in context / everyday contribute",
       "phrasalVerb": "take over (asumir el control)",
-      "wordFamily": "contribute (forma base), related contribute forms"
+      "wordFamily": "contribute (forma base), related contribute forms",
+      "exampleEs": "Cada voluntario contribuyó con valiosas ediciones al glosario.",
+      "equivalentEs": "contribuyó",
+      "matchForms": [
+        "contributed"
+      ]
     },
     {
       "guid": "b2v-071",
@@ -789,7 +957,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "to decline",
       "phrasalVerb": "bring up (mencionar / criar)",
-      "wordFamily": "decline (forma base), related decline forms"
+      "wordFamily": "decline (forma base), related decline forms",
+      "exampleEs": "Las suscripciones a periódicos impresos siguieron disminuyendo.",
+      "equivalentEs": "disminuyendo"
     },
     {
       "guid": "b2v-072",
@@ -800,7 +970,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "terms derive from Greek",
       "phrasalVerb": "carry out (llevar a cabo)",
-      "wordFamily": "derive (adj), derively (adv), deriveity (n)"
+      "wordFamily": "derive (adj), derively (adv), deriveity (n)",
+      "exampleEs": "Muchos términos médicos en inglés derivan del griego o del latín.",
+      "equivalentEs": "derivan"
     },
     {
       "guid": "b2v-073",
@@ -811,7 +983,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "tests eliminate many repetitive",
       "phrasalVerb": "come across (encontrarse por casualidad)",
-      "wordFamily": "eliminate (v), elimination (n), eliminative (adj)"
+      "wordFamily": "eliminate (v), elimination (n), eliminative (adj)",
+      "exampleEs": "Las pruebas automatizadas eliminan muchas revisiones manuales repetitivas.",
+      "equivalentEs": "eliminan"
     },
     {
       "guid": "b2v-074",
@@ -822,7 +996,12 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "use \"enable\" in context / everyday enable",
       "phrasalVerb": "cut down on (reducir el consumo)",
-      "wordFamily": "enable (forma base), related enable forms"
+      "wordFamily": "enable (forma base), related enable forms",
+      "exampleEs": "El almacenamiento en caché local permite estudiar sin interrupciones en vuelos.",
+      "equivalentEs": "permite",
+      "matchForms": [
+        "enables"
+      ]
     },
     {
       "guid": "b2v-075",
@@ -833,7 +1012,12 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "use \"enhance\" in context / everyday enhance",
       "phrasalVerb": "figure out (descifrar)",
-      "wordFamily": "enhance (forma base), related enhance forms"
+      "wordFamily": "enhance (forma base), related enhance forms",
+      "exampleEs": "Una tipografía clara mejora la velocidad de lectura en pantallas pequeñas.",
+      "equivalentEs": "mejora",
+      "matchForms": [
+        "enhances"
+      ]
     },
     {
       "guid": "b2v-076",
@@ -844,7 +1028,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Establish clear naming",
       "phrasalVerb": "get over (superar)",
-      "wordFamily": "establish (forma base), related establish forms"
+      "wordFamily": "establish (forma base), related establish forms",
+      "exampleEs": "Establece reglas de nomenclatura claras antes de importar mazos externos.",
+      "equivalentEs": "Establece"
     },
     {
       "guid": "b2v-077",
@@ -855,7 +1041,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Exclude draft notes",
       "phrasalVerb": "keep up with (mantener el ritmo)",
-      "wordFamily": "exclude (forma base), related exclude forms"
+      "wordFamily": "exclude (forma base), related exclude forms",
+      "exampleEs": "Excluye las notas en borrador de la exportación final.",
+      "equivalentEs": "Excluye"
     },
     {
       "guid": "b2v-078",
@@ -866,7 +1054,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "to expand the listening",
       "phrasalVerb": "look forward to (esperar con ilusión)",
-      "wordFamily": "expand (forma base), related expand forms"
+      "wordFamily": "expand (forma base), related expand forms",
+      "exampleEs": "Planeamos ampliar la biblioteca de audio el próximo trimestre.",
+      "equivalentEs": "ampliar"
     },
     {
       "guid": "b2v-079",
@@ -877,7 +1067,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "to implement the security",
       "phrasalVerb": "make up for (compensar)",
-      "wordFamily": "imple (v), implement (n), impleable (adj)"
+      "wordFamily": "imple (v), implement (n), impleable (adj)",
+      "exampleEs": "Tomó tres sprints implementar el entorno aislado de seguridad.",
+      "equivalentEs": "implementar"
     },
     {
       "guid": "b2v-080",
@@ -888,7 +1080,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Maintain a steady",
       "phrasalVerb": "take over (asumir el control)",
-      "wordFamily": "maintain (forma base), related maintain forms"
+      "wordFamily": "maintain (forma base), related maintain forms",
+      "exampleEs": "Mantén un ritmo constante en lugar de estudiar todo a última hora antes de los exámenes.",
+      "equivalentEs": "Mantén"
     },
     {
       "guid": "b2v-081",
@@ -899,7 +1093,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "is adequate contrast between",
       "phrasalVerb": "bring up (mencionar / criar)",
-      "wordFamily": "adequate (v), adequation (n), adequative (adj)"
+      "wordFamily": "adequate (v), adequation (n), adequative (adj)",
+      "exampleEs": "Asegúrate de que haya un contraste adecuado entre el texto y el fondo.",
+      "equivalentEs": "adecuado"
     },
     {
       "guid": "b2v-082",
@@ -910,7 +1106,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "No apparent errors appeared",
       "phrasalVerb": "carry out (llevar a cabo)",
-      "wordFamily": "apparent (forma base), related apparent forms"
+      "wordFamily": "apparent (forma base), related apparent forms",
+      "exampleEs": "No aparecieron errores evidentes durante la prueba de estrés.",
+      "equivalentEs": "evidentes"
     },
     {
       "guid": "b2v-083",
@@ -921,7 +1119,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Consistent daily practice",
       "phrasalVerb": "come across (encontrarse por casualidad)",
-      "wordFamily": "consistent (forma base), related consistent forms"
+      "wordFamily": "consistent (forma base), related consistent forms",
+      "exampleEs": "La práctica diaria constante supera a las sesiones maratónicas ocasionales.",
+      "equivalentEs": "constante"
     },
     {
       "guid": "b2v-084",
@@ -932,7 +1132,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "on contemporary Latin American",
       "phrasalVerb": "cut down on (reducir el consumo)",
-      "wordFamily": "contemporary (forma base), related contemporary forms"
+      "wordFamily": "contemporary (forma base), related contemporary forms",
+      "exampleEs": "La galería se centra en el arte latinoamericano contemporáneo.",
+      "equivalentEs": "contemporáneo"
     },
     {
       "guid": "b2v-085",
@@ -943,7 +1145,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "required considerable effort",
       "phrasalVerb": "figure out (descifrar)",
-      "wordFamily": "considerable (forma base), related considerable forms"
+      "wordFamily": "considerable (forma base), related considerable forms",
+      "exampleEs": "Convertir los archivos heredados requirió un esfuerzo considerable.",
+      "equivalentEs": "considerable"
     },
     {
       "guid": "b2v-086",
@@ -954,7 +1158,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "a dramatic drop in",
       "phrasalVerb": "get over (superar)",
-      "wordFamily": "dramatic (forma base), related dramatic forms"
+      "wordFamily": "dramatic (forma base), related dramatic forms",
+      "exampleEs": "Hubo una caída drástica en los errores después de agregar validación.",
+      "equivalentEs": "drástica"
     },
     {
       "guid": "b2v-087",
@@ -965,7 +1171,9 @@
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "collocation": "Give explicit instructions so",
       "phrasalVerb": "keep up with (mantener el ritmo)",
-      "wordFamily": "explicit (forma base), related explicit forms"
+      "wordFamily": "explicit (forma base), related explicit forms",
+      "exampleEs": "Da instrucciones explícitas para que ningún paso quede librado a suposiciones.",
+      "equivalentEs": "explícitas"
     },
     {
       "guid": "b2v-088",
@@ -976,7 +1184,9 @@
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "collocation": "now feasible",
       "phrasalVerb": "look forward to (esperar con ilusión)",
-      "wordFamily": "feasible (forma base), related feasible forms"
+      "wordFamily": "feasible (forma base), related feasible forms",
+      "exampleEs": "Ejecutar el modelo sin conexión en un computador portátil ahora es factible.",
+      "equivalentEs": "factible"
     },
     {
       "guid": "b2v-089",
@@ -987,7 +1197,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "is fundamental before writing",
       "phrasalVerb": "make up for (compensar)",
-      "wordFamily": "fundamental (adj), fundamentally (adv), fundamentality (n)"
+      "wordFamily": "fundamental (adj), fundamentally (adv), fundamentality (n)",
+      "exampleEs": "Comprender la sintaxis básica es fundamental antes de escribir scripts.",
+      "equivalentEs": "fundamental"
     },
     {
       "guid": "b2v-090",
@@ -998,7 +1210,9 @@
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "usually gradual",
       "phrasalVerb": "take over (asumir el control)",
-      "wordFamily": "gradual (adj), gradually (adv), graduality (n)"
+      "wordFamily": "gradual (adj), gradually (adv), graduality (n)",
+      "exampleEs": "La mejora notable en la comprensión auditiva suele ser gradual.",
+      "equivalentEs": "gradual"
     },
     {
       "guid": "b2v-091",
@@ -1009,7 +1223,9 @@
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "are inevitable when typing",
       "phrasalVerb": "bring up (mencionar / criar)",
-      "wordFamily": "inevitable (forma base), related inevitable forms"
+      "wordFamily": "inevitable (forma base), related inevitable forms",
+      "exampleEs": "Los errores tipográficos ocasionales son inevitables al escribir rápido.",
+      "equivalentEs": "inevitables"
     },
     {
       "guid": "b2v-092",
@@ -1020,7 +1236,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Our initial estimate of",
       "phrasalVerb": "carry out (llevar a cabo)",
-      "wordFamily": "initial (adj), initially (adv), initiality (n)"
+      "wordFamily": "initial (adj), initially (adv), initiality (n)",
+      "exampleEs": "Nuestra estimación inicial del tamaño de almacenamiento fue demasiado alta.",
+      "equivalentEs": "inicial"
     },
     {
       "guid": "b2v-093",
@@ -1031,7 +1249,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Intense heat delayed",
       "phrasalVerb": "come across (encontrarse por casualidad)",
-      "wordFamily": "intense (forma base), related intense forms"
+      "wordFamily": "intense (forma base), related intense forms",
+      "exampleEs": "El calor intenso retrasó la construcción al aire libre hasta el otoño.",
+      "equivalentEs": "intenso"
     },
     {
       "guid": "b2v-094",
@@ -1042,7 +1262,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "compact moreover it works",
       "phrasalVerb": "cut down on (reducir el consumo)",
-      "wordFamily": "moreover (forma base), related moreover forms"
+      "wordFamily": "moreover (forma base), related moreover forms",
+      "exampleEs": "El formato es compacto; además, funciona sin conexión.",
+      "equivalentEs": "además"
     },
     {
       "guid": "b2v-095",
@@ -1053,7 +1275,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "steep nevertheless we reached",
       "phrasalVerb": "figure out (descifrar)",
-      "wordFamily": "nevertheless (forma base), related nevertheless forms"
+      "wordFamily": "nevertheless (forma base), related nevertheless forms",
+      "exampleEs": "El sendero era empinado; sin embargo, llegamos a la cima.",
+      "equivalentEs": "sin embargo"
     },
     {
       "guid": "b2v-096",
@@ -1064,7 +1288,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Use precise timestamps when",
       "phrasalVerb": "get over (superar)",
-      "wordFamily": "precise (v), precisation (n)"
+      "wordFamily": "precise (v), precisation (n)",
+      "exampleEs": "Usa marcas de tiempo precisas al registrar el historial de repasos.",
+      "equivalentEs": "precisas"
     },
     {
       "guid": "b2v-097",
@@ -1075,7 +1301,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "only relevant examples in",
       "phrasalVerb": "keep up with (mantener el ritmo)",
-      "wordFamily": "relevant (forma base), related relevant forms"
+      "wordFamily": "relevant (forma base), related relevant forms",
+      "exampleEs": "Incluye solo ejemplos pertinentes en el resumen.",
+      "equivalentEs": "pertinentes"
     },
     {
       "guid": "b2v-098",
@@ -1086,7 +1314,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "a significant improvement in",
       "phrasalVerb": "look forward to (esperar con ilusión)",
-      "wordFamily": "significant (forma base), related significant forms"
+      "wordFamily": "significant (forma base), related significant forms",
+      "exampleEs": "Hubo una mejora significativa en la retención después de dos semanas.",
+      "equivalentEs": "significativa"
     },
     {
       "guid": "b2v-099",
@@ -1097,7 +1327,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "brought substantial savings in",
       "phrasalVerb": "make up for (compensar)",
-      "wordFamily": "substantial (adj), substantially (adv), substantiality (n)"
+      "wordFamily": "substantial (adj), substantially (adv), substantiality (n)",
+      "exampleEs": "La actualización trajo ahorros sustanciales en la duración de la batería.",
+      "equivalentEs": "sustanciales"
     },
     {
       "guid": "b2v-100",
@@ -1108,7 +1340,9 @@
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "collocation": "achieved widespread adoption across",
       "phrasalVerb": "take over (asumir el control)",
-      "wordFamily": "widespread (forma base), related widespread forms"
+      "wordFamily": "widespread (forma base), related widespread forms",
+      "exampleEs": "El trabajo remoto ha logrado una adopción generalizada en todos los sectores.",
+      "equivalentEs": "generalizada"
     }
   ]
 }
