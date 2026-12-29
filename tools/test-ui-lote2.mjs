@@ -106,7 +106,9 @@ try {
   await page.waitForSelector(".tel335-diagram-svg");
   const topbarH = await page.evaluate(() => Math.round(document.querySelector(".topbar").getBoundingClientRect().height));
   assert.ok(topbarH <= 62, `Topbar debe mantenerse en una fila en escritorio (altura=${topbarH}px)`);
-  assert.equal(await page.locator(".tel335-lesson header .opt-stat-chip").count(), 2, "Solo 2 chips en encabezado sin repetir reparto");
+  assert.equal(await page.locator(".tel335-lesson header .opt-stat-chip").count(), 1, "Solo el chip de ticket en encabezado (sin tiempo editorial)");
+  assert.match((await page.locator(".tel335-lesson header .opt-stat-chip").first().innerText()).trim(), /^Ticket:/);
+  assert.equal(/Estudio activo|\b\d+\s*min\b/i.test(await page.locator(".tel335-lesson header").innerText()), false, "Sin tiempos editoriales en encabezado");
   await page.locator('.tel335-step-btn[data-step-select="2"]').click();
   assert.equal(await page.locator('.tel335-step-btn[data-step-select="2"]').getAttribute("aria-pressed"), "true");
   const firstTelQuiz = page.locator(".tel335-quiz-list input[type='radio']").first();

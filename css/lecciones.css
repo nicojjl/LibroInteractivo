@@ -2366,7 +2366,7 @@ main:has(.welcome-page) > :is(.chapter-actions, .chapter-pager) { display: none;
 .opt-sections-flow {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 2.55rem;
   min-width: 0;
   max-width: 100%;
 }
@@ -2384,7 +2384,7 @@ main:has(.welcome-page) > :is(.chapter-actions, .chapter-pager) { display: none;
 }
 
 .opt-block-practica {
-  padding: clamp(0.85rem, 2vw, 1.15rem);
+  padding: 1.4rem 1.25rem;
 }
 
 .opt-focus-primary {

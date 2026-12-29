@@ -634,13 +634,6 @@
         `
       : "";
 
-    const est = lesson.estimatedMinutes;
-    const estChips = est
-      ? html`
-          <span class="opt-stat-chip"><strong>Estudio activo:</strong> ${est.lectura + est.ejemplo + est.resolucion + est.correccion} min (Lect. ${est.lectura} + Ej. ${est.ejemplo} + Res. ${est.resolucion} + Corr. ${est.correccion})</span>
-        `
-      : html`<span class="opt-stat-chip"><strong>Meta:</strong> ${lesson.durationMinutes} min</span>`;
-
     const quizBlocks = (lesson.practice.quiz || []).map((q) => {
       const opts = q.options.map((o) => html`
         <label class="quiz-option">
@@ -656,8 +649,6 @@
         </fieldset>
       `;
     });
-
-    const ts = lesson.timeSplit || { planteamiento: 5, explicacionVisual: 8, analisisCaso: 7, practica: 5 };
 
     PyBook.setSafeHtml(
       els.article,

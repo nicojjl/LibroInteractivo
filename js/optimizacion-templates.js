@@ -620,7 +620,7 @@
                       <figcaption>Gráfico de <code>2x₁ + x₂ ≤ 10</code>: (2, 3) dentro, (3, 4) borde y (4, 4) fuera.</figcaption>
                     </figure>` : ""}
                   <div class="opt-intro-gloss-box" data-opt-gloss-box hidden></div>
-                  ${spec.introduccion.summary?.length ? html`
+                  ${lesson.id === "opt-o0-2" && spec.introduccion.summary?.length ? html`
                   <div class="opt-intro-map">
                     <p class="opt-review-kicker">Claves del ejemplo</p>
                     <dl>${spec.introduccion.summary.map((item) => {
@@ -630,8 +630,9 @@
                   </div>` : ""}
                 </aside>` : ""}
               </div>
-              ${spec.introduccion.summary?.length && lesson.id !== "opt-o0-2" && !spec.introduccion.glossaryTerms?.length ? html`
-                <div class="opt-intro-summary-strip" aria-label="Claves del ejemplo">
+              ${spec.introduccion.summary?.length && lesson.id !== "opt-o0-2" ? html`
+                <div class="opt-intro-map opt-intro-summary-strip" aria-label="Claves del ejemplo">
+                  <p class="opt-review-kicker">Claves del ejemplo</p>
                   <dl>${spec.introduccion.summary.map((item) => {
                     const colon = item.indexOf(": ");
                     return html`<div><dt>${item.slice(0, colon)}</dt><dd>${item.slice(colon + 2)}</dd></div>`;
