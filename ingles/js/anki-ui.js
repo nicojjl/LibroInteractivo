@@ -883,38 +883,6 @@
       }
     }
 
-    async function warmTopicAssetsOffline(topic) {
-      if (!topic || !topic.scenes) return;
-      const relUrls = [A1_TOPICS_URL, ...Object.values(topic.scenes)];
-      const absUrls = [...new Set(relUrls.map((u) => assetUrl(u)))];
-      // Pedir a SW si está activo
-      if (typeof navigator !== "undefined" && navigator.serviceWorker && navigator.serviceWorker.controller) {
-        try {
-          const swUrls = relUrls.map((u) => String(u).replace(/^\.\.\//, "ingles/"));
-          navigator.serviceWorker.controller.postMessage({ type: "CACHE_ANKI_DECK", urls: [...new Set(swUrls)] });
-        } catch {
-          // Ignorar error de mensajería SW
-        }
-      }
-      // Cachear también directamente en pybook-ingles para asegurar uso offline inmediato tras abrir el tema
-      const cacheApi = (win && win.caches) || (typeof caches !== "undefined" ? caches : null);
-      if (cacheApi && typeof cacheApi.open === "function" && typeof fetch === "function") {
-        try {
-          const cache = await cacheApi.open("pybook-ingles");
-          await Promise.allSettled(
-            absUrls.map(async (url) => {
-              const hit = await cache.match(url);
-              if (hit) return;
-              const resp = await fetch(url, { signal });
-              if (resp && resp.ok) await cache.put(url, resp);
-            })
-          );
-        } catch {
-          // Si no hay red o cuota disponible, usar caché existente sin bloquear
-        }
-      }
-    }
-
     async function openDeckTopics(deckId) {
       state.confirmDeleteDeckId = null;
       state.topicsDeckId = deckId;
@@ -949,7 +917,6 @@
       const cards = getTopicVocabCards(topic, groupId);
       if (cards.length === 0) return;
       const groupObj = groupId !== "all" ? (topic.groups || []).find((g) => g.id === groupId) : null;
-      warmTopicAssetsOffline(topic);
       startStudy(topic.deckId, {
         cardIdSet: new Set(cards.map((c) => c.id)),
         topicId: topic.id,
@@ -2589,6 +2556,7 @@
       ]);
       const stageChildren = [meta];
 
+      const isVisualPrompt = !isListening && Boolean(getTopicItemForCard(card)?.sceneUrl);
       if (isListening) {
         if (!meta.textContent?.includes("Dictado")) {
           meta.appendChild(el("span", { className: "anki-card-meta anki-dictation-pill", textContent: "Dictado" }));
@@ -2870,30 +2838,37 @@
         const topicInfo = getTopicItemForCard(card);
         if (topicInfo && topicInfo.sceneUrl) {
           stageChildren.push(createSceneFigure(topicInfo));
-        }
-        const frontNode = renderSafeRichContent(doc, win, card.front, state.activeCardMediaUrls, "anki-card-front");
-        stageChildren.push(el("div", { className: "anki-card-prompt" }, [
-          frontNode,
-          ...(fields.ipa ? [el("p", { className: "anki-ipa", textContent: fields.ipa })] : []),
-        ]));
-        if (!card.audioRef && win.speechSynthesis && win.SpeechSynthesisUtterance && frontNode.textContent.trim()) {
-          const listen = el("button", { type: "button", className: "anki-btn anki-pronounce", textContent: "Escuchar" });
-          listen.addEventListener("click", () => {
-            const utterance = new win.SpeechSynthesisUtterance(frontNode.textContent.trim());
-            utterance.lang = "en-US";
-            win.speechSynthesis.cancel();
-            win.speechSynthesis.speak(utterance);
-          });
-          meta.appendChild(listen);
-        }
-        if (card.audioRef && state.activeCardMediaUrls.has(card.audioRef)) {
-          const audioEl = el("audio", {
-            controls: "controls",
-            preload: "none",
-            src: state.activeCardMediaUrls.get(card.audioRef),
-            "aria-label": "Audio de tarjeta",
-          });
-          stageChildren.push(el("div", { className: "anki-card-media" }, [audioEl]));
+          stageChildren.push(el("p", {
+            className: "anki-visual-prompt",
+            textContent: "¿Cómo se dice en inglés lo señalado?",
+          }));
+        } else {
+          const frontNode = renderSafeRichContent(doc, win, card.front, state.activeCardMediaUrls, "anki-card-front");
+          stageChildren.push(el("div", { className: "anki-card-prompt" }, [
+            frontNode,
+            ...(fields.ipa ? [el("p", { className: "anki-ipa", textContent: fields.ipa })] : []),
+          ]));
+          if (!card.audioRef && win.speechSynthesis && win.SpeechSynthesisUtterance && frontNode.textContent.trim()) {
+            const listen = el("button", { type: "button", className: "anki-btn anki-pronounce", textContent: "Escuchar" });
+            listen.addEventListener("click", () => {
+              const utterance = new win.SpeechSynthesisUtterance(frontNode.textContent.trim());
+              const resolved = resolvePronunciationVariant("auto", win.speechSynthesis.getVoices?.() || [], "en-US");
+              utterance.lang = resolved.actualLang;
+              if (resolved.voice) utterance.voice = resolved.voice;
+              win.speechSynthesis.cancel();
+              win.speechSynthesis.speak(utterance);
+            });
+            meta.appendChild(listen);
+          }
+          if (card.audioRef && state.activeCardMediaUrls.has(card.audioRef)) {
+            const audioEl = el("audio", {
+              controls: "controls",
+              preload: "none",
+              src: state.activeCardMediaUrls.get(card.audioRef),
+              "aria-label": "Audio de tarjeta",
+            });
+            stageChildren.push(el("div", { className: "anki-card-media" }, [audioEl]));
+          }
         }
       }
 
@@ -2977,6 +2952,24 @@
             answerNodes.push(el("p", { className: "anki-card-example", textContent: note.fields.translation }));
           }
         } else {
+          if (isVisualPrompt) {
+            const revealedWord = renderSafeRichContent(doc, win, card.front, state.activeCardMediaUrls, "anki-card-front anki-visual-word");
+            const wordRowChildren = [revealedWord];
+            if (!card.audioRef && win.speechSynthesis && win.SpeechSynthesisUtterance && revealedWord.textContent.trim()) {
+              const listen = el("button", { type: "button", className: "anki-btn anki-pronounce", textContent: "Escuchar" });
+              listen.addEventListener("click", () => {
+                const utterance = new win.SpeechSynthesisUtterance(revealedWord.textContent.trim());
+                const resolved = resolvePronunciationVariant("auto", win.speechSynthesis.getVoices?.() || [], "en-US");
+                utterance.lang = resolved.actualLang;
+                if (resolved.voice) utterance.voice = resolved.voice;
+                win.speechSynthesis.cancel();
+                win.speechSynthesis.speak(utterance);
+              });
+              wordRowChildren.push(listen);
+            }
+            answerNodes.push(el("div", { className: "anki-visual-reveal-head" }, wordRowChildren));
+            if (fields.ipa) answerNodes.push(el("p", { className: "anki-ipa", textContent: fields.ipa }));
+          }
           answerNodes.push(el("div", { className: "anki-meaning" }, [
             el("span", { className: "anki-meaning-label", textContent: fields.exampleSentence || (Array.isArray(fields.examples) && fields.examples.length) ? "Significado" : "Respuesta" }),
             renderSafeRichContent(doc, win, card.back, state.activeCardMediaUrls, "anki-card-back"),
