@@ -256,6 +256,85 @@
       next ? el("a", { href: `#${next.id}`, text: `${next.title} →` }) : el("a", { href: `#${FINAL_EXAM_ID}`, text: "Certamen final →" }),
     ]));
     article.textContent = ""; article.appendChild(shell);
+
+    if (lesson.id === "aed-m02-l2") {
+      mountColaCircular(shell);
+    }
+  }
+
+  let colaCache = null;
+  async function mountColaCircular(shell) {
+    if (!colaCache) {
+      const r = await fetch("aed/data/cola-circular-c.json");
+      if (!r.ok) return;
+      colaCache = await r.json();
+    }
+    const sec = el("section", { class: "aed-section", "data-aed-practice": "cola-circular" });
+    sec.appendChild(el("h2", { text: colaCache.title || "Cola circular en C" }));
+    sec.appendChild(el("p", { style: "margin:0;color:var(--fg-muted);font-size:0.9rem;", text: "Modalidad: traza interactiva en navegador + código C de referencia (verificado localmente con gcc; el navegador no compila C)." }));
+    sec.appendChild(el("p", { style: "margin:0.4rem 0;", text: colaCache.memoryModel?.description || "" }));
+    sec.appendChild(el("div", { class: "aed-callout", text: `Invariante: ${colaCache.invariant?.statement || ""}` }));
+
+    const trace = colaCache.manualTraceCap4 || [];
+    let stepIdx = 0;
+    const stepStatus = el("div", { class: "aed-status", role: "status", "aria-live": "polite" });
+    const cellsWrap = el("div", { style: "display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0.5rem;margin:0.6rem 0;" });
+    const predInput = el("input", { type: "text", placeholder: "Predice head, tail, count del siguiente paso (ej: 1,0,3)", "aria-label": "Predicción de head, tail, count", style: "flex:1 1 220px;padding:0.45rem 0.65rem;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--fg);" });
+    const btnRow = el("div", { class: "aed-btn-row" });
+
+    function drawStep() {
+      const s = trace[stepIdx] || trace[0];
+      if (!s) return;
+      cellsWrap.textContent = "";
+      (s.buf || []).forEach((val, idx) => {
+        const marks = [];
+        if (idx === s.head) marks.push("H");
+        if (idx === s.tail) marks.push("T");
+        cellsWrap.appendChild(el("div", { style: "padding:0.55rem;border:1px solid var(--border);border-radius:8px;text-align:center;background:var(--bg);" }, [
+          el("div", { style: "font-size:0.75rem;color:var(--fg-muted);", text: `buf[${idx}]${marks.length ? ` (${marks.join("/")})` : ""}` }),
+          el("div", { style: "font-weight:700;font-family:var(--font-mono,ui-monospace,monospace);", text: String(val) }),
+        ]));
+      });
+      stepStatus.textContent = `Paso ${s.step}/${trace.length - 1} · ${s.op} → head=${s.head}, tail=${s.tail}, count=${s.count}. ${s.note}`;
+    }
+
+    btnRow.append(
+      predInput,
+      el("button", { type: "button", class: "aed-btn", text: "Anterior", onclick: () => { stepIdx = Math.max(0, stepIdx - 1); drawStep(); } }),
+      el("button", { type: "button", class: "aed-btn aed-btn-primary", text: "Siguiente paso", onclick: () => { stepIdx = Math.min(trace.length - 1, stepIdx + 1); drawStep(); } }),
+      el("button", { type: "button", class: "aed-btn", text: "Reiniciar", onclick: () => { stepIdx = 0; predInput.value = ""; drawStep(); } }),
+    );
+    sec.append(el("h3", { style: "margin:0.75rem 0 0.35rem;", text: "Traza paso a paso (cap = 4)" }), btnRow, cellsWrap, stepStatus);
+    drawStep();
+
+    if (colaCache.cSource) {
+      sec.appendChild(el("details", { class: "aed-card aed-details", style: "margin-top:0.75rem;" }, [
+        el("summary", { text: "Ver código C completo con aserciones de invariante (cSource)" }),
+        el("pre", { class: "aed-code", text: colaCache.cSource }),
+      ]));
+    }
+
+    if (colaCache.progression?.length) {
+      const w = el("div", { class: "aed-table-wrap", style: "margin-top:0.75rem;" });
+      const t = el("table", { class: "aed-table" });
+      t.appendChild(el("thead", {}, [el("tr", {}, ["Tema", "Invariante", "Costo clave", "Prueba mínima"].map((h) => el("th", { text: h })))]));
+      const tb = el("tbody");
+      colaCache.progression.forEach((p) => {
+        tb.appendChild(el("tr", {}, [
+          el("td", { text: p.topic }),
+          el("td", { text: p.invariant }),
+          el("td", { text: Object.entries(p.costs || {}).map(([k, v]) => `${k}: ${v}`).join(" · ") }),
+          el("td", { text: p.keyTest }),
+        ]));
+      });
+      t.appendChild(tb);
+      w.appendChild(t);
+      sec.append(el("h3", { style: "margin:0.85rem 0 0.35rem;", text: "Progresión: árboles, heaps y grafos" }), w);
+    }
+
+    const footer = shell.querySelector(".aed-footer");
+    if (footer) shell.insertBefore(sec, footer);
+    else shell.appendChild(sec);
   }
 
   async function renderExam(article, id) {
