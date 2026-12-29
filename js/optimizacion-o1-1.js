@@ -627,6 +627,21 @@ print(res.x, -res.fun)  # [15. 10.] 65.0</code></pre>
       PyBook.optTemplates.mountOptStepper(article.querySelector("#opt-o1-1-anim"), O11_ANIMATION);
       mountO11Guided(article.querySelector("#opt-o1-1-prac"));
       mountO11Exercises(article.querySelector("#opt-o1-1-ejercicios"));
+      const exRoot = article.querySelector("#opt-o1-1-ejercicios");
+      if (exRoot && !article.querySelector("#opt-o1-1-hoja-blanca")) {
+        const { html } = PyBook._ctx;
+        const box = document.createElement("details");
+        box.id = "opt-o1-1-hoja-blanca";
+        box.className = "opt-card";
+        PyBook.setSafeHtml(
+          box,
+          html`<summary><strong>Práctica desde hoja en blanco (sin variables dadas): Taller de kits + variante MILP</strong></summary>
+            <p>Un taller arma kits Básico (2 h ensamblaje, 45 min prueba, venta $50 mil, costo variable $38 mil, mínimo 4) y Pro (3 h ensamblaje, 30 min prueba, venta $42 mil, costo variable $22 mil, mínimo 2). Disponibilidad semanal: 36 h ensamblaje y 12 h prueba. Define conjuntos, parámetros, variables con unidad y dominio, objetivo y restricciones.</p>
+            <p><strong>Contraste (modelo factible, objetivo erróneo):</strong> maximizar ingresos brutos (<code>50x_B + 42x_P</code>) cumple todas las cotas pero elige <code>(14.4, 2.4)</code> con margen real <code>$220.8</code> mil, perdiendo <code>$13.87</code> mil/sem frente al óptimo de margen neto <code>(4, 28/3) → $234.67</code> mil.</p>
+            <p><strong>Variante (setup fijo + binarias):</strong> con costos fijos <code>(30, 40)</code> mil y demanda condicional <code>x_i ≥ d_i y_i</code>, el óptimo cambia a producir solo Pro: <code>(0, 12, y_B=0, y_P=1) → $200</code> mil vs. <code>$162</code> mil activando ambas líneas. La rúbrica separa error de modelo (90 pts) de error aritmético (10 pts).</p>`
+        );
+        exRoot.after(box);
+      }
     },
   };
 })();

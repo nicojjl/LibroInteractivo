@@ -1,0 +1,44 @@
+{
+  "id": "opt-o1-1-hoja-blanca",
+  "version": 1,
+  "titulo": "Piloto desde hoja en blanco: Taller de kits (sin variables dadas)",
+  "enunciado": "Un taller arma dos tipos de kits (Básico y Pro) cada semana. Básico requiere 2 h de ensamblaje y 45 min de prueba; se vende a $50 mil con costo variable de $38 mil y tiene demanda mínima de 4 kits. Pro requiere 3 h de ensamblaje y 30 min de prueba; se vende a $42 mil con costo variable de $22 mil y tiene demanda mínima de 2 kits. Se dispone de 36 h de ensamblaje y 12 h de prueba semanales. Formula el modelo completo desde cero para maximizar la ganancia semanal.",
+  "conjuntos": [
+    "I = {Básico, Pro} (tipos de kit)"
+  ],
+  "parametros": [
+    "e_i [h/kit]: (2, 3); E = 36 [h/sem]",
+    "t_i [min/kit]: (45, 30) o [h/kit]: (0.75, 0.50); T = 720 [min/sem] (= 12 [h/sem])",
+    "p_i [mil CLP/kit]: (50, 42); c_i [mil CLP/kit]: (38, 22); margen m_i = p_i - c_i = (12, 20)",
+    "d_i [kits/sem]: (4, 2)"
+  ],
+  "variables": "x_i >= 0 [kits/sem] para todo i en I (versión continua base; versión entera x_i en Z>=0 si no se aceptan kits parciales).",
+  "objetivoCorrecto": "max Z = sum_{i in I} (p_i - c_i) x_i = 12 x_Básico + 20 x_Pro  [mil CLP/sem]",
+  "restricciones": [
+    "sum_i e_i x_i <= E  <=>  2 x_Básico + 3 x_Pro <= 36  [h/sem]",
+    "sum_i t_i x_i <= T  <=>  45 x_Básico + 30 x_Pro <= 720  [min/sem]  (equivalente: 0.75 x_Básico + 0.5 x_Pro <= 12 [h/sem])",
+    "x_i >= d_i  <=>  x_Básico >= 4, x_Pro >= 2  [kits/sem]",
+    "x_i >= 0  [kits/sem]"
+  ],
+  "solucionVerificada": {
+    "optimo": "x_Básico = 4, x_Pro = 28/3 (~9.33), Z* = 704/3 (~234.67 mil CLP/sem)",
+    "chequeoUnidades": "ens = 36 h <= 36 h; prueba = 460 min <= 720 min (7.67 h <= 12 h)"
+  },
+  "modeloFactibleObjetivoErroneo": {
+    "expresion": "max Z_err = 50 x_Básico + 42 x_Pro  (ingresos brutos, omite costos variables)",
+    "solucion": "x_Básico = 72/5 (14.4), x_Pro = 12/5 (2.4) — factible, ingreso = 820.8 mil CLP",
+    "margenReal": "220.8 mil CLP (pérdida de 13.87 mil CLP/sem respecto del óptimo real)"
+  },
+  "varianteCambioSupuesto": {
+    "cambio": "Se añaden costos fijos de arranque F = (30, 40) mil CLP si se produce cada línea, producción entera y demanda mínima solo si la línea se activa.",
+    "adaptacion": "Introducir binarias y_i in {0,1} y cotas M = (18, 12): x_i <= M_i y_i, x_i >= d_i y_i, max Z = 12 x_B + 20 x_P - 30 y_B - 40 y_P.",
+    "optimo": "(x_B=0, x_P=12, y_B=0, y_P=1) -> $200 mil CLP (vs. $162 mil CLP activando ambas en (6, 8))."
+  },
+  "rubrica": [
+    { "criterio": "Conjuntos, parámetros y unidades consistentes", "pts": 20, "nota": "Acepta minutos u horas mientras LHS y RHS coincidan." },
+    { "criterio": "Variables, dominio y unidades", "pts": 20, "nota": "Acepta nombres equivalentes (x_1/x_2 o x_B/x_P)." },
+    { "criterio": "Objetivo correcto (margen neto, no ingreso bruto)", "pts": 25, "nota": "Error de modelo si maximiza ingresos sin costos." },
+    { "criterio": "Restricciones completas y sentido correcto", "pts": 25, "nota": "Separar error de modelo (omitir cota o invertir <=/>=) de error aritmético." },
+    { "criterio": "Cálculo numérico del óptimo y chequeo dimensional", "pts": 10, "nota": "Error aritmético descuenta aquí sin anular un modelo bien planteado." }
+  ]
+}
