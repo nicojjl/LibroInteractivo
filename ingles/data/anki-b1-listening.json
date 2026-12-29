@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": 2,
+  "version": 3,
   "deckId": "deck:b1-listening-40",
-  "title": "B1 · Listening intermedio (40 tarjetas)",
-  "description": "Cuarenta oraciones de nivel B1 con conectores, condicionales y vocabulario intermedio para escuchar y transcribir.",
+  "title": "B1 · Listening intermedio (68 tarjetas)",
+  "description": "Dictado y comprensión auditiva B1 Preliminary por tema: anuncios, diálogos, mensajes de voz, cambios de cita y comparaciones con transcripción oculta hasta responder.",
   "level": "B1",
   "modelType": "listening",
   "author": "Nicolás Silva de la Rivera / LibroInteractivo",
@@ -17,7 +17,11 @@
       "acceptedAnswers": [
         "Although the deadline was tight, we managed to submit the report on time."
       ],
-      "translationEs": "Aunque el plazo era ajustado, logramos entregar el informe a tiempo."
+      "translationEs": "Aunque el plazo era ajustado, logramos entregar el informe a tiempo.",
+      "tags": [
+        "contar una experiencia",
+        "justificar"
+      ]
     },
     {
       "guid": "b1l-002",
@@ -27,7 +31,10 @@
         "I'd appreciate it if you could clarify the second part of the contract.",
         "I would appreciate it if you could clarify the second part of the contract."
       ],
-      "translationEs": "Te agradecería si pudieras aclarar la segunda parte del contrato."
+      "translationEs": "Te agradecería si pudieras aclarar la segunda parte del contrato.",
+      "tags": [
+        "pedir aclaración"
+      ]
     },
     {
       "guid": "b1l-003",
@@ -47,7 +54,10 @@
         "We couldn't afford to rent an office downtown, so we worked remotely.",
         "We could not afford to rent an office downtown, so we worked remotely."
       ],
-      "translationEs": "No podíamos costear arrendar una oficina en el centro, así que trabajamos de forma remota."
+      "translationEs": "No podíamos costear arrendar una oficina en el centro, así que trabajamos de forma remota.",
+      "tags": [
+        "justificar"
+      ]
     },
     {
       "guid": "b1l-005",
@@ -57,7 +67,10 @@
         "Do you happen to know whether the conference starts at nine or ten?",
         "Do you happen to know whether the conference starts at 9 or 10?"
       ],
-      "translationEs": "¿Sabes por casualidad si la conferencia empieza a las nueve o a las diez?"
+      "translationEs": "¿Sabes por casualidad si la conferencia empieza a las nueve o a las diez?",
+      "tags": [
+        "pedir aclaración"
+      ]
     },
     {
       "guid": "b1l-006",
@@ -66,7 +79,11 @@
       "acceptedAnswers": [
         "They decided to cancel the outdoor workshop because of the strong wind."
       ],
-      "translationEs": "Decidieron cancelar el taller al aire libre debido al viento fuerte."
+      "translationEs": "Decidieron cancelar el taller al aire libre debido al viento fuerte.",
+      "tags": [
+        "reprogramar",
+        "justificar"
+      ]
     },
     {
       "guid": "b1l-007",
@@ -77,7 +94,10 @@
         "If we leave twenty minutes earlier, we will avoid the worst traffic.",
         "If we leave 20 minutes earlier, we'll avoid the worst traffic."
       ],
-      "translationEs": "Si salimos veinte minutos antes, evitaremos el peor tráfico."
+      "translationEs": "Si salimos veinte minutos antes, evitaremos el peor tráfico.",
+      "tags": [
+        "sugerir"
+      ]
     },
     {
       "guid": "b1l-008",
@@ -86,7 +106,10 @@
       "acceptedAnswers": [
         "He apologized for forgetting to attach the updated schedule."
       ],
-      "translationEs": "Se disculpó por olvidar adjuntar el horario actualizado."
+      "translationEs": "Se disculpó por olvidar adjuntar el horario actualizado.",
+      "tags": [
+        "disculparse"
+      ]
     },
     {
       "guid": "b1l-009",
@@ -105,7 +128,10 @@
         "The committee wasn't convinced until they reviewed the independent survey.",
         "The committee was not convinced until they reviewed the independent survey."
       ],
-      "translationEs": "El comité no quedó convencido hasta que revisó la encuesta independiente."
+      "translationEs": "El comité no quedó convencido hasta que revisó la encuesta independiente.",
+      "tags": [
+        "discrepar con cortesía"
+      ]
     },
     {
       "guid": "b1l-011",
@@ -114,7 +140,11 @@
       "acceptedAnswers": [
         "Would you recommend taking the coastal road instead of the highway?"
       ],
-      "translationEs": "¿Recomendarías tomar el camino costero en lugar de la autopista?"
+      "translationEs": "¿Recomendarías tomar el camino costero en lugar de la autopista?",
+      "tags": [
+        "comparar",
+        "sugerir"
+      ]
     },
     {
       "guid": "b1l-012",
@@ -162,7 +192,11 @@
       "acceptedAnswers": [
         "Please confirm your attendance so we can prepare enough printed copies."
       ],
-      "translationEs": "Por favor confirma tu asistencia para que podamos preparar suficientes copias impresas."
+      "translationEs": "Por favor confirma tu asistencia para que podamos preparar suficientes copias impresas.",
+      "tags": [
+        "acordar",
+        "reprogramar"
+      ]
     },
     {
       "guid": "b1l-017",
@@ -220,7 +254,11 @@
       "acceptedAnswers": [
         "Could you remind me why the delivery was postponed until Thursday?"
       ],
-      "translationEs": "¿Podrías recordarme por qué se pospuso la entrega hasta el jueves?"
+      "translationEs": "¿Podrías recordarme por qué se pospuso la entrega hasta el jueves?",
+      "tags": [
+        "pedir aclaración",
+        "reprogramar"
+      ]
     },
     {
       "guid": "b1l-023",
@@ -239,7 +277,11 @@
         "I'd rather compare three options carefully before making a final decision.",
         "I would rather compare three options carefully before making a final decision."
       ],
-      "translationEs": "Prefiero comparar tres opciones con cuidado antes de tomar una decisión final."
+      "translationEs": "Prefiero comparar tres opciones con cuidado antes de tomar una decisión final.",
+      "tags": [
+        "comparar",
+        "opinar"
+      ]
     },
     {
       "guid": "b1l-025",
@@ -276,7 +318,11 @@
       "acceptedAnswers": [
         "In my opinion, honest feedback is more valuable than polite praise."
       ],
-      "translationEs": "En mi opinión, una retroalimentación honesta es más valiosa que un elogio cortés."
+      "translationEs": "En mi opinión, una retroalimentación honesta es más valiosa que un elogio cortés.",
+      "tags": [
+        "opinar",
+        "comparar"
+      ]
     },
     {
       "guid": "b1l-029",
@@ -342,7 +388,11 @@
         "Let's discuss the main advantages of keeping all data stored locally.",
         "Let us discuss the main advantages of keeping all data stored locally."
       ],
-      "translationEs": "Analicemos las principales ventajas de mantener todos los datos guardados localmente."
+      "translationEs": "Analicemos las principales ventajas de mantener todos los datos guardados localmente.",
+      "tags": [
+        "comparar",
+        "justificar"
+      ]
     },
     {
       "guid": "b1l-036",
@@ -390,6 +440,591 @@
         "Thank you for your patience while we resolved the connection issue."
       ],
       "translationEs": "Gracias por tu paciencia mientras resolvíamos el problema de conexión."
+    },
+    {
+      "guid": "b1l-041",
+      "level": "B1",
+      "activityType": "comprehension",
+      "speakerFormat": "Anuncio",
+      "target": "Attention passengers. The ten fifteen coast express to Brighton, originally scheduled for platform two, is now delayed by twenty-five minutes. The confirmed departure time is ten forty from platform four. Please use the footbridge.",
+      "prompt": "¿Cuál es la hora y andén CONFIRMADOS al final del anuncio?",
+      "options": [
+        {
+          "id": "a",
+          "text": "10:15 desde el andén 2"
+        },
+        {
+          "id": "b",
+          "text": "10:40 desde el andén 4"
+        },
+        {
+          "id": "c",
+          "text": "10:25 desde el andén 4"
+        }
+      ],
+      "correctOptionId": "b",
+      "answerExplanation": "El anuncio menciona primero las 10:15 en el andén 2, pero luego confirma: «The confirmed departure time is ten forty from platform four».",
+      "translationEs": "Atención pasajeros. El expreso de la costa de las 10:15 a Brighton, programado originalmente en el andén 2, ahora tiene un retraso de 25 minutos. La hora de salida confirmada es las 10:40 desde el andén 4. Por favor usen el puente peatonal.",
+      "tags": [
+        "reprogramar",
+        "pedir aclaración"
+      ]
+    },
+    {
+      "guid": "b1l-042",
+      "level": "B1",
+      "activityType": "comprehension",
+      "speakerFormat": "Diálogo",
+      "target": "Excuse me, does this round-trip ticket allow me to take an earlier train back? Yes, off-peak return tickets are flexible after nine thirty in the morning, but you must keep your seat reservation for the afternoon service if it's full.",
+      "prompt": "¿Qué condición menciona el empleado sobre volver en un tren anterior?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Solo es válido si pagas un boleto nuevo."
+        },
+        {
+          "id": "b",
+          "text": "Puedes viajar después de las 9:30, pero mantén la reserva si va lleno."
+        },
+        {
+          "id": "c",
+          "text": "No se permiten cambios en pasajes de ida y vuelta."
+        }
+      ],
+      "correctOptionId": "b",
+      "answerExplanation": "Se indica flexibilidad «after nine thirty in the morning», con la condición de conservar la reserva si el tren va lleno.",
+      "translationEs": "Disculpe, ¿este pasaje de ida y vuelta me permite tomar un tren antes de regreso? Sí, los boletos fuera de hora punta son flexibles después de las 9:30 de la mañana, pero debe mantener su reserva de asiento para el servicio de la tarde si está lleno.",
+      "tags": [
+        "pedir aclaración",
+        "reprogramar"
+      ]
+    },
+    {
+      "guid": "b1l-043",
+      "level": "B1",
+      "activityType": "dictation",
+      "speakerFormat": "Dictado",
+      "target": "We missed the connection, so the airline rebooked us for tomorrow morning.",
+      "acceptedAnswers": [
+        "We missed the connection, so the airline rebooked us for tomorrow morning."
+      ],
+      "translationEs": "Perdimos la conexión, así que la aerolínea nos reprogramó para mañana por la mañana.",
+      "tags": [
+        "contar una experiencia",
+        "reprogramar"
+      ]
+    },
+    {
+      "guid": "b1l-044",
+      "level": "B1",
+      "activityType": "dictation",
+      "speakerFormat": "Dictado",
+      "target": "Check the departure board before you walk down to the platform.",
+      "acceptedAnswers": [
+        "Check the departure board before you walk down to the platform."
+      ],
+      "translationEs": "Revisa el panel de salidas antes de bajar al andén.",
+      "tags": [
+        "pedir aclaración"
+      ]
+    },
+    {
+      "guid": "b1l-045",
+      "level": "B1",
+      "activityType": "comprehension",
+      "speakerFormat": "Anuncio",
+      "target": "Good afternoon. Boarding for flight two hundred and eight will now close ten minutes earlier than printed on your ticket. Please make your way to gate twelve right away.",
+      "prompt": "¿Cuál es la intención principal del anuncio?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Avisar que el vuelo fue cancelado."
+        },
+        {
+          "id": "b",
+          "text": "Pedir a los pasajeros que vayan pronto a la puerta 12 porque cierra antes."
+        },
+        {
+          "id": "c",
+          "text": "Informar un cambio en el límite de equipaje."
+        }
+      ],
+      "correctOptionId": "b",
+      "answerExplanation": "El embarque cierra diez minutos antes de lo impreso («ten minutes earlier») y pide ir de inmediato a la puerta 12.",
+      "translationEs": "Buenas tardes. El embarque del vuelo 208 cerrará ahora diez minutos antes de lo impreso en su boleto. Por favor diríjanse a la puerta doce de inmediato.",
+      "tags": [
+        "reprogramar"
+      ]
+    },
+    {
+      "guid": "b1l-046",
+      "level": "B1",
+      "activityType": "dictation",
+      "speakerFormat": "Dictado",
+      "target": "Buying a round-trip ticket is cheaper than paying two single fares.",
+      "acceptedAnswers": [
+        "Buying a round-trip ticket is cheaper than paying two single fares."
+      ],
+      "translationEs": "Comprar un pasaje de ida y vuelta es más barato que pagar dos tarifas sencillas.",
+      "tags": [
+        "comparar"
+      ]
+    },
+    {
+      "guid": "b1l-047",
+      "level": "B1",
+      "activityType": "comprehension",
+      "speakerFormat": "Mensaje de voz",
+      "target": "Hi Sam, it's Marta. My landlord just called to say the plumber is running late and won't finish fixing the sink until around seven. I don't want to leave the apartment empty, so could we push dinner back to eight thirty, or meet at the café on Oak Avenue instead?",
+      "prompt": "¿Qué se deduce del mensaje de Marta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Marta quiere cancelar la cena definitivamente."
+        },
+        {
+          "id": "b",
+          "text": "Marta debe esperar al gasfiter y propone cenar más tarde o cambiar de lugar."
+        },
+        {
+          "id": "c",
+          "text": "Marta ya terminó de arreglar el lavaplatos sola."
+        }
+      ],
+      "correctOptionId": "b",
+      "answerExplanation": "No puede dejar el departamento solo («won't finish... until around seven»), así que propone mover la cena a las 8:30 o verse en el café.",
+      "translationEs": "Hola Sam, soy Marta. Mi arrendador me acaba de llamar para decir que el gasfiter viene atrasado y no terminará de arreglar el lavaplatos hasta cerca de las siete. No quiero dejar el departamento solo, ¿podemos correr la cena para las ocho y media o vernos en el café de Oak Avenue?",
+      "tags": [
+        "disculparse",
+        "reprogramar",
+        "sugerir"
+      ]
+    },
+    {
+      "guid": "b1l-048",
+      "level": "B1",
+      "activityType": "dictation",
+      "speakerFormat": "Dictado",
+      "target": "Sorry, I can't make it on Friday. Could we reschedule to Sunday instead?",
+      "acceptedAnswers": [
+        "Sorry, I can't make it on Friday. Could we reschedule to Sunday instead?",
+        "Sorry, I cannot make it on Friday. Could we reschedule to Sunday instead?"
+      ],
+      "translationEs": "Disculpa, no puedo ir el viernes. ¿Podríamos reprogramar para el domingo?",
+      "tags": [
+        "disculparse",
+        "reprogramar",
+        "sugerir"
+      ]
+    },
+    {
+      "guid": "b1l-049",
+      "level": "B1",
+      "activityType": "comprehension",
+      "speakerFormat": "Diálogo",
+      "target": "I noticed we're out of dish soap and the recycling bin is full. If you tidy up the kitchen, I'll take the bags downstairs and pick up soap on my way back. That works for me, thanks for helping!",
+      "prompt": "¿Qué acuerdan hacer ambos compañeros de departamento?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ambos salen a comprar jabón juntos."
+        },
+        {
+          "id": "b",
+          "text": "Uno ordena la cocina y el otro baja la basura y compra jabón."
+        },
+        {
+          "id": "c",
+          "text": "Dejarán todas las tareas para el fin de semana."
+        }
+      ],
+      "correctOptionId": "b",
+      "answerExplanation": "Reparten tareas explícitamente: «If you tidy up the kitchen, I'll take the bags downstairs and pick up soap».",
+      "translationEs": "Noté que nos quedamos sin lavaloza y el contenedor de reciclaje está lleno. Si ordenas la cocina, yo bajo las bolsas y compro lavaloza al volver. Me parece bien, ¡gracias por ayudar!",
+      "tags": [
+        "acordar",
+        "sugerir"
+      ]
+    },
+    {
+      "guid": "b1l-050",
+      "level": "B1",
+      "activityType": "dictation",
+      "speakerFormat": "Dictado",
+      "target": "Could you give me a hand moving this box before our guests arrive?",
+      "acceptedAnswers": [
+        "Could you give me a hand moving this box before our guests arrive?"
+      ],
+      "translationEs": "¿Podrías echarme una mano moviendo esta caja antes de que lleguen los invitados?",
+      "tags": [
+        "sugerir",
+        "pedir aclaración"
+      ]
+    },
+    {
+      "guid": "b1l-051",
+      "level": "B1",
+      "activityType": "comprehension",
+      "speakerFormat": "Conversación",
+      "target": "Hello, I bought this sweater online, and although I really like the color, the sleeves are too short. Do you want a refund? Actually, I'd rather exchange it for a medium if you have one in stock. Let me check—yes, we have one medium left in navy blue.",
+      "prompt": "¿Qué decide finalmente el cliente?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pedir que le devuelvan el dinero (refund)."
+        },
+        {
+          "id": "b",
+          "text": "Cambiarlo por una talla mediana (exchange)."
+        },
+        {
+          "id": "c",
+          "text": "Quedarse con el suéter original."
+        }
+      ],
+      "correctOptionId": "b",
+      "answerExplanation": "El vendedor ofrece un reembolso, pero el cliente responde: «I'd rather exchange it for a medium».",
+      "translationEs": "Hola, compré este suéter en línea y, aunque me gusta mucho el color, las mangas me quedan cortas. ¿Quiere un reembolso? En realidad, prefiero cambiarlo por una talla mediana si tienen en existencia. Déjeme revisar... sí, nos queda una mediana en azul marino.",
+      "tags": [
+        "comparar",
+        "pedir aclaración",
+        "justificar"
+      ]
+    },
+    {
+      "guid": "b1l-052",
+      "level": "B1",
+      "activityType": "comprehension",
+      "speakerFormat": "Diálogo",
+      "target": "Good evening. Today's special comes with rice or roasted potatoes. I'll have the potatoes, please, and could I get the sauce on the side? Oh, sorry—let me double check: you wanted the salmon, right? Actually, I asked for the grilled chicken.",
+      "prompt": "¿Cuál fue la confusión entre lo ofrecido y lo elegido?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El cliente había pedido salmón y le trajeron pollo."
+        },
+        {
+          "id": "b",
+          "text": "El mesero anotó salmón, pero el cliente eligió pollo a la plancha."
+        },
+        {
+          "id": "c",
+          "text": "No había papas asadas disponibles."
+        }
+      ],
+      "correctOptionId": "b",
+      "answerExplanation": "El mesero preguntó «you wanted the salmon, right?» y el cliente corrigió: «Actually, I asked for the grilled chicken».",
+      "translationEs": "Buenas noches. El especial de hoy viene con arroz o papas asadas. Quiero las papas, por favor, ¿y podría poner la salsa aparte? Oh, disculpe, déjeme confirmar: usted quería salmón, ¿verdad? En realidad, pedí el pollo a la plancha.",
+      "tags": [
+        "pedir aclaración",
+        "disculparse"
+      ]
+    },
+    {
+      "guid": "b1l-053",
+      "level": "B1",
+      "activityType": "dictation",
+      "speakerFormat": "Dictado",
+      "target": "Because the charger was faulty, I asked the shop for a full refund.",
+      "acceptedAnswers": [
+        "Because the charger was faulty, I asked the shop for a full refund."
+      ],
+      "translationEs": "Como el cargador estaba defectuoso, pedí un reembolso completo en la tienda.",
+      "tags": [
+        "justificar"
+      ]
+    },
+    {
+      "guid": "b1l-054",
+      "level": "B1",
+      "activityType": "dictation",
+      "speakerFormat": "Dictado",
+      "target": "Check whether the service charge is already included in the bill.",
+      "acceptedAnswers": [
+        "Check whether the service charge is already included in the bill."
+      ],
+      "translationEs": "Revisa si el cargo por servicio ya está incluido en la cuenta.",
+      "tags": [
+        "pedir aclaración"
+      ]
+    },
+    {
+      "guid": "b1l-055",
+      "level": "B1",
+      "activityType": "comprehension",
+      "speakerFormat": "Llamada",
+      "target": "Hello, this is Greenview Clinic calling about your check-up on Wednesday at nine. Dr. Patel has to attend an emergency, so we've moved your appointment to Thursday at ten fifteen. Please call us back if that time doesn't work for you.",
+      "prompt": "¿Cuándo quedó finalmente el chequeo médico?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Miércoles a las 9:00"
+        },
+        {
+          "id": "b",
+          "text": "Jueves a las 10:15"
+        },
+        {
+          "id": "c",
+          "text": "Miércoles a las 10:15"
+        }
+      ],
+      "correctOptionId": "b",
+      "answerExplanation": "La clínica confirma el cambio: «we've moved your appointment to Thursday at ten fifteen».",
+      "translationEs": "Hola, llamamos de la clínica Greenview por su chequeo del miércoles a las nueve. El Dr. Patel debe atender una urgencia, así que movimos su cita al jueves a las diez y cuarto. Por favor llámenos si ese horario no le acomoda.",
+      "tags": [
+        "reprogramar",
+        "disculparse"
+      ]
+    },
+    {
+      "guid": "b1l-056",
+      "level": "B1",
+      "activityType": "dictation",
+      "speakerFormat": "Dictado",
+      "target": "My doctor advised me to cut down on coffee and get enough sleep.",
+      "acceptedAnswers": [
+        "My doctor advised me to cut down on coffee and get enough sleep."
+      ],
+      "translationEs": "Mi médico me aconsejó reducir el café y dormir lo suficiente.",
+      "tags": [
+        "sugerir",
+        "justificar"
+      ]
+    },
+    {
+      "guid": "b1l-057",
+      "level": "B1",
+      "activityType": "dictation",
+      "speakerFormat": "Dictado",
+      "target": "You need a prescription to pick up this medicine at the pharmacy.",
+      "acceptedAnswers": [
+        "You need a prescription to pick up this medicine at the pharmacy."
+      ],
+      "translationEs": "Necesitas una receta médica para retirar este medicamento en la farmacia.",
+      "tags": [
+        "pedir aclaración"
+      ]
+    },
+    {
+      "guid": "b1l-058",
+      "level": "B1",
+      "activityType": "comprehension",
+      "speakerFormat": "Entrevista",
+      "target": "To apply for this junior role, applicants must have strong spreadsheet skills. Knowing a second language isn't required, though it is definitely an advantage when communicating with partner offices.",
+      "prompt": "¿Qué es un REQUISITO obligatorio y qué es solo una VENTAJA?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Segundo idioma obligatorio; hojas de cálculo opcional."
+        },
+        {
+          "id": "b",
+          "text": "Hojas de cálculo obligatorio; segundo idioma es una ventaja."
+        },
+        {
+          "id": "c",
+          "text": "Ambos son requisitos obligatorios."
+        }
+      ],
+      "correctOptionId": "b",
+      "answerExplanation": "«must have strong spreadsheet skills» indica obligación; «isn't required, though it is definitely an advantage» marca preferencia.",
+      "translationEs": "Para postular a este puesto inicial, se debe tener buen manejo de hojas de cálculo. Saber un segundo idioma no es obligatorio, aunque definitivamente es una ventaja al comunicarse con oficinas asociadas.",
+      "tags": [
+        "comparar",
+        "justificar"
+      ]
+    },
+    {
+      "guid": "b1l-059",
+      "level": "B1",
+      "activityType": "dictation",
+      "speakerFormat": "Dictado",
+      "target": "Please submit your job application before the deadline on Friday.",
+      "acceptedAnswers": [
+        "Please submit your job application before the deadline on Friday."
+      ],
+      "translationEs": "Por favor envía tu postulación laboral antes de la fecha límite el viernes.",
+      "tags": [
+        "reprogramar"
+      ]
+    },
+    {
+      "guid": "b1l-060",
+      "level": "B1",
+      "activityType": "comprehension",
+      "speakerFormat": "Diálogo",
+      "target": "Should we join the outdoor running club or the indoor swimming group? I see your point about running being free, but the forecast shows rain all week. Good call—swimming costs a bit more, yet we won't have to cancel sessions because of the weather.",
+      "prompt": "¿Qué actividad eligen y cuál es la pista que justifica la decisión?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Correr afuera, porque no tiene costo."
+        },
+        {
+          "id": "b",
+          "text": "Natación bajo techo, porque el pronóstico anuncia lluvia toda la semana."
+        },
+        {
+          "id": "c",
+          "text": "Ninguna, prefieren esperar al próximo mes."
+        }
+      ],
+      "correctOptionId": "b",
+      "answerExplanation": "Eligen natación porque «the forecast shows rain all week» y así evitan cancelar sesiones por el clima.",
+      "translationEs": "¿Nos unimos al club de running al aire libre o al grupo de natación bajo techo? Entiendo tu punto sobre que correr es gratis, pero el pronóstico marca lluvia toda la semana. Buena idea: nadar cuesta un poco más, pero no tendremos que cancelar sesiones por el tiempo.",
+      "tags": [
+        "comparar",
+        "discrepar con cortesía",
+        "acordar",
+        "justificar"
+      ]
+    },
+    {
+      "guid": "b1l-061",
+      "level": "B1",
+      "activityType": "dictation",
+      "speakerFormat": "Dictado",
+      "target": "She decided to take up swimming after visiting the new sports center.",
+      "acceptedAnswers": [
+        "She decided to take up swimming after visiting the new sports center.",
+        "She decided to take up swimming after visiting the new sports centre."
+      ],
+      "translationEs": "Decidió empezar a nadar después de visitar el nuevo centro deportivo.",
+      "tags": [
+        "contar una experiencia"
+      ]
+    },
+    {
+      "guid": "b1l-062",
+      "level": "B1",
+      "activityType": "dictation",
+      "speakerFormat": "Dictado",
+      "target": "You can sign up for the weekend chess tournament online.",
+      "acceptedAnswers": [
+        "You can sign up for the weekend chess tournament online."
+      ],
+      "translationEs": "Puedes inscribirte en línea al torneo de ajedrez del fin de semana.",
+      "tags": [
+        "sugerir"
+      ]
+    },
+    {
+      "guid": "b1l-063",
+      "level": "B1",
+      "activityType": "comprehension",
+      "speakerFormat": "Indicaciones",
+      "target": "Walk straight along Main Street until you reach the crosswalk on Oak Avenue. The public library is on your left, directly opposite the post office. The pharmacy is just across the street from the library entrance.",
+      "prompt": "¿Dónde está ubicada la oficina postal (post office)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Justo frente a la biblioteca pública."
+        },
+        {
+          "id": "b",
+          "text": "Dos cuadras antes de Main Street."
+        },
+        {
+          "id": "c",
+          "text": "Dentro de la municipalidad."
+        }
+      ],
+      "correctOptionId": "a",
+      "answerExplanation": "El audio indica explícitamente: «The public library is on your left, directly opposite the post office».",
+      "translationEs": "Camina derecho por Main Street hasta llegar al cruce peatonal en Oak Avenue. La biblioteca pública está a tu izquierda, justo frente a la oficina postal. La farmacia está cruzando la calle desde la entrada de la biblioteca.",
+      "tags": [
+        "pedir aclaración"
+      ]
+    },
+    {
+      "guid": "b1l-064",
+      "level": "B1",
+      "activityType": "dictation",
+      "speakerFormat": "Dictado",
+      "target": "My browser freezes whenever I forget to close old tabs or install updates.",
+      "acceptedAnswers": [
+        "My browser freezes whenever I forget to close old tabs or install updates."
+      ],
+      "translationEs": "Mi navegador se congela cada vez que olvido cerrar pestañas antiguas o instalar actualizaciones.",
+      "tags": [
+        "justificar"
+      ]
+    },
+    {
+      "guid": "b1l-065",
+      "level": "B1",
+      "activityType": "dictation",
+      "speakerFormat": "Dictado",
+      "target": "Would you mind sending the PDF attachment again? It didn't open.",
+      "acceptedAnswers": [
+        "Would you mind sending the PDF attachment again? It didn't open.",
+        "Would you mind sending the PDF attachment again? It did not open."
+      ],
+      "translationEs": "¿Te importaría reenviar el archivo adjunto en PDF? No se abrió.",
+      "tags": [
+        "pedir aclaración"
+      ]
+    },
+    {
+      "guid": "b1l-066",
+      "level": "B1",
+      "activityType": "comprehension",
+      "speakerFormat": "Pronóstico",
+      "target": "Morning skies will start foggy across the valley, with mild temperatures around eighteen degrees. However, a strong thunderstorm is expected after four p.m., so outdoor events should move inside or start earlier.",
+      "prompt": "¿Qué cambio de plan sugiere el pronóstico?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cancelar los eventos de la mañana por calor extremo."
+        },
+        {
+          "id": "b",
+          "text": "Mover los eventos de la tarde al interior o empezarlos más temprano."
+        },
+        {
+          "id": "c",
+          "text": "Llevar abrigo grueso porque nevará."
+        }
+      ],
+      "correctOptionId": "b",
+      "answerExplanation": "Se espera una tormenta eléctrica después de las 16:00 («thunderstorm is expected after four p.m.»), por lo que sugiere trasladarlos al interior o adelantarlos.",
+      "translationEs": "La mañana comenzará con neblina en el valle y temperaturas templadas cerca de los 18 grados. Sin embargo, se espera una tormenta eléctrica fuerte después de las 4 p. m., así que los eventos al aire libre deberían pasar al interior o empezar antes.",
+      "tags": [
+        "sugerir",
+        "reprogramar",
+        "justificar"
+      ]
+    },
+    {
+      "guid": "b1l-067",
+      "level": "B1",
+      "activityType": "dictation",
+      "speakerFormat": "Dictado",
+      "target": "Bring a reusable bottle and stay on the trail to protect local wildlife.",
+      "acceptedAnswers": [
+        "Bring a reusable bottle and stay on the trail to protect local wildlife."
+      ],
+      "translationEs": "Trae una botella reutilizable y mantente en el sendero para proteger la fauna local.",
+      "tags": [
+        "sugerir"
+      ]
+    },
+    {
+      "guid": "b1l-068",
+      "level": "B1",
+      "activityType": "dictation",
+      "speakerFormat": "Dictado",
+      "target": "During a heatwave, it's safer to walk in the park early in the morning.",
+      "acceptedAnswers": [
+        "During a heatwave, it's safer to walk in the park early in the morning.",
+        "During a heatwave, it is safer to walk in the park early in the morning."
+      ],
+      "translationEs": "Durante una ola de calor, es más seguro caminar en el parque temprano por la mañana.",
+      "tags": [
+        "sugerir",
+        "opinar"
+      ]
     }
   ],
   "audioMode": "browser",

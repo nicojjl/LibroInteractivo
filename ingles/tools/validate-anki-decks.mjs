@@ -140,7 +140,16 @@ export function validateDeckObject(deck, options = {}) {
           errors.push(`${label} (${guid || "?"}): campo incompleto "${f}"`);
         }
       }
-      if (!Array.isArray(card.acceptedAnswers) || card.acceptedAnswers.length === 0) {
+      if (card.activityType === "comprehension") {
+        if (!String(card.prompt || "").trim()) {
+          errors.push(`${label} (${guid || "?"}): falta prompt en comprensión auditiva`);
+        }
+        if (!Array.isArray(card.options) || card.options.length < 2) {
+          errors.push(`${label} (${guid || "?"}): options debe tener al menos 2 alternativas`);
+        } else if (!card.options.some((o) => o && o.id === card.correctOptionId)) {
+          errors.push(`${label} (${guid || "?"}): correctOptionId "${card.correctOptionId}" no coincide con options`);
+        }
+      } else if (!Array.isArray(card.acceptedAnswers) || card.acceptedAnswers.length === 0) {
         errors.push(`${label} (${guid || "?"}): acceptedAnswers debe tener al menos una respuesta`);
       }
       const key = normKey(card.target);

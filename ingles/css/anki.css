@@ -2632,6 +2632,181 @@ body.anki-standalone .anki-shell:not(:has(.anki-study)):not(:has(.anki-summary-c
   }
 }
 
+/* ==========================================================================
+   Componentes B1: comprensión auditiva, producción guiada, notas de uso
+   y etiquetas funcionales transversales (coherentes con los 4 temas).
+   ========================================================================== */
+.anki-voice-pill {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.7rem;
+  opacity: 0.85;
+}
+
+.anki-comp-prompt,
+.anki-produce-prompt {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: var(--anki-title-fg);
+  font-weight: 500;
+}
+
+.anki-produce-label {
+  margin: 0 0 4px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.anki-produce-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.anki-comp-options {
+  display: grid;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.anki-comp-option {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  text-align: left;
+  border-radius: 10px;
+  border: 1px solid var(--anki-btn-border);
+  background: var(--anki-btn-bg);
+  color: var(--anki-title-fg);
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.anki-comp-option:hover:not(:disabled) {
+  background: var(--anki-btn-hover);
+  border-color: var(--fg-muted);
+}
+
+.anki-comp-option.is-selected {
+  border-color: var(--anki-primary-bg);
+  background: color-mix(in srgb, var(--anki-primary-bg) 16%, var(--anki-btn-bg));
+  font-weight: 600;
+}
+
+.anki-comp-option.is-correct {
+  border-color: #22c55e;
+  background: color-mix(in srgb, #16a34a 18%, var(--anki-panel-bg));
+  font-weight: 600;
+}
+
+.anki-comp-option.is-wrong {
+  border-color: #ef4444;
+  background: color-mix(in srgb, #dc2626 16%, var(--anki-panel-bg));
+}
+
+.anki-comp-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+
+.anki-comp-feedback {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.anki-comp-feedback.is-ok {
+  color: #16a34a;
+}
+
+[data-theme="ayu"] .anki-comp-feedback.is-ok,
+[data-theme="coal"] .anki-comp-feedback.is-ok {
+  color: #4ade80;
+}
+
+.anki-comp-feedback.is-wrong {
+  color: #dc2626;
+}
+
+[data-theme="ayu"] .anki-comp-feedback.is-wrong,
+[data-theme="coal"] .anki-comp-feedback.is-wrong {
+  color: #f87171;
+}
+
+.anki-transcript-box {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--anki-panel-border);
+  background: color-mix(in srgb, var(--bg) 55%, var(--anki-panel-bg));
+}
+
+.anki-transcript-text {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--anki-title-fg);
+}
+
+.anki-usage-note,
+.anki-variants-note {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border-left: 3px solid var(--anki-primary-bg);
+  background: color-mix(in srgb, var(--anki-primary-bg) 9%, var(--anki-panel-bg));
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--anki-title-fg);
+}
+
+.anki-listen-tr-btn {
+  justify-self: start;
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+}
+
+.anki-func-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.anki-func-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--anki-panel-border);
+  background: var(--anki-btn-bg);
+  font-size: 0.72rem;
+  color: var(--fg-muted);
+}
+
+@media (max-width: 520px) {
+  .anki-produce-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .anki-comp-actions {
+    justify-content: stretch;
+  }
+
+  .anki-comp-check-btn {
+    width: 100%;
+    min-height: 44px;
+  }
+}
+
 .anki-study-listening .anki-rate-again {
   background: color-mix(in srgb, #dc2626 16%, var(--anki-panel-bg));
   border-color: color-mix(in srgb, #ef4444 60%, var(--anki-panel-border));

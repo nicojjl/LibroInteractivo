@@ -203,7 +203,7 @@ test("Temario interno A1–C2 y 5 temas A1 listos reutilizan GUIDs existentes", 
   const listenGuids = new Set(a1Listen.cards.map((c) => c.guid));
 
   for (const lvl of ["A1", "A2", "B1", "B2", "C1", "C2"]) {
-    assert.equal(syllabus.levels[lvl].length, 6, `${lvl} debe definir 6 temas en el temario`);
+    assert.ok(syllabus.levels[lvl].length >= 6, `${lvl} debe definir al menos 6 temas en el temario`);
     for (const t of syllabus.levels[lvl]) {
       assert.ok(t.id && t.title && t.canDo, `Tema incompleto en ${lvl}`);
     }
@@ -218,4 +218,40 @@ test("Temario interno A1–C2 y 5 temas A1 listos reutilizan GUIDs existentes", 
   }
 });
 
-console.log(`✅ ${passed}/8 pruebas de validador de mazos Anki pasaron.`);
+test("Temas B1 Preliminary cubren 8 áreas listas, SVG livianos y audio válido", () => {
+  const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "../..");
+  const b1Topics = JSON.parse(fs.readFileSync(path.join(root, "ingles/data/anki-b1-topics.json"), "utf8"));
+  const b1Vocab = JSON.parse(fs.readFileSync(path.join(root, "ingles/data/anki-b1-vocab.json"), "utf8"));
+  const b1Listen = JSON.parse(fs.readFileSync(path.join(root, "ingles/data/anki-b1-listening.json"), "utf8"));
+  const vocabMap = new Map(b1Vocab.cards.map((c) => [c.guid, c]));
+  const listenMap = new Map(b1Listen.cards.map((c) => [c.guid, c]));
+
+  assert.equal(b1Topics.level, "B1");
+  assert.equal(b1Topics.topics.length, 8);
+  assert.equal(b1Listen.audioMode, "browser");
+  // Conserva los 100 vocab y 40 listening originales
+  for (let i = 1; i <= 100; i++) {
+    assert.ok(vocabMap.has(`b1v-${String(i).padStart(3, "0")}`), `Falta GUID histórico b1v-${String(i).padStart(3, "0")}`);
+  }
+  for (let i = 1; i <= 40; i++) {
+    assert.ok(listenMap.has(`b1l-${String(i).padStart(3, "0")}`), `Falta GUID histórico b1l-${String(i).padStart(3, "0")}`);
+  }
+  // Cero campos sintéticos antiguos
+  assert.ok(!b1Vocab.cards.some((c) => /\bambie\b|\bcandidative\b|\bgoally\b|\bapologization\b|\banxiousity\b|\bcuriousity\b|\bobviousity\b|\bcomable\b|\benvironable\b|use ".*?" in context/i.test(JSON.stringify(c))));
+  for (const t of b1Topics.topics) {
+    assert.equal(t.status, "ready");
+    assert.ok(t.vocabGuids.length >= 18, `${t.id} debe tener >= 18 vocab`);
+    assert.ok(t.listeningGuids.length >= 8, `${t.id} debe tener >= 8 audio`);
+    for (const g of t.vocabGuids) assert.ok(vocabMap.has(g), `Vocab inexistente ${g}`);
+    for (const g of t.listeningGuids) assert.ok(listenMap.has(g), `Audio inexistente ${g}`);
+    if (t.scenes) {
+      for (const rel of Object.values(t.scenes)) {
+        const abs = path.resolve(root, "ingles/anki", rel);
+        assert.ok(fs.existsSync(abs), `Falta escena SVG ${rel}`);
+        assert.ok(fs.statSync(abs).size <= 10 * 1024, `Escena SVG pesada: ${rel}`);
+      }
+    }
+  }
+});
+
+console.log(`✅ ${passed}/9 pruebas de validador de mazos Anki pasaron.`);

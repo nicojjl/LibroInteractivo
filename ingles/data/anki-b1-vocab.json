@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": 2,
+  "version": 3,
   "deckId": "deck:b1-vocab-100",
-  "title": "B1 · Vocabulario intermedio (100 tarjetas)",
-  "description": "Cien palabras de nivel B1 sobre trabajo, estudio, opinión, tecnología y conectores, sin repetir vocabulario de A1 ni A2. (ampliado con colocaciones, phrasal verbs, familias de palabras y listas abiertas).",
+  "title": "B1 · Vocabulario intermedio (196 tarjetas)",
+  "description": "Vocabulario B1 Preliminary organizado por temas con colocaciones reales, notas de uso, tarjetas productivas y etiquetas transversales, conservando los IDs previos.",
   "level": "B1",
   "modelType": "basic",
   "author": "Nicolás Silva de la Rivera / LibroInteractivo",
@@ -17,11 +17,12 @@
       "meaningEs": "lograr / alcanzar",
       "example": "She worked hard to achieve her language goals.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "to achieve her language",
-      "phrasalVerb": "carry on (continuar)",
-      "wordFamily": "achieve (forma base), related achieve forms",
+      "collocation": "achieve a goal / achieve success",
       "exampleEs": "Ella trabajó duro para lograr sus metas con el idioma.",
-      "equivalentEs": "lograr"
+      "equivalentEs": "lograr",
+      "tags": [
+        "contar una experiencia"
+      ]
     },
     {
       "guid": "b1v-002",
@@ -30,11 +31,12 @@
       "meaningEs": "ambición / meta",
       "example": "His main ambition is to design renewable energy systems.",
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
-      "collocation": "main ambition is to",
-      "phrasalVerb": "give up (rendirse / dejar un hábito)",
-      "wordFamily": "ambition (n), ambie (v), ambiive (adj)",
+      "collocation": "main ambition / fulfill an ambition",
       "exampleEs": "Su principal ambición es diseñar sistemas de energía renovable.",
-      "equivalentEs": "ambición"
+      "equivalentEs": "ambición",
+      "tags": [
+        "opinar"
+      ]
     },
     {
       "guid": "b1v-003",
@@ -43,11 +45,12 @@
       "meaningEs": "postulación / solicitud",
       "example": "Submit your job application before Friday afternoon.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "job application before Friday",
-      "phrasalVerb": "look after (cuidar)",
-      "wordFamily": "application (n), applice (v), applicive (adj)",
+      "collocation": "submit an application / job application",
       "exampleEs": "Envía tu postulación laboral antes del viernes por la tarde.",
-      "equivalentEs": "postulación"
+      "equivalentEs": "postulación",
+      "tags": [
+        "pedir aclaración"
+      ]
     },
     {
       "guid": "b1v-004",
@@ -56,11 +59,12 @@
       "meaningEs": "tarea asignada / encargo",
       "example": "The professor gave us a research assignment on climate.",
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
-      "collocation": "research assignment on climate",
-      "phrasalVerb": "set up (instalar / montar)",
-      "wordFamily": "assign (v), assignment (n), assignable (adj)",
+      "collocation": "complete an assignment / research assignment",
       "exampleEs": "El profesor nos dio una tarea de investigación sobre el clima.",
-      "equivalentEs": "tarea"
+      "equivalentEs": "tarea",
+      "tags": [
+        "organizar"
+      ]
     },
     {
       "guid": "b1v-005",
@@ -69,13 +73,14 @@
       "meaningEs": "candidato / postulante",
       "example": "Three candidates were interviewed for the coordinator role.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "use \"candidate\" in context / everyday candidate",
-      "phrasalVerb": "work out (resolver / entrenar)",
-      "wordFamily": "candidate (v), candidation (n), candidative (adj)",
       "exampleEs": "Se entrevistó a tres candidatos para el puesto de coordinación.",
       "equivalentEs": "candidatos",
       "matchForms": [
         "candidates"
+      ],
+      "collocation": "strong candidate / interview candidates",
+      "tags": [
+        "comparar"
       ]
     },
     {
@@ -85,11 +90,12 @@
       "meaningEs": "carrera profesional",
       "example": "She started her career in journalism after graduating.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "her career in journalism",
-      "phrasalVerb": "run out of (quedarse sin)",
-      "wordFamily": "career (forma base), related career forms",
+      "collocation": "career path / change career",
       "exampleEs": "Comenzó su carrera en periodismo después de graduarse.",
-      "equivalentEs": "carrera"
+      "equivalentEs": "carrera",
+      "tags": [
+        "contar una experiencia"
+      ]
     },
     {
       "guid": "b1v-007",
@@ -98,9 +104,7 @@
       "meaningEs": "certificado",
       "example": "You will receive a digital certificate upon finishing the course.",
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
-      "collocation": "digital certificate upon finishing",
-      "phrasalVerb": "turn up (aparecer / subir volumen)",
-      "wordFamily": "certificate (v), certification (n), certificative (adj)",
+      "collocation": "earn a certificate / digital certificate",
       "exampleEs": "Recibirás un certificado digital al terminar el curso.",
       "equivalentEs": "certificado"
     },
@@ -111,11 +115,12 @@
       "meaningEs": "desafío / reto",
       "example": "Moving to a new city was a big challenge at first.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "big challenge at first",
-      "phrasalVerb": "put off (posponer)",
-      "wordFamily": "challenge (forma base), related challenge forms",
+      "collocation": "face a challenge / big challenge",
       "exampleEs": "Mudarse a una ciudad nueva fue un gran desafío al principio.",
-      "equivalentEs": "desafío"
+      "equivalentEs": "desafío",
+      "tags": [
+        "contar una experiencia"
+      ]
     },
     {
       "guid": "b1v-009",
@@ -124,9 +129,7 @@
       "meaningEs": "conferencia / congreso",
       "example": "Researchers from twelve countries attended the conference.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "the conference",
-      "phrasalVerb": "break down (averiarse)",
-      "wordFamily": "conference (forma base), related conference forms",
+      "collocation": "attend a conference / annual conference",
       "exampleEs": "Investigadores de doce países asistieron a la conferencia.",
       "equivalentEs": "conferencia"
     },
@@ -137,11 +140,12 @@
       "meaningEs": "contrato",
       "example": "Read every clause of the contract before signing.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "the contract before signing",
-      "phrasalVerb": "get along with (llevarse bien)",
-      "wordFamily": "contract (forma base), related contract forms",
+      "collocation": "sign a contract / read the contract",
       "exampleEs": "Lee cada cláusula del contrato antes de firmar.",
-      "equivalentEs": "contrato"
+      "equivalentEs": "contrato",
+      "tags": [
+        "pedir aclaración"
+      ]
     },
     {
       "guid": "b1v-011",
@@ -150,11 +154,12 @@
       "meaningEs": "fecha límite / plazo",
       "example": "We moved the project deadline to next Wednesday.",
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
-      "collocation": "project deadline to next",
-      "phrasalVerb": "carry on (continuar)",
-      "wordFamily": "deadline (forma base), related deadline forms",
+      "collocation": "meet a deadline / tight deadline",
       "exampleEs": "Movimos la fecha límite del proyecto para el próximo miércoles.",
-      "equivalentEs": "fecha límite"
+      "equivalentEs": "fecha límite",
+      "tags": [
+        "reprogramar"
+      ]
     },
     {
       "guid": "b1v-012",
@@ -163,9 +168,7 @@
       "meaningEs": "título universitario / grado",
       "example": "He holds a bachelor's degree in civil engineering.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "bachelors degree in civil",
-      "phrasalVerb": "give up (rendirse / dejar un hábito)",
-      "wordFamily": "degree (forma base), related degree forms",
+      "collocation": "university degree / hold a degree",
       "exampleEs": "Tiene un título universitario en ingeniería civil.",
       "equivalentEs": "título universitario"
     },
@@ -176,9 +179,7 @@
       "meaningEs": "departamento / área",
       "example": "Contact the human resources department for details.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "resources department for details",
-      "phrasalVerb": "look after (cuidar)",
-      "wordFamily": "depart (v), department (n), departable (adj)",
+      "collocation": "customer service department / work in a department",
       "exampleEs": "Comunícate con el departamento de recursos humanos para más detalles.",
       "equivalentEs": "departamento"
     },
@@ -189,11 +190,12 @@
       "meaningEs": "esfuerzo",
       "example": "Learning a skill takes steady daily effort.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "daily effort",
-      "phrasalVerb": "set up (instalar / montar)",
-      "wordFamily": "effort (forma base), related effort forms",
+      "collocation": "make an effort / put effort into",
       "exampleEs": "Aprender una habilidad requiere un esfuerzo diario constante.",
-      "equivalentEs": "esfuerzo"
+      "equivalentEs": "esfuerzo",
+      "tags": [
+        "justificar"
+      ]
     },
     {
       "guid": "b1v-015",
@@ -202,9 +204,7 @@
       "meaningEs": "empleado / trabajador",
       "example": "Every employee has access to the training platform.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "Every employee has access",
-      "phrasalVerb": "work out (resolver / entrenar)",
-      "wordFamily": "employee (forma base), related employee forms",
+      "collocation": "full-time employee / train employees",
       "exampleEs": "Cada empleado tiene acceso a la plataforma de capacitación.",
       "equivalentEs": "empleado"
     },
@@ -215,11 +215,12 @@
       "meaningEs": "experiencia",
       "example": "Previous volunteer experience is helpful for this role.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "volunteer experience is helpful",
-      "phrasalVerb": "run out of (quedarse sin)",
-      "wordFamily": "experience (forma base), related experience forms",
+      "collocation": "work experience / gain experience",
       "exampleEs": "La experiencia previa como voluntario es útil para este puesto.",
-      "equivalentEs": "experiencia"
+      "equivalentEs": "experiencia",
+      "tags": [
+        "contar una experiencia"
+      ]
     },
     {
       "guid": "b1v-017",
@@ -228,11 +229,12 @@
       "meaningEs": "objetivo / meta",
       "example": "Set a realistic weekly goal for vocabulary review.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "weekly goal for vocabulary",
-      "phrasalVerb": "turn up (aparecer / subir volumen)",
-      "wordFamily": "goal (adj), goally (adv), goality (n)",
+      "collocation": "set a goal / reach a goal",
       "exampleEs": "Fija una meta semanal realista para repasar vocabulario.",
-      "equivalentEs": "meta"
+      "equivalentEs": "meta",
+      "tags": [
+        "sugerir"
+      ]
     },
     {
       "guid": "b1v-018",
@@ -241,11 +243,12 @@
       "meaningEs": "entrevista",
       "example": "Prepare two examples of teamwork for the interview.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "the interview",
-      "phrasalVerb": "put off (posponer)",
-      "wordFamily": "interview (forma base), related interview forms",
+      "collocation": "job interview / attend an interview",
       "exampleEs": "Prepara dos ejemplos de trabajo en equipo para la entrevista.",
-      "equivalentEs": "entrevista"
+      "equivalentEs": "entrevista",
+      "tags": [
+        "contar una experiencia"
+      ]
     },
     {
       "guid": "b1v-019",
@@ -254,11 +257,12 @@
       "meaningEs": "oportunidad",
       "example": "This exchange program is a great opportunity to practice.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "great opportunity to practice",
-      "phrasalVerb": "break down (averiarse)",
-      "wordFamily": "opportunity (forma base), related opportunity forms",
+      "collocation": "good opportunity / take the opportunity",
       "exampleEs": "Este programa de intercambio es una gran oportunidad para practicar.",
-      "equivalentEs": "oportunidad"
+      "equivalentEs": "oportunidad",
+      "tags": [
+        "opinar"
+      ]
     },
     {
       "guid": "b1v-020",
@@ -267,11 +271,12 @@
       "meaningEs": "habilidad / destreza",
       "example": "Active listening is a valuable communication skill.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "communication skill",
-      "phrasalVerb": "get along with (llevarse bien)",
-      "wordFamily": "skill (forma base), related skill forms",
+      "collocation": "practical skill / develop skills",
       "exampleEs": "La escucha activa es una valiosa habilidad de comunicación.",
-      "equivalentEs": "habilidad"
+      "equivalentEs": "habilidad",
+      "tags": [
+        "comparar"
+      ]
     },
     {
       "guid": "b1v-021",
@@ -280,11 +285,12 @@
       "meaningEs": "estar de acuerdo",
       "example": "I agree with your proposal to simplify the form.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "I agree with your",
-      "phrasalVerb": "carry on (continuar)",
-      "wordFamily": "agree (forma base), related agree forms",
+      "collocation": "agree with someone / agree on a plan",
       "exampleEs": "Estoy de acuerdo con tu propuesta de simplificar el formulario.",
-      "equivalentEs": "Estoy de acuerdo"
+      "equivalentEs": "Estoy de acuerdo",
+      "tags": [
+        "acordar"
+      ]
     },
     {
       "guid": "b1v-022",
@@ -293,11 +299,12 @@
       "meaningEs": "disculparse",
       "example": "He called to apologize for missing the morning session.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "to apologize for missing",
-      "phrasalVerb": "give up (rendirse / dejar un hábito)",
-      "wordFamily": "apologize (v), apologization (n)",
+      "collocation": "apologize for being late / apologize to someone",
       "exampleEs": "Llamó para disculparse por faltar a la sesión de la mañana.",
-      "equivalentEs": "disculparse"
+      "equivalentEs": "disculparse",
+      "tags": [
+        "disculparse"
+      ]
     },
     {
       "guid": "b1v-023",
@@ -306,13 +313,15 @@
       "meaningEs": "discutir / argumentar",
       "example": "The article argues that public transport reduces emissions.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "use \"argue\" in context / everyday argue",
-      "phrasalVerb": "look after (cuidar)",
-      "wordFamily": "argue (forma base), related argue forms",
       "exampleEs": "El artículo argumenta que el transporte público reduce las emisiones.",
       "equivalentEs": "argumenta",
       "matchForms": [
         "argues"
+      ],
+      "collocation": "argue about / argue strongly that",
+      "tags": [
+        "discrepar con cortesía",
+        "justificar"
       ]
     },
     {
@@ -322,11 +331,12 @@
       "meaningEs": "aclarar",
       "example": "Could you clarify what you meant in the second paragraph?",
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
-      "collocation": "you clarify what you",
-      "phrasalVerb": "set up (instalar / montar)",
-      "wordFamily": "clarify (forma base), related clarify forms",
+      "collocation": "clarify a doubt / clarify the schedule",
       "exampleEs": "¿Podrías aclarar qué quisiste decir en el segundo párrafo?",
-      "equivalentEs": "aclarar"
+      "equivalentEs": "aclarar",
+      "tags": [
+        "pedir aclaración"
+      ]
     },
     {
       "guid": "b1v-025",
@@ -335,9 +345,6 @@
       "meaningEs": "comentario / comentar",
       "example": "Several readers left thoughtful comments on the essay.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "use \"comment\" in context / everyday comment",
-      "phrasalVerb": "work out (resolver / entrenar)",
-      "wordFamily": "com (v), comment (n), comable (adj)",
       "exampleEs": "Varios lectores dejaron comentarios reflexivos sobre el ensayo.",
       "equivalentEs": "comentarios",
       "matchForms": [
@@ -351,11 +358,12 @@
       "meaningEs": "comparar",
       "example": "Compare both schedules before choosing a train.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "Compare both schedules",
-      "phrasalVerb": "run out of (quedarse sin)",
-      "wordFamily": "compare (forma base), related compare forms",
+      "collocation": "compare two options / compare prices",
       "exampleEs": "Compara ambos horarios antes de elegir un tren.",
-      "equivalentEs": "Compara"
+      "equivalentEs": "Compara",
+      "tags": [
+        "comparar"
+      ]
     },
     {
       "guid": "b1v-027",
@@ -364,13 +372,15 @@
       "meaningEs": "quejarse / reclamar",
       "example": "Customers complained about the slow delivery time.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "use \"complain\" in context / everyday complain",
-      "phrasalVerb": "turn up (aparecer / subir volumen)",
-      "wordFamily": "complain (forma base), related complain forms",
       "exampleEs": "Los clientes se quejaron por el lento tiempo de entrega.",
       "equivalentEs": "se quejaron",
       "matchForms": [
         "complained"
+      ],
+      "collocation": "complain about / complain to customer service",
+      "tags": [
+        "pedir aclaración",
+        "justificar"
       ]
     },
     {
@@ -380,11 +390,13 @@
       "meaningEs": "confirmar",
       "example": "Please confirm your attendance by replying to this email.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "Please confirm your attendance",
-      "phrasalVerb": "put off (posponer)",
-      "wordFamily": "confirm (forma base), related confirm forms",
+      "collocation": "confirm a booking / confirm attendance",
       "exampleEs": "Por favor, confirma tu asistencia respondiendo a este correo.",
-      "equivalentEs": "confirma"
+      "equivalentEs": "confirma",
+      "tags": [
+        "acordar",
+        "reprogramar"
+      ]
     },
     {
       "guid": "b1v-029",
@@ -393,13 +405,15 @@
       "meaningEs": "convencer",
       "example": "The data convinced the committee to fund the pilot.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "use \"convince\" in context / everyday convince",
-      "phrasalVerb": "break down (averiarse)",
-      "wordFamily": "convince (forma base), related convince forms",
       "exampleEs": "Los datos convencieron al comité de financiar el proyecto piloto.",
       "equivalentEs": "convencieron",
       "matchForms": [
         "convinced"
+      ],
+      "collocation": "convince someone to",
+      "tags": [
+        "justificar",
+        "sugerir"
       ]
     },
     {
@@ -410,8 +424,6 @@
       "example": "Students held a lively debate on urban cycling.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "lively debate on urban",
-      "phrasalVerb": "get along with (llevarse bien)",
-      "wordFamily": "debate (v), debation (n), debative (adj)",
       "exampleEs": "Los estudiantes sostuvieron un animado debate sobre el ciclismo urbano.",
       "equivalentEs": "debate"
     },
@@ -422,11 +434,12 @@
       "meaningEs": "describir",
       "example": "Describe the main problem in two clear sentences.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "Describe the main",
-      "phrasalVerb": "carry on (continuar)",
-      "wordFamily": "describe (forma base), related describe forms",
+      "collocation": "describe a problem / describe an experience",
       "exampleEs": "Describe el problema principal en dos oraciones claras.",
-      "equivalentEs": "Describe"
+      "equivalentEs": "Describe",
+      "tags": [
+        "contar una experiencia"
+      ]
     },
     {
       "guid": "b1v-032",
@@ -435,11 +448,13 @@
       "meaningEs": "conversar / analizar",
       "example": "Let us discuss the budget during tomorrow's call.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "us discuss the budget",
-      "phrasalVerb": "give up (rendirse / dejar un hábito)",
-      "wordFamily": "discuss (forma base), related discuss forms",
+      "collocation": "discuss options / discuss a plan",
       "exampleEs": "Analicemos el presupuesto durante la llamada de mañana.",
-      "equivalentEs": "Analicemos"
+      "equivalentEs": "Analicemos",
+      "tags": [
+        "comparar",
+        "acordar"
+      ]
     },
     {
       "guid": "b1v-033",
@@ -448,11 +463,12 @@
       "meaningEs": "animar / fomentar",
       "example": "Good teachers encourage students to ask questions.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "teachers encourage students to",
-      "phrasalVerb": "look after (cuidar)",
-      "wordFamily": "encourage (forma base), related encourage forms",
+      "collocation": "encourage someone to",
       "exampleEs": "Los buenos profesores animan a los estudiantes a hacer preguntas.",
-      "equivalentEs": "animan"
+      "equivalentEs": "animan",
+      "tags": [
+        "sugerir"
+      ]
     },
     {
       "guid": "b1v-034",
@@ -462,8 +478,6 @@
       "example": "Did she mention when the repair technician will arrive?",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "she mention when the",
-      "phrasalVerb": "set up (instalar / montar)",
-      "wordFamily": "mention (n), mene (v), menive (adj)",
       "exampleEs": "¿Mencionó ella cuándo llegará el técnico de reparaciones?",
       "equivalentEs": "Mencionó"
     },
@@ -474,11 +488,12 @@
       "meaningEs": "opinión",
       "example": "In my opinion, shorter lessons are easier to review.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "my opinion shorter lessons",
-      "phrasalVerb": "work out (resolver / entrenar)",
-      "wordFamily": "opinion (forma base), related opinion forms",
+      "collocation": "in my opinion / express an opinion",
       "exampleEs": "En mi opinión, las lecciones más cortas son más fáciles de repasar.",
-      "equivalentEs": "opinión"
+      "equivalentEs": "opinión",
+      "tags": [
+        "opinar"
+      ]
     },
     {
       "guid": "b1v-036",
@@ -488,8 +503,6 @@
       "example": "They tried to persuade him to join the hiking club.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "to persuade him to",
-      "phrasalVerb": "run out of (quedarse sin)",
-      "wordFamily": "persuade (forma base), related persuade forms",
       "exampleEs": "Lo intentaron persuadir de unirse al club de senderismo.",
       "equivalentEs": "persuadir"
     },
@@ -500,11 +513,12 @@
       "meaningEs": "predecir / pronosticar",
       "example": "Economists predict steady growth over the next quarter.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "Economists predict steady growth",
-      "phrasalVerb": "turn up (aparecer / subir volumen)",
-      "wordFamily": "predict (forma base), related predict forms",
+      "collocation": "predict the weather / predict a delay",
       "exampleEs": "Los economistas pronostican un crecimiento estable durante el próximo trimestre.",
-      "equivalentEs": "pronostican"
+      "equivalentEs": "pronostican",
+      "tags": [
+        "opinar"
+      ]
     },
     {
       "guid": "b1v-038",
@@ -513,11 +527,13 @@
       "meaningEs": "recomendar",
       "example": "I strongly recommend backing up your files weekly.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "strongly recommend backing up",
-      "phrasalVerb": "put off (posponer)",
-      "wordFamily": "recommend (forma base), related recommend forms",
+      "collocation": "recommend doing / strongly recommend",
       "exampleEs": "Recomiendo encarecidamente respaldar tus archivos cada semana.",
-      "equivalentEs": "Recomiendo"
+      "equivalentEs": "Recomiendo",
+      "tags": [
+        "sugerir",
+        "opinar"
+      ]
     },
     {
       "guid": "b1v-039",
@@ -526,11 +542,13 @@
       "meaningEs": "sugerir",
       "example": "I suggest taking notes while listening to the recording.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "I suggest taking notes",
-      "phrasalVerb": "break down (averiarse)",
-      "wordFamily": "suggest (forma base), related suggest forms",
+      "collocation": "suggest an alternative / suggest meeting earlier",
       "exampleEs": "Sugiero tomar notas mientras escuchas la grabación.",
-      "equivalentEs": "Sugiero"
+      "equivalentEs": "Sugiero",
+      "tags": [
+        "sugerir",
+        "reprogramar"
+      ]
     },
     {
       "guid": "b1v-040",
@@ -539,13 +557,14 @@
       "meaningEs": "advertir / avisar",
       "example": "The sign warns drivers about sharp curves ahead.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "use \"warn\" in context / everyday warn",
-      "phrasalVerb": "get along with (llevarse bien)",
-      "wordFamily": "warn (forma base), related warn forms",
       "exampleEs": "El letrero advierte a los conductores sobre curvas cerradas más adelante.",
       "equivalentEs": "advierte",
       "matchForms": [
         "warns"
+      ],
+      "collocation": "warn someone about / warn passengers",
+      "tags": [
+        "pedir aclaración"
       ]
     },
     {
@@ -555,11 +574,13 @@
       "meaningEs": "ventaja",
       "example": "Working remotely has the advantage of saving commute time.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "the advantage of saving",
-      "phrasalVerb": "carry on (continuar)",
-      "wordFamily": "advantage (forma base), related advantage forms",
+      "collocation": "main advantage / clear advantage",
       "exampleEs": "Trabajar de forma remota tiene la ventaja de ahorrar tiempo de traslado.",
-      "equivalentEs": "ventaja"
+      "equivalentEs": "ventaja",
+      "tags": [
+        "comparar",
+        "justificar"
+      ]
     },
     {
       "guid": "b1v-042",
@@ -568,11 +589,12 @@
       "meaningEs": "asequible / accesible",
       "example": "The city needs more affordable housing near transit.",
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
-      "collocation": "more affordable housing near",
-      "phrasalVerb": "give up (rendirse / dejar un hábito)",
-      "wordFamily": "affordable (forma base), related affordable forms",
+      "collocation": "affordable price / affordable housing",
       "exampleEs": "La ciudad necesita más viviendas asequibles cerca del transporte público.",
-      "equivalentEs": "asequibles"
+      "equivalentEs": "asequibles",
+      "tags": [
+        "comparar"
+      ]
     },
     {
       "guid": "b1v-043",
@@ -582,8 +604,6 @@
       "example": "The average temperature in January is twenty-four degrees.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "The average temperature in",
-      "phrasalVerb": "look after (cuidar)",
-      "wordFamily": "average (forma base), related average forms",
       "exampleEs": "La temperatura promedio en enero es de veinticuatro grados.",
       "equivalentEs": "promedio"
     },
@@ -594,13 +614,14 @@
       "meaningEs": "beneficio",
       "example": "Regular walking brings clear benefits to sleep quality.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "use \"benefit\" in context / everyday benefit",
-      "phrasalVerb": "set up (instalar / montar)",
-      "wordFamily": "benefit (forma base), related benefit forms",
       "exampleEs": "Caminar con regularidad aporta claros beneficios a la calidad del sueño.",
       "equivalentEs": "beneficios",
       "matchForms": [
         "benefits"
+      ],
+      "collocation": "health benefit / main benefit",
+      "tags": [
+        "justificar"
       ]
     },
     {
@@ -611,8 +632,6 @@
       "example": "Our local community organized a neighborhood book swap.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "local community organized a",
-      "phrasalVerb": "work out (resolver / entrenar)",
-      "wordFamily": "community (forma base), related community forms",
       "exampleEs": "Nuestra comunidad local organizó un intercambio vecinal de libros.",
       "equivalentEs": "comunidad"
     },
@@ -623,11 +642,13 @@
       "meaningEs": "conveniente / práctico",
       "example": "Having a grocery store downstairs is very convenient.",
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
-      "collocation": "very convenient",
-      "phrasalVerb": "run out of (quedarse sin)",
-      "wordFamily": "convenient (forma base), related convenient forms",
+      "collocation": "convenient time / convenient location",
       "exampleEs": "Tener un almacén abajo es muy práctico.",
-      "equivalentEs": "práctico"
+      "equivalentEs": "práctico",
+      "tags": [
+        "comparar",
+        "reprogramar"
+      ]
     },
     {
       "guid": "b1v-047",
@@ -637,8 +658,6 @@
       "example": "Music is an essential part of Chilean culture.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Chilean culture",
-      "phrasalVerb": "turn up (aparecer / subir volumen)",
-      "wordFamily": "culture (forma base), related culture forms",
       "exampleEs": "La música es una parte esencial de la cultura chilena.",
       "equivalentEs": "cultura"
     },
@@ -649,14 +668,12 @@
       "meaningEs": "cliente",
       "example": "The store offers free repairs for regular customers.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "use \"customer\" in context / everyday customer",
-      "phrasalVerb": "put off (posponer)",
-      "wordFamily": "customer (forma base), related customer forms",
       "exampleEs": "La tienda ofrece reparaciones gratuitas para clientes habituales.",
       "equivalentEs": "clientes",
       "matchForms": [
         "customers"
-      ]
+      ],
+      "collocation": "loyal customer / customer support"
     },
     {
       "guid": "b1v-049",
@@ -665,9 +682,7 @@
       "meaningEs": "dispositivo",
       "example": "Update the software on your device before traveling.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "your device before traveling",
-      "phrasalVerb": "break down (averiarse)",
-      "wordFamily": "device (forma base), related device forms",
+      "collocation": "electronic device / mobile device",
       "exampleEs": "Actualiza el software de tu dispositivo antes de viajar.",
       "equivalentEs": "dispositivo"
     },
@@ -679,8 +694,6 @@
       "example": "Digital textbooks are lighter to carry than printed ones.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Digital textbooks are",
-      "phrasalVerb": "get along with (llevarse bien)",
-      "wordFamily": "digital (adj), digitally (adv), digitality (n)",
       "exampleEs": "Los libros de texto digitales son más livianos de llevar que los impresos.",
       "equivalentEs": "digitales"
     },
@@ -691,9 +704,7 @@
       "meaningEs": "medioambiente / entorno",
       "example": "Recycling helps protect the local environment.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "local environment",
-      "phrasalVerb": "carry on (continuar)",
-      "wordFamily": "environ (v), environment (n), environable (adj)",
+      "collocation": "protect the environment / local environment",
       "exampleEs": "Reciclar ayuda a proteger el medioambiente local.",
       "equivalentEs": "medioambiente"
     },
@@ -704,9 +715,7 @@
       "meaningEs": "equipamiento / equipo",
       "example": "Check the camping equipment before leaving town.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "camping equipment before leaving",
-      "phrasalVerb": "give up (rendirse / dejar un hábito)",
-      "wordFamily": "equip (v), equipment (n), equipable (adj)",
+      "collocation": "sports equipment / safety equipment",
       "exampleEs": "Revisa el equipo de camping antes de salir de la ciudad.",
       "equivalentEs": "equipo"
     },
@@ -717,11 +726,12 @@
       "meaningEs": "característica / función",
       "example": "The offline mode is my favorite feature of the app.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "favorite feature of the",
-      "phrasalVerb": "look after (cuidar)",
-      "wordFamily": "feature (forma base), related feature forms",
+      "collocation": "useful feature / main feature",
       "exampleEs": "El modo sin conexión es mi función favorita de la aplicación.",
-      "equivalentEs": "función"
+      "equivalentEs": "función",
+      "tags": [
+        "comparar"
+      ]
     },
     {
       "guid": "b1v-054",
@@ -731,8 +741,6 @@
       "example": "The local government funded two new bike lanes.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "local government funded two",
-      "phrasalVerb": "set up (instalar / montar)",
-      "wordFamily": "govern (v), government (n), governable (adj)",
       "exampleEs": "El gobierno local financió dos nuevas ciclovías.",
       "equivalentEs": "gobierno"
     },
@@ -744,8 +752,6 @@
       "example": "The solar energy industry has grown rapidly.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "energy industry has grown",
-      "phrasalVerb": "work out (resolver / entrenar)",
-      "wordFamily": "industry (forma base), related industry forms",
       "exampleEs": "La industria de la energía solar ha crecido rápidamente.",
       "equivalentEs": "industria"
     },
@@ -757,8 +763,6 @@
       "example": "Verify the information using official sources.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the information using official",
-      "phrasalVerb": "run out of (quedarse sin)",
-      "wordFamily": "information (n), informe (v), informive (adj)",
       "exampleEs": "Verifica la información usando fuentes oficiales.",
       "equivalentEs": "información"
     },
@@ -770,8 +774,6 @@
       "example": "Public libraries provide free internet access.",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "collocation": "free internet access",
-      "phrasalVerb": "turn up (aparecer / subir volumen)",
-      "wordFamily": "internet (forma base), related internet forms",
       "exampleEs": "Las bibliotecas públicas ofrecen acceso gratuito a internet.",
       "equivalentEs": "internet"
     },
@@ -783,8 +785,6 @@
       "example": "The town's population doubled over twenty years.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "towns population doubled over",
-      "phrasalVerb": "put off (posponer)",
-      "wordFamily": "population (n), popule (v), populive (adj)",
       "exampleEs": "La población del pueblo se duplicó en veinte años.",
       "equivalentEs": "población"
     },
@@ -795,9 +795,7 @@
       "meaningEs": "privacidad",
       "example": "Protect your privacy by keeping backups encrypted.",
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
-      "collocation": "your privacy by keeping",
-      "phrasalVerb": "break down (averiarse)",
-      "wordFamily": "privacy (forma base), related privacy forms",
+      "collocation": "protect your privacy / privacy settings",
       "exampleEs": "Protege tu privacidad manteniendo tus copias de seguridad cifradas.",
       "equivalentEs": "privacidad"
     },
@@ -808,11 +806,13 @@
       "meaningEs": "solución",
       "example": "We found a simple solution to the storage issue.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "simple solution to the",
-      "phrasalVerb": "get along with (llevarse bien)",
-      "wordFamily": "solution (n), solue (v), soluive (adj)",
+      "collocation": "practical solution / find a solution",
       "exampleEs": "Encontramos una solución simple para el problema de almacenamiento.",
-      "equivalentEs": "solución"
+      "equivalentEs": "solución",
+      "tags": [
+        "sugerir",
+        "justificar"
+      ]
     },
     {
       "guid": "b1v-061",
@@ -822,8 +822,6 @@
       "example": "It took a few weeks to adapt to the colder climate.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "to adapt to the",
-      "phrasalVerb": "carry on (continuar)",
-      "wordFamily": "adapt (forma base), related adapt forms",
       "exampleEs": "Tomó algunas semanas adaptarse al clima más frío.",
       "equivalentEs": "adaptarse"
     },
@@ -834,11 +832,13 @@
       "meaningEs": "costearse / permitirse",
       "example": "They could not afford a larger apartment downtown.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "not afford a larger",
-      "phrasalVerb": "give up (rendirse / dejar un hábito)",
-      "wordFamily": "afford (forma base), related afford forms",
+      "collocation": "afford to buy / cannot afford",
       "exampleEs": "No podían costearse un departamento más grande en el centro.",
-      "equivalentEs": "costearse"
+      "equivalentEs": "costearse",
+      "tags": [
+        "comparar",
+        "justificar"
+      ]
     },
     {
       "guid": "b1v-063",
@@ -847,11 +847,12 @@
       "meaningEs": "evitar",
       "example": "Leave early to avoid rush-hour traffic.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "to avoid rush-hour traffic",
-      "phrasalVerb": "look after (cuidar)",
-      "wordFamily": "avoid (forma base), related avoid forms",
+      "collocation": "avoid traffic / avoid mistakes",
       "exampleEs": "Sal temprano para evitar el tráfico de la hora punta.",
-      "equivalentEs": "evitar"
+      "equivalentEs": "evitar",
+      "tags": [
+        "sugerir"
+      ]
     },
     {
       "guid": "b1v-064",
@@ -861,8 +862,6 @@
       "example": "The dog knows how to behave calmly in crowded places.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "to behave calmly in",
-      "phrasalVerb": "set up (instalar / montar)",
-      "wordFamily": "behave (forma base), related behave forms",
       "exampleEs": "El perro sabe comportarse con calma en lugares concurridos.",
       "equivalentEs": "comportarse"
     },
@@ -873,11 +872,12 @@
       "meaningEs": "cancelar",
       "example": "They had to cancel the outdoor concert due to rain.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "to cancel the outdoor",
-      "phrasalVerb": "work out (resolver / entrenar)",
-      "wordFamily": "cancel (forma base), related cancel forms",
+      "collocation": "cancel a trip / cancel an appointment",
       "exampleEs": "Tuvieron que cancelar el concierto al aire libre debido a la lluvia.",
-      "equivalentEs": "cancelar"
+      "equivalentEs": "cancelar",
+      "tags": [
+        "reprogramar"
+      ]
     },
     {
       "guid": "b1v-066",
@@ -886,9 +886,7 @@
       "meaningEs": "celebrar",
       "example": "We gathered at home to celebrate her graduation.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "to celebrate her graduation",
-      "phrasalVerb": "run out of (quedarse sin)",
-      "wordFamily": "celebrate (v), celebration (n), celebrative (adj)",
+      "collocation": "celebrate a birthday / celebrate an event",
       "exampleEs": "Nos reunimos en casa para celebrar su graduación.",
       "equivalentEs": "celebrar"
     },
@@ -900,8 +898,6 @@
       "example": "Volunteers collect old coats every autumn.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Volunteers collect old coats",
-      "phrasalVerb": "turn up (aparecer / subir volumen)",
-      "wordFamily": "collect (forma base), related collect forms",
       "exampleEs": "Los voluntarios recolectan abrigos usados cada otoño.",
       "equivalentEs": "recolectan"
     },
@@ -912,9 +908,7 @@
       "meaningEs": "concentrarse",
       "example": "Turn off notifications so you can concentrate.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "can concentrate",
-      "phrasalVerb": "put off (posponer)",
-      "wordFamily": "concentrate (v), concentration (n), concentrative (adj)",
+      "collocation": "concentrate on studying",
       "exampleEs": "Desactiva las notificaciones para poder concentrarte.",
       "equivalentEs": "concentrarte"
     },
@@ -925,14 +919,12 @@
       "meaningEs": "conectar",
       "example": "This cable connects the monitor to the laptop.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "use \"connect\" in context / everyday connect",
-      "phrasalVerb": "break down (averiarse)",
-      "wordFamily": "connect (forma base), related connect forms",
       "exampleEs": "Este cable conecta el monitor al computador portátil.",
       "equivalentEs": "conecta",
       "matchForms": [
         "connects"
-      ]
+      ],
+      "collocation": "connect to Wi-Fi / connect with someone"
     },
     {
       "guid": "b1v-070",
@@ -941,9 +933,6 @@
       "meaningEs": "crear",
       "example": "She created a study schedule for the whole semester.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "use \"create\" in context / everyday create",
-      "phrasalVerb": "get along with (llevarse bien)",
-      "wordFamily": "create (v), creation (n), creative (adj)",
       "exampleEs": "Ella creó un horario de estudio para todo el semestre.",
       "equivalentEs": "creó",
       "matchForms": [
@@ -957,9 +946,7 @@
       "meaningEs": "entregar / repartir",
       "example": "The courier will deliver the parcel before noon.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "will deliver the parcel",
-      "phrasalVerb": "carry on (continuar)",
-      "wordFamily": "deliver (forma base), related deliver forms",
+      "collocation": "deliver a package / deliver on time",
       "exampleEs": "El repartidor entregará el paquete antes del mediodía.",
       "equivalentEs": "entregará"
     },
@@ -971,8 +958,6 @@
       "example": "Our weekend plans depend on the mountain weather.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "plans depend on the",
-      "phrasalVerb": "give up (rendirse / dejar un hábito)",
-      "wordFamily": "depend (forma base), related depend forms",
       "exampleEs": "Nuestros planes de fin de semana dependen del clima en la montaña.",
       "equivalentEs": "dependen"
     },
@@ -983,9 +968,6 @@
       "meaningEs": "desarrollar",
       "example": "The team developed a faster method for sorting files.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "use \"develop\" in context / everyday develop",
-      "phrasalVerb": "look after (cuidar)",
-      "wordFamily": "develop (forma base), related develop forms",
       "exampleEs": "El equipo desarrolló un método más rápido para ordenar archivos.",
       "equivalentEs": "desarrolló",
       "matchForms": [
@@ -999,9 +981,6 @@
       "meaningEs": "descubrir",
       "example": "We discovered a quiet trail behind the lake.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "use \"discover\" in context / everyday discover",
-      "phrasalVerb": "set up (instalar / montar)",
-      "wordFamily": "discover (forma base), related discover forms",
       "exampleEs": "Descubrimos un sendero tranquilo detrás del lago.",
       "equivalentEs": "Descubrimos",
       "matchForms": [
@@ -1015,11 +994,12 @@
       "meaningEs": "mejorar",
       "example": "Reading aloud every day will improve your fluency.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "will improve your fluency",
-      "phrasalVerb": "work out (resolver / entrenar)",
-      "wordFamily": "improve (forma base), related improve forms",
+      "collocation": "improve habits / improve English",
       "exampleEs": "Leer en voz alta todos los días mejorará tu fluidez.",
-      "equivalentEs": "mejorará"
+      "equivalentEs": "mejorará",
+      "tags": [
+        "sugerir"
+      ]
     },
     {
       "guid": "b1v-076",
@@ -1029,8 +1009,6 @@
       "example": "Does the ticket price include museum entry?",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "price include museum entry",
-      "phrasalVerb": "run out of (quedarse sin)",
-      "wordFamily": "include (forma base), related include forms",
       "exampleEs": "¿El precio de la entrada incluye el acceso al museo?",
       "equivalentEs": "incluye"
     },
@@ -1041,13 +1019,14 @@
       "meaningEs": "gestionar / lograr",
       "example": "She managed to finish all forty cards in ten minutes.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "use \"manage\" in context / everyday manage",
-      "phrasalVerb": "turn up (aparecer / subir volumen)",
-      "wordFamily": "manage (forma base), related manage forms",
       "exampleEs": "Logró terminar las cuarenta tarjetas en diez minutos.",
       "equivalentEs": "Logró",
       "matchForms": [
         "managed"
+      ],
+      "collocation": "manage time / manage to arrive",
+      "tags": [
+        "contar una experiencia"
       ]
     },
     {
@@ -1057,8 +1036,7 @@
       "meaningEs": "organizar",
       "example": "Let us organize the folders by topic and date.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "us organize the folders",
-      "phrasalVerb": "put off (posponer)",
+      "collocation": "organize a trip / organize chores",
       "wordFamily": "organize (v), organization (n)",
       "exampleEs": "Organicemos las carpetas por tema y fecha.",
       "equivalentEs": "Organicemos"
@@ -1070,9 +1048,7 @@
       "meaningEs": "proteger",
       "example": "Sunscreen helps protect your skin at high altitude.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "helps protect your skin",
-      "phrasalVerb": "break down (averiarse)",
-      "wordFamily": "protect (forma base), related protect forms",
+      "collocation": "protect your skin / protect wildlife",
       "exampleEs": "El protector solar ayuda a proteger tu piel a gran altitud.",
       "equivalentEs": "proteger"
     },
@@ -1083,11 +1059,13 @@
       "meaningEs": "reducir",
       "example": "Turning off unused lights helps reduce energy use.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "helps reduce energy use",
-      "phrasalVerb": "get along with (llevarse bien)",
-      "wordFamily": "reduce (forma base), related reduce forms",
+      "collocation": "reduce waste / reduce stress",
       "exampleEs": "Apagar las luces que no se usan ayuda a reducir el consumo de energía.",
-      "equivalentEs": "reducir"
+      "equivalentEs": "reducir",
+      "tags": [
+        "sugerir",
+        "justificar"
+      ]
     },
     {
       "guid": "b1v-081",
@@ -1097,8 +1075,6 @@
       "example": "Make sure the translation is accurate and natural.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "is accurate and natural",
-      "phrasalVerb": "carry on (continuar)",
-      "wordFamily": "accurate (v), accuration (n), accurative (adj)",
       "exampleEs": "Asegúrate de que la traducción sea precisa y natural.",
       "equivalentEs": "precisa"
     },
@@ -1109,11 +1085,13 @@
       "meaningEs": "aunque",
       "example": "Although it was raining, we walked to the station.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "Although it was",
-      "phrasalVerb": "give up (rendirse / dejar un hábito)",
-      "wordFamily": "although (forma base), related although forms",
+      "collocation": "although + clause",
       "exampleEs": "Aunque estaba lloviendo, caminamos hasta la estación.",
-      "equivalentEs": "Aunque"
+      "equivalentEs": "Aunque",
+      "tags": [
+        "comparar",
+        "discrepar con cortesía"
+      ]
     },
     {
       "guid": "b1v-083",
@@ -1123,8 +1101,6 @@
       "example": "He felt anxious before giving his first presentation.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "felt anxious before giving",
-      "phrasalVerb": "look after (cuidar)",
-      "wordFamily": "anxious (adj), anxiously (adv), anxiousity (n)",
       "exampleEs": "Se sintió ansioso antes de dar su primera presentación.",
       "equivalentEs": "ansioso"
     },
@@ -1136,8 +1112,6 @@
       "example": "Practice made her feel more confident speaking English.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "more confident speaking English",
-      "phrasalVerb": "set up (instalar / montar)",
-      "wordFamily": "confident (forma base), related confident forms",
       "exampleEs": "La práctica la hizo sentirse más segura hablando inglés.",
       "equivalentEs": "segura"
     },
@@ -1149,8 +1123,6 @@
       "example": "Children are naturally curious about how machines work.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "naturally curious about how",
-      "phrasalVerb": "work out (resolver / entrenar)",
-      "wordFamily": "curious (adj), curiously (adv), curiousity (n)",
       "exampleEs": "Los niños son curiosos por naturaleza sobre cómo funcionan las máquinas.",
       "equivalentEs": "curiosos"
     },
@@ -1162,8 +1134,6 @@
       "example": "Spaced repetition is an efficient way to retain words.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "an efficient way to",
-      "phrasalVerb": "run out of (quedarse sin)",
-      "wordFamily": "efficient (forma base), related efficient forms",
       "exampleEs": "La repetición espaciada es una forma eficiente de retener palabras.",
       "equivalentEs": "eficiente"
     },
@@ -1175,8 +1145,6 @@
       "example": "Backup copies are essential before updating any system.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "are essential before updating",
-      "phrasalVerb": "turn up (aparecer / subir volumen)",
-      "wordFamily": "essential (adj), essentially (adv), essentiality (n)",
       "exampleEs": "Las copias de seguridad son esenciales antes de actualizar cualquier sistema.",
       "equivalentEs": "esenciales"
     },
@@ -1188,8 +1156,6 @@
       "example": "That melody sounds familiar, though I forgot its name.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "sounds familiar though I",
-      "phrasalVerb": "put off (posponer)",
-      "wordFamily": "familiar (forma base), related familiar forms",
       "exampleEs": "Esa melodía me suena familiar, aunque olvidé su nombre.",
       "equivalentEs": "familiar"
     },
@@ -1201,8 +1167,6 @@
       "example": "Our study group has a flexible schedule on Fridays.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "a flexible schedule on",
-      "phrasalVerb": "break down (averiarse)",
-      "wordFamily": "flexible (forma base), related flexible forms",
       "exampleEs": "Nuestro grupo de estudio tiene un horario flexible los viernes.",
       "equivalentEs": "flexible"
     },
@@ -1213,11 +1177,13 @@
       "meaningEs": "sin embargo",
       "example": "The test was long; however, most students finished early.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "long however most students",
-      "phrasalVerb": "get along with (llevarse bien)",
-      "wordFamily": "however (forma base), related however forms",
+      "collocation": "however, + clause",
       "exampleEs": "La prueba fue larga; sin embargo, la mayoría de los estudiantes terminó temprano.",
-      "equivalentEs": "sin embargo"
+      "equivalentEs": "sin embargo",
+      "tags": [
+        "comparar",
+        "discrepar con cortesía"
+      ]
     },
     {
       "guid": "b1v-091",
@@ -1227,8 +1193,6 @@
       "example": "Independent learners review their own mistakes.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Independent learners review",
-      "phrasalVerb": "carry on (continuar)",
-      "wordFamily": "independent (forma base), related independent forms",
       "exampleEs": "Los estudiantes independientes repasan sus propios errores.",
       "equivalentEs": "independientes"
     },
@@ -1239,12 +1203,14 @@
       "meaningEs": "en cambio / en su lugar",
       "example": "Let us take the train instead of driving today.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "train instead of driving",
-      "phrasalVerb": "give up (rendirse / dejar un hábito)",
-      "wordFamily": "instead (forma base), related instead forms",
+      "collocation": "instead of + noun / -ing",
       "exampleEs": "Tomemos el tren en lugar de conducir hoy.",
       "equivalentEs": "en lugar de",
-      "translationNote": "En la locución 'instead of', equivale a 'en lugar de' o 'en vez de'."
+      "translationNote": "En la locución 'instead of', equivale a 'en lugar de' o 'en vez de'.",
+      "tags": [
+        "sugerir",
+        "reprogramar"
+      ]
     },
     {
       "guid": "b1v-093",
@@ -1254,8 +1220,6 @@
       "example": "Is it necessary to bring an ID card to the exam?",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "it necessary to bring",
-      "phrasalVerb": "look after (cuidar)",
-      "wordFamily": "necessary (forma base), related necessary forms",
       "exampleEs": "¿Es necesario llevar documento de identidad al examen?",
       "equivalentEs": "necesario"
     },
@@ -1267,8 +1231,6 @@
       "example": "The typo was obvious once we read the line aloud.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "was obvious once we",
-      "phrasalVerb": "set up (instalar / montar)",
-      "wordFamily": "obvious (adj), obviously (adv), obviousity (n)",
       "exampleEs": "El error de tipeo fue obvio apenas leímos la línea en voz alta.",
       "equivalentEs": "obvio"
     },
@@ -1280,8 +1242,6 @@
       "example": "Be patient with yourself when learning a new grammar rule.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Be patient with yourself",
-      "phrasalVerb": "work out (resolver / entrenar)",
-      "wordFamily": "patient (forma base), related patient forms",
       "exampleEs": "Sé paciente contigo mismo al aprender una nueva regla gramatical.",
       "equivalentEs": "paciente"
     },
@@ -1293,8 +1253,6 @@
       "example": "Is it possible to reschedule the call for Thursday?",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "it possible to reschedule",
-      "phrasalVerb": "run out of (quedarse sin)",
-      "wordFamily": "possible (forma base), related possible forms",
       "exampleEs": "¿Es posible reprogramar la llamada para el jueves?",
       "equivalentEs": "posible"
     },
@@ -1306,7 +1264,6 @@
       "example": "She prefers practical examples over abstract rules.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "prefers practical examples over",
-      "phrasalVerb": "turn up (aparecer / subir volumen)",
       "wordFamily": "practical (adj), practically (adv), practicality (n)",
       "exampleEs": "Ella prefiere los ejemplos prácticos a las reglas abstractas.",
       "equivalentEs": "prácticos"
@@ -1318,11 +1275,13 @@
       "meaningEs": "confiable / fiable",
       "example": "We need a reliable internet connection for the workshop.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "a reliable internet connection",
-      "phrasalVerb": "put off (posponer)",
-      "wordFamily": "reliable (forma base), related reliable forms",
+      "collocation": "reliable service / reliable friend",
       "exampleEs": "Necesitamos una conexión a internet confiable para el taller.",
-      "equivalentEs": "confiable"
+      "equivalentEs": "confiable",
+      "tags": [
+        "comparar",
+        "opinar"
+      ]
     },
     {
       "guid": "b1v-099",
@@ -1331,11 +1290,12 @@
       "meaningEs": "por lo tanto",
       "example": "The bridge is closed; therefore, we must take another route.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
-      "collocation": "closed therefore we must",
-      "phrasalVerb": "break down (averiarse)",
-      "wordFamily": "therefore (forma base), related therefore forms",
+      "collocation": "therefore, + clause",
       "exampleEs": "El puente está cerrado; por lo tanto, debemos tomar otra ruta.",
-      "equivalentEs": "por lo tanto"
+      "equivalentEs": "por lo tanto",
+      "tags": [
+        "justificar"
+      ]
     },
     {
       "guid": "b1v-100",
@@ -1345,10 +1305,1269 @@
       "example": "Your feedback was valuable for improving the guide.",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "was valuable for improving",
-      "phrasalVerb": "get along with (llevarse bien)",
-      "wordFamily": "valuable (forma base), related valuable forms",
       "exampleEs": "Tus comentarios fueron valiosos para mejorar la guía.",
       "equivalentEs": "valiosos"
+    },
+    {
+      "guid": "b1v-101",
+      "level": "B1",
+      "word": "departure",
+      "meaningEs": "salida (tren, vuelo o bus)",
+      "example": "Check the departure board before walking to the platform.",
+      "exampleEs": "Revisa el panel de salidas antes de caminar al andén.",
+      "equivalentEs": "salidas",
+      "collocation": "departure board / departure time",
+      "tags": [
+        "pedir aclaración"
+      ],
+      "usageNote": "Se opone a arrival (llegada). En estaciones y aeropuertos aparece en plural: Departures."
+    },
+    {
+      "guid": "b1v-102",
+      "level": "B1",
+      "word": "platform",
+      "meaningEs": "andén de estación",
+      "example": "The coast express now leaves from platform four.",
+      "exampleEs": "El expreso de la costa ahora sale desde el andén cuatro.",
+      "equivalentEs": "andén",
+      "collocation": "wait on platform 4 / platform change",
+      "tags": [
+        "pedir aclaración",
+        "reprogramar"
+      ]
+    },
+    {
+      "guid": "b1v-103",
+      "level": "B1",
+      "word": "delay",
+      "meaningEs": "retraso / demora",
+      "example": "There is a twenty-minute delay because of track repairs.",
+      "exampleEs": "Hay un retraso de veinte minutos debido a reparaciones en la vía.",
+      "equivalentEs": "retraso",
+      "collocation": "slight delay / report a delay",
+      "tags": [
+        "justificar",
+        "reprogramar"
+      ],
+      "usageNote": "Funciona como sustantivo (a delay) y como verbo (be delayed by 25 minutes)."
+    },
+    {
+      "guid": "b1v-104",
+      "level": "B1",
+      "word": "timetable",
+      "meaningEs": "horario oficial de transporte",
+      "example": "The weekend timetable has fewer buses after nine p.m.",
+      "exampleEs": "El horario de fin de semana tiene menos buses después de las nueve de la noche.",
+      "equivalentEs": "horario",
+      "collocation": "bus timetable / check the timetable",
+      "tags": [
+        "pedir aclaración"
+      ],
+      "usageNote": "En inglés británico se usa timetable; en EE. UU. también es muy común schedule (A2)."
+    },
+    {
+      "guid": "b1v-105",
+      "level": "B1",
+      "word": "boarding pass",
+      "meaningEs": "tarjeta de embarque",
+      "example": "Keep your boarding pass ready on your phone at the gate.",
+      "exampleEs": "Ten tu tarjeta de embarque lista en el teléfono en la puerta.",
+      "equivalentEs": "tarjeta de embarque",
+      "collocation": "print a boarding pass / show your boarding pass",
+      "tags": [
+        "pedir aclaración"
+      ]
+    },
+    {
+      "guid": "b1v-106",
+      "level": "B1",
+      "word": "round-trip ticket",
+      "meaningEs": "pasaje de ida y vuelta",
+      "example": "Buying a round-trip ticket is cheaper than two single fares.",
+      "exampleEs": "Comprar un pasaje de ida y vuelta es más barato que dos boletos sencillos.",
+      "equivalentEs": "pasaje de ida y vuelta",
+      "collocation": "book a round-trip ticket",
+      "tags": [
+        "comparar"
+      ],
+      "usageNote": "En inglés británico equivale a return ticket; el pasaje solo de ida es single / one-way ticket."
+    },
+    {
+      "guid": "b1v-107",
+      "level": "B1",
+      "word": "missed connection",
+      "meaningEs": "conexión perdida (tren o vuelo)",
+      "example": "The airline rebooked our seats after a missed connection.",
+      "exampleEs": "La aerolínea reprogramó nuestros asientos tras una conexión perdida.",
+      "equivalentEs": "conexión perdida",
+      "collocation": "miss a connection / rebook after a missed connection",
+      "tags": [
+        "contar una experiencia",
+        "reprogramar"
+      ]
+    },
+    {
+      "guid": "b1v-108",
+      "level": "B1",
+      "word": "reservation",
+      "meaningEs": "reserva (hotel, asiento o mesa)",
+      "example": "I have a reservation under the name Sofía Morales.",
+      "exampleEs": "Tengo una reserva a nombre de Sofía Morales.",
+      "equivalentEs": "reserva",
+      "collocation": "make a reservation / change a reservation",
+      "tags": [
+        "reprogramar",
+        "acordar"
+      ],
+      "usageNote": "También se usa booking en situaciones cotidianas (confirm a booking)."
+    },
+    {
+      "guid": "b1v-109",
+      "level": "B1",
+      "word": "suitcase",
+      "meaningEs": "maleta",
+      "example": "Her suitcase was too heavy for the overhead locker.",
+      "exampleEs": "Su maleta era demasiado pesada para el compartimento superior.",
+      "equivalentEs": "maleta",
+      "collocation": "pack a suitcase / carry a suitcase"
+    },
+    {
+      "guid": "b1v-110",
+      "level": "B1",
+      "word": "commute",
+      "meaningEs": "traslado diario al trabajo o estudio",
+      "example": "His daily commute takes forty minutes by underground.",
+      "exampleEs": "Su traslado diario toma cuarenta minutos en metro.",
+      "equivalentEs": "traslado diario",
+      "collocation": "daily commute / long commute",
+      "tags": [
+        "comparar",
+        "contar una experiencia"
+      ]
+    },
+    {
+      "guid": "b1v-111",
+      "level": "B1",
+      "word": "detour",
+      "meaningEs": "desvío de ruta",
+      "example": "The bus took a short detour around the closed street.",
+      "exampleEs": "El bus tomó un desvío corto alrededor de la calle cerrada.",
+      "equivalentEs": "desvío",
+      "collocation": "take a detour / make a detour",
+      "tags": [
+        "justificar"
+      ]
+    },
+    {
+      "guid": "b1v-112",
+      "level": "B1",
+      "word": "fare",
+      "meaningEs": "tarifa de pasaje",
+      "example": "Students pay a reduced fare on regional trains.",
+      "exampleEs": "Los estudiantes pagan una tarifa reducida en los trenes regionales.",
+      "equivalentEs": "tarifa",
+      "collocation": "train fare / reduced fare",
+      "tags": [
+        "comparar"
+      ],
+      "usageNote": "No confundir fare (precio del pasaje) con price (precio general de un producto)."
+    },
+    {
+      "guid": "b1v-113",
+      "level": "B1",
+      "word": "destination",
+      "meaningEs": "destino",
+      "example": "Write your final destination clearly on the luggage tag.",
+      "exampleEs": "Escribe tu destino final claramente en la etiqueta del equipaje.",
+      "equivalentEs": "destino",
+      "collocation": "final destination / reach a destination"
+    },
+    {
+      "guid": "b1v-114",
+      "level": "B1",
+      "word": "rebook",
+      "meaningEs": "reprogramar / volver a reservar",
+      "example": "Could you rebook me on the next direct train, please?",
+      "exampleEs": "¿Podría reprogramarme en el próximo tren directo, por favor?",
+      "equivalentEs": "reprogramarme",
+      "collocation": "rebook a flight / rebook a seat",
+      "cardMode": "produce",
+      "prompt": "Completa la petición en la boletería tras un retraso: «Could you ___ me on the next direct train, please?»",
+      "acceptedAnswers": [
+        "rebook",
+        "put",
+        "transfer"
+      ],
+      "tags": [
+        "reprogramar",
+        "pedir aclaración"
+      ]
+    },
+    {
+      "guid": "b1v-115",
+      "level": "B1",
+      "word": "on time",
+      "meaningEs": "a tiempo / puntual",
+      "example": "Despite the fog, the ferry arrived right on time.",
+      "exampleEs": "A pesar de la neblina, el transbordador llegó justo a tiempo.",
+      "equivalentEs": "a tiempo",
+      "collocation": "arrive on time / depart on time",
+      "usageNote": "On time significa a la hora programada; in time significa con margen suficiente antes de que sea tarde."
+    },
+    {
+      "guid": "b1v-116",
+      "level": "B1",
+      "word": "direct route",
+      "meaningEs": "ruta directa (sin transbordos)",
+      "example": "I prefer the direct route even if it takes five extra minutes.",
+      "exampleEs": "Prefiero la ruta directa incluso si toma cinco minutos más.",
+      "equivalentEs": "ruta directa",
+      "collocation": "take the direct route",
+      "tags": [
+        "comparar",
+        "opinar"
+      ]
+    },
+    {
+      "guid": "b1v-117",
+      "level": "B1",
+      "word": "check-in desk",
+      "meaningEs": "mostrador de registro / facturación",
+      "example": "The check-in desk closes forty-five minutes before takeoff.",
+      "exampleEs": "El mostrador de registro cierra cuarenta y cinco minutos antes del despegue.",
+      "equivalentEs": "mostrador de registro",
+      "collocation": "go to the check-in desk"
+    },
+    {
+      "guid": "b1v-118",
+      "level": "B1",
+      "word": "get off",
+      "meaningEs": "bajar de (bus, tren, metro)",
+      "example": "We need to get off at the next stop near the bridge.",
+      "exampleEs": "Necesitamos bajar en la próxima parada cerca del puente.",
+      "equivalentEs": "bajar",
+      "collocation": "get off at the next stop",
+      "cardMode": "produce",
+      "prompt": "Completa la indicación para bajar del tren: «We need to ___ at the next stop near the bridge.»",
+      "acceptedAnswers": [
+        "get off",
+        "exit"
+      ],
+      "tags": [
+        "sugerir"
+      ]
+    },
+    {
+      "guid": "b1v-119",
+      "level": "B1",
+      "word": "overhead locker",
+      "meaningEs": "compartimento superior (avión o tren)",
+      "example": "Place smaller backpacks inside the overhead locker.",
+      "exampleEs": "Coloca las mochilas pequeñas dentro del compartimento superior.",
+      "equivalentEs": "compartimento superior",
+      "collocation": "stow in the overhead locker"
+    },
+    {
+      "guid": "b1v-120",
+      "level": "B1",
+      "word": "single ticket",
+      "meaningEs": "pasaje solo de ida",
+      "example": "A single ticket to Valparaíso costs less on Tuesdays.",
+      "exampleEs": "Un pasaje solo de ida a Valparaíso cuesta menos los martes.",
+      "equivalentEs": "pasaje solo de ida",
+      "collocation": "buy a single ticket",
+      "usageNote": "Sinónimo muy frecuente en EE. UU.: one-way ticket."
+    },
+    {
+      "guid": "b1v-121",
+      "level": "B1",
+      "word": "delayed",
+      "meaningEs": "retrasado / demorado",
+      "example": "Our bus was delayed by roadworks on the avenue.",
+      "exampleEs": "Nuestro bus se retrasó por obras viales en la avenida.",
+      "equivalentEs": "se retrasó",
+      "collocation": "be delayed by / heavily delayed",
+      "tags": [
+        "justificar",
+        "reprogramar"
+      ]
+    },
+    {
+      "guid": "b1v-122",
+      "level": "B1",
+      "word": "flatmate",
+      "meaningEs": "compañero de departamento / piso",
+      "example": "My flatmate always turns off the heater before leaving.",
+      "exampleEs": "Mi compañero de departamento siempre apaga la calefacción antes de salir.",
+      "equivalentEs": "compañero de departamento",
+      "collocation": "live with a flatmate / talk to your flatmate",
+      "usageNote": "En EE. UU. se prefiere roommate; ambos son válidos en B1."
+    },
+    {
+      "guid": "b1v-123",
+      "level": "B1",
+      "word": "household chore",
+      "meaningEs": "tarea doméstica",
+      "example": "We share every household chore using a weekly list.",
+      "exampleEs": "Compartimos cada tarea doméstica usando una lista semanal.",
+      "equivalentEs": "tarea doméstica",
+      "collocation": "do household chores / split chores",
+      "tags": [
+        "acordar",
+        "sugerir"
+      ]
+    },
+    {
+      "guid": "b1v-124",
+      "level": "B1",
+      "word": "landlord",
+      "meaningEs": "arrendador / propietario de la vivienda",
+      "example": "The landlord promised to fix the leak on Tuesday morning.",
+      "exampleEs": "El arrendador prometió arreglar la filtración el martes por la mañana.",
+      "equivalentEs": "arrendador",
+      "collocation": "call the landlord / notify the landlord",
+      "tags": [
+        "pedir aclaración"
+      ]
+    },
+    {
+      "guid": "b1v-125",
+      "level": "B1",
+      "word": "rent",
+      "meaningEs": "alquiler / arriendo",
+      "example": "The monthly rent includes water and building maintenance.",
+      "exampleEs": "El arriendo mensual incluye agua y gastos comunes.",
+      "equivalentEs": "arriendo",
+      "collocation": "pay monthly rent / share the rent",
+      "tags": [
+        "comparar"
+      ]
+    },
+    {
+      "guid": "b1v-126",
+      "level": "B1",
+      "word": "tidy up",
+      "meaningEs": "ordenar / recoger",
+      "example": "Let's tidy up the living room before our guests arrive.",
+      "exampleEs": "Ordenemos la sala antes de que lleguen nuestros invitados.",
+      "equivalentEs": "ordenemos",
+      "collocation": "tidy up the kitchen / tidy up your room",
+      "tags": [
+        "sugerir",
+        "acordar"
+      ]
+    },
+    {
+      "guid": "b1v-127",
+      "level": "B1",
+      "word": "neighbor",
+      "meaningEs": "vecino / vecina",
+      "example": "Our downstairs neighbor left a kind note about the parcel.",
+      "exampleEs": "Nuestra vecina de abajo dejó una nota amable sobre el paquete.",
+      "equivalentEs": "vecina",
+      "collocation": "friendly neighbor / next-door neighbor",
+      "usageNote": "En inglés británico se escribe neighbour."
+    },
+    {
+      "guid": "b1v-128",
+      "level": "B1",
+      "word": "turn down",
+      "meaningEs": "rechazar con cortesía / bajar volumen",
+      "example": "I had to turn down the dinner invitation because of a night shift.",
+      "exampleEs": "Tuve que rechazar la invitación a cenar por un turno nocturno.",
+      "equivalentEs": "rechazar",
+      "collocation": "turn down an invitation / turn down the volume",
+      "cardMode": "produce",
+      "prompt": "Completa la frase para rechazar una invitación con naturalidad: «I had to ___ the dinner invitation because of a night shift.»",
+      "acceptedAnswers": [
+        "turn down",
+        "decline",
+        "refuse"
+      ],
+      "tags": [
+        "disculparse",
+        "reprogramar"
+      ]
+    },
+    {
+      "guid": "b1v-129",
+      "level": "B1",
+      "word": "make it",
+      "meaningEs": "poder asistir / llegar a tiempo",
+      "example": "Sorry, I can't make it on Friday—could we meet on Sunday instead?",
+      "exampleEs": "Disculpa, no puedo ir el viernes; ¿podríamos vernos el domingo en su lugar?",
+      "equivalentEs": "no puedo ir",
+      "collocation": "can't make it on Friday",
+      "tags": [
+        "disculparse",
+        "reprogramar",
+        "sugerir"
+      ]
+    },
+    {
+      "guid": "b1v-130",
+      "level": "B1",
+      "word": "pick up",
+      "meaningEs": "recoger / pasar a buscar",
+      "example": "Could you pick up some groceries on your way home?",
+      "exampleEs": "¿Podrías pasar a comprar algunas cosas de camino a casa?",
+      "equivalentEs": "pasar a comprar",
+      "collocation": "pick up groceries / pick someone up",
+      "tags": [
+        "pedir aclaración",
+        "sugerir"
+      ]
+    },
+    {
+      "guid": "b1v-131",
+      "level": "B1",
+      "word": "give someone a hand",
+      "meaningEs": "echar una mano / ayudar",
+      "example": "Could you give me a hand moving this heavy box upstairs?",
+      "exampleEs": "¿Podrías echarme una mano subiendo esta caja pesada?",
+      "equivalentEs": "echarme una mano",
+      "collocation": "give me a hand with",
+      "cardMode": "produce",
+      "prompt": "Escribe una expresión B1 para pedir ayuda a un amigo: «Could you ___ moving this heavy box upstairs?»",
+      "acceptedAnswers": [
+        "give me a hand",
+        "help me"
+      ],
+      "tags": [
+        "sugerir",
+        "pedir aclaración"
+      ]
+    },
+    {
+      "guid": "b1v-132",
+      "level": "B1",
+      "word": "get along with",
+      "meaningEs": "llevarse bien con",
+      "example": "She gets along well with everyone in the shared apartment.",
+      "exampleEs": "Ella se lleva bien con todos en el departamento compartido.",
+      "equivalentEs": "se lleva bien con",
+      "collocation": "get along well with",
+      "matchForms": [
+        "gets along well with",
+        "gets along with"
+      ],
+      "tags": [
+        "contar una experiencia"
+      ]
+    },
+    {
+      "guid": "b1v-133",
+      "level": "B1",
+      "word": "catch up",
+      "meaningEs": "ponerse al día",
+      "example": "Let's grab coffee next week to catch up after your trip.",
+      "exampleEs": "Tomemos un café la próxima semana para ponernos al día tras tu viaje.",
+      "equivalentEs": "ponernos al día",
+      "collocation": "catch up over coffee",
+      "tags": [
+        "sugerir",
+        "acordar"
+      ]
+    },
+    {
+      "guid": "b1v-134",
+      "level": "B1",
+      "word": "reschedule",
+      "meaningEs": "reprogramar una cita o plan",
+      "example": "Would you mind if we rescheduled our visit to Thursday evening?",
+      "exampleEs": "¿Te importaría si reprogramamos nuestra visita para el jueves por la tarde?",
+      "equivalentEs": "reprogramamos",
+      "collocation": "reschedule a meeting / reschedule for Thursday",
+      "matchForms": [
+        "rescheduled"
+      ],
+      "cardMode": "produce",
+      "prompt": "Escribe una frase breve para contestar una invitación pidiendo cambiar la fecha al sábado (usa reschedule).",
+      "acceptedAnswers": [
+        "could we reschedule to saturday",
+        "can we reschedule to saturday",
+        "could we reschedule for saturday",
+        "can we reschedule for saturday",
+        "reschedule"
+      ],
+      "tags": [
+        "reprogramar",
+        "disculparse",
+        "sugerir"
+      ]
+    },
+    {
+      "guid": "b1v-135",
+      "level": "B1",
+      "word": "laundry",
+      "meaningEs": "ropa para lavar / lavado",
+      "example": "I usually do the laundry on Saturday morning.",
+      "exampleEs": "Normalmente lavo la ropa el sábado por la mañana.",
+      "equivalentEs": "lavo la ropa",
+      "collocation": "do the laundry / fold the laundry"
+    },
+    {
+      "guid": "b1v-136",
+      "level": "B1",
+      "word": "drop by",
+      "meaningEs": "pasar a visitar brevemente",
+      "example": "Feel free to drop by around six if you're free.",
+      "exampleEs": "Siéntete libre de pasar alrededor de las seis si estás disponible.",
+      "equivalentEs": "pasar",
+      "collocation": "drop by around six",
+      "tags": [
+        "sugerir",
+        "acordar"
+      ]
+    },
+    {
+      "guid": "b1v-137",
+      "level": "B1",
+      "word": "refund",
+      "meaningEs": "reembolso / devolución del dinero",
+      "example": "The coat arrived torn, so I asked for a full refund.",
+      "exampleEs": "El abrigo llegó roto, así que pedí el reembolso completo.",
+      "equivalentEs": "reembolso",
+      "collocation": "ask for a refund / full refund",
+      "usageNote": "Usa refund cuando pides que te devuelvan el dinero. Usa exchange cuando quieres cambiar el artículo por otra talla, color o modelo.",
+      "tags": [
+        "pedir aclaración",
+        "justificar"
+      ]
+    },
+    {
+      "guid": "b1v-138",
+      "level": "B1",
+      "word": "exchange",
+      "meaningEs": "cambiar un producto por otro",
+      "example": "Can I exchange these shoes for a smaller size?",
+      "exampleEs": "¿Puedo cambiar estos zapatos por una talla más pequeña?",
+      "equivalentEs": "cambiar",
+      "collocation": "exchange for a larger size / exchange policy",
+      "usageNote": "A diferencia de refund (devolución de dinero), exchange mantiene la compra pero reemplaza el producto.",
+      "cardMode": "produce",
+      "prompt": "Pide cambiar una chaqueta por otra talla (sin pedir dinero): «I'd like to ___ this jacket for a larger size.»",
+      "acceptedAnswers": [
+        "exchange",
+        "swap"
+      ],
+      "tags": [
+        "pedir aclaración",
+        "comparar"
+      ]
+    },
+    {
+      "guid": "b1v-139",
+      "level": "B1",
+      "word": "discount",
+      "meaningEs": "descuento",
+      "example": "Members get a fifteen percent discount on weekday orders.",
+      "exampleEs": "Los socios obtienen un quince por ciento de descuento los días de semana.",
+      "equivalentEs": "descuento",
+      "collocation": "student discount / offer a discount",
+      "tags": [
+        "comparar"
+      ]
+    },
+    {
+      "guid": "b1v-140",
+      "level": "B1",
+      "word": "warranty",
+      "meaningEs": "garantía de producto",
+      "example": "The headphones come with a two-year warranty.",
+      "exampleEs": "Los audífonos incluyen una garantía de dos años.",
+      "equivalentEs": "garantía",
+      "collocation": "under warranty / two-year warranty",
+      "tags": [
+        "justificar"
+      ]
+    },
+    {
+      "guid": "b1v-141",
+      "level": "B1",
+      "word": "main course",
+      "meaningEs": "plato principal",
+      "example": "For the main course, I'd like the grilled salmon with vegetables.",
+      "exampleEs": "Como plato principal, quisiera el salmón a la plancha con verduras.",
+      "equivalentEs": "plato principal",
+      "collocation": "order a main course"
+    },
+    {
+      "guid": "b1v-142",
+      "level": "B1",
+      "word": "starter",
+      "meaningEs": "entrada (primer plato)",
+      "example": "We ordered a warm soup as a starter before the pasta.",
+      "exampleEs": "Pedimos una sopa caliente de entrada antes de la pasta.",
+      "equivalentEs": "entrada",
+      "collocation": "as a starter",
+      "usageNote": "En inglés de EE. UU. también es muy común appetizer."
+    },
+    {
+      "guid": "b1v-143",
+      "level": "B1",
+      "word": "bill",
+      "meaningEs": "cuenta (en restaurante o servicio)",
+      "example": "Could we have the bill when you have a moment, please?",
+      "exampleEs": "¿Nos podría traer la cuenta cuando tenga un momento, por favor?",
+      "equivalentEs": "la cuenta",
+      "collocation": "ask for the bill / split the bill",
+      "usageNote": "En EE. UU. suele decirse check en restaurantes; bill se usa para cuentas de servicios (electricity bill) en ambos."
+    },
+    {
+      "guid": "b1v-144",
+      "level": "B1",
+      "word": "out of stock",
+      "meaningEs": "agotado / sin existencias",
+      "example": "Sorry, that model is currently out of stock online.",
+      "exampleEs": "Disculpe, ese modelo está agotado actualmente en línea.",
+      "equivalentEs": "agotado",
+      "collocation": "temporarily out of stock",
+      "tags": [
+        "pedir aclaración"
+      ]
+    },
+    {
+      "guid": "b1v-145",
+      "level": "B1",
+      "word": "faulty",
+      "meaningEs": "defectuoso / con fallas",
+      "example": "They replaced the faulty charger free of charge.",
+      "exampleEs": "Reemplazaron el cargador defectuoso sin costo.",
+      "equivalentEs": "defectuoso",
+      "collocation": "faulty item / faulty cable",
+      "tags": [
+        "justificar"
+      ]
+    },
+    {
+      "guid": "b1v-146",
+      "level": "B1",
+      "word": "ingredient",
+      "meaningEs": "ingrediente",
+      "example": "Please check the ingredients in case of nut allergies.",
+      "exampleEs": "Por favor revisa los ingredientes en caso de alergia a los frutos secos.",
+      "equivalentEs": "ingredientes",
+      "collocation": "fresh ingredients / list of ingredients",
+      "matchForms": [
+        "ingredients"
+      ]
+    },
+    {
+      "guid": "b1v-147",
+      "level": "B1",
+      "word": "takeaway",
+      "meaningEs": "comida para llevar",
+      "example": "We were too tired to cook, so we got a takeaway.",
+      "exampleEs": "Estábamos demasiado cansados para cocinar, así que pedimos comida para llevar.",
+      "equivalentEs": "comida para llevar",
+      "collocation": "order a takeaway",
+      "usageNote": "En EE. UU. suele decirse takeout."
+    },
+    {
+      "guid": "b1v-148",
+      "level": "B1",
+      "word": "bargain",
+      "meaningEs": "ganga / buena compra",
+      "example": "Finding a warm winter jacket for thirty dollars was a real bargain.",
+      "exampleEs": "Encontrar una chaqueta de invierno por treinta dólares fue una verdadera ganga.",
+      "equivalentEs": "ganga",
+      "collocation": "real bargain / find a bargain",
+      "tags": [
+        "comparar",
+        "opinar"
+      ]
+    },
+    {
+      "guid": "b1v-149",
+      "level": "B1",
+      "word": "service charge",
+      "meaningEs": "cargo por servicio",
+      "example": "Check whether the service charge is already included in the bill.",
+      "exampleEs": "Revisa si el cargo por servicio ya está incluido en la cuenta.",
+      "equivalentEs": "cargo por servicio",
+      "collocation": "include a service charge",
+      "tags": [
+        "pedir aclaración"
+      ]
+    },
+    {
+      "guid": "b1v-150",
+      "level": "B1",
+      "word": "complaint",
+      "meaningEs": "reclamo / queja formal",
+      "example": "She filed a polite complaint about the late delivery.",
+      "exampleEs": "Presentó un reclamo amable por la entrega tardía.",
+      "equivalentEs": "reclamo",
+      "collocation": "make a complaint / handle a complaint",
+      "tags": [
+        "justificar"
+      ]
+    },
+    {
+      "guid": "b1v-151",
+      "level": "B1",
+      "word": "fit",
+      "meaningEs": "quedar bien (talla o espacio)",
+      "example": "These trousers don't fit around the waist; I need a larger size.",
+      "exampleEs": "Estos pantalones no me quedan bien de cintura; necesito una talla mayor.",
+      "equivalentEs": "quedan bien",
+      "collocation": "fit well / doesn't fit",
+      "usageNote": "Fit habla de tamaño/talla; suit habla de estilo/color que favorece."
+    },
+    {
+      "guid": "b1v-152",
+      "level": "B1",
+      "word": "symptom",
+      "meaningEs": "síntoma",
+      "example": "Write down each symptom before your doctor's appointment.",
+      "exampleEs": "Anota cada síntoma antes de tu consulta médica.",
+      "equivalentEs": "síntoma",
+      "collocation": "common symptom / mild symptoms"
+    },
+    {
+      "guid": "b1v-153",
+      "level": "B1",
+      "word": "prescription",
+      "meaningEs": "receta médica",
+      "example": "You need a prescription to buy those antibiotics.",
+      "exampleEs": "Necesitas una receta médica para comprar esos antibióticos.",
+      "equivalentEs": "receta médica",
+      "collocation": "fill a prescription / write a prescription",
+      "usageNote": "No confundir prescription (receta médica) con recipe (receta de cocina)."
+    },
+    {
+      "guid": "b1v-154",
+      "level": "B1",
+      "word": "check-up",
+      "meaningEs": "chequeo médico de rutina",
+      "example": "I book a dental check-up every six months.",
+      "exampleEs": "Agendo un chequeo dental cada seis meses.",
+      "equivalentEs": "chequeo",
+      "collocation": "annual check-up / dental check-up"
+    },
+    {
+      "guid": "b1v-155",
+      "level": "B1",
+      "word": "balanced diet",
+      "meaningEs": "dieta equilibrada",
+      "example": "A balanced diet gives you steady energy during exams.",
+      "exampleEs": "Una dieta equilibrada te da energía constante durante los exámenes.",
+      "equivalentEs": "dieta equilibrada",
+      "collocation": "maintain a balanced diet",
+      "tags": [
+        "sugerir",
+        "justificar"
+      ]
+    },
+    {
+      "guid": "b1v-156",
+      "level": "B1",
+      "word": "cut down on",
+      "meaningEs": "reducir el consumo de",
+      "example": "He decided to cut down on sugary drinks at night.",
+      "exampleEs": "Decidió reducir el consumo de bebidas azucaradas por la noche.",
+      "equivalentEs": "reducir",
+      "collocation": "cut down on caffeine / cut down on screen time",
+      "cardMode": "produce",
+      "prompt": "Completa el consejo de salud (phrasal verb): «Try to ___ sugary drinks before bed.»",
+      "acceptedAnswers": [
+        "cut down on",
+        "reduce"
+      ],
+      "tags": [
+        "sugerir"
+      ]
+    },
+    {
+      "guid": "b1v-157",
+      "level": "B1",
+      "word": "sore throat",
+      "meaningEs": "dolor de garganta",
+      "example": "Warm tea with honey helped soothe my sore throat.",
+      "exampleEs": "El té tibio con miel me ayudó a calmar el dolor de garganta.",
+      "equivalentEs": "dolor de garganta",
+      "collocation": "have a sore throat"
+    },
+    {
+      "guid": "b1v-158",
+      "level": "B1",
+      "word": "recover",
+      "meaningEs": "recuperarse",
+      "example": "It took her a week to recover from the flu.",
+      "exampleEs": "Le tomó una semana recuperarse de la gripe.",
+      "equivalentEs": "recuperarse",
+      "collocation": "recover quickly / recover from illness"
+    },
+    {
+      "guid": "b1v-159",
+      "level": "B1",
+      "word": "get enough sleep",
+      "meaningEs": "dormir lo suficiente",
+      "example": "Students remember vocabulary better when they get enough sleep.",
+      "exampleEs": "Los estudiantes recuerdan mejor el vocabulario cuando duermen lo suficiente.",
+      "equivalentEs": "duermen lo suficiente",
+      "collocation": "try to get enough sleep",
+      "tags": [
+        "sugerir",
+        "justificar"
+      ]
+    },
+    {
+      "guid": "b1v-160",
+      "level": "B1",
+      "word": "stressed",
+      "meaningEs": "estresado / agobiado",
+      "example": "I felt stressed before moving, so I walked for twenty minutes daily.",
+      "exampleEs": "Me sentía estresado antes de mudarme, así que caminaba veinte minutos al día.",
+      "equivalentEs": "estresado",
+      "collocation": "feel stressed / stressed out",
+      "tags": [
+        "contar una experiencia"
+      ]
+    },
+    {
+      "guid": "b1v-161",
+      "level": "B1",
+      "word": "stretch",
+      "meaningEs": "estirar / elongar",
+      "example": "Remember to stretch your shoulders after sitting for two hours.",
+      "exampleEs": "Recuerda estirar los hombros después de estar sentado dos horas.",
+      "equivalentEs": "estirar",
+      "collocation": "stretch before running / stretch your legs",
+      "tags": [
+        "sugerir"
+      ]
+    },
+    {
+      "guid": "b1v-162",
+      "level": "B1",
+      "word": "allergy",
+      "meaningEs": "alergia",
+      "example": "He has a mild pollen allergy every spring.",
+      "exampleEs": "Tiene una alergia leve al polen cada primavera.",
+      "equivalentEs": "alergia",
+      "collocation": "food allergy / suffer from an allergy"
+    },
+    {
+      "guid": "b1v-163",
+      "level": "B1",
+      "word": "tournament",
+      "meaningEs": "torneo",
+      "example": "Our college is hosting a chess tournament next weekend.",
+      "exampleEs": "Nuestro instituto organiza un torneo de ajedrez el próximo fin de semana.",
+      "equivalentEs": "torneo",
+      "collocation": "enter a tournament / local tournament"
+    },
+    {
+      "guid": "b1v-164",
+      "level": "B1",
+      "word": "membership",
+      "meaningEs": "membresía / suscripción a club o gimnasio",
+      "example": "A monthly gym membership includes access to the swimming pool.",
+      "exampleEs": "Una membresía mensual de gimnasio incluye acceso a la piscina.",
+      "equivalentEs": "membresía",
+      "collocation": "gym membership / cancel a membership",
+      "tags": [
+        "comparar"
+      ]
+    },
+    {
+      "guid": "b1v-165",
+      "level": "B1",
+      "word": "training session",
+      "meaningEs": "sesión de entrenamiento",
+      "example": "The coach moved Tuesday's training session indoors.",
+      "exampleEs": "El entrenador trasladó la sesión de entrenamiento del martes al interior.",
+      "equivalentEs": "sesión de entrenamiento",
+      "collocation": "attend a training session",
+      "tags": [
+        "reprogramar"
+      ]
+    },
+    {
+      "guid": "b1v-166",
+      "level": "B1",
+      "word": "exhibition",
+      "meaningEs": "exposición / muestra",
+      "example": "The photography exhibition runs until the end of May.",
+      "exampleEs": "La exposición de fotografía estará abierta hasta fines de mayo.",
+      "equivalentEs": "exposición",
+      "collocation": "visit an exhibition / photo exhibition"
+    },
+    {
+      "guid": "b1v-167",
+      "level": "B1",
+      "word": "audience",
+      "meaningEs": "público / audiencia",
+      "example": "The audience applauded loudly after the final song.",
+      "exampleEs": "El público aplaudió fuerte después de la canción final.",
+      "equivalentEs": "público",
+      "collocation": "live audience / entertain the audience"
+    },
+    {
+      "guid": "b1v-168",
+      "level": "B1",
+      "word": "take up",
+      "meaningEs": "empezar un nuevo pasatiempo o deporte",
+      "example": "She decided to take up cycling to stay active.",
+      "exampleEs": "Decidió empezar a andar en bicicleta para mantenerse activa.",
+      "equivalentEs": "empezar",
+      "collocation": "take up a hobby / take up swimming",
+      "cardMode": "produce",
+      "prompt": "Completa la frase (phrasal verb B1 para empezar una afición): «She decided to ___ cycling to stay active.»",
+      "acceptedAnswers": [
+        "take up",
+        "start"
+      ],
+      "tags": [
+        "sugerir",
+        "contar una experiencia"
+      ]
+    },
+    {
+      "guid": "b1v-169",
+      "level": "B1",
+      "word": "coach",
+      "meaningEs": "entrenador / entrenadora",
+      "example": "Our coach gave us practical advice before the match.",
+      "exampleEs": "Nuestro entrenador nos dio consejos prácticos antes del partido.",
+      "equivalentEs": "entrenador",
+      "collocation": "team coach / ask the coach"
+    },
+    {
+      "guid": "b1v-170",
+      "level": "B1",
+      "word": "outdoor",
+      "meaningEs": "al aire libre / exterior",
+      "example": "We enjoy outdoor concerts when the evenings are warm.",
+      "exampleEs": "Disfrutamos los conciertos al aire libre cuando las tardes son cálidas.",
+      "equivalentEs": "al aire libre",
+      "collocation": "outdoor activity / outdoor concert",
+      "tags": [
+        "comparar"
+      ]
+    },
+    {
+      "guid": "b1v-171",
+      "level": "B1",
+      "word": "worth",
+      "meaningEs": "valer la pena",
+      "example": "The museum is small, but the rooftop view is well worth seeing.",
+      "exampleEs": "El museo es pequeño, pero la vista desde la azotea bien vale la pena.",
+      "equivalentEs": "vale la pena",
+      "collocation": "worth visiting / worth trying",
+      "tags": [
+        "opinar",
+        "sugerir"
+      ]
+    },
+    {
+      "guid": "b1v-172",
+      "level": "B1",
+      "word": "sign up",
+      "meaningEs": "inscribirse / anotarse",
+      "example": "You can sign up for the beginner pottery class online.",
+      "exampleEs": "Puedes inscribirte en la clase de cerámica para principiantes en línea.",
+      "equivalentEs": "inscribirte",
+      "collocation": "sign up for a course / sign up online",
+      "tags": [
+        "sugerir"
+      ]
+    },
+    {
+      "guid": "b1v-173",
+      "level": "B1",
+      "word": "crosswalk",
+      "meaningEs": "cruce peatonal / paso de cebra",
+      "example": "Turn right at the crosswalk right opposite the library.",
+      "exampleEs": "Gira a la derecha en el cruce peatonal justo frente a la biblioteca.",
+      "equivalentEs": "cruce peatonal",
+      "collocation": "cross at the crosswalk",
+      "usageNote": "En inglés británico se suele decir zebra crossing o pedestrian crossing."
+    },
+    {
+      "guid": "b1v-174",
+      "level": "B1",
+      "word": "opposite",
+      "meaningEs": "frente a / al otro lado de",
+      "example": "The post office is directly opposite the public library.",
+      "exampleEs": "La oficina postal está justo frente a la biblioteca pública.",
+      "equivalentEs": "frente a",
+      "collocation": "opposite the bank / directly opposite"
+    },
+    {
+      "guid": "b1v-175",
+      "level": "B1",
+      "word": "town hall",
+      "meaningEs": "municipalidad / ayuntamiento",
+      "example": "You can renew your local card at the town hall desk.",
+      "exampleEs": "Puedes renovar tu tarjeta vecinal en el mesón de la municipalidad.",
+      "equivalentEs": "municipalidad",
+      "collocation": "inside the town hall / town hall square"
+    },
+    {
+      "guid": "b1v-176",
+      "level": "B1",
+      "word": "notification",
+      "meaningEs": "notificación / aviso digital",
+      "example": "Turn off extra notifications so you can focus while studying.",
+      "exampleEs": "Desactiva las notificaciones extra para concentrarte al estudiar.",
+      "equivalentEs": "notificaciones",
+      "collocation": "mute notifications / receive a notification",
+      "matchForms": [
+        "notifications"
+      ],
+      "tags": [
+        "sugerir"
+      ]
+    },
+    {
+      "guid": "b1v-177",
+      "level": "B1",
+      "word": "password",
+      "meaningEs": "contraseña",
+      "example": "Use a strong password and never share it by email.",
+      "exampleEs": "Usa una contraseña segura y nunca la compartas por correo.",
+      "equivalentEs": "contraseña",
+      "collocation": "reset a password / strong password"
+    },
+    {
+      "guid": "b1v-178",
+      "level": "B1",
+      "word": "attachment",
+      "meaningEs": "archivo adjunto",
+      "example": "I forgot to include the PDF attachment in my first message.",
+      "exampleEs": "Olvidé incluir el archivo adjunto en PDF en mi primer mensaje.",
+      "equivalentEs": "archivo adjunto",
+      "collocation": "open an attachment / send as an attachment",
+      "tags": [
+        "disculparse"
+      ]
+    },
+    {
+      "guid": "b1v-179",
+      "level": "B1",
+      "word": "charger",
+      "meaningEs": "cargador",
+      "example": "Could I borrow your phone charger for ten minutes?",
+      "exampleEs": "¿Me podrías prestar tu cargador de teléfono diez minutos?",
+      "equivalentEs": "cargador",
+      "collocation": "phone charger / plug in the charger",
+      "tags": [
+        "pedir aclaración"
+      ]
+    },
+    {
+      "guid": "b1v-180",
+      "level": "B1",
+      "word": "freeze",
+      "meaningEs": "pegarse / congelarse (una app o pantalla)",
+      "example": "My browser tends to freeze when too many tabs are open.",
+      "exampleEs": "Mi navegador tiende a congelarse cuando hay demasiadas pestañas abiertas.",
+      "equivalentEs": "congelarse",
+      "collocation": "screen freezes / app froze",
+      "usageNote": "En tecnología significa dejar de responder; en clima significa helar."
+    },
+    {
+      "guid": "b1v-181",
+      "level": "B1",
+      "word": "update",
+      "meaningEs": "actualizar / actualización",
+      "example": "Restart the laptop after installing the security update.",
+      "exampleEs": "Reinicia el computador portátil después de instalar la actualización de seguridad.",
+      "equivalentEs": "actualización",
+      "collocation": "install an update / update the app"
+    },
+    {
+      "guid": "b1v-182",
+      "level": "B1",
+      "word": "offline",
+      "meaningEs": "sin conexión a internet",
+      "example": "Download the vocabulary deck so you can review offline.",
+      "exampleEs": "Descarga el mazo de vocabulario para poder repasar sin conexión.",
+      "equivalentEs": "sin conexión",
+      "collocation": "work offline / offline mode"
+    },
+    {
+      "guid": "b1v-183",
+      "level": "B1",
+      "word": "forecast",
+      "meaningEs": "pronóstico del tiempo",
+      "example": "According to the forecast, heavy rain will arrive by noon.",
+      "exampleEs": "Según el pronóstico, la lluvia intensa llegará al mediodía.",
+      "equivalentEs": "pronóstico",
+      "collocation": "weather forecast / check the forecast",
+      "tags": [
+        "justificar",
+        "reprogramar"
+      ]
+    },
+    {
+      "guid": "b1v-184",
+      "level": "B1",
+      "word": "mild",
+      "meaningEs": "templado / suave (clima o sabor)",
+      "example": "Autumn is usually mild along the coast, with cool evenings.",
+      "exampleEs": "El otoño suele ser templado en la costa, con tardes frescas.",
+      "equivalentEs": "templado",
+      "collocation": "mild weather / mild winter",
+      "tags": [
+        "comparar"
+      ]
+    },
+    {
+      "guid": "b1v-185",
+      "level": "B1",
+      "word": "thunderstorm",
+      "meaningEs": "tormenta eléctrica",
+      "example": "The ferry was canceled because of a sudden thunderstorm.",
+      "exampleEs": "El transbordador se canceló debido a una tormenta eléctrica repentina.",
+      "equivalentEs": "tormenta eléctrica",
+      "collocation": "heavy thunderstorm / thunderstorm warning",
+      "tags": [
+        "justificar"
+      ]
+    },
+    {
+      "guid": "b1v-186",
+      "level": "B1",
+      "word": "foggy",
+      "meaningEs": "con neblina / brumoso",
+      "example": "Drive slowly this morning because the valley is very foggy.",
+      "exampleEs": "Conduce despacio esta mañana porque el valle tiene mucha neblina.",
+      "equivalentEs": "con neblina",
+      "collocation": "foggy morning / thick fog"
+    },
+    {
+      "guid": "b1v-187",
+      "level": "B1",
+      "word": "recycling",
+      "meaningEs": "reciclaje",
+      "example": "Our building placed separate bins for recycling glass and paper.",
+      "exampleEs": "Nuestro edificio instaló contenedores separados para reciclar vidrio y papel.",
+      "equivalentEs": "reciclaje",
+      "collocation": "recycling bin / home recycling"
+    },
+    {
+      "guid": "b1v-188",
+      "level": "B1",
+      "word": "renewable energy",
+      "meaningEs": "energía renovable",
+      "example": "Many schools are switching to renewable energy to lower bills.",
+      "exampleEs": "Muchas escuelas están cambiando a energía renovable para bajar las cuentas.",
+      "equivalentEs": "energía renovable",
+      "collocation": "use renewable energy / clean energy",
+      "tags": [
+        "opinar",
+        "justificar"
+      ]
+    },
+    {
+      "guid": "b1v-189",
+      "level": "B1",
+      "word": "heatwave",
+      "meaningEs": "ola de calor",
+      "example": "During a heatwave, avoid exercising outdoors at midday.",
+      "exampleEs": "Durante una ola de calor, evita hacer ejercicio al aire libre al mediodía.",
+      "equivalentEs": "ola de calor",
+      "collocation": "summer heatwave",
+      "tags": [
+        "sugerir"
+      ]
+    },
+    {
+      "guid": "b1v-190",
+      "level": "B1",
+      "word": "reusable",
+      "meaningEs": "reutilizable",
+      "example": "Bring a reusable bottle to refill at the park fountain.",
+      "exampleEs": "Lleva una botella reutilizable para rellenar en la fuente del parque.",
+      "equivalentEs": "reutilizable",
+      "collocation": "reusable bag / reusable bottle",
+      "tags": [
+        "sugerir"
+      ]
+    },
+    {
+      "guid": "b1v-191",
+      "level": "B1",
+      "word": "waste",
+      "meaningEs": "residuos / desperdiciar",
+      "example": "Planning meals in advance is an easy way to cut food waste.",
+      "exampleEs": "Planificar las comidas con anticipación es una forma fácil de reducir el desperdicio de comida.",
+      "equivalentEs": "desperdicio",
+      "collocation": "food waste / waste water",
+      "tags": [
+        "sugerir",
+        "justificar"
+      ]
+    },
+    {
+      "guid": "b1v-192",
+      "level": "B1",
+      "word": "wildlife",
+      "meaningEs": "fauna silvestre",
+      "example": "Stay on the marked path so you do not disturb local wildlife.",
+      "exampleEs": "Mantente en el sendero marcado para no molestar a la fauna silvestre.",
+      "equivalentEs": "fauna silvestre",
+      "collocation": "protect wildlife / local wildlife"
+    },
+    {
+      "guid": "b1v-193",
+      "level": "B1",
+      "word": "I see your point, but",
+      "meaningEs": "entiendo tu punto, pero...",
+      "example": "I see your point, but taking the metro saves twenty minutes.",
+      "exampleEs": "Entiendo tu punto, pero tomar el metro ahorra veinte minutos.",
+      "equivalentEs": "Entiendo tu punto, pero",
+      "collocation": "I see your point, but + clause",
+      "tags": [
+        "discrepar con cortesía",
+        "comparar"
+      ],
+      "usageNote": "Sirve para expresar desacuerdo con respeto antes de presentar tu alternativa."
+    },
+    {
+      "guid": "b1v-194",
+      "level": "B1",
+      "word": "would you mind repeating",
+      "meaningEs": "¿te importaría repetir...?",
+      "example": "Would you mind repeating the final gate number, please?",
+      "exampleEs": "¿Le importaría repetir el número final de la puerta, por favor?",
+      "equivalentEs": "repetir",
+      "collocation": "Would you mind repeating + noun?",
+      "tags": [
+        "pedir aclaración"
+      ]
+    },
+    {
+      "guid": "b1v-195",
+      "level": "B1",
+      "word": "what about",
+      "meaningEs": "¿qué tal si...? (proponer)",
+      "example": "What about meeting at the café opposite the station at six?",
+      "exampleEs": "¿Qué tal si nos juntamos en el café frente a la estación a las seis?",
+      "equivalentEs": "Qué tal si",
+      "collocation": "What about + -ing?",
+      "tags": [
+        "sugerir",
+        "reprogramar"
+      ]
+    },
+    {
+      "guid": "b1v-196",
+      "level": "B1",
+      "word": "that works for me",
+      "meaningEs": "me acomoda / me parece bien ese horario",
+      "example": "Tuesday at five? Sure, that works for me!",
+      "exampleEs": "¿Martes a las cinco? Claro, ¡me acomoda!",
+      "equivalentEs": "me acomoda",
+      "collocation": "That works for me!",
+      "tags": [
+        "acordar",
+        "reprogramar"
+      ]
     }
   ]
 }

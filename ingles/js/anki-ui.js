@@ -42,6 +42,36 @@
   const A1_VOCAB_DECK_ID = "deck:a1-vocab-100";
   const A1_LISTENING_DECK_ID = "deck:a1-listening-40";
   const A1_TOPICS_URL = "../data/anki-a1-topics.json";
+  const EXPANDABLE_LEVELS = Object.freeze({
+    "deck:a1-vocab-100": {
+      level: "A1",
+      kind: "vocab",
+      topicsUrl: "../data/anki-a1-topics.json",
+      panelId: "anki-inline-panel-vocab",
+      studyAllLabel: "▶ Estudiar todo",
+    },
+    "deck:a1-listening-40": {
+      level: "A1",
+      kind: "listening",
+      topicsUrl: "../data/anki-a1-topics.json",
+      panelId: "anki-inline-panel-listening",
+      studyAllLabel: "▶ Estudiar todo",
+    },
+    "deck:b1-vocab-100": {
+      level: "B1",
+      kind: "vocab",
+      topicsUrl: "../data/anki-b1-topics.json",
+      panelId: "anki-inline-panel-b1-vocab",
+      studyAllLabel: "▶ Estudiar todo B1",
+    },
+    "deck:b1-listening-40": {
+      level: "B1",
+      kind: "listening",
+      topicsUrl: "../data/anki-b1-topics.json",
+      panelId: "anki-inline-panel-b1-listening",
+      studyAllLabel: "▶ Estudiar todo B1",
+    },
+  });
   const LEVEL_ORDER = Object.freeze(["A1", "A2", "B1", "B2", "C1", "C2"]);
   const LEVEL_META = Object.freeze({
     A1: { label: "Principiante", tone: "a1" },
@@ -265,7 +295,15 @@
             acceptedAnswers: Array.isArray(item.acceptedAnswers) ? item.acceptedAnswers : [item.target],
             translationEs: item.translationEs || "",
             audioRef: item.audioRef || "",
-            speechLang: raw.audioMode === "browser" ? raw.speechLang : "",
+            speechLang: raw.audioMode === "browser" ? (item.speechLang || raw.speechLang) : "",
+            pronunciationVariant: item.pronunciationVariant || "",
+            activityType: item.activityType === "comprehension" ? "comprehension" : "dictation",
+            prompt: item.prompt || "",
+            options: Array.isArray(item.options) ? item.options : null,
+            correctOptionId: item.correctOptionId || "",
+            answerExplanation: item.answerExplanation || "",
+            speakerFormat: item.speakerFormat || "",
+            tags: Array.isArray(item.tags) ? item.tags : null,
             level: item.level || deck.level,
           },
         });
@@ -274,7 +312,9 @@
           noteId,
           ord: 0,
           kind: "listening",
-          front: "Escucha y escribe lo que oyes",
+          front: item.activityType === "comprehension"
+            ? (item.prompt || "Escucha el audio y responde")
+            : "Escucha y escribe lo que oyes",
           back: item.target,
           audioRef: item.audioRef || "",
         });
@@ -296,6 +336,11 @@
             translationNote: item.translationNote || "",
             matchForms: Array.isArray(item.matchForms) ? item.matchForms : null,
             examples: Array.isArray(item.examples) ? item.examples : null,
+            prompt: item.prompt || "",
+            cardMode: item.cardMode === "produce" ? "produce" : "recognize",
+            acceptedAnswers: Array.isArray(item.acceptedAnswers) ? item.acceptedAnswers : null,
+            usageNote: item.usageNote || "",
+            tags: Array.isArray(item.tags) ? item.tags : null,
             ipa: item.ipa || "",
             register: item.register || "",
             level: item.level || deck.level,
@@ -528,11 +573,17 @@
       topicsData: null,
       topicsLoading: false,
       topicsError: "",
+      topicsByLevel: new Map(),
+      topicsLoadingByLevel: new Map(),
+      topicsErrorByLevel: new Map(),
       topicsWordsOpen: false,
       activeTopicGroup: "all",
-      activeSession: null, // { deckId, cardIdSet, topicId, modeLabel, routeLabel, returnView, returnExpandedDeckId }
+      activeSession: null, // { deckId, cardIdSet, topicId, modeLabel, routeLabel, returnView, returnExpandedDeckId, returnFocusSelector }
       expandedA1DeckId: null,
       savedHomeScrollY: null,
+      produceInput: "",
+      produceChecked: null,
+      selectedOptionId: null,
       openTranslations: new Set(),
       pendingRevealAnim: false,
       volumeOpen: false,
@@ -810,7 +861,26 @@
       );
     }
 
-    function getTopicEntryById(topicId) {
+    function getExpandMeta(deckId) {
+      return EXPANDABLE_LEVELS[deckId] || null;
+    }
+
+    function getLevelTopicsData(level) {
+      if (state.topicsByLevel.has(level)) return state.topicsByLevel.get(level);
+      if (level === "A1" && state.topicsData) return state.topicsData;
+      return null;
+    }
+
+    function getTopicEntryById(topicId, preferredLevel = null) {
+      if (preferredLevel) {
+        const lvlData = getLevelTopicsData(preferredLevel);
+        const found = lvlData && Array.isArray(lvlData.topics) ? lvlData.topics.find((t) => t.id === topicId) : null;
+        if (found) return found;
+      }
+      for (const data of state.topicsByLevel.values()) {
+        const found = data && Array.isArray(data.topics) ? data.topics.find((t) => t.id === topicId) : null;
+        if (found) return found;
+      }
       const list = state.topicsData && Array.isArray(state.topicsData.topics) ? state.topicsData.topics : [];
       return list.find((t) => t.id === topicId) || null;
     }
@@ -821,7 +891,10 @@
       const detail = state.deckDetails.get(deckId);
       if (!detail) return [];
       let guids = [];
-      if (Array.isArray(topic.items) && topic.items.length > 0) {
+      if (groupId === "all" && Array.isArray(topic.vocabGuids) && topic.vocabGuids.length > 0) {
+        const extra = Array.isArray(topic.items) ? topic.items.map((it) => it.guid) : [];
+        guids = [...new Set([...topic.vocabGuids, ...extra])];
+      } else if (Array.isArray(topic.items) && topic.items.length > 0) {
         guids = topic.items
           .filter((it) => groupId === "all" || it.group === groupId)
           .map((it) => it.guid);
@@ -845,7 +918,8 @@
     function getTopicItemForCard(card) {
       const sess = state.activeSession;
       if (!sess || !sess.topicId || !card) return null;
-      const topic = getTopicEntryById(sess.topicId);
+      const detailLvl = state.deckDetails.get(sess.deckId)?.deck?.level || null;
+      const topic = getTopicEntryById(sess.topicId, detailLvl);
       if (!topic) return null;
       const detail = state.deckDetails.get(topic.deckId);
       const note = detail ? detail.notesMap.get(card.noteId) : null;
@@ -862,45 +936,59 @@
       };
     }
 
-    let topicsFetchPromise = null;
+    const topicsFetchPromises = new Map();
     const a1PanelAnims = new WeakMap();
     const A1_EXPAND_MS = 280;
     const A1_COLLAPSE_MS = 250;
     const A1_EASE = "cubic-bezier(0.25, 0.46, 0.45, 0.94)";
 
-    async function ensureTopicsLoaded() {
-      if (state.topicsData) return state.topicsData;
-      if (topicsFetchPromise) return topicsFetchPromise;
+    async function ensureTopicsLoaded(level = "A1", topicsUrl = A1_TOPICS_URL) {
+      const existing = getLevelTopicsData(level);
+      if (existing) return existing;
+      if (topicsFetchPromises.has(level)) return topicsFetchPromises.get(level);
       if (typeof fetch !== "function") return null;
-      state.topicsLoading = true;
-      state.topicsError = "";
-      topicsFetchPromise = (async () => {
+      state.topicsLoadingByLevel.set(level, true);
+      state.topicsErrorByLevel.set(level, "");
+      if (level === "A1") {
+        state.topicsLoading = true;
+        state.topicsError = "";
+      }
+      const p = (async () => {
         try {
-          const resp = await fetch(assetUrl(A1_TOPICS_URL), { signal });
+          const resp = await fetch(assetUrl(topicsUrl), { signal });
           if (!resp || !resp.ok) {
-            throw new Error("No se pudieron cargar los temas de A1.");
+            throw new Error(`No se pudieron cargar los temas de ${level}.`);
           }
           const data = await resp.json();
-          state.topicsData = data;
+          state.topicsByLevel.set(level, data);
+          if (level === "A1") state.topicsData = data;
           return data;
         } catch (err) {
           if (!signal?.aborted) {
-            state.topicsError = err && err.message ? err.message : "No se pudieron cargar los temas de A1.";
+            const msg = err && err.message ? err.message : `No se pudieron cargar los temas de ${level}.`;
+            state.topicsErrorByLevel.set(level, msg);
+            if (level === "A1") state.topicsError = msg;
           }
           return null;
         } finally {
-          state.topicsLoading = false;
-          topicsFetchPromise = null;
+          state.topicsLoadingByLevel.set(level, false);
+          if (level === "A1") state.topicsLoading = false;
+          topicsFetchPromises.delete(level);
         }
       })();
-      return topicsFetchPromise;
+      topicsFetchPromises.set(level, p);
+      return p;
     }
 
-    function getA1PanelId(kindKey) {
-      return `anki-inline-panel-${kindKey}`;
+    function getA1PanelId(deckIdOrKind) {
+      const meta = getExpandMeta(deckIdOrKind);
+      if (meta) return meta.panelId;
+      return `anki-inline-panel-${deckIdOrKind}`;
     }
 
     function getA1PanelShell(deckId) {
+      const meta = getExpandMeta(deckId);
+      if (meta) return rootEl.querySelector?.(`#${meta.panelId}`) || null;
       const detail = state.deckDetails.get(deckId);
       if (!detail) return null;
       const kindKey = getDeckKindKey(detail.deck, detail);
@@ -1184,7 +1272,8 @@
       state.expandedA1DeckId = deckId;
       state.topicsDeckId = deckId;
       state.activeTopicGroup = "all";
-      const loadPromise = !state.topicsData ? ensureTopicsLoaded() : null;
+      const meta = getExpandMeta(deckId) || { level: "A1", topicsUrl: A1_TOPICS_URL };
+      const loadPromise = !getLevelTopicsData(meta.level) ? ensureTopicsLoaded(meta.level, meta.topicsUrl) : null;
 
       if (canUpdateInPlace) {
         if (prevExpanded && prevExpanded !== deckId) {
@@ -1232,10 +1321,12 @@
     }
 
     function startTopicStudy(topicId, mode = "visual", groupId = "all", opts = {}) {
-      const topic = getTopicEntryById(topicId);
+      const preferredLevel = opts.level || (getExpandMeta(opts.returnExpandedDeckId)?.level ?? null);
+      const topic = getTopicEntryById(topicId, preferredLevel);
       if (!topic) return;
       const returnView = opts.returnView || "decks";
-      const returnExpandedDeckId = opts.returnExpandedDeckId || (mode === "listening" ? A1_LISTENING_DECK_ID : A1_VOCAB_DECK_ID);
+      const returnExpandedDeckId = opts.returnExpandedDeckId || (mode === "listening" ? topic.listeningDeckId : topic.deckId);
+      const returnFocusSelector = opts.returnFocusSelector || `#${getA1PanelId(returnExpandedDeckId)} [data-study-topic="${topic.id}"]`;
       captureHomeScroll();
       if (mode === "listening") {
         const cards = getTopicListeningCards(topic);
@@ -1247,6 +1338,7 @@
           routeLabel: topic.title,
           returnView,
           returnExpandedDeckId,
+          returnFocusSelector,
         });
         return;
       }
@@ -1260,6 +1352,7 @@
         routeLabel: groupObj ? `${topic.title} · ${groupObj.label}` : topic.title,
         returnView,
         returnExpandedDeckId,
+        returnFocusSelector,
       });
     }
 
@@ -1372,11 +1465,15 @@
         routeLabel: (sessionOpts && sessionOpts.routeLabel) || detail.deck.level || "",
         returnView: (sessionOpts && sessionOpts.returnView) || "decks",
         returnExpandedDeckId: sessionOpts && sessionOpts.returnExpandedDeckId ? sessionOpts.returnExpandedDeckId : null,
+        returnFocusSelector: sessionOpts && sessionOpts.returnFocusSelector ? sessionOpts.returnFocusSelector : null,
       };
       state.activeDeckId = deckId;
       state.sessionStats = { reviewed: 0, ratings: { 1: 0, 2: 0, 3: 0, 4: 0 } };
       state.undoStack = [];
       state.revealed = false;
+      state.produceInput = "";
+      state.produceChecked = null;
+      state.selectedOptionId = null;
       state.errorMsg = "";
       resetListeningState();
       state.dailyTracker = ankiScheduler.normalizeDailyTracker(state.dailyTracker, now, {
@@ -1784,6 +1881,9 @@
 
         refreshDeckCounts(state.activeDeckId);
         state.revealed = false;
+        state.produceInput = "";
+        state.produceChecked = null;
+        state.selectedOptionId = null;
         state.openTranslations.clear();
         resetListeningState();
         state.currentPick = ankiScheduler.pickNextCard(
@@ -1863,12 +1963,18 @@
       const expandedToRestore = state.activeSession && state.activeSession.returnExpandedDeckId
         ? state.activeSession.returnExpandedDeckId
         : null;
+      const focusSel = state.activeSession && state.activeSession.returnFocusSelector
+        ? state.activeSession.returnFocusSelector
+        : (expandedToRestore ? `[data-study-deck="${expandedToRestore}"]` : null);
       revokeActiveMediaUrls();
       resetListeningState();
       state.activeDeckId = null;
       state.activeSession = null;
       state.currentPick = null;
       state.revealed = false;
+      state.produceInput = "";
+      state.produceChecked = null;
+      state.selectedOptionId = null;
       state.errorMsg = "";
       if (expandedToRestore) {
         state.expandedA1DeckId = expandedToRestore;
@@ -1878,7 +1984,15 @@
       }
       state.view = returnToTopics ? "topics" : "decks";
       render();
-      if (!returnToTopics) restoreHomeScroll();
+      if (!returnToTopics) {
+        restoreHomeScroll();
+        if (focusSel) {
+          const target = rootEl.querySelector?.(focusSel);
+          if (target && typeof target.focus === "function") {
+            try { target.focus({ preventScroll: true }); } catch { target.focus(); }
+          }
+        }
+      }
     }
 
     function backToDecks() {
@@ -2141,6 +2255,11 @@
 
     function renderA1InlinePanel(deck, detail, kindKey) {
       const isListeningMode = kindKey === "listening";
+      const expandMeta = getExpandMeta(deck.id) || {
+        level: String(deck.level || "A1").toUpperCase(),
+        studyAllLabel: "▶ Estudiar todo",
+      };
+      const lvl = expandMeta.level;
       const now = nowFn();
       const allCounts = ankiScheduler.getDeckCounts(
         detail.cards,
@@ -2157,7 +2276,7 @@
         type: "button",
         className: "anki-btn anki-btn-primary anki-general-btn",
         "data-study-all": deck.id,
-        textContent: allCounts.totalAvailable > 0 ? "▶ Estudiar todo" : "Al día",
+        textContent: allCounts.totalAvailable > 0 ? expandMeta.studyAllLabel : "Al día",
       });
       generalBtn.addEventListener("click", () => {
         captureHomeScroll();
@@ -2165,9 +2284,10 @@
           cardIdSet: null,
           topicId: null,
           modeLabel: isListeningMode ? "Listening" : "Vocabulario",
-          routeLabel: "A1",
+          routeLabel: lvl,
           returnView: "decks",
           returnExpandedDeckId: deck.id,
+          returnFocusSelector: `#${getA1PanelId(deck.id)} [data-study-all="${deck.id}"]`,
         });
       });
 
@@ -2188,18 +2308,22 @@
       );
 
       // Lista vertical de temas al estilo del temario de Python
-      if (state.topicsLoading) {
+      const isLoading = Boolean(state.topicsLoadingByLevel.get(lvl) || (lvl === "A1" && state.topicsLoading));
+      const loadErr = state.topicsErrorByLevel.get(lvl) || (lvl === "A1" ? state.topicsError : "");
+      if (isLoading) {
         panelChildren.push(
           el("p", { className: "anki-inline-loading", textContent: "Cargando temas…" })
         );
-      } else if (state.topicsError) {
+      } else if (loadErr) {
         panelChildren.push(
-          el("div", { className: "anki-alert", role: "alert", textContent: state.topicsError })
+          el("div", { className: "anki-alert", role: "alert", textContent: loadErr })
         );
       } else {
-        const allTopics = state.topicsData && Array.isArray(state.topicsData.topics) ? state.topicsData.topics : [];
+        const lvlTopicsData = getLevelTopicsData(lvl);
+        const allTopics = lvlTopicsData && Array.isArray(lvlTopicsData.topics) ? lvlTopicsData.topics : [];
         const topicRows = [];
         for (const topic of allTopics) {
+          if (topic.status === "planned") continue;
           const cards = isListeningMode
             ? getTopicListeningCards(topic)
             : getTopicVocabCards(topic, "all");
@@ -2221,8 +2345,10 @@
           });
           studyBtn.addEventListener("click", () => {
             startTopicStudy(topic.id, modeKey, "all", {
+              level: lvl,
               returnView: "decks",
               returnExpandedDeckId: deck.id,
+              returnFocusSelector: `#${getA1PanelId(deck.id)} [data-study-topic="${topic.id}"]`,
             });
           });
           topicRows.push(
@@ -2242,7 +2368,7 @@
           panelChildren.push(
             el("div", { className: "anki-tree-section" }, [
               el("span", { className: "anki-tree-heading", textContent: "Estudiar por temas" }),
-              el("ul", { className: "anki-topics-tree", role: "list", "aria-label": `Temas de ${isListeningMode ? "Listening" : "Vocabulario"} A1` }, topicRows),
+              el("ul", { className: "anki-topics-tree", role: "list", "aria-label": `Temas de ${isListeningMode ? "Listening" : "Vocabulario"} ${lvl}` }, topicRows),
             ])
           );
         }
@@ -2490,7 +2616,8 @@
           const detail = state.deckDetails.get(deck.id);
           const counts = detail.counts;
           const kindKey = getDeckKindKey(deck, detail);
-          const isA1Expandable = deck.id === A1_VOCAB_DECK_ID || deck.id === A1_LISTENING_DECK_ID;
+          const expandMeta = getExpandMeta(deck.id);
+          const isA1Expandable = Boolean(expandMeta);
           const isExpanded = isA1Expandable && state.expandedA1DeckId === deck.id;
           const rowTitle = kindKey === "listening"
             ? `Listening (${detail.cards.length} tarjetas)`
@@ -2501,7 +2628,7 @@
             className: `anki-btn anki-btn-study${isExpanded ? " is-expanded" : ""}`,
             "data-study-deck": deck.id,
             "aria-expanded": isA1Expandable ? (isExpanded ? "true" : "false") : null,
-            "aria-controls": isA1Expandable ? getA1PanelId(kindKey) : null,
+            "aria-controls": isA1Expandable ? expandMeta.panelId : null,
             textContent: counts.totalAvailable > 0 ? "Estudiar" : "Al día",
           });
           studyBtn.addEventListener("click", () => {
@@ -2525,10 +2652,10 @@
 
           if (isA1Expandable) {
             const panelShell = el("div", {
-              id: getA1PanelId(kindKey),
+              id: expandMeta.panelId,
               className: "anki-inline-panel-shell",
               role: "region",
-              "aria-label": `Opciones de ${kindKey === "listening" ? "Listening" : "Vocabulario"} A1`,
+              "aria-label": `Opciones de ${kindKey === "listening" ? "Listening" : "Vocabulario"} ${expandMeta.level}`,
               "data-panel-state": isExpanded ? "open" : "closed",
               hidden: isExpanded ? null : "hidden",
               "aria-hidden": isExpanded ? null : "true",
@@ -3041,7 +3168,10 @@
       ]);
 
       const isListening = card.kind === "listening";
-      const isVisualPrompt = !isListening && Boolean(getTopicItemForCard(card)?.sceneUrl);
+      const isComprehension = isListening && fields.activityType === "comprehension" && Array.isArray(fields.options) && fields.options.length > 0;
+      const isProduceCard = !isListening && fields.cardMode === "produce" && Boolean(fields.prompt);
+      const topicInfoForCard = !isListening ? getTopicItemForCard(card) : null;
+      const isVisualPrompt = !isListening && Boolean(topicInfoForCard?.sceneUrl) && topicInfoForCard?.item?.mode !== "context";
       const level = fields.level || detail.deck.level;
       const meta = el("div", { className: "anki-face-meta" }, [
         el("span", {
@@ -3054,7 +3184,21 @@
       const stageChildren = [meta];
 
       if (isListening) {
-        meta.appendChild(el("span", { className: "anki-card-meta anki-dictation-pill", textContent: "Dictado" }));
+        const modeTag = isComprehension
+          ? (fields.speakerFormat || "Comprensión")
+          : (fields.speakerFormat || "Dictado");
+        meta.appendChild(el("span", { className: "anki-card-meta anki-dictation-pill", textContent: modeTag }));
+        if (fields.pronunciationVariant === "en-GB" || fields.pronunciationVariant === "en-US") {
+          const voices = win?.speechSynthesis?.getVoices?.() || [];
+          const resolved = resolvePronunciationVariant(fields.pronunciationVariant, voices, fields.speechLang || "en-US");
+          if (resolved.voice && !resolved.usedFallback) {
+            meta.appendChild(el("span", {
+              className: "anki-card-meta anki-voice-pill",
+              "data-voice-variant": resolved.actualLang,
+              textContent: resolved.actualLang,
+            }));
+          }
+        }
         const audioSrc = getListeningAudioSrc(card);
         const browserSpeech = detail.deck.source === "builtin" && Boolean(fields.speechLang);
         const speechSupported = Boolean(win?.speechSynthesis && win.SpeechSynthesisUtterance);
@@ -3262,7 +3406,12 @@
           ]),
         ]);
         stageChildren.push(
-          el("p", { className: "anki-subtitle anki-dictation-instruction", textContent: "Escucha el audio y escribe exactamente lo que oyes:" }),
+          el("p", {
+            className: "anki-subtitle anki-dictation-instruction",
+            textContent: isComprehension
+              ? "Escucha el audio y elige la respuesta correcta:"
+              : "Escucha el audio y escribe exactamente lo que oyes:",
+          }),
           el("div", { className: "anki-dictation-panel" }, [
             controlsRow,
             volPopover,
@@ -3289,63 +3438,161 @@
           );
         }
 
-        const inputEl = el("input", {
-          type: "text",
-          id: "anki-listening-input",
-          className: "anki-listening-input",
-          value: state.listening.input,
-          placeholder: "Escribe lo que escuchas...",
-          autocomplete: "off",
-          spellcheck: "false",
-          readonly: state.revealed ? "readonly" : null,
-          "aria-label": "Respuesta de escucha",
-        });
-        inputEl.addEventListener("input", () => {
-          if (!state.revealed) state.listening.input = inputEl.value;
-        });
-        inputEl.addEventListener("keydown", (e) => {
-          if (e && e.key === "Enter" && !state.revealed) {
-            if (typeof e.preventDefault === "function") e.preventDefault();
-            submitListeningAnswer(inputEl.value);
-          }
-        });
-        const checkBtn = el("button", {
-          type: "button",
-          id: "anki-listen-check",
-          className: "anki-btn anki-btn-primary",
-          disabled: state.revealed,
-          textContent: state.revealed ? "Comprobado" : "Comprobar",
-        });
-        checkBtn.addEventListener("click", () => {
-          if (!state.revealed) submitListeningAnswer(inputEl.value);
-        });
-        stageChildren.push(el("div", { className: "anki-listening-form" }, [inputEl, checkBtn]));
-        if (!state.revealed) {
+        if (isComprehension) {
+          stageChildren.push(el("p", { className: "anki-comp-prompt", textContent: fields.prompt || "Elige la opción correcta:" }));
+          const optButtons = fields.options.map((opt) => {
+            const isSel = state.selectedOptionId === opt.id;
+            const isCorrectOpt = state.revealed && opt.id === fields.correctOptionId;
+            const isWrongSel = state.revealed && isSel && opt.id !== fields.correctOptionId;
+            const cls = [
+              "anki-comp-option",
+              isSel && !state.revealed ? "is-selected" : "",
+              isCorrectOpt ? "is-correct" : "",
+              isWrongSel ? "is-wrong" : "",
+            ].filter(Boolean).join(" ");
+            const prefix = isCorrectOpt ? "✓ " : (isWrongSel ? "✗ " : "");
+            const optBtn = el("button", {
+              type: "button",
+              className: cls,
+              "data-comp-option": opt.id,
+              "aria-pressed": isSel ? "true" : "false",
+              disabled: state.revealed,
+              textContent: `${prefix}${opt.text}`,
+            });
+            optBtn.addEventListener("click", () => {
+              if (state.revealed) return;
+              state.selectedOptionId = opt.id;
+              render();
+            });
+            return optBtn;
+          });
           stageChildren.push(
-            el("p", { className: "anki-kbd-hint anki-dictation-hints" }, [
-              "Atajos: ", el("kbd", { className: "anki-kbd", textContent: "Espacio" }), " para reproducir · ",
-              el("kbd", { className: "anki-kbd", textContent: "Enter" }), " para comprobar.",
-            ])
+            el("div", { className: "anki-comp-options", role: "group", "aria-label": "Opciones de respuesta" }, optButtons)
           );
+          const compCheckBtn = el("button", {
+            type: "button",
+            id: "anki-listen-check",
+            className: "anki-btn anki-btn-primary anki-comp-check-btn",
+            disabled: state.revealed || !state.selectedOptionId,
+            textContent: state.revealed ? "Comprobado" : "Comprobar respuesta",
+          });
+          compCheckBtn.addEventListener("click", () => {
+            if (state.revealed || !state.selectedOptionId) return;
+            state.revealed = true;
+            const ok = state.selectedOptionId === fields.correctOptionId;
+            announce(ok ? "Respuesta correcta." : "Revisa la transcripción y la explicación.");
+            render();
+            animateAnswerReveal();
+          });
+          stageChildren.push(el("div", { className: "anki-comp-actions" }, [compCheckBtn]));
+        } else {
+          const inputEl = el("input", {
+            type: "text",
+            id: "anki-listening-input",
+            className: "anki-listening-input",
+            value: state.listening.input,
+            placeholder: "Escribe lo que escuchas...",
+            autocomplete: "off",
+            spellcheck: "false",
+            readonly: state.revealed ? "readonly" : null,
+            "aria-label": "Respuesta de escucha",
+          });
+          inputEl.addEventListener("input", () => {
+            if (!state.revealed) state.listening.input = inputEl.value;
+          });
+          inputEl.addEventListener("keydown", (e) => {
+            if (e && e.key === "Enter" && !state.revealed) {
+              if (typeof e.preventDefault === "function") e.preventDefault();
+              submitListeningAnswer(inputEl.value);
+            }
+          });
+          const checkBtn = el("button", {
+            type: "button",
+            id: "anki-listen-check",
+            className: "anki-btn anki-btn-primary",
+            disabled: state.revealed,
+            textContent: state.revealed ? "Comprobado" : "Comprobar",
+          });
+          checkBtn.addEventListener("click", () => {
+            if (!state.revealed) submitListeningAnswer(inputEl.value);
+          });
+          stageChildren.push(el("div", { className: "anki-listening-form" }, [inputEl, checkBtn]));
+          if (!state.revealed) {
+            stageChildren.push(
+              el("p", { className: "anki-kbd-hint anki-dictation-hints" }, [
+                "Atajos: ", el("kbd", { className: "anki-kbd", textContent: "Espacio" }), " para reproducir · ",
+                el("kbd", { className: "anki-kbd", textContent: "Enter" }), " para comprobar.",
+              ])
+            );
+          }
         }
       } else {
-        const topicInfo = getTopicItemForCard(card);
-        if (topicInfo && topicInfo.sceneUrl) {
+        const topicInfo = topicInfoForCard;
+        if (topicInfo && topicInfo.sceneUrl && topicInfo.item?.mode !== "context") {
           stageChildren.push(createSceneFigure(topicInfo));
           stageChildren.push(el("p", {
             className: "anki-visual-prompt",
             textContent: "¿Cómo se dice en inglés lo señalado?",
           }));
         } else {
-          const frontNode = renderSafeRichContent(doc, win, card.front, state.activeCardMediaUrls, "anki-card-front");
-          stageChildren.push(el("div", { className: "anki-card-prompt" }, [
-            frontNode,
-            ...(fields.ipa ? [el("p", { className: "anki-ipa", textContent: fields.ipa })] : []),
-          ]));
-          if (!card.audioRef && win.speechSynthesis && win.SpeechSynthesisUtterance && frontNode.textContent.trim()) {
+          if (topicInfo && topicInfo.sceneUrl) {
+            stageChildren.push(createSceneFigure(topicInfo));
+          }
+          if (isProduceCard) {
+            stageChildren.push(
+              el("p", { className: "anki-produce-label", textContent: "Completa o produce la expresión" }),
+              el("p", { className: "anki-produce-prompt", textContent: fields.prompt })
+            );
+            const pInput = el("input", {
+              type: "text",
+              id: "anki-produce-input",
+              className: "anki-listening-input anki-produce-input",
+              value: state.produceInput,
+              placeholder: "Escribe tu respuesta en inglés…",
+              autocomplete: "off",
+              spellcheck: "false",
+              readonly: state.revealed ? "readonly" : null,
+              "aria-label": "Tu respuesta en inglés",
+            });
+            pInput.addEventListener("input", () => {
+              if (!state.revealed) state.produceInput = pInput.value;
+            });
+            const checkProduce = () => {
+              const val = String(pInput.value || "").trim().toLowerCase().replace(/\s+/g, " ");
+              const valids = [card.front, ...(Array.isArray(fields.acceptedAnswers) ? fields.acceptedAnswers : [])]
+                .map((s) => String(s || "").trim().toLowerCase().replace(/\s+/g, " "))
+                .filter(Boolean);
+              state.produceChecked = val ? valids.includes(val) : null;
+              revealAnswer();
+            };
+            pInput.addEventListener("keydown", (e) => {
+              if (e && e.key === "Enter" && !state.revealed) {
+                if (typeof e.preventDefault === "function") e.preventDefault();
+                checkProduce();
+              }
+            });
+            const pCheckBtn = el("button", {
+              type: "button",
+              id: "anki-produce-check",
+              className: "anki-btn anki-btn-primary",
+              disabled: state.revealed,
+              textContent: state.revealed ? "Comprobado" : "Comprobar",
+            });
+            pCheckBtn.addEventListener("click", () => {
+              if (!state.revealed) checkProduce();
+            });
+            stageChildren.push(el("div", { className: "anki-listening-form anki-produce-form" }, [pInput, pCheckBtn]));
+          } else {
+            const frontNode = renderSafeRichContent(doc, win, card.front, state.activeCardMediaUrls, "anki-card-front");
+            stageChildren.push(el("div", { className: "anki-card-prompt" }, [
+              frontNode,
+              ...(fields.ipa ? [el("p", { className: "anki-ipa", textContent: fields.ipa })] : []),
+            ]));
+          }
+          if (!isProduceCard && !card.audioRef && win.speechSynthesis && win.SpeechSynthesisUtterance && String(card.front || "").trim()) {
             const listen = el("button", { type: "button", className: "anki-btn anki-pronounce", textContent: "Escuchar" });
             listen.addEventListener("click", () => {
-              const utterance = new win.SpeechSynthesisUtterance(frontNode.textContent.trim());
+              const utterance = new win.SpeechSynthesisUtterance(String(card.front || "").trim());
               const resolved = resolvePronunciationVariant("auto", win.speechSynthesis.getVoices?.() || [], "en-US");
               utterance.lang = resolved.actualLang;
               if (resolved.voice) utterance.voice = resolved.voice;
@@ -3367,7 +3614,7 @@
       }
 
       if (!state.revealed) {
-        if (!isListening) {
+        if (!isListening && !isProduceCard) {
           const revealBtn = el("button", {
             type: "button",
             className: "anki-btn anki-btn-primary",
@@ -3415,7 +3662,46 @@
         }
 
         const answerNodes = [el("hr", { className: "anki-card-divider" })];
-        if (isListening && state.listening.result) {
+        if (isListening && isComprehension) {
+          const ok = state.selectedOptionId === fields.correctOptionId;
+          answerNodes.push(
+            el("p", {
+              className: `anki-comp-feedback ${ok ? "is-ok" : "is-wrong"}`,
+              role: "status",
+              textContent: ok ? "✓ Correcto" : "✗ Revisa la pista en la transcripción",
+            })
+          );
+          answerNodes.push(
+            el("div", { className: "anki-transcript-box" }, [
+              el("span", { className: "anki-meaning-label", textContent: "Transcripción" }),
+              el("p", { className: "anki-transcript-text", textContent: fields.target || card.back }),
+            ])
+          );
+          if (fields.answerExplanation) {
+            answerNodes.push(el("p", { className: "anki-usage-note", textContent: fields.answerExplanation }));
+          }
+          if (fields.translationEs) {
+            const trKey = `${card.id}:listen-tr`;
+            const trOpen = state.openTranslations.has(trKey);
+            const trBtn = el("button", {
+              type: "button",
+              className: `anki-btn anki-listen-tr-btn${trOpen ? " is-open" : ""}`,
+              "data-toggle-translation": "listen-tr",
+              "aria-expanded": trOpen ? "true" : "false",
+              textContent: trOpen ? "Ocultar traducción" : "Ver traducción",
+            });
+            trBtn.addEventListener("click", () => {
+              if (state.openTranslations.has(trKey)) state.openTranslations.delete(trKey);
+              else state.openTranslations.add(trKey);
+              render();
+              rootEl.querySelector?.('[data-toggle-translation="listen-tr"]')?.focus?.();
+            });
+            answerNodes.push(trBtn);
+            if (trOpen) {
+              answerNodes.push(el("p", { className: "anki-translation-es", textContent: fields.translationEs }));
+            }
+          }
+        } else if (isListening && state.listening.result) {
           const diffEls = state.listening.result.diff.map((tok) => {
             if (tok.status === "equal") {
               return el("span", { className: "anki-diff-token anki-diff-equal", textContent: tok.text });
@@ -3442,11 +3728,40 @@
               textContent: state.listening.result.matchedTarget || card.back,
             })
           );
-          if (note && note.fields && note.fields.translation) {
+          if (fields.translationEs) {
+            const trKey = `${card.id}:listen-tr`;
+            const trOpen = state.openTranslations.has(trKey);
+            const trBtn = el("button", {
+              type: "button",
+              className: `anki-btn anki-listen-tr-btn${trOpen ? " is-open" : ""}`,
+              "data-toggle-translation": "listen-tr",
+              "aria-expanded": trOpen ? "true" : "false",
+              textContent: trOpen ? "Ocultar traducción" : "Ver traducción",
+            });
+            trBtn.addEventListener("click", () => {
+              if (state.openTranslations.has(trKey)) state.openTranslations.delete(trKey);
+              else state.openTranslations.add(trKey);
+              render();
+              rootEl.querySelector?.('[data-toggle-translation="listen-tr"]')?.focus?.();
+            });
+            answerNodes.push(trBtn);
+            if (trOpen) {
+              answerNodes.push(el("p", { className: "anki-translation-es", textContent: fields.translationEs }));
+            }
+          } else if (note && note.fields && note.fields.translation) {
             answerNodes.push(el("p", { className: "anki-card-example", textContent: note.fields.translation }));
           }
         } else {
-          if (isVisualPrompt) {
+          if (isProduceCard && state.produceChecked !== null) {
+            answerNodes.push(
+              el("p", {
+                className: `anki-comp-feedback ${state.produceChecked ? "is-ok" : "is-wrong"}`,
+                role: "status",
+                textContent: state.produceChecked ? "✓ Coincide con una respuesta válida" : "✗ Compara tu respuesta con las opciones aceptadas",
+              })
+            );
+          }
+          if (isVisualPrompt || isProduceCard) {
             const revealedWord = renderSafeRichContent(doc, win, card.front, state.activeCardMediaUrls, "anki-card-front anki-visual-word");
             const wordRowChildren = [revealedWord];
             if (!card.audioRef && win.speechSynthesis && win.SpeechSynthesisUtterance && revealedWord.textContent.trim()) {
@@ -3463,11 +3778,27 @@
             }
             answerNodes.push(el("div", { className: "anki-visual-reveal-head" }, wordRowChildren));
             if (fields.ipa) answerNodes.push(el("p", { className: "anki-ipa", textContent: fields.ipa }));
+            if (isProduceCard && Array.isArray(fields.acceptedAnswers) && fields.acceptedAnswers.length > 1) {
+              answerNodes.push(el("p", {
+                className: "anki-variants-note",
+                textContent: `Variantes válidas: ${fields.acceptedAnswers.join(" · ")}`,
+              }));
+            }
           }
           answerNodes.push(el("div", { className: "anki-meaning" }, [
             el("span", { className: "anki-meaning-label", textContent: fields.exampleSentence || (Array.isArray(fields.examples) && fields.examples.length) ? "Significado" : "Respuesta" }),
             renderSafeRichContent(doc, win, card.back, state.activeCardMediaUrls, "anki-card-back"),
           ]));
+          if (fields.usageNote) {
+            answerNodes.push(el("p", { className: "anki-usage-note", textContent: fields.usageNote }));
+          }
+        }
+        if (Array.isArray(fields.tags) && fields.tags.length > 0) {
+          answerNodes.push(
+            el("div", { className: "anki-func-tags", "aria-label": "Funciones comunicativas" },
+              fields.tags.map((tag) => el("span", { className: "anki-func-tag", textContent: tag }))
+            )
+          );
         }
 
         if (!isListening) {
@@ -3524,7 +3855,7 @@
           if (collocation) {
             answerNodes.push(el("p", { className: "anki-card-collocations", textContent: "Colocaciones: " + collocation }));
           }
-        } else if (example) {
+        } else if (!isComprehension && example) {
           answerNodes.push(el("p", { className: "anki-card-example", textContent: example }));
         }
         stageChildren.push(

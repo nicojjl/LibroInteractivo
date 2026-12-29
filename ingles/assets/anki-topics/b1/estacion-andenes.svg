@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" width="420" height="240" role="img" aria-label="Plano esquemático de una estación de tren con boletería, sala de espera, panel de salidas y andenes 1 a 4">
+  <rect x="0" y="0" width="420" height="240" rx="12" fill="#f1f5f9"/>
+  <rect x="14" y="14" width="392" height="212" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <!-- Vías / Andenes -->
+  <rect x="28" y="32" width="232" height="32" rx="6" fill="#e2e8f0" stroke="#94a3b8"/>
+  <text x="40" y="53" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#1e293b">Platform 1 · Local</text>
+  <line x1="28" y1="74" x2="260" y2="74" stroke="#64748b" stroke-width="2" stroke-dasharray="6 4"/>
+  <rect x="28" y="84" width="232" height="32" rx="6" fill="#e2e8f0" stroke="#94a3b8"/>
+  <text x="40" y="105" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#1e293b">Platform 2 · Northbound</text>
+  <line x1="28" y1="126" x2="260" y2="126" stroke="#64748b" stroke-width="2" stroke-dasharray="6 4"/>
+  <rect x="28" y="136" width="232" height="32" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="40" y="157" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#1e3a8a">Platform 4 · Coast Express</text>
+  <!-- Panel de salidas -->
+  <rect x="278" y="32" width="114" height="74" rx="8" fill="#0f172a" stroke="#334155"/>
+  <text x="290" y="50" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="#93c5fd">DEPARTURES</text>
+  <text x="290" y="68" font-family="ui-monospace,monospace" font-size="10" fill="#cbd5e1">10:15  P2  DELAY</text>
+  <text x="290" y="84" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="#fde047">10:40  P4  BOARD</text>
+  <text x="290" y="98" font-family="ui-monospace,monospace" font-size="9" fill="#94a3b8">Check live board</text>
+  <!-- Boletería / Sala de espera / Salida -->
+  <rect x="28" y="182" width="112" height="32" rx="6" fill="#fef3c7" stroke="#d97706"/>
+  <text x="84" y="202" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#92400e">Ticket Office</text>
+  <rect x="150" y="182" width="110" height="32" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="205" y="202" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#166534">Waiting Room</text>
+  <rect x="278" y="120" width="114" height="44" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="335" y="140" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#334155">Footbridge →</text>
+  <text x="335" y="155" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#64748b">to Platform 4</text>
+  <rect x="278" y="182" width="114" height="32" rx="6" fill="#e2e8f0" stroke="#64748b"/>
+  <text x="335" y="202" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#1e293b">Main Exit</text>
+</svg>

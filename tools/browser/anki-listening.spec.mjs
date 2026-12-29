@@ -29,8 +29,8 @@ test("Anki reproduce, repite y ralentiza la voz de los seis niveles", async ({ p
   await page.goto("/ingles/anki/index.html");
   for (const level of ["a1", "a2", "b1", "b2", "c1", "c2"]) {
     await page.locator('[data-study-deck="deck:' + level + '-listening-40"]').click();
-    if (level === "a1") {
-      await page.locator('[data-study-all="deck:a1-listening-40"]').click();
+    if (level === "a1" || level === "b1") {
+      await page.locator('[data-study-all="deck:' + level + '-listening-40"]').click();
     }
     const play = page.getByRole("button", { name: "Reproducir", exact: true });
     await expect(play).toBeEnabled();
