@@ -856,7 +856,7 @@ body.anki-standalone {
   justify-content: space-between;
   gap: .35rem .65rem;
 }
-.anki-card-meta, .anki-meaning-label {
+.anki-card-meta {
   padding: .1rem .45rem;
   border: 1px solid var(--border);
   border-radius: .4rem;
@@ -2520,4 +2520,73 @@ body.anki-standalone .anki-shell:not(:has(.anki-study)):not(:has(.anki-summary-c
     min-height: 30px;
     padding: 4px 8px;
   }
+}
+
+[data-theme="ayu"] .anki-study .anki-count-new { color: #86b5ff; }
+[data-theme="ayu"] .anki-study .anki-count-learn { color: #ffa29e; }
+[data-theme="ayu"] .anki-study .anki-count-review {
+  color: #76c7a4;
+  background: #142923;
+}
+
+.anki-study-vocab .anki-card-prompt { padding-block: 8px 4px; }
+.anki-study-vocab .anki-card-front { font-size: clamp(2rem, 5vw, 2.375rem); }
+.anki-study-vocab .anki-meaning { margin-bottom: 4px; }
+.anki-study-vocab .anki-meaning-label { line-height: 1.25; }
+.anki-study-vocab .anki-rate-btn { min-height: 50px; }
+.anki-study-vocab .anki-card-stage .anki-kbd-hint {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+@media (min-width: 640px) {
+  .anki-study .anki-session-heading { gap: 4px; }
+  .anki-session-heading .anki-session-title { font-size: .71rem; }
+  .anki-session-heading .anki-card-meta {
+    padding-inline: 4px;
+    font-size: .65rem;
+    white-space: nowrap;
+  }
+  .anki-study-vocab #anki-reveal-btn { min-height: 34px; }
+  .anki-study-listening .anki-dictation-panel { padding: 12px; gap: 8px; }
+  .anki-study-listening :is(.anki-listening-input, #anki-listen-check) { min-height: 36px; }
+}
+
+@media (min-width: 1200px) {
+  body:has(.chapter-article .anki-inline) .sidebar { width: 224px; }
+  body.sidebar-collapsed:has(.chapter-article .anki-inline) .sidebar { margin-right: -224px; }
+  body:has(.chapter-article .anki-inline) .chapter-nav > ul > .course-panel-open > .nav-children {
+    inset-inline-start: 224px;
+  }
+  body:has(.chapter-article .anki-inline) .sidebar :is(.sidebar-header, .sidebar-footer) { padding-inline: 12px; }
+  body:has(.chapter-article .anki-inline) .sidebar .nav-course-root > .nav-row { min-height: 36px; }
+  body:has(.chapter-article .anki-inline) .sidebar .nav-course-btn {
+    font-size: .78rem;
+    min-height: 32px;
+    gap: 6px;
+  }
+  body:has(.chapter-article .anki-inline) .sidebar .nav-course-btn > .sidebar-icon {
+    inline-size: 22px;
+    block-size: 22px;
+  }
+  body:has(.chapter-article .anki-inline) .sidebar .brand-title { font-size: .82rem; }
+  body:has(.chapter-article .anki-inline) .sidebar #sidebar-close {
+    width: 34px;
+    height: 34px;
+  }
+  body:has(.chapter-article .anki-inline) .sidebar .sidebar-progress-toggle {
+    min-height: 36px;
+    font-size: .8rem;
+  }
+  body:has(.chapter-article .anki-inline) .sidebar .tool-tile { min-block-size: 26px; }
+  body:has(.chapter-article .anki-inline) .topbar { min-height: 40px; }
+  body:has(.chapter-article .anki-inline) .topbar-right :is(#ui-custom-trigger,#motion-toggle,#pomodoro-toggle,.external-link) {
+    width: 30px;
+    height: 30px;
+  }
+  .chapter-article .anki-inline .anki-shell:not(:has(.anki-study, .anki-summary-card)) {
+    width: calc(100% - 32px);
+  }
+  .chapter-article .anki-inline .anki-home-header { margin-block: 10px 26px; }
 }
