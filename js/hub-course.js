@@ -223,7 +223,10 @@
         card.appendChild(el("p", { style: "margin:0;font-weight:600;", text: `${qi + 1}. ${q.prompt}` }));
         if (q.hint) card.appendChild(el("details", { class: "hub-details" }, [el("summary", { text: "Ver pista" }), el("p", { style: "margin:0.35rem 0 0;", text: q.hint })]));
         const opts = el("div", { class: "hub-opts" }), fb = el("div", { class: "hub-fb", hidden: true });
-        q.options.forEach((opt) => {
+        const orderedOpts = PyBook.shuffleOptionsSeeded
+          ? PyBook.shuffleOptionsSeeded(q.options, `${lesson.id}:${qi}:${window.__hubQuizSeed || 1}`)
+          : q.options;
+        orderedOpts.forEach((opt) => {
           const btn = el("button", { type: "button", class: "hub-opt", text: opt.text, onclick: () => {
             opts.querySelectorAll(".hub-opt").forEach((b) => b.classList.remove("is-correct", "is-wrong"));
             const ok = opt.id === q.answer;
@@ -331,7 +334,10 @@
       const card = el("div", { class: "hub-quiz" });
       card.appendChild(el("p", { style: "margin:0;font-weight:600;", text: `${qi + 1}. ${q.prompt}` }));
       const opts = el("div", { class: "hub-opts" }), fb = el("div", { class: "hub-fb", hidden: true });
-      q.options.forEach((opt) => {
+      const orderedOpts = PyBook.shuffleOptionsSeeded
+        ? PyBook.shuffleOptionsSeeded(q.options, `${id}:${qi}:${window.__hubQuizSeed || 1}`)
+        : q.options;
+      orderedOpts.forEach((opt) => {
         const btn = el("button", { type: "button", class: "hub-opt", text: opt.text, onclick: () => {
           chosen[qi] = opt.id;
           opts.querySelectorAll(".hub-opt").forEach((b) => b.classList.remove("is-correct", "is-wrong"));

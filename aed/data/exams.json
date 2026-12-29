@@ -1,12 +1,180 @@
 {
   "version": 1,
   "exams": [
-    { "id": "aed-m01-examen", "moduleCode": "M01", "title": "Examen M01 · Costo y complejidad", "description": "Comprueba tu lectura de crecimiento y peor caso.", "questions": [{ "prompt": "Si un bucle O(n²) tarda 10 ms con n=1 000, ¿cuánto tardará aprox. con n=4 000?", "options": [{ "id": "a", "text": "~160 ms (factor 16).", "feedback": "4² = 16." }, { "id": "b", "text": "~40 ms (factor 4).", "feedback": "Eso correspondería a un costo lineal." }, { "id": "c", "text": "~20 ms (factor 2).", "feedback": "Subestima el crecimiento cuadrático." }], "answer": "a" }] },
-    { "id": "aed-m02-examen", "moduleCode": "M02", "title": "Examen M02 · Pilas y colas", "description": "Elige la estructura óptima según el extremo que extraes.", "questions": [{ "prompt": "Para procesar 50 000 eventos en orden estricto de llegada, ¿qué usas?", "options": [{ "id": "a", "text": "list.pop(0) porque evita importar módulos.", "feedback": "Desplaza toda la lista en O(n) por evento." }, { "id": "b", "text": "collections.deque con append() y popleft().", "feedback": "Ambas operaciones son O(1)." }, { "id": "c", "text": "set.pop() por ser O(1) promedio.", "feedback": "No respeta orden de llegada FIFO." }], "answer": "b" }] },
-    { "id": "aed-m03-examen", "moduleCode": "M03", "title": "Examen M03 · Mapas, conjuntos y árboles", "description": "Distingue hash de estructura ordenada.", "questions": [{ "prompt": "¿Qué estructura conviene para contar frecuencias de 100 000 etiquetas en O(n)?", "options": [{ "id": "a", "text": "Una lista ordenada buscando con pop(0).", "feedback": "Demasiado costosa." }, { "id": "b", "text": "Un set solo, guardando únicamente nombres.", "feedback": "Pierde los conteos." }, { "id": "c", "text": "Un dict {etiqueta: conteo} o Counter.", "feedback": "O(1) promedio por actualización." }], "answer": "c" }] },
-    { "id": "aed-m04-examen", "moduleCode": "M04", "title": "Examen M04 · Búsqueda y estabilidad", "description": "Verifica requisitos previos y empates.", "questions": [{ "prompt": "¿Cuándo se justifica ordenar una lista de tamaño n para usar bisect?", "options": [{ "id": "a", "text": "Cuando harás muchas búsquedas sobre la misma lista.", "feedback": "Amortiza el O(n log n) inicial." }, { "id": "b", "text": "Cuando solo buscarás una vez y descartarás la lista.", "feedback": "Una búsqueda lineal O(n) gana." }, { "id": "c", "text": "Cuando la lista tiene únicamente 2 elementos.", "feedback": "Innecesario." }], "answer": "a" }] },
-    { "id": "aed-m05-examen", "moduleCode": "M05", "title": "Examen M05 · Grafos de Telemática", "description": "BFS vs Dijkstra con pesos.", "questions": [{ "prompt": "Necesitas la ruta de menor latencia en una red con latencias positivas distintas (2 ms, 15 ms, 4 ms). ¿Qué eliges?", "options": [{ "id": "a", "text": "DFS recursivo.", "feedback": "No garantiza mínimo peso." }, { "id": "b", "text": "Dijkstra con heapq.", "feedback": "Óptimo para pesos no negativos." }, { "id": "c", "text": "BFS simple sin pesos.", "feedback": "Minimiza saltos, no latencia total." }], "answer": "b" }] },
-    { "id": "aed-m06-examen", "moduleCode": "M06", "title": "Examen M06 · Recursión y DP", "description": "Memoización y tabla iterativa.", "questions": [{ "prompt": "Una función recursiva de escaleras falla por RecursionError con n=2 000. ¿Cómo lo resuelves?", "options": [{ "id": "a", "text": "Duplicar los if del caso base.", "feedback": "No reduce la profundidad de pila." }, { "id": "b", "text": "Quitar la caché para ahorrar memoria.", "feedback": "Lo vuelve exponencial y más lento." }, { "id": "c", "text": "Reescribir como tabla/bucle iterativo bottom-up.", "feedback": "Mantiene O(n) tiempo y evita pila profunda." }], "answer": "c" }] },
+    {
+      "id": "aed-m01-examen",
+      "moduleCode": "M01",
+      "title": "Examen M01 · Costo y complejidad",
+      "description": "Comprueba tu lectura de crecimiento y peor caso.",
+      "questions": [
+        {
+          "prompt": "Si un bucle O(n²) tarda 10 ms con n=1 000, ¿cuánto tardará aprox. con n=4 000?",
+          "options": [
+            {
+              "id": "a",
+              "text": "~160 ms (factor 16).",
+              "feedback": "4² = 16."
+            },
+            {
+              "id": "b",
+              "text": "~40 ms (factor 4).",
+              "feedback": "Eso correspondería a un costo lineal."
+            },
+            {
+              "id": "c",
+              "text": "~20 ms (factor 2).",
+              "feedback": "Subestima el crecimiento cuadrático."
+            }
+          ],
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "aed-m02-examen",
+      "moduleCode": "M02",
+      "title": "Examen M02 · Pilas y colas",
+      "description": "Elige la estructura óptima según el extremo que extraes.",
+      "questions": [
+        {
+          "prompt": "Para procesar 50 000 eventos en orden estricto de llegada, ¿qué usas?",
+          "options": [
+            {
+              "id": "a",
+              "text": "list.pop(0) asumiendo tiempo constante en lista.",
+              "feedback": "Desplaza toda la lista en O(n) por evento."
+            },
+            {
+              "id": "b",
+              "text": "collections.deque con append() y popleft().",
+              "feedback": "Ambas operaciones son O(1)."
+            },
+            {
+              "id": "c",
+              "text": "set.pop() por ser O(1) aunque pierda el orden.",
+              "feedback": "No respeta orden de llegada FIFO."
+            }
+          ],
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "aed-m03-examen",
+      "moduleCode": "M03",
+      "title": "Examen M03 · Mapas, conjuntos y árboles",
+      "description": "Distingue hash de estructura ordenada.",
+      "questions": [
+        {
+          "prompt": "¿Qué estructura conviene para contar frecuencias de 100 000 etiquetas en O(n)?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Una lista ordenada buscando con pop(0).",
+              "feedback": "Demasiado costosa."
+            },
+            {
+              "id": "b",
+              "text": "Un set solo, guardando únicamente nombres.",
+              "feedback": "Pierde los conteos."
+            },
+            {
+              "id": "c",
+              "text": "Un dict {etiqueta: conteo} o Counter.",
+              "feedback": "O(1) promedio por actualización."
+            }
+          ],
+          "answer": "c"
+        }
+      ]
+    },
+    {
+      "id": "aed-m04-examen",
+      "moduleCode": "M04",
+      "title": "Examen M04 · Búsqueda y estabilidad",
+      "description": "Verifica requisitos previos y empates.",
+      "questions": [
+        {
+          "prompt": "¿Cuándo se justifica ordenar una lista de tamaño n para usar bisect?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Cuando harás muchas búsquedas sobre la misma lista.",
+              "feedback": "Amortiza el O(n log n) inicial."
+            },
+            {
+              "id": "b",
+              "text": "Cuando solo buscarás una vez y descartarás la lista.",
+              "feedback": "Una búsqueda lineal O(n) gana."
+            },
+            {
+              "id": "c",
+              "text": "Cuando la lista tiene únicamente 2 elementos.",
+              "feedback": "Innecesario."
+            }
+          ],
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "aed-m05-examen",
+      "moduleCode": "M05",
+      "title": "Examen M05 · Grafos de Telemática",
+      "description": "BFS vs Dijkstra con pesos.",
+      "questions": [
+        {
+          "prompt": "Necesitas la ruta de menor latencia en una red con latencias positivas distintas (2 ms, 15 ms, 4 ms). ¿Qué eliges?",
+          "options": [
+            {
+              "id": "a",
+              "text": "DFS recursivo tomando el primer camino.",
+              "feedback": "No garantiza mínimo peso."
+            },
+            {
+              "id": "b",
+              "text": "Dijkstra con heapq.",
+              "feedback": "Óptimo para pesos no negativos."
+            },
+            {
+              "id": "c",
+              "text": "BFS simple ignorando los pesos de enlace.",
+              "feedback": "Minimiza saltos, no latencia total."
+            }
+          ],
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "aed-m06-examen",
+      "moduleCode": "M06",
+      "title": "Examen M06 · Recursión y DP",
+      "description": "Memoización y tabla iterativa.",
+      "questions": [
+        {
+          "prompt": "Una función recursiva de escaleras falla por RecursionError con n=2 000. ¿Cómo lo resuelves?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Duplicar las guardas del caso base en cada llamada.",
+              "feedback": "No reduce la profundidad de pila."
+            },
+            {
+              "id": "b",
+              "text": "Quitar la caché y recalcular subproblemas repetidos.",
+              "feedback": "Lo vuelve exponencial y más lento."
+            },
+            {
+              "id": "c",
+              "text": "Reescribir con una tabla iterativa bottom-up.",
+              "feedback": "Mantiene O(n) tiempo y evita pila profunda."
+            }
+          ],
+          "answer": "c"
+        }
+      ]
+    },
     {
       "id": "aed-examen-final",
       "isFinal": true,
@@ -15,8 +183,48 @@
       "description": "Problemas donde dos enfoques pueden devolver lo mismo con costos muy distintos al escalar.",
       "tradeoffNote": "Una solución O(n²) pasa entradas pequeñas (n <= 50), pero colapsa con n = 10 000. Evalúa siempre tiempo, memoria, orden requerido y estabilidad antes de elegir estructura.",
       "questions": [
-        { "prompt": "Detectar el primer par de números que suman T en una lista de 50 000 elementos:", "options": [{ "id": "a", "text": "Doble bucle O(n²) con índices i, j.", "feedback": "Escala mal: hasta 1.25×10⁹ iteraciones." }, { "id": "b", "text": "Un set de vistos en una sola pasada O(n).", "feedback": "Consulta el complemento (T - x) en O(1) promedio." }, { "id": "c", "text": "Llamar list.count(T - x) en cada paso.", "feedback": "list.count() recorre toda la lista en O(n), resultando O(n²)." }], "answer": "b" },
-        { "prompt": "Enrutar paquetes eligiendo menor suma de costos positivos entre R1 y R6:", "options": [{ "id": "a", "text": "Dijkstra con cola de prioridad (heapq).", "feedback": "Garantiza camino mínimo con pesos >= 0." }, { "id": "b", "text": "BFS sobre saltos ignorando los costos.", "feedback": "Puede elegir 2 saltos caros (100) sobre 3 baratos (6)." }, { "id": "c", "text": "DFS tomando siempre el primer vecino.", "feedback": "No optimiza ni saltos ni costo." }], "answer": "a" }
+        {
+          "prompt": "Detectar el primer par de números que suman T en una lista de 50 000 elementos:",
+          "options": [
+            {
+              "id": "a",
+              "text": "Doble bucle O(n²) con índices i, j.",
+              "feedback": "Escala mal: hasta 1.25×10⁹ iteraciones."
+            },
+            {
+              "id": "b",
+              "text": "Un set de vistos en una pasada O(n).",
+              "feedback": "Consulta el complemento (T - x) en O(1) promedio."
+            },
+            {
+              "id": "c",
+              "text": "Llamar list.count(T - x) en cada paso.",
+              "feedback": "list.count() recorre toda la lista en O(n), resultando O(n²)."
+            }
+          ],
+          "answer": "b"
+        },
+        {
+          "prompt": "Enrutar paquetes eligiendo menor suma de costos positivos entre R1 y R6:",
+          "options": [
+            {
+              "id": "a",
+              "text": "Dijkstra con cola de prioridad (heapq).",
+              "feedback": "Garantiza camino mínimo con pesos >= 0."
+            },
+            {
+              "id": "b",
+              "text": "BFS sobre saltos ignorando los costos.",
+              "feedback": "Puede elegir 2 saltos caros (100) sobre 3 baratos (6)."
+            },
+            {
+              "id": "c",
+              "text": "DFS tomando siempre el primer vecino.",
+              "feedback": "No optimiza ni saltos ni costo."
+            }
+          ],
+          "answer": "a"
+        }
       ]
     }
   ]

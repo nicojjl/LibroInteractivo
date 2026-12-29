@@ -635,7 +635,10 @@
       : "";
 
     const quizBlocks = (lesson.practice.quiz || []).map((q) => {
-      const opts = q.options.map((o) => html`
+      const orderedOpts = PyBook.shuffleOptionsSeeded
+        ? PyBook.shuffleOptionsSeeded(q.options, `${lesson.id}:${q.id}:${state.quizSeed || 1}`)
+        : q.options;
+      const opts = orderedOpts.map((o) => html`
         <label class="quiz-option">
           <input type="radio" name="tel335-${lesson.id}-${q.id}" value="${o.id}" data-quiz-id="${q.id}"${raw(state.answers[q.id] === o.id ? " checked" : "")} />
           <span>${o.text}</span>
@@ -1126,7 +1129,10 @@
       const mcBlocks = mcQs.map((q, qIdx) => {
         const draft = readDraft(qIdx);
         const picked = q.options.find((o) => o.id === draft.choice);
-        const opts = q.options.map((o) => html`
+        const orderedOpts = PyBook.shuffleOptionsSeeded
+          ? PyBook.shuffleOptionsSeeded(q.options, `${shownAttempt?.id || ev.id}:${q.id}`)
+          : q.options;
+        const opts = orderedOpts.map((o) => html`
           <label class="quiz-option">
             <input type="radio" name="t35-${ev.id}-${q.id}" value="${o.id}" data-t35-mc="${qIdx}"${raw(draft.choice === o.id ? " checked" : "")}${raw(!isRunning ? " disabled" : "")} />
             <span>${o.text}</span>

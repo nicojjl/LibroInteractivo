@@ -726,7 +726,10 @@
         card.appendChild(el("p", { style: "margin:0;font-weight:600;", text: `${qi + 1}. ${q.prompt}` }));
         const optsWrap = el("div", { class: "db-quiz-options" });
         const fb = el("div", { class: "db-feedback", hidden: true });
-        for (const opt of q.options) {
+        const orderedOpts = PyBook.shuffleOptionsSeeded
+          ? PyBook.shuffleOptionsSeeded(q.options, `${lesson.id}:${q.id || q.prompt}:${window.__dbQuizSeed || 1}`)
+          : q.options;
+        for (const opt of orderedOpts) {
           const btn = el("button", {
             type: "button",
             class: "db-quiz-opt",
