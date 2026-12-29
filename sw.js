@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "ceb48fe298";
+const CACHE_VERSION = "81166459bf";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -35,7 +35,7 @@ const PRECACHE_SHELL = [
   "css/pasos-idea.css?v=1ff09ce1",
   "css/ui-shell.css?v=1764be73",
   "data/glossary.json",
-  "data/manifest.js?v=a0079bb2",
+  "data/manifest.js?v=679b975a",
   "index.html",
   "js/app/certamen.js?v=6f159c1d",
   "js/app/html.js?v=0f1fdb13",
@@ -46,7 +46,7 @@ const PRECACHE_SHELL = [
   "js/app/theme.js?v=ce82f99a",
   "js/app/toast.js?v=220d1015",
   "js/lenguajes.js?v=2cc33c56",
-  "js/loader.js?v=4ef0dabe",
+  "js/loader.js?v=f2439ab5",
   "js/m2-l1-pilot.js?v=6126cb40",
   "js/seo-redirect.js",
   "js/storage.js?v=43b3a06a",
@@ -603,7 +603,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod_evaluacion.js?v=3b0cfb46",
   "data/mod_portafolio.js?v=4ff98032",
   "data/mod_web.js?v=b01fa03f",
-  "data/search-index.json?v=1e1fbe83",
+  "data/search-index.json?v=ad12b4c0",
   "data/solutions/mauto.js?v=fbfe1094",
   "data/solutions/mdatos.js?v=0f583876",
   "data/solutions/mdb.js?v=db6491f0",
@@ -633,7 +633,7 @@ const OFFLINE_DATA_ASSETS = [
   "js/backup.js?v=3afefc1b",
   "js/certamen-access.js?v=1d32ab2f",
   "js/certamen-grade.js?v=1abd10ca",
-  "js/certamen-route.js?v=44f838bc",
+  "js/certamen-route.js?v=2e621f07",
   "js/certamen-session.js?v=75740289",
   "js/competencies.js?v=382b0f3e",
   "js/eval.js?v=dc6c5f5c",
