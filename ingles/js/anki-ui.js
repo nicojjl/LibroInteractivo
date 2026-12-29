@@ -42,7 +42,7 @@
   const A1_VOCAB_DECK_ID = "deck:a1-vocab-100";
   const A1_LISTENING_DECK_ID = "deck:a1-listening-40";
   const A1_TOPICS_URL = "../data/anki-a1-topics.json";
-  const LEVEL_ORDER = Object.freeze(["A1", "B1", "C1", "A2", "B2", "C2"]);
+  const LEVEL_ORDER = Object.freeze(["A1", "A2", "B1", "B2", "C1", "C2"]);
   const LEVEL_META = Object.freeze({
     A1: { label: "Principiante", tone: "a1" },
     A2: { label: "Elemental", tone: "a2" },
@@ -2002,6 +2002,7 @@
           return ka - kb;
         });
 
+        const levelTotal = sortedDecks.reduce((sum, deck) => sum + state.deckDetails.get(deck.id).cards.length, 0);
         const rows = sortedDecks.map((deck) => {
           const detail = state.deckDetails.get(deck.id);
           const counts = detail.counts;
@@ -2040,6 +2041,7 @@
             el("div", { className: "anki-level-card-head" }, [
               el("span", { className: `anki-level-badge anki-level-${meta.tone}`, textContent: lvl }),
               el("h2", { className: "anki-level-label", textContent: meta.label }),
+              el("span", { className: "anki-level-total", textContent: levelTotal + " tarjetas" }),
             ]),
             el("div", { className: "anki-level-rows" }, rows),
           ])

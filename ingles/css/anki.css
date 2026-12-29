@@ -1136,7 +1136,7 @@ body[data-lesson-id="ingles-anki"] .chapter-pager {
 }
 
 .anki-shell:not(:has(.anki-study)):not(:has(.anki-summary-card)) {
-  max-width: 1120px;
+  max-width: 620px;
   padding: 0;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
@@ -1296,8 +1296,8 @@ body.anki-standalone .anki-shell:not(:has(.anki-study)):not(:has(.anki-summary-c
 /* Cuadrícula 3×2: A1, B1, C1 / A2, B2, C2 */
 .anki-level-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
   align-items: stretch;
 }
 
@@ -1318,6 +1318,15 @@ body.anki-standalone .anki-shell:not(:has(.anki-study)):not(:has(.anki-summary-c
   gap: 10px;
   margin-bottom: 12px;
 }
+
+.anki-level-total {
+  margin-inline-start: auto;
+  color: var(--fg-muted);
+  font-size: .75rem;
+  white-space: nowrap;
+}
+
+.anki-level-grid .anki-deck-row { padding-block: 8px; }
 
 .anki-level-badge {
   display: inline-flex;
@@ -1453,9 +1462,6 @@ body.anki-standalone .anki-shell:not(:has(.anki-study)):not(:has(.anki-summary-c
     padding: 24px 20px 40px;
   }
 
-  .anki-level-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 680px) {
@@ -1523,11 +1529,6 @@ body.anki-standalone .anki-shell:not(:has(.anki-study)):not(:has(.anki-summary-c
     width: 100%;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .anki-level-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
   }
 
   .anki-level-card {
@@ -2585,8 +2586,17 @@ body.anki-standalone .anki-shell:not(:has(.anki-study)):not(:has(.anki-summary-c
     width: 30px;
     height: 30px;
   }
-  .chapter-article .anki-inline .anki-shell:not(:has(.anki-study, .anki-summary-card)) {
-    width: calc(100% - 32px);
-  }
   .chapter-article .anki-inline .anki-home-header { margin-block: 10px 26px; }
+}
+
+@media (min-width: 681px) {
+  .anki-toolbar { padding-inline: 8px; }
+  .anki-toolbar-main { column-gap: 8px; }
+  .anki-toolbar-limits { gap: 8px; }
+  .anki-toolbar .anki-btn,
+  .anki-level-grid .anki-btn-study {
+    padding-inline: 10px;
+    font-size: .75rem;
+  }
+  .anki-toolbar .anki-limits-summary { font-size: .75rem; }
 }
