@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "batch": "5-8",
+  "cases": [
+    {
+      "id": "rp-05",
+      "num": 5,
+      "level": "Intermedio",
+      "title": "Caja y terminal de pago",
+      "figure": "redes/figuras/casos/caso-05.svg",
+      "problem": "Una tienda opera cajas y terminales de pago (POS), PCs de oficina y Wi-Fi de invitados. Necesita aislar el tráfico de pagos y delimitar claramente qué administra la tienda y qué configura el proveedor del POS.",
+      "assumptions": "Supuestos ficticios: VLAN 30 Pagos (10.30.30.0/24), VLAN 10 Oficina (10.30.10.0/24), VLAN 20 Invitados (10.30.20.0/24); router/firewall con ACL estricta; enlace TLS hacia el adquirente de ejemplo (198.51.100.50:443).",
+      "equipment": [
+        ["Caja + POS", "Terminal de venta y pago", "Procesan transacciones; solo requieren alcanzar el servicio del adquirente."],
+        ["PC Oficina", "Equipo administrativo", "Navegación general e informes; aislado de VLAN 30."],
+        ["AP Invitados", "Punto de acceso público", "Solo salida a Internet; bloqueado hacia VLAN 10 y VLAN 30."],
+        ["SW-Segmentado", "Switch 802.1Q", "Asigna puertos de acceso V30/V10 y troncal PoE al AP V20."],
+        ["Router / FW", "Borde con ACL", "Aplica política entre VLANs y separa salida hacia adquirente e Internet."]
+      ],
+      "ports": [
+        ["Caja + POS", "Eth0", "SW-Segmentado", "Gi0/1..2", "Datos (acceso VLAN 30)"],
+        ["PC Oficina", "Eth0", "SW-Segmentado", "Gi0/3", "Datos (acceso VLAN 10)"],
+        ["AP Invitados", "Eth0", "SW-Segmentado", "Gi0/4", "Datos + PoE (acceso/troncal V20)"],
+        ["SW-Segmentado", "Gi0/24", "Router / FW", "Gi0/0", "Datos (troncal 802.1Q V10,20,30)"],
+        ["Router / FW", "WAN", "ISP / Adquirente", "Eth", "WAN / TLS"]
+      ],
+      "studentDecisions": [
+        "Delimita qué parámetros corresponden al proveedor del POS (destino/puerto/certificado) y cuáles a la tienda (VLAN/ACL/DHCP).",
+        "Decide qué conexiones exactas deben permitirse desde VLAN 30 y cuáles bloquearse.",
+        "Define cómo continuar vendiendo en mesa si cae el enlace a Internet temporalmente."
+      ],
+      "design": "Responsabilidad compartida: la tienda gestiona VLAN 30 aislada, DHCP y ACL; el proveedor del POS provee endpoint seguro, puerto TLS y pruebas de autorización. Matriz mínima: R1 permit 10.30.30.0/24 → 198.51.100.50:443 (TCP); R2 deny 10.30.30.0/24 → 10.30.0.0/16 y resto de Internet; R3 deny 10.30.20.0/24 → 10.30.0.0/16; R4 deny 10.30.10.0/24 → 10.30.30.0/24; R5 permit Oficina/Invitados → 0.0.0.0/0.",
+      "verification": "Escenario de mesa con datos sintéticos: 1) Invitados → 10.30.30.10 (bloqueado). 2) Oficina → 10.30.30.10 (bloqueado). 3) POS → 198.51.100.50:443 (permitido). 4) POS → sitio genérico de Internet (bloqueado). 5) Confirmar que una caída de WAN permite registro local de ventas en efectivo y que el POS conmuta solo si tiene SIM de respaldo.",
+      "inducedFault": "Un técnico agrega el puerto de la caja a VLAN 10 'para probar más rápido' y olvida volverla a VLAN 30: la caja funciona temporalmente pero pierde la segmentación de pagos. Se detecta revisando `show vlan`/puerto y la subred 10.30.10.x.",
+      "rubric": "Segmentación y tabla de puertos (30 pts), delimitación proveedor/tienda (20 pts), matriz ACL y falla inducida (35 pts), alternativa (15 pts).",
+      "alternative": "Si el proveedor instala su propio router dedicado 4G/fibra para el POS: los equipos de pago salen de SW-Segmentado y se conectan a esa red aislada; VLAN 10 y VLAN 20 conservan la misma topología."
+    },
+    {
+      "id": "rp-06",
+      "num": 6,
+      "level": "Intermedio",
+      "title": "Wi-Fi en dos plantas",
+      "figure": "redes/figuras/casos/caso-06.svg",
+      "problem": "Una casa-oficina de dos pisos tiene buena señal en el primer piso, pero en el segundo el video se corta y la velocidad cae bajo 10 Mbps.",
+      "assumptions": "Supuestos ficticios: losa de hormigón armado con atenuación aproximada de -15 dB; 20 equipos en Piso 1 y 25 en Piso 2; switch PoE 8p en Piso 1; AP-P1 en canal 36 (5 GHz) y AP-P2 en canal 149 (5 GHz) unidos por cable UTP Cat6.",
+      "equipment": [
+        ["SW-PoE 8p", "Switch PoE principal", "Alimenta ambos APs y centraliza retorno cableado en Piso 1."],
+        ["AP-P1", "AP Piso 1 (5 GHz Ch 36)", "Cubre 20 equipos en Piso 1 sin cruzar la losa."],
+        ["AP-P2", "AP Piso 2 (5 GHz Ch 149)", "Cubre 25 equipos en Piso 2 mediante retorno cableado PoE (no repetidor)."],
+        ["Router / ISP", "Gateway WAN", "Conecta la LAN de ambos pisos con el ISP."]
+      ],
+      "ports": [
+        ["SW-PoE", "Gi1/1", "AP-P1", "Eth0", "Datos + PoE"],
+        ["SW-PoE", "Gi1/2", "AP-P2 (subida vertical)", "Eth0", "Datos + PoE"],
+        ["SW-PoE", "Gi1/8", "Router", "LAN1", "Datos LAN"],
+        ["Router", "WAN", "ISP", "Eth", "WAN / Internet"]
+      ],
+      "studentDecisions": [
+        "Marca dónde ubicarías AP-P1 y AP-P2 evitando pegar un AP directamente al muro/losa de hormigón.",
+        "¿Prefieres retorno cableado PoE o repetidor inalámbrico? Justifica en función de interferencia y capacidad.",
+        "Separa señal (RSSI), interferencia (canal) y capacidad (equipos por AP) usando las mediciones del ejercicio."
+      ],
+      "design": "El retorno cableado Cat6 + PoE evita perder la mitad del tiempo de aire que sacrifica un repetidor. Asignar canales no solapados en 5 GHz (Ch 36 en Piso 1, Ch 149 en Piso 2) minimiza la interferencia co-canal. Potencia moderada evita que los clientes queden 'pegados' (sticky client) al AP del otro piso.",
+      "verification": "Puntos de prueba simulados: centro Piso 1 (-54 dBm, 0% pérdida), esquina Piso 1 (-66 dBm), centro Piso 2 (-56 dBm, 0% pérdida), esquina Piso 2 (-68 dBm). Caminar de Piso 1 a Piso 2 verificando cambio de BSSID de AP-P1 a AP-P2 sin pérdida prolongada.",
+      "inducedFault": "Ambos APs quedaron configurados en el mismo canal (Ch 36): aunque la señal es -55 dBm en ambos pisos, la latencia y pérdida suben por interferencia co-canal. Se corrige separando a Ch 36 y Ch 149.",
+      "rubric": "Ubicación + retorno cableado PoE (30 pts), separación señal/interferencia/capacidad (30 pts), plan de pruebas y falla inducida (25 pts), alternativa (15 pts).",
+      "alternative": "Si es imposible pasar cable entre pisos (edificio patrimonial): se mantiene la separación de canales pero se usa un enlace troncal inalámbrico dedicado (mesh tri-banda en canal propio), documentando la menor capacidad pico y dependencia de ubicación con línea vista en la escalera."
+    },
+    {
+      "id": "rp-07",
+      "num": 7,
+      "level": "Intermedio",
+      "title": "Telefonía IP",
+      "figure": "redes/figuras/casos/caso-07.svg",
+      "problem": "Una oficina con 6 teléfonos IP reporta voz entrecortada y retrasos justo cuando alguien sube respaldos pesados a la nube.",
+      "assumptions": "Supuestos ficticios: 6 teléfonos IP PoE clase 2 (7 W diseño c/u = 42 W); switch PoE 8p de 64 W con QoS; códec G.711 (~87.2 kbps con cabeceras por sentido → 523.2 kbps para 6 llamadas simultáneas); VLAN de voz separada de datos.",
+      "equipment": [
+        ["Tel-1..6 (IP)", "Teléfonos PoE", "6 equipos × 7 W = 42 W; trafican voz en VLAN de voz marcada DSCP EF."],
+        ["PCs oficina", "Equipos de datos", "VLAN 10 de datos; generan subidas pesadas."],
+        ["SW-PoE + QoS", "Switch administrable PoE", "Alimenta los teléfonos (margen 22 W) y prioriza cola de voz."],
+        ["Gateway VoIP", "Borde / QoS WAN", "Aplica cola prioritaria en subida hacia el proveedor SIP."],
+        ["Troncal SIP", "Proveedor VoIP", "Conecta llamadas hacia la red telefónica pública."]
+      ],
+      "ports": [
+        ["Tel-1..6", "LAN", "SW-PoE", "Gi1/1..6", "Datos + PoE (42 W total)"],
+        ["PCs", "Eth0", "Tel (puerto PC) / SW-PoE", "VLAN 10", "Datos LAN"],
+        ["SW-PoE", "Gi1/8", "Gateway VoIP", "LAN1", "Datos (troncal V10 + V-Voz)"],
+        ["Gateway VoIP", "WAN", "Troncal SIP / ISP", "Eth", "WAN (~523 kbps voz)"]
+      ],
+      "studentDecisions": [
+        "Verifica el presupuesto PoE (6 × 7 W vs. 64 W) y calcula el ancho de banda mínimo de 6 llamadas simultáneas.",
+        "Explica por qué las llamadas se degradan al saturar la **subida** aunque la bajada esté libre.",
+        "Propón qué prioridad QoS y reserva de subida aplicar en el gateway."
+      ],
+      "design": "Potencia: 6 × 7 W = 42 W (margen de 22 W sobre 64 W). Ancho de banda: 6 × 87.2 kbps = 523.2 kbps por sentido (aprox. 0.52 Mbps). Aunque la voz usa muy poco ancho de banda, es sensible a cola (*bufferbloat*): al saturarse la subida con un respaldo, los paquetes RTP esperan detrás de tramas grandes (1500 B), disparando latencia y jitter. Se separa VLAN de voz y se prioriza DSCP EF en cola estricta (LLQ) con límite de subida de datos al 85–90%.",
+      "verification": "Métricas objetivo de referencia: latencia unidireccional < 150 ms, jitter < 30 ms, pérdida < 1%. Medir durante una subida intensa: (a) sin QoS: latencia 240 ms, jitter 65 ms, pérdida 4.5% (voz cortada); (b) con QoS: latencia 28 ms, jitter 6 ms, pérdida 0.2% (voz clara).",
+      "inducedFault": "El switch sí prioriza voz, pero el router/gateway WAN no tiene shaping ni cola QoS en salida: la congestión ocurre en el módem del ISP igual que antes. Se detecta viendo llamadas impecables internamente (extensión a extensión) y degradadas solo hacia afuera.",
+      "rubric": "Cálculo PoE + ancho de banda (25 pts), diagnóstico de subida/jitter/pérdida (30 pts), diseño QoS + falla inducida (30 pts), alternativa (15 pts).",
+      "alternative": "Si la oficina duplica a 12 teléfonos IP (12 × 7 W = 84 W): supera el presupuesto de 64 W del switch PoE (no alcanza potencia aunque sobren puertos con switch más grande) y se duplica la reserva VoIP a ~1.05 Mbps por sentido."
+    },
+    {
+      "id": "rp-08",
+      "num": 8,
+      "level": "Intermedio",
+      "title": "NAS y respaldos",
+      "figure": "redes/figuras/casos/caso-08.svg",
+      "problem": "Una pyme guarda 500 GB de archivos compartidos en un NAS con RAID y cree que 'con RAID ya tenemos respaldo'. Necesita usuarios con permisos mínimos y recuperación real ante borrado o robo.",
+      "assumptions": "Supuestos ficticios: 500 GB activos; cambio diario de 15 GB; red LAN 100 Mbps con rendimiento útil de 80 Mbps; UPS conectado al NAS; copia externa en disco USB offsite y/o nube cifrada (regla 3-2-1).",
+      "equipment": [
+        ["PCs equipo", "Estaciones cliente", "Acceden solo a carpetas de su rol (RBAC mínimo privilegio)."],
+        ["SW-LAN 1 Gbps", "Switch de oficina", "Conecta estaciones y NAS."],
+        ["NAS RAID", "Almacenamiento compartido", "Disponibilidad frente a fallo de 1 disco (NO es respaldo)."],
+        ["Disco Offsite + Nube", "Destinos de respaldo", "Copias separadas físicamente/lógicamente del NAS."],
+        ["UPS", "Respaldo AC", "Permite apagado seguro evitando corrupción del sistema de archivos."]
+      ],
+      "ports": [
+        ["PCs", "Eth0", "SW-LAN", "Gi0/1..4", "Datos LAN (SMB/NFS)"],
+        ["NAS", "LAN1", "SW-LAN", "Gi0/5", "Datos LAN"],
+        ["NAS", "USB3", "Disco Offsite", "USB", "Datos respaldo offline"],
+        ["SW-LAN", "Gi0/8", "Router/ISP", "LAN1", "WAN cifrada (HTTPS a nube)"],
+        ["UPS", "AC Out", "NAS", "AC In", "Energía respaldo"]
+      ],
+      "studentDecisions": [
+        "Explica por qué RAID NO sustituye un respaldo (¿qué ocurre si un usuario borra una carpeta o entra ransomware?).",
+        "Define 2 usuarios/grupos (ej. Contabilidad y Lectura) con principio de mínimo privilegio.",
+        "Estima cuánto tarda una copia completa de 500 GB y una incremental de 15 GB a 80 Mbps efectivos."
+      ],
+      "design": "Almacenamiento compartido (NAS/RAID) mantiene el trabajo disponible si muere un disco, pero replica instantáneamente borrados accidentales y cifrado malicioso. Respaldo sigue regla 3-2-1: 3 copias, 2 medios distintos, 1 fuera del sitio/inmutable. Tiempos a 80 Mbps útiles: completa 500 GB = 4 000 000 Mb / 80 Mbps = 50 000 s ≈ 13.89 h (833 min); incremental diaria 15 GB ≈ 25.0 min.",
+      "verification": "Prueba de restauración: 1) Borrar una carpeta ficticia 'proyectos_demo/' en el recurso compartido. 2) Restaurarla desde la copia externa a un directorio de prueba. 3) Comparar cantidad de archivos, tamaños y checksum SHA-256 contra el inventario esperado.",
+      "inducedFault": "La tarea automática de respaldo apunta a una carpeta distinta dentro del mismo volumen RAID del NAS y nunca sale al disco externo: el panel muestra 'respaldo exitoso' cada noche, pero no protege contra robo ni fallo de volumen. Se descubre revisando ruta destino y fecha del disco offsite.",
+      "rubric": "Distinción compartido vs. respaldo (25 pts), permisos y regla 3-2-1 (25 pts), cálculo de ventanas + restauración/falla (35 pts), alternativa (15 pts).",
+      "alternative": "Si el switch se actualiza a 1 Gbps real (~800 Mbps útiles): la copia completa de 500 GB baja de 13.89 h a ~1.39 h (83 min) y la incremental de 15 GB a ~2.5 min, permitiendo ventanas de respaldo mucho más frecuentes sin afectar el horario laboral."
+    }
+  ]
+}
