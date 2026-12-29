@@ -18,8 +18,43 @@
   const sKey = (c) => `pybook_${c}_state_v1`;
   const getDone = (c) => { const r = PyBook.storage?.get(pKey(c), []); return new Set(Array.isArray(r) ? r : []); };
   const saveDone = (c, s) => PyBook.storage?.set(pKey(c), [...s]);
-  const getState = (c) => { const r = PyBook.storage?.get(sKey(c), null); return r && typeof r === "object" && !Array.isArray(r) ? r : { exams: {} }; };
+  const getState = (c) => { const r = PyBook.storage?.get(sKey(c), null); return r && typeof r === "object" && !Array.isArray(r) ? r : { exams: {}, examDrafts: {}, practiceDrafts: {} }; };
   const saveState = (c, s) => PyBook.storage?.set(sKey(c), s);
+  function makeQuizSeed() {
+    if (typeof crypto !== "undefined" && crypto.getRandomValues) {
+      const a = new Uint32Array(1);
+      crypto.getRandomValues(a);
+      return String(a[0]);
+    }
+    return `${Date.now().toString(36)}-${Math.floor(Math.random() * 1e9).toString(36)}`;
+  }
+  function ensurePracticeSeed(c, lessonId) {
+    const st = getState(c);
+    st.practiceDrafts = st.practiceDrafts && typeof st.practiceDrafts === "object" ? st.practiceDrafts : {};
+    if (!st.practiceDrafts[lessonId]?.seed) {
+      st.practiceDrafts[lessonId] = { seed: makeQuizSeed() };
+      saveState(c, st);
+    }
+    return st.practiceDrafts[lessonId].seed;
+  }
+  function ensureExamDraft(c, examId) {
+    const st = getState(c);
+    st.examDrafts = st.examDrafts && typeof st.examDrafts === "object" ? st.examDrafts : {};
+    const cur = st.examDrafts[examId];
+    if (cur && typeof cur.seed === "string" && cur.seed) {
+      return { seed: cur.seed, answers: cur.answers && typeof cur.answers === "object" ? { ...cur.answers } : {} };
+    }
+    const fresh = { seed: makeQuizSeed(), answers: {} };
+    st.examDrafts[examId] = fresh;
+    saveState(c, st);
+    return { seed: fresh.seed, answers: {} };
+  }
+  function saveExamDraft(c, examId, draft) {
+    const st = getState(c);
+    st.examDrafts = st.examDrafts && typeof st.examDrafts === "object" ? st.examDrafts : {};
+    st.examDrafts[examId] = { seed: draft.seed, answers: { ...(draft.answers || {}) } };
+    saveState(c, st);
+  }
 
   function loadCss(rel) {
     return new Promise((resolve) => {
@@ -217,14 +252,24 @@
       shell.appendChild(sEl);
     }
     if (lesson.quiz?.length) {
-      const qSec = el("section", { class: "hub-sec" }, [el("h2", { text: "Práctica y comprobación" })]);
+      const pSeed = ensurePracticeSeed(course, lesson.id);
+      const qSec = el("section", { class: "hub-sec" }, [
+        el("h2", { text: "Práctica y comprobación" }),
+        el("div", { class: "hub-row" }, [el("button", { type: "button", class: "hub-btn", text: "Nuevo orden de opciones", onclick: () => {
+          const cur = getState(course);
+          cur.practiceDrafts = cur.practiceDrafts && typeof cur.practiceDrafts === "object" ? cur.practiceDrafts : {};
+          cur.practiceDrafts[lesson.id] = { seed: makeQuizSeed() };
+          saveState(course, cur);
+          renderLesson(article, course, catalog, mod, lesson, prev, next);
+        }})]),
+      ]);
       lesson.quiz.forEach((q, qi) => {
         const card = el("div", { class: "hub-quiz" });
         card.appendChild(el("p", { style: "margin:0;font-weight:600;", text: `${qi + 1}. ${q.prompt}` }));
         if (q.hint) card.appendChild(el("details", { class: "hub-details" }, [el("summary", { text: "Ver pista" }), el("p", { style: "margin:0.35rem 0 0;", text: q.hint })]));
         const opts = el("div", { class: "hub-opts" }), fb = el("div", { class: "hub-fb", hidden: true });
         const orderedOpts = PyBook.shuffleOptionsSeeded
-          ? PyBook.shuffleOptionsSeeded(q.options, `${lesson.id}:${qi}:${window.__hubQuizSeed || 1}`)
+          ? PyBook.shuffleOptionsSeeded(q.options, `${lesson.id}:${q.id || qi}:${pSeed}`)
           : q.options;
         orderedOpts.forEach((opt) => {
           const btn = el("button", { type: "button", class: "hub-opt", text: opt.text, onclick: () => {
@@ -329,34 +374,57 @@
       el("h1", { text: exam.title }), el("p", { text: exam.description }),
       el("div", { class: "hub-row" }, [pill]),
     ]));
-    const chosen = {};
+    const draft = ensureExamDraft(course, id);
+    const chosen = draft.answers;
     exam.questions.forEach((q, qi) => {
-      const card = el("div", { class: "hub-quiz" });
+      const qKey = q.id || String(qi);
+      const card = el("div", { class: "hub-quiz", "data-hub-q": qKey });
       card.appendChild(el("p", { style: "margin:0;font-weight:600;", text: `${qi + 1}. ${q.prompt}` }));
       const opts = el("div", { class: "hub-opts" }), fb = el("div", { class: "hub-fb", hidden: true });
       const orderedOpts = PyBook.shuffleOptionsSeeded
-        ? PyBook.shuffleOptionsSeeded(q.options, `${id}:${qi}:${window.__hubQuizSeed || 1}`)
+        ? PyBook.shuffleOptionsSeeded(q.options, `${id}:${qKey}:${draft.seed}`)
         : q.options;
       orderedOpts.forEach((opt) => {
-        const btn = el("button", { type: "button", class: "hub-opt", text: opt.text, onclick: () => {
-          chosen[qi] = opt.id;
-          opts.querySelectorAll(".hub-opt").forEach((b) => b.classList.remove("is-correct", "is-wrong"));
-          const ok = opt.id === q.answer;
-          btn.classList.add(ok ? "is-correct" : "is-wrong");
-          fb.hidden = false; fb.textContent = `${ok ? "✓ Correcto. " : "✗ Revisa esto. "}${opt.feedback || ""}`;
-        }});
+        const isPicked = chosen[qKey] === opt.id;
+        const okInit = opt.id === q.answer;
+        const btn = el("button", {
+          type: "button",
+          class: `hub-opt${isPicked ? (okInit ? " is-correct" : " is-wrong") : ""}`,
+          "data-opt-id": opt.id,
+          "aria-pressed": String(isPicked),
+          text: opt.text,
+          onclick: () => {
+            chosen[qKey] = opt.id;
+            saveExamDraft(course, id, draft);
+            opts.querySelectorAll(".hub-opt").forEach((b) => { b.classList.remove("is-correct", "is-wrong"); b.setAttribute("aria-pressed", "false"); });
+            const ok = opt.id === q.answer;
+            btn.classList.add(ok ? "is-correct" : "is-wrong");
+            btn.setAttribute("aria-pressed", "true");
+            fb.hidden = false; fb.textContent = `${ok ? "✓ Correcto. " : "✗ Revisa esto. "}${opt.feedback || ""}`;
+          }
+        });
+        if (isPicked) {
+          fb.hidden = false;
+          fb.textContent = `${okInit ? "✓ Correcto. " : "✗ Revisa esto. "}${opt.feedback || ""}`;
+        }
         opts.appendChild(btn);
       });
       card.append(opts, fb); shell.appendChild(card);
     });
     if (exam.rubricNote) shell.appendChild(el("details", { class: "hub-card hub-details" }, [el("summary", { text: "Pauta y justificación esperada" }), el("p", { style: "margin:0.35rem 0 0;", text: exam.rubricNote })]));
-    shell.appendChild(el("div", { class: "hub-row" }, [el("button", { type: "button", class: "hub-btn hub-btn-primary", text: "Registrar resultado", onclick: () => {
-      const hits = exam.questions.filter((q, qi) => chosen[qi] === q.answer).length;
-      const passed = hits === exam.questions.length;
-      const cur = getState(course); cur.exams = cur.exams || {}; cur.exams[id] = { passed, hits, total: exam.questions.length }; saveState(course, cur);
-      pill.textContent = passed ? `Aprobado ✓ (${hits}/${exam.questions.length})` : `${hits}/${exam.questions.length}`;
-      PyBook.nav?.renderSidebar?.();
-    }})]));
+    shell.appendChild(el("div", { class: "hub-row" }, [
+      el("button", { type: "button", class: "hub-btn hub-btn-primary", text: "Registrar resultado", onclick: () => {
+        const hits = exam.questions.filter((q, qi) => chosen[q.id || String(qi)] === q.answer).length;
+        const passed = hits === exam.questions.length;
+        const cur = getState(course); cur.exams = cur.exams || {}; cur.exams[id] = { passed, hits, total: exam.questions.length, seed: draft.seed, answers: { ...chosen } }; saveState(course, cur);
+        pill.textContent = passed ? `Aprobado ✓ (${hits}/${exam.questions.length})` : `${hits}/${exam.questions.length}`;
+        PyBook.nav?.renderSidebar?.();
+      }}),
+      el("button", { type: "button", class: "hub-btn", text: "Nuevo intento (mezclar opciones)", onclick: () => {
+        saveExamDraft(course, id, { seed: makeQuizSeed(), answers: {} });
+        renderExam(article, course, id);
+      }}),
+    ]));
     article.textContent = ""; article.appendChild(shell);
   }
 

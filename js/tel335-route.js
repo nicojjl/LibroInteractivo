@@ -83,17 +83,32 @@
     return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
   }
 
+  function makeQuizSeed() {
+    if (typeof crypto !== "undefined" && crypto.getRandomValues) {
+      const a = new Uint32Array(1);
+      crypto.getRandomValues(a);
+      return String(a[0]);
+    }
+    return `${Date.now().toString(36)}-${Math.floor(Math.random() * 1e9).toString(36)}`;
+  }
+
   function getLessonAttempt(lessonId, defaultOrder) {
     const all = getAllAttempts();
     const cur = all[lessonId];
     if (cur && Array.isArray(cur.order) && cur.order.length === defaultOrder.length) {
-      return {
+      const seed = typeof cur.quizSeed === "string" && cur.quizSeed ? cur.quizSeed : makeQuizSeed();
+      const next = {
         order: cur.order,
         orderChecked: Boolean(cur.orderChecked),
         answers: cur.answers && typeof cur.answers === "object" ? cur.answers : {},
+        quizSeed: seed,
       };
+      if (!cur.quizSeed) saveLessonAttempt(lessonId, next);
+      return next;
     }
-    return { order: [...defaultOrder], orderChecked: false, answers: {} };
+    const fresh = { order: [...defaultOrder], orderChecked: false, answers: {}, quizSeed: makeQuizSeed() };
+    saveLessonAttempt(lessonId, fresh);
+    return fresh;
   }
 
   function saveLessonAttempt(lessonId, state) {
@@ -102,6 +117,7 @@
       order: state.order,
       orderChecked: Boolean(state.orderChecked),
       answers: state.answers,
+      quizSeed: state.quizSeed || makeQuizSeed(),
     };
     PyBook.storage?.set(ATTEMPTS_KEY, all);
   }
@@ -636,7 +652,7 @@
 
     const quizBlocks = (lesson.practice.quiz || []).map((q) => {
       const orderedOpts = PyBook.shuffleOptionsSeeded
-        ? PyBook.shuffleOptionsSeeded(q.options, `${lesson.id}:${q.id}:${state.quizSeed || 1}`)
+        ? PyBook.shuffleOptionsSeeded(q.options, `${lesson.id}:${q.id}:${state.quizSeed}`)
         : q.options;
       const opts = orderedOpts.map((o) => html`
         <label class="quiz-option">

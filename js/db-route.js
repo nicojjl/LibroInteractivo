@@ -98,9 +98,10 @@
         history: raw.history && typeof raw.history === "object" ? raw.history : {},
         examResults: raw.examResults && typeof raw.examResults === "object" ? raw.examResults : {},
         examDrafts: raw.examDrafts && typeof raw.examDrafts === "object" ? raw.examDrafts : {},
+        practiceDrafts: raw.practiceDrafts && typeof raw.practiceDrafts === "object" ? raw.practiceDrafts : {},
       };
     }
-    return { scenarioId: "taller-base", drafts: {}, history: {}, examResults: {}, examDrafts: {} };
+    return { scenarioId: "taller-base", drafts: {}, history: {}, examResults: {}, examDrafts: {}, practiceDrafts: {} };
   }
   function saveLabState(state) {
     PyBook.storage?.set(LAB_KEY, state);
@@ -726,8 +727,15 @@
         card.appendChild(el("p", { style: "margin:0;font-weight:600;", text: `${qi + 1}. ${q.prompt}` }));
         const optsWrap = el("div", { class: "db-quiz-options" });
         const fb = el("div", { class: "db-feedback", hidden: true });
+        const dbSt = getLabState();
+        dbSt.practiceDrafts = dbSt.practiceDrafts && typeof dbSt.practiceDrafts === "object" ? dbSt.practiceDrafts : {};
+        if (!dbSt.practiceDrafts[lesson.id]?.seed) {
+          const rnd = (typeof crypto !== "undefined" && crypto.getRandomValues) ? String(crypto.getRandomValues(new Uint32Array(1))[0]) : `${Date.now().toString(36)}-${Math.floor(Math.random() * 1e9).toString(36)}`;
+          dbSt.practiceDrafts[lesson.id] = { seed: rnd };
+          saveLabState(dbSt);
+        }
         const orderedOpts = PyBook.shuffleOptionsSeeded
-          ? PyBook.shuffleOptionsSeeded(q.options, `${lesson.id}:${q.id || q.prompt}:${window.__dbQuizSeed || 1}`)
+          ? PyBook.shuffleOptionsSeeded(q.options, `${lesson.id}:${q.id || qi}:${dbSt.practiceDrafts[lesson.id].seed}`)
           : q.options;
         for (const opt of orderedOpts) {
           const btn = el("button", {
