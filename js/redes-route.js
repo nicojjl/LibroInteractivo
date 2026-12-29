@@ -7,6 +7,7 @@
   const PyBook = (window.PyBook = window.PyBook || {});
   const PROGRESS_KEY = "pybook_redes_progress_v1";
   const LABS_KEY = "pybook_redes_labs_v1";
+  const QUIZ_KEY = "pybook_redes_quiz_v1";
   const WELCOME_ID = "redes-bienvenida";
   const FREE_LAB_ID = "redes-laboratorio";
   const GUIAS_INDEX_ID = "redes-guias";
@@ -65,6 +66,60 @@
   function getLabAttempts() {
     const raw = PyBook.storage?.get(LABS_KEY, {});
     return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+  }
+
+  function makeQuizSeed() {
+    if (typeof crypto !== "undefined" && crypto.getRandomValues) {
+      const a = new Uint32Array(1);
+      crypto.getRandomValues(a);
+      return String(a[0]);
+    }
+    return `${Date.now().toString(36)}-${Math.floor(Math.random() * 1e9).toString(36)}`;
+  }
+
+  function getQuizState() {
+    const raw = PyBook.storage?.get(QUIZ_KEY, {});
+    return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+  }
+
+  function saveQuizState(st) {
+    PyBook.storage?.set(QUIZ_KEY, st);
+  }
+
+  function ensureQuizDraft(scopeKey) {
+    const st = getQuizState();
+    const cur = st[scopeKey];
+    if (cur && typeof cur.seed === "string" && cur.seed) {
+      return {
+        seed: cur.seed,
+        choice: typeof cur.choice === "string" ? cur.choice : "",
+      };
+    }
+    const fresh = { seed: makeQuizSeed(), choice: "" };
+    st[scopeKey] = fresh;
+    saveQuizState(st);
+    return fresh;
+  }
+
+  function saveQuizChoice(scopeKey, seed, choice) {
+    const st = getQuizState();
+    st[scopeKey] = { seed, choice: String(choice || "") };
+    saveQuizState(st);
+  }
+
+  function resetQuizDraft(scopeKey) {
+    const st = getQuizState();
+    const fresh = { seed: makeQuizSeed(), choice: "" };
+    st[scopeKey] = fresh;
+    saveQuizState(st);
+    return fresh;
+  }
+
+  function orderQuizOptions(options, scopeKey, seed) {
+    if (typeof PyBook.shuffleOptionsSeeded === "function") {
+      return PyBook.shuffleOptionsSeeded(options, `${scopeKey}:${seed}`);
+    }
+    return Array.isArray(options) ? options.slice() : [];
   }
 
   async function ensureRedesCatalog() {
@@ -366,12 +421,17 @@
   function renderLesson(catalog, mod, lesson, prev, next) {
     const { els, html, raw } = PyBook._ctx;
     const q = lesson.closing?.check;
+    const qScope = `lesson:${lesson.id}`;
+    const qDraft = q ? ensureQuizDraft(qScope) : null;
+    const qOrdered = q ? orderQuizOptions(q.options, qScope, qDraft.seed) : [];
+    const qPicked = q && qDraft.choice ? q.options.find((o) => o.id === qDraft.choice) : null;
     const quizHtml = q
       ? html`
           <fieldset class="redes-quiz" data-redes-quiz="${lesson.id}">
             <legend>${q.prompt}</legend>
-            ${q.options.map((o) => html`<label class="quiz-option"><input type="radio" name="rq-${lesson.id}" value="${o.id}" /> <span>${o.text}</span></label>`)}
-            <p class="redes-fb" role="status" aria-live="polite"></p>
+            ${qOrdered.map((o) => html`<label class="quiz-option"><input type="radio" name="rq-${lesson.id}" value="${o.id}"${raw(qDraft.choice === o.id ? " checked" : "")} /> <span>${o.text}</span></label>`)}
+            <p class="redes-fb ${qPicked ? (qPicked.ok ? "is-ok" : "is-err") : ""}" role="status" aria-live="polite">${qPicked ? `${qPicked.ok ? "✓" : "✗"} ${qPicked.fb}` : ""}</p>
+            <button type="button" class="code-btn" data-redes-quiz-reset="${lesson.id}">Nuevo intento</button>
           </fieldset>
         `
       : "";
@@ -495,9 +555,14 @@
         inp.addEventListener("change", () => {
           const opt = q.options.find((o) => o.id === inp.value);
           if (!opt || !fb) return;
+          saveQuizChoice(qScope, qDraft.seed, opt.id);
           fb.textContent = `${opt.ok ? "✓" : "✗"} ${opt.fb}`;
           fb.className = `redes-fb ${opt.ok ? "is-ok" : "is-err"}`;
         });
+      });
+      box?.querySelector(`[data-redes-quiz-reset="${lesson.id}"]`)?.addEventListener("click", () => {
+        resetQuizDraft(qScope);
+        renderLesson(catalog, mod, lesson, prev, next);
       });
     }
 
@@ -733,7 +798,7 @@
   }
 
   function renderGuiaDetail(guias, guia) {
-    const { els, html } = PyBook._ctx;
+    const { els, html, raw } = PyBook._ctx;
     const idx = guias.indexOf(guia);
     const prev = idx > 0 ? { id: guias[idx - 1].id, title: `${guias[idx - 1].num}. ${guias[idx - 1].title}` } : { id: GUIAS_INDEX_ID, title: "Guías prácticas (19–37)" };
     const next = idx < guias.length - 1 ? { id: guias[idx + 1].id, title: `${guias[idx + 1].num}. ${guias[idx + 1].title}` } : null;
@@ -766,14 +831,19 @@
       </section>
     `);
     const ex = guia.exercise;
+    const gScope = `guia:${guia.id}`;
+    const gDraft = ex ? ensureQuizDraft(gScope) : null;
+    const gOrdered = ex ? orderQuizOptions(ex.options, gScope, gDraft.seed) : [];
+    const gPicked = ex && gDraft.choice ? ex.options.find((o) => o.id === gDraft.choice) : null;
     const exHtml = ex
       ? html`
           <section class="redes-block">
             <h2>Comprueba lo aprendido</h2>
             <fieldset class="redes-quiz" data-redes-guia-quiz="${guia.id}">
               <legend>${ex.prompt}</legend>
-              ${ex.options.map((o) => html`<label class="quiz-option"><input type="radio" name="rgq-${guia.id}" value="${o.id}" /> <span>${o.text}</span></label>`)}
-              <p class="redes-fb" role="status" aria-live="polite"></p>
+              ${gOrdered.map((o) => html`<label class="quiz-option"><input type="radio" name="rgq-${guia.id}" value="${o.id}"${raw(gDraft.choice === o.id ? " checked" : "")} /> <span>${o.text}</span></label>`)}
+              <p class="redes-fb ${gPicked ? (gPicked.ok ? "is-ok" : "is-err") : ""}" role="status" aria-live="polite">${gPicked ? `${gPicked.ok ? "✓" : "✗"} ${gPicked.fb}` : ""}</p>
+              <button type="button" class="code-btn" data-redes-guia-reset="${guia.id}">Nuevo intento</button>
             </fieldset>
           </section>
         `
@@ -802,9 +872,14 @@
         inp.addEventListener("change", () => {
           const opt = ex.options.find((o) => o.id === inp.value);
           if (!opt || !fb) return;
+          saveQuizChoice(gScope, gDraft.seed, opt.id);
           fb.textContent = `${opt.ok ? "✓" : "✗"} ${opt.fb}`;
           fb.className = `redes-fb ${opt.ok ? "is-ok" : "is-err"}`;
         });
+      });
+      box?.querySelector(`[data-redes-guia-reset="${guia.id}"]`)?.addEventListener("click", () => {
+        resetQuizDraft(gScope);
+        renderGuiaDetail(guias, guia);
       });
     }
     hydratePilotFigures(els.article);
