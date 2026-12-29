@@ -1034,18 +1034,50 @@
           <p class="redes-eyebrow"><a href="#${WELCOME_ID}">Redes</a> · Módulo opcional final</p>
           <h1>${pf.title}</h1>
           <p class="redes-lead">${pf.note}</p>
+          ${Array.isArray(pf.references) && pf.references.length ? html`
+            <p><strong>Fuentes de contraste:</strong> ${pf.references.map((ref, idx) => html`${idx ? " · " : ""}<a href="${ref.url}" target="_blank" rel="noopener noreferrer">${ref.label}</a>`)}</p>
+          ` : ""}
         </header>
-        <section class="redes-block" aria-label="Índice de 12 encargos">
-          <h2>Índice de encargos (ordenados por dificultad)</h2>
-          <ol>${(pf.cases || []).map((c) => html`<li><a href="#${c.id}">${c.title}</a> <em>(${c.level})</em></li>`)}</ol>
+        <section class="redes-block" aria-label="Índice de 12 fichas">
+          <h2>Índice de fichas (casa y negocios)</h2>
+          <ol>${(pf.cases || []).map((c) => html`<li><a href="#${c.id}">${c.num ? `${c.num}. ` : ""}${c.title}</a> <em>(${c.level})</em></li>`)}</ol>
         </section>
         ${(pf.cases || []).map((c) => html`
           <section class="redes-block" id="${c.id}">
-            <h2>${c.title} · <em>${c.level}</em></h2>
-            <figure class="redes-fig"><img src="${c.figure}" alt="${c.title}" loading="lazy" /></figure>
-            <p><strong>Consigna:</strong> ${c.task}</p>
-            <p><strong>Rúbrica:</strong> ${c.rubric}</p>
-            <details class="redes-details"><summary>Ver pauta razonada</summary><p>${c.solution}</p></details>
+            <h2>${c.num ? `${c.num}. ` : ""}${c.title} · <em>${c.level}</em></h2>
+            ${c.problem ? html`<p><strong>Problema del cliente:</strong> ${c.problem}</p>` : ""}
+            ${c.assumptions ? html`<p><strong>Supuestos:</strong> ${c.assumptions}</p>` : ""}
+            <figure class="redes-fig"><img src="${c.figure}" alt="Esquema: ${c.title}" loading="lazy" /></figure>
+            ${Array.isArray(c.equipment) && c.equipment.length ? html`
+              <h3>Equipos y función</h3>
+              <div class="redes-table-wrap" tabindex="0" role="region" aria-label="Equipos de ${c.title}">
+                <table class="redes-table">
+                  <thead><tr><th scope="col">Equipo</th><th scope="col">Tipo</th><th scope="col">Función</th></tr></thead>
+                  <tbody>${c.equipment.map((row) => html`<tr><td>${row[0]}</td><td>${row[1]}</td><td>${row[2]}</td></tr>`)}</tbody>
+                </table>
+              </div>
+            ` : ""}
+            ${Array.isArray(c.ports) && c.ports.length ? html`
+              <h3>Tabla de conexiones por puerto</h3>
+              <div class="redes-table-wrap" tabindex="0" role="region" aria-label="Conexiones por puerto de ${c.title}">
+                <table class="redes-table">
+                  <thead><tr><th scope="col">Origen</th><th scope="col">Puerto</th><th scope="col">Destino</th><th scope="col">Puerto</th><th scope="col">Enlace</th></tr></thead>
+                  <tbody>${c.ports.map((row) => html`<tr><td>${row[0]}</td><td><code>${row[1]}</code></td><td>${row[2]}</td><td><code>${row[3]}</code></td><td>${row[4]}</td></tr>`)}</tbody>
+                </table>
+              </div>
+            ` : ""}
+            ${Array.isArray(c.studentDecisions) && c.studentDecisions.length ? html`
+              <h3>Decisiones antes de ver la solución</h3>
+              <ol>${c.studentDecisions.map((d) => html`<li>${d}</li>`)}</ol>
+            ` : ""}
+            <details class="redes-details">
+              <summary>Ver diseño resuelto, verificación, falla inducida y alternativa</summary>
+              ${c.design ? html`<p><strong>Diseño y cálculos:</strong> ${c.design}</p>` : ""}
+              ${c.verification ? html`<p><strong>Verificación:</strong> ${c.verification}</p>` : ""}
+              ${c.inducedFault ? html`<p><strong>Falla inducida:</strong> ${c.inducedFault}</p>` : ""}
+              <p><strong>Pauta de evaluación:</strong> ${c.rubric}</p>
+              ${c.alternative ? html`<p><strong>Caso alternativo (cambio de restricción):</strong> ${c.alternative}</p>` : ""}
+            </details>
           </section>
         `)}
         ${pf.integrativeEval ? html`

@@ -1,21 +1,942 @@
 {
-  "version": 1,
+  "version": 2,
   "id": "redes-practica-final",
-  "title": "Redes en la práctica (módulo opcional final)",
-  "note": "No existe un archivo '03b' en este checkout local; estos 12 encargos son casos originales ordenados por dificultad (Inicial, Intermedio y Avanzado) que reutilizan los diagramas del curso.",
+  "title": "Redes en la práctica (12 fichas de casa y negocios)",
+  "note": "Fichas documentales resolubles sin hardware (redes ficticias RFC 1918 / RFC 5737). Cada esquema distingue datos LAN, alimentación/PoE y enlace WAN/respaldo.",
+  "references": [
+    {
+      "label": "Cisco Business CBS110 (PoE)",
+      "url": "https://team-development.cisco.com/c/en/us/support/smb/product-support/small-business/CBS110/CBS110-Resource-Center-Expanding-Networking.html"
+    },
+    {
+      "label": "Cisco WAP 100 Series (AP, gateway y Wi-Fi invitados)",
+      "url": "https://www.cisco.com/c/en/us/products/collateral/wireless/small-business-100-series-wireless-access-points/datasheet-c78-736450.pdf"
+    }
+  ],
   "cases": [
-    { "id": "rp-01", "level": "Inicial", "title": "1. Cableado y primer enlace de sala", "figure": "redes/figuras/primera-lan.svg", "task": "Dos PCs con 192.168.10.10/24 y 192.168.10.20/24 no responden ping; el LED de Fa0/2 está apagado. Indica qué capa revisas primero y qué evidencia cierra el diagnóstico.", "rubric": "Identificar capa 1/enlace (50%), confirmar cambio físico y estado up/up antes de tocar IP (50%).", "solution": "Prioriza cable/puerto de Fa0/2 (capa física). No cambies IP hasta ver el puerto up/up y comprobar luego el primer ping." },
-    { "id": "rp-02", "level": "Inicial", "title": "2. Tabla MAC y difusión inicial", "figure": "redes/figuras/arp-y-ping.svg", "task": "Un switch recién encendido recibe una trama desde PC-A (AA:AA) hacia PC-B (BB:BB). Explica qué aprende y a qué puertos reenvía.", "rubric": "Aprendizaje por MAC origen (50%) y flood excluyendo puerto de entrada (50%).", "solution": "Aprende AA:AA en el puerto de entrada y hace flood por todos los demás puertos activos de la misma VLAN." },
-    { "id": "rp-03", "level": "Inicial", "title": "3. Misma subred con prefijo /26", "figure": "redes/figuras/misma-subred.svg", "task": "Decide si 192.168.10.60/26 y 192.168.10.68/26 hablan directo o vía gateway.", "rubric": "Identificar bloques .0–.63 y .64–.127 (60%) y concluir uso de gateway (40%).", "solution": "Están en subredes distintas (/26 = bloque de 64); el emisor consulta ARP por su puerta de enlace." },
-    { "id": "rp-04", "level": "Inicial", "title": "4. Retardo de enlace punto a punto", "figure": "redes/figuras/tcp-handshake.svg", "task": "Calcula d_tx + d_prop para 1500 B a 100 Mbps sobre 40 km (v = 2e8 m/s).", "rubric": "Conversión a bits y unidades correctas (60%) y suma exacta (40%).", "solution": "12 000 bits / 100e6 bps = 0.12 ms; 40 000 m / 2e8 m/s = 0.20 ms; total = 0.32 ms." },
-    { "id": "rp-05", "level": "Intermedio", "title": "5. Troncal sin VLAN 20 permitida", "figure": "redes/figuras/vlan-y-troncal.svg", "task": "VLAN 10 comunica entre ambos switches pero VLAN 20 falla tras una mantención. Localiza el cambio mínimo.", "rubric": "Apuntar a lista permitida del enlace troncal (60%) y verificación de aislamiento (40%).", "solution": "Agrega VLAN 20 a las VLAN permitidas del troncal y comprueba que VLAN 10 y VLAN 20 sigan aisladas entre sí." },
-    { "id": "rp-06", "level": "Intermedio", "title": "6. Redundancia Ethernet y convergencia STP", "figure": "redes/figuras/stp-redundancia.svg", "task": "Al desconectar SW1–SW2 hay un corte breve antes de recuperarse. Explica el rol de Gi0/2 en SW2.", "rubric": "Identificar transición BLK→FWD (60%) y riesgo de bucle sin STP (40%).", "solution": "Gi0/2 estaba bloqueado para evitar bucles; al caer el camino principal STP lo pasa a FWD por SW1–SW3–SW2." },
-    { "id": "rp-07", "level": "Intermedio", "title": "7. DHCP correcto pero nombre no resuelve", "figure": "redes/figuras/dhcp-dora.svg", "task": "Un equipo recibe 10.10.20.44/24, hace ping al gateway y a 198.51.100.1, pero el navegador no encuentra el portal.", "rubric": "Descartar Wi-Fi/DHCP/ruta (50%) y aislar DNS UDP/TCP 53 (50%).", "solution": "El fallo está acotado a DNS: comprueba el servidor configurado por DHCP y la regla para puerto 53." },
-    { "id": "rp-08", "level": "Intermedio", "title": "8. Ruta de retorno faltante", "figure": "redes/figuras/rutas-retorno.svg", "task": "Desde Sede A hacia 10.20.0.10 los paquetes salen por R1 pero nunca vuelve el Echo Reply.", "rubric": "Explicar asimetría de retorno (60%) y ruta estática faltante en Sede B (40%).", "solution": "Verifica la tabla de rutas del router remoto y agrega la ruta de retorno hacia el prefijo de origen de Sede A." },
-    { "id": "rp-09", "level": "Avanzado", "title": "9. Prefijo más específico (LPM) con OSPF y estática", "figure": "redes/figuras/seleccion-ruta.svg", "task": "R-SedeA tiene 10.20.0.0/16 (OSPF) y 10.20.128.0/25 (estática). ¿Por dónde sale un paquete a 10.20.128.5?", "rubric": "Elegir /25 por longitud de prefijo (70%) y explicar independencia del origen (30%).", "solution": "Sale por la ruta estática 10.20.128.0/25 porque /25 es más específico que /16 (LPM)." },
-    { "id": "rp-10", "level": "Avanzado", "title": "10. Orden de ACL e aislamiento de invitados", "figure": "redes/figuras/orden-acl.svg", "task": "Un cambio movió 'permit Invitados -> any' antes de 'deny Invitados -> 10.10.0.0/16'. Predice el impacto.", "rubric": "Explicar evaluación first-match (60%) y restauración del orden (40%).", "solution": "Invitados gana acceso a toda la red interna; debes ubicar el deny específico antes del permit 0.0.0.0/0." },
-    { "id": "rp-11", "level": "Avanzado", "title": "11. Auditorio saturado vs. oficina con sombra Wi-Fi", "figure": "redes/figuras/wifi-plano.svg", "task": "En el auditorio hay -52 dBm con 48 clientes (18% pérdida) y en la oficina -82 dBm. Diseña una acción distinta por zona.", "rubric": "Separar capacidad de cobertura (60%) y proponer verificación posterior (40%).", "solution": "Auditorio: banda 5 GHz y segundo AP en canal distinto; oficina: AP cableado cercano. Medir RSSI y pérdida después." },
-    { "id": "rp-12", "level": "Avanzado", "title": "12. Doble pila y descubrimiento de vecinos NDP", "figure": "redes/figuras/ndp-ipv6.svg", "task": "IPv4 funciona pero IPv6 no alcanza el router local fe80::1. Indica qué evidencia revisar primero.", "rubric": "Separar pilas v4/v6 (50%) y comprobar interfaz/alcance link-local + NS/NA (50%).", "solution": "Anota alcance de interfaz para link-local (ej. %eth0) y confirma solicitud/anuncio NDP sin duplicados DAD." }
+    {
+      "id": "rp-01",
+      "num": 1,
+      "level": "Inicial",
+      "title": "Cámaras PoE de una casa",
+      "figure": "redes/figuras/casos/caso-01.svg",
+      "problem": "Una vivienda necesita 4 cámaras IP exteriores grabando 24/7 sin llevar enchufes de energía al alero, manteniendo visualización remota autorizada y grabación continua aunque se corte Internet.",
+      "assumptions": "Supuestos del ejercicio (sin hardware requerido): 4 cámaras @ 4 Mbps y 12 W pico c/u; switch PoE de 8 puertos con presupuesto de 64 W; NVR con 1 disco de 4 TB (4 000 GB decimales); subred ficticia 192.168.10.0/24; respaldo UPS AC básico.",
+      "equipment": [
+        [
+          "CAM-1..4",
+          "Cámaras IP PoE",
+          "Captura video 4 Mbps c/u; reciben energía por el mismo cable UTP."
+        ],
+        [
+          "SW-PoE 8p",
+          "Switch PoE administrable o no administrable",
+          "Alimenta las 4 cámaras (48 W de 64 W) y conmuta video local hacia el NVR."
+        ],
+        [
+          "NVR (4 TB)",
+          "Grabador de video en red",
+          "Graba 24/7 de forma local; independiente de Internet."
+        ],
+        [
+          "Router",
+          "Puerta de enlace LAN/WAN",
+          "Asigna IP/DHCP, aplica control de acceso remoto y sale al ISP."
+        ],
+        [
+          "UPS / Toma",
+          "Respaldo eléctrico AC",
+          "Mantiene SW-PoE y NVR encendidos ante microcortes."
+        ]
+      ],
+      "ports": [
+        [
+          "CAM-1..4",
+          "Eth0",
+          "SW-PoE",
+          "Gi1/1..Gi1/4",
+          "Datos + PoE (48 W total)"
+        ],
+        [
+          "NVR",
+          "LAN1",
+          "SW-PoE",
+          "Gi1/5",
+          "Datos LAN"
+        ],
+        [
+          "SW-PoE",
+          "Gi1/8",
+          "Router",
+          "LAN1",
+          "Datos LAN"
+        ],
+        [
+          "Router",
+          "WAN",
+          "ONT/ISP",
+          "Eth",
+          "WAN / Internet"
+        ],
+        [
+          "UPS",
+          "AC Out",
+          "SW-PoE + NVR",
+          "AC In",
+          "Energía AC"
+        ]
+      ],
+      "studentDecisions": [
+        "¿Eliges switch PoE externo + NVR estándar o un NVR con puertos PoE integrados? Justifica según mantenimiento y ubicación del rack.",
+        "Calcula si 64 W alcanzan para 4 cámaras de 12 W pico y qué margen queda.",
+        "Estima cuántos días de retención ofrece un disco de 4 000 GB a 4 cámaras × 4 Mbps."
+      ],
+      "design": "Switch PoE externo frente a NVR con PoE propio: el switch externo facilita ubicar cámaras cerca del techo con un solo cable troncal al NVR y permite reemplazar el NVR sin recablear; un NVR con PoE integrado ahorra espacio y aísla automáticamente las cámaras del tráfico doméstico. Potencia: 4 × 12 W = 48 W (margen de 16 W = 25% sobre 64 W). Retención: 4 × 4 Mbps = 16 Mbps = 2 MB/s = 172.80 GB/día → 4 000 / 172.80 ≈ 23.1 días.",
+      "verification": "1) Desconectar el cable WAN del router y comprobar que las 4 cámaras siguen grabando en el NVR. 2) Verificar acceso remoto únicamente mediante cuenta autorizada/VPN (sin abrir RTSP directo a Internet). 3) Reiniciar SW-PoE y NVR y confirmar que vuelven a grabar sin intervención manual.",
+      "inducedFault": "Un instalador conecta CAM-4 al puerto Gi1/6 del switch sin PoE (o desactiva PoE en Gi1/4): la cámara no enciende ni obtiene IP aunque el cable esté firme. Pista: revisar presupuesto/estado PoE por puerto antes de cambiar IP.",
+      "rubric": "Diseño y tabla de puertos (35 pts), cálculo PoE + retención con unidades (30 pts), pruebas sin Internet/reinicio y detección de falla inducida (25 pts), análisis del caso alternativo (10 pts).",
+      "alternative": "Si el cliente amplía a 6 cámaras @ 6 Mbps e incluye 1 PTZ de 25 W: la potencia sube a 5×12 + 25 = 85 W (supera 64 W → obliga a cambiar el switch PoE o usar inyector dedicado) y la grabación sube a 388.80 GB/día (retención cae de 23.1 a 10.3 días, exigiendo mayor disco o bajar bitrate)."
+    },
+    {
+      "id": "rp-02",
+      "num": 2,
+      "level": "Inicial",
+      "title": "Alarma en un negocio",
+      "figure": "redes/figuras/casos/caso-02.svg",
+      "problem": "Un local comercial requiere alarma cableada/RF que siga protegiendo y notificando a la central aunque se corte la fibra óptica o la electricidad del barrio.",
+      "assumptions": "Supuestos ficticios: panel central de 18 W alimentado en 12 V DC con batería de 7 Ah (80% útil = 67.2 Wh); enlace primario Ethernet por router LAN; pasarela celular LTE con SIM de respaldo; aviso y confirmación ACK definidos por protocolo ficticio con la central.",
+      "equipment": [
+        [
+          "Sensores",
+          "Puerta, PIR y humo",
+          "Detectan eventos físicos y reportan al panel (bus cableado o RF)."
+        ],
+        [
+          "Panel Alarma",
+          "Controlador principal",
+          "Evalúa armado/desarmado, dispara sirena local y envía alertas IP/LTE."
+        ],
+        [
+          "Batería 12 V / 7 Ah",
+          "Respaldo DC",
+          "Entrega ~67.2 Wh útiles (~3.73 h a 18 W) al caer la red AC."
+        ],
+        [
+          "Router LAN",
+          "Salida primaria WAN",
+          "Provee Ethernet primario hacia la central de monitoreo."
+        ],
+        [
+          "Pasarela LTE",
+          "Respaldo celular",
+          "Toma el relevo si cae Ethernet o el ISP principal."
+        ]
+      ],
+      "ports": [
+        [
+          "Sensores",
+          "Bus/RF",
+          "Panel",
+          "Zonas 1–8",
+          "Señal + alimentación DC baja"
+        ],
+        [
+          "Batería 12 V",
+          "Bornes",
+          "Panel",
+          "DC In",
+          "Energía respaldo"
+        ],
+        [
+          "Panel",
+          "Eth0",
+          "Router LAN",
+          "LAN2",
+          "Datos LAN (aviso primario)"
+        ],
+        [
+          "Router LAN",
+          "WAN",
+          "ISP",
+          "Eth",
+          "WAN / Internet"
+        ],
+        [
+          "Panel",
+          "Serial/LTE",
+          "Pasarela LTE",
+          "SIM",
+          "WAN celular respaldo"
+        ]
+      ],
+      "studentDecisions": [
+        "Explica cuándo el panel usa Ethernet, cuándo opera solo localmente y qué función cumple la pasarela LTE.",
+        "Calcula la autonomía aproximada con batería de 12 V / 7 Ah (80% útil) a 18 W.",
+        "Compara aviso local (sirena) vs. respaldo celular frente al requisito de que nadie pueda silenciar la alerta cortando la fibra."
+      ],
+      "design": "El panel opera localmente ante cualquier disparo (sirena y registro de evento) sin depender de Internet. Usa Ethernet como canal primario económico con supervisión constante (heartbeat) y conmuta a la pasarela LTE si no recibe ACK de la central tras el umbral acordado. Autonomía: 12 V × 7 Ah × 0.8 = 67.2 Wh → 67.2 / 18 W ≈ 3.73 h.",
+      "verification": "Rol instalador en papel: 1) Desconectar WAN del router y simular apertura de puerta → verificar que falla Ethernet y el evento llega por LTE con número de ticket y confirmación ACK. 2) Cortar energía AC → confirmar transición inmediata a batería y notificación 'AC fail' sin perder supervisión. 3) Restaurar ambos y verificar vuelta a canal primario.",
+      "inducedFault": "La SIM de la pasarela LTE está activa para datos pero tiene bloqueado el APN de la central (o sin saldo): en operación normal todo figura 'verde' por Ethernet, y el fallo solo se descubre al cortar WAN. Solución: prueba periódica mensual forzada por LTE.",
+      "rubric": "Diferenciación sensores/panel/pasarela/router (30 pts), cálculo de autonomía (25 pts), ensayo WAN+energía con confirmación ACK y falla inducida (30 pts), caso alternativo (15 pts).",
+      "alternative": "Si se añade una sirena exterior y radio adicional (+6 W → 24 W totales): la batería pasa de 3.73 h a 67.2 / 24 = 2.80 h. Si el contrato exige 4 h de autonomía, se requiere batería de mayor capacidad (ej. ≥ 12 Ah) aunque el diseño Ethernet/LTE no cambie."
+    },
+    {
+      "id": "rp-03",
+      "num": 3,
+      "level": "Inicial",
+      "title": "Wi-Fi de invitados en un café",
+      "figure": "redes/figuras/casos/caso-03.svg",
+      "problem": "Un café ofrece Wi-Fi gratuito a clientes, pero necesita impedir que un invitado vea o acceda a la caja registradora, el PC del encargado o la impresora de comandas.",
+      "assumptions": "Supuestos ficticios: 1 router con subinterfaces/ACL, 1 switch administrable 802.1Q con PoE y 1 AP con doble SSID; VLAN 10 Personal (10.10.10.0/24) y VLAN 20 Invitados (10.10.20.0/24).",
+      "equipment": [
+        [
+          "Router + ACL",
+          "Gateway y firewall",
+          "Enruta ambas VLAN hacia Internet y aplica política de separación."
+        ],
+        [
+          "SW-PoE",
+          "Switch 802.1Q",
+          "Mantiene puerto troncal al router y AP, y puertos de acceso V10 para caja/impresora."
+        ],
+        [
+          "AP-Café",
+          "Punto de acceso doble SSID",
+          "Emite SSID 'Cafe-Staff' (VLAN 10) y 'Cafe-Invitados' (VLAN 20) con aislamiento de clientes."
+        ],
+        [
+          "Caja + Impresora",
+          "Equipos operativos",
+          "Conectados por cable en acceso VLAN 10."
+        ]
+      ],
+      "ports": [
+        [
+          "Router",
+          "Gi0/0 (802.1Q)",
+          "SW-PoE",
+          "Gi0/1",
+          "Datos (troncal VLAN 10, 20)"
+        ],
+        [
+          "SW-PoE",
+          "Gi0/2",
+          "AP-Café",
+          "Eth0",
+          "Datos + PoE (troncal V10, V20)"
+        ],
+        [
+          "SW-PoE",
+          "Gi0/3..4",
+          "Caja / Impresora",
+          "Eth0",
+          "Datos (acceso VLAN 10)"
+        ],
+        [
+          "Router",
+          "WAN",
+          "ISP",
+          "Eth",
+          "WAN / Internet"
+        ]
+      ],
+      "studentDecisions": [
+        "¿Dónde aplicas la política de separación (en el AP, en el switch o en el router) y por qué?",
+        "Completa la matriz de tráfico permitido/denegado entre Invitados, Personal, Impresora e Internet.",
+        "Decide si conviene activar aislamiento entre clientes (client isolation) en el SSID de invitados."
+      ],
+      "design": "La separación de capa 2 se hace con VLAN 10/20 en switch y AP; la política de capa 3 (qué subred habla con cuál) se aplica en el router/firewall con reglas first-match: R1 deny 10.10.20.0/24 → 10.10.10.0/24; R2 permit 10.10.20.0/24 → 0.0.0.0/0 (solo Internet); R3 permit 10.10.10.0/24 → any. Además se activa client isolation en el SSID de invitados para impedir tráfico lateral entre clientes.",
+      "verification": "1) Desde un teléfono en 'Cafe-Invitados', comprobar navegación web (salida a Internet OK). 2) Intentar ping o conexión a la IP de la caja e impresora en 10.10.10.0/24 (bloqueado por R1). 3) Desde el equipo del personal en VLAN 10, confirmar impresión normal y acceso a Internet.",
+      "inducedFault": "Alguien deja el puerto Gi0/2 del AP como acceso VLAN 10 en vez de troncal 802.1Q: los invitados pierden red o caen dentro de la VLAN 10 de caja e impresoras. Se detecta revisando la IP asignada a un invitado (10.10.10.x en lugar de 10.10.20.x).",
+      "rubric": "Diseño VLAN/troncal/PoE (30 pts), matriz y ubicación correcta de ACL (30 pts), pruebas de aislamiento y detección de falla inducida (25 pts), alternativa (15 pts).",
+      "alternative": "Si el café quiere un portal cautivo con cupón horario para invitados y límite de ancho de banda: la topología física y VLAN 10/20 se conservan iguales; solo se añade política de QoS/portal cautivo en el router/controlador sobre VLAN 20."
+    },
+    {
+      "id": "rp-04",
+      "num": 4,
+      "level": "Inicial",
+      "title": "Impresión en una oficina",
+      "figure": "redes/figuras/casos/caso-04.svg",
+      "problem": "Una oficina pequeña comparte una impresora de red entre varios puestos y sufre cortes frecuentes donde 'de repente nadie imprime' tras cortes de luz.",
+      "assumptions": "Supuestos ficticios: subred 10.20.1.0/24; router con DHCP; switch 24p sin PoE; PC-1 (.11), PC-2 (.12) e impresora con reserva DHCP fija 10.20.1.50 asociada a su MAC; alimentación AC independiente.",
+      "equipment": [
+        [
+          "PC-1, PC-2",
+          "Puestos autorizados",
+          "Configurados para imprimir hacia IP fija 10.20.1.50 (puerto TCP 9100/IPP)."
+        ],
+        [
+          "SW-Oficina",
+          "Switch 24p sin PoE",
+          "Interconecta ambos puestos, router e impresora."
+        ],
+        [
+          "Impresora Red",
+          "Equipo compartido",
+          "Recibe energía AC propia y dirección estable por reserva DHCP."
+        ],
+        [
+          "Router / DHCP",
+          "Servidor DHCP local",
+          "Mantiene tabla de reserva MAC → 10.20.1.50."
+        ]
+      ],
+      "ports": [
+        [
+          "PC-1",
+          "Eth0",
+          "SW-Oficina",
+          "Fa0/1",
+          "Datos LAN"
+        ],
+        [
+          "PC-2",
+          "Eth0",
+          "SW-Oficina",
+          "Fa0/2",
+          "Datos LAN"
+        ],
+        [
+          "Impresora",
+          "Eth0",
+          "SW-Oficina",
+          "Fa0/10",
+          "Datos LAN"
+        ],
+        [
+          "Router",
+          "LAN1",
+          "SW-Oficina",
+          "Gi0/1",
+          "Datos LAN"
+        ],
+        [
+          "Toma AC",
+          "AC",
+          "Impresora",
+          "AC In",
+          "Energía AC"
+        ]
+      ],
+      "studentDecisions": [
+        "¿Eliges IP estática configurada en la impresora o reserva DHCP en el router? Indica ventajas de gestión de cada una.",
+        "Antes de leer la solución, escribe cómo distinguirías entre (a) impresora apagada, (b) IP cambiada y (c) cola detenida en el PC."
+      ],
+      "design": "Reserva DHCP por MAC → 10.20.1.50 en el router: evita conflictos con el pool dinámico, centraliza el inventario y se conserva al reiniciar la impresora. Contraste de señales: (a) equipo apagado: LED Fa0/10 apagado + sin ARP/ping; (b) IP cambiada: LED encendido pero .50 no responde y aparece otra IP en tabla de concesiones DHCP con la MAC de la impresora; (c) cola detenida: ping a .50 responde OK y TCP/9100 responde, pero los trabajos quedan 'en pausa/error' en el PC.",
+      "verification": "1) Comprobar estado físico Fa0/10 (up/up) y concesión fija .50. 2) Enviar página de prueba desde PC-1 y PC-2. 3) Reiniciar la impresora y verificar que conserva .50 y ambos puestos vuelven a imprimir.",
+      "inducedFault": "Se reemplazó el router sin migrar la reserva DHCP; la impresora tomó .73 mientras PC-1 y PC-2 siguen apuntando a .50. Se diagnostica comparando MAC en la tabla DHCP vs. la IP configurada en el puerto TCP/IP del PC.",
+      "rubric": "Asignación estable justificada (30 pts), tabla de contraste de las 3 señales (30 pts), prueba desde 2 puestos + falla inducida (25 pts), alternativa (15 pts).",
+      "alternative": "Si la oficina exige que invitados no puedan imprimir: se mantiene la reserva DHCP de la impresora pero se mueve a VLAN 10 separada de invitados (VLAN 20) con ACL en el router, combinando el patrón del Caso 3."
+    },
+    {
+      "id": "rp-05",
+      "num": 5,
+      "level": "Intermedio",
+      "title": "Caja y terminal de pago",
+      "figure": "redes/figuras/casos/caso-05.svg",
+      "problem": "Una tienda opera cajas y terminales de pago (POS), PCs de oficina y Wi-Fi de invitados. Necesita aislar el tráfico de pagos y delimitar claramente qué administra la tienda y qué configura el proveedor del POS.",
+      "assumptions": "Supuestos ficticios: VLAN 30 Pagos (10.30.30.0/24), VLAN 10 Oficina (10.30.10.0/24), VLAN 20 Invitados (10.30.20.0/24); router/firewall con ACL estricta; enlace TLS hacia el adquirente de ejemplo (198.51.100.50:443).",
+      "equipment": [
+        [
+          "Caja + POS",
+          "Terminal de venta y pago",
+          "Procesan transacciones; solo requieren alcanzar el servicio del adquirente."
+        ],
+        [
+          "PC Oficina",
+          "Equipo administrativo",
+          "Navegación general e informes; aislado de VLAN 30."
+        ],
+        [
+          "AP Invitados",
+          "Punto de acceso público",
+          "Solo salida a Internet; bloqueado hacia VLAN 10 y VLAN 30."
+        ],
+        [
+          "SW-Segmentado",
+          "Switch 802.1Q",
+          "Asigna puertos de acceso V30/V10 y troncal PoE al AP V20."
+        ],
+        [
+          "Router / FW",
+          "Borde con ACL",
+          "Aplica política entre VLANs y separa salida hacia adquirente e Internet."
+        ]
+      ],
+      "ports": [
+        [
+          "Caja + POS",
+          "Eth0",
+          "SW-Segmentado",
+          "Gi0/1..2",
+          "Datos (acceso VLAN 30)"
+        ],
+        [
+          "PC Oficina",
+          "Eth0",
+          "SW-Segmentado",
+          "Gi0/3",
+          "Datos (acceso VLAN 10)"
+        ],
+        [
+          "AP Invitados",
+          "Eth0",
+          "SW-Segmentado",
+          "Gi0/4",
+          "Datos + PoE (acceso/troncal V20)"
+        ],
+        [
+          "SW-Segmentado",
+          "Gi0/24",
+          "Router / FW",
+          "Gi0/0",
+          "Datos (troncal 802.1Q V10,20,30)"
+        ],
+        [
+          "Router / FW",
+          "WAN",
+          "ISP / Adquirente",
+          "Eth",
+          "WAN / TLS"
+        ]
+      ],
+      "studentDecisions": [
+        "Delimita qué parámetros corresponden al proveedor del POS (destino/puerto/certificado) y cuáles a la tienda (VLAN/ACL/DHCP).",
+        "Decide qué conexiones exactas deben permitirse desde VLAN 30 y cuáles bloquearse.",
+        "Define cómo continuar vendiendo en mesa si cae el enlace a Internet temporalmente."
+      ],
+      "design": "Responsabilidad compartida: la tienda gestiona VLAN 30 aislada, DHCP y ACL; el proveedor del POS provee endpoint seguro, puerto TLS y pruebas de autorización. Matriz mínima: R1 permit 10.30.30.0/24 → 198.51.100.50:443 (TCP); R2 deny 10.30.30.0/24 → 10.30.0.0/16 y resto de Internet; R3 deny 10.30.20.0/24 → 10.30.0.0/16; R4 deny 10.30.10.0/24 → 10.30.30.0/24; R5 permit Oficina/Invitados → 0.0.0.0/0.",
+      "verification": "Escenario de mesa con datos sintéticos: 1) Invitados → 10.30.30.10 (bloqueado). 2) Oficina → 10.30.30.10 (bloqueado). 3) POS → 198.51.100.50:443 (permitido). 4) POS → sitio genérico de Internet (bloqueado). 5) Confirmar que una caída de WAN permite registro local de ventas en efectivo y que el POS conmuta solo si tiene SIM de respaldo.",
+      "inducedFault": "Un técnico agrega el puerto de la caja a VLAN 10 'para probar más rápido' y olvida volverla a VLAN 30: la caja funciona temporalmente pero pierde la segmentación de pagos. Se detecta revisando `show vlan`/puerto y la subred 10.30.10.x.",
+      "rubric": "Segmentación y tabla de puertos (30 pts), delimitación proveedor/tienda (20 pts), matriz ACL y falla inducida (35 pts), alternativa (15 pts).",
+      "alternative": "Si el proveedor instala su propio router dedicado 4G/fibra para el POS: los equipos de pago salen de SW-Segmentado y se conectan a esa red aislada; VLAN 10 y VLAN 20 conservan la misma topología."
+    },
+    {
+      "id": "rp-06",
+      "num": 6,
+      "level": "Intermedio",
+      "title": "Wi-Fi en dos plantas",
+      "figure": "redes/figuras/casos/caso-06.svg",
+      "problem": "Una casa-oficina de dos pisos tiene buena señal en el primer piso, pero en el segundo el video se corta y la velocidad cae bajo 10 Mbps.",
+      "assumptions": "Supuestos ficticios: losa de hormigón armado con atenuación aproximada de -15 dB; 20 equipos en Piso 1 y 25 en Piso 2; switch PoE 8p en Piso 1; AP-P1 en canal 36 (5 GHz) y AP-P2 en canal 149 (5 GHz) unidos por cable UTP Cat6.",
+      "equipment": [
+        [
+          "SW-PoE 8p",
+          "Switch PoE principal",
+          "Alimenta ambos APs y centraliza retorno cableado en Piso 1."
+        ],
+        [
+          "AP-P1",
+          "AP Piso 1 (5 GHz Ch 36)",
+          "Cubre 20 equipos en Piso 1 sin cruzar la losa."
+        ],
+        [
+          "AP-P2",
+          "AP Piso 2 (5 GHz Ch 149)",
+          "Cubre 25 equipos en Piso 2 mediante retorno cableado PoE (no repetidor)."
+        ],
+        [
+          "Router / ISP",
+          "Gateway WAN",
+          "Conecta la LAN de ambos pisos con el ISP."
+        ]
+      ],
+      "ports": [
+        [
+          "SW-PoE",
+          "Gi1/1",
+          "AP-P1",
+          "Eth0",
+          "Datos + PoE"
+        ],
+        [
+          "SW-PoE",
+          "Gi1/2",
+          "AP-P2 (subida vertical)",
+          "Eth0",
+          "Datos + PoE"
+        ],
+        [
+          "SW-PoE",
+          "Gi1/8",
+          "Router",
+          "LAN1",
+          "Datos LAN"
+        ],
+        [
+          "Router",
+          "WAN",
+          "ISP",
+          "Eth",
+          "WAN / Internet"
+        ]
+      ],
+      "studentDecisions": [
+        "Marca dónde ubicarías AP-P1 y AP-P2 evitando pegar un AP directamente al muro/losa de hormigón.",
+        "¿Prefieres retorno cableado PoE o repetidor inalámbrico? Justifica en función de interferencia y capacidad.",
+        "Separa señal (RSSI), interferencia (canal) y capacidad (equipos por AP) usando las mediciones del ejercicio."
+      ],
+      "design": "El retorno cableado Cat6 + PoE evita perder la mitad del tiempo de aire que sacrifica un repetidor. Asignar canales no solapados en 5 GHz (Ch 36 en Piso 1, Ch 149 en Piso 2) minimiza la interferencia co-canal. Potencia moderada evita que los clientes queden 'pegados' (sticky client) al AP del otro piso.",
+      "verification": "Puntos de prueba simulados: centro Piso 1 (-54 dBm, 0% pérdida), esquina Piso 1 (-66 dBm), centro Piso 2 (-56 dBm, 0% pérdida), esquina Piso 2 (-68 dBm). Caminar de Piso 1 a Piso 2 verificando cambio de BSSID de AP-P1 a AP-P2 sin pérdida prolongada.",
+      "inducedFault": "Ambos APs quedaron configurados en el mismo canal (Ch 36): aunque la señal es -55 dBm en ambos pisos, la latencia y pérdida suben por interferencia co-canal. Se corrige separando a Ch 36 y Ch 149.",
+      "rubric": "Ubicación + retorno cableado PoE (30 pts), separación señal/interferencia/capacidad (30 pts), plan de pruebas y falla inducida (25 pts), alternativa (15 pts).",
+      "alternative": "Si es imposible pasar cable entre pisos (edificio patrimonial): se mantiene la separación de canales pero se usa un enlace troncal inalámbrico dedicado (mesh tri-banda en canal propio), documentando la menor capacidad pico y dependencia de ubicación con línea vista en la escalera."
+    },
+    {
+      "id": "rp-07",
+      "num": 7,
+      "level": "Intermedio",
+      "title": "Telefonía IP",
+      "figure": "redes/figuras/casos/caso-07.svg",
+      "problem": "Una oficina con 6 teléfonos IP reporta voz entrecortada y retrasos justo cuando alguien sube respaldos pesados a la nube.",
+      "assumptions": "Supuestos ficticios: 6 teléfonos IP PoE clase 2 (7 W diseño c/u = 42 W); switch PoE 8p de 64 W con QoS; códec G.711 (~87.2 kbps con cabeceras por sentido → 523.2 kbps para 6 llamadas simultáneas); VLAN de voz separada de datos.",
+      "equipment": [
+        [
+          "Tel-1..6 (IP)",
+          "Teléfonos PoE",
+          "6 equipos × 7 W = 42 W; trafican voz en VLAN de voz marcada DSCP EF."
+        ],
+        [
+          "PCs oficina",
+          "Equipos de datos",
+          "VLAN 10 de datos; generan subidas pesadas."
+        ],
+        [
+          "SW-PoE + QoS",
+          "Switch administrable PoE",
+          "Alimenta los teléfonos (margen 22 W) y prioriza cola de voz."
+        ],
+        [
+          "Gateway VoIP",
+          "Borde / QoS WAN",
+          "Aplica cola prioritaria en subida hacia el proveedor SIP."
+        ],
+        [
+          "Troncal SIP",
+          "Proveedor VoIP",
+          "Conecta llamadas hacia la red telefónica pública."
+        ]
+      ],
+      "ports": [
+        [
+          "Tel-1..6",
+          "LAN",
+          "SW-PoE",
+          "Gi1/1..6",
+          "Datos + PoE (42 W total)"
+        ],
+        [
+          "PCs",
+          "Eth0",
+          "Tel (puerto PC) / SW-PoE",
+          "VLAN 10",
+          "Datos LAN"
+        ],
+        [
+          "SW-PoE",
+          "Gi1/8",
+          "Gateway VoIP",
+          "LAN1",
+          "Datos (troncal V10 + V-Voz)"
+        ],
+        [
+          "Gateway VoIP",
+          "WAN",
+          "Troncal SIP / ISP",
+          "Eth",
+          "WAN (~523 kbps voz)"
+        ]
+      ],
+      "studentDecisions": [
+        "Verifica el presupuesto PoE (6 × 7 W vs. 64 W) y calcula el ancho de banda mínimo de 6 llamadas simultáneas.",
+        "Explica por qué las llamadas se degradan al saturar la **subida** aunque la bajada esté libre.",
+        "Propón qué prioridad QoS y reserva de subida aplicar en el gateway."
+      ],
+      "design": "Potencia: 6 × 7 W = 42 W (margen de 22 W sobre 64 W). Ancho de banda: 6 × 87.2 kbps = 523.2 kbps por sentido (aprox. 0.52 Mbps). Aunque la voz usa muy poco ancho de banda, es sensible a cola (*bufferbloat*): al saturarse la subida con un respaldo, los paquetes RTP esperan detrás de tramas grandes (1500 B), disparando latencia y jitter. Se separa VLAN de voz y se prioriza DSCP EF en cola estricta (LLQ) con límite de subida de datos al 85–90%.",
+      "verification": "Métricas objetivo de referencia: latencia unidireccional < 150 ms, jitter < 30 ms, pérdida < 1%. Medir durante una subida intensa: (a) sin QoS: latencia 240 ms, jitter 65 ms, pérdida 4.5% (voz cortada); (b) con QoS: latencia 28 ms, jitter 6 ms, pérdida 0.2% (voz clara).",
+      "inducedFault": "El switch sí prioriza voz, pero el router/gateway WAN no tiene shaping ni cola QoS en salida: la congestión ocurre en el módem del ISP igual que antes. Se detecta viendo llamadas impecables internamente (extensión a extensión) y degradadas solo hacia afuera.",
+      "rubric": "Cálculo PoE + ancho de banda (25 pts), diagnóstico de subida/jitter/pérdida (30 pts), diseño QoS + falla inducida (30 pts), alternativa (15 pts).",
+      "alternative": "Si la oficina duplica a 12 teléfonos IP (12 × 7 W = 84 W): supera el presupuesto de 64 W del switch PoE (no alcanza potencia aunque sobren puertos con switch más grande) y se duplica la reserva VoIP a ~1.05 Mbps por sentido."
+    },
+    {
+      "id": "rp-08",
+      "num": 8,
+      "level": "Intermedio",
+      "title": "NAS y respaldos",
+      "figure": "redes/figuras/casos/caso-08.svg",
+      "problem": "Una pyme guarda 500 GB de archivos compartidos en un NAS con RAID y cree que 'con RAID ya tenemos respaldo'. Necesita usuarios con permisos mínimos y recuperación real ante borrado o robo.",
+      "assumptions": "Supuestos ficticios: 500 GB activos; cambio diario de 15 GB; red LAN 100 Mbps con rendimiento útil de 80 Mbps; UPS conectado al NAS; copia externa en disco USB offsite y/o nube cifrada (regla 3-2-1).",
+      "equipment": [
+        [
+          "PCs equipo",
+          "Estaciones cliente",
+          "Acceden solo a carpetas de su rol (RBAC mínimo privilegio)."
+        ],
+        [
+          "SW-LAN 1 Gbps",
+          "Switch de oficina",
+          "Conecta estaciones y NAS."
+        ],
+        [
+          "NAS RAID",
+          "Almacenamiento compartido",
+          "Disponibilidad frente a fallo de 1 disco (NO es respaldo)."
+        ],
+        [
+          "Disco Offsite + Nube",
+          "Destinos de respaldo",
+          "Copias separadas físicamente/lógicamente del NAS."
+        ],
+        [
+          "UPS",
+          "Respaldo AC",
+          "Permite apagado seguro evitando corrupción del sistema de archivos."
+        ]
+      ],
+      "ports": [
+        [
+          "PCs",
+          "Eth0",
+          "SW-LAN",
+          "Gi0/1..4",
+          "Datos LAN (SMB/NFS)"
+        ],
+        [
+          "NAS",
+          "LAN1",
+          "SW-LAN",
+          "Gi0/5",
+          "Datos LAN"
+        ],
+        [
+          "NAS",
+          "USB3",
+          "Disco Offsite",
+          "USB",
+          "Datos respaldo offline"
+        ],
+        [
+          "SW-LAN",
+          "Gi0/8",
+          "Router/ISP",
+          "LAN1",
+          "WAN cifrada (HTTPS a nube)"
+        ],
+        [
+          "UPS",
+          "AC Out",
+          "NAS",
+          "AC In",
+          "Energía respaldo"
+        ]
+      ],
+      "studentDecisions": [
+        "Explica por qué RAID NO sustituye un respaldo (¿qué ocurre si un usuario borra una carpeta o entra ransomware?).",
+        "Define 2 usuarios/grupos (ej. Contabilidad y Lectura) con principio de mínimo privilegio.",
+        "Estima cuánto tarda una copia completa de 500 GB y una incremental de 15 GB a 80 Mbps efectivos."
+      ],
+      "design": "Almacenamiento compartido (NAS/RAID) mantiene el trabajo disponible si muere un disco, pero replica instantáneamente borrados accidentales y cifrado malicioso. Respaldo sigue regla 3-2-1: 3 copias, 2 medios distintos, 1 fuera del sitio/inmutable. Tiempos a 80 Mbps útiles: completa 500 GB = 4 000 000 Mb / 80 Mbps = 50 000 s ≈ 13.89 h (833 min); incremental diaria 15 GB ≈ 25.0 min.",
+      "verification": "Prueba de restauración: 1) Borrar una carpeta ficticia 'proyectos_demo/' en el recurso compartido. 2) Restaurarla desde la copia externa a un directorio de prueba. 3) Comparar cantidad de archivos, tamaños y checksum SHA-256 contra el inventario esperado.",
+      "inducedFault": "La tarea automática de respaldo apunta a una carpeta distinta dentro del mismo volumen RAID del NAS y nunca sale al disco externo: el panel muestra 'respaldo exitoso' cada noche, pero no protege contra robo ni fallo de volumen. Se descubre revisando ruta destino y fecha del disco offsite.",
+      "rubric": "Distinción compartido vs. respaldo (25 pts), permisos y regla 3-2-1 (25 pts), cálculo de ventanas + restauración/falla (35 pts), alternativa (15 pts).",
+      "alternative": "Si el switch se actualiza a 1 Gbps real (~800 Mbps útiles): la copia completa de 500 GB baja de 13.89 h a ~1.39 h (83 min) y la incremental de 15 GB a ~2.5 min, permitiendo ventanas de respaldo mucho más frecuentes sin afectar el horario laboral."
+    },
+    {
+      "id": "rp-09",
+      "num": 9,
+      "level": "Avanzado",
+      "title": "Dos sucursales",
+      "figure": "redes/figuras/casos/caso-09.svg",
+      "problem": "Dos sucursales ficticias necesitan compartir un sistema ERP interno sobre la red pública, pero ambas se instalaron años atrás usando la misma subred `192.168.1.0/24`.",
+      "assumptions": "Supuestos ficticios: Sede A se reasigna a 10.10.0.0/24 y Sede B a 10.20.0.0/24 (evita solape); comparación entre enlace dedicado privado (MPLS/fibra punto a punto) y VPN IPsec administrada sobre Internet; solo se permite ERP TCP/443 y DNS interno entre sedes.",
+      "equipment": [
+        [
+          "Sede A LAN",
+          "Subred 10.10.0.0/24",
+          "Equipos operativos y servidor ERP (10.10.0.50)."
+        ],
+        [
+          "R-SedeA",
+          "Router VPN/Borde",
+          "Termina el túnel cifrado, aplica rutas y ACL inter-sede."
+        ],
+        [
+          "R-SedeB",
+          "Router VPN/Borde",
+          "Enruta tráfico hacia 10.10.0.0/24 por el túnel."
+        ],
+        [
+          "Sede B LAN",
+          "Subred 10.20.0.0/24",
+          "Renumerada desde 192.168.1.0/24 para eliminar solape."
+        ]
+      ],
+      "ports": [
+        [
+          "Sede A SW",
+          "Gi0/1",
+          "R-SedeA",
+          "Gi0/0",
+          "Datos LAN (10.10.0.1/24)"
+        ],
+        [
+          "R-SedeA",
+          "WAN",
+          "ISP / Túnel VPN",
+          "WAN",
+          "WAN cifrada (IPsec)"
+        ],
+        [
+          "R-SedeB",
+          "WAN",
+          "ISP / Túnel VPN",
+          "WAN",
+          "WAN cifrada (IPsec)"
+        ],
+        [
+          "R-SedeB",
+          "Gi0/0",
+          "Sede B SW",
+          "Gi0/1",
+          "Datos LAN (10.20.0.1/24)"
+        ]
+      ],
+      "studentDecisions": [
+        "Compara enlace dedicado vs. VPN administrada en costo, latencia predecible y tiempo de despliegue.",
+        "Explica por qué no se puede enrutar directamente si ambas sedes conservan 192.168.1.0/24 y cómo elegir entre renumerar o usar NAT bilateral.",
+        "Define qué servicios deben cruzar el enlace y cuáles deben seguir bloqueados."
+      ],
+      "design": "Renumerar Sede A (10.10.0.0/24) y Sede B (10.20.0.0/24) es más limpio y mantenible que aplicar NAT doble. Enlace dedicado ofrece latencia/SLA garantizados con mayor costo mensual; VPN administrada sobre fibra pública es rápida y económica pero depende de la congestión del ISP. Rutas simétricas: R-SedeA envía 10.20.0.0/24 al túnel y R-SedeB envía 10.10.0.0/24 al túnel. ACL: permitir únicamente `10.20.0.0/24 → 10.10.0.50:443` y `DNS 53`.",
+      "verification": "1) Comprobar enrutamiento simétrico en ambos extremos (`10.20.0.10 → 10.10.0.50:443` permitido; `tcp/445` denegado). 2) Simular caída del túnel: Sede B pierde acceso al ERP en Sede A, pero **conserva** su salida local a Internet y servicios locales (impresión, DHCP).",
+      "inducedFault": "Sede A tiene la ruta hacia `10.20.0.0/24`, pero en Sede B falta la ruta de retorno hacia `10.10.0.0/24` (o la ACL solo permite ida): el paquete sale por el túnel y nunca regresa. Se confirma revisando tabla de rutas en ambos routers.",
+      "rubric": "Comparativa dedicado vs. VPN (25 pts), solución de solape + rutas simétricas (30 pts), matriz y falla inducida (30 pts), alternativa (15 pts).",
+      "alternative": "Si la Sede B tiene impresoras/servidores antiguos con IPs fijas que impiden renumerar este mes: se conserva `192.168.1.0/24` localmente y se aplica NAT 1:1 temporal (prefijo virtual `10.20.0.0/24`) en el túnel, documentando su deuda técnica para renumerar después."
+    },
+    {
+      "id": "rp-10",
+      "num": 10,
+      "level": "Avanzado",
+      "title": "Sala de clases",
+      "figure": "redes/figuras/casos/caso-10.svg",
+      "problem": "Una sala de clases equipada con 16 puestos de alumnos, 1 equipo docente, 1 proyector IP y 2 APs necesita un diseño ordenado de puertos y separación entre acceso a Internet y recursos locales del servidor de laboratorio.",
+      "assumptions": "Supuestos ficticios: switch PoE de 24 puertos; 16 PCs alumnos + 1 docente + 1 proyector + 2 APs (PoE) + 1 uplink router = 21 puertos ocupados (3 libres); servidor local en el mismo campus (recursos internos).",
+      "equipment": [
+        [
+          "16 PCs alumnos",
+          "Estaciones cableadas",
+          "Puertos 1–16 en VLAN Alumnos."
+        ],
+        [
+          "Docente + Proyector",
+          "Puestos prioritarios",
+          "Puertos 17–18; proyección estable sin Wi-Fi."
+        ],
+        [
+          "2 APs Wi-Fi",
+          "Cobertura móvil",
+          "Puertos 19–20 con alimentación PoE para dispositivos de estudiantes."
+        ],
+        [
+          "SW-PoE 24p",
+          "Switch principal de sala",
+          "21/24 puertos ocupados (3 puertos libres para reserva)."
+        ],
+        [
+          "Servidor local + Router",
+          "Recursos internos / WAN",
+          "Distingue intranet local (sin depender de ISP) de salida a Internet."
+        ]
+      ],
+      "ports": [
+        [
+          "PCs alumnos",
+          "Eth0",
+          "SW-PoE 24p",
+          "Gi1/1..16",
+          "Datos LAN"
+        ],
+        [
+          "Docente / Proyector",
+          "Eth0",
+          "SW-PoE 24p",
+          "Gi1/17..18",
+          "Datos LAN"
+        ],
+        [
+          "AP-1, AP-2",
+          "Eth0",
+          "SW-PoE 24p",
+          "Gi1/19..20",
+          "Datos + PoE"
+        ],
+        [
+          "SW-PoE 24p",
+          "Gi1/21",
+          "Router / ISP",
+          "LAN1",
+          "WAN (salida Internet)"
+        ],
+        [
+          "Servidor local",
+          "Eth0",
+          "SW-PoE 24p",
+          "Gi1/22",
+          "Datos LAN (intranet)"
+        ]
+      ],
+      "studentDecisions": [
+        "Verifica el conteo exacto de puertos en un switch de 24 puertos y cuántos quedan libres.",
+        "Distingue qué recursos siguen funcionando si se corta Internet (proyección, servidor local) y cuáles dejan de funcionar.",
+        "Ante 3 incidentes distintos, decide qué medir **primero** en cada uno."
+      ],
+      "design": "Conteo total: `16 + 1 + 1 + 2 + 1 = 21` puertos ocupados (+1 si el servidor local entra directo en Gi1/22 = 22/24, dejando 2 libres). Si cae Internet, la proyección IP, la red de aula y el servidor local siguen operando normalmente en LAN.",
+      "verification": "Tres incidentes con primera medición: (1) *Solo PC-7 sin red:* medir estado físico/LED del puerto Gi1/7 y cable. (2) *Todos navegan lento por Wi-Fi pero cable va perfecto:* medir canal, cantidad de clientes y pérdida en los APs (Gi1/19–20). (3) *Todos abren el servidor local pero nadie abre sitios externos:* verificar gateway y salida WAN/DNS en el router (Gi1/21).",
+      "inducedFault": "El servidor local usa por error la IP pública en lugar de su IP privada `10.10.x.x`: si se cae Internet, la clase tampoco puede acceder a guías locales aunque estén en el mismo rack. Se detecta comparando DNS/URL contra la subred LAN.",
+      "rubric": "Cálculo exacto de puertos (25 pts), separación local vs. Internet (25 pts), priorización en los 3 incidentes + falla inducida (35 pts), alternativa (15 pts).",
+      "alternative": "Si el curso crece a 24 puestos alumno (+8 PCs = 29 puertos mínimos): el switch de 24 puertos deja de alcanzar; se requiere migrar a un switch de 48 puertos (o añadir un segundo switch de 16p con uplink de 1 Gbps, como en el Caso 12)."
+    },
+    {
+      "id": "rp-11",
+      "num": 11,
+      "level": "Avanzado",
+      "title": "Internet de respaldo",
+      "figure": "redes/figuras/casos/caso-11.svg",
+      "problem": "Un negocio que depende de cobros en línea, VoIP y correo necesita un segundo proveedor de Internet (LTE/cable) con conmutación automática y retorno estable al enlace principal.",
+      "assumptions": "Supuestos ficticios: router Dual-WAN con ISP-1 Fibra (métrica 1, principal) e ISP-2 LTE/Cable (métrica 10, respaldo); sonda de salud cada 5 s; conmutación tras 3 fallos seguidos (15 s) + 3 s de cambio de ruta + 2 s de sesiones NAT = 20 s de corte; histéresis de retorno de 6 sondas exitosas (30 s).",
+      "equipment": [
+        [
+          "LAN Oficina",
+          "Pagos / VoIP / Web",
+          "Equipos críticos que deben continuar durante fallos de ISP-1."
+        ],
+        [
+          "Router Dual-WAN",
+          "Decisor de conmutación",
+          "Monitorea ISP-1/ISP-2 con sondas y conmuta la ruta por defecto."
+        ],
+        [
+          "ISP-1 Principal",
+          "Fibra (métrica 1)",
+          "Enlace normal de alta capacidad."
+        ],
+        [
+          "ISP-2 Respaldo",
+          "LTE/Cable (métrica 10)",
+          "Enlace de ruta física distinta para evitar corte simultáneo."
+        ]
+      ],
+      "ports": [
+        [
+          "LAN Oficina",
+          "Uplink",
+          "Router Dual-WAN",
+          "LAN1",
+          "Datos LAN"
+        ],
+        [
+          "Router Dual-WAN",
+          "WAN1",
+          "ISP-1 Fibra",
+          "ONT Eth",
+          "WAN principal"
+        ],
+        [
+          "Router Dual-WAN",
+          "WAN2",
+          "ISP-2 LTE/Cable",
+          "Módem Eth",
+          "WAN respaldo"
+        ]
+      ],
+      "studentDecisions": [
+        "Define qué servicios críticos deben seguir operando por ISP-2 y cuáles limitar (ej. descargas masivas o streaming) si ISP-2 tiene cuota de datos.",
+        "Explica por qué la histéresis de retorno (30 s) evita el 'flapping' cuando ISP-1 oscila.",
+        "Estima el tiempo total de corte con sonda cada 5 s y 3 fallos seguidos."
+      ],
+      "design": "Conmutación: `3 × 5 s = 15 s` (detección) `+ 3 s` (ruta) `+ 2 s` (reestablecimiento NAT) `= 20 s` de interrupción máxima esperada. Las sesiones TCP establecidas sobre la IP pública de ISP-1 se cerrarán y deberán reconectar sobre ISP-2; el DNS y pagos web se recuperan en segundos. Se recomienda diversidad física (no compartir el mismo poste/ducto que ISP-1) y QoS/cuota en WAN2 para priorizar pagos y voz.",
+      "verification": "Simulación con tiempos: `t=0 s` desconectar WAN1; `t=5, 10, 15 s` 3 sondas fallidas; `t=18 s` ruta por defecto cambia a WAN2; `t=20 s` nuevo tráfico sale por IP pública de ISP-2. Reconectar WAN1 en `t=60 s`: exige 6 sondas OK (`t=65..90 s`) antes de regresar a WAN1 en `t=90 s`.",
+      "inducedFault": "La sonda de salud apunta solo a la puerta de enlace del módem ISP-1 (`192.168.100.1`), no a un destino real más allá del ISP: si se corta la fibra aguas arriba, el módem sigue respondiendo y **nunca** conmuta a WAN2. Solución: sondear una IP externa confiable por WAN1.",
+      "rubric": "Servicios críticos y diversidad física (25 pts), cronograma failover + histéresis (30 pts), evidencia de prueba + falla inducida (30 pts), alternativa (15 pts).",
+      "alternative": "Si el negocio no tolera 20 s de corte ni cambio de IP pública en sesiones VPN: se conserva el Dual-WAN pero se agrega una solución SD-WAN / túnel hacia un concentrador en la nube con sondas sub-segundo, asumiendo mayor costo mensual y complejidad."
+    },
+    {
+      "id": "rp-12",
+      "num": 12,
+      "level": "Avanzado",
+      "title": "Oficina que agrega un switch",
+      "figure": "redes/figuras/casos/caso-12.svg",
+      "problem": "Una oficina con un switch de 16 puertos (15 ocupados: 14 PCs + 1 enlace al router) crece con 8 PCs nuevos y 1 AP. Debe agregar un segundo switch de 16 puertos sin crear bucles ni perder continuidad.",
+      "assumptions": "Supuestos ficticios: SW-A 16p (14 PCs en p1–14, router en p15, p16 libre); SW-B 16p nuevo (8 PCs en p1–8, AP PoE con inyector en p9, uplink en p16); enlace 1 Gbps p16↔p16; sin cambios de subred (10.60.0.0/24).",
+      "equipment": [
+        [
+          "Router LAN",
+          "Gateway 10.60.0.1/24",
+          "Conecta a SW-A por p15."
+        ],
+        [
+          "SW-A (16p)",
+          "Switch existente",
+          "14 PCs + 1 router + 1 uplink SW-B = 16/16 ocupados (0 libres)."
+        ],
+        [
+          "SW-B (16p)",
+          "Switch nuevo",
+          "8 PCs + 1 AP + 1 uplink SW-A = 10/16 ocupados (6 libres)."
+        ],
+        [
+          "Etiquetado",
+          "Documentación física",
+          "Identifica ambos extremos: `SWA:p16 <-> SWB:p16`."
+        ]
+      ],
+      "ports": [
+        [
+          "Router",
+          "LAN1",
+          "SW-A",
+          "p15",
+          "Datos LAN"
+        ],
+        [
+          "PCs 1–14",
+          "Eth0",
+          "SW-A",
+          "p1..14",
+          "Datos LAN"
+        ],
+        [
+          "SW-A",
+          "p16",
+          "SW-B",
+          "p16",
+          "Datos uplink 1 Gbps (cable único)"
+        ],
+        [
+          "PCs 15–22",
+          "Eth0",
+          "SW-B",
+          "p1..8",
+          "Datos LAN"
+        ],
+        [
+          "AP nuevo",
+          "Eth0",
+          "SW-B (vía inyector)",
+          "p9",
+          "Datos + PoE"
+        ]
+      ],
+      "studentDecisions": [
+        "Cuenta puertos finales libres en SW-A y SW-B tras conectar el uplink.",
+        "Explica por qué conectar un segundo cable paralelo entre SW-A y SW-B *sin* STP ni LACP colapsa toda la oficina.",
+        "Diseña el orden de implementación **reversible** (paso físico, lógico y de servicio)."
+      ],
+      "design": "Conteo exacto: SW-A queda `16/16` (0 libres); SW-B queda `10/16` (6 libres). Los 9 equipos nuevos comparten el uplink de `1 Gbps` (`~111 Mbps` pico promedio si todos transmiten simultáneamente). Un cable adicional paralelo sin STP/LACP genera un bucle de capa 2 (tormenta de broadcast) que tumba SW-A y SW-B al instante. Plan reversible: 1) Etiquetar extremos; 2) Conectar SW-B a p16 de SW-A **sin** tocar p1–15 (reversión: desconectar solo p16); 3) Validar p16 `up/up` 1 Gbps; 4) Probar un PC y AP nuevos por segmento; 5) Actualizar plano y tabla de puertos.",
+      "verification": "Verificación encadenada: (a) Física: LED p16 ambos extremos `1 Gbps`, etiquetas legibles. (b) Lógica: MAC de PC-15 aparece en `SW-A p16` y DHCP entrega `10.60.0.x`. (c) Servicio: ping a `10.60.0.1`, DNS y navegación desde SW-A y SW-B sin caída de los 14 PCs previos.",
+      "inducedFault": "Alguien conecta además un cable de respaldo `SW-A p14 ↔ SW-B p15` en switches no administrables (sin STP): la oficina completa se congela en segundos. Se soluciona desconectando el segundo enlace redundante hasta contar con STP o LACP.",
+      "rubric": "Conteo de puertos y capacidad de subida (25 pts), riesgo de bucle vs. conexión correcta (25 pts), plan reversible + verificación física/lógica/servicio y falla inducida (35 pts), alternativa (15 pts).",
+      "alternative": "Si la oficina planea seguir creciendo con 10 equipos más este año: SW-A ya no tiene puertos libres (0/16). Conviene reemplazar SW-A por un switch de 24/48p (o crear un núcleo con SFP+ de 10 Gbps) en lugar de encadenar un tercer switch en serie."
+    }
   ],
   "integrativeEval": {
     "title": "Evaluación integradora: Campus con vista física vs. lógica",

@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "batch": "9-12",
+  "cases": [
+    {
+      "id": "rp-09",
+      "num": 9,
+      "level": "Avanzado",
+      "title": "Dos sucursales",
+      "figure": "redes/figuras/casos/caso-09.svg",
+      "problem": "Dos sucursales ficticias necesitan compartir un sistema ERP interno sobre la red pública, pero ambas se instalaron años atrás usando la misma subred `192.168.1.0/24`.",
+      "assumptions": "Supuestos ficticios: Sede A se reasigna a 10.10.0.0/24 y Sede B a 10.20.0.0/24 (evita solape); comparación entre enlace dedicado privado (MPLS/fibra punto a punto) y VPN IPsec administrada sobre Internet; solo se permite ERP TCP/443 y DNS interno entre sedes.",
+      "equipment": [
+        ["Sede A LAN", "Subred 10.10.0.0/24", "Equipos operativos y servidor ERP (10.10.0.50)."],
+        ["R-SedeA", "Router VPN/Borde", "Termina el túnel cifrado, aplica rutas y ACL inter-sede."],
+        ["R-SedeB", "Router VPN/Borde", "Enruta tráfico hacia 10.10.0.0/24 por el túnel."],
+        ["Sede B LAN", "Subred 10.20.0.0/24", "Renumerada desde 192.168.1.0/24 para eliminar solape."]
+      ],
+      "ports": [
+        ["Sede A SW", "Gi0/1", "R-SedeA", "Gi0/0", "Datos LAN (10.10.0.1/24)"],
+        ["R-SedeA", "WAN", "ISP / Túnel VPN", "WAN", "WAN cifrada (IPsec)"],
+        ["R-SedeB", "WAN", "ISP / Túnel VPN", "WAN", "WAN cifrada (IPsec)"],
+        ["R-SedeB", "Gi0/0", "Sede B SW", "Gi0/1", "Datos LAN (10.20.0.1/24)"]
+      ],
+      "studentDecisions": [
+        "Compara enlace dedicado vs. VPN administrada en costo, latencia predecible y tiempo de despliegue.",
+        "Explica por qué no se puede enrutar directamente si ambas sedes conservan 192.168.1.0/24 y cómo elegir entre renumerar o usar NAT bilateral.",
+        "Define qué servicios deben cruzar el enlace y cuáles deben seguir bloqueados."
+      ],
+      "design": "Renumerar Sede A (10.10.0.0/24) y Sede B (10.20.0.0/24) es más limpio y mantenible que aplicar NAT doble. Enlace dedicado ofrece latencia/SLA garantizados con mayor costo mensual; VPN administrada sobre fibra pública es rápida y económica pero depende de la congestión del ISP. Rutas simétricas: R-SedeA envía 10.20.0.0/24 al túnel y R-SedeB envía 10.10.0.0/24 al túnel. ACL: permitir únicamente `10.20.0.0/24 → 10.10.0.50:443` y `DNS 53`.",
+      "verification": "1) Comprobar enrutamiento simétrico en ambos extremos (`10.20.0.10 → 10.10.0.50:443` permitido; `tcp/445` denegado). 2) Simular caída del túnel: Sede B pierde acceso al ERP en Sede A, pero **conserva** su salida local a Internet y servicios locales (impresión, DHCP).",
+      "inducedFault": "Sede A tiene la ruta hacia `10.20.0.0/24`, pero en Sede B falta la ruta de retorno hacia `10.10.0.0/24` (o la ACL solo permite ida): el paquete sale por el túnel y nunca regresa. Se confirma revisando tabla de rutas en ambos routers.",
+      "rubric": "Comparativa dedicado vs. VPN (25 pts), solución de solape + rutas simétricas (30 pts), matriz y falla inducida (30 pts), alternativa (15 pts).",
+      "alternative": "Si la Sede B tiene impresoras/servidores antiguos con IPs fijas que impiden renumerar este mes: se conserva `192.168.1.0/24` localmente y se aplica NAT 1:1 temporal (prefijo virtual `10.20.0.0/24`) en el túnel, documentando su deuda técnica para renumerar después."
+    },
+    {
+      "id": "rp-10",
+      "num": 10,
+      "level": "Avanzado",
+      "title": "Sala de clases",
+      "figure": "redes/figuras/casos/caso-10.svg",
+      "problem": "Una sala de clases equipada con 16 puestos de alumnos, 1 equipo docente, 1 proyector IP y 2 APs necesita un diseño ordenado de puertos y separación entre acceso a Internet y recursos locales del servidor de laboratorio.",
+      "assumptions": "Supuestos ficticios: switch PoE de 24 puertos; 16 PCs alumnos + 1 docente + 1 proyector + 2 APs (PoE) + 1 uplink router = 21 puertos ocupados (3 libres); servidor local en el mismo campus (recursos internos).",
+      "equipment": [
+        ["16 PCs alumnos", "Estaciones cableadas", "Puertos 1–16 en VLAN Alumnos."],
+        ["Docente + Proyector", "Puestos prioritarios", "Puertos 17–18; proyección estable sin Wi-Fi."],
+        ["2 APs Wi-Fi", "Cobertura móvil", "Puertos 19–20 con alimentación PoE para dispositivos de estudiantes."],
+        ["SW-PoE 24p", "Switch principal de sala", "21/24 puertos ocupados (3 puertos libres para reserva)."],
+        ["Servidor local + Router", "Recursos internos / WAN", "Distingue intranet local (sin depender de ISP) de salida a Internet."]
+      ],
+      "ports": [
+        ["PCs alumnos", "Eth0", "SW-PoE 24p", "Gi1/1..16", "Datos LAN"],
+        ["Docente / Proyector", "Eth0", "SW-PoE 24p", "Gi1/17..18", "Datos LAN"],
+        ["AP-1, AP-2", "Eth0", "SW-PoE 24p", "Gi1/19..20", "Datos + PoE"],
+        ["SW-PoE 24p", "Gi1/21", "Router / ISP", "LAN1", "WAN (salida Internet)"],
+        ["Servidor local", "Eth0", "SW-PoE 24p", "Gi1/22", "Datos LAN (intranet)"]
+      ],
+      "studentDecisions": [
+        "Verifica el conteo exacto de puertos en un switch de 24 puertos y cuántos quedan libres.",
+        "Distingue qué recursos siguen funcionando si se corta Internet (proyección, servidor local) y cuáles dejan de funcionar.",
+        "Ante 3 incidentes distintos, decide qué medir **primero** en cada uno."
+      ],
+      "design": "Conteo total: `16 + 1 + 1 + 2 + 1 = 21` puertos ocupados (+1 si el servidor local entra directo en Gi1/22 = 22/24, dejando 2 libres). Si cae Internet, la proyección IP, la red de aula y el servidor local siguen operando normalmente en LAN.",
+      "verification": "Tres incidentes con primera medición: (1) *Solo PC-7 sin red:* medir estado físico/LED del puerto Gi1/7 y cable. (2) *Todos navegan lento por Wi-Fi pero cable va perfecto:* medir canal, cantidad de clientes y pérdida en los APs (Gi1/19–20). (3) *Todos abren el servidor local pero nadie abre sitios externos:* verificar gateway y salida WAN/DNS en el router (Gi1/21).",
+      "inducedFault": "El servidor local usa por error la IP pública en lugar de su IP privada `10.10.x.x`: si se cae Internet, la clase tampoco puede acceder a guías locales aunque estén en el mismo rack. Se detecta comparando DNS/URL contra la subred LAN.",
+      "rubric": "Cálculo exacto de puertos (25 pts), separación local vs. Internet (25 pts), priorización en los 3 incidentes + falla inducida (35 pts), alternativa (15 pts).",
+      "alternative": "Si el curso crece a 24 puestos alumno (+8 PCs = 29 puertos mínimos): el switch de 24 puertos deja de alcanzar; se requiere migrar a un switch de 48 puertos (o añadir un segundo switch de 16p con uplink de 1 Gbps, como en el Caso 12)."
+    },
+    {
+      "id": "rp-11",
+      "num": 11,
+      "level": "Avanzado",
+      "title": "Internet de respaldo",
+      "figure": "redes/figuras/casos/caso-11.svg",
+      "problem": "Un negocio que depende de cobros en línea, VoIP y correo necesita un segundo proveedor de Internet (LTE/cable) con conmutación automática y retorno estable al enlace principal.",
+      "assumptions": "Supuestos ficticios: router Dual-WAN con ISP-1 Fibra (métrica 1, principal) e ISP-2 LTE/Cable (métrica 10, respaldo); sonda de salud cada 5 s; conmutación tras 3 fallos seguidos (15 s) + 3 s de cambio de ruta + 2 s de sesiones NAT = 20 s de corte; histéresis de retorno de 6 sondas exitosas (30 s).",
+      "equipment": [
+        ["LAN Oficina", "Pagos / VoIP / Web", "Equipos críticos que deben continuar durante fallos de ISP-1."],
+        ["Router Dual-WAN", "Decisor de conmutación", "Monitorea ISP-1/ISP-2 con sondas y conmuta la ruta por defecto."],
+        ["ISP-1 Principal", "Fibra (métrica 1)", "Enlace normal de alta capacidad."],
+        ["ISP-2 Respaldo", "LTE/Cable (métrica 10)", "Enlace de ruta física distinta para evitar corte simultáneo."]
+      ],
+      "ports": [
+        ["LAN Oficina", "Uplink", "Router Dual-WAN", "LAN1", "Datos LAN"],
+        ["Router Dual-WAN", "WAN1", "ISP-1 Fibra", "ONT Eth", "WAN principal"],
+        ["Router Dual-WAN", "WAN2", "ISP-2 LTE/Cable", "Módem Eth", "WAN respaldo"]
+      ],
+      "studentDecisions": [
+        "Define qué servicios críticos deben seguir operando por ISP-2 y cuáles limitar (ej. descargas masivas o streaming) si ISP-2 tiene cuota de datos.",
+        "Explica por qué la histéresis de retorno (30 s) evita el 'flapping' cuando ISP-1 oscila.",
+        "Estima el tiempo total de corte con sonda cada 5 s y 3 fallos seguidos."
+      ],
+      "design": "Conmutación: `3 × 5 s = 15 s` (detección) `+ 3 s` (ruta) `+ 2 s` (reestablecimiento NAT) `= 20 s` de interrupción máxima esperada. Las sesiones TCP establecidas sobre la IP pública de ISP-1 se cerrarán y deberán reconectar sobre ISP-2; el DNS y pagos web se recuperan en segundos. Se recomienda diversidad física (no compartir el mismo poste/ducto que ISP-1) y QoS/cuota en WAN2 para priorizar pagos y voz.",
+      "verification": "Simulación con tiempos: `t=0 s` desconectar WAN1; `t=5, 10, 15 s` 3 sondas fallidas; `t=18 s` ruta por defecto cambia a WAN2; `t=20 s` nuevo tráfico sale por IP pública de ISP-2. Reconectar WAN1 en `t=60 s`: exige 6 sondas OK (`t=65..90 s`) antes de regresar a WAN1 en `t=90 s`.",
+      "inducedFault": "La sonda de salud apunta solo a la puerta de enlace del módem ISP-1 (`192.168.100.1`), no a un destino real más allá del ISP: si se corta la fibra aguas arriba, el módem sigue respondiendo y **nunca** conmuta a WAN2. Solución: sondear una IP externa confiable por WAN1.",
+      "rubric": "Servicios críticos y diversidad física (25 pts), cronograma failover + histéresis (30 pts), evidencia de prueba + falla inducida (30 pts), alternativa (15 pts).",
+      "alternative": "Si el negocio no tolera 20 s de corte ni cambio de IP pública en sesiones VPN: se conserva el Dual-WAN pero se agrega una solución SD-WAN / túnel hacia un concentrador en la nube con sondas sub-segundo, asumiendo mayor costo mensual y complejidad."
+    },
+    {
+      "id": "rp-12",
+      "num": 12,
+      "level": "Avanzado",
+      "title": "Oficina que agrega un switch",
+      "figure": "redes/figuras/casos/caso-12.svg",
+      "problem": "Una oficina con un switch de 16 puertos (15 ocupados: 14 PCs + 1 enlace al router) crece con 8 PCs nuevos y 1 AP. Debe agregar un segundo switch de 16 puertos sin crear bucles ni perder continuidad.",
+      "assumptions": "Supuestos ficticios: SW-A 16p (14 PCs en p1–14, router en p15, p16 libre); SW-B 16p nuevo (8 PCs en p1–8, AP PoE con inyector en p9, uplink en p16); enlace 1 Gbps p16↔p16; sin cambios de subred (10.60.0.0/24).",
+      "equipment": [
+        ["Router LAN", "Gateway 10.60.0.1/24", "Conecta a SW-A por p15."],
+        ["SW-A (16p)", "Switch existente", "14 PCs + 1 router + 1 uplink SW-B = 16/16 ocupados (0 libres)."],
+        ["SW-B (16p)", "Switch nuevo", "8 PCs + 1 AP + 1 uplink SW-A = 10/16 ocupados (6 libres)."],
+        ["Etiquetado", "Documentación física", "Identifica ambos extremos: `SWA:p16 <-> SWB:p16`."]
+      ],
+      "ports": [
+        ["Router", "LAN1", "SW-A", "p15", "Datos LAN"],
+        ["PCs 1–14", "Eth0", "SW-A", "p1..14", "Datos LAN"],
+        ["SW-A", "p16", "SW-B", "p16", "Datos uplink 1 Gbps (cable único)"],
+        ["PCs 15–22", "Eth0", "SW-B", "p1..8", "Datos LAN"],
+        ["AP nuevo", "Eth0", "SW-B (vía inyector)", "p9", "Datos + PoE"]
+      ],
+      "studentDecisions": [
+        "Cuenta puertos finales libres en SW-A y SW-B tras conectar el uplink.",
+        "Explica por qué conectar un segundo cable paralelo entre SW-A y SW-B *sin* STP ni LACP colapsa toda la oficina.",
+        "Diseña el orden de implementación **reversible** (paso físico, lógico y de servicio)."
+      ],
+      "design": "Conteo exacto: SW-A queda `16/16` (0 libres); SW-B queda `10/16` (6 libres). Los 9 equipos nuevos comparten el uplink de `1 Gbps` (`~111 Mbps` pico promedio si todos transmiten simultáneamente). Un cable adicional paralelo sin STP/LACP genera un bucle de capa 2 (tormenta de broadcast) que tumba SW-A y SW-B al instante. Plan reversible: 1) Etiquetar extremos; 2) Conectar SW-B a p16 de SW-A **sin** tocar p1–15 (reversión: desconectar solo p16); 3) Validar p16 `up/up` 1 Gbps; 4) Probar un PC y AP nuevos por segmento; 5) Actualizar plano y tabla de puertos.",
+      "verification": "Verificación encadenada: (a) Física: LED p16 ambos extremos `1 Gbps`, etiquetas legibles. (b) Lógica: MAC de PC-15 aparece en `SW-A p16` y DHCP entrega `10.60.0.x`. (c) Servicio: ping a `10.60.0.1`, DNS y navegación desde SW-A y SW-B sin caída de los 14 PCs previos.",
+      "inducedFault": "Alguien conecta además un cable de respaldo `SW-A p14 ↔ SW-B p15` en switches no administrables (sin STP): la oficina completa se congela en segundos. Se soluciona desconectando el segundo enlace redundante hasta contar con STP o LACP.",
+      "rubric": "Conteo de puertos y capacidad de subida (25 pts), riesgo de bucle vs. conexión correcta (25 pts), plan reversible + verificación física/lógica/servicio y falla inducida (35 pts), alternativa (15 pts).",
+      "alternative": "Si la oficina planea seguir creciendo con 10 equipos más este año: SW-A ya no tiene puertos libres (0/16). Conviene reemplazar SW-A por un switch de 24/48p (o crear un núcleo con SFP+ de 10 Gbps) en lugar de encadenar un tercer switch en serie."
+    }
+  ]
+}
