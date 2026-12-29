@@ -463,5 +463,185 @@ export default {
         ]
       }
     ]
+  },
+  "examenPapel": {
+    "version": 1,
+    "titulo": "Piloto en papel · Funciones (Forma A y B)",
+    "duracionMin": 60,
+    "puntajeTotal": 100,
+    "formas": {
+      "A": [
+        {
+          "id": "m7-pa-1",
+          "tipo": "traza",
+          "titulo": "Seguimiento manual con parámetros por defecto",
+          "puntaje": 20,
+          "consigna": "Calcula a, b y la salida final:\ndef tarifa(km, base=1000):\n    return base + max(0, km - 2) * 300\na = tarifa(1)\nb = tarifa(5, 800)\nprint(a, b, a + b)",
+          "pauta": [
+            {
+              "paso": "tarifa(1) usa base=1000 y max(0, -1)=0 -> 1000",
+              "pts": 8
+            },
+            {
+              "paso": "tarifa(5, 800) = 800 + 3 * 300 -> 1700",
+              "pts": 8
+            },
+            {
+              "paso": "Salida exacta '1000 1700 2700'",
+              "pts": 4
+            }
+          ],
+          "respuestaEjecutada": "1000 1700 2700"
+        },
+        {
+          "id": "m7-pa-2",
+          "tipo": "completar",
+          "titulo": "Completar código",
+          "puntaje": 20,
+          "consigna": "Completa la función con porcentaje por defecto 10:\ndef aplicar_descuento(monto, ____=10):\n    ____ monto - (monto * pct // 100)\nprint(aplicar_descuento(10000), aplicar_descuento(10000, 20))",
+          "pauta": [
+            {
+              "paso": "Declara parámetro pct=10",
+              "pts": 10
+            },
+            {
+              "paso": "Usa return en lugar de print",
+              "pts": 10
+            }
+          ],
+          "respuestaEjecutada": "9000 8000"
+        },
+        {
+          "id": "m7-pa-3",
+          "tipo": "error",
+          "titulo": "Explicar y corregir un error",
+          "puntaje": 20,
+          "consigna": "Explica qué falla al ejecutar print(sumar(3, 4) * 2) y corrige:\ndef sumar(a, b):\n    print(a + b)",
+          "pauta": [
+            {
+              "paso": "Explica que print() muestra 7 pero la función retorna None",
+              "pts": 10
+            },
+            {
+              "paso": "Identifica TypeError al multiplicar None * 2 y cambia a return a + b",
+              "pts": 10
+            }
+          ],
+          "respuestaEjecutada": "Original: imprime=7, retorna=None (NoneType) | Corregido: 14"
+        },
+        {
+          "id": "m7-pa-4",
+          "tipo": "desarrollo",
+          "titulo": "Problema de desarrollo · Tarificador por función",
+          "puntaje": 40,
+          "consigna": "Contrato simple: recibe ordenes = [(paginas, color), ...] sin usar input(). Define cobrar(paginas, color) (primeras 10 a 8 en 'C' / 3 en 'B'; extra a 5 / 2; 10% descuento entero si subtotal > 100). Imprime:\nMONTOS: <lista>\nTOTAL: <suma>",
+          "pauta": [
+            {
+              "paso": "Firma cobrar(paginas, color) reutilizable y con return",
+              "pts": 10
+            },
+            {
+              "paso": "Calcula tramo base y adicional correctamente",
+              "pts": 12
+            },
+            {
+              "paso": "Aplica descuento solo con subtotal > 100 (borde 100 no descuenta)",
+              "pts": 10
+            },
+            {
+              "paso": "Acumula e imprime lista y TOTAL exactos",
+              "pts": 8
+            }
+          ],
+          "respuestaEjecutada": "Normal [(12,'C'),(20,'B')] -> MONTOS: [90, 50]\\nTOTAL: 140 | Borde [(0,'B'),(14,'C')] -> MONTOS: [0, 100]\\nTOTAL: 100"
+        }
+      ],
+      "B": [
+        {
+          "id": "m7-pb-1",
+          "tipo": "traza",
+          "titulo": "Seguimiento manual con parámetros por defecto",
+          "puntaje": 20,
+          "consigna": "Calcula a, b y la salida final:\ndef envio(peso, fijo=1500):\n    return fijo + max(0, peso - 3) * 500\na = envio(2)\nb = envio(6, 1200)\nprint(a, b, a + b)",
+          "pauta": [
+            {
+              "paso": "envio(2) usa fijo=1500 y max(0, -1)=0 -> 1500",
+              "pts": 8
+            },
+            {
+              "paso": "envio(6, 1200) = 1200 + 3 * 500 -> 2700",
+              "pts": 8
+            },
+            {
+              "paso": "Salida exacta '1500 2700 4200'",
+              "pts": 4
+            }
+          ],
+          "respuestaEjecutada": "1500 2700 4200"
+        },
+        {
+          "id": "m7-pb-2",
+          "tipo": "completar",
+          "titulo": "Completar código",
+          "puntaje": 20,
+          "consigna": "Completa la función con tasa por defecto 19:\ndef calcular_iva(neto, ____=19):\n    ____ neto + (neto * tasa // 100)\nprint(calcular_iva(10000), calcular_iva(10000, 10))",
+          "pauta": [
+            {
+              "paso": "Declara parámetro tasa=19",
+              "pts": 10
+            },
+            {
+              "paso": "Usa return en lugar de print",
+              "pts": 10
+            }
+          ],
+          "respuestaEjecutada": "11900 11000"
+        },
+        {
+          "id": "m7-pb-3",
+          "tipo": "error",
+          "titulo": "Explicar y corregir un error",
+          "puntaje": 20,
+          "consigna": "Explica por qué r1 y r2 terminan iguales y corrige:\ndef agregar(item, lista=[]):\n    lista.append(item)\n    return lista\nr1 = agregar(\"a\")\nr2 = agregar(\"b\")",
+          "pauta": [
+            {
+              "paso": "Explica que [] por defecto se crea una sola vez y se comparte entre llamadas",
+              "pts": 10
+            },
+            {
+              "paso": "Corrige usando lista=None y creando [] dentro del cuerpo",
+              "pts": 10
+            }
+          ],
+          "respuestaEjecutada": "Original: r1=['a', 'b'], r2=['a', 'b'] | Corregido: ['a'] ['b']"
+        },
+        {
+          "id": "m7-pb-4",
+          "tipo": "desarrollo",
+          "titulo": "Problema de desarrollo · Arriendo por función",
+          "puntaje": 40,
+          "consigna": "Contrato simple: recibe cuotas = [(dias, tipo), ...] sin usar input(). Define valor_cuota(dias, tipo) (primeros 5 días a 10 en 'E' / 4 en 'N'; extra a 6 / 3; 10% descuento entero si subtotal > 80). Imprime:\nMONTOS: <lista>\nTOTAL: <suma>",
+          "pauta": [
+            {
+              "paso": "Firma valor_cuota(dias, tipo) reutilizable y con return",
+              "pts": 10
+            },
+            {
+              "paso": "Calcula días base y adicionales correctamente",
+              "pts": 12
+            },
+            {
+              "paso": "Aplica descuento solo con subtotal > 80 (borde 80 no descuenta)",
+              "pts": 10
+            },
+            {
+              "paso": "Acumula e imprime lista y TOTAL exactos",
+              "pts": 8
+            }
+          ],
+          "respuestaEjecutada": "Normal [(8,'E'),(10,'N')] -> MONTOS: [68, 35]\\nTOTAL: 103 | Borde [(0,'N'),(10,'E')] -> MONTOS: [0, 80]\\nTOTAL: 80"
+        }
+      ]
+    }
   }
 };

@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "487af8922a";
+const CACHE_VERSION = "4d0afc0ccb";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -35,7 +35,7 @@ const PRECACHE_SHELL = [
   "css/pasos-idea.css?v=1ff09ce1",
   "css/ui-shell.css?v=560a53ad",
   "data/glossary.json",
-  "data/manifest.js?v=92d542a2",
+  "data/manifest.js?v=d51ed86e",
   "index.html",
   "js/app/certamen.js?v=6f159c1d",
   "js/app/html.js?v=0f1fdb13",
@@ -653,7 +653,7 @@ const OFFLINE_DATA_ASSETS = [
   "db/data/ejercicios-recuperados.json",
   "js/algo-sorter-logic.js?v=6fc51e3c",
   "js/backup.js?v=c5ff4b05",
-  "js/certamen-access.js?v=1d32ab2f",
+  "js/certamen-access.js?v=2491fd3d",
   "js/certamen-grade.js?v=1abd10ca",
   "js/certamen-route.js?v=169d2c5c",
   "js/certamen-session.js?v=75740289",

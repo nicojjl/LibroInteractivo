@@ -469,6 +469,46 @@
       frag.append(section);
     }
 
+    if (exam.examenPapel && exam.examenPapel.formas) {
+      const ep = exam.examenPapel;
+      const paperSec = node(doc, "section");
+      paperSec.className = "prep-section prep-paper-exam";
+      paperSec.setAttribute("aria-label", ep.titulo || "Piloto en papel");
+      paperSec.append(
+        Object.assign(node(doc, "h2", ep.titulo || "Piloto en papel (Forma A y B)"), { className: "prep-section-title" }),
+        Object.assign(
+          node(doc, "p", `Duración sugerida: ${ep.duracionMin || 60} min · Puntaje total: ${ep.puntajeTotal || 100} pts por forma (traza, completar código, explicar error y desarrollo con crédito parcial).`),
+          { className: "prep-section-lead" }
+        )
+      );
+      for (const [forma, items] of Object.entries(ep.formas)) {
+        const det = node(doc, "details");
+        det.className = "prep-card prep-paper-form";
+        det.append(node(doc, "summary", `Forma ${forma} (${(items || []).length} consignas · ${ep.puntajeTotal || 100} pts)`));
+        for (const it of items || []) {
+          const block = node(doc, "article");
+          block.className = "prep-question-card";
+          block.append(
+            node(doc, "h3", `${it.titulo} (${it.puntaje} pts)`),
+            node(doc, "pre", it.consigna || "")
+          );
+          const rub = node(doc, "details");
+          rub.className = "prep-answer";
+          rub.append(node(doc, "summary", "Ver pauta por pasos y respuesta ejecutada"));
+          const ul = node(doc, "ul");
+          for (const step of it.pauta || []) {
+            ul.append(node(doc, "li", `${step.paso} — ${step.pts} pts`));
+          }
+          const out = node(doc, "p", `Salida verificada (Python 3.12): ${it.respuestaEjecutada || ""}`);
+          rub.append(ul, out);
+          block.append(rub);
+          det.append(block);
+        }
+        paperSec.append(det);
+      }
+      frag.append(paperSec);
+    }
+
     const pager = node(doc, "nav");
     pager.className = "chapter-pager";
     pager.setAttribute("aria-label", "Navegación de la preparación");
