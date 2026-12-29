@@ -1,16 +1,255 @@
 {
-  "version": 1,
-  "project": "Pulso — Tablero de Tickets de Soporte",
-  "purpose": "Hilo conductor ficticio que conecta los 14 módulos (56 clases) de Aplicación web sin alterar las claves de progreso ni los certámenes existentes.",
+  "version": 2,
+  "project": "ReservaSala — Aplicación de reservas de salas de estudio",
+  "domain": "reservasalas.example (datos ficticios, sin infraestructura obligatoria para estudiar)",
+  "purpose": "Proyecto continuo de seis hitos que integra las 56 clases reales de Aplicación web (M01–M14) con datos iniciales, entregable pequeño, prueba feliz, caso borde y criterios de aceptación demostrables en cada etapa.",
+  "seedData": {
+    "rooms": [
+      { "id": "sala-a", "name": "Sala A · Pizarra", "capacity": 4, "floor": 1, "active": true },
+      { "id": "sala-b", "name": "Sala B · Proyector", "capacity": 6, "floor": 2, "active": true },
+      { "id": "sala-c", "name": "Sala C · Silenciosa", "capacity": 2, "floor": 2, "active": false }
+    ],
+    "users": [
+      { "id": "u-ana", "email": "ana@reservasalas.example", "role": "student" },
+      { "id": "u-bruno", "email": "bruno@reservasalas.example", "role": "student" },
+      { "id": "u-admin", "email": "coord@reservasalas.example", "role": "admin" }
+    ],
+    "reservations": [
+      {
+        "id": "res-1001",
+        "roomId": "sala-a",
+        "userId": "u-ana",
+        "date": "2026-10-15",
+        "slot": "10:00-11:00",
+        "status": "CONFIRMED",
+        "createdAt": "2026-10-10T14:00:00Z"
+      },
+      {
+        "id": "res-1002",
+        "roomId": "sala-b",
+        "userId": "u-bruno",
+        "date": "2026-10-15",
+        "slot": "11:00-12:00",
+        "status": "CANCELLED",
+        "createdAt": "2026-10-10T15:30:00Z"
+      }
+    ]
+  },
+  "milestones": [
+    {
+      "id": "hito-1",
+      "order": 1,
+      "title": "Propuesta, flujos y arquitectura inicial",
+      "goal": "Delimitar el problema real de doble reserva, definir requisitos verificables y trazar el recorrido cliente-servidor antes de programar.",
+      "deliverable": "Ficha de alcance MVP (1 página) + diagrama de flujo de reserva y cancelación + tabla de requisitos Dado/Cuando/Entonces + traza URL→DNS→TLS→HTTP.",
+      "seedSubset": "2 salas activas (sala-a, sala-b), 1 inactiva (sala-c) y reserva inicial res-1001 (sala-a 2026-10-15 10:00-11:00 CONFIRMED).",
+      "modules": ["M01", "M02"],
+      "lessons": [
+        "tel335-m01-l1",
+        "tel335-m01-l2",
+        "tel335-m01-l3",
+        "tel335-m01-l4",
+        "tel335-m02-l1",
+        "tel335-m02-l2",
+        "tel335-m02-l3",
+        "tel335-m02-l4"
+      ],
+      "happyPathTest": {
+        "name": "Flujo completo de consulta y reserva documentado",
+        "steps": "Usuario abre https://reservasalas.example/salas → DNS resuelve IP → TLS negocia → GET /api/rooms devuelve 200 con sala-a y sala-b → POST /api/reservations crea res-1003 con 201."
+      },
+      "edgeCaseTest": {
+        "name": "Diagnóstico de corte en red/HTTPS y conflicto de horario",
+        "steps": "Distinguir 'Could not resolve host' (DNS previo a TCP) de ERR_CERT_DATE_INVALID (TLS) y especificar 409 Conflict si sala-a 10:00-11:00 ya está CONFIRMED."
+      },
+      "acceptanceCriteria": [
+        "Dado un intento en sala-a el 2026-10-15 de 10:00-11:00 ya ocupada, el criterio exige respuesta 409 sin crear un segundo registro.",
+        "Cada requisito no funcional declara umbral medible (ej. en 390 px completar reserva en ≤3 pasos sin scroll horizontal).",
+        "La traza HTTP separa qué sucede en DNS, TCP, TLS, método/estado HTTP y cookies HttpOnly/Secure."
+      ],
+      "verificationEvidence": "Tabla de criterios Dado/Cuando/Entonces firmada y diagrama de secuencia cliente-servidor."
+    },
+    {
+      "id": "hito-2",
+      "order": 2,
+      "title": "HTML semántico, diseño adaptable y accesibilidad",
+      "goal": "Construir el esqueleto HTML del formulario de reserva y el listado de salas que funcione con teclado, lector de pantalla y móvil de 390 px.",
+      "deliverable": "Página estática con <main>, <form> con <label for> explícitos, <fieldset> de horarios, lista semántica de reservas y CSS fluido sin overflow.",
+      "seedSubset": "Renderizado inicial de sala-a, sala-b, sala-c (marcada como 'Inactiva' en texto, no solo color) y reservas res-1001 y res-1002.",
+      "modules": ["M03"],
+      "lessons": [
+        "tel335-m03-l1",
+        "tel335-m03-l2",
+        "tel335-m03-l3",
+        "tel335-m03-l4"
+      ],
+      "happyPathTest": {
+        "name": "Navegación y llenado exclusivo por teclado",
+        "steps": "Usar solo Tab/Shift+Tab/Espacio/Enter desde el encabezado hasta el botón 'Confirmar reserva' pasando por sala, fecha, bloque horario y correo."
+      },
+      "edgeCaseTest": {
+        "name": "Viewport 390 px y movimiento reducido",
+        "steps": "Abrir a 390×844 px con zoom 200 % y prefers-reduced-motion: reduce; verificar que scrollWidth <= innerWidth y ningún control queda oculto o menor a 44×44 px."
+      },
+      "acceptanceCriteria": [
+        "Todos los campos del formulario tienen <label for> visible (el placeholder no sustituye al nombre accesible).",
+        "Los estados de reserva ('Confirmada', 'Cancelada', 'Inactiva') se comunican con texto y forma/icono, no solo con color.",
+        "El contraste de texto normal es ≥ 4.5:1 y existe :focus-visible claro en botones, enlaces y campos."
+      ],
+      "verificationEvidence": "Captura a 390 px y 1280 px + registro de recorrido Tab/Enter sin trampas de foco."
+    },
+    {
+      "id": "hito-3",
+      "order": 3,
+      "title": "Interacción, estado y clientes conectados",
+      "goal": "Implementar eventos, validación en vivo, filtros inmutables, manejo de estados carga/error/vacío y preparación para clientes móviles u offline.",
+      "deliverable": "Módulo JS del formulario + lista filtrable con aria-live, persistencia local segura (localStorage/outbox simulado) e Idempotency-Key por intención.",
+      "seedSubset": "Estado inicial en memoria clonado desde seedData.reservations; filtro por sala/estado y simulador de latencia/offline.",
+      "modules": ["M04", "M07", "M08"],
+      "lessons": [
+        "tel335-m04-l1",
+        "tel335-m04-l2",
+        "tel335-m04-l3",
+        "tel335-m04-l4",
+        "tel335-m07-l1",
+        "tel335-m07-l2",
+        "tel335-m07-l3",
+        "tel335-m07-l4",
+        "tel335-m08-l1",
+        "tel335-m08-l2",
+        "tel335-m08-l3",
+        "tel335-m08-l4"
+      ],
+      "happyPathTest": {
+        "name": "Filtrado, alta y recarga conservando estado",
+        "steps": "Filtrar por 'sala-a', volver a 'Todas' (sin mutar el arreglo maestro), crear una reserva válida, confirmar anuncio en aria-live y recargar manteniendo la lista."
+      },
+      "edgeCaseTest": {
+        "name": "Doble clic rápido, título con <img onerror> y timeout de red",
+        "steps": "Hacer doble clic en 'Confirmar' (botón deshabilitado hasta finally + misma Idempotency-Key), ingresar texto HTML en notas (renderizado con textContent) y simular 500/offline (estado error con botón Reintentar)."
+      },
+      "acceptanceCriteria": [
+        "Ningún texto de usuario se inserta vía innerHTML sin escapar (textContent o constructor seguro).",
+        "Filtrar o ordenar no destruye ni muta el arreglo fuente; limpiar el filtro devuelve exactamente los registros originales.",
+        "Ante 200 OK con [] se muestra estado vacío guiado; ante error/timeout no se muestra 'Guardado en servidor' ni se pierde el borrador."
+      ],
+      "verificationEvidence": "Prueba automatizada en Chromium verificando teclado, foco tras eliminar/crear, 0 console.error y persistencia tras recarga."
+    },
+    {
+      "id": "hito-4",
+      "order": 4,
+      "title": "API REST, contratos y seguridad básica",
+      "goal": "Definir e implementar el contrato del servidor para crear, listar y cancelar reservas con validación estricta, errores uniformes y autorización por dueño/rol.",
+      "deliverable": "Especificación y validador Node para GET /api/rooms, GET /api/reservations, POST /api/reservations y PATCH /api/reservations/:id/cancel con sobre de error { code, message, fields, requestId }.",
+      "seedSubset": "Solicitudes de ejemplo con ana@reservasalas.example (student), bruno@reservasalas.example (student) y coord@reservasalas.example (admin).",
+      "modules": ["M05", "M11"],
+      "lessons": [
+        "tel335-m05-l1",
+        "tel335-m05-l2",
+        "tel335-m05-l3",
+        "tel335-m05-l4",
+        "tel335-m11-l1",
+        "tel335-m11-l2",
+        "tel335-m11-l3",
+        "tel335-m11-l4"
+      ],
+      "happyPathTest": {
+        "name": "Alta válida y cancelación por su dueño",
+        "steps": "POST /api/reservations con roomId='sala-b', date='2026-10-16', slot='14:00-15:00' e Idempotency-Key → 201 Created con estado CONFIRMED asignado por el servidor; PATCH cancel por el mismo usuario → 200 OK."
+      },
+      "edgeCaseTest": {
+        "name": "Mass assignment, acceso cruzado y entrada inválida",
+        "steps": "Enviar status='ADMIN_CONFIRMED' en el POST (ignorado/422), intentar cancelar res-1001 con u-bruno (403 Forbidden), enviar fecha '32/13/26' (422 con fields.date) y consultar sin sesión (401 Unauthorized)."
+      },
+      "acceptanceCriteria": [
+        "La API usa lista blanca explícita de campos; userId, status y timestamps los fija el servidor.",
+        "Todos los errores devuelven HTTP semántico (400/401/403/404/409/422/500) y JSON uniforme sin stack traces.",
+        "Los logs estructurados incluyen requestId y nunca registran contraseñas, tokens ni cookies."
+      ],
+      "verificationEvidence": "Suite Node ejecutada sobre contratos válidos e inválidos (ver W4) mostrando códigos HTTP y cuerpos exactos."
+    },
+    {
+      "id": "hito-5",
+      "order": 5,
+      "title": "Persistencia, integridad y pruebas de calidad",
+      "goal": "Garantizar que dos solicitudes concurrentes no puedan reservar la misma sala y horario, y cubrir la lógica con pruebas deterministas y revisión de código.",
+      "deliverable": "Esquema relacional SQL (PRIMARY KEY, CHECK, UNIQUE parcial en CONFIRMED) + alternativa documental con índice único parcial + simulación Node de carrera concurrente (Promise.all) y plan de migración Expand–Migrate–Contract.",
+      "seedSubset": "Reinicio limpio con sala-a, sala-b, sala-c y res-1001 CONFIRMED / res-1002 CANCELLED (permitiendo volver a reservar el bloque cancelado de sala-b).",
+      "modules": ["M06", "M09", "M10"],
+      "lessons": [
+        "tel335-m06-l1",
+        "tel335-m06-l2",
+        "tel335-m06-l3",
+        "tel335-m06-l4",
+        "tel335-m09-l1",
+        "tel335-m09-l2",
+        "tel335-m09-l3",
+        "tel335-m09-l4",
+        "tel335-m10-l1",
+        "tel335-m10-l2",
+        "tel335-m10-l3",
+        "tel335-m10-l4"
+      ],
+      "happyPathTest": {
+        "name": "Reutilización de bloque cancelado e idempotencia",
+        "steps": "Crear reserva para sala-b 2026-10-15 11:00-12:00 (donde res-1002 está CANCELLED) → 201 Created; repetir la misma petición con igual Idempotency-Key → devuelve el mismo registro sin duplicar."
+      },
+      "edgeCaseTest": {
+        "name": "Carrera de doble reserva concurrente",
+        "steps": "Lanzar 10 solicitudes POST simultáneas con Promise.all al mismo (roomId, date, slot): la versión ingenua (leer-luego-escribir) duplica; la versión con restricción atómica devuelve exactamente 1×201 y 9×409."
+      },
+      "acceptanceCriteria": [
+        "El índice único parcial cubre únicamente registros con status='CONFIRMED', permitiendo historial de CANCELLED.",
+        "Las pruebas unitarias y de integración usan reloj fijo determinista y no dependen de setTimeout arbitrarios.",
+        "Cada cambio se revisa en un diff pequeño con checklist DoD (pruebas ejecutadas, sin secretos en git status)."
+      ],
+      "verificationEvidence": "Salida real de Node mostrando fallo de la estrategia ingenua vs éxito (1×201, 9×409) con bloqueo/restricción atómica."
+    },
+    {
+      "id": "hito-6",
+      "order": 6,
+      "title": "Despliegue, operación e integración completa",
+      "goal": "Integrar H1–H5 en una entrega verificable con chequeo post-despliegue, logs correlacionados, presupuesto de rendimiento, respaldo/rollback y defensa técnica.",
+      "deliverable": "Checklist de lanzamiento + endpoint /api/health + script de verificación post-despliegue + plan de respaldo/reversión y guion de demo con plan B local (sin depender de Wi-Fi).",
+      "seedSubset": "Producto completo integrando seedData inicial, interfaz accesible (H2/H3), API validada (H4), persistencia atómica (H5) y métricas operativas.",
+      "integratesMilestones": ["hito-1", "hito-2", "hito-3", "hito-4", "hito-5"],
+      "modules": ["M12", "M13", "M14"],
+      "lessons": [
+        "tel335-m12-l1",
+        "tel335-m12-l2",
+        "tel335-m12-l3",
+        "tel335-m12-l4",
+        "tel335-m13-l1",
+        "tel335-m13-l2",
+        "tel335-m13-l3",
+        "tel335-m13-l4",
+        "tel335-m14-l1",
+        "tel335-m14-l2",
+        "tel335-m14-l3",
+        "tel335-m14-l4"
+      ],
+      "happyPathTest": {
+        "name": "Recorrido extremo-a-extremo post-despliegue (smoke)",
+        "steps": "GET /api/health responde 200 con DB=ok → abrir interfaz a 390 px → crear reserva en sala-b → verificar aparición en lista y log con requestId → cancelar reserva y confirmar liberación del bloque."
+      },
+      "edgeCaseTest": {
+        "name": "Reversión segura y caída de dependencia",
+        "steps": "Simular fallo al publicar una versión nueva (healthcheck 503 o migración con campo nuevo aún opcional) y ejecutar rollback al commit previo sin perder reservas existentes; demostrar fallback local si cae la red."
+      },
+      "acceptanceCriteria": [
+        "El smoke test post-despliegue valida /api/health, creación 201, choque 409, cancelación 200 y 0 errores de consola en 390 px.",
+        "Existen objetivos explícitos de RPO/RTO, respaldo fuera del mismo disco y prueba documentada de restauración.",
+        "La defensa distingue decisiones medidas de supuestos pendientes (ej. escala no probada) y justifica costo/valor del producto."
+      ],
+      "verificationEvidence": "Registro de smoke test, presupuesto de assets, tabla de métricas/costos ficticios y plan de rollback probado en entorno local."
+    }
+  ],
   "stages": [
-    { "modules": ["M01"], "itemRef": 75, "milestone": "Del encargo al MVP", "visibleChange": "Definir alcance, requisitos y criterios de aceptación de «Pulso» (listar, crear y cerrar tickets ficticios con datos .example)." },
-    { "modules": ["M02"], "itemRef": 78, "milestone": "Recorrido HTTP y red", "visibleChange": "Trazar URL -> DNS -> TLS -> GET /tickets -> 200 OK y diagnosticar si un error nació en navegador, contrato o servidor." },
-    { "modules": ["M03"], "itemRef": 76, "milestone": "HTML semántico y CSS adaptable", "visibleChange": "Construir lista y formulario accesible de tickets con estados :focus-visible y vista correcta a 390 px y zoom 200 %." },
-    { "modules": ["M04"], "itemRef": 77, "milestone": "Estado, eventos y persistencia", "visibleChange": "Conectar evento submit -> validación -> actualización de DOM -> localStorage -> recuperación al recargar." },
-    { "modules": ["M05", "M06"], "itemRef": 78, "milestone": "API REST, JSON y persistencia", "visibleChange": "Diseñar contrato POST/GET/PATCH /tickets (201, 400, 404, 409) y modelo de documentos con índices." },
-    { "modules": ["M07", "M08"], "itemRef": 80, "milestone": "Continuidad hacia móvil y sin conexión", "visibleChange": "Adaptar «Pulso» a cliente Android/móvil con estados de carga/error/vacío, reintentos e idempotencia ante duplicados." },
-    { "modules": ["M09", "M10"], "itemRef": 79, "milestone": "Calidad, pruebas y teclado", "visibleChange": "Reproducir y corregir un fallo de foco por teclado, cubrir flujos con pruebas automáticas y revisar diffs pequeños." },
-    { "modules": ["M11", "M12"], "itemRef": 79, "milestone": "Seguridad defensiva y operación", "visibleChange": "Proteger sesiones/secretos, registrar métricas observables y planificar respaldo/reversión." },
-    { "modules": ["M13", "M14"], "itemRef": 80, "milestone": "Entrega, métricas y defensa", "visibleChange": "Justificar costo/valor, impacto de cambios nuevos y validar entrega completa sin exigir proyecto evaluado." }
+    { "modules": ["M01", "M02"], "milestone": "H1 · Propuesta, flujos y arquitectura inicial", "visibleChange": "Ficha MVP, requisitos Dado/Cuando/Entonces y traza URL→DNS→TLS→HTTP para ReservaSala." },
+    { "modules": ["M03"], "milestone": "H2 · HTML semántico, diseño adaptable y accesibilidad", "visibleChange": "Formulario y listado de salas utilizables con teclado, lector y 390 px." },
+    { "modules": ["M04", "M07", "M08"], "milestone": "H3 · Interacción, estado y clientes conectados", "visibleChange": "Filtros inmutables, validación aria-live, persistencia local e idempotencia." },
+    { "modules": ["M05", "M11"], "milestone": "H4 · API REST, contratos y seguridad básica", "visibleChange": "Contrato GET/POST/PATCH, errores uniformes, 401/403/409/422 y logs sin secretos." },
+    { "modules": ["M06", "M09", "M10"], "milestone": "H5 · Persistencia, integridad y pruebas de calidad", "visibleChange": "Restricción única parcial, prueba concurrente Promise.all y revisión por diffs." },
+    { "modules": ["M12", "M13", "M14"], "milestone": "H6 · Despliegue, operación e integración completa", "visibleChange": "Integración H1–H5 con /api/health, smoke test, rollback y defensa." }
   ]
 }
