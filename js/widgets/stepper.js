@@ -304,19 +304,12 @@
       const tableOpen = view.querySelector(".stepper-alternative")?.open;
       view.replaceChildren();
       renderData(view, animation, step);
-      if (prevStep && (step.changed || (Array.isArray(prevStep.items) && Array.isArray(step.items)))) {
-        const diffBox = text("div", "", "stepper-diff");
-        const diffTitle = text("strong", "Cambio respecto al paso " + index + ": ");
-        let diffText = step.changed || "";
-        if (!diffText && prevStep.items && step.items) {
-          const prevActive = prevStep.items.find((it) => it.active) || prevStep.items[0];
-          const curActive = step.items.find((it) => it.active) || step.items[0];
-          if (prevActive && curActive && prevActive.detail !== curActive.detail) {
-            diffText = prevActive.detail + " → " + curActive.detail;
-          }
-        }
-        if (diffText) {
-          diffBox.append(diffTitle, text("span", diffText));
+      if (prevStep && typeof step.changed === "string" && step.changed.trim()) {
+        const diffText = step.changed.trim();
+        const curDetails = Array.isArray(step.items) ? step.items.map((it) => String(it.detail || "")).join("\n") : "";
+        if (!curDetails.includes(diffText)) {
+          const diffBox = text("div", "", "stepper-diff");
+          diffBox.append(text("strong", "Cambio respecto al paso " + index + ": "), text("span", diffText));
           view.append(diffBox);
         }
       }
