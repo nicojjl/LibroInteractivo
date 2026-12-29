@@ -861,6 +861,67 @@
     else shell.appendChild(sec);
   }
 
+  function stripSqlCommentsAndStrings(sql) {
+    let out = "";
+    let i = 0;
+    const s = String(sql || "");
+    while (i < s.length) {
+      const ch = s[i];
+      const next = s[i + 1];
+      if (ch === "-" && next === "-") {
+        while (i < s.length && s[i] !== "\n") i++;
+        out += " ";
+      } else if (ch === "/" && next === "*") {
+        i += 2;
+        while (i < s.length && !(s[i] === "*" && s[i + 1] === "/")) i++;
+        i += 2;
+        out += " ";
+      } else if (ch === "'") {
+        i++;
+        while (i < s.length) {
+          if (s[i] === "'" && s[i + 1] === "'") { i += 2; continue; }
+          if (s[i] === "'") { i++; break; }
+          i++;
+        }
+        out += "''";
+      } else if (ch === '"') {
+        i++;
+        while (i < s.length) {
+          if (s[i] === '"' && s[i + 1] === '"') { i += 2; continue; }
+          if (s[i] === '"') { i++; break; }
+          i++;
+        }
+        out += '""';
+      } else {
+        out += ch;
+        i++;
+      }
+    }
+    return out;
+  }
+
+  function hasWrappingTransaction(sql) {
+    const cleaned = stripSqlCommentsAndStrings(sql);
+    const stmts = cleaned.split(";").map((part) => part.replace(/\s+/g, " ").trim()).filter(Boolean);
+    const isBegin = (st) => /^BEGIN(?:\s+(?:DEFERRED|IMMEDIATE|EXCLUSIVE))?(?:\s+TRANSACTION)?$/i.test(st);
+    const isCommit = (st) => /^(?:COMMIT|END)(?:\s+TRANSACTION)?$/i.test(st);
+    const isRollback = (st) => /^ROLLBACK(?:\s+TRANSACTION)?$/i.test(st);
+    const isUpdate = (st) => /^UPDATE\b/i.test(st);
+    const updateIdxs = stmts.map((st, idx) => (isUpdate(st) ? idx : -1)).filter((idx) => idx >= 0);
+    if (!updateIdxs.length) return false;
+    let openBegin = -1;
+    const txRanges = [];
+    for (let i = 0; i < stmts.length; i++) {
+      if (isBegin(stmts[i])) openBegin = i;
+      else if (isRollback(stmts[i])) openBegin = -1;
+      else if (isCommit(stmts[i]) && openBegin >= 0) {
+        txRanges.push([openBegin, i]);
+        openBegin = -1;
+      }
+    }
+    return txRanges.some(([b, c]) => updateIdxs.every((u) => u > b && u < c));
+  }
+
   async function renderExam(article, examId, catalog) {
     const examsData = await ensureExams();
     const exam = (examsData.exams || []).find((e) => e.id === examId);
@@ -993,7 +1054,10 @@
             let humanReviewNote = "";
             const isSyntaxErr = /OperationalError|syntax error|no such table|no such column/i.test(strict.reason || "");
 
-            if (strict.ok) {
+            const needsTx = Boolean(task.requireTransaction || exam.id === "db-m08-examen");
+            const hasTx = !needsTx || hasWrappingTransaction(sql);
+
+            if (strict.ok && hasTx) {
               score = 100;
               level = "full";
               criteria = [
@@ -1001,7 +1065,18 @@
                 { label: task.expectConstraintError ? "Dispara la restricción esperada (IntegrityError)" : "Dataset principal", ok: true },
                 { label: task.expectConstraintError ? "Verificado en ambos datasets" : "Dataset alternativo", ok: true },
                 { label: "Columnas/alias y orden exigidos", ok: true },
+                ...(needsTx ? [{ label: "Transacción explícita BEGIN ... COMMIT envolviendo los UPDATE", ok: true }] : []),
               ];
+            } else if (strict.ok && !hasTx) {
+              score = 50;
+              level = "mid";
+              reason = "Crédito parcial (50%): los saldos finales son correctos en ambos datasets, pero falta envolver los dos UPDATE dentro de una transacción real BEGIN ... COMMIT (los comentarios y cadenas de texto no cuentan).";
+              criteria = [
+                { label: "Sintaxis SQL válida", ok: true },
+                { label: "Dataset principal y alternativo (saldos finales)", ok: true },
+                { label: "Transacción explícita BEGIN ... COMMIT envolviendo los UPDATE", ok: false, note: "Falta BEGIN antes o COMMIT después de los UPDATE (o solo aparecen en comentarios/cadenas)" },
+              ];
+              if (rub?.mid) humanReviewNote = rub.mid;
             } else if (task.expectConstraintError) {
               score = 0;
               level = "zero";
@@ -1031,7 +1106,7 @@
               });
               const valuesBoth = Boolean(relaxed.ok);
               const primaryOnly = Boolean(strict.primaryOk && !strict.alternateOk);
-              const txMissing = exam.id === "db-m08-examen" && !/\bBEGIN\b/i.test(sql);
+              const txMissing = needsTx && !hasTx;
               if (valuesBoth) {
                 score = 50;
                 level = "mid";
