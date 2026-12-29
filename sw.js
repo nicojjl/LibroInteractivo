@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "274609ff6a";
+const CACHE_VERSION = "487af8922a";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -35,7 +35,7 @@ const PRECACHE_SHELL = [
   "css/pasos-idea.css?v=1ff09ce1",
   "css/ui-shell.css?v=560a53ad",
   "data/glossary.json",
-  "data/manifest.js?v=bd2fcf00",
+  "data/manifest.js?v=92d542a2",
   "index.html",
   "js/app/certamen.js?v=6f159c1d",
   "js/app/html.js?v=0f1fdb13",
@@ -599,7 +599,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod16.js?v=960cd17d",
   "data/mod17.js?v=41f5291d",
   "data/mod18.js?v=d8b7ba3b",
-  "data/mod1_part1.js?v=c2e0afb7",
+  "data/mod1_part1.js?v=08d1d684",
   "data/mod1_part2.js?v=8c667423",
   "data/mod2_part1.js?v=8459da70",
   "data/mod2_part2.js?v=327cdf0d",
@@ -620,11 +620,11 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod_auto.js?v=42303a21",
   "data/mod_datos.js?v=83fe3031",
   "data/mod_db.js?v=233e2b8c",
-  "data/mod_evaluacion.js?v=f3e80b3a",
+  "data/mod_evaluacion.js?v=5afde006",
   "data/mod_portafolio.js?v=4ff98032",
   "data/mod_web.js?v=b01fa03f",
   "data/python-transfer.json",
-  "data/search-index.json?v=862cbf94",
+  "data/search-index.json?v=2c722289",
   "data/solutions/mauto.js?v=fbfe1094",
   "data/solutions/mdatos.js?v=0f583876",
   "data/solutions/mdb.js?v=db6491f0",
@@ -669,7 +669,7 @@ const OFFLINE_DATA_ASSETS = [
   "js/pyodide.js?v=1c3c57e9",
   "js/search.worker.mjs?v=ae5904fa",
   "js/tel335-route.js",
-  "js/widgets/core.js?v=70df230a",
+  "js/widgets/core.js?v=c34f96f2",
   "js/widgets/mod0.js?v=352ba929",
   "js/widgets/mod1.js?v=8251316d",
   "js/widgets/mod10.js?v=2bb9c712",

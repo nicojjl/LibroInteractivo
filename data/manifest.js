@@ -8065,7 +8065,7 @@ window.BOOK_MANIFEST = {
       "headings": [
         {
           "id": "sec-mdiag-inicial-1",
-          "text": "1. Cómo interpretar tu resultado orientativo"
+          "text": "1. Cómo interpretar tu resultado orientativo (por bloques, no solo por total)"
         },
         {
           "id": "sec-mdiag-inicial-2",
@@ -8344,7 +8344,7 @@ window.BOOK_MANIFEST = {
     "data/mod16.js": "960cd17d",
     "data/mod17.js": "41f5291d",
     "data/mod18.js": "d8b7ba3b",
-    "data/mod1_part1.js": "c2e0afb7",
+    "data/mod1_part1.js": "08d1d684",
     "data/mod1_part2.js": "8c667423",
     "data/mod2_part1.js": "8459da70",
     "data/mod2_part2.js": "327cdf0d",
@@ -8365,10 +8365,10 @@ window.BOOK_MANIFEST = {
     "data/mod_auto.js": "42303a21",
     "data/mod_datos.js": "83fe3031",
     "data/mod_db.js": "233e2b8c",
-    "data/mod_evaluacion.js": "f3e80b3a",
+    "data/mod_evaluacion.js": "5afde006",
     "data/mod_portafolio.js": "4ff98032",
     "data/mod_web.js": "b01fa03f",
-    "data/search-index.json": "862cbf94",
+    "data/search-index.json": "2c722289",
     "data/solutions/mauto.js": "fbfe1094",
     "data/solutions/mdatos.js": "0f583876",
     "data/solutions/mdb.js": "db6491f0",
@@ -8411,7 +8411,7 @@ window.BOOK_MANIFEST = {
     "js/pomodoro/ui.js": "ff775002",
     "js/pyodide.js": "1c3c57e9",
     "js/search.worker.mjs": "ae5904fa",
-    "js/widgets/core.js": "70df230a",
+    "js/widgets/core.js": "c34f96f2",
     "js/widgets/mod0.js": "352ba929",
     "js/widgets/mod1.js": "8251316d",
     "js/widgets/mod10.js": "2bb9c712",

@@ -517,7 +517,21 @@
               }
             });
             let rangeMsg = "";
-            if (score <= 3) {
+            if (quizEl.dataset.diagnosticMode === "blocks") {
+              const firstGap = Array.from(questions).find((qEl) => {
+                const exp = qEl.dataset.answer;
+                const sel = qEl.querySelector("input[type='radio']:checked");
+                return !sel || sel.value !== exp;
+              });
+              if (firstGap) {
+                const bLabel = firstGap.dataset.blockLabel || `Bloque ${firstGap.dataset.block || ""}`;
+                const bLesson = firstGap.dataset.lesson || "m1-leccion-1";
+                const bTitle = firstGap.dataset.lessonTitle || bLesson;
+                rangeMsg = html`Primera brecha detectada en <strong>${bLabel}</strong>. Empieza repasando <a href="#${bLesson}">${bTitle}</a> antes de avanzar a bloques posteriores.`;
+              } else {
+                rangeMsg = html`Dominaste los 5 bloques (16/16). Puedes avanzar directo a <a href="#m16-leccion-1">M16 · Algorítmico</a>, M17–M18 o al <a href="#mportafolio-guia">Portafolio</a>.`;
+              }
+            } else if (score <= 3) {
               rangeMsg = html`Te conviene recorrer con calma el <a href="#m0-leccion-1">Módulo 0 desde el inicio</a> antes de pasar al Módulo 1.`;
             } else if (score <= 6) {
               rangeMsg = html`Vas por buen camino; repasa los temas marcados y luego continúa con el <a href="#m1-leccion-1">Módulo 1</a>.`;
