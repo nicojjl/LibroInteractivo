@@ -766,6 +766,96 @@
     shell.appendChild(foot);
     article.textContent = "";
     article.appendChild(shell);
+
+    const recMap = {
+      "db-m04-l1": "rec-join-null",
+      "db-m05-l2": "rec-agregados-1n",
+      "db-m08-l1": "rec-transaccion-stock",
+    };
+    if (recMap[lesson.id]) {
+      mountRecoveredExercise(shell, recMap[lesson.id]);
+    }
+  }
+
+  let recoveredCache = null;
+  async function mountRecoveredExercise(shell, exId) {
+    if (!recoveredCache) {
+      const r = await fetch("db/data/ejercicios-recuperados.json");
+      if (!r.ok) return;
+      recoveredCache = await r.json();
+    }
+    const item = (recoveredCache.exercises || []).find((e) => e.id === exId);
+    if (!item) return;
+
+    const sec = el("section", { class: "db-section", "data-db-recovered": exId });
+    sec.appendChild(el("h2", { text: `Ejercicio recuperado · ${item.topic}` }));
+    sec.appendChild(el("p", {
+      style: "margin:0;color:var(--fg-muted);font-size:0.9rem;",
+      text: "Modalidad: ejercicio en papel o comprobación con SQLite local (el laboratorio antiguo en navegador permanece archivado).",
+    }));
+    sec.appendChild(el("p", { style: "margin:0.45rem 0 0;", text: item.prompt }));
+
+    if (item.schemaSql) {
+      sec.appendChild(el("h3", { style: "margin:0.75rem 0 0.25rem;font-size:0.98rem;", text: "Esquema" }));
+      sec.appendChild(el("pre", { class: "db-code-block", text: item.schemaSql }));
+    }
+
+    if (item.datasets?.length) {
+      sec.appendChild(el("h3", { style: "margin:0.75rem 0 0.25rem;font-size:0.98rem;", text: "Datasets de prueba" }));
+      item.datasets.forEach((ds) => {
+        const box = el("div", { style: "margin:0.4rem 0;padding:0.65rem 0.8rem;border:1px solid var(--border);border-radius:8px;background:var(--surface);" });
+        box.appendChild(el("strong", { text: ds.name }));
+        if (typeof ds.buggyTotal === "number") {
+          box.appendChild(el("span", { style: "color:var(--fg-muted);font-size:0.86rem;", text: ` · Total inflado erróneo: ${ds.buggyTotal}` }));
+        }
+        box.appendChild(el("pre", { class: "db-code-block", style: "margin:0.4rem 0 0;", text: ds.seedSql }));
+        sec.appendChild(box);
+      });
+    }
+
+    if (item.txSteps?.length) {
+      sec.appendChild(el("h3", { style: "margin:0.75rem 0 0.25rem;font-size:0.98rem;", text: "Secuencia de transacción" }));
+      sec.appendChild(el("pre", { class: "db-code-block", text: item.txSteps.join("\n") }));
+    }
+
+    const attempt = el("textarea", {
+      class: "db-sql-editor",
+      rows: "3",
+      placeholder: "Escribe tu consulta SQL o tu predicción antes de abrir la pauta…",
+      "aria-label": `Tu intento para ${item.topic}`,
+    });
+    sec.appendChild(el("label", { style: "display:block;font-weight:600;margin:0.75rem 0 0.25rem;", text: "Tu intento (en papel o borrador aquí):" }));
+    sec.appendChild(attempt);
+
+    const localCmd = [
+      "sqlite3 :memory:",
+      item.schemaSql || "",
+      item.datasets?.[0]?.seedSql || "",
+      item.txSteps ? item.txSteps.join(" ") : "-- pega aquí tu consulta SELECT",
+    ].filter(Boolean).join("\n");
+    sec.appendChild(el("details", { class: "db-details", style: "margin-top:0.6rem;" }, [
+      el("summary", { text: "Cómo probarlo en papel o con SQLite local" }),
+      el("p", { style: "margin:0.4rem 0;", text: "En papel: dibuja cada tabla como filas y aplica paso a paso el JOIN/GROUP BY o el UPDATE antes de comprobar si queda un NULL o si se duplica una fila." }),
+      el("p", { style: "margin:0.4rem 0 0.25rem;", text: "En terminal con SQLite local:" }),
+      el("pre", { class: "db-code-block", text: localCmd }),
+    ]));
+
+    const solChildren = [el("summary", { text: "Ver solución, salida esperada y rúbrica" })];
+    if (item.solutionSql) solChildren.push(el("pre", { class: "db-code-block", style: "margin:0.45rem 0;", text: item.solutionSql }));
+    if (item.datasets?.length) {
+      item.datasets.forEach((ds) => {
+        solChildren.push(el("p", { style: "margin:0.25rem 0;font-size:0.9rem;", text: `${ds.name} → ${JSON.stringify(ds.expected)}` }));
+      });
+    }
+    if (item.expectedAfterRollback) {
+      solChildren.push(el("p", { style: "margin:0.25rem 0;font-size:0.9rem;", text: `Tras ROLLBACK: ${JSON.stringify(item.expectedAfterRollback)} · Si se hiciera COMMIT válido: ${JSON.stringify(item.expectedAfterCommit)}` }));
+    }
+    solChildren.push(el("p", { style: "margin:0.4rem 0 0;color:var(--fg-muted);font-size:0.9rem;", text: `Rúbrica: ${item.rubric}` }));
+    sec.appendChild(el("details", { class: "db-details", style: "margin-top:0.5rem;" }, solChildren));
+
+    const foot = shell.querySelector(".db-footer") || shell.lastElementChild;
+    if (foot && foot.parentNode === shell) shell.insertBefore(sec, foot);
+    else shell.appendChild(sec);
   }
 
   async function renderExam(article, examId, catalog) {
