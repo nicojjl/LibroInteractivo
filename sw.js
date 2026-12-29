@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "e9e796851b";
+const CACHE_VERSION = "fd5cbe6240";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -315,6 +315,7 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/data/anki-c1-vocab.json",
   "ingles/data/anki-c2-listening.json",
   "ingles/data/anki-c2-vocab.json",
+  "ingles/data/anki-syllabus.json",
   "ingles/data/audio-manifest.json",
   "ingles/data/cognates.json",
   "ingles/data/exam-specs.json",

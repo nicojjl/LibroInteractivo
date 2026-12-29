@@ -2348,6 +2348,47 @@ body.anki-standalone .anki-shell:not(:has(.anki-study)):not(:has(.anki-summary-c
   margin-top: 10px;
 }
 
+/* Vista compacta de temas A1 (5 temas listos + Repasar todo el nivel) */
+.anki-all-a1-card {
+  margin-bottom: 16px;
+}
+
+.anki-all-a1-card .anki-level-rows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+}
+
+.anki-all-a1-card .anki-deck-row + .anki-deck-row {
+  border-top: 0;
+  border-left: 1px solid var(--anki-row-divider);
+  padding-left: 24px;
+}
+
+.anki-topics-grid-compact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.anki-topic-card.is-featured {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 820px) {
+  .anki-all-a1-card .anki-level-rows,
+  .anki-topics-grid-compact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .anki-all-a1-card .anki-deck-row + .anki-deck-row {
+    border-left: 0;
+    border-top: 1px solid var(--anki-row-divider);
+    padding-left: 0;
+  }
+}
+
 .anki-study-listening .anki-rate-again {
   background: color-mix(in srgb, #dc2626 16%, var(--anki-panel-bg));
   border-color: color-mix(in srgb, #ef4444 60%, var(--anki-panel-border));

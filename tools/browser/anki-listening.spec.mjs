@@ -117,6 +117,9 @@ test("Dictado Anki con reloj controlado: corto/largo, 1x/0.75x, con/sin onbounda
     ["deck:c2-listening-40", false, false],
   ]) {
     await page.locator(`[data-study-deck="${deckId}"]`).click();
+    if (deckId === "deck:a1-listening-40") {
+      await page.locator('[data-study-all="deck:a1-listening-40"]').click();
+    }
     const slowBtn = page.getByRole("button", { name: /Velocidad lenta/ });
     const isSlow = (await slowBtn.getAttribute("aria-pressed")) === "true";
     if (isSlow !== slow) await slowBtn.click();
@@ -170,6 +173,7 @@ test("Dictado Anki con reloj controlado: corto/largo, 1x/0.75x, con/sin onbounda
 
   // Verificar detención al cambiar de tarjeta y al salir mientras suena
   await page.locator('[data-study-deck="deck:a1-listening-40"]').click();
+  await page.locator('[data-study-all="deck:a1-listening-40"]').click();
   await page.getByRole("button", { name: "Reproducir", exact: true }).click();
   await page.evaluate(() => window.__ankiSynth.current?.onstart?.());
   await page.clock.runFor(400);

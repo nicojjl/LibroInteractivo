@@ -1,15 +1,17 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "level": "A1",
   "deckId": "deck:a1-vocab-100",
   "listeningDeckId": "deck:a1-listening-40",
+  "pronunciationVariants": ["en-US", "en-GB"],
   "topics": [
     {
       "id": "la-casa",
       "deckId": "deck:a1-vocab-100",
       "listeningDeckId": "deck:a1-listening-40",
-      "title": "La casa",
-      "subtitle": "30 palabras esenciales en 6 escenas reutilizables + 20 ejercicios de dictado con la voz del navegador.",
+      "title": "La casa y sus objetos",
+      "canDo": "Ubicar habitaciones, muebles y objetos cotidianos de la casa y reconocer dónde están en frases breves.",
+      "subtitle": "30 palabras en 6 escenas reutilizables + 20 ejercicios de dictado con la voz del navegador.",
       "viewBox": { "width": 420, "height": 260 },
       "groups": [
         { "id": "habitaciones", "label": "Habitaciones y espacios" },
@@ -64,6 +66,74 @@
         "a1l-045", "a1l-046", "a1l-047", "a1l-048",
         "a1l-049", "a1l-050", "a1l-051", "a1l-052",
         "a1l-053", "a1l-054", "a1l-055", "a1l-056"
+      ]
+    },
+    {
+      "id": "familia-y-personas",
+      "deckId": "deck:a1-vocab-100",
+      "listeningDeckId": "deck:a1-listening-40",
+      "title": "Familia y personas",
+      "canDo": "Saludar, presentarte y reconocer quién es quién en la familia y en el entorno cercano.",
+      "vocabGuids": [
+        "a1v-001", "a1v-002", "a1v-003", "a1v-004", "a1v-005",
+        "a1v-008", "a1v-009", "a1v-010", "a1v-011", "a1v-012",
+        "a1v-013", "a1v-014", "a1v-015", "a1v-088", "a1v-099"
+      ],
+      "listeningGuids": [
+        "a1l-001", "a1l-002", "a1l-003", "a1l-004", "a1l-006",
+        "a1l-008", "a1l-012", "a1l-015", "a1l-029", "a1l-037"
+      ]
+    },
+    {
+      "id": "rutina-y-horas",
+      "deckId": "deck:a1-vocab-100",
+      "listeningDeckId": "deck:a1-listening-40",
+      "title": "Rutina, horas y fechas",
+      "canDo": "Hablar de acciones cotidianas, momentos del día, frecuencias y horas básicas.",
+      "vocabGuids": [
+        "a1v-016", "a1v-017", "a1v-018", "a1v-019", "a1v-020",
+        "a1v-021", "a1v-022", "a1v-023", "a1v-024", "a1v-025",
+        "a1v-026", "a1v-027", "a1v-028", "a1v-029", "a1v-030",
+        "a1v-044", "a1v-080", "a1v-082", "a1v-083", "a1v-084",
+        "a1v-085", "a1v-086"
+      ],
+      "listeningGuids": [
+        "a1l-007", "a1l-009", "a1l-010", "a1l-018", "a1l-023",
+        "a1l-030", "a1l-033", "a1l-038", "a1l-040"
+      ]
+    },
+    {
+      "id": "comida-y-compras",
+      "deckId": "deck:a1-vocab-100",
+      "listeningDeckId": "deck:a1-listening-40",
+      "title": "Comida y compras",
+      "canDo": "Identificar alimentos y comidas diarias, expresar preferencias y entender preguntas de precio.",
+      "vocabGuids": [
+        "a1v-046", "a1v-047", "a1v-048", "a1v-049", "a1v-050",
+        "a1v-051", "a1v-052", "a1v-053", "a1v-054", "a1v-055",
+        "a1v-056", "a1v-057", "a1v-058", "a1v-059", "a1v-060",
+        "a1v-065", "a1v-066", "a1v-087", "a1v-097", "a1v-098"
+      ],
+      "listeningGuids": [
+        "a1l-007", "a1l-016", "a1l-021", "a1l-028",
+        "a1l-032", "a1l-033", "a1l-037", "a1l-039"
+      ]
+    },
+    {
+      "id": "ciudad-y-direcciones",
+      "deckId": "deck:a1-vocab-100",
+      "listeningDeckId": "deck:a1-listening-40",
+      "title": "Ciudad y direcciones",
+      "canDo": "Reconocer lugares de la ciudad, medios de transporte y seguir dos indicaciones simples.",
+      "vocabGuids": [
+        "a1v-061", "a1v-062", "a1v-063", "a1v-064", "a1v-065",
+        "a1v-066", "a1v-067", "a1v-068", "a1v-069", "a1v-070",
+        "a1v-071", "a1v-072", "a1v-073", "a1v-074", "a1v-075",
+        "a1v-076"
+      ],
+      "listeningGuids": [
+        "a1l-011", "a1l-013", "a1l-014", "a1l-018",
+        "a1l-027", "a1l-030", "a1l-036"
       ]
     }
   ]

@@ -208,11 +208,10 @@ try {
   await page.waitForTimeout(250);
   assert.ok(await page.locator("#anki-reveal-btn").count() > 0 || await page.locator(".anki-card").count() > 0, "Debe avanzar tras calificar tarjeta");
 
-  // Dictado: volver a temas -> mazos y abrir deck:a1-listening-40
+  // Dictado: volver a temas -> abrir todo Listening A1
   await page.getByRole("button", { name: /Volver a temas/i }).first().click();
-  await page.getByRole("button", { name: /Volver a mazos/i }).first().click();
-  await page.waitForSelector('button[data-study-deck="deck:a1-listening-40"]');
-  await page.locator('button[data-study-deck="deck:a1-listening-40"]').click();
+  await page.waitForSelector('button[data-study-all="deck:a1-listening-40"]');
+  await page.locator('button[data-study-all="deck:a1-listening-40"]').click();
   await page.waitForSelector("#anki-listen-play");
   await page.locator("#anki-listen-slow").click();
   assert.equal(await page.locator("#anki-listen-slow").getAttribute("aria-pressed"), "true", "Botón velocidad lenta debe activarse");

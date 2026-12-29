@@ -193,4 +193,29 @@ test("Exige colocaciones y registro en niveles C1 y C2", () => {
   assert.equal(r2.ok, true);
 });
 
-console.log(`✅ ${passed}/7 pruebas de validador de mazos Anki pasaron.`);
+test("Temario interno A1–C2 y 5 temas A1 listos reutilizan GUIDs existentes", () => {
+  const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "../..");
+  const syllabus = JSON.parse(fs.readFileSync(path.join(root, "ingles/data/anki-syllabus.json"), "utf8"));
+  const topicsFile = JSON.parse(fs.readFileSync(path.join(root, "ingles/data/anki-a1-topics.json"), "utf8"));
+  const a1Vocab = JSON.parse(fs.readFileSync(path.join(root, "ingles/data/anki-a1-vocab.json"), "utf8"));
+  const a1Listen = JSON.parse(fs.readFileSync(path.join(root, "ingles/data/anki-a1-listening.json"), "utf8"));
+  const vocabGuids = new Set(a1Vocab.cards.map((c) => c.guid));
+  const listenGuids = new Set(a1Listen.cards.map((c) => c.guid));
+
+  for (const lvl of ["A1", "A2", "B1", "B2", "C1", "C2"]) {
+    assert.equal(syllabus.levels[lvl].length, 6, `${lvl} debe definir 6 temas en el temario`);
+    for (const t of syllabus.levels[lvl]) {
+      assert.ok(t.id && t.title && t.canDo, `Tema incompleto en ${lvl}`);
+    }
+  }
+  assert.equal(topicsFile.topics.length, 5, "A1 expone los 5 temas con contenido utilizable");
+  for (const t of topicsFile.topics) {
+    assert.ok(t.canDo && t.canDo.length > 15, `Falta canDo en ${t.id}`);
+    const vList = Array.isArray(t.items) ? t.items.map((it) => it.guid) : (t.vocabGuids || []);
+    assert.equal(new Set(vList).size, vList.length, `GUIDs vocab duplicados en ${t.id}`);
+    for (const g of vList) assert.ok(vocabGuids.has(g), `GUID vocab inexistente ${g} en ${t.id}`);
+    for (const g of t.listeningGuids || []) assert.ok(listenGuids.has(g), `GUID listening inexistente ${g} en ${t.id}`);
+  }
+});
+
+console.log(`✅ ${passed}/8 pruebas de validador de mazos Anki pasaron.`);

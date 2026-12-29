@@ -184,6 +184,24 @@
     }];
   }
 
+  function resolvePronunciationVariant(preferredVariant, availableVoices, fallbackLang = "en-US") {
+    const requested = preferredVariant === "en-GB" || preferredVariant === "en-US"
+      ? preferredVariant
+      : "auto";
+    const targetLang = (requested === "auto" ? fallbackLang : requested).toLowerCase();
+    const englishVoices = (Array.isArray(availableVoices) ? availableVoices : [])
+      .filter((v) => v && /^en(?:[-_]|$)/i.test(String(v.lang || "")));
+    const exactLocal = englishVoices.find((v) => v.localService && String(v.lang).toLowerCase() === targetLang);
+    const exactAny = englishVoices.find((v) => String(v.lang).toLowerCase() === targetLang);
+    const fallbackLocal = englishVoices.find((v) => v.localService);
+    const voice = exactLocal || exactAny || fallbackLocal || englishVoices[0] || null;
+    const actualLang = voice ? String(voice.lang) : (requested === "auto" ? fallbackLang : requested);
+    const usedFallback = Boolean(
+      requested !== "auto" && (!voice || actualLang.toLowerCase() !== targetLang)
+    );
+    return { requested, actualLang, voice, usedFallback };
+  }
+
   function isBuiltinOfficialDeck(deck) {
     if (!deck || deck.id === DEMO_DECK_ID) return false;
     return deck.source === "builtin" && Boolean(LEVEL_META[String(deck.level || "").toUpperCase()]);
@@ -797,13 +815,18 @@
 
     function getTopicVocabCards(topic, groupId = "all") {
       if (!topic) return [];
-      const detail = state.deckDetails.get(topic.deckId);
+      const deckId = topic.deckId || A1_VOCAB_DECK_ID;
+      const detail = state.deckDetails.get(deckId);
       if (!detail) return [];
-      const noteIdSet = new Set(
-        (topic.items || [])
+      let guids = [];
+      if (Array.isArray(topic.items) && topic.items.length > 0) {
+        guids = topic.items
           .filter((it) => groupId === "all" || it.group === groupId)
-          .map((it) => ankiDB.makeNoteId(topic.deckId, it.guid))
-      );
+          .map((it) => it.guid);
+      } else if (Array.isArray(topic.vocabGuids)) {
+        guids = topic.vocabGuids;
+      }
+      const noteIdSet = new Set(guids.map((g) => ankiDB.makeNoteId(deckId, g)));
       return detail.cards.filter((c) => noteIdSet.has(c.noteId));
     }
 
@@ -1198,14 +1221,16 @@
         if (listeningUtterance && !restart) return;
         stopListeningSpeech();
         const utterance = new win.SpeechSynthesisUtterance(fields.target);
-        const englishVoices = (synth.getVoices?.() || []).filter(voice => /^en(?:[-_]|$)/i.test(voice.lang));
-        const lang = fields.speechLang.toLowerCase();
-        const voice = englishVoices.find(item => item.localService && item.lang.toLowerCase() === lang)
-          || englishVoices.find(item => item.lang.toLowerCase() === lang)
-          || englishVoices.find(item => item.localService)
-          || englishVoices[0];
-        utterance.lang = voice?.lang || fields.speechLang;
-        if (voice) utterance.voice = voice;
+        const preferredVariant = fields.pronunciationVariant || state.pronunciationVariant || "auto";
+        const resolvedVoice = resolvePronunciationVariant(
+          preferredVariant,
+          synth.getVoices?.() || [],
+          fields.speechLang || "en-US"
+        );
+        utterance.lang = resolvedVoice.actualLang;
+        if (resolvedVoice.voice) utterance.voice = resolvedVoice.voice;
+        state.listening.activeVoiceLang = resolvedVoice.actualLang;
+        state.listening.voiceUsedFallback = resolvedVoice.usedFallback;
         utterance.rate = state.listening.slowRate ? 0.75 : 1;
         const speechVol = clampVolume(state.volumes.speech, 100);
         try { utterance.volume = speechVol / 100; } catch {}
@@ -2025,7 +2050,7 @@
             textContent: counts.totalAvailable > 0 ? "Estudiar" : "Al día",
           });
           studyBtn.addEventListener("click", () => {
-            if (deck.id === A1_VOCAB_DECK_ID) openDeckTopics(deck.id);
+            if (deck.id === A1_VOCAB_DECK_ID || deck.id === A1_LISTENING_DECK_ID) openDeckTopics(deck.id);
             else startStudy(deck.id);
           });
 
@@ -2152,7 +2177,7 @@
             textContent: counts.totalAvailable > 0 ? "Estudiar" : "Al día",
           });
           studyBtn.addEventListener("click", () => {
-            if (deck.id === A1_VOCAB_DECK_ID) openDeckTopics(deck.id);
+            if (deck.id === A1_VOCAB_DECK_ID || deck.id === A1_LISTENING_DECK_ID) openDeckTopics(deck.id);
             else startStudy(deck.id);
           });
 
@@ -2234,8 +2259,8 @@
     }
 
     function renderTopicsView() {
-      const deckId = state.topicsDeckId || A1_VOCAB_DECK_ID;
-      const detail = state.deckDetails.get(deckId);
+      const vocabDetailAll = state.deckDetails.get(A1_VOCAB_DECK_ID);
+      const listenDetailAll = state.deckDetails.get(A1_LISTENING_DECK_ID);
       const backBtn = el("button", {
         type: "button",
         className: "anki-btn anki-btn-secondary",
@@ -2246,7 +2271,7 @@
 
       const header = el("header", { className: "anki-topics-header" }, [
         el("div", { className: "anki-topics-top" }, [backBtn]),
-        el("h1", { className: "anki-title", textContent: "A1 · Vocabulario por temas" }),
+        el("h1", { className: "anki-title", textContent: "A1 · Temas y repaso" }),
         el("p", {
           className: "anki-subtitle",
           textContent: `Límite: ${state.limits.newPerDay} nuevas / ${state.limits.reviewPerDay} repasos · Cada tarjeta conserva su mismo ID e historial FSRS en todas las rutas.`,
@@ -2263,14 +2288,22 @@
       }
 
       const now = nowFn();
-      const topics = state.topicsData && Array.isArray(state.topicsData.topics) ? state.topicsData.topics : [];
-      const grid = el("div", { className: "anki-topics-grid" });
+      const allTopics = state.topicsData && Array.isArray(state.topicsData.topics) ? state.topicsData.topics : [];
+      // Mostrar únicamente temas con contenido utilizable
+      const topics = allTopics.filter((topic) => {
+        const vc = getTopicVocabCards(topic, "all").length;
+        const lc = getTopicListeningCards(topic).length;
+        return vc > 0 || lc > 0;
+      });
+      const focusListening = state.topicsDeckId === A1_LISTENING_DECK_ID;
+      const grid = el("div", { className: "anki-topics-grid anki-topics-grid-compact" });
 
       for (const topic of topics) {
+        const hasVisualGroups = Array.isArray(topic.groups) && topic.groups.length > 0 && Array.isArray(topic.items) && topic.items.length > 0;
         const vocabCards = getTopicVocabCards(topic, "all");
         const listenCards = getTopicListeningCards(topic);
-        const vocabDetail = state.deckDetails.get(topic.deckId);
-        const listenDetail = state.deckDetails.get(topic.listeningDeckId);
+        const vocabDetail = state.deckDetails.get(topic.deckId || A1_VOCAB_DECK_ID);
+        const listenDetail = state.deckDetails.get(topic.listeningDeckId || A1_LISTENING_DECK_ID);
         const vocabCounts = vocabDetail
           ? ankiScheduler.getDeckCounts(vocabCards, vocabDetail.statesMap, state.dailyTracker, state.limits, now)
           : { newAvailable: 0, learningDue: 0, reviewAvailable: 0, totalAvailable: 0 };
@@ -2278,184 +2311,201 @@
           ? ankiScheduler.getDeckCounts(listenCards, listenDetail.statesMap, state.dailyTracker, state.limits, now)
           : { newAvailable: 0, learningDue: 0, reviewAvailable: 0, totalAvailable: 0 };
 
-        const visualBtn = el("button", {
-          type: "button",
-          className: "anki-btn anki-btn-primary anki-topic-action",
-          "data-study-topic": topic.id,
-          "data-topic-mode": "visual",
-          textContent: vocabCounts.totalAvailable > 0 ? "Estudiar visual" : "Al día",
-        });
-        visualBtn.addEventListener("click", () => startTopicStudy(topic.id, "visual", state.activeTopicGroup));
-
-        const audioBtn = el("button", {
-          type: "button",
-          className: "anki-btn anki-btn-study",
-          "data-study-topic": topic.id,
-          "data-topic-mode": "listening",
-          textContent: listenCounts.totalAvailable > 0 ? "Estudiar audio" : "Al día",
-        });
-        audioBtn.addEventListener("click", () => startTopicStudy(topic.id, "listening"));
-
-        const groupBtns = [
-          (() => {
-            const btn = el("button", {
-              type: "button",
-              className: `anki-topic-chip${state.activeTopicGroup === "all" ? " is-active" : ""}`,
-              "aria-pressed": state.activeTopicGroup === "all" ? "true" : "false",
-              textContent: `Todas (${vocabCards.length})`,
-            });
-            btn.addEventListener("click", () => { state.activeTopicGroup = "all"; render(); });
-            return btn;
-          })(),
-        ];
-        for (const g of topic.groups || []) {
-          const gCount = (topic.items || []).filter((it) => it.group === g.id).length;
-          const btn = el("button", {
-            type: "button",
-            className: `anki-topic-chip${state.activeTopicGroup === g.id ? " is-active" : ""}`,
-            "aria-pressed": state.activeTopicGroup === g.id ? "true" : "false",
-            textContent: `${g.label} (${gCount})`,
-          });
-          btn.addEventListener("click", () => { state.activeTopicGroup = g.id; render(); });
-          groupBtns.push(btn);
-        }
-
-        const selectedCards = getTopicVocabCards(topic, state.activeTopicGroup);
+        const selectedGroup = hasVisualGroups
+          ? (topic.groups || []).find((g) => g.id === state.activeTopicGroup)
+          : null;
+        const selectedCards = hasVisualGroups
+          ? getTopicVocabCards(topic, state.activeTopicGroup)
+          : vocabCards;
         const selectedCounts = vocabDetail
           ? ankiScheduler.getDeckCounts(selectedCards, vocabDetail.statesMap, state.dailyTracker, state.limits, now)
           : vocabCounts;
-        const selectedGroup = (topic.groups || []).find((g) => g.id === state.activeTopicGroup);
-        const visualTitle = selectedGroup
-          ? `Repaso visual · ${selectedGroup.label} (${selectedCards.length})`
-          : `Repaso visual · Vocabulario (${vocabCards.length} tarjetas)`;
-
-        const wordsToggle = el("button", {
-          type: "button",
-          className: "anki-btn anki-btn-secondary anki-topic-words-toggle",
-          "aria-expanded": state.topicsWordsOpen ? "true" : "false",
-          textContent: state.topicsWordsOpen ? "Ocultar lista de 30 palabras" : "Ver las 30 palabras del tema",
-        });
-        wordsToggle.addEventListener("click", () => {
-          state.topicsWordsOpen = !state.topicsWordsOpen;
-          render();
-        });
+        const visualLabel = hasVisualGroups && selectedGroup
+          ? `Vocabulario · ${selectedGroup.label} (${selectedCards.length})`
+          : `Vocabulario (${vocabCards.length} tarjetas)`;
 
         const cardChildren = [
           el("div", { className: "anki-level-card-head" }, [
             el("span", { className: "anki-level-badge anki-level-a1", textContent: "A1" }),
             el("div", { className: "anki-topic-title-wrap" }, [
               el("h2", { className: "anki-level-label", textContent: topic.title }),
-              el("span", { className: "anki-topic-meta", textContent: topic.subtitle || "" }),
+              topic.canDo ? el("span", { className: "anki-topic-meta", textContent: topic.canDo }) : null,
             ]),
           ]),
-          el("div", { className: "anki-topic-groups", role: "group", "aria-label": "Filtrar por grupo" }, groupBtns),
-          el("div", { className: "anki-level-rows" }, [
-            el("div", { className: "anki-deck-row", "data-topic-row": `${topic.id}-visual` }, [
-              el("div", { className: "anki-deck-row-main" }, [
-                el("div", { className: "anki-deck-row-heading" }, [
-                  createIcon(doc, "book", "anki-row-icon"),
-                  el("span", { className: "anki-deck-row-title", textContent: visualTitle }),
-                ]),
-                el("span", {
-                  className: "anki-deck-row-status",
-                  textContent: formatDeckStatusLine(selectedCounts),
-                }),
-              ]),
-              visualBtn,
-            ]),
-            el("div", { className: "anki-deck-row", "data-topic-row": `${topic.id}-listening` }, [
-              el("div", { className: "anki-deck-row-main" }, [
-                el("div", { className: "anki-deck-row-heading" }, [
-                  createIcon(doc, "headphones", "anki-row-icon"),
-                  el("span", {
-                    className: "anki-deck-row-title",
-                    textContent: `Repaso auditivo · Listening (${listenCards.length} ejercicios)`,
-                  }),
-                ]),
-                el("span", {
-                  className: "anki-deck-row-status",
-                  textContent: formatDeckStatusLine(listenCounts),
-                }),
-              ]),
-              audioBtn,
-            ]),
-          ]),
-          el("div", { className: "anki-topic-foot" }, [wordsToggle]),
         ];
 
-        if (state.topicsWordsOpen && vocabDetail) {
-          const listWrap = el("div", { className: "anki-topic-wordlist" });
-          for (const g of topic.groups || []) {
-            const items = (topic.items || []).filter((it) => it.group === g.id);
-            const ul = el("ul", { className: "anki-topic-word-items" });
-            for (const it of items) {
-              const note = vocabDetail.notesMap.get(ankiDB.makeNoteId(topic.deckId, it.guid));
-              if (!note) continue;
-              ul.appendChild(
-                el("li", {}, [
-                  el("strong", { textContent: note.fields.front }),
-                  ` — ${String(note.fields.back || "").split(" [")[0]}`,
-                ])
-              );
-            }
-            listWrap.appendChild(
-              el("div", { className: "anki-topic-word-group" }, [
-                el("h3", { className: "anki-topic-word-group-title", textContent: `${g.label} (${items.length})` }),
-                ul,
-              ])
-            );
+        if (hasVisualGroups) {
+          const groupBtns = [
+            (() => {
+              const btn = el("button", {
+                type: "button",
+                className: `anki-topic-chip${state.activeTopicGroup === "all" ? " is-active" : ""}`,
+                "aria-pressed": state.activeTopicGroup === "all" ? "true" : "false",
+                textContent: `Todas (${vocabCards.length})`,
+              });
+              btn.addEventListener("click", () => { state.activeTopicGroup = "all"; render(); });
+              return btn;
+            })(),
+          ];
+          for (const g of topic.groups) {
+            const gCount = topic.items.filter((it) => it.group === g.id).length;
+            const btn = el("button", {
+              type: "button",
+              className: `anki-topic-chip${state.activeTopicGroup === g.id ? " is-active" : ""}`,
+              "aria-pressed": state.activeTopicGroup === g.id ? "true" : "false",
+              textContent: `${g.label} (${gCount})`,
+            });
+            btn.addEventListener("click", () => { state.activeTopicGroup = g.id; render(); });
+            groupBtns.push(btn);
           }
-          cardChildren.push(listWrap);
+          cardChildren.push(el("div", { className: "anki-topic-groups", role: "group", "aria-label": "Filtrar por grupo" }, groupBtns));
         }
 
-        grid.appendChild(el("article", { className: "anki-level-card anki-topic-card", "data-topic-card": topic.id }, cardChildren));
-      }
-
-      if (detail) {
-        const allCounts = ankiScheduler.getDeckCounts(detail.cards, detail.statesMap, state.dailyTracker, state.limits, now);
-        const allBtn = el("button", {
-          type: "button",
-          className: "anki-btn anki-btn-study",
-          "data-study-all": detail.deck.id,
-          textContent: allCounts.totalAvailable > 0 ? "Estudiar todo A1" : "Al día",
-        });
-        allBtn.addEventListener("click", () => {
-          startStudy(detail.deck.id, {
-            cardIdSet: null,
-            topicId: null,
-            modeLabel: "Vocabulario",
-            routeLabel: "A1",
-            returnView: "topics",
+        const rows = [];
+        if (vocabCards.length > 0) {
+          const visualBtn = el("button", {
+            type: "button",
+            className: `anki-btn ${!focusListening && hasVisualGroups ? "anki-btn-primary anki-topic-action" : "anki-btn-study"}`,
+            "data-study-topic": topic.id,
+            "data-topic-mode": "visual",
+            textContent: selectedCounts.totalAvailable > 0 ? (hasVisualGroups ? "Estudiar visual" : "Estudiar") : "Al día",
           });
-        });
+          visualBtn.addEventListener("click", () => startTopicStudy(topic.id, "visual", hasVisualGroups ? state.activeTopicGroup : "all"));
+          rows.push(el("div", { className: "anki-deck-row", "data-topic-row": `${topic.id}-visual` }, [
+            el("div", { className: "anki-deck-row-main" }, [
+              el("div", { className: "anki-deck-row-heading" }, [
+                createIcon(doc, "book", "anki-row-icon"),
+                el("span", { className: "anki-deck-row-title", textContent: visualLabel }),
+              ]),
+              el("span", { className: "anki-deck-row-status", textContent: formatDeckStatusLine(selectedCounts) }),
+            ]),
+            visualBtn,
+          ]));
+        }
+        if (listenCards.length > 0) {
+          const audioBtn = el("button", {
+            type: "button",
+            className: `anki-btn ${focusListening && hasVisualGroups ? "anki-btn-primary anki-topic-action" : "anki-btn-study"}`,
+            "data-study-topic": topic.id,
+            "data-topic-mode": "listening",
+            textContent: listenCounts.totalAvailable > 0 ? (hasVisualGroups ? "Estudiar audio" : "Estudiar") : "Al día",
+          });
+          audioBtn.addEventListener("click", () => startTopicStudy(topic.id, "listening"));
+          rows.push(el("div", { className: "anki-deck-row", "data-topic-row": `${topic.id}-listening` }, [
+            el("div", { className: "anki-deck-row-main" }, [
+              el("div", { className: "anki-deck-row-heading" }, [
+                createIcon(doc, "headphones", "anki-row-icon"),
+                el("span", { className: "anki-deck-row-title", textContent: `Listening (${listenCards.length} ejercicios)` }),
+              ]),
+              el("span", { className: "anki-deck-row-status", textContent: formatDeckStatusLine(listenCounts) }),
+            ]),
+            audioBtn,
+          ]));
+        }
+        cardChildren.push(el("div", { className: "anki-level-rows" }, rows));
+
+        if (hasVisualGroups) {
+          const wordsToggle = el("button", {
+            type: "button",
+            className: "anki-btn anki-btn-secondary anki-topic-words-toggle",
+            "aria-expanded": state.topicsWordsOpen ? "true" : "false",
+            textContent: state.topicsWordsOpen ? "Ocultar lista de 30 palabras" : "Ver las 30 palabras del tema",
+          });
+          wordsToggle.addEventListener("click", () => {
+            state.topicsWordsOpen = !state.topicsWordsOpen;
+            render();
+          });
+          cardChildren.push(el("div", { className: "anki-topic-foot" }, [wordsToggle]));
+          if (state.topicsWordsOpen && vocabDetail) {
+            const listWrap = el("div", { className: "anki-topic-wordlist" });
+            for (const g of topic.groups) {
+              const items = topic.items.filter((it) => it.group === g.id);
+              const ul = el("ul", { className: "anki-topic-word-items" });
+              for (const it of items) {
+                const note = vocabDetail.notesMap.get(ankiDB.makeNoteId(topic.deckId, it.guid));
+                if (!note) continue;
+                ul.appendChild(el("li", {}, [
+                  el("strong", { textContent: note.fields.front }),
+                  ` — ${String(note.fields.back || "").split(" [")[0]}`,
+                ]));
+              }
+              listWrap.appendChild(el("div", { className: "anki-topic-word-group" }, [
+                el("h3", { className: "anki-topic-word-group-title", textContent: `${g.label} (${items.length})` }),
+                ul,
+              ]));
+            }
+            cardChildren.push(listWrap);
+          }
+        }
 
         grid.appendChild(
-          el("article", { className: "anki-level-card anki-all-a1-card", "data-deck-id": detail.deck.id }, [
+          el("article", {
+            className: `anki-level-card anki-topic-card${hasVisualGroups ? " is-featured" : ""}`,
+            "data-topic-card": topic.id,
+          }, cardChildren)
+        );
+      }
+
+      if (vocabDetailAll || listenDetailAll) {
+        const allRows = [];
+        if (vocabDetailAll) {
+          const vCounts = ankiScheduler.getDeckCounts(vocabDetailAll.cards, vocabDetailAll.statesMap, state.dailyTracker, state.limits, now);
+          const vBtn = el("button", {
+            type: "button",
+            className: "anki-btn anki-btn-study",
+            "data-study-all": vocabDetailAll.deck.id,
+            textContent: vCounts.totalAvailable > 0 ? "Estudiar todo A1" : "Al día",
+          });
+          vBtn.addEventListener("click", () => startStudy(vocabDetailAll.deck.id, {
+            cardIdSet: null, topicId: null, modeLabel: "Vocabulario", routeLabel: "A1", returnView: "topics",
+          }));
+          allRows.push(el("div", { className: "anki-deck-row", "data-all-row": "a1-vocab" }, [
+            el("div", { className: "anki-deck-row-main" }, [
+              el("div", { className: "anki-deck-row-heading" }, [
+                createIcon(doc, "book", "anki-row-icon"),
+                el("span", { className: "anki-deck-row-title", textContent: `Todo el vocabulario A1 (${vocabDetailAll.cards.length} tarjetas)` }),
+              ]),
+              el("span", { className: "anki-deck-row-status", textContent: formatDeckStatusLine(vCounts) }),
+            ]),
+            vBtn,
+          ]));
+        }
+        if (listenDetailAll) {
+          const lCounts = ankiScheduler.getDeckCounts(listenDetailAll.cards, listenDetailAll.statesMap, state.dailyTracker, state.limits, now);
+          const lBtn = el("button", {
+            type: "button",
+            className: "anki-btn anki-btn-study",
+            "data-study-all": listenDetailAll.deck.id,
+            textContent: lCounts.totalAvailable > 0 ? "Estudiar todo Listening" : "Al día",
+          });
+          lBtn.addEventListener("click", () => startStudy(listenDetailAll.deck.id, {
+            cardIdSet: null, topicId: null, modeLabel: "Listening", routeLabel: "A1", returnView: "topics",
+          }));
+          allRows.push(el("div", { className: "anki-deck-row", "data-all-row": "a1-listening" }, [
+            el("div", { className: "anki-deck-row-main" }, [
+              el("div", { className: "anki-deck-row-heading" }, [
+                createIcon(doc, "headphones", "anki-row-icon"),
+                el("span", { className: "anki-deck-row-title", textContent: `Todo Listening A1 (${listenDetailAll.cards.length} ejercicios)` }),
+              ]),
+              el("span", { className: "anki-deck-row-status", textContent: formatDeckStatusLine(lCounts) }),
+            ]),
+            lBtn,
+          ]));
+        }
+
+        blocks.push(
+          el("article", { className: "anki-level-card anki-all-a1-card", "data-deck-id": A1_VOCAB_DECK_ID }, [
             el("div", { className: "anki-level-card-head" }, [
               el("span", { className: "anki-level-badge anki-level-a1", textContent: "A1" }),
               el("div", { className: "anki-topic-title-wrap" }, [
-                el("h2", { className: "anki-level-label", textContent: "Repasar todo A1" }),
+                el("h2", { className: "anki-level-label", textContent: "Repasar todo el nivel A1" }),
                 el("span", {
                   className: "anki-topic-meta",
-                  textContent: `Incluye las ${detail.cards.length} tarjetas de vocabulario A1 y comparte el mismo progreso FSRS.`,
+                  textContent: "Incluye también las tarjetas generales aún sin tema y comparte el mismo historial FSRS.",
                 }),
               ]),
             ]),
-            el("div", { className: "anki-level-rows" }, [
-              el("div", { className: "anki-deck-row" }, [
-                el("div", { className: "anki-deck-row-main" }, [
-                  el("div", { className: "anki-deck-row-heading" }, [
-                    createIcon(doc, "book", "anki-row-icon"),
-                    el("span", { className: "anki-deck-row-title", textContent: `Todo el vocabulario A1 (${detail.cards.length} tarjetas)` }),
-                  ]),
-                  el("span", {
-                    className: "anki-deck-row-status",
-                    textContent: formatDeckStatusLine(allCounts),
-                  }),
-                ]),
-                allBtn,
-              ]),
-            ]),
+            el("div", { className: "anki-level-rows" }, allRows),
           ])
         );
       }
@@ -3174,6 +3224,7 @@
     DEMO_DECK_ID,
     DEMO_CARDS_DATA,
     buildDemoDeckPayload,
+    resolvePronunciationVariant,
     isEditableTarget,
     mount,
   };
