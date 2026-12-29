@@ -25,9 +25,9 @@
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
   <div class="predict-body">
-    <label for="pred-mexam-experto-a">Si repruebas una pregunta del examen, ¿qué debes revisar primero según la retroalimentación?</label>
+    <label for="pred-mexam-experto-a">Traza sin ejecutar: <code>fns = [lambda: i for i in range(3)]; print([f() for f in fns])</code>. ¿Qué imprime y cómo se corrige sin crear clases?</label>
     <textarea id="pred-mexam-experto-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
-    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Debes revisar primero el enlace de la lección asociada al concepto fallado y practicar su ejercicio antes de reintentar.</p>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Imprime <code>[2, 2, 2]</code> por captura tardía (<em>late binding</em>): las tres lambdas miran el mismo <code>i</code> final del bucle. Se corrige fijando el valor actual con <code>lambda i=i: i</code>.</p>
   </div>
 </details>
 <div class="code-playground" data-filename="mexam-experto_borrador_1.py">

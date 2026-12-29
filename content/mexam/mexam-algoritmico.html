@@ -25,9 +25,9 @@
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
   <div class="predict-body">
-    <label for="pred-mexam-algoritmico-a">Si repruebas una pregunta del examen, ¿qué debes revisar primero según la retroalimentación?</label>
+    <label for="pred-mexam-algoritmico-a">Traza sin ejecutar: en <code>fib(n)</code> recursivo ingenuo (<code>n if n &lt; 2 else fib(n-1) + fib(n-2)</code>), ¿cuál es el valor de <code>fib(5)</code> y cuántas llamadas totales se ejecutan contando la inicial?</label>
     <textarea id="pred-mexam-algoritmico-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
-    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Debes revisar primero el enlace de la lección asociada al concepto fallado y practicar su ejercicio antes de reintentar.</p>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Devuelve <code>5</code> y ejecuta <strong>15 llamadas</strong> por recalcular subproblemas repetidos (como <code>fib(2)</code> y <code>fib(3)</code>). Con memoización o tabla iterativa baja a <code>O(n)</code>.</p>
   </div>
 </details>
 <div class="code-playground" data-filename="mexam-algoritmico_borrador_1.py">

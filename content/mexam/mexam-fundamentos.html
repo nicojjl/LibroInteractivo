@@ -25,9 +25,9 @@
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
   <div class="predict-body">
-    <label for="pred-mexam-fundamentos-a">Si repruebas una pregunta del examen, ¿qué debes revisar primero según la retroalimentación?</label>
+    <label for="pred-mexam-fundamentos-a">Traza sin ejecutar: <code>a = [1, 2]; b = a; b.append(3); c = a[:]; c.append(4); print(a, c)</code>. ¿Qué imprime exactamente?</label>
     <textarea id="pred-mexam-fundamentos-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
-    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Debes revisar primero el enlace de la lección asociada al concepto fallado y practicar su ejercicio antes de reintentar.</p>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Imprime <code>[1, 2, 3] [1, 2, 3, 4]</code>. <code>b = a</code> crea un alias a la misma lista (mutar <code>b</code> muta <code>a</code>), mientras <code>a[:]</code> crea una copia superficial independiente.</p>
   </div>
 </details>
 <div class="code-playground" data-filename="mexam-fundamentos_borrador_1.py">

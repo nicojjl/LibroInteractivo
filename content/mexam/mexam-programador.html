@@ -25,9 +25,9 @@
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
   <div class="predict-body">
-    <label for="pred-mexam-programador-a">Si repruebas una pregunta del examen, ¿qué debes revisar primero según la retroalimentación?</label>
+    <label for="pred-mexam-programador-a">Traza sin ejecutar: <code>def agregar(x, acc=[]): acc.append(x); return acc</code>. Si llamas primero <code>print(agregar(1))</code> y luego <code>print(agregar(2))</code>, ¿qué imprime la segunda llamada y por qué?</label>
     <textarea id="pred-mexam-programador-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
-    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Debes revisar primero el enlace de la lección asociada al concepto fallado y practicar su ejercicio antes de reintentar.</p>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> La primera imprime <code>[1]</code> y la segunda <code>[1, 2]</code>. El valor por defecto <code>[]</code> se evalúa una sola vez al definir la función y se comparte entre llamadas; para aislarlas se usa <code>acc=None</code>.</p>
   </div>
 </details>
 <div class="code-playground" data-filename="mexam-programador_borrador_1.py">

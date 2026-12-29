@@ -1555,35 +1555,35 @@
       "widgets": []
     },
     "mexam-fundamentos": {
-      "htmlSha256": "5cd50c1255e83d6ac2c9ad4fc55dae159cc934656a46bdf40e44503ac9a1f5f4",
+      "htmlSha256": "fb1b0ca405406d8e24399a6f47b752afebe8127e2757138b8f0f1557a2476503",
       "widgets": [
         "exercise:ej-mexam-fundamentos-1",
         "exercise:ej-mexam-fundamentos-2"
       ]
     },
     "mexam-programador": {
-      "htmlSha256": "01e6cb12b581c0cc819d83b76a4bcc50b767216fb91d90816cb1f4a6570dc522",
+      "htmlSha256": "7f07d4503778cfa572de677612b97a64e70d39f0dae1cc60cc18082507cd253f",
       "widgets": [
         "exercise:ej-mexam-programador-1",
         "exercise:ej-mexam-programador-2"
       ]
     },
     "mexam-profesional": {
-      "htmlSha256": "38756048b46a633b6ec98597f9ed8da4cb6e525a64b4fe558d48a611c1b77f1c",
+      "htmlSha256": "a0f7e7c06b7b897629a2f2db97d0875a99416bba615c7cc568f1c7a566b6f888",
       "widgets": [
         "exercise:ej-mexam-profesional-1",
         "exercise:ej-mexam-profesional-2"
       ]
     },
     "mexam-algoritmico": {
-      "htmlSha256": "99c0ab0272587d0ff45d0cb79b36d6ccb56e5a3249e3013d7b04c8e89f97e1ad",
+      "htmlSha256": "718530e703a1ba6c87e7d76f17cac5b9f894f7e71cbd8a7f5c7eb368ee89d461",
       "widgets": [
         "exercise:ej-mexam-algoritmico-1",
         "exercise:ej-mexam-algoritmico-2"
       ]
     },
     "mexam-experto": {
-      "htmlSha256": "b438777c989c317a70826ea6933557aaa5583075872eeae35fd234f62761dcc7",
+      "htmlSha256": "ebc975cbbb94c94959493a502d153f6c1e71f7098c447e30836169f9fd21e898",
       "widgets": [
         "exercise:ej-mexam-experto-1",
         "exercise:ej-mexam-experto-2"

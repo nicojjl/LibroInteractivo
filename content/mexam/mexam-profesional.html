@@ -25,9 +25,9 @@
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
   <div class="predict-body">
-    <label for="pred-mexam-profesional-a">Si repruebas una pregunta del examen, ¿qué debes revisar primero según la retroalimentación?</label>
+    <label for="pred-mexam-profesional-a">Traza sin ejecutar: <code>g = (x * x for x in range(3)); print(sum(g), sum(g))</code>. ¿Qué dos números imprime y por qué?</label>
     <textarea id="pred-mexam-profesional-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
-    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Debes revisar primero el enlace de la lección asociada al concepto fallado y practicar su ejercicio antes de reintentar.</p>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Imprime <code>5 0</code>. Un generador es un iterador de un solo uso: la primera llamada <code>sum(g)</code> consume <code>0, 1, 4</code> y deja el generador agotado, por lo que la segunda suma devuelve <code>0</code>.</p>
   </div>
 </details>
 <div class="code-playground" data-filename="mexam-profesional_borrador_1.py">

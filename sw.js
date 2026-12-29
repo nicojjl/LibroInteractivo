@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "83ec4fd9a3";
+const CACHE_VERSION = "0e4ffe3f0e";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -35,7 +35,7 @@ const PRECACHE_SHELL = [
   "css/pasos-idea.css?v=1ff09ce1",
   "css/ui-shell.css?v=560a53ad",
   "data/glossary.json",
-  "data/manifest.js?v=8c72cadc",
+  "data/manifest.js?v=6ecf09c1",
   "index.html",
   "js/app/certamen.js?v=6f159c1d",
   "js/app/html.js?v=0f1fdb13",
@@ -601,7 +601,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod_auto.js?v=42303a21",
   "data/mod_datos.js?v=83fe3031",
   "data/mod_db.js?v=233e2b8c",
-  "data/mod_evaluacion.js?v=3b0cfb46",
+  "data/mod_evaluacion.js?v=7c3be0c6",
   "data/mod_portafolio.js?v=4ff98032",
   "data/mod_web.js?v=b01fa03f",
   "data/python-transfer.json",

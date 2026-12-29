@@ -49,11 +49,11 @@ export default {
     },
     {
       "titulo": "Ejercicio práctico para el certamen",
-      "enunciado": "Define segundos(minutos) e imprime el resultado de invocarla con 7.",
+      "enunciado": "Define descuento_tramo(monto, umbral=10000, pct=10) que devuelva monto - (monto * pct // 100) solo si monto >= umbral, o monto en caso contrario. Prueba los bordes e imprime en una línea los resultados para 9999, 10000 y 15000 separados por espacios.",
       "practica": {
-        "codigoInicial": "# Escribe tu práctica aquí.\n",
+        "codigoInicial": "def descuento_tramo(monto, umbral=10000, pct=10):\n    # Completa el cálculo respetando el borde monto >= umbral\n    ...\n\nprint(descuento_tramo(9999), descuento_tramo(10000), descuento_tramo(15000))\n",
         "entradaEjemplo": [],
-        "salidaEjemplo": "420"
+        "salidaEjemplo": "9999 9000 13500"
       }
     }
   ],
