@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "b2c6bf5bb3";
+const CACHE_VERSION = "ceb48fe298";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -35,7 +35,7 @@ const PRECACHE_SHELL = [
   "css/pasos-idea.css?v=1ff09ce1",
   "css/ui-shell.css?v=1764be73",
   "data/glossary.json",
-  "data/manifest.js?v=042271e1",
+  "data/manifest.js?v=a0079bb2",
   "index.html",
   "js/app/certamen.js?v=6f159c1d",
   "js/app/html.js?v=0f1fdb13",
@@ -55,7 +55,7 @@ const PRECACHE_SHELL = [
   "optimizacion/data/caso-telematico.json",
   "optimizacion/data/encargos.json",
   "optimizacion/semiplano.svg",
-  "styles.css?v=05e010dd"
+  "styles.css?v=de19dbc8"
 ];
 
 const OFFLINE_ENGLISH_ASSETS = [
@@ -603,7 +603,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod_evaluacion.js?v=3b0cfb46",
   "data/mod_portafolio.js?v=4ff98032",
   "data/mod_web.js?v=b01fa03f",
-  "data/search-index.json?v=2a34347a",
+  "data/search-index.json?v=1e1fbe83",
   "data/solutions/mauto.js?v=fbfe1094",
   "data/solutions/mdatos.js?v=0f583876",
   "data/solutions/mdb.js?v=db6491f0",
@@ -667,7 +667,7 @@ const OFFLINE_DATA_ASSETS = [
   "js/widgets/mod7.js?v=b39bc701",
   "js/widgets/mod8.js?v=2b0a6814",
   "js/widgets/mod9.js?v=41b021e0",
-  "js/widgets/stepper.js?v=e5bd434a",
+  "js/widgets/stepper.js?v=fce218f5",
   "tel335/data/catalog.json",
   "tel335/data/evaluaciones.json"
 ];

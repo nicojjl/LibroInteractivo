@@ -8368,7 +8368,7 @@ window.BOOK_MANIFEST = {
     "data/mod_evaluacion.js": "3b0cfb46",
     "data/mod_portafolio.js": "4ff98032",
     "data/mod_web.js": "b01fa03f",
-    "data/search-index.json": "2a34347a",
+    "data/search-index.json": "1e1fbe83",
     "data/solutions/mauto.js": "fbfe1094",
     "data/solutions/mdatos.js": "0f583876",
     "data/solutions/mdb.js": "db6491f0",
@@ -8431,6 +8431,6 @@ window.BOOK_MANIFEST = {
     "js/widgets/mod7.js": "b39bc701",
     "js/widgets/mod8.js": "2b0a6814",
     "js/widgets/mod9.js": "41b021e0",
-    "js/widgets/stepper.js": "e5bd434a"
+    "js/widgets/stepper.js": "fce218f5"
   }
 };
