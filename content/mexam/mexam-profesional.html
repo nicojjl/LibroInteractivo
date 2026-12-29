@@ -7,7 +7,7 @@
 <section class="lesson-meta" aria-label="Metadatos de la lección">
   <div class="lesson-meta-row">
     <span class="lesson-meta-pill">⏱ Tiempo estimado: 45 min</span>
-    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#m15-leccion-1">Bloque correspondiente</a></span>
+    <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m12-leccion-4">M12-L4 (Generadores)</a> y <a href="#m13-leccion-1">M13</a>–<a href="#m15-leccion-1">M15</a></span>
   </div>
   <div class="lesson-meta-objectives">
     <strong>Al terminar esta evaluación podrás:</strong>
@@ -25,9 +25,9 @@
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
   <div class="predict-body">
-    <label for="pred-mexam-profesional-a">Traza sin ejecutar: <code>g = (x * x for x in range(3)); print(sum(g), sum(g))</code>. ¿Qué dos números imprime y por qué?</label>
+    <label for="pred-mexam-profesional-a">Traza sin ejecutar: <code>g = (x * x for x in range(3)); print(sum(g), sum(g))</code>. Explica <strong>por qué</strong> la segunda suma da <code>0</code> y corrígelo bajo la restricción de <strong>reutilizar los valores sin evaluar la expresión dos veces</strong>.</label>
     <textarea id="pred-mexam-profesional-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
-    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Imprime <code>5 0</code>. Un generador es un iterador de un solo uso: la primera llamada <code>sum(g)</code> consume <code>0, 1, 4</code> y deja el generador agotado, por lo que la segunda suma devuelve <code>0</code>.</p>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Imprime <code>5 0</code> porque un generador es de un solo uso y la primera <code>sum(g)</code> lo agota. Corrección: materializar una sola vez en lista <code>vals = list(x * x for x in range(3))</code> → <code>sum(vals), sum(vals)</code> imprime <code>5 5</code>.</p>
   </div>
 </details>
 <div class="code-playground" data-filename="mexam-profesional_borrador_1.py">
@@ -35,7 +35,7 @@
 g = (x * x for x in range(3))
 print(sum(g), sum(g))</textarea>
 </div>
-<p>Al resolver los ejercicios del examen, tómate un minuto para leer los casos de prueba visibles y anticipar qué casos borde podrían quedar ocultos: listas vacías. Valores límite iguales al umbral, entradas con tipos inválidos o secuencias repetidas. Un código robusto no solo aprueba el primer ejemplo del enunciado, sino que mantiene sus invariantes limpias frente a cualquier entrada válida o inválida prevista en la especificación.</p>
+<p>Antes de enviar al juez, comprueba explícitamente en tus ejercicios: iteradores vacíos, excepciones específicas, rutas UTF-8 y recursos cerrados con <code>with</code>.</p>
 <p>Ten en cuenta también cómo funciona la retroalimentación inmediata de las diez preguntas de selección múltiple. Cada opción incorrecta te remite directamente al número de módulo y lección donde se explica ese concepto, para que no pierdas tiempo buscando en todo el libro qué necesitas reforzar.</p>
 <h2>2. Trampas frecuentes del bloque</h2>
 <p>Repasa estas dos trampas clásicas de Python 3.12 antes de enviar tus soluciones al juez.</p>

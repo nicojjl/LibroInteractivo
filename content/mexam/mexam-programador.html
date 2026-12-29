@@ -7,7 +7,7 @@
 <section class="lesson-meta" aria-label="Metadatos de la lección">
   <div class="lesson-meta-row">
     <span class="lesson-meta-pill">⏱ Tiempo estimado: 45 min</span>
-    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#m12-leccion-1">Bloque correspondiente</a></span>
+    <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m7-leccion-1">M7 (Funciones)</a> y <a href="#m8-leccion-1">M8</a>–<a href="#m12-leccion-1">M12</a></span>
   </div>
   <div class="lesson-meta-objectives">
     <strong>Al terminar esta evaluación podrás:</strong>
@@ -25,9 +25,9 @@
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
   <div class="predict-body">
-    <label for="pred-mexam-programador-a">Traza sin ejecutar: <code>def agregar(x, acc=[]): acc.append(x); return acc</code>. Si llamas primero <code>print(agregar(1))</code> y luego <code>print(agregar(2))</code>, ¿qué imprime la segunda llamada y por qué?</label>
+    <label for="pred-mexam-programador-a">Traza sin ejecutar: <code>def agregar(x, acc=[]): acc.append(x); return acc</code>. Explica <strong>por qué</strong> <code>agregar(2)</code> contiene <code>1</code> y corrígelo bajo la restricción de <strong>mantener cada llamada independiente sin usar variables globales</strong>.</label>
     <textarea id="pred-mexam-programador-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
-    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> La primera imprime <code>[1]</code> y la segunda <code>[1, 2]</code>. El valor por defecto <code>[]</code> se evalúa una sola vez al definir la función y se comparte entre llamadas; para aislarlas se usa <code>acc=None</code>.</p>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Imprime <code>[1]</code> y <code>[1, 2]</code> porque el valor por defecto <code>[]</code> se evalúa una sola vez al definir la función. Corrección sin globales: usar <code>acc=None</code> y crear <code>acc = []</code> dentro del cuerpo → <code>[1]</code> y <code>[2]</code>.</p>
   </div>
 </details>
 <div class="code-playground" data-filename="mexam-programador_borrador_1.py">
@@ -39,7 +39,7 @@ def agregar(x, acc=[]):
 print(agregar(1))
 print(agregar(2))</textarea>
 </div>
-<p>Al resolver los ejercicios del examen, tómate un minuto para leer los casos de prueba visibles y anticipar qué casos borde podrían quedar ocultos: listas vacías. Valores límite iguales al umbral, entradas con tipos inválidos o secuencias repetidas. Un código robusto no solo aprueba el primer ejemplo del enunciado, sino que mantiene sus invariantes limpias frente a cualquier entrada válida o inválida prevista en la especificación.</p>
+<p>Antes de enviar al juez, comprueba explícitamente en tus ejercicios: colecciones vacías, límites exactos (<code>&lt;</code> vs <code>&lt;=</code>), entradas de tipo inesperado y estado aislado entre llamadas.</p>
 <p>Ten en cuenta también cómo funciona la retroalimentación inmediata de las diez preguntas de selección múltiple. Cada opción incorrecta te remite directamente al número de módulo y lección donde se explica ese concepto, para que no pierdas tiempo buscando en todo el libro qué necesitas reforzar.</p>
 <h2>2. Trampas frecuentes del bloque</h2>
 <p>Repasa estas dos trampas clásicas de Python 3.12 antes de enviar tus soluciones al juez.</p>

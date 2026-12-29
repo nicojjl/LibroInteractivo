@@ -4542,18 +4542,22 @@ window.BOOK_MANIFEST = {
         },
         {
           "id": "sec-m11-resumen-4",
-          "text": "Siguiente paso"
+          "text": "Reto de transferencia: Bodega comunitaria (listas, diccionarios, funciones y archivo)"
         },
         {
           "id": "sec-m11-resumen-5",
-          "text": "Insignias del Módulo 11"
+          "text": "Siguiente paso"
         },
         {
           "id": "sec-m11-resumen-6",
-          "text": "Hoja de trucos"
+          "text": "Insignias del Módulo 11"
         },
         {
           "id": "sec-m11-resumen-7",
+          "text": "Hoja de trucos"
+        },
+        {
+          "id": "sec-m11-resumen-8",
           "text": "Quiz final del Módulo 11 (10 preguntas)"
         }
       ]
@@ -5808,6 +5812,10 @@ window.BOOK_MANIFEST = {
         },
         {
           "id": "sec-m15-resumen-6",
+          "text": "Reto de transferencia: Auditoría de logs (núcleo puro, errores y variante de reintentos)"
+        },
+        {
+          "id": "sec-m15-resumen-7",
           "text": "Quiz final del Módulo 15 (10 preguntas)"
         }
       ]
@@ -8364,11 +8372,11 @@ window.BOOK_MANIFEST = {
     "data/mod9_part2.js": "778bfe00",
     "data/mod_auto.js": "42303a21",
     "data/mod_datos.js": "83fe3031",
-    "data/mod_db.js": "233e2b8c",
-    "data/mod_evaluacion.js": "5afde006",
+    "data/mod_db.js": "a2cd4373",
+    "data/mod_evaluacion.js": "c0dc8c1e",
     "data/mod_portafolio.js": "4ff98032",
     "data/mod_web.js": "b01fa03f",
-    "data/search-index.json": "3776694a",
+    "data/search-index.json": "6ab388a5",
     "data/solutions/mauto.js": "fbfe1094",
     "data/solutions/mdatos.js": "0f583876",
     "data/solutions/mdb.js": "db6491f0",

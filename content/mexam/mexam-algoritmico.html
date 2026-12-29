@@ -7,7 +7,7 @@
 <section class="lesson-meta" aria-label="Metadatos de la lección">
   <div class="lesson-meta-row">
     <span class="lesson-meta-pill">⏱ Tiempo estimado: 45 min</span>
-    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#m16-leccion-1">Bloque correspondiente</a></span>
+    <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m7-leccion-1">M7 (Funciones)</a>, <a href="#m12-leccion-1">M12</a> y <a href="#m16-leccion-1">M16 (Algorítmico)</a></span>
   </div>
   <div class="lesson-meta-objectives">
     <strong>Al terminar esta evaluación podrás:</strong>
@@ -25,9 +25,9 @@
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
   <div class="predict-body">
-    <label for="pred-mexam-algoritmico-a">Traza sin ejecutar: en <code>fib(n)</code> recursivo ingenuo (<code>n if n &lt; 2 else fib(n-1) + fib(n-2)</code>), ¿cuál es el valor de <code>fib(5)</code> y cuántas llamadas totales se ejecutan contando la inicial?</label>
+    <label for="pred-mexam-algoritmico-a">Traza sin ejecutar: <code>fib(5)</code> recursivo ingenuo (<code>n if n &lt; 2 else fib(n-1) + fib(n-2)</code>). Explica <strong>por qué</strong> hace <code>15</code> llamadas y corrígelo bajo la restricción de <strong>tiempo <code>O(n)</code>, espacio <code>O(1)</code> y sin recursión</strong>.</label>
     <textarea id="pred-mexam-algoritmico-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
-    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Devuelve <code>5</code> y ejecuta <strong>15 llamadas</strong> por recalcular subproblemas repetidos (como <code>fib(2)</code> y <code>fib(3)</code>). Con memoización o tabla iterativa baja a <code>O(n)</code>.</p>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Devuelve <code>5</code> con <strong>15 llamadas</strong> por recalcular subproblemas repetidos. Corrección iterativa <code>O(n)</code> tiempo / <code>O(1)</code> espacio: <code>x, y = 0, 1</code> y en <code>for _ in range(n): x, y = y, x + y</code> → <code>fib_iter(5) == 5</code>, <code>fib_iter(10) == 55</code>.</p>
   </div>
 </details>
 <div class="code-playground" data-filename="mexam-algoritmico_borrador_1.py">
@@ -42,7 +42,7 @@ def fib(n):
 resultado = fib(5)
 print(resultado, llamadas)</textarea>
 </div>
-<p>Al resolver los ejercicios del examen, tómate un minuto para leer los casos de prueba visibles y anticipar qué casos borde podrían quedar ocultos: listas vacías. Valores límite iguales al umbral, entradas con tipos inválidos o secuencias repetidas. Un código robusto no solo aprueba el primer ejemplo del enunciado, sino que mantiene sus invariantes limpias frente a cualquier entrada válida o inválida prevista en la especificación.</p>
+<p>Antes de enviar al juez, comprueba explícitamente en tus ejercicios: casos base (<code>0</code>, <code>1</code>, vacío), entradas grandes para evitar <code>O(n²)</code> y duplicados.</p>
 <p>Ten en cuenta también cómo funciona la retroalimentación inmediata de las diez preguntas de selección múltiple. Cada opción incorrecta te remite directamente al número de módulo y lección donde se explica ese concepto, para que no pierdas tiempo buscando en todo el libro qué necesitas reforzar.</p>
 <h2>2. Trampas frecuentes del bloque</h2>
 <p>Repasa estas dos trampas clásicas de Python 3.12 antes de enviar tus soluciones al juez.</p>
