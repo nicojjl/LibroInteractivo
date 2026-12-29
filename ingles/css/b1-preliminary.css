@@ -1,0 +1,329 @@
+/* ==========================================================================
+   Estilos de Preparación B1 Preliminary (coherentes con los 4 temas del libro)
+   ========================================================================== */
+.b1p-wrap {
+  display: grid;
+  gap: 16px;
+  max-width: 860px;
+  margin: 0 auto;
+  scroll-margin-top: 64px;
+}
+
+.b1p-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.b1p-title {
+  margin: 0 0 4px;
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  color: var(--fg);
+}
+
+.b1p-header-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.b1p-muted {
+  margin: 0;
+  color: var(--fg-muted);
+  font-size: 0.9rem;
+}
+
+.b1p-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+}
+
+.b1p-tab {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--callout-bg);
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.b1p-tab.is-active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.b1p-body {
+  display: grid;
+  gap: 12px;
+}
+
+.b1p-intro,
+.b1p-group,
+.b1p-qcard,
+.b1p-summary,
+.b1p-start-box {
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--code-card-bg);
+  display: grid;
+  gap: 10px;
+}
+
+.b1p-qcard.is-ok {
+  border-color: #16a34a;
+}
+
+.b1p-qcard.is-err {
+  border-color: #dc2626;
+}
+
+.b1p-qhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.b1p-part-tag {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--fg-muted);
+}
+
+.b1p-status {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+.b1p-status.is-ok { color: #16a34a; border-color: #16a34a; }
+.b1p-status.is-err { color: #dc2626; border-color: #dc2626; }
+.b1p-status.is-pending { color: var(--fg-muted); background: var(--callout-bg); }
+
+.b1p-passage {
+  margin: 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--accent);
+  background: var(--callout-bg);
+  border-radius: 6px;
+  font-size: 0.94rem;
+}
+
+.b1p-prompt {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 500;
+  white-space: pre-line;
+}
+
+.b1p-hint {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--fg-muted);
+}
+
+.b1p-options {
+  display: grid;
+  gap: 8px;
+}
+
+.b1p-opt {
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--callout-bg);
+  color: var(--fg);
+  text-align: left;
+  font: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.b1p-opt.is-selected {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--callout-bg));
+  font-weight: 600;
+}
+
+.b1p-opt.is-correct {
+  border-color: #16a34a;
+  background: color-mix(in srgb, #16a34a 14%, var(--callout-bg));
+  font-weight: 600;
+}
+
+.b1p-opt.is-wrong {
+  border-color: #dc2626;
+  background: color-mix(in srgb, #dc2626 14%, var(--callout-bg));
+}
+
+.b1p-input,
+.b1p-textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--control-border, var(--border));
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+}
+
+.b1p-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--callout-bg);
+  color: var(--fg);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.b1p-btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+.b1p-evidence,
+.b1p-transcript,
+.b1p-note,
+.b1p-sample {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--callout-bg);
+  font-size: 0.88rem;
+}
+
+.b1p-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.b1p-kpi {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--callout-bg);
+  display: grid;
+  gap: 2px;
+  text-align: center;
+}
+
+.b1p-mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.b1p-chip {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--callout-bg);
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.b1p-chip.is-active {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, var(--callout-bg));
+  font-weight: 600;
+}
+
+.b1p-timer {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--callout-bg);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.b1p-part-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.b1p-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.b1p-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--code-card-bg));
+}
+
+.b1p-checklist,
+.b1p-rubric-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+  font-size: 0.9rem;
+}
+
+.b1p-section-h {
+  margin: 12px 0 0;
+  font-size: 1.08rem;
+}
+
+.b1p-link {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+@media (max-width: 520px) {
+  .b1p-header-links,
+  .b1p-actions {
+    width: 100%;
+  }
+
+  .b1p-header-links .b1p-btn,
+  .b1p-actions .b1p-btn {
+    flex: 1 1 auto;
+  }
+}

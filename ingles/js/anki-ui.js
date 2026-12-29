@@ -2439,7 +2439,19 @@
       collapseBtn.addEventListener("click", () => {
         toggleA1InlinePanel(deck.id, { returnFocus: true });
       });
-      panelChildren.push(el("div", { className: "anki-inline-foot" }, [collapseBtn]));
+      const footChildren = [collapseBtn];
+      if (lvl === "B1") {
+        const b1Link = el("a", {
+          href: "#ingles-certamenes",
+          className: "anki-collapse-btn anki-b1p-link",
+          textContent: "Preparación B1 Preliminary →",
+        });
+        b1Link.addEventListener("click", () => {
+          try { win?.sessionStorage?.setItem("readbook_b1p_open", "1"); } catch {}
+        });
+        footChildren.push(b1Link);
+      }
+      panelChildren.push(el("div", { className: "anki-inline-foot" }, footChildren));
 
       const panelBody = el("div", { className: "anki-inline-topics" }, panelChildren);
       panelBody.addEventListener("keydown", (e) => {

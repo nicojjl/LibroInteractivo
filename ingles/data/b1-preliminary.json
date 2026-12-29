@@ -1,0 +1,3346 @@
+{
+  "schemaVersion": 1,
+  "examName": "B1 Preliminary",
+  "consultedAt": "2026-12-29",
+  "sourceUrl": "https://www.cambridgeenglish.org/exams-and-tests/preliminary/format/",
+  "disclaimer": "Este resultado es un diagnóstico de preparación dentro de LibroInteractivo. La certificación oficial se obtiene rindiendo el examen correspondiente a través de Cambridge y sus centros autorizados.",
+  "diagnostic": {
+    "title": "Diagnóstico inicial B1 (4 habilidades)",
+    "description": "Muestra breve para ubicar tus puntos fuertes y distinguir errores de vocabulario de fallos de comprensión (condiciones o cambio de decisión).",
+    "items": [
+      {
+        "id": "diag-r1",
+        "part": "Reading · Aviso",
+        "skill": "reading",
+        "type": "mc",
+        "text": "POOL NOTICE: Free lockers are available as long as you bring your own padlock.",
+        "prompt": "¿Qué condición debes cumplir para usar un casillero gratis?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Llegar antes de las diez."
+          },
+          {
+            "id": "b",
+            "text": "Reservar con una semana de anticipación."
+          },
+          {
+            "id": "c",
+            "text": "Traer tu propio candado."
+          }
+        ],
+        "correctOptionId": "c",
+        "evidence": "«as long as you bring your own padlock.»",
+        "errorCategory": "condición",
+        "topicId": "ocio-y-deporte"
+      },
+      {
+        "id": "diag-r2",
+        "part": "Reading · Vocabulario",
+        "skill": "reading",
+        "type": "mc",
+        "text": "I bought these boots online, but they are too small. I'd like to ___ them for a larger pair.",
+        "prompt": "Elige la palabra correcta si NO quieres devolución de dinero:",
+        "options": [
+          {
+            "id": "a",
+            "text": "cancel"
+          },
+          {
+            "id": "b",
+            "text": "predict"
+          },
+          {
+            "id": "c",
+            "text": "exchange"
+          },
+          {
+            "id": "d",
+            "text": "refund"
+          }
+        ],
+        "correctOptionId": "c",
+        "evidence": "«exchange» cambia talla/producto; «refund» devuelve el dinero.",
+        "errorCategory": "vocabulario",
+        "topicId": "compras-comida-y-servicios"
+      },
+      {
+        "id": "diag-r3",
+        "part": "Reading · Cohesión",
+        "skill": "reading",
+        "type": "mc",
+        "text": "The bus arrived twenty minutes late; ___, we still reached the station in time for the train.",
+        "prompt": "¿Qué conector expresa el contraste correcto?",
+        "options": [
+          {
+            "id": "a",
+            "text": "unless"
+          },
+          {
+            "id": "b",
+            "text": "however"
+          },
+          {
+            "id": "c",
+            "text": "therefore"
+          },
+          {
+            "id": "d",
+            "text": "because"
+          }
+        ],
+        "correctOptionId": "b",
+        "evidence": "Contrasta el retraso con llegar a tiempo.",
+        "errorCategory": "gramática_cohesión",
+        "topicId": "viajes-y-transporte"
+      },
+      {
+        "id": "diag-r4",
+        "part": "Reading · Detalle",
+        "skill": "reading",
+        "type": "mc",
+        "text": "Clinic email: Dr. Reyes moved your check-up from Tuesday 9:00 to Thursday 11:30 in room 4.",
+        "prompt": "¿Cuándo y dónde quedó la cita confirmada?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Martes 9:00, sala 4."
+          },
+          {
+            "id": "b",
+            "text": "Jueves 9:00, sala 2."
+          },
+          {
+            "id": "c",
+            "text": "Jueves 11:30, sala 4."
+          }
+        ],
+        "correctOptionId": "c",
+        "evidence": "«moved your check-up... to Thursday 11:30 in room 4.»",
+        "errorCategory": "decisión_final",
+        "topicId": "salud-y-habitos"
+      },
+      {
+        "id": "diag-l1",
+        "part": "Listening · Anuncio",
+        "skill": "listening",
+        "type": "mc",
+        "audio": "Passengers for the ten fifteen express: originally platform two, your train now departs at ten forty from platform four.",
+        "prompt": "¿Cuál es la salida confirmada al final?",
+        "options": [
+          {
+            "id": "a",
+            "text": "10:15 desde el andén 2."
+          },
+          {
+            "id": "b",
+            "text": "10:40 desde el andén 2."
+          },
+          {
+            "id": "c",
+            "text": "10:40 desde el andén 4."
+          }
+        ],
+        "correctOptionId": "c",
+        "evidence": "«now departs at ten forty from platform four.»",
+        "errorCategory": "decisión_final",
+        "topicId": "viajes-y-transporte"
+      },
+      {
+        "id": "diag-l2",
+        "part": "Listening · Mensaje de voz",
+        "skill": "listening",
+        "type": "mc",
+        "audio": "Hi, it's Carla. I'd love to come tonight, though I have to wait for the landlord until seven thirty. Could we meet at eight instead?",
+        "prompt": "¿Qué propone Carla?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Reunirse a las 6:00 en su oficina."
+          },
+          {
+            "id": "b",
+            "text": "Juntarse a las 8:00 en vez de antes."
+          },
+          {
+            "id": "c",
+            "text": "Cancelar toda la semana."
+          }
+        ],
+        "correctOptionId": "b",
+        "evidence": "«Could we meet at eight instead?»",
+        "errorCategory": "decisión_final",
+        "topicId": "rutinas-relaciones-vivienda"
+      },
+      {
+        "id": "diag-l3",
+        "part": "Listening · Vocabulario",
+        "skill": "listening",
+        "type": "mc",
+        "audio": "You need a doctor's prescription before picking up those tablets at the pharmacy.",
+        "prompt": "¿Qué necesitas llevar a la farmacia?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Una receta médica."
+          },
+          {
+            "id": "b",
+            "text": "Una receta de cocina."
+          },
+          {
+            "id": "c",
+            "text": "Un comprobante de viaje."
+          }
+        ],
+        "correctOptionId": "a",
+        "evidence": "«prescription» = receta médica.",
+        "errorCategory": "vocabulario",
+        "topicId": "salud-y-habitos"
+      },
+      {
+        "id": "diag-l4",
+        "part": "Listening · Condición",
+        "skill": "listening",
+        "type": "mc",
+        "audio": "You can return the jacket within ten days as long as the price tag is still attached.",
+        "prompt": "¿Qué condición debes respetar para devolver la chaqueta?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Devolverla en menos de dos horas."
+          },
+          {
+            "id": "b",
+            "text": "Pagar un cargo por cambio."
+          },
+          {
+            "id": "c",
+            "text": "Mantener la etiqueta puesta."
+          }
+        ],
+        "correctOptionId": "c",
+        "evidence": "«as long as the price tag is still attached.»",
+        "errorCategory": "condición",
+        "topicId": "compras-comida-y-servicios"
+      }
+    ],
+    "writingPrompt": {
+      "id": "diag-w1",
+      "prompt": "Responde en 40–60 palabras: un amigo te invita al cine el viernes, pero tienes una prueba el sábado temprano. Agradece, explica por qué no puedes y propón otro día."
+    },
+    "speakingPrompt": {
+      "id": "diag-s1",
+      "prompt": "Habla 45 segundos: compara estudiar en casa vs. estudiar en la biblioteca y justifica cuál prefieres.",
+      "peerTip": "Con otra persona: responde primero y deja que tu compañero te haga una pregunta de seguimiento."
+    }
+  },
+  "partPractice": {
+    "title": "Práctica guiada por partes oficiales",
+    "groups": [
+      {
+        "skill": "Reading (6 partes oficiales)",
+        "parts": [
+          {
+            "id": "pp-r1",
+            "name": "Parte 1 · Avisos cortos",
+            "desc": "Interpreta mensajes, carteles y correos breves detectando condiciones.",
+            "sampleId": "b1ma-r1-1"
+          },
+          {
+            "id": "pp-r2",
+            "name": "Parte 2 · Emparejamiento (5 ↔ 8)",
+            "desc": "Relaciona necesidades concretas con opciones sin caer en distractores parciales.",
+            "sampleId": "b1ma-r2-1"
+          },
+          {
+            "id": "pp-r3",
+            "name": "Parte 3 · Comprensión larga",
+            "desc": "Distingue idea principal, actitud y evolución de una experiencia.",
+            "sampleId": "b1ma-r3-1"
+          },
+          {
+            "id": "pp-r4",
+            "name": "Parte 4 · Texto con huecos",
+            "desc": "Usa cohesión, pronombres y conectores para reinsertar oraciones.",
+            "sampleId": "b1ma-r4-1"
+          },
+          {
+            "id": "pp-r5",
+            "name": "Parte 5 · Cloze múltiple",
+            "desc": "Elige colocaciones y phrasal verbs precisos en contexto.",
+            "sampleId": "b1ma-r5-1"
+          },
+          {
+            "id": "pp-r6",
+            "name": "Parte 6 · Open cloze",
+            "desc": "Completa un hueco con una sola palabra gramatical.",
+            "sampleId": "b1ma-r6-1"
+          }
+        ]
+      },
+      {
+        "skill": "Listening (4 partes oficiales)",
+        "parts": [
+          {
+            "id": "pp-l1",
+            "name": "Parte 1 · Grabaciones breves",
+            "desc": "Distingue propuesta inicial vs. decisión confirmada.",
+            "sampleId": "b1ma-l1-1"
+          },
+          {
+            "id": "pp-l2",
+            "name": "Parte 2 · Diálogos cortos",
+            "desc": "Reconoce postura, acuerdo e intención entre dos hablantes.",
+            "sampleId": "b1ma-l2-1"
+          },
+          {
+            "id": "pp-l3",
+            "name": "Parte 3 · Monólogo con huecos",
+            "desc": "Anota datos puntuales (hora, precio, lugar, día).",
+            "sampleId": "b1ma-l3-1"
+          },
+          {
+            "id": "pp-l4",
+            "name": "Parte 4 · Entrevista",
+            "desc": "Sigue razones, experiencias y condiciones de un entrevistado.",
+            "sampleId": "b1ma-l4-1"
+          }
+        ]
+      },
+      {
+        "skill": "Writing (2 partes oficiales)",
+        "parts": [
+          {
+            "id": "pp-w1",
+            "name": "Parte 1 · Email (~100 palabras)",
+            "desc": "Responde a un mensaje cubriendo las cuatro notas pedidas.",
+            "sampleId": "b1ma-w1"
+          },
+          {
+            "id": "pp-w2",
+            "name": "Parte 2 · Artículo o historia (~100 palabras)",
+            "desc": "Elige una de dos consignas y organiza párrafos claros.",
+            "sampleId": "b1ma-w2"
+          }
+        ]
+      },
+      {
+        "skill": "Speaking (4 partes oficiales)",
+        "parts": [
+          {
+            "id": "pp-s1",
+            "name": "Parte 1 · Preguntas personales",
+            "desc": "Responde sobre rutina, viajes y experiencias recientes.",
+            "sampleId": "b1ma-s1"
+          },
+          {
+            "id": "pp-s2",
+            "name": "Parte 2 · Descripción de foto",
+            "desc": "Describe personas, lugar y acciones durante ~1 min.",
+            "sampleId": "b1ma-s2"
+          },
+          {
+            "id": "pp-s3",
+            "name": "Parte 3 · Decisión en pareja (simulada)",
+            "desc": "Simulación individual + consigna para practicar con otra persona.",
+            "sampleId": "b1ma-s3"
+          },
+          {
+            "id": "pp-s4",
+            "name": "Parte 4 · Conversación general",
+            "desc": "Opina, compara y justifica preferencias.",
+            "sampleId": "b1ma-s4"
+          }
+        ]
+      }
+    ]
+  },
+  "mocks": {
+    "A": {
+      "id": "mock-a",
+      "title": "Simulacro B1 Preliminary · Forma A",
+      "disclaimer": "Forma inédita y comparable orientada al formato oficial vigente de Cambridge B1 Preliminary (sin afiliación oficial).",
+      "papers": {
+        "reading": {
+          "title": "Reading",
+          "minutes": 45,
+          "partsCount": 6,
+          "items": [
+            {
+              "id": "b1ma-r1-1",
+              "part": "P1 · Avisos cortos",
+              "skill": "reading",
+              "type": "mc",
+              "text": "LIBRARY NOTICE: Laptops may be charged at desks 1–10 only. Please do not leave cables across the aisle.",
+              "prompt": "¿Qué indica el aviso?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Está prohibido usar computadores en toda la biblioteca."
+                },
+                {
+                  "id": "b",
+                  "text": "Solo el personal puede prestar enchufes y cargadores largos."
+                },
+                {
+                  "id": "c",
+                  "text": "Puedes cargar portátiles en mesas 1 a 10."
+                }
+              ],
+              "correctOptionId": "c",
+              "evidence": "«Laptops may be charged at desks 1–10 only.»",
+              "errorCategory": "condición",
+              "topicId": "ciudad-y-tecnologia",
+              "hint": "Fíjate en la palabra 'only'."
+            },
+            {
+              "id": "b1ma-r1-2",
+              "part": "P1 · Avisos cortos",
+              "skill": "reading",
+              "type": "mc",
+              "text": "Message from Ana: Sam, the 14:20 coach is full. I booked us on the 14:55 instead — wait by exit B.",
+              "prompt": "¿Por qué cambió la hora del viaje?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "La salida B permanecerá cerrada hasta el anochecer."
+                },
+                {
+                  "id": "b",
+                  "text": "El bus anterior no tenía asientos libres."
+                },
+                {
+                  "id": "c",
+                  "text": "Sam llamó antes pidiendo salir una hora más tarde."
+                }
+              ],
+              "correctOptionId": "b",
+              "evidence": "«the 14:20 coach is full. I booked us on the 14:55 instead»",
+              "errorCategory": "decisión_final",
+              "topicId": "viajes-y-transporte",
+              "hint": "Distingue la causa del cambio."
+            },
+            {
+              "id": "b1ma-r1-3",
+              "part": "P1 · Avisos cortos",
+              "skill": "reading",
+              "type": "mc",
+              "text": "SWIMMING POOL: Lockers require a £1 coin, which is returned when you unlock the door.",
+              "prompt": "¿Qué ocurre con la moneda de £1?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Se devuelve al abrir el casillero."
+                },
+                {
+                  "id": "b",
+                  "text": "Paga el arriendo obligatorio del traje de baño."
+                },
+                {
+                  "id": "c",
+                  "text": "Se cobra como recargo por llegar después de tiempo."
+                }
+              ],
+              "correctOptionId": "a",
+              "evidence": "«which is returned when you unlock the door.»",
+              "errorCategory": "condición",
+              "topicId": "ocio-y-deporte",
+              "hint": "Observa el verbo 'returned'."
+            },
+            {
+              "id": "b1ma-r1-4",
+              "part": "P1 · Avisos cortos",
+              "skill": "reading",
+              "type": "mc",
+              "text": "BAKERY SIGN: Fresh rye bread arrives daily at 9 a.m. After 5 p.m., remaining loaves are half price.",
+              "prompt": "¿Cuándo cuesta menos el pan?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Justo al abrir la panadería a las nueve."
+                },
+                {
+                  "id": "b",
+                  "text": "Únicamente los domingos por la tarde temprano."
+                },
+                {
+                  "id": "c",
+                  "text": "Después de las cinco de la tarde."
+                }
+              ],
+              "correctOptionId": "c",
+              "evidence": "«After 5 p.m., remaining loaves are half price.»",
+              "errorCategory": "condición",
+              "topicId": "compras-comida-y-servicios",
+              "hint": "Busca 'half price'."
+            },
+            {
+              "id": "b1ma-r1-5",
+              "part": "P1 · Avisos cortos",
+              "skill": "reading",
+              "type": "mc",
+              "text": "EMAIL — IT Desk: Please install tonight's security update and restart your laptop before tomorrow's meeting.",
+              "prompt": "¿Qué pide hacer el equipo de soporte?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Dejar el equipo portátil encendido en el tercer piso."
+                },
+                {
+                  "id": "b",
+                  "text": "Actualizar y reiniciar antes de la reunión."
+                },
+                {
+                  "id": "c",
+                  "text": "Eliminar las contraseñas guardadas antes del viernes."
+                }
+              ],
+              "correctOptionId": "b",
+              "evidence": "«install tonight's security update and restart your laptop before tomorrow's meeting.»",
+              "errorCategory": "idea_principal",
+              "topicId": "ciudad-y-tecnologia",
+              "hint": "Son dos acciones en secuencia."
+            },
+            {
+              "id": "b1ma-r2-1",
+              "part": "P2 · Emparejamiento",
+              "skill": "reading",
+              "type": "mc",
+              "text": "A. Riverwalk Café (quiet Wi-Fi, open 7–20) · B. City Climbing Gym (evening beginner classes) · C. Oakwood Hostel (shared kitchen, near station) · D. Harbor Museum (free entry Sundays, photo show) · E. Green Market (local fruit, Saturdays only) · F. Night Bike Club (fast group rides, lights required) · G. Central Language Hub (conversation pairs, Tuesday evenings) · H. Coast Ferry Tour (morning wildlife trips, waterproof jackets supplied)",
+              "prompt": "1. Nora necesita un lugar tranquilo con internet para repasar apuntes temprano.",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "F. Night Bike Club"
+                },
+                {
+                  "id": "b",
+                  "text": "E. Green Market"
+                },
+                {
+                  "id": "c",
+                  "text": "A. Riverwalk Café"
+                },
+                {
+                  "id": "d",
+                  "text": "B. City Climbing Gym"
+                }
+              ],
+              "correctOptionId": "c",
+              "evidence": "A ofrece «quiet Wi-Fi, open 7–20».",
+              "errorCategory": "condición",
+              "topicId": "estudios-y-trabajo"
+            },
+            {
+              "id": "b1ma-r2-2",
+              "part": "P2 · Emparejamiento",
+              "skill": "reading",
+              "type": "mc",
+              "text": "A. Riverwalk Café (quiet Wi-Fi, open 7–20) · B. City Climbing Gym (evening beginner classes) · C. Oakwood Hostel (shared kitchen, near station) · D. Harbor Museum (free entry Sundays, photo show) · E. Green Market (local fruit, Saturdays only) · F. Night Bike Club (fast group rides, lights required) · G. Central Language Hub (conversation pairs, Tuesday evenings) · H. Coast Ferry Tour (morning wildlife trips, waterproof jackets supplied)",
+              "prompt": "2. Mateo busca empezar a escalar por las tardes sin experiencia previa.",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "D. Harbor Museum"
+                },
+                {
+                  "id": "b",
+                  "text": "B. City Climbing Gym"
+                },
+                {
+                  "id": "c",
+                  "text": "F. Night Bike Club"
+                },
+                {
+                  "id": "d",
+                  "text": "C. Oakwood Hostel"
+                }
+              ],
+              "correctOptionId": "b",
+              "evidence": "B incluye «evening beginner classes».",
+              "errorCategory": "condición",
+              "topicId": "ocio-y-deporte"
+            },
+            {
+              "id": "b1ma-r2-3",
+              "part": "P2 · Emparejamiento",
+              "skill": "reading",
+              "type": "mc",
+              "text": "A. Riverwalk Café (quiet Wi-Fi, open 7–20) · B. City Climbing Gym (evening beginner classes) · C. Oakwood Hostel (shared kitchen, near station) · D. Harbor Museum (free entry Sundays, photo show) · E. Green Market (local fruit, Saturdays only) · F. Night Bike Club (fast group rides, lights required) · G. Central Language Hub (conversation pairs, Tuesday evenings) · H. Coast Ferry Tour (morning wildlife trips, waterproof jackets supplied)",
+              "prompt": "3. Sara viaja en tren y prefiere cocinar su propia cena cerca de la estación.",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "C. Oakwood Hostel"
+                },
+                {
+                  "id": "b",
+                  "text": "H. Coast Ferry Tour"
+                },
+                {
+                  "id": "c",
+                  "text": "A. Riverwalk Café"
+                },
+                {
+                  "id": "d",
+                  "text": "E. Green Market"
+                }
+              ],
+              "correctOptionId": "a",
+              "evidence": "C tiene «shared kitchen, near station».",
+              "errorCategory": "condición",
+              "topicId": "viajes-y-transporte"
+            },
+            {
+              "id": "b1ma-r2-4",
+              "part": "P2 · Emparejamiento",
+              "skill": "reading",
+              "type": "mc",
+              "text": "A. Riverwalk Café (quiet Wi-Fi, open 7–20) · B. City Climbing Gym (evening beginner classes) · C. Oakwood Hostel (shared kitchen, near station) · D. Harbor Museum (free entry Sundays, photo show) · E. Green Market (local fruit, Saturdays only) · F. Night Bike Club (fast group rides, lights required) · G. Central Language Hub (conversation pairs, Tuesday evenings) · H. Coast Ferry Tour (morning wildlife trips, waterproof jackets supplied)",
+              "prompt": "4. David quiere practicar inglés hablando con otra persona los martes por la tarde.",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "D. Harbor Museum"
+                },
+                {
+                  "id": "b",
+                  "text": "A. Riverwalk Café"
+                },
+                {
+                  "id": "c",
+                  "text": "B. City Climbing Gym"
+                },
+                {
+                  "id": "d",
+                  "text": "G. Central Language Hub"
+                }
+              ],
+              "correctOptionId": "d",
+              "evidence": "G organiza «conversation pairs, Tuesday evenings».",
+              "errorCategory": "condición",
+              "topicId": "estudios-y-trabajo"
+            },
+            {
+              "id": "b1ma-r2-5",
+              "part": "P2 · Emparejamiento",
+              "skill": "reading",
+              "type": "mc",
+              "text": "A. Riverwalk Café (quiet Wi-Fi, open 7–20) · B. City Climbing Gym (evening beginner classes) · C. Oakwood Hostel (shared kitchen, near station) · D. Harbor Museum (free entry Sundays, photo show) · E. Green Market (local fruit, Saturdays only) · F. Night Bike Club (fast group rides, lights required) · G. Central Language Hub (conversation pairs, Tuesday evenings) · H. Coast Ferry Tour (morning wildlife trips, waterproof jackets supplied)",
+              "prompt": "5. Lucía desea ver fauna marina sin preocuparse de llevar ropa impermeable.",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "F. Night Bike Club"
+                },
+                {
+                  "id": "b",
+                  "text": "C. Oakwood Hostel"
+                },
+                {
+                  "id": "c",
+                  "text": "H. Coast Ferry Tour"
+                },
+                {
+                  "id": "d",
+                  "text": "E. Green Market"
+                }
+              ],
+              "correctOptionId": "c",
+              "evidence": "H incluye «wildlife trips, waterproof jackets supplied».",
+              "errorCategory": "condición",
+              "topicId": "clima-y-entorno"
+            },
+            {
+              "id": "b1ma-r3-1",
+              "part": "P3 · Comprensión larga",
+              "skill": "reading",
+              "type": "mc",
+              "text": "Last autumn, Priya switched from driving forty minutes to taking a regional train and folding bike. At first, she worried about winter rain and missing connections. However, after checking the live departure board daily, she realized the train stayed on time most weeks. More importantly, she started reading novels during the ride and felt far less stressed on arrival. Although the monthly rail pass cost slightly more than petrol, she saved money on downtown parking.",
+              "prompt": "1. ¿Qué preocupaba a Priya al comienzo del cambio?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "La lluvia invernal y perder conexiones."
+                },
+                {
+                  "id": "b",
+                  "text": "El peso de las novelas dentro de su mochila."
+                },
+                {
+                  "id": "c",
+                  "text": "Que el tren no aceptara pagos con tarjeta."
+                }
+              ],
+              "correctOptionId": "a",
+              "evidence": "«she worried about winter rain and missing connections.»",
+              "errorCategory": "idea_principal",
+              "topicId": "viajes-y-transporte"
+            },
+            {
+              "id": "b1ma-r3-2",
+              "part": "P3 · Comprensión larga",
+              "skill": "reading",
+              "type": "mc",
+              "text": "Consulta el mismo texto de la Parte 3.",
+              "prompt": "2. ¿Qué descubrió al revisar el panel en vivo?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Había interrupciones fuertes todos los días lunes."
+                },
+                {
+                  "id": "b",
+                  "text": "El viaje duraba el doble de tiempo que en auto."
+                },
+                {
+                  "id": "c",
+                  "text": "El tren era puntual la mayoría de las semanas."
+                }
+              ],
+              "correctOptionId": "c",
+              "evidence": "«she realized the train stayed on time most weeks.»",
+              "errorCategory": "decisión_final",
+              "topicId": "viajes-y-transporte"
+            },
+            {
+              "id": "b1ma-r3-3",
+              "part": "P3 · Comprensión larga",
+              "skill": "reading",
+              "type": "mc",
+              "text": "Consulta el mismo texto de la Parte 3.",
+              "prompt": "3. ¿Qué ventaja personal destaca Priya?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Adelantar reuniones de trabajo durante el trayecto."
+                },
+                {
+                  "id": "b",
+                  "text": "Leer novelas y llegar menos estresada."
+                },
+                {
+                  "id": "c",
+                  "text": "Conversar siempre con distintos conductores del tren."
+                }
+              ],
+              "correctOptionId": "b",
+              "evidence": "«started reading novels... felt far less stressed on arrival.»",
+              "errorCategory": "vocabulario",
+              "topicId": "salud-y-habitos"
+            },
+            {
+              "id": "b1ma-r3-4",
+              "part": "P3 · Comprensión larga",
+              "skill": "reading",
+              "type": "mc",
+              "text": "Consulta el mismo texto de la Parte 3.",
+              "prompt": "4. ¿Cómo se compararon los gastos?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "El pase costó algo más que la bencina, pero ahorró estacionamiento."
+                },
+                {
+                  "id": "b",
+                  "text": "El tren costó la mitad que la bencina y ofreció asientos reservados."
+                },
+                {
+                  "id": "c",
+                  "text": "Gastó mucho más en estacionamientos porque dejó el auto todo el día."
+                }
+              ],
+              "correctOptionId": "a",
+              "evidence": "«rail pass cost slightly more than petrol, she saved money on downtown parking.»",
+              "errorCategory": "condición",
+              "topicId": "compras-comida-y-servicios"
+            },
+            {
+              "id": "b1ma-r3-5",
+              "part": "P3 · Comprensión larga",
+              "skill": "reading",
+              "type": "mc",
+              "text": "Consulta el mismo texto de la Parte 3.",
+              "prompt": "5. ¿Cuál sería el mejor título para el texto?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Cómo reparar una bicicleta plegable paso a paso."
+                },
+                {
+                  "id": "b",
+                  "text": "Historia completa de los trenes de la zona costera."
+                },
+                {
+                  "id": "c",
+                  "text": "Por qué dejar el auto mejoró mi trayecto diario."
+                }
+              ],
+              "correctOptionId": "c",
+              "evidence": "Resume todo el recorrido desde la duda inicial hasta el beneficio.",
+              "errorCategory": "idea_principal",
+              "topicId": "viajes-y-transporte"
+            },
+            {
+              "id": "b1ma-r4-1",
+              "part": "P4 · Texto con huecos",
+              "skill": "reading",
+              "type": "mc",
+              "prompt": "Completa el hueco 1: «Before buying a new phone, check your old battery first. ___ Often a cheap battery swap solves the slowdown.»",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Always sell your old phone in December."
+                },
+                {
+                  "id": "b",
+                  "text": "Most batteries charge faster in cold rain."
+                },
+                {
+                  "id": "c",
+                  "text": "Many people replace devices too soon."
+                }
+              ],
+              "correctOptionId": "c",
+              "evidence": "Conecta con 'check your old battery' y 'solves the slowdown'.",
+              "errorCategory": "gramática_cohesión",
+              "topicId": "ciudad-y-tecnologia"
+            },
+            {
+              "id": "b1ma-r4-2",
+              "part": "P4 · Texto con huecos",
+              "skill": "reading",
+              "type": "mc",
+              "prompt": "Completa el hueco 2: «___ Otherwise, important photos could disappear during an update.»",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Usually older updates remove every contact."
+                },
+                {
+                  "id": "b",
+                  "text": "Always create a backup before updating."
+                },
+                {
+                  "id": "c",
+                  "text": "Never restart a phone while plugged in."
+                }
+              ],
+              "correctOptionId": "b",
+              "evidence": "'Otherwise' anuncia la consecuencia de no respaldar.",
+              "errorCategory": "condición",
+              "topicId": "ciudad-y-tecnologia"
+            },
+            {
+              "id": "b1ma-r4-3",
+              "part": "P4 · Texto con huecos",
+              "skill": "reading",
+              "type": "mc",
+              "prompt": "Completa el hueco 3: «Keep only the apps you open every week. ___»",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Removing unused ones frees memory and cuts distractions."
+                },
+                {
+                  "id": "b",
+                  "text": "Opening extra tabs every evening keeps phones noticeably faster."
+                },
+                {
+                  "id": "c",
+                  "text": "Moving icons to another screen deletes temporary files automatically."
+                }
+              ],
+              "correctOptionId": "a",
+              "evidence": "Cohesión directa con 'unused ones' -> 'apps'.",
+              "errorCategory": "gramática_cohesión",
+              "topicId": "ciudad-y-tecnologia"
+            },
+            {
+              "id": "b1ma-r4-4",
+              "part": "P4 · Texto con huecos",
+              "skill": "reading",
+              "type": "mc",
+              "prompt": "Completa el hueco 4: «If a website freezes, reload it once. ___»",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "If that happens, buy another router before waiting longer."
+                },
+                {
+                  "id": "b",
+                  "text": "Even then, leave twenty heavy tabs running all afternoon."
+                },
+                {
+                  "id": "c",
+                  "text": "When it still fails, clear cached files or restart."
+                }
+              ],
+              "correctOptionId": "c",
+              "evidence": "Secuencia lógica de diagnóstico tras recargar.",
+              "errorCategory": "gramática_cohesión",
+              "topicId": "ciudad-y-tecnologia"
+            },
+            {
+              "id": "b1ma-r4-5",
+              "part": "P4 · Texto con huecos",
+              "skill": "reading",
+              "type": "mc",
+              "prompt": "Completa el hueco 5: «Finally, use a strong password manager. ___»",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "For example, reusing one short word simplifies daily logins everywhere."
+                },
+                {
+                  "id": "b",
+                  "text": "That way every account stays unique and easier to protect."
+                },
+                {
+                  "id": "c",
+                  "text": "Otherwise, sharing passwords over email prevents losing access next month."
+                }
+              ],
+              "correctOptionId": "b",
+              "evidence": "'That way' explica el beneficio del gestor de contraseñas.",
+              "errorCategory": "gramática_cohesión",
+              "topicId": "ciudad-y-tecnologia"
+            },
+            {
+              "id": "b1ma-r5-1",
+              "part": "P5 · Cloze múltiple",
+              "skill": "reading",
+              "type": "mc",
+              "prompt": "Choose the best word: «She worked hard to ___ her speaking goal.»",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "avoid"
+                },
+                {
+                  "id": "b",
+                  "text": "cancel"
+                },
+                {
+                  "id": "c",
+                  "text": "borrow"
+                },
+                {
+                  "id": "d",
+                  "text": "achieve"
+                }
+              ],
+              "correctOptionId": "d",
+              "evidence": "Colocación natural: «achieve a goal».",
+              "errorCategory": "vocabulario",
+              "topicId": "estudios-y-trabajo"
+            },
+            {
+              "id": "b1ma-r5-2",
+              "part": "P5 · Cloze múltiple",
+              "skill": "reading",
+              "type": "mc",
+              "prompt": "Choose the best word: «Because the screen was faulty, I asked for a full ___.»",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "forecast"
+                },
+                {
+                  "id": "b",
+                  "text": "platform"
+                },
+                {
+                  "id": "c",
+                  "text": "refund"
+                },
+                {
+                  "id": "d",
+                  "text": "starter"
+                }
+              ],
+              "correctOptionId": "c",
+              "evidence": "Pedir devolución de dinero por falla: «full refund».",
+              "errorCategory": "vocabulario",
+              "topicId": "compras-comida-y-servicios"
+            },
+            {
+              "id": "b1ma-r5-3",
+              "part": "P5 · Cloze múltiple",
+              "skill": "reading",
+              "type": "mc",
+              "prompt": "Choose the best word: «He apologized ___ forgetting the PDF attachment.»",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "from"
+                },
+                {
+                  "id": "b",
+                  "text": "for"
+                },
+                {
+                  "id": "c",
+                  "text": "about"
+                },
+                {
+                  "id": "d",
+                  "text": "into"
+                }
+              ],
+              "correctOptionId": "b",
+              "evidence": "Patrón verbal: «apologize for + -ing».",
+              "errorCategory": "gramática_cohesión",
+              "topicId": "rutinas-relaciones-vivienda"
+            },
+            {
+              "id": "b1ma-r5-4",
+              "part": "P5 · Cloze múltiple",
+              "skill": "reading",
+              "type": "mc",
+              "prompt": "Choose the best word: «We can reschedule the visit ___ Friday if you prefer.»",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "to"
+                },
+                {
+                  "id": "b",
+                  "text": "at"
+                },
+                {
+                  "id": "c",
+                  "text": "by"
+                },
+                {
+                  "id": "d",
+                  "text": "of"
+                }
+              ],
+              "correctOptionId": "a",
+              "evidence": "Patrón verbal: «reschedule something to + day».",
+              "errorCategory": "gramática_cohesión",
+              "topicId": "rutinas-relaciones-vivienda"
+            },
+            {
+              "id": "b1ma-r5-5",
+              "part": "P5 · Cloze múltiple",
+              "skill": "reading",
+              "type": "mc",
+              "prompt": "Choose the best word: «Try to ___ down on sugary drinks before sleep.»",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "put"
+                },
+                {
+                  "id": "b",
+                  "text": "take"
+                },
+                {
+                  "id": "c",
+                  "text": "turn"
+                },
+                {
+                  "id": "d",
+                  "text": "cut"
+                }
+              ],
+              "correctOptionId": "d",
+              "evidence": "Phrasal verb B1: «cut down on» (reducir consumo).",
+              "errorCategory": "vocabulario",
+              "topicId": "salud-y-habitos"
+            },
+            {
+              "id": "b1ma-r5-6",
+              "part": "P5 · Cloze múltiple",
+              "skill": "reading",
+              "type": "mc",
+              "prompt": "Choose the best word: «You need a ___ to buy those antibiotics.»",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "receipt"
+                },
+                {
+                  "id": "b",
+                  "text": "timetable"
+                },
+                {
+                  "id": "c",
+                  "text": "prescription"
+                },
+                {
+                  "id": "d",
+                  "text": "recipe"
+                }
+              ],
+              "correctOptionId": "c",
+              "evidence": "Receta médica en inglés es «prescription», no «recipe».",
+              "errorCategory": "vocabulario",
+              "topicId": "salud-y-habitos"
+            },
+            {
+              "id": "b1ma-r6-1",
+              "part": "P6 · Open cloze",
+              "skill": "reading",
+              "type": "gap",
+              "prompt": "Write ONE word: «I have lived in this flat ___ three years.»",
+              "acceptedAnswers": [
+                "for"
+              ],
+              "evidence": "Duración se expresa con «for + period».",
+              "errorCategory": "gramática_cohesión",
+              "topicId": "rutinas-relaciones-vivienda"
+            },
+            {
+              "id": "b1ma-r6-2",
+              "part": "P6 · Open cloze",
+              "skill": "reading",
+              "type": "gap",
+              "prompt": "Write ONE word: «If we leave earlier, we ___ avoid the worst traffic.»",
+              "acceptedAnswers": [
+                "will",
+                "'ll"
+              ],
+              "evidence": "Primer condicional: «If + present, will + verb».",
+              "errorCategory": "gramática_cohesión",
+              "topicId": "viajes-y-transporte"
+            },
+            {
+              "id": "b1ma-r6-3",
+              "part": "P6 · Open cloze",
+              "skill": "reading",
+              "type": "gap",
+              "prompt": "Write ONE word: «The coat arrived torn, ___ I asked for a refund.»",
+              "acceptedAnswers": [
+                "so"
+              ],
+              "evidence": "Consecuencia directa entre cláusulas: «so».",
+              "errorCategory": "gramática_cohesión",
+              "topicId": "compras-comida-y-servicios"
+            },
+            {
+              "id": "b1ma-r6-4",
+              "part": "P6 · Open cloze",
+              "skill": "reading",
+              "type": "gap",
+              "prompt": "Write ONE word: «She is interested ___ joining the photography club.»",
+              "acceptedAnswers": [
+                "in"
+              ],
+              "evidence": "Colocación: «interested in + -ing».",
+              "errorCategory": "gramática_cohesión",
+              "topicId": "ocio-y-deporte"
+            },
+            {
+              "id": "b1ma-r6-5",
+              "part": "P6 · Open cloze",
+              "skill": "reading",
+              "type": "gap",
+              "prompt": "Write ONE word: «This cable is cheaper ___ the official one.»",
+              "acceptedAnswers": [
+                "than"
+              ],
+              "evidence": "Comparativo de superioridad: «cheaper than».",
+              "errorCategory": "gramática_cohesión",
+              "topicId": "ciudad-y-tecnologia"
+            },
+            {
+              "id": "b1ma-r6-6",
+              "part": "P6 · Open cloze",
+              "skill": "reading",
+              "type": "gap",
+              "prompt": "Write ONE word: «Could you tell me ___ the next bus arrives?»",
+              "acceptedAnswers": [
+                "when"
+              ],
+              "evidence": "Pregunta indirecta sobre hora: «when».",
+              "errorCategory": "gramática_cohesión",
+              "topicId": "viajes-y-transporte"
+            }
+          ]
+        },
+        "listening": {
+          "title": "Listening",
+          "minutes": 30,
+          "partsCount": 4,
+          "audioPlays": 2,
+          "items": [
+            {
+              "id": "b1ma-l1-1",
+              "part": "P1 · Grabaciones breves",
+              "skill": "listening",
+              "type": "mc",
+              "audio": "The ten fifteen train to Harbor City is delayed. Please board at ten forty from platform four.",
+              "prompt": "¿A qué hora sale el tren finalmente?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "10:15"
+                },
+                {
+                  "id": "b",
+                  "text": "10:25"
+                },
+                {
+                  "id": "c",
+                  "text": "10:40"
+                }
+              ],
+              "correctOptionId": "c",
+              "evidence": "«Please board at ten forty from platform four.»",
+              "errorCategory": "decisión_final",
+              "topicId": "viajes-y-transporte"
+            },
+            {
+              "id": "b1ma-l1-2",
+              "part": "P1 · Grabaciones breves",
+              "skill": "listening",
+              "type": "mc",
+              "audio": "I wanted to buy the blue jacket, yet they only had my size in green, so I took the green one.",
+              "prompt": "¿De qué color compró la chaqueta?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Azul"
+                },
+                {
+                  "id": "b",
+                  "text": "Verde"
+                },
+                {
+                  "id": "c",
+                  "text": "Negra"
+                }
+              ],
+              "correctOptionId": "b",
+              "evidence": "«so I took the green one.»",
+              "errorCategory": "decisión_final",
+              "topicId": "compras-comida-y-servicios"
+            },
+            {
+              "id": "b1ma-l1-3",
+              "part": "P1 · Grabaciones breves",
+              "skill": "listening",
+              "type": "mc",
+              "audio": "Let's meet outside the post office at six thirty, right opposite the public library.",
+              "prompt": "¿Dónde acordaron encontrarse?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Frente a la oficina postal."
+                },
+                {
+                  "id": "b",
+                  "text": "Dentro del gimnasio."
+                },
+                {
+                  "id": "c",
+                  "text": "En la parada del aeropuerto."
+                }
+              ],
+              "correctOptionId": "a",
+              "evidence": "«meet outside the post office at six thirty»",
+              "errorCategory": "idea_principal",
+              "topicId": "ciudad-y-tecnologia"
+            },
+            {
+              "id": "b1ma-l1-4",
+              "part": "P1 · Grabaciones breves",
+              "skill": "listening",
+              "type": "mc",
+              "audio": "Your dentist appointment moved from Tuesday morning to Wednesday at eleven fifteen.",
+              "prompt": "¿Cuándo quedó la cita dental?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Martes por la mañana"
+                },
+                {
+                  "id": "b",
+                  "text": "Jueves a las 11:15"
+                },
+                {
+                  "id": "c",
+                  "text": "Miércoles a las 11:15"
+                }
+              ],
+              "correctOptionId": "c",
+              "evidence": "«moved... to Wednesday at eleven fifteen.»",
+              "errorCategory": "decisión_final",
+              "topicId": "salud-y-habitos"
+            },
+            {
+              "id": "b1ma-l1-5",
+              "part": "P1 · Grabaciones breves",
+              "skill": "listening",
+              "type": "mc",
+              "audio": "We planned a picnic in the park, though the forecast predicts thunderstorms after three, so let's visit the museum instead.",
+              "prompt": "¿Qué harán finalmente?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Almorzar afuera."
+                },
+                {
+                  "id": "b",
+                  "text": "Ir al museo."
+                },
+                {
+                  "id": "c",
+                  "text": "Salir en bici."
+                }
+              ],
+              "correctOptionId": "b",
+              "evidence": "«so let's visit the museum instead.»",
+              "errorCategory": "decisión_final",
+              "topicId": "clima-y-entorno"
+            },
+            {
+              "id": "b1ma-l1-6",
+              "part": "P1 · Grabaciones breves",
+              "skill": "listening",
+              "type": "mc",
+              "audio": "Please bring a reusable bottle; plastic cups are no longer sold at the sports center.",
+              "prompt": "¿Qué debe llevar la persona?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Una botella reutilizable."
+                },
+                {
+                  "id": "b",
+                  "text": "Vasos plásticos propios."
+                },
+                {
+                  "id": "c",
+                  "text": "Dos toallas adicionales."
+                }
+              ],
+              "correctOptionId": "a",
+              "evidence": "«Please bring a reusable bottle»",
+              "errorCategory": "condición",
+              "topicId": "clima-y-entorno"
+            },
+            {
+              "id": "b1ma-l1-7",
+              "part": "P1 · Grabaciones breves",
+              "skill": "listening",
+              "type": "mc",
+              "audio": "To apply, spreadsheet skills are required, while a second language is simply an advantage.",
+              "prompt": "¿Qué es obligatorio?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Hablar dos idiomas extra."
+                },
+                {
+                  "id": "b",
+                  "text": "Tener cinco años previos."
+                },
+                {
+                  "id": "c",
+                  "text": "Saber hojas de cálculo."
+                }
+              ],
+              "correctOptionId": "c",
+              "evidence": "«spreadsheet skills are required»",
+              "errorCategory": "condición",
+              "topicId": "estudios-y-trabajo"
+            },
+            {
+              "id": "b1ma-l2-1",
+              "part": "P2 · Diálogos cortos",
+              "skill": "listening",
+              "type": "mc",
+              "audio": "Running outside is free, true, yet rain is forecast all week. Good point — indoor swimming costs more, but we won't miss sessions.",
+              "prompt": "¿Por qué eligen natación bajo techo?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Porque cuesta mucho menos."
+                },
+                {
+                  "id": "b",
+                  "text": "Evitar cancelar por lluvia."
+                },
+                {
+                  "id": "c",
+                  "text": "Porque no exige inscribirse."
+                }
+              ],
+              "correctOptionId": "b",
+              "evidence": "«rain is forecast all week... won't miss sessions.»",
+              "errorCategory": "decisión_final",
+              "topicId": "ocio-y-deporte"
+            },
+            {
+              "id": "b1ma-l2-2",
+              "part": "P2 · Diálogos cortos",
+              "skill": "listening",
+              "type": "mc",
+              "audio": "Do you want a full refund for the sweater? Actually, I like the style; I just need a medium instead of small.",
+              "prompt": "¿Qué solución prefiere el cliente?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Cambiarlo por talla mediana."
+                },
+                {
+                  "id": "b",
+                  "text": "Recuperar todo el dinero hoy."
+                },
+                {
+                  "id": "c",
+                  "text": "Comprar el mismo en otro color."
+                }
+              ],
+              "correctOptionId": "a",
+              "evidence": "«I just need a medium instead of small.»",
+              "errorCategory": "vocabulario",
+              "topicId": "compras-comida-y-servicios"
+            },
+            {
+              "id": "b1ma-l2-3",
+              "part": "P2 · Diálogos cortos",
+              "skill": "listening",
+              "type": "mc",
+              "audio": "My landlord says the plumber arrives at seven, so I can't leave the flat empty. Let's push dinner to eight thirty.",
+              "prompt": "¿Por qué se atrasa la cena?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Tiene un examen tarde ese día."
+                },
+                {
+                  "id": "b",
+                  "text": "Perdió el último tren disponible."
+                },
+                {
+                  "id": "c",
+                  "text": "Debe esperar al gasfiter en casa."
+                }
+              ],
+              "correctOptionId": "c",
+              "evidence": "«the plumber arrives at seven, so I can't leave the flat empty.»",
+              "errorCategory": "idea_principal",
+              "topicId": "rutinas-relaciones-vivienda"
+            },
+            {
+              "id": "b1ma-l2-4",
+              "part": "P2 · Diálogos cortos",
+              "skill": "listening",
+              "type": "mc",
+              "audio": "The app kept freezing whenever I opened PDFs, but installing yesterday's update solved it completely.",
+              "prompt": "¿Qué solucionó el problema técnico?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Borrar todas las imágenes."
+                },
+                {
+                  "id": "b",
+                  "text": "Instalar la actualización."
+                },
+                {
+                  "id": "c",
+                  "text": "Cambiar su clave personal."
+                }
+              ],
+              "correctOptionId": "b",
+              "evidence": "«installing yesterday's update solved it completely.»",
+              "errorCategory": "decisión_final",
+              "topicId": "ciudad-y-tecnologia"
+            },
+            {
+              "id": "b1ma-l2-5",
+              "part": "P2 · Diálogos cortos",
+              "skill": "listening",
+              "type": "mc",
+              "audio": "If you tidy up the living room, I'll take down the recycling and pick up milk. That sounds fair!",
+              "prompt": "¿Cómo se reparten las tareas?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Uno ordena la sala y el otro baja el reciclaje."
+                },
+                {
+                  "id": "b",
+                  "text": "Ambos se quedan ordenando juntos toda la cocina hoy."
+                },
+                {
+                  "id": "c",
+                  "text": "Ninguno sale a comprar leche sino hasta el próximo lunes."
+                }
+              ],
+              "correctOptionId": "a",
+              "evidence": "«If you tidy up... I'll take down the recycling»",
+              "errorCategory": "condición",
+              "topicId": "rutinas-relaciones-vivienda"
+            },
+            {
+              "id": "b1ma-l2-6",
+              "part": "P2 · Diálogos cortos",
+              "skill": "listening",
+              "type": "mc",
+              "audio": "Is the service charge already on the bill? No, tips are optional here, though ten percent is common.",
+              "prompt": "¿Qué ocurre con la propina?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Se agrega siempre un veinte extra."
+                },
+                {
+                  "id": "b",
+                  "text": "Debe pagarse solo en efectivo hoy."
+                },
+                {
+                  "id": "c",
+                  "text": "No está incluida y es opcional."
+                }
+              ],
+              "correctOptionId": "c",
+              "evidence": "«tips are optional here»",
+              "errorCategory": "condición",
+              "topicId": "compras-comida-y-servicios"
+            },
+            {
+              "id": "b1ma-l3-1",
+              "part": "P3 · Monólogo con huecos",
+              "skill": "listening",
+              "type": "gap",
+              "audio": "Welcome to our Saturday workshop. Doors open at nine thirty in room seven.",
+              "prompt": "Hora de apertura de puertas (en palabras o número):",
+              "acceptedAnswers": [
+                "9:30",
+                "nine thirty",
+                "9.30"
+              ],
+              "evidence": "«Doors open at nine thirty»",
+              "errorCategory": "condición",
+              "topicId": "estudios-y-trabajo"
+            },
+            {
+              "id": "b1ma-l3-2",
+              "part": "P3 · Monólogo con huecos",
+              "skill": "listening",
+              "type": "gap",
+              "audio": "Please bring a reusable notebook and one blue pen.",
+              "prompt": "Tipo de cuaderno sugerido (1 palabra en inglés):",
+              "acceptedAnswers": [
+                "reusable"
+              ],
+              "evidence": "«a reusable notebook»",
+              "errorCategory": "vocabulario",
+              "topicId": "clima-y-entorno"
+            },
+            {
+              "id": "b1ma-l3-3",
+              "part": "P3 · Monólogo con huecos",
+              "skill": "listening",
+              "type": "gap",
+              "audio": "The lunch break lasts forty minutes starting at noon.",
+              "prompt": "Duración del almuerzo (minutos):",
+              "acceptedAnswers": [
+                "40",
+                "forty",
+                "40 minutes"
+              ],
+              "evidence": "«lasts forty minutes»",
+              "errorCategory": "condición",
+              "topicId": "rutinas-relaciones-vivienda"
+            },
+            {
+              "id": "b1ma-l3-4",
+              "part": "P3 · Monólogo con huecos",
+              "skill": "listening",
+              "type": "gap",
+              "audio": "Tickets for students cost twelve pounds instead of twenty.",
+              "prompt": "Precio para estudiantes (número):",
+              "acceptedAnswers": [
+                "12",
+                "twelve",
+                "£12"
+              ],
+              "evidence": "«cost twelve pounds»",
+              "errorCategory": "condición",
+              "topicId": "compras-comida-y-servicios"
+            },
+            {
+              "id": "b1ma-l3-5",
+              "part": "P3 · Monólogo con huecos",
+              "skill": "listening",
+              "type": "gap",
+              "audio": "The museum exit is opposite the main station.",
+              "prompt": "Palabra que indica frente a (en inglés):",
+              "acceptedAnswers": [
+                "opposite"
+              ],
+              "evidence": "«opposite the main station»",
+              "errorCategory": "vocabulario",
+              "topicId": "ciudad-y-tecnologia"
+            },
+            {
+              "id": "b1ma-l3-6",
+              "part": "P3 · Monólogo con huecos",
+              "skill": "listening",
+              "type": "gap",
+              "audio": "Check our website for the digital certificate on Friday.",
+              "prompt": "Día en que estará el certificado:",
+              "acceptedAnswers": [
+                "friday"
+              ],
+              "evidence": "«certificate on Friday»",
+              "errorCategory": "decisión_final",
+              "topicId": "estudios-y-trabajo"
+            },
+            {
+              "id": "b1ma-l4-1",
+              "part": "P4 · Entrevista",
+              "skill": "listening",
+              "type": "mc",
+              "audio": "Interviewer: How did you first start volunteering? Guest: I wanted to meet neighbors after moving cities, and the repair café looked welcoming.",
+              "prompt": "¿Por qué empezó a ser voluntaria?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Era una exigencia formal de su trabajo."
+                },
+                {
+                  "id": "b",
+                  "text": "Buscaba arreglar su bicicleta recién comprada."
+                },
+                {
+                  "id": "c",
+                  "text": "Quería conocer vecinos tras mudarse."
+                }
+              ],
+              "correctOptionId": "c",
+              "evidence": "«wanted to meet neighbors after moving cities»",
+              "errorCategory": "idea_principal",
+              "topicId": "rutinas-relaciones-vivienda"
+            },
+            {
+              "id": "b1ma-l4-2",
+              "part": "P4 · Entrevista",
+              "skill": "listening",
+              "type": "mc",
+              "audio": "What surprised you most? Probably how many broken lamps simply needed a clean switch rather than expensive parts.",
+              "prompt": "¿Qué le sorprendió más?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Casi todos llevaban equipos totalmente nuevos y sellados."
+                },
+                {
+                  "id": "b",
+                  "text": "Muchas fallas se arreglan con limpieza simple."
+                },
+                {
+                  "id": "c",
+                  "text": "Nadie sabía manejar herramientas básicas de diagnóstico."
+                }
+              ],
+              "correctOptionId": "b",
+              "evidence": "«simply needed a clean switch»",
+              "errorCategory": "idea_principal",
+              "topicId": "ciudad-y-tecnologia"
+            },
+            {
+              "id": "b1ma-l4-3",
+              "part": "P4 · Entrevista",
+              "skill": "listening",
+              "type": "mc",
+              "audio": "Is it difficult for beginners? Not at all — experienced volunteers pair up with newcomers every session.",
+              "prompt": "¿Cómo apoyan a quienes empiezan?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Los emparejan con voluntarios con experiencia."
+                },
+                {
+                  "id": "b",
+                  "text": "Les solicitan presentar un título profesional."
+                },
+                {
+                  "id": "c",
+                  "text": "Les piden traer varios manuales técnicos propios."
+                }
+              ],
+              "correctOptionId": "a",
+              "evidence": "«pair up with newcomers every session.»",
+              "errorCategory": "condición",
+              "topicId": "estudios-y-trabajo"
+            },
+            {
+              "id": "b1ma-l4-4",
+              "part": "P4 · Entrevista",
+              "skill": "listening",
+              "type": "mc",
+              "audio": "How do you reduce waste? People now fix kettles and fans instead of throwing them away.",
+              "prompt": "¿Cómo reducen residuos?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Revendiendo cajas vacías de cartón por el barrio."
+                },
+                {
+                  "id": "b",
+                  "text": "Comprando solo envases plásticos de un único uso."
+                },
+                {
+                  "id": "c",
+                  "text": "Reparando electrodomésticos en vez de botarlos."
+                }
+              ],
+              "correctOptionId": "c",
+              "evidence": "«fix kettles and fans instead of throwing them away.»",
+              "errorCategory": "idea_principal",
+              "topicId": "clima-y-entorno"
+            },
+            {
+              "id": "b1ma-l4-5",
+              "part": "P4 · Entrevista",
+              "skill": "listening",
+              "type": "mc",
+              "audio": "Do you plan to expand? Yes, starting next month we'll also offer basic sewing on Saturdays.",
+              "prompt": "¿Qué novedad comenzará el próximo mes?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Clases prácticas de cocina los días martes."
+                },
+                {
+                  "id": "b",
+                  "text": "Arreglos básicos de costura los sábados."
+                },
+                {
+                  "id": "c",
+                  "text": "Arriendo de salones para eventos privados."
+                }
+              ],
+              "correctOptionId": "b",
+              "evidence": "«offer basic sewing on Saturdays.»",
+              "errorCategory": "decisión_final",
+              "topicId": "rutinas-relaciones-vivienda"
+            },
+            {
+              "id": "b1ma-l4-6",
+              "part": "P4 · Entrevista",
+              "skill": "listening",
+              "type": "mc",
+              "audio": "What advice would you give new members? Stay curious and ask questions before opening any device.",
+              "prompt": "¿Qué aconseja a los miembros nuevos?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Preguntar antes de abrir cualquier equipo."
+                },
+                {
+                  "id": "b",
+                  "text": "Reparar cada aparato con máxima rapidez."
+                },
+                {
+                  "id": "c",
+                  "text": "Evitar usar las herramientas del mesón común."
+                }
+              ],
+              "correctOptionId": "a",
+              "evidence": "«ask questions before opening any device.»",
+              "errorCategory": "condición",
+              "topicId": "ciudad-y-tecnologia"
+            }
+          ]
+        },
+        "writing": {
+          "title": "Writing",
+          "minutes": 45,
+          "partsCount": 2,
+          "status": "Pendiente de revisión humana",
+          "items": [
+            {
+              "id": "b1ma-w1",
+              "part": "P1 · Email (~100 palabras)",
+              "targetWords": 100,
+              "prompt": "Tu amigo Sam te invita a una excursión el sábado. Responde un correo (~100 palabras) donde: (1) agradezcas la invitación, (2) expliques que el sábado en la mañana no puedes, (3) propongas una alternativa de horario o día, y (4) preguntes qué ropa o equipo conviene llevar.",
+              "checklist": [
+                "Agradecí la invitación",
+                "Expliqué el motivo del cambio",
+                "Propuse una alternativa concreta",
+                "Pregunté qué llevar (~100 palabras)"
+              ]
+            },
+            {
+              "id": "b1ma-w2",
+              "part": "P2 · Artículo o historia (~100 palabras)",
+              "targetWords": 100,
+              "prompt": "Elige UNA opción (~100 palabras):\n• Artículo: «A simple habit that improved my week» — describe el hábito y explica por qué lo recomiendas.\n• Historia: Empieza con «When the train board changed at the last minute, I realized...»",
+              "checklist": [
+                "Elegí artículo o historia",
+                "Ideas organizadas en párrafos",
+                "Conectores variados (although, however, so)",
+                "Cierre claro (~100 palabras)"
+              ]
+            }
+          ]
+        },
+        "speaking": {
+          "title": "Speaking",
+          "minutes": 12,
+          "partsCount": 4,
+          "status": "Pendiente de revisión humana",
+          "items": [
+            {
+              "id": "b1ma-s1",
+              "part": "P1 · Preguntas personales (2 min)",
+              "prompt": "Responde en voz alta: 1) Where do you live and what do you enjoy about it? 2) How do you usually travel to work or class? 3) What did you do last weekend?",
+              "peerTip": "En pareja: túrnense haciendo una pregunta de seguimiento (Why? How often?)."
+            },
+            {
+              "id": "b1ma-s2",
+              "part": "P2 · Descripción de foto (3 min)",
+              "prompt": "Describe una situación cotidiana en una estación de tren (usa el plano de estación o imagina personas esperando frente al panel): quién está ahí, qué llevan y qué parece ocurrir.",
+              "peerTip": "En pareja: pide a tu compañero que anote 3 conectores que usaste."
+            },
+            {
+              "id": "b1ma-s3",
+              "part": "P3 · Decisión en pareja (4 min · simulación)",
+              "prompt": "Simulación individual: compara 3 actividades para un sábado lluvioso (museo, natación bajo techo, café de reparaciones). Indica ventajas, desventajas y decide una con una razón.",
+              "peerTip": "Con otra persona: turnen opiniones usando «I see your point, but...» y «What about...?»."
+            },
+            {
+              "id": "b1ma-s4",
+              "part": "P4 · Conversación general (3 min)",
+              "prompt": "Responde: Do you prefer indoor or outdoor hobbies? Why? How does weather change your weekend plans?",
+              "peerTip": "En pareja: acuerden o discrepen con cortesía justificando sus respuestas."
+            }
+          ]
+        }
+      }
+    },
+    "B": {
+      "id": "mock-b",
+      "title": "Simulacro B1 Preliminary · Forma B",
+      "disclaimer": "Forma inédita y comparable orientada al formato oficial vigente de Cambridge B1 Preliminary (sin afiliación oficial).",
+      "papers": {
+        "reading": {
+          "title": "Reading",
+          "minutes": 45,
+          "partsCount": 6,
+          "items": [
+            {
+              "id": "b1mb-r1-1",
+              "part": "P1 · Avisos cortos",
+              "skill": "reading",
+              "type": "mc",
+              "text": "TRAIN PLATFORM: The coastal service leaves from platform 6 today due to cleaning on platform 3.",
+              "prompt": "¿Desde qué andén sale el servicio hoy?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Desde el andén 3 como indica el horario habitual."
+                },
+                {
+                  "id": "b",
+                  "text": "Desde el andén 6 por limpieza en el 3."
+                },
+                {
+                  "id": "c",
+                  "text": "Mañana temprano desde la estación del sector sur."
+                }
+              ],
+              "correctOptionId": "b",
+              "evidence": "«leaves from platform 6 today due to cleaning on platform 3.»",
+              "errorCategory": "decisión_final",
+              "topicId": "viajes-y-transporte",
+              "hint": "Compara el andén habitual con el de hoy."
+            },
+            {
+              "id": "b1mb-r1-2",
+              "part": "P1 · Avisos cortos",
+              "skill": "reading",
+              "type": "mc",
+              "text": "Note from Leo: I picked up the parcel, but the shop ran out of blue ink, so I bought black.",
+              "prompt": "¿Qué compró Leo finalmente?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Tinta negra porque no quedaba azul."
+                },
+                {
+                  "id": "b",
+                  "text": "Tinta azul que encargó en otra sucursal cercana."
+                },
+                {
+                  "id": "c",
+                  "text": "Ninguna tinta porque la tienda estaba ya cerrada."
+                }
+              ],
+              "correctOptionId": "a",
+              "evidence": "«ran out of blue ink, so I bought black.»",
+              "errorCategory": "decisión_final",
+              "topicId": "compras-comida-y-servicios",
+              "hint": "Revisa la frase tras 'so'."
+            },
+            {
+              "id": "b1mb-r1-3",
+              "part": "P1 · Avisos cortos",
+              "skill": "reading",
+              "type": "mc",
+              "text": "CLINIC NOTICE: Patients arriving more than 15 minutes late may need to rebook their appointment.",
+              "prompt": "¿Qué pasa si llegas con más de 15 minutos de atraso?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Recibes un descuento inmediato en la siguiente consulta."
+                },
+                {
+                  "id": "b",
+                  "text": "Te trasladan de forma automática a otra especialidad."
+                },
+                {
+                  "id": "c",
+                  "text": "Quizá debas reprogramar tu hora médica."
+                }
+              ],
+              "correctOptionId": "c",
+              "evidence": "«may need to rebook their appointment.»",
+              "errorCategory": "condición",
+              "topicId": "salud-y-habitos",
+              "hint": "Observa el modal 'may'."
+            },
+            {
+              "id": "b1mb-r1-4",
+              "part": "P1 · Avisos cortos",
+              "skill": "reading",
+              "type": "mc",
+              "text": "PARK SIGN: Cyclists must walk their bikes across the wooden footbridge near the pond.",
+              "prompt": "¿Qué regla deben seguir los ciclistas?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "No ingresar nunca con bicicletas dentro del parque."
+                },
+                {
+                  "id": "b",
+                  "text": "Cruzar el puente caminando con la bicicleta."
+                },
+                {
+                  "id": "c",
+                  "text": "Usar el puente peatonal únicamente por las mañanas."
+                }
+              ],
+              "correctOptionId": "b",
+              "evidence": "«Cyclists must walk their bikes across the wooden footbridge»",
+              "errorCategory": "condición",
+              "topicId": "clima-y-entorno",
+              "hint": "'walk their bikes' significa bajar de ella."
+            },
+            {
+              "id": "b1mb-r1-5",
+              "part": "P1 · Avisos cortos",
+              "skill": "reading",
+              "type": "mc",
+              "text": "COURSE REMINDER: Submit your slide deck as a PDF attachment no later than Thursday noon.",
+              "prompt": "¿Cuál es el requisito de entrega?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Enviar PDF adjunto antes del jueves al mediodía."
+                },
+                {
+                  "id": "b",
+                  "text": "Entregar dos copias impresas en clase el viernes."
+                },
+                {
+                  "id": "c",
+                  "text": "Mandar solo un enlace temporal al borrador abierto."
+                }
+              ],
+              "correctOptionId": "a",
+              "evidence": "«Submit your slide deck as a PDF attachment no later than Thursday noon.»",
+              "errorCategory": "condición",
+              "topicId": "estudios-y-trabajo",
+              "hint": "Fíjate en formato y plazo."
+            },
+            {
+              "id": "b1mb-r2-1",
+              "part": "P2 · Emparejamiento",
+              "skill": "reading",
+              "type": "mc",
+              "text": "A. Pine Trail Lodge (mountain cabins, fireplace) · B. Harbor Library (free study booths, printing) · C. Metro Swim Center (heated indoor lanes, monthly pass) · D. Corner Repair Café (fix small appliances, free Sundays) · E. Sunside Bakery (sourdough & takeaway lunches) · F. Old Town Theater (weekend comedies, student rates) · G. Valley Coding Lab (beginner workshops, laptops provided) · H. Botanical Greenhouse (tropical plants, guided walks)",
+              "prompt": "1. Elena quiere reparar una lámpara averiada sin pagar servicio técnico.",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "G. Valley Coding Lab"
+                },
+                {
+                  "id": "b",
+                  "text": "E. Sunside Bakery"
+                },
+                {
+                  "id": "c",
+                  "text": "A. Pine Trail Lodge"
+                },
+                {
+                  "id": "d",
+                  "text": "D. Corner Repair Café"
+                }
+              ],
+              "correctOptionId": "d",
+              "evidence": "D ofrece «fix small appliances, free Sundays».",
+              "errorCategory": "condición",
+              "topicId": "rutinas-relaciones-vivienda"
+            },
+            {
+              "id": "b1mb-r2-2",
+              "part": "P2 · Emparejamiento",
+              "skill": "reading",
+              "type": "mc",
+              "text": "A. Pine Trail Lodge (mountain cabins, fireplace) · B. Harbor Library (free study booths, printing) · C. Metro Swim Center (heated indoor lanes, monthly pass) · D. Corner Repair Café (fix small appliances, free Sundays) · E. Sunside Bakery (sourdough & takeaway lunches) · F. Old Town Theater (weekend comedies, student rates) · G. Valley Coding Lab (beginner workshops, laptops provided) · H. Botanical Greenhouse (tropical plants, guided walks)",
+              "prompt": "2. Tomás busca nadar en piscina temperada con suscripción mensual.",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "H. Botanical Greenhouse"
+                },
+                {
+                  "id": "b",
+                  "text": "F. Old Town Theater"
+                },
+                {
+                  "id": "c",
+                  "text": "C. Metro Swim Center"
+                },
+                {
+                  "id": "d",
+                  "text": "A. Pine Trail Lodge"
+                }
+              ],
+              "correctOptionId": "c",
+              "evidence": "C tiene «heated indoor lanes, monthly pass».",
+              "errorCategory": "condición",
+              "topicId": "ocio-y-deporte"
+            },
+            {
+              "id": "b1mb-r2-3",
+              "part": "P2 · Emparejamiento",
+              "skill": "reading",
+              "type": "mc",
+              "text": "A. Pine Trail Lodge (mountain cabins, fireplace) · B. Harbor Library (free study booths, printing) · C. Metro Swim Center (heated indoor lanes, monthly pass) · D. Corner Repair Café (fix small appliances, free Sundays) · E. Sunside Bakery (sourdough & takeaway lunches) · F. Old Town Theater (weekend comedies, student rates) · G. Valley Coding Lab (beginner workshops, laptops provided) · H. Botanical Greenhouse (tropical plants, guided walks)",
+              "prompt": "3. Carla no tiene computador portátil pero desea aprender programación básica.",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "E. Sunside Bakery"
+                },
+                {
+                  "id": "b",
+                  "text": "G. Valley Coding Lab"
+                },
+                {
+                  "id": "c",
+                  "text": "B. Harbor Library"
+                },
+                {
+                  "id": "d",
+                  "text": "D. Corner Repair Café"
+                }
+              ],
+              "correctOptionId": "b",
+              "evidence": "G especifica «beginner workshops, laptops provided».",
+              "errorCategory": "condición",
+              "topicId": "ciudad-y-tecnologia"
+            },
+            {
+              "id": "b1mb-r2-4",
+              "part": "P2 · Emparejamiento",
+              "skill": "reading",
+              "type": "mc",
+              "text": "A. Pine Trail Lodge (mountain cabins, fireplace) · B. Harbor Library (free study booths, printing) · C. Metro Swim Center (heated indoor lanes, monthly pass) · D. Corner Repair Café (fix small appliances, free Sundays) · E. Sunside Bakery (sourdough & takeaway lunches) · F. Old Town Theater (weekend comedies, student rates) · G. Valley Coding Lab (beginner workshops, laptops provided) · H. Botanical Greenhouse (tropical plants, guided walks)",
+              "prompt": "4. Diego busca un lugar gratuito con cabinas silenciosas para estudiar.",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "B. Harbor Library"
+                },
+                {
+                  "id": "b",
+                  "text": "F. Old Town Theater"
+                },
+                {
+                  "id": "c",
+                  "text": "C. Metro Swim Center"
+                },
+                {
+                  "id": "d",
+                  "text": "A. Pine Trail Lodge"
+                }
+              ],
+              "correctOptionId": "a",
+              "evidence": "B indica «free study booths».",
+              "errorCategory": "condición",
+              "topicId": "estudios-y-trabajo"
+            },
+            {
+              "id": "b1mb-r2-5",
+              "part": "P2 · Emparejamiento",
+              "skill": "reading",
+              "type": "mc",
+              "text": "A. Pine Trail Lodge (mountain cabins, fireplace) · B. Harbor Library (free study booths, printing) · C. Metro Swim Center (heated indoor lanes, monthly pass) · D. Corner Repair Café (fix small appliances, free Sundays) · E. Sunside Bakery (sourdough & takeaway lunches) · F. Old Town Theater (weekend comedies, student rates) · G. Valley Coding Lab (beginner workshops, laptops provided) · H. Botanical Greenhouse (tropical plants, guided walks)",
+              "prompt": "5. Sofía quiere ver comedia el fin de semana con descuento estudiantil.",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "H. Botanical Greenhouse"
+                },
+                {
+                  "id": "b",
+                  "text": "E. Sunside Bakery"
+                },
+                {
+                  "id": "c",
+                  "text": "D. Corner Repair Café"
+                },
+                {
+                  "id": "d",
+                  "text": "F. Old Town Theater"
+                }
+              ],
+              "correctOptionId": "d",
+              "evidence": "F ofrece «weekend comedies, student rates».",
+              "errorCategory": "condición",
+              "topicId": "ocio-y-deporte"
+            },
+            {
+              "id": "b1mb-r3-1",
+              "part": "P3 · Comprensión larga",
+              "skill": "reading",
+              "type": "mc",
+              "text": "Two years ago, our neighborhood replaced an unused lot with a shared vegetable garden. Initially, only six families signed up because people feared weekly chores would take too much time. Yet once we created a simple watering rota, each household spent barely thirty minutes there every fortnight. Beyond fresh tomatoes and herbs, the project helped neighbors get along better and reduced food waste by sharing extra harvests before trips.",
+              "prompt": "1. ¿Por qué pocas familias se inscribieron al principio?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "El terreno no tenía acceso directo a agua potable."
+                },
+                {
+                  "id": "b",
+                  "text": "A nadie le interesaba consumir verduras del barrio."
+                },
+                {
+                  "id": "c",
+                  "text": "Temían que las tareas tomaran demasiado tiempo."
+                }
+              ],
+              "correctOptionId": "c",
+              "evidence": "«people feared weekly chores would take too much time.»",
+              "errorCategory": "idea_principal",
+              "topicId": "rutinas-relaciones-vivienda"
+            },
+            {
+              "id": "b1mb-r3-2",
+              "part": "P3 · Comprensión larga",
+              "skill": "reading",
+              "type": "mc",
+              "text": "Consulta el mismo texto de la Parte 3.",
+              "prompt": "2. ¿Qué cambió la participación?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Contratar jardineros profesionales de tiempo completo."
+                },
+                {
+                  "id": "b",
+                  "text": "Organizar un turno simple de riego."
+                },
+                {
+                  "id": "c",
+                  "text": "Subir la cuota mensual para comprar más herramientas."
+                }
+              ],
+              "correctOptionId": "b",
+              "evidence": "«once we created a simple watering rota»",
+              "errorCategory": "decisión_final",
+              "topicId": "rutinas-relaciones-vivienda"
+            },
+            {
+              "id": "b1mb-r3-3",
+              "part": "P3 · Comprensión larga",
+              "skill": "reading",
+              "type": "mc",
+              "text": "Consulta el mismo texto de la Parte 3.",
+              "prompt": "3. ¿Cuánto tiempo dedica cada hogar ahora?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Cerca de media hora cada dos semanas."
+                },
+                {
+                  "id": "b",
+                  "text": "Casi dos horas completas todos los días lunes."
+                },
+                {
+                  "id": "c",
+                  "text": "Un fin de semana entero al final de cada mes."
+                }
+              ],
+              "correctOptionId": "a",
+              "evidence": "«barely thirty minutes there every fortnight.»",
+              "errorCategory": "vocabulario",
+              "topicId": "rutinas-relaciones-vivienda"
+            },
+            {
+              "id": "b1mb-r3-4",
+              "part": "P3 · Comprensión larga",
+              "skill": "reading",
+              "type": "mc",
+              "text": "Consulta el mismo texto de la Parte 3.",
+              "prompt": "4. ¿Qué beneficio social menciona el autor?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "El barrio inauguró una nueva biblioteca."
+                },
+                {
+                  "id": "b",
+                  "text": "Bajaron mucho las cuentas de electricidad."
+                },
+                {
+                  "id": "c",
+                  "text": "Los vecinos se llevan mejor."
+                }
+              ],
+              "correctOptionId": "c",
+              "evidence": "«the project helped neighbors get along better»",
+              "errorCategory": "idea_principal",
+              "topicId": "rutinas-relaciones-vivienda"
+            },
+            {
+              "id": "b1mb-r3-5",
+              "part": "P3 · Comprensión larga",
+              "skill": "reading",
+              "type": "mc",
+              "text": "Consulta el mismo texto de la Parte 3.",
+              "prompt": "5. ¿Cómo ayudó el proyecto a reducir desperdicio?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Vendiendo bolsas de compost en ferias lejanas."
+                },
+                {
+                  "id": "b",
+                  "text": "Compartiendo cosecha extra antes de viajar."
+                },
+                {
+                  "id": "c",
+                  "text": "Congelando todas las verduras durante el invierno."
+                }
+              ],
+              "correctOptionId": "b",
+              "evidence": "«reduced food waste by sharing extra harvests before trips.»",
+              "errorCategory": "condición",
+              "topicId": "clima-y-entorno"
+            },
+            {
+              "id": "b1mb-r4-1",
+              "part": "P4 · Texto con huecos",
+              "skill": "reading",
+              "type": "mc",
+              "prompt": "Completa el hueco 1: «Planning meals on Sunday saves money during the week. ___»",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Stores raise fresh vegetable prices on Sunday."
+                },
+                {
+                  "id": "b",
+                  "text": "You buy only what you actually need."
+                },
+                {
+                  "id": "c",
+                  "text": "Most supermarkets close early on Mondays."
+                }
+              ],
+              "correctOptionId": "b",
+              "evidence": "Explica cómo planificar ahorra dinero.",
+              "errorCategory": "gramática_cohesión",
+              "topicId": "compras-comida-y-servicios"
+            },
+            {
+              "id": "b1mb-r4-2",
+              "part": "P4 · Texto con huecos",
+              "skill": "reading",
+              "type": "mc",
+              "prompt": "Completa el hueco 2: «Read the shelf price per kilo, not just the big tag. ___»",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Smaller packs can sometimes cost more overall."
+                },
+                {
+                  "id": "b",
+                  "text": "Larger baskets always guarantee an extra discount."
+                },
+                {
+                  "id": "c",
+                  "text": "Online menus rarely display total item prices."
+                }
+              ],
+              "correctOptionId": "a",
+              "evidence": "Justifica comparar por kilo.",
+              "errorCategory": "gramática_cohesión",
+              "topicId": "compras-comida-y-servicios"
+            },
+            {
+              "id": "b1mb-r4-3",
+              "part": "P4 · Texto con huecos",
+              "skill": "reading",
+              "type": "mc",
+              "prompt": "Completa el hueco 3: «___ Keeping receipts makes returns far smoother.»",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Ask every cashier to photocopy your weekly shopping list."
+                },
+                {
+                  "id": "b",
+                  "text": "Throw away paper slips immediately after leaving the checkout."
+                },
+                {
+                  "id": "c",
+                  "text": "Store proof of purchase in a folder or photo album."
+                }
+              ],
+              "correctOptionId": "c",
+              "evidence": "'proof of purchase' enlaza con 'Keeping receipts'.",
+              "errorCategory": "vocabulario",
+              "topicId": "compras-comida-y-servicios"
+            },
+            {
+              "id": "b1mb-r4-4",
+              "part": "P4 · Texto con huecos",
+              "skill": "reading",
+              "type": "mc",
+              "prompt": "Completa el hueco 4: «Ask about exchange rules before paying. ___»",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Every discount tag automatically adds two extra years."
+                },
+                {
+                  "id": "b",
+                  "text": "Some sale items cannot be refunded once opened."
+                },
+                {
+                  "id": "c",
+                  "text": "Most shops accept damaged products without checking dates."
+                }
+              ],
+              "correctOptionId": "b",
+              "evidence": "Detalla la razón para preguntar reglas de cambio.",
+              "errorCategory": "condición",
+              "topicId": "compras-comida-y-servicios"
+            },
+            {
+              "id": "b1mb-r4-5",
+              "part": "P4 · Texto con huecos",
+              "skill": "reading",
+              "type": "mc",
+              "prompt": "Completa el hueco 5: «Bring a reusable tote bag to the market. ___»",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "It cuts plastic waste and handles heavy fruit easily."
+                },
+                {
+                  "id": "b",
+                  "text": "Single-use bags usually last several seasons without tearing easily."
+                },
+                {
+                  "id": "c",
+                  "text": "Cardboard boxes stay stronger whenever carrying wet vegetables home."
+                }
+              ],
+              "correctOptionId": "a",
+              "evidence": "'It' retoma 'a reusable tote bag'.",
+              "errorCategory": "gramática_cohesión",
+              "topicId": "clima-y-entorno"
+            },
+            {
+              "id": "b1mb-r5-1",
+              "part": "P5 · Cloze múltiple",
+              "skill": "reading",
+              "type": "mc",
+              "prompt": "Choose the best word: «Passengers should check the live ___ board.»",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "departure"
+                },
+                {
+                  "id": "b",
+                  "text": "allergy"
+                },
+                {
+                  "id": "c",
+                  "text": "warranty"
+                },
+                {
+                  "id": "d",
+                  "text": "audience"
+                }
+              ],
+              "correctOptionId": "a",
+              "evidence": "Colocación de estación: «departure board».",
+              "errorCategory": "vocabulario",
+              "topicId": "viajes-y-transporte"
+            },
+            {
+              "id": "b1mb-r5-2",
+              "part": "P5 · Cloze múltiple",
+              "skill": "reading",
+              "type": "mc",
+              "prompt": "Choose the best word: «Could I ___ these shoes for a smaller size?»",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "refund"
+                },
+                {
+                  "id": "b",
+                  "text": "predict"
+                },
+                {
+                  "id": "c",
+                  "text": "deliver"
+                },
+                {
+                  "id": "d",
+                  "text": "exchange"
+                }
+              ],
+              "correctOptionId": "d",
+              "evidence": "Cambiar talla sin pedir dinero: «exchange for a size».",
+              "errorCategory": "vocabulario",
+              "topicId": "compras-comida-y-servicios"
+            },
+            {
+              "id": "b1mb-r5-3",
+              "part": "P5 · Cloze múltiple",
+              "skill": "reading",
+              "type": "mc",
+              "prompt": "Choose the best word: «She decided to ___ up cycling this spring.»",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "drop"
+                },
+                {
+                  "id": "b",
+                  "text": "catch"
+                },
+                {
+                  "id": "c",
+                  "text": "take"
+                },
+                {
+                  "id": "d",
+                  "text": "give"
+                }
+              ],
+              "correctOptionId": "c",
+              "evidence": "Phrasal verb B1 para iniciar afición: «take up».",
+              "errorCategory": "vocabulario",
+              "topicId": "ocio-y-deporte"
+            },
+            {
+              "id": "b1mb-r5-4",
+              "part": "P5 · Cloze múltiple",
+              "skill": "reading",
+              "type": "mc",
+              "prompt": "Choose the best word: «I had to turn ___ the dinner invitation.»",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "over"
+                },
+                {
+                  "id": "b",
+                  "text": "down"
+                },
+                {
+                  "id": "c",
+                  "text": "off"
+                },
+                {
+                  "id": "d",
+                  "text": "out"
+                }
+              ],
+              "correctOptionId": "b",
+              "evidence": "Rechazar con cortesía: «turn down an invitation».",
+              "errorCategory": "vocabulario",
+              "topicId": "rutinas-relaciones-vivienda"
+            },
+            {
+              "id": "b1mb-r5-5",
+              "part": "P5 · Cloze múltiple",
+              "skill": "reading",
+              "type": "mc",
+              "prompt": "Choose the best word: «The post office is directly ___ the library.»",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "opposite"
+                },
+                {
+                  "id": "b",
+                  "text": "between"
+                },
+                {
+                  "id": "c",
+                  "text": "through"
+                },
+                {
+                  "id": "d",
+                  "text": "toward"
+                }
+              ],
+              "correctOptionId": "a",
+              "evidence": "Ubicación frente a otro edificio: «opposite».",
+              "errorCategory": "vocabulario",
+              "topicId": "ciudad-y-tecnologia"
+            },
+            {
+              "id": "b1mb-r5-6",
+              "part": "P5 · Cloze múltiple",
+              "skill": "reading",
+              "type": "mc",
+              "prompt": "Choose the best word: «___ the rain, the match started on time.»",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Because"
+                },
+                {
+                  "id": "b",
+                  "text": "Unless"
+                },
+                {
+                  "id": "c",
+                  "text": "Since"
+                },
+                {
+                  "id": "d",
+                  "text": "Despite"
+                }
+              ],
+              "correctOptionId": "d",
+              "evidence": "Contraste seguido de sustantivo: «Despite the rain».",
+              "errorCategory": "gramática_cohesión",
+              "topicId": "clima-y-entorno"
+            },
+            {
+              "id": "b1mb-r6-1",
+              "part": "P6 · Open cloze",
+              "skill": "reading",
+              "type": "gap",
+              "prompt": "Write ONE word: «We have studied English ___ March.»",
+              "acceptedAnswers": [
+                "since"
+              ],
+              "evidence": "Punto de inicio se expresa con «since».",
+              "errorCategory": "gramática_cohesión",
+              "topicId": "estudios-y-trabajo"
+            },
+            {
+              "id": "b1mb-r6-2",
+              "part": "P6 · Open cloze",
+              "skill": "reading",
+              "type": "gap",
+              "prompt": "Write ONE word: «Don't forget ___ attach the updated schedule.»",
+              "acceptedAnswers": [
+                "to"
+              ],
+              "evidence": "Patrón: «forget to + infinitive».",
+              "errorCategory": "gramática_cohesión",
+              "topicId": "estudios-y-trabajo"
+            },
+            {
+              "id": "b1mb-r6-3",
+              "part": "P6 · Open cloze",
+              "skill": "reading",
+              "type": "gap",
+              "prompt": "Write ONE word: «We stayed inside ___ of the heavy thunderstorm.»",
+              "acceptedAnswers": [
+                "because"
+              ],
+              "evidence": "Causa seguida de sustantivo: «because of».",
+              "errorCategory": "gramática_cohesión",
+              "topicId": "clima-y-entorno"
+            },
+            {
+              "id": "b1mb-r6-4",
+              "part": "P6 · Open cloze",
+              "skill": "reading",
+              "type": "gap",
+              "prompt": "Write ONE word: «You should go to bed earlier ___ you feel tired.»",
+              "acceptedAnswers": [
+                "if",
+                "when"
+              ],
+              "evidence": "Condición o momento habitual.",
+              "errorCategory": "condición",
+              "topicId": "salud-y-habitos"
+            },
+            {
+              "id": "b1mb-r6-5",
+              "part": "P6 · Open cloze",
+              "skill": "reading",
+              "type": "gap",
+              "prompt": "Write ONE word: «I prefer tea ___ coffee in the evening.»",
+              "acceptedAnswers": [
+                "to"
+              ],
+              "evidence": "Preferencia B1: «prefer X to Y».",
+              "errorCategory": "gramática_cohesión",
+              "topicId": "compras-comida-y-servicios"
+            },
+            {
+              "id": "b1mb-r6-6",
+              "part": "P6 · Open cloze",
+              "skill": "reading",
+              "type": "gap",
+              "prompt": "Write ONE word: «He asked ___ I had checked the forecast.»",
+              "acceptedAnswers": [
+                "if",
+                "whether"
+              ],
+              "evidence": "Pregunta indirecta de sí/no: «if / whether».",
+              "errorCategory": "gramática_cohesión",
+              "topicId": "clima-y-entorno"
+            }
+          ]
+        },
+        "listening": {
+          "title": "Listening",
+          "minutes": 30,
+          "partsCount": 4,
+          "audioPlays": 2,
+          "items": [
+            {
+              "id": "b1mb-l1-1",
+              "part": "P1 · Grabaciones breves",
+              "skill": "listening",
+              "type": "mc",
+              "audio": "Our flight leaves from gate twelve instead of gate seven, so head straight down the hall.",
+              "prompt": "¿A qué puerta deben ir?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Puerta 2"
+                },
+                {
+                  "id": "b",
+                  "text": "Puerta 12"
+                },
+                {
+                  "id": "c",
+                  "text": "Puerta 7"
+                }
+              ],
+              "correctOptionId": "b",
+              "evidence": "«leaves from gate twelve instead of gate seven»",
+              "errorCategory": "decisión_final",
+              "topicId": "viajes-y-transporte"
+            },
+            {
+              "id": "b1mb-l1-2",
+              "part": "P1 · Grabaciones breves",
+              "skill": "listening",
+              "type": "mc",
+              "audio": "I ordered the grilled chicken, though the waiter wrote down salmon by mistake.",
+              "prompt": "¿Qué eligió realmente el cliente?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Pollo a la plancha"
+                },
+                {
+                  "id": "b",
+                  "text": "Salmón"
+                },
+                {
+                  "id": "c",
+                  "text": "Sopa de verduras"
+                }
+              ],
+              "correctOptionId": "a",
+              "evidence": "«I ordered the grilled chicken»",
+              "errorCategory": "decisión_final",
+              "topicId": "compras-comida-y-servicios"
+            },
+            {
+              "id": "b1mb-l1-3",
+              "part": "P1 · Grabaciones breves",
+              "skill": "listening",
+              "type": "mc",
+              "audio": "Can I drop by around five? Actually, I won't be home until six, so six thirty works better.",
+              "prompt": "¿A qué hora es mejor pasar?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A las 5:00"
+                },
+                {
+                  "id": "b",
+                  "text": "A las 4:00"
+                },
+                {
+                  "id": "c",
+                  "text": "A las 6:30"
+                }
+              ],
+              "correctOptionId": "c",
+              "evidence": "«so six thirty works better.»",
+              "errorCategory": "decisión_final",
+              "topicId": "rutinas-relaciones-vivienda"
+            },
+            {
+              "id": "b1mb-l1-4",
+              "part": "P1 · Grabaciones breves",
+              "skill": "listening",
+              "type": "mc",
+              "audio": "You can return the kettle within fourteen days as long as you keep the box and receipt.",
+              "prompt": "¿Qué condición se exige para devolver el hervidor?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Pagar en efectivo."
+                },
+                {
+                  "id": "b",
+                  "text": "Conservar caja y boleta."
+                },
+                {
+                  "id": "c",
+                  "text": "Llamar tres semanas antes."
+                }
+              ],
+              "correctOptionId": "b",
+              "evidence": "«as long as you keep the box and receipt.»",
+              "errorCategory": "condición",
+              "topicId": "compras-comida-y-servicios"
+            },
+            {
+              "id": "b1mb-l1-5",
+              "part": "P1 · Grabaciones breves",
+              "skill": "listening",
+              "type": "mc",
+              "audio": "Turn off extra notifications if you want to concentrate during evening study blocks.",
+              "prompt": "¿Qué aconseja el audio?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Desactivar notificaciones extra."
+                },
+                {
+                  "id": "b",
+                  "text": "Estudiar solo con música alta."
+                },
+                {
+                  "id": "c",
+                  "text": "Reiniciar el teléfono cada hora."
+                }
+              ],
+              "correctOptionId": "a",
+              "evidence": "«Turn off extra notifications»",
+              "errorCategory": "idea_principal",
+              "topicId": "ciudad-y-tecnologia"
+            },
+            {
+              "id": "b1mb-l1-6",
+              "part": "P1 · Grabaciones breves",
+              "skill": "listening",
+              "type": "mc",
+              "audio": "Coach Maya moved Tuesday's running session indoors because of strong winds.",
+              "prompt": "¿Dónde se hará la sesión?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "En el estadio abierto."
+                },
+                {
+                  "id": "b",
+                  "text": "Se suspendió todo el mes."
+                },
+                {
+                  "id": "c",
+                  "text": "En un recinto interior."
+                }
+              ],
+              "correctOptionId": "c",
+              "evidence": "«moved Tuesday's running session indoors»",
+              "errorCategory": "decisión_final",
+              "topicId": "ocio-y-deporte"
+            },
+            {
+              "id": "b1mb-l1-7",
+              "part": "P1 · Grabaciones breves",
+              "skill": "listening",
+              "type": "mc",
+              "audio": "My doctor told me to stretch every two hours and cut down on coffee after lunch.",
+              "prompt": "¿Qué debe reducir la persona?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Las caminatas diarias."
+                },
+                {
+                  "id": "b",
+                  "text": "El café después de almuerzo."
+                },
+                {
+                  "id": "c",
+                  "text": "El agua fría por la mañana."
+                }
+              ],
+              "correctOptionId": "b",
+              "evidence": "«cut down on coffee after lunch.»",
+              "errorCategory": "vocabulario",
+              "topicId": "salud-y-habitos"
+            },
+            {
+              "id": "b1mb-l2-1",
+              "part": "P2 · Diálogos cortos",
+              "skill": "listening",
+              "type": "mc",
+              "audio": "Taking the coastal road is prettier, though the highway saves fifteen minutes during rush hour. Let's take the highway today so we're not late.",
+              "prompt": "¿Qué ruta eligen hoy y por qué?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "La autopista para no llegar tarde."
+                },
+                {
+                  "id": "b",
+                  "text": "El camino costero por su linda vista."
+                },
+                {
+                  "id": "c",
+                  "text": "Esperar juntos hasta que anochezca."
+                }
+              ],
+              "correctOptionId": "a",
+              "evidence": "«Let's take the highway today so we're not late.»",
+              "errorCategory": "decisión_final",
+              "topicId": "viajes-y-transporte"
+            },
+            {
+              "id": "b1mb-l2-2",
+              "part": "P2 · Diálogos cortos",
+              "skill": "listening",
+              "type": "mc",
+              "audio": "I'm sorry I forgot to attach the slides in my first email — I just resent it with the PDF included.",
+              "prompt": "¿Por qué pide disculpas?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Llegó tarde a la reunión inicial."
+                },
+                {
+                  "id": "b",
+                  "text": "Borró el horario por simple descuido."
+                },
+                {
+                  "id": "c",
+                  "text": "Olvidó adjuntar las diapositivas."
+                }
+              ],
+              "correctOptionId": "c",
+              "evidence": "«forgot to attach the slides»",
+              "errorCategory": "vocabulario",
+              "topicId": "ciudad-y-tecnologia"
+            },
+            {
+              "id": "b1mb-l2-3",
+              "part": "P2 · Diálogos cortos",
+              "skill": "listening",
+              "type": "mc",
+              "audio": "The gym pass is affordable, yet it doesn't include pool access unless you upgrade on weekends.",
+              "prompt": "¿Qué condición menciona sobre la piscina?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "La piscina cierra completamente durante todo el verano."
+                },
+                {
+                  "id": "b",
+                  "text": "Requiere mejorar el plan los fines de semana."
+                },
+                {
+                  "id": "c",
+                  "text": "El acceso es gratuito para todos los socios los lunes."
+                }
+              ],
+              "correctOptionId": "b",
+              "evidence": "«doesn't include pool access unless you upgrade»",
+              "errorCategory": "condición",
+              "topicId": "ocio-y-deporte"
+            },
+            {
+              "id": "b1mb-l2-4",
+              "part": "P2 · Diálogos cortos",
+              "skill": "listening",
+              "type": "mc",
+              "audio": "I see your point about buying a cheaper charger, but a two-year warranty makes this one more reliable.",
+              "prompt": "¿Qué postura defiende el hablante?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Prefiere el cargador con garantía de dos años."
+                },
+                {
+                  "id": "b",
+                  "text": "Recomienda elegir siempre el cargador de menor precio."
+                },
+                {
+                  "id": "c",
+                  "text": "Piensa que ninguna garantía sirve para cables nuevos."
+                }
+              ],
+              "correctOptionId": "a",
+              "evidence": "«a two-year warranty makes this one more reliable.»",
+              "errorCategory": "decisión_final",
+              "topicId": "compras-comida-y-servicios"
+            },
+            {
+              "id": "b1mb-l2-5",
+              "part": "P2 · Diálogos cortos",
+              "skill": "listening",
+              "type": "mc",
+              "audio": "Shall we take up chess or photography? Photography gets us outdoors more often, so I'd go with that.",
+              "prompt": "¿Qué pasatiempo prefieren?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Ajedrez para participar en el torneo local."
+                },
+                {
+                  "id": "b",
+                  "text": "Deciden no empezar ninguna actividad este semestre."
+                },
+                {
+                  "id": "c",
+                  "text": "Fotografía para salir más al aire libre."
+                }
+              ],
+              "correctOptionId": "c",
+              "evidence": "«Photography gets us outdoors... I'd go with that.»",
+              "errorCategory": "decisión_final",
+              "topicId": "ocio-y-deporte"
+            },
+            {
+              "id": "b1mb-l2-6",
+              "part": "P2 · Diálogos cortos",
+              "skill": "listening",
+              "type": "mc",
+              "audio": "We could leave the boxes in the hall overnight. Actually, the neighbor needs clear access, so let's stack them in the cupboard.",
+              "prompt": "¿Dónde guardan finalmente las cajas?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "En el pasillo hasta mañana a primera hora."
+                },
+                {
+                  "id": "b",
+                  "text": "En el armario para despejar el pasillo."
+                },
+                {
+                  "id": "c",
+                  "text": "En la terraza abierta del último piso del edificio."
+                }
+              ],
+              "correctOptionId": "b",
+              "evidence": "«stack them in the cupboard.»",
+              "errorCategory": "decisión_final",
+              "topicId": "rutinas-relaciones-vivienda"
+            },
+            {
+              "id": "b1mb-l3-1",
+              "part": "P3 · Monólogo con huecos",
+              "skill": "listening",
+              "type": "gap",
+              "audio": "The morning ferry leaves at eight fifteen from pier three.",
+              "prompt": "Muelle de salida (número):",
+              "acceptedAnswers": [
+                "3",
+                "three"
+              ],
+              "evidence": "«from pier three»",
+              "errorCategory": "condición",
+              "topicId": "viajes-y-transporte"
+            },
+            {
+              "id": "b1mb-l3-2",
+              "part": "P3 · Monólogo con huecos",
+              "skill": "listening",
+              "type": "gap",
+              "audio": "Bring a warm jacket because coastal evenings feel windy.",
+              "prompt": "Prenda recomendada (1 palabra en inglés):",
+              "acceptedAnswers": [
+                "jacket"
+              ],
+              "evidence": "«Bring a warm jacket»",
+              "errorCategory": "vocabulario",
+              "topicId": "clima-y-entorno"
+            },
+            {
+              "id": "b1mb-l3-3",
+              "part": "P3 · Monólogo con huecos",
+              "skill": "listening",
+              "type": "gap",
+              "audio": "Bikes can be rented for fifteen euros per day.",
+              "prompt": "Costo diario (número):",
+              "acceptedAnswers": [
+                "15",
+                "fifteen",
+                "€15"
+              ],
+              "evidence": "«fifteen euros per day»",
+              "errorCategory": "condición",
+              "topicId": "viajes-y-transporte"
+            },
+            {
+              "id": "b1mb-l3-4",
+              "part": "P3 · Monólogo con huecos",
+              "skill": "listening",
+              "type": "gap",
+              "audio": "Group tours meet outside the bakery on Oak Avenue.",
+              "prompt": "Nombre de la avenida (2 palabras):",
+              "acceptedAnswers": [
+                "oak avenue"
+              ],
+              "evidence": "«on Oak Avenue»",
+              "errorCategory": "condición",
+              "topicId": "ciudad-y-tecnologia"
+            },
+            {
+              "id": "b1mb-l3-5",
+              "part": "P3 · Monólogo con huecos",
+              "skill": "listening",
+              "type": "gap",
+              "audio": "Remember to send your feedback form before Monday.",
+              "prompt": "Día límite para enviar el formulario:",
+              "acceptedAnswers": [
+                "monday"
+              ],
+              "evidence": "«before Monday»",
+              "errorCategory": "condición",
+              "topicId": "estudios-y-trabajo"
+            },
+            {
+              "id": "b1mb-l3-6",
+              "part": "P3 · Monólogo con huecos",
+              "skill": "listening",
+              "type": "gap",
+              "audio": "Each session includes a short ten-minute stretching routine.",
+              "prompt": "Duración del estiramiento (número):",
+              "acceptedAnswers": [
+                "10",
+                "ten",
+                "10 minutes"
+              ],
+              "evidence": "«ten-minute stretching routine»",
+              "errorCategory": "condición",
+              "topicId": "salud-y-habitos"
+            },
+            {
+              "id": "b1mb-l4-1",
+              "part": "P4 · Entrevista",
+              "skill": "listening",
+              "type": "mc",
+              "audio": "Interviewer: Why did you change to flexible study hours? Guest: Evening fatigue made it impossible to concentrate after long shifts.",
+              "prompt": "¿Por qué cambió a horarios flexibles?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "La biblioteca local cerraba todos los fines."
+                },
+                {
+                  "id": "b",
+                  "text": "El cansancio nocturno le impedía concentrarse."
+                },
+                {
+                  "id": "c",
+                  "text": "Tenía planes de mudarse a otra ciudad pronto."
+                }
+              ],
+              "correctOptionId": "b",
+              "evidence": "«Evening fatigue made it impossible to concentrate»",
+              "errorCategory": "idea_principal",
+              "topicId": "salud-y-habitos"
+            },
+            {
+              "id": "b1mb-l4-2",
+              "part": "P4 · Entrevista",
+              "skill": "listening",
+              "type": "mc",
+              "audio": "What habit helped most? Short twenty-minute review blocks before breakfast worked far better than marathon nights.",
+              "prompt": "¿Qué hábito le funcionó mejor?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Bloques breves de 20 minutos en la mañana."
+                },
+                {
+                  "id": "b",
+                  "text": "Estudiar cuatro horas seguidas cada noche."
+                },
+                {
+                  "id": "c",
+                  "text": "Memorizar listas largas sin leer ejemplos."
+                }
+              ],
+              "correctOptionId": "a",
+              "evidence": "«twenty-minute review blocks before breakfast»",
+              "errorCategory": "idea_principal",
+              "topicId": "estudios-y-trabajo"
+            },
+            {
+              "id": "b1mb-l4-3",
+              "part": "P4 · Entrevista",
+              "skill": "listening",
+              "type": "mc",
+              "audio": "Did you use any app settings? Muting notifications completely changed my focus.",
+              "prompt": "¿Qué ajuste digital destaca?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Subir el brillo al máximo."
+                },
+                {
+                  "id": "b",
+                  "text": "Cambiar el fondo cada semana."
+                },
+                {
+                  "id": "c",
+                  "text": "Silenciar las notificaciones."
+                }
+              ],
+              "correctOptionId": "c",
+              "evidence": "«Muting notifications completely changed my focus.»",
+              "errorCategory": "vocabulario",
+              "topicId": "ciudad-y-tecnologia"
+            },
+            {
+              "id": "b1mb-l4-4",
+              "part": "P4 · Entrevista",
+              "skill": "listening",
+              "type": "mc",
+              "audio": "How did you track progress? I kept a simple checklist and celebrated finishing weekly milestones.",
+              "prompt": "¿Cómo seguía su avance?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Publicando notas diarias en redes sociales."
+                },
+                {
+                  "id": "b",
+                  "text": "Con una lista simple de metas semanales."
+                },
+                {
+                  "id": "c",
+                  "text": "Sin guardar ningún tipo de registro escrito."
+                }
+              ],
+              "correctOptionId": "b",
+              "evidence": "«simple checklist... weekly milestones.»",
+              "errorCategory": "idea_principal",
+              "topicId": "estudios-y-trabajo"
+            },
+            {
+              "id": "b1mb-l4-5",
+              "part": "P4 · Entrevista",
+              "skill": "listening",
+              "type": "mc",
+              "audio": "What happened when you felt stressed? I walked outdoors for fifteen minutes without my phone.",
+              "prompt": "¿Qué hacía al sentirse estresado?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Caminar al aire libre sin teléfono."
+                },
+                {
+                  "id": "b",
+                  "text": "Tomar más café durante toda la tarde."
+                },
+                {
+                  "id": "c",
+                  "text": "Cancelar todas sus clases de la semana."
+                }
+              ],
+              "correctOptionId": "a",
+              "evidence": "«walked outdoors for fifteen minutes without my phone.»",
+              "errorCategory": "idea_principal",
+              "topicId": "salud-y-habitos"
+            },
+            {
+              "id": "b1mb-l4-6",
+              "part": "P4 · Entrevista",
+              "skill": "listening",
+              "type": "mc",
+              "audio": "Would you recommend this plan? Definitely, as long as people adapt the schedule to their own energy.",
+              "prompt": "¿Con qué condición lo recomienda?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Despertándose siempre a las cinco en punto."
+                },
+                {
+                  "id": "b",
+                  "text": "Estudiando obligatoriamente en grupos grandes."
+                },
+                {
+                  "id": "c",
+                  "text": "Adaptando el horario a la energía propia."
+                }
+              ],
+              "correctOptionId": "c",
+              "evidence": "«as long as people adapt the schedule to their own energy.»",
+              "errorCategory": "condición",
+              "topicId": "salud-y-habitos"
+            }
+          ]
+        },
+        "writing": {
+          "title": "Writing",
+          "minutes": 45,
+          "partsCount": 2,
+          "status": "Pendiente de revisión humana",
+          "items": [
+            {
+              "id": "b1mb-w1",
+              "part": "P1 · Email (~100 palabras)",
+              "targetWords": 100,
+              "prompt": "Compraste unos audífonos en línea y un lado no suena. Escribe un correo (~100 palabras) a atención al cliente donde: (1) indiques cuándo los compraste, (2) describas el problema, (3) aclares si prefieres un cambio o un reembolso, y (4) preguntes los pasos para devolverlos.",
+              "checklist": [
+                "Indiqué datos de compra",
+                "Describí el defecto claramente",
+                "Elegí cambio (exchange) o reembolso (refund)",
+                "Pregunté cómo devolverlos (~100 palabras)"
+              ]
+            },
+            {
+              "id": "b1mb-w2",
+              "part": "P2 · Artículo o historia (~100 palabras)",
+              "targetWords": 100,
+              "prompt": "Elige UNA opción (~100 palabras):\n• Artículo: «A useful place in my neighborhood» — explica qué ofrece y por qué vale la pena visitarlo.\n• Historia: Empieza con «As soon as I opened the email attachment, I smiled because...»",
+              "checklist": [
+                "Elegí artículo o historia",
+                "Vocabulario variado de B1",
+                "Tiempo verbal coherente",
+                "Cierre natural (~100 palabras)"
+              ]
+            }
+          ]
+        },
+        "speaking": {
+          "title": "Speaking",
+          "minutes": 12,
+          "partsCount": 4,
+          "status": "Pendiente de revisión humana",
+          "items": [
+            {
+              "id": "b1mb-s1",
+              "part": "P1 · Preguntas personales (2 min)",
+              "prompt": "Responde en voz alta: 1) What kind of music or sport do you enjoy? 2) Tell me about a healthy habit you try to keep. 3) Do you prefer shopping online or in person?",
+              "peerTip": "En pareja: pidan ejemplos concretos de la respuesta."
+            },
+            {
+              "id": "b1mb-s2",
+              "part": "P2 · Descripción de foto (3 min)",
+              "prompt": "Describe una esquina urbana con biblioteca, farmacia, oficina postal y cruce peatonal: ubicación de los lugares, personas cruzando y clima del día.",
+              "peerTip": "En pareja: el otro oyente debe adivinar a qué edificio apuntas."
+            },
+            {
+              "id": "b1mb-s3",
+              "part": "P3 · Decisión en pareja (4 min · simulación)",
+              "prompt": "Simulación individual: organiza un viaje de fin de semana comparando tren, bus nocturno y bicicleta. Propón la mejor opción considerando tiempo, costo y comodidad.",
+              "peerTip": "Con otra persona: negocien una condición usando «as long as» o «instead of»."
+            },
+            {
+              "id": "b1mb-s4",
+              "part": "P4 · Conversación general (3 min)",
+              "prompt": "Responde: What makes a trip memorable for you? How can travelers reduce waste while visiting a new city?",
+              "peerTip": "En pareja: comparen dos ideas y resuman un acuerdo final."
+            }
+          ]
+        }
+      }
+    }
+  },
+  "rubrics": {
+    "writing": {
+      "title": "Rúbrica de Writing B1 (0–5 por criterio · 20 pts/parte)",
+      "criteria": [
+        {
+          "name": "Contenido",
+          "desc": "¿Cubriste todos los puntos pedidos por la consigna con información relevante?"
+        },
+        {
+          "name": "Logro comunicativo",
+          "desc": "¿El tono y formato (correo, artículo o historia) se adecuan al lector?"
+        },
+        {
+          "name": "Organización",
+          "desc": "¿Los párrafos fluyen con conectores sencillos y variados (although, however, so, because)?"
+        },
+        {
+          "name": "Lenguaje",
+          "desc": "¿Usas vocabulario cotidiano y estructuras B1 con control suficiente para que se entienda sin esfuerzo?"
+        }
+      ],
+      "samples": [
+        {
+          "level": "Inicial (bajo)",
+          "comment": "Responde solo 2 de 4 puntos, frases muy cortas sin conectores: «Hi Sam, sorry no Saturday. Bye.»"
+        },
+        {
+          "level": "En desarrollo (medio)",
+          "comment": "Cubre los 4 puntos con algún error de preposición o tiempo verbal, pero el mensaje se entiende claramente."
+        },
+        {
+          "level": "Sólido (objetivo B1)",
+          "comment": "Cubre las 4 notas con tono cercano, propone alternativa concreta, usa conectores («although», «instead») y ronda las 100 palabras."
+        }
+      ]
+    },
+    "speaking": {
+      "title": "Pauta de Speaking B1 (autoevaluación / revisión humana)",
+      "criteria": [
+        {
+          "name": "Gramática y vocabulario",
+          "desc": "¿Usas expresiones variadas para comparar, sugerir y justificar sin depender siempre de las mismas palabras?"
+        },
+        {
+          "name": "Manejo del discurso",
+          "desc": "¿Logras mantener respuestas de varias oraciones enlazando ideas con «because», «so», «for example»?"
+        },
+        {
+          "name": "Pronunciación",
+          "desc": "¿Se entiende claramente el mensaje aunque exista acento no nativo?"
+        },
+        {
+          "name": "Interacción",
+          "desc": "¿Respondes, pides aclaración y reaccionas a la propuesta del interlocutor?"
+        }
+      ],
+      "humanReviewNote": "Speaking y Writing requieren criterio comunicativo: en la plataforma se registran como «Pendiente de revisión humana» hasta que un docente, tutor o compañero confirme la evaluación."
+    }
+  }
+}

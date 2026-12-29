@@ -2571,9 +2571,21 @@ body.anki-standalone .anki-shell:not(:has(.anki-study)):not(:has(.anki-summary-c
 
 .anki-inline-foot {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
+  gap: 8px 16px;
   padding-top: 8px;
   border-top: 1px solid var(--anki-row-divider);
+}
+
+.anki-b1p-link {
+  text-decoration: none;
+  color: var(--anki-primary-bg);
+}
+
+[data-theme="ayu"] .anki-b1p-link,
+[data-theme="coal"] .anki-b1p-link {
+  color: #86b5ff;
 }
 
 .anki-collapse-btn {

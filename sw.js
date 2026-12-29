@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "1bc58fe7e6";
+const CACHE_VERSION = "dfbbe9291f";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -294,6 +294,7 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/css/anki-eye.svg",
   "ingles/css/anki-speaker.svg",
   "ingles/css/anki.css",
+  "ingles/css/b1-preliminary.css",
   "ingles/css/base.css",
   "ingles/css/exam-workspace.css",
   "ingles/css/lectura-inline.css",
@@ -325,6 +326,7 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/data/anki-c2-vocab.json",
   "ingles/data/anki-syllabus.json",
   "ingles/data/audio-manifest.json",
+  "ingles/data/b1-preliminary.json",
   "ingles/data/cognates.json",
   "ingles/data/exam-specs.json",
   "ingles/data/lessons.json",
@@ -345,6 +347,7 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/js/anki-ui.js",
   "ingles/js/anki-worker.js",
   "ingles/js/audio-manifest.js",
+  "ingles/js/b1-preliminary.js",
   "ingles/js/diagnostico.js",
   "ingles/js/error-bank.js",
   "ingles/js/eval.js",

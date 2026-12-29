@@ -200,6 +200,52 @@
     return item;
   }
 
+  let stopB1Prelim = null;
+
+  async function openB1Preliminary() {
+    stop();
+    if (stopB1Prelim) { try { stopB1Prelim(); } catch {} stopB1Prelim = null; }
+    try { sessionStorage.setItem("readbook_b1p_open", "1"); } catch {}
+    const doc = app.ownerDocument;
+    if (!doc.querySelector('link[data-b1p-css]')) {
+      const link = doc.createElement("link");
+      link.rel = "stylesheet";
+      link.href = `${assetBase}css/b1-preliminary.css`;
+      link.setAttribute("data-b1p-css", "1");
+      doc.head.appendChild(link);
+    }
+    if (!window.ReadBookB1Preliminary) {
+      await new Promise((resolve, reject) => {
+        const sc = doc.createElement("script");
+        sc.src = `${assetBase}js/b1-preliminary.js`;
+        sc.onload = resolve;
+        sc.onerror = reject;
+        doc.head.appendChild(sc);
+      });
+    }
+    stopB1Prelim = await window.ReadBookB1Preliminary.mount(app, {
+      assetBase,
+      onClose: () => {
+        if (stopB1Prelim) { try { stopB1Prelim(); } catch {} stopB1Prelim = null; }
+        try { sessionStorage.removeItem("readbook_b1p_open"); } catch {}
+        catalog();
+      },
+    });
+  }
+
+  function makeB1Banner() {
+    const banner = element("div", "", "b1p-banner");
+    const info = element("div", "");
+    info.append(
+      element("strong", "Preparación B1 Preliminary"),
+      element("p", "Diagnóstico inicial, práctica por partes (Reading, Listening, Writing, Speaking), simulacros inéditos A y B y rúbricas con revisión humana.")
+    );
+    const goBtn = button("Abrir B1 Preliminary", () => { openB1Preliminary(); }, "exam-btn-primary");
+    goBtn.setAttribute("data-open-b1p", "1");
+    banner.append(info, goBtn);
+    return banner;
+  }
+
   function catalog() {
     const hadContent = app.children.length > 0;
     stop();
@@ -226,8 +272,9 @@
       if (choice === mode) option.setAttribute("aria-current", "true");
       modes.append(option);
     }
+    const b1Banner = makeB1Banner();
     if (!mode) {
-      app.replaceChildren(hero, modes);
+      app.replaceChildren(b1Banner, hero, modes);
       if (hadContent) title.focus();
       return;
     }
@@ -330,7 +377,7 @@
     };
     picker.append(pickerTitle, header, links, extendedSlot);
     refreshVersions();
-    app.replaceChildren(hero, modes, picker);
+    app.replaceChildren(b1Banner, hero, modes, picker);
     if (hadContent) title.focus();
   }
 
@@ -1949,9 +1996,13 @@ ${input.value || "(Vacío)"}`
     title.focus();
   }
 
-  catalog();
+  let shouldOpenB1 = false;
+  try { shouldOpenB1 = sessionStorage.getItem("readbook_b1p_open") === "1"; } catch {}
+  if (shouldOpenB1) openB1Preliminary();
+  else catalog();
   return () => {
     stop();
+    if (stopB1Prelim) { try { stopB1Prelim(); } catch {} stopB1Prelim = null; }
     window.removeEventListener("pagehide", stop);
     window.removeEventListener("storage", syncRecords);
   };

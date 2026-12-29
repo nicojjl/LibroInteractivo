@@ -399,3 +399,32 @@ body.exam-standalone { margin: 0; background: var(--bg); color: var(--fg); font:
   font-size: .84rem;
   color: var(--fg-muted);
 }
+
+.b1p-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--code-card-bg));
+}
+.b1p-banner p {
+  margin: 4px 0 0;
+  font-size: .9rem;
+  color: var(--fg-muted);
+}
+.b1p-banner .exam-btn-primary {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
