@@ -258,5 +258,50 @@ for (const { key } of webKeys) storage.set(key, { test: true });
 storage.clearGroups(["progress"]);
 for (const { key } of webKeys) assert.equal(storage.get(key), null, key);
 
-console.log("  ✅ 56 clases, bienvenida, 14 evaluaciones, SVG+alt textual, encabezados y progreso 0/56->1/56 OK");
+// Mock mínimo de createElement + append para probar mountEntregasPequenas (online y offline)
+function makeNode(tag = "div") {
+  const n = makeEl("");
+  n.tagName = String(tag).toUpperCase();
+  n.children = [];
+  n.append = (...args) => { n.children.push(...args); };
+  n.insertBefore = (child) => { n.children.push(child); };
+  n.remove = () => {};
+  n.setAttribute = (k, v) => { n.attributes[k] = String(v); };
+  return n;
+}
+sb.document.createElement = (tag) => makeNode(tag);
+article.children = [];
+article.append = (...args) => { article.children.push(...args); };
+article.insertBefore = (child) => { article.children.push(child); };
+
+const entregasJson = JSON.parse(read("tel335/data/entregas-pequenas.json"));
+const origFetch = sb.fetch;
+// Caso 1: offline / fallo de fetch -> aviso con Reintentar
+article.children = [];
+sb.fetch = async (url) => {
+  if (String(url).includes("entregas-pequenas.json")) throw new Error("offline");
+  return origFetch(url);
+};
+await sb.PyBook._renderTel335Route("tel335-m01-l4", 1);
+await new Promise((r) => setImmediate(r));
+const offlineBox = article.children.find((c) => c?.dataset?.tel335Offline === "entrega");
+assert.ok(offlineBox, "m01-l4 debe mostrar aviso offline cuando falla entregas-pequenas.json");
+assert.equal(offlineBox.attributes.role, "alert");
+assert.ok(offlineBox.children.some((c) => c?.textContent === "Reintentar"), "El aviso offline debe incluir botón Reintentar");
+
+// Caso 2: online -> monta la entrega pequeña del módulo (m01)
+article.children = [];
+sb.fetch = async (url) => {
+  if (String(url).includes("entregas-pequenas.json")) {
+    return { ok: true, status: 200, async json() { return entregasJson; } };
+  }
+  return origFetch(url);
+};
+await sb.PyBook._renderTel335Route("tel335-m01-l4", 1);
+await new Promise((r) => setImmediate(r));
+const entregaBox = article.children.find((c) => c?.dataset?.tel335Entrega === "m01");
+assert.ok(entregaBox, "m01-l4 debe montar la entrega pequeña de M01 cuando fetch responde OK");
+sb.fetch = origFetch;
+
+console.log("  ✅ 56 clases, bienvenida, 14 evaluaciones, SVG+alt textual, encabezados, entregas online/offline y progreso 0/56->1/56 OK");
 console.log("\n✅ test:tel335 OK.");

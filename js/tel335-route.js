@@ -920,8 +920,10 @@
 
   let entregasCache = null;
   async function mountEntregasPequenas(article, mod) {
-    const shell = article.querySelector(".tel335-shell") || article;
-    shell.querySelector("[data-tel335-offline='entrega']")?.remove();
+    if (typeof document === "undefined" || typeof document.createElement !== "function") return;
+    const shell = article?.querySelector?.(".tel335-shell") || article;
+    if (!shell || typeof shell.append !== "function") return;
+    shell.querySelector?.("[data-tel335-offline='entrega']")?.remove?.();
     if (!entregasCache) {
       try {
         const r = await fetch("tel335/data/entregas-pequenas.json");
