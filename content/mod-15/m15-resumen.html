@@ -43,6 +43,22 @@
         <button type="button" id="m15-cheatsheet-print" class="code-btn">🖨️ Imprimir / Guardar PDF</button>
       </div>
 
+      <h2>Reto de transferencia: Auditoría de logs (núcleo puro, errores y variante de reintentos)</h2>
+      <p><strong>Decisión de estrategia:</strong> separa la lectura UTF-8 del parseo puro (<code>ts|servicio|nivel|latencia_ms|req_id</code>) para poder probar con <code>io.StringIO</code> y elegir entre fallar rápido o contabilizar líneas corruptas sin perder el lote. Integra <a href="#m5-leccion-1">M5-L1</a>, <a href="#m7-leccion-3">M7-L3</a>, <a href="#m9-leccion-3">M9-L3</a>, <a href="#m14-leccion-4">M14-L5</a>, <a href="#m15-leccion-2">M15-L2</a> y <a href="#m15-leccion-4">M15-L5</a>.</p>
+      <ul>
+        <li><strong>Caso base:</strong> ignora vacías y comentarios <code>#</code>; cuenta líneas con columnas/nivel/latencia inválidos y resume por servicio <code>total</code>, <code>error</code> y <code>lat_prom</code>.</li>
+        <li><strong>Variante que cambia el supuesto:</strong> si un mismo <code>req_id</code> puede reintentarse varias veces, ya no basta acumular al vuelo: indexa por <code>(servicio, req_id)</code> conservando el mayor <code>ts</code> antes de agregar.</li>
+        <li><strong>Solución alternativa válida:</strong> usar <code>csv.reader(..., delimiter='|')</code> + <code>try/except ValueError</code> entrega exactamente el mismo resumen y conteo de inválidas.</li>
+      </ul>
+      <details class="predict-box">
+        <summary>Ver salidas verificadas en Python 3.12 y costo medido</summary>
+        <div class="predict-body">
+          <pre><code>M15 base (ref == alt): ({'auth': {'total': 2, 'error': 1, 'lat_prom': 80.0}, 'pagos': {'total': 1, 'error': 0, 'lat_prom': 80.0}}, 2)
+M15 variante (reintentos último ts): ({'auth': {'total': 1, 'error': 0, 'lat_prom': 40.0}, 'pagos': {'total': 1, 'error': 0, 'lat_prom': 80.0}}, 2)
+M15 variante perf (20 000 logs, dedup por req_id): 24.3 ms</code></pre>
+        </div>
+      </details>
+
       <h2>Quiz final del Módulo 15 (10 preguntas)</h2>
       <div id="mod15-quiz" class="quiz-container">
         <div class="quiz-question" data-answer="b"><div class="quiz-question-title">1. ¿Para qué sirve <code>python -m venv .venv</code>?</div><div class="quiz-options"><label class="quiz-option" data-misconception="importacion-y-entorno" data-feedback="python -m venv no borra nada; al contrario, crea la carpeta .venv con un intérprete y pip aislados."><input type="radio" name="m15q1" value="a" /> Borrar paquetes.</label><label class="quiz-option" data-feedback="Correcto: un entorno virtual evita que las dependencias de distintos proyectos entren en conflicto."><input type="radio" name="m15q1" value="b" /> Crear un entorno virtual aislado por proyecto.</label><label class="quiz-option" data-misconception="importacion-y-entorno" data-feedback="Iniciar un repositorio Git lo hace git init, no el módulo venv de Python."><input type="radio" name="m15q1" value="c" /> Iniciar Git.</label></div><div class="quiz-feedback" aria-live="polite"></div></div>

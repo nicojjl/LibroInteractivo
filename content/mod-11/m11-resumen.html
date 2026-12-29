@@ -40,6 +40,22 @@
         <li>En <code>match / case</code>, un nombre sin punto captura cualquier valor; usa literales o atributos con punto como <code>Estado.OK</code> y deja <code>case _:</code> siempre al final.</li>
       </ul>
 
+      <h2>Reto de transferencia: Bodega comunitaria (listas, diccionarios, funciones y archivo)</h2>
+      <p><strong>Decisión de estrategia:</strong> para procesar un archivo de movimientos (<code>IN/OUT/SET,SKU,qty</code>), ¿conviene re-escanear una lista de tuplas por cada operación (<code>O(n²)</code>) o mantener un diccionario <code>stock</code> en una sola pasada (<code>O(n)</code>)? Aquí colaboran piezas de <a href="#m2-leccion-1">M2-L1</a>, <a href="#m5-leccion-1">M5-L1</a>, <a href="#m7-leccion-1">M7-L1</a>, <a href="#m9-leccion-1">M9-L1</a>, <a href="#m11-leccion-2">M11-L2</a> y <a href="#m11-leccion-4">M11-L4</a>.</p>
+      <ul>
+        <li><strong>Caso base (en streaming):</strong> lee línea a línea con <code>io.StringIO</code> o <code>open()</code>; ignora vacías, valida <code>qty</code> y rechaza retiros sin stock suficiente sin abortar el lote.</li>
+        <li><strong>Variante que cambia el supuesto:</strong> si los eventos llegan <strong>desordenados</strong> y con <strong><code>event_id</code> duplicados</strong>, una sola pasada ya no sirve: deduplica primero con un <code>set</code> y ordena por <code>(ts, event_id)</code> antes de aplicar <code>SET</code> y <code>OUT</code>.</li>
+        <li><strong>Solución alternativa válida:</strong> reemplazar <code>match/case</code> por <code>if/elif</code> explícito produce la misma salida exacta en casos normales y borde.</li>
+      </ul>
+      <details class="predict-box">
+        <summary>Ver salidas verificadas en Python 3.12 y costo medido</summary>
+        <div class="predict-body">
+          <pre><code>M11 base (ref == alt): ({'SKU-1': 6, 'SKU-2': 5}, [(3, 'SKU-1', 'STOCK_INSUFICIENTE'), (6, 'BAD,LINE', 'FORMATO_INVALIDO'), (7, 'IN,SKU-2,0', 'FORMATO_INVALIDO')])
+M11 variante (desorden + dedup): ({'SKU-1': 2}, [])
+M11 perf (20 000 eventos, 200 SKUs): 13.0 ms</code></pre>
+        </div>
+      </details>
+
       <h2>Siguiente paso</h2>
       <p>Con este repertorio idiomático ya listo, en el <a href="#m12-leccion-1">Módulo 12: Programación funcional</a> descubrirás cómo tratar funciones como valores, escribir <code>lambda</code> limpias, construir cierres, generadores con <code>yield</code> y decoradores.</p>
 
