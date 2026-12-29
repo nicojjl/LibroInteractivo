@@ -11,6 +11,178 @@
     return link;
   }
 
+  let transferCache = null;
+  async function loadTransferModule(id) {
+    if (!transferCache) {
+      try {
+        const res = await fetch("data/python-transfer.json");
+        transferCache = res.ok ? await res.json() : { modules: [] };
+      } catch {
+        transferCache = { modules: [] };
+      }
+    }
+    return (transferCache.modules || []).find((m) => m.moduleId === id) || null;
+  }
+
+  function appendTransferPractice(article, id, signal) {
+    loadTransferModule(id).then((item) => {
+      if (!item || signal?.aborted) return;
+      const host = document.createElement("section");
+      host.className = "py-transfer-section";
+      host.dataset.transferModule = id;
+      host.style.cssText = "margin-top:2rem;padding:1.25rem;border:1px solid var(--border);border-radius:12px;background:var(--surface);";
+
+      const h2 = document.createElement("h2");
+      h2.style.marginTop = "0";
+      h2.textContent = `Práctica de transferencia · ${id.toUpperCase()}`;
+
+      const badge = document.createElement("p");
+      badge.className = "muted";
+      badge.style.margin = "0.25rem 0 0.75rem";
+      badge.textContent = `Temas combinados: ${(item.topics || []).join(" + ")} · Modalidad: ejercicio en papel y comprobación manual (sin ejecución en navegador).`;
+
+      let mode = "estudio";
+      const modeRow = document.createElement("div");
+      modeRow.style.cssText = "display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;";
+      const btnEstudio = document.createElement("button");
+      btnEstudio.type = "button";
+      btnEstudio.className = "code-btn run-btn";
+      btnEstudio.textContent = "Estudio (con pistas)";
+      btnEstudio.setAttribute("aria-pressed", "true");
+      const btnNoHelp = document.createElement("button");
+      btnNoHelp.type = "button";
+      btnNoHelp.className = "code-btn";
+      btnNoHelp.textContent = "Sin ayudas (intenta primero)";
+      btnNoHelp.setAttribute("aria-pressed", "false");
+      modeRow.append(btnEstudio, btnNoHelp);
+
+      const gates = [];
+      function syncMode() {
+        btnEstudio.classList.toggle("run-btn", mode === "estudio");
+        btnEstudio.setAttribute("aria-pressed", String(mode === "estudio"));
+        btnNoHelp.classList.toggle("run-btn", mode === "sin_ayudas");
+        btnNoHelp.setAttribute("aria-pressed", String(mode === "sin_ayudas"));
+        gates.forEach((g) => g.sync());
+      }
+      btnEstudio.addEventListener("click", () => { mode = "estudio"; syncMode(); }, { signal });
+      btnNoHelp.addEventListener("click", () => { mode = "sin_ayudas"; syncMode(); }, { signal });
+
+      function buildCard({ heading, promptText, codeText, hints = [], solutionNode }) {
+        const card = document.createElement("article");
+        card.style.cssText = "margin-top:1rem;padding:1rem;border:1px solid var(--border);border-radius:10px;background:var(--bg);";
+        const h3 = document.createElement("h3");
+        h3.style.margin = "0 0 0.4rem";
+        h3.textContent = heading;
+        card.append(h3);
+        const p = document.createElement("p");
+        p.style.margin = "0 0 0.6rem";
+        p.textContent = promptText;
+        card.append(p);
+        if (codeText) {
+          const pre = document.createElement("pre");
+          pre.className = "code-block";
+          pre.style.overflowX = "auto";
+          const code = document.createElement("code");
+          code.textContent = codeText;
+          pre.append(code);
+          card.append(pre);
+        }
+        const area = document.createElement("textarea");
+        area.rows = 2;
+        area.placeholder = "Escribe tu respuesta o predicción aquí antes de consultar la pauta…";
+        area.setAttribute("aria-label", `Tu intento: ${heading}`);
+        area.style.cssText = "width:100%;box-sizing:border-box;padding:0.55rem 0.7rem;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--fg);font:inherit;margin:0.4rem 0 0.6rem;";
+        card.append(area);
+
+        const actions = document.createElement("div");
+        actions.style.cssText = "display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;";
+        const hintBtns = [];
+        const hintPanels = [];
+        hints.forEach((hText, idx) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "code-btn";
+          b.textContent = idx === 0 ? "Pista 1: estrategia" : `Pista ${idx + 1}: paso`;
+          const box = document.createElement("p");
+          box.hidden = true;
+          box.style.cssText = "margin:0.5rem 0 0;padding:0.55rem 0.75rem;border-left:3px solid var(--accent);background:var(--surface);";
+          box.textContent = hText;
+          b.addEventListener("click", () => { box.hidden = !box.hidden; }, { signal });
+          actions.append(b);
+          hintBtns.push(b);
+          hintPanels.push(box);
+        });
+        const solBtn = document.createElement("button");
+        solBtn.type = "button";
+        solBtn.className = "code-btn";
+        solBtn.textContent = "Ver solución y pauta";
+        const solWrap = document.createElement("div");
+        solWrap.hidden = true;
+        solWrap.style.cssText = "margin-top:0.65rem;padding:0.65rem 0.8rem;border-left:3px solid var(--accent);background:var(--surface);";
+        solWrap.append(solutionNode);
+        solBtn.addEventListener("click", () => { solWrap.hidden = !solWrap.hidden; }, { signal });
+        actions.append(solBtn);
+
+        const gateHint = document.createElement("span");
+        gateHint.className = "muted";
+        gateHint.style.fontSize = "0.85rem";
+        gateHint.hidden = true;
+        gateHint.textContent = "Escribe tu intento para desbloquear la pauta en modo Sin ayudas.";
+        actions.append(gateHint);
+
+        const gate = {
+          sync() {
+            const locked = mode === "sin_ayudas" && area.value.trim().length < 1;
+            solBtn.disabled = locked;
+            hintBtns.forEach((b) => { b.disabled = mode === "sin_ayudas"; });
+            gateHint.hidden = !locked;
+            if (locked) solWrap.hidden = true;
+            if (mode === "sin_ayudas") hintPanels.forEach((p) => { p.hidden = true; });
+          },
+        };
+        area.addEventListener("input", () => gate.sync(), { signal });
+        gates.push(gate);
+        card.append(actions, ...hintPanels, solWrap);
+        return card;
+      }
+
+      const traceSol = document.createElement("div");
+      const traceAns = document.createElement("p");
+      traceAns.style.margin = "0";
+      traceAns.textContent = `Resultado esperado: ${item.trace.answer}. ${item.trace.why}`;
+      traceSol.append(traceAns);
+
+      const debugSol = document.createElement("div");
+      const debugAns = document.createElement("p");
+      debugAns.style.margin = "0";
+      debugAns.textContent = `Diagnóstico: ${item.debug.error}`;
+      debugSol.append(debugAns);
+
+      const implSol = document.createElement("div");
+      const implPre = document.createElement("pre");
+      implPre.className = "code-block";
+      implPre.style.overflowX = "auto";
+      const implCode = document.createElement("code");
+      implCode.textContent = item.implement.reference;
+      implPre.append(implCode);
+      const testsP = document.createElement("p");
+      testsP.style.margin = "0.45rem 0 0";
+      testsP.textContent = `Casos borde de comprobación: ${(item.implement.tests || []).map((t) => JSON.stringify(t)).join(" · ")}`;
+      implSol.append(implPre, testsP);
+
+      host.append(
+        h2,
+        badge,
+        modeRow,
+        buildCard({ heading: "1 · Traza manual", promptText: item.trace.prompt, solutionNode: traceSol }),
+        buildCard({ heading: "2 · Depuración", promptText: "Identifica qué falla en este fragmento y cómo corregirlo:", codeText: item.debug.buggy, solutionNode: debugSol }),
+        buildCard({ heading: "3 · Implementación con casos borde", promptText: item.implement.prompt, hints: item.implement.hints || [], solutionNode: implSol })
+      );
+      syncMode();
+      article.append(host);
+    });
+  }
+
   async function renderCertamenRoute(route, article, signal) {
     const c = PyBook.certamen;
     const parsed = c.parseRoute(route);
@@ -30,6 +202,7 @@
     if (signal.aborted) return;
     if (parsed.kind === "prep") {
       PyBook.certamenAccess.renderPreparation(article, { exam, module, id, navTitle: c.navTitleFor(module), signal });
+      appendTransferPractice(article, id, signal);
       return;
     }
     const session = PyBook.certamenSession.createSession({ storage: PyBook.storage, moduleId: id, exam });
