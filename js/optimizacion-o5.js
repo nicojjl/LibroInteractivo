@@ -506,6 +506,21 @@
     nextLesson: { id: "opt-o6-1", label: "Continuar con O6-1 →" },
     mount(article) {
       mountO52Exercises(article.querySelector("#opt-o5-2-ejercicios"));
+      const exRoot = article.querySelector("#opt-o5-2-ejercicios");
+      if (exRoot && !article.querySelector("#opt-o5-2-bb-mano")) {
+        const { html } = PyBook._ctx;
+        const box = document.createElement("details");
+        box.id = "opt-o5-2-bb-mano";
+        box.className = "opt-card";
+        PyBook.setSafeHtml(
+          box,
+          html`<summary><strong>Árbol Branch &amp; Bound a mano + práctica sin pistas + versión de evaluación</strong></summary>
+            <p><strong>Guiado:</strong> <code>max 5x₁+4x₂</code> s.a. <code>x₁+x₂≤5, 10x₁+6x₂≤45</code> → raíz <code>(15/4, 5/4), Z=95/4</code>; rama <code>x₁≥4</code> da incumbente <code>(4, 0), Z=20</code> (con poda infactible en <code>x₂≥1</code> y <code>x₁≥5</code>); rama <code>x₁≤3</code> da óptimo <code>(3, 2), Z*=23</code>.</p>
+            <p><strong>Sin pistas (práctica):</strong> dibuja el árbol, rotula cotas y justifica cada poda para <code>max 4x₁+3x₂</code> s.a. <code>x₁+x₂≤4, 6x₁+2x₂≤17</code>, <code>x₁,x₂ ∈ ℤ≥0</code>.</p>
+            <p><strong>Versión equivalente de evaluación:</strong> <code>max 6x₁+5x₂</code> s.a. <code>x₁+x₂≤5, 8x₁+4x₂≤27</code>, <code>x₁,x₂ ∈ ℤ≥0</code> (óptimos y trazas verificados por enumeración entera en <code>docs/OPT_W2_SIMPLEX_Y_BB_A_MANO.md</code>).</p>`
+        );
+        exRoot.after(box);
+      }
     },
   };
 })();

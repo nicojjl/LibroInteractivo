@@ -522,6 +522,25 @@
     mount(article) {
       PyBook.optTemplates.mountOptStepper(article.querySelector("#opt-o3-2-anim"), O32_ANIMATION);
       mountO32Exercises(article.querySelector("#opt-o3-2-ejercicios"));
+      const exRoot = article.querySelector("#opt-o3-2-ejercicios");
+      if (exRoot && !article.querySelector("#opt-o3-2-trazas-manuales")) {
+        const { html } = PyBook._ctx;
+        const box = document.createElement("details");
+        box.id = "opt-o3-2-trazas-manuales";
+        box.className = "opt-card";
+        PyBook.setSafeHtml(
+          box,
+          html`<summary><strong>Trazas exactas a mano: degeneración (Bland), no acotación, inviabilidad y Dos Fases</strong></summary>
+            <ul>
+              <li><strong>Degeneración + Bland:</strong> <code>max 3x₁+2x₂</code> s.a. <code>x₁+x₂≤4, x₁≤2, x₂≤2</code> → empate en razón <code>θ=2</code> entre <code>s₁</code> y <code>s₃</code>; Bland saca <code>s₁</code> y alcanza <code>Z*=10</code> en <code>(2, 2)</code> con <code>s₃=0</code>.</li>
+              <li><strong>No acotación:</strong> <code>max 2x₁+3x₂</code> s.a. <code>x₁−x₂≤2, x₁−2x₂≤0</code> → paso degenerado <code>θ=0</code>, luego <code>Z=14</code> y columna entrante <code>s₂</code> sin entradas positivas (<code>Z → +∞</code>).</li>
+              <li><strong>Inviabilidad:</strong> <code>x₁+x₂≤2, x₁+x₂≥5</code> → Fase I termina con <code>W*=3 &gt; 0</code> (infactible).</li>
+              <li><strong>Dos Fases completo:</strong> <code>min 2x₁+3x₂</code> s.a. <code>x₁+x₂≥4, x₁+2x₂≥6</code> → Fase I da <code>W*=0</code> en <code>(2, 2)</code>; Fase II queda <code>C=10+e₁+e₂</code> con costos reducidos <code>[0,0,1,1] ≥ 0</code> (<code>C*=10</code>).</li>
+            </ul>
+            <p>Consulta la derivación fila a fila en <code>docs/OPT_W2_SIMPLEX_Y_BB_A_MANO.md</code> (verificado en aritmética racional exacta <code>fractions.Fraction</code>).</p>`
+        );
+        exRoot.after(box);
+      }
     },
   };
 })();
