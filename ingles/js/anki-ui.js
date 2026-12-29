@@ -862,26 +862,289 @@
       };
     }
 
+    let topicsFetchPromise = null;
+    const a1PanelAnims = new WeakMap();
+    const A1_EXPAND_MS = 280;
+    const A1_COLLAPSE_MS = 250;
+    const A1_EASE = "cubic-bezier(0.25, 0.46, 0.45, 0.94)";
+
     async function ensureTopicsLoaded() {
       if (state.topicsData) return state.topicsData;
+      if (topicsFetchPromise) return topicsFetchPromise;
       if (typeof fetch !== "function") return null;
       state.topicsLoading = true;
       state.topicsError = "";
-      try {
-        const resp = await fetch(assetUrl(A1_TOPICS_URL), { signal });
-        if (!resp || !resp.ok) {
-          throw new Error("No se pudieron cargar los temas de A1.");
+      topicsFetchPromise = (async () => {
+        try {
+          const resp = await fetch(assetUrl(A1_TOPICS_URL), { signal });
+          if (!resp || !resp.ok) {
+            throw new Error("No se pudieron cargar los temas de A1.");
+          }
+          const data = await resp.json();
+          state.topicsData = data;
+          return data;
+        } catch (err) {
+          if (!signal?.aborted) {
+            state.topicsError = err && err.message ? err.message : "No se pudieron cargar los temas de A1.";
+          }
+          return null;
+        } finally {
+          state.topicsLoading = false;
+          topicsFetchPromise = null;
         }
-        const data = await resp.json();
-        state.topicsData = data;
-        return data;
-      } catch (err) {
-        if (!signal?.aborted) {
-          state.topicsError = err && err.message ? err.message : "No se pudieron cargar los temas de A1.";
+      })();
+      return topicsFetchPromise;
+    }
+
+    function getA1PanelId(kindKey) {
+      return `anki-inline-panel-${kindKey}`;
+    }
+
+    function getA1PanelShell(deckId) {
+      const detail = state.deckDetails.get(deckId);
+      if (!detail) return null;
+      const kindKey = getDeckKindKey(detail.deck, detail);
+      return rootEl.querySelector?.(`#${getA1PanelId(kindKey)}`) || null;
+    }
+
+    function setA1PanelInert(shell, isInert) {
+      if (!shell) return;
+      if (isInert) {
+        shell.setAttribute("aria-hidden", "true");
+        shell.setAttribute("inert", "");
+        try { shell.inert = true; } catch {}
+      } else {
+        shell.removeAttribute("aria-hidden");
+        shell.removeAttribute("inert");
+        try { shell.inert = false; } catch {}
+      }
+    }
+
+    function setA1ToggleExpanded(deckId, expanded) {
+      const btn = rootEl.querySelector?.(`[data-study-deck="${deckId}"]`);
+      if (!btn) return;
+      btn.setAttribute("aria-expanded", expanded ? "true" : "false");
+      if (btn.classList) btn.classList.toggle("is-expanded", expanded);
+    }
+
+    function readElOpacity(node, fallback = 1) {
+      const inlineOp = parseFloat(node?.style?.opacity);
+      if (Number.isFinite(inlineOp)) return inlineOp;
+      const compOp = parseFloat(win?.getComputedStyle?.(node)?.opacity);
+      if (Number.isFinite(compOp)) return compOp;
+      return fallback;
+    }
+
+    function cancelA1PanelAnim(shell) {
+      const active = shell ? a1PanelAnims.get(shell) : null;
+      if (!active) return;
+      if (active.timer) clearTimeout(active.timer);
+      if (active.onEnd && typeof shell.removeEventListener === "function") {
+        shell.removeEventListener("transitionend", active.onEnd);
+      }
+      a1PanelAnims.delete(shell);
+    }
+
+    function clearA1PanelInlineStyles(shell) {
+      if (!shell || !shell.style) return;
+      shell.style.removeProperty("height");
+      shell.style.removeProperty("opacity");
+      shell.style.removeProperty("overflow");
+      shell.style.removeProperty("transition");
+      shell.classList?.remove("is-animating");
+    }
+
+    function applyA1PanelInstant(shell, isOpen) {
+      if (!shell) return;
+      cancelA1PanelAnim(shell);
+      clearA1PanelInlineStyles(shell);
+      if (isOpen) {
+        shell.hidden = false;
+        setA1PanelInert(shell, false);
+        if (shell.dataset) shell.dataset.panelState = "open";
+      } else {
+        shell.hidden = true;
+        setA1PanelInert(shell, true);
+        if (shell.dataset) shell.dataset.panelState = "closed";
+      }
+    }
+
+    function runA1HeightTransition(shell, { fromH, toH, fromOp, toOp, durationMs, opacityMs, opacityEase, targetState, onFinish }) {
+      shell.style.transition = "none";
+      shell.style.height = `${fromH}px`;
+      shell.style.opacity = String(fromOp);
+      shell.style.overflow = "hidden";
+      void shell.offsetHeight;
+      shell.classList?.add("is-animating");
+      shell.style.transition = `height ${durationMs}ms ${A1_EASE}, opacity ${opacityMs}ms ${opacityEase}`;
+      shell.style.height = `${toH}px`;
+      shell.style.opacity = String(toOp);
+
+      let finished = false;
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        cancelA1PanelAnim(shell);
+        if (signal?.aborted) return;
+        if (targetState === "closed") {
+          applyA1PanelInstant(shell, false);
+        } else {
+          clearA1PanelInlineStyles(shell);
+          if (shell.dataset) shell.dataset.panelState = "open";
         }
-        return null;
-      } finally {
-        state.topicsLoading = false;
+        onFinish?.();
+      };
+      const onEnd = (ev) => {
+        if (ev && ev.target === shell && ev.propertyName === "height") {
+          finish();
+        }
+      };
+      shell.addEventListener("transitionend", onEnd);
+      const timer = setTimeout(finish, durationMs + 90);
+      a1PanelAnims.set(shell, { timer, onEnd });
+    }
+
+    function animateA1PanelShell(shell, targetOpen, { onDone } = {}) {
+      if (!shell) {
+        onDone?.();
+        return;
+      }
+      cancelA1PanelAnim(shell);
+      const canAnimate = motionAllowed()
+        && typeof shell.getBoundingClientRect === "function"
+        && typeof shell.addEventListener === "function"
+        && Boolean(shell.style);
+      if (!canAnimate) {
+        applyA1PanelInstant(shell, targetOpen);
+        onDone?.();
+        return;
+      }
+      if (targetOpen) {
+        const wasHidden = Boolean(shell.hidden);
+        const startH = wasHidden ? 0 : Math.max(0, Math.round(shell.getBoundingClientRect().height || 0));
+        const startOp = wasHidden ? 0.65 : readElOpacity(shell, 0.65);
+        shell.hidden = false;
+        setA1PanelInert(shell, false);
+        if (shell.dataset) shell.dataset.panelState = "opening";
+        shell.style.transition = "none";
+        shell.style.height = "auto";
+        shell.style.overflow = "hidden";
+        const targetH = Math.ceil(shell.getBoundingClientRect().height || shell.scrollHeight || 0);
+        if (targetH <= 0 || Math.abs(targetH - startH) < 1) {
+          applyA1PanelInstant(shell, true);
+          onDone?.();
+          return;
+        }
+        runA1HeightTransition(shell, {
+          fromH: startH,
+          toH: targetH,
+          fromOp: startOp,
+          toOp: 1,
+          durationMs: A1_EXPAND_MS,
+          opacityMs: 210,
+          opacityEase: "ease-out",
+          targetState: "open",
+          onFinish: onDone,
+        });
+      } else {
+        if (shell.hidden) {
+          applyA1PanelInstant(shell, false);
+          onDone?.();
+          return;
+        }
+        const startH = Math.ceil(shell.getBoundingClientRect().height || shell.scrollHeight || 0);
+        const startOp = readElOpacity(shell, 1);
+        setA1PanelInert(shell, true);
+        if (shell.dataset) shell.dataset.panelState = "closing";
+        if (startH <= 0) {
+          applyA1PanelInstant(shell, false);
+          onDone?.();
+          return;
+        }
+        runA1HeightTransition(shell, {
+          fromH: startH,
+          toH: 0,
+          fromOp: startOp,
+          toOp: 0.65,
+          durationMs: A1_COLLAPSE_MS,
+          opacityMs: 170,
+          opacityEase: "ease-in",
+          targetState: "closed",
+          onFinish: onDone,
+        });
+      }
+    }
+
+    function animateA1PanelResize(shell, mutateFn) {
+      if (!shell || shell.hidden) {
+        mutateFn();
+        return;
+      }
+      const canAnimate = motionAllowed()
+        && typeof shell.getBoundingClientRect === "function"
+        && typeof shell.addEventListener === "function"
+        && Boolean(shell.style);
+      if (!canAnimate) {
+        mutateFn();
+        clearA1PanelInlineStyles(shell);
+        if (shell.dataset) shell.dataset.panelState = "open";
+        return;
+      }
+      const prevH = Math.ceil(shell.getBoundingClientRect().height || 0);
+      const prevOp = readElOpacity(shell, 1);
+      cancelA1PanelAnim(shell);
+      mutateFn();
+      shell.style.transition = "none";
+      shell.style.height = "auto";
+      shell.style.overflow = "hidden";
+      const nextH = Math.ceil(shell.getBoundingClientRect().height || shell.scrollHeight || 0);
+      if (nextH <= 0 || Math.abs(nextH - prevH) < 2) {
+        applyA1PanelInstant(shell, true);
+        return;
+      }
+      if (shell.dataset) shell.dataset.panelState = "opening";
+      runA1HeightTransition(shell, {
+        fromH: prevH,
+        toH: nextH,
+        fromOp: prevOp,
+        toOp: 1,
+        durationMs: A1_EXPAND_MS,
+        opacityMs: 200,
+        opacityEase: "ease-out",
+        targetState: "open",
+      });
+    }
+
+    function fillA1PanelShell(shell, deckId) {
+      const detail = state.deckDetails.get(deckId);
+      if (!shell || !detail) return;
+      const kindKey = getDeckKindKey(detail.deck, detail);
+      const inner = renderA1InlinePanel(detail.deck, detail, kindKey);
+      if (typeof shell.replaceChildren === "function") {
+        shell.replaceChildren(inner);
+      } else {
+        while (shell.firstChild) shell.removeChild(shell.firstChild);
+        shell.appendChild(inner);
+      }
+    }
+
+    function closeA1PanelEl(deckId, { forceReturnFocus = false } = {}) {
+      const shell = getA1PanelShell(deckId);
+      const toggleBtn = rootEl.querySelector?.(`[data-study-deck="${deckId}"]`);
+      const focusInside = Boolean(shell && typeof shell.contains === "function" && doc.activeElement && shell.contains(doc.activeElement));
+      if (forceReturnFocus || focusInside) {
+        toggleBtn?.focus?.();
+      }
+      setA1ToggleExpanded(deckId, false);
+      animateA1PanelShell(shell, false);
+    }
+
+    function openA1PanelEl(deckId) {
+      const shell = getA1PanelShell(deckId);
+      setA1ToggleExpanded(deckId, true);
+      if (shell) {
+        fillA1PanelShell(shell, deckId);
+        animateA1PanelShell(shell, true);
       }
     }
 
@@ -901,21 +1164,48 @@
       }
     }
 
-    async function toggleA1InlinePanel(deckId) {
-      if (state.expandedA1DeckId === deckId) {
+    async function toggleA1InlinePanel(deckId, opts = {}) {
+      const prevExpanded = state.expandedA1DeckId;
+      const forceReturnFocus = Boolean(opts.returnFocus);
+      const deckShell = getA1PanelShell(deckId);
+      const canUpdateInPlace = state.view === "decks" && Boolean(deckShell);
+
+      if (prevExpanded === deckId) {
         state.expandedA1DeckId = null;
-        render();
-        rootEl.querySelector?.(`[data-study-deck="${deckId}"]`)?.focus?.();
+        if (canUpdateInPlace) {
+          closeA1PanelEl(deckId, { forceReturnFocus });
+        } else {
+          render();
+          rootEl.querySelector?.(`[data-study-deck="${deckId}"]`)?.focus?.();
+        }
         return;
       }
+
       state.expandedA1DeckId = deckId;
       state.topicsDeckId = deckId;
       state.activeTopicGroup = "all";
-      render();
-      if (!state.topicsData) {
-        await ensureTopicsLoaded();
+      const loadPromise = !state.topicsData ? ensureTopicsLoaded() : null;
+
+      if (canUpdateInPlace) {
+        if (prevExpanded && prevExpanded !== deckId) {
+          closeA1PanelEl(prevExpanded, { forceReturnFocus: false });
+        }
+        openA1PanelEl(deckId);
+      } else {
+        render();
+      }
+
+      if (loadPromise) {
+        await loadPromise;
         if (!signal?.aborted && state.view === "decks" && state.expandedA1DeckId === deckId) {
-          render();
+          const activeShell = getA1PanelShell(deckId);
+          if (activeShell) {
+            animateA1PanelResize(activeShell, () => {
+              fillA1PanelShell(activeShell, deckId);
+            });
+          } else {
+            render();
+          }
         }
       }
     }
@@ -1388,9 +1678,15 @@
     }
 
     function motionAllowed() {
-      return !win?.matchMedia?.("(prefers-reduced-motion: reduce)").matches
-        && !doc.documentElement?.hasAttribute?.("data-motion-off")
-        && !win?.frameElement?.ownerDocument?.documentElement?.hasAttribute?.("data-motion-off");
+      const htmlEl = doc.documentElement;
+      const parentHtml = win?.frameElement?.ownerDocument?.documentElement;
+      if (htmlEl?.hasAttribute?.("data-motion-off") || parentHtml?.hasAttribute?.("data-motion-off")) {
+        return false;
+      }
+      if (htmlEl?.hasAttribute?.("data-motion-on") || parentHtml?.hasAttribute?.("data-motion-on")) {
+        return true;
+      }
+      return !win?.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     }
 
     function bindCardSwipe(stage, reveal) {
@@ -1854,15 +2150,7 @@
         now
       );
 
-      const panelChildren = [
-        el("div", { className: "anki-inline-head" }, [
-          createIcon(doc, isListeningMode ? "headphones" : "book", "anki-row-icon"),
-          el("span", {
-            className: "anki-inline-head-title",
-            textContent: `${isListeningMode ? "Listening" : "Vocabulario"} (${detail.cards.length} tarjetas)`,
-          }),
-        ]),
-      ];
+      const panelChildren = [];
 
       // Primera fila: Estudiar general (mazo completo, incluidas tarjetas sin tema)
       const generalBtn = el("button", {
@@ -1962,23 +2250,24 @@
 
       const collapseBtn = el("button", {
         type: "button",
-        id: "anki-collapse-topics",
         className: "anki-collapse-btn",
+        "data-collapse-deck": deck.id,
         textContent: "▴ Contraer temas",
       });
       collapseBtn.addEventListener("click", () => {
-        state.expandedA1DeckId = null;
-        render();
-        rootEl.querySelector?.(`[data-study-deck="${deck.id}"]`)?.focus?.();
+        toggleA1InlinePanel(deck.id, { returnFocus: true });
       });
       panelChildren.push(el("div", { className: "anki-inline-foot" }, [collapseBtn]));
 
-      return el("div", {
-        id: `anki-inline-panel-${kindKey}`,
-        className: "anki-inline-topics",
-        role: "region",
-        "aria-label": `Opciones de ${isListeningMode ? "Listening" : "Vocabulario"} A1`,
-      }, panelChildren);
+      const panelBody = el("div", { className: "anki-inline-topics" }, panelChildren);
+      panelBody.addEventListener("keydown", (e) => {
+        if (e && e.key === "Escape") {
+          if (typeof e.preventDefault === "function") e.preventDefault();
+          toggleA1InlinePanel(deck.id, { returnFocus: true });
+        }
+      });
+
+      return el("div", { className: "anki-inline-panel-inner" }, [panelBody]);
     }
 
     function renderDecksView() {
@@ -2207,39 +2496,50 @@
             ? `Listening (${detail.cards.length} tarjetas)`
             : `Vocabulario (${detail.cards.length} tarjetas)`;
 
-          if (isExpanded) {
-            rows.push(
-              el("div", { className: "anki-deck-row-expanded", "data-deck-id": deck.id }, [
-                renderA1InlinePanel(deck, detail, kindKey),
-              ])
-            );
-          } else {
-            const studyBtn = el("button", {
-              type: "button",
-              className: "anki-btn anki-btn-study",
-              "data-study-deck": deck.id,
-              "aria-expanded": isA1Expandable ? "false" : null,
-              "aria-controls": isA1Expandable ? `anki-inline-panel-${kindKey}` : null,
-              textContent: counts.totalAvailable > 0 ? "Estudiar" : "Al día",
-            });
-            studyBtn.addEventListener("click", () => {
-              if (isA1Expandable) toggleA1InlinePanel(deck.id);
-              else startStudy(deck.id);
-            });
+          const studyBtn = el("button", {
+            type: "button",
+            className: `anki-btn anki-btn-study${isExpanded ? " is-expanded" : ""}`,
+            "data-study-deck": deck.id,
+            "aria-expanded": isA1Expandable ? (isExpanded ? "true" : "false") : null,
+            "aria-controls": isA1Expandable ? getA1PanelId(kindKey) : null,
+            textContent: counts.totalAvailable > 0 ? "Estudiar" : "Al día",
+          });
+          studyBtn.addEventListener("click", () => {
+            if (isA1Expandable) toggleA1InlinePanel(deck.id);
+            else startStudy(deck.id);
+          });
 
-            rows.push(el("div", { className: "anki-deck-row", "data-deck-id": deck.id }, [
-              el("div", { className: "anki-deck-row-main" }, [
-                el("div", { className: "anki-deck-row-heading" }, [
-                  createIcon(doc, kindKey === "listening" ? "headphones" : "book", "anki-row-icon"),
-                  el("span", { className: "anki-deck-row-title", textContent: rowTitle }),
-                ]),
-                el("span", {
-                  className: "anki-deck-row-status",
-                  textContent: formatDeckStatusLine(counts),
-                }),
+          const rowEl = el("div", { className: "anki-deck-row", "data-deck-id": isA1Expandable ? null : deck.id }, [
+            el("div", { className: "anki-deck-row-main" }, [
+              el("div", { className: "anki-deck-row-heading" }, [
+                createIcon(doc, kindKey === "listening" ? "headphones" : "book", "anki-row-icon"),
+                el("span", { className: "anki-deck-row-title", textContent: rowTitle }),
               ]),
-              studyBtn,
-            ]));
+              el("span", {
+                className: "anki-deck-row-status",
+                textContent: formatDeckStatusLine(counts),
+              }),
+            ]),
+            studyBtn,
+          ]);
+
+          if (isA1Expandable) {
+            const panelShell = el("div", {
+              id: getA1PanelId(kindKey),
+              className: "anki-inline-panel-shell",
+              role: "region",
+              "aria-label": `Opciones de ${kindKey === "listening" ? "Listening" : "Vocabulario"} A1`,
+              "data-panel-state": isExpanded ? "open" : "closed",
+              hidden: isExpanded ? null : "hidden",
+              "aria-hidden": isExpanded ? null : "true",
+              inert: isExpanded ? null : "",
+            }, [renderA1InlinePanel(deck, detail, kindKey)]);
+            if (!isExpanded) {
+              try { panelShell.inert = true; } catch {}
+            }
+            rows.push(el("div", { className: "anki-deck-item-expandable", "data-deck-id": deck.id }, [rowEl, panelShell]));
+          } else {
+            rows.push(rowEl);
           }
         }
 

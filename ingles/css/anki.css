@@ -2386,15 +2386,46 @@ body.anki-standalone .anki-shell:not(:has(.anki-study)):not(:has(.anki-summary-c
 
 /* ==========================================================================
    Panel desplegable de temas dentro de la tarjeta A1 (Vocabulario / Listening)
-   Con ramificaciones verticales sutiles al estilo del temario de Python.
+   La fila pulsada permanece en su lugar; el panel crece en el flujo real.
    ========================================================================== */
-.anki-deck-row-expanded {
-  padding-block: 8px 4px;
+.anki-deck-item-expandable {
+  display: flex;
+  flex-direction: column;
 }
 
-.anki-deck-row-expanded + .anki-deck-row,
-.anki-deck-row + .anki-deck-row-expanded {
+.anki-deck-item-expandable + .anki-deck-item-expandable,
+.anki-deck-item-expandable + .anki-deck-row,
+.anki-deck-row + .anki-deck-item-expandable {
   border-top: 1px solid var(--anki-row-divider);
+}
+
+.anki-deck-item-expandable:last-child > .anki-deck-row {
+  padding-bottom: 4px;
+}
+
+.anki-btn-study.is-expanded,
+.anki-btn-study[aria-expanded="true"] {
+  border-color: color-mix(in srgb, var(--anki-primary-bg) 72%, var(--anki-btn-border));
+  background: color-mix(in srgb, var(--anki-primary-bg) 18%, var(--anki-btn-bg));
+  color: var(--anki-title-fg);
+}
+
+.anki-inline-panel-shell {
+  width: 100%;
+  overflow: hidden;
+  opacity: 1;
+}
+
+.anki-inline-panel-shell[hidden] {
+  display: none;
+}
+
+.anki-inline-panel-shell.is-animating {
+  will-change: height, opacity;
+}
+
+.anki-inline-panel-inner {
+  padding: 4px 0 10px;
 }
 
 .anki-inline-topics {
@@ -2405,18 +2436,6 @@ body.anki-standalone .anki-shell:not(:has(.anki-study)):not(:has(.anki-summary-c
   background: color-mix(in srgb, var(--bg) 42%, var(--anki-panel-bg));
   display: grid;
   gap: 12px;
-}
-
-.anki-inline-head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.anki-inline-head-title {
-  font-size: 0.96rem;
-  font-weight: 600;
-  color: var(--anki-title-fg);
 }
 
 .anki-general-row {
