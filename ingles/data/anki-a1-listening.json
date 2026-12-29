@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": 2,
+  "version": 3,
   "deckId": "deck:a1-listening-40",
-  "title": "A1 · Listening escucha y escribe (40 tarjetas)",
-  "description": "Cuarenta frases de nivel A1 para escuchar sin texto previo y escribir lo que oyes.",
+  "title": "A1 · Listening escucha y escribe (56 tarjetas)",
+  "description": "Frases breves de nivel A1 para escuchar sin texto previo y escribir lo que oyes, incluido el vocabulario de «La casa».",
   "level": "A1",
   "modelType": "listening",
   "author": "Nicolás Silva de la Rivera / LibroInteractivo",
@@ -388,6 +388,151 @@
         "Good night and sleep well."
       ],
       "translationEs": "Buenas noches y que duermas bien."
+    },
+    {
+      "guid": "a1l-041",
+      "level": "A1",
+      "target": "Our house has a small garden.",
+      "acceptedAnswers": [
+        "Our house has a small garden."
+      ],
+      "translationEs": "Nuestra casa tiene un jardín pequeño."
+    },
+    {
+      "guid": "a1l-042",
+      "level": "A1",
+      "target": "This room is clean and bright.",
+      "acceptedAnswers": [
+        "This room is clean and bright."
+      ],
+      "translationEs": "Esta habitación está limpia y luminosa."
+    },
+    {
+      "guid": "a1l-043",
+      "level": "A1",
+      "target": "The cup is in the kitchen.",
+      "acceptedAnswers": [
+        "The cup is in the kitchen."
+      ],
+      "translationEs": "La taza está en la cocina."
+    },
+    {
+      "guid": "a1l-044",
+      "level": "A1",
+      "target": "There is a bed in the bedroom.",
+      "acceptedAnswers": [
+        "There is a bed in the bedroom.",
+        "There's a bed in the bedroom."
+      ],
+      "translationEs": "Hay una cama en el dormitorio."
+    },
+    {
+      "guid": "a1l-045",
+      "level": "A1",
+      "target": "The bathroom is next to the hall.",
+      "acceptedAnswers": [
+        "The bathroom is next to the hall."
+      ],
+      "translationEs": "El baño está junto al pasillo."
+    },
+    {
+      "guid": "a1l-046",
+      "level": "A1",
+      "target": "We sit on the sofa in the living room.",
+      "acceptedAnswers": [
+        "We sit on the sofa in the living room."
+      ],
+      "translationEs": "Nos sentamos en el sofá en la sala de estar."
+    },
+    {
+      "guid": "a1l-047",
+      "level": "A1",
+      "target": "Dinner is in the dining room.",
+      "acceptedAnswers": [
+        "Dinner is in the dining room."
+      ],
+      "translationEs": "La cena está en el comedor."
+    },
+    {
+      "guid": "a1l-048",
+      "level": "A1",
+      "target": "I drink tea on the balcony.",
+      "acceptedAnswers": [
+        "I drink tea on the balcony."
+      ],
+      "translationEs": "Tomo té en el balcón."
+    },
+    {
+      "guid": "a1l-049",
+      "level": "A1",
+      "target": "She reads in the blue armchair.",
+      "acceptedAnswers": [
+        "She reads in the blue armchair."
+      ],
+      "translationEs": "Ella lee en el sillón azul."
+    },
+    {
+      "guid": "a1l-050",
+      "level": "A1",
+      "target": "Turn on the lamp on the desk.",
+      "acceptedAnswers": [
+        "Turn on the lamp on the desk."
+      ],
+      "translationEs": "Enciende la lámpara sobre el escritorio."
+    },
+    {
+      "guid": "a1l-051",
+      "level": "A1",
+      "target": "My coat is inside the wardrobe.",
+      "acceptedAnswers": [
+        "My coat is inside the wardrobe."
+      ],
+      "translationEs": "Mi abrigo está dentro del clóset."
+    },
+    {
+      "guid": "a1l-052",
+      "level": "A1",
+      "target": "Look at the clock on the shelf.",
+      "acceptedAnswers": [
+        "Look at the clock on the shelf."
+      ],
+      "translationEs": "Mira el reloj en la repisa."
+    },
+    {
+      "guid": "a1l-053",
+      "level": "A1",
+      "target": "The stool is near the cabinet.",
+      "acceptedAnswers": [
+        "The stool is near the cabinet."
+      ],
+      "translationEs": "El taburete está cerca del mueble de cocina."
+    },
+    {
+      "guid": "a1l-054",
+      "level": "A1",
+      "target": "Close the door and turn off the light.",
+      "acceptedAnswers": [
+        "Close the door and turn off the light."
+      ],
+      "translationEs": "Cierra la puerta y apaga la luz."
+    },
+    {
+      "guid": "a1l-055",
+      "level": "A1",
+      "target": "This pillow is very soft.",
+      "acceptedAnswers": [
+        "This pillow is very soft."
+      ],
+      "translationEs": "Esta almohada es muy suave."
+    },
+    {
+      "guid": "a1l-056",
+      "level": "A1",
+      "target": "Put the spoon next to the plate.",
+      "acceptedAnswers": [
+        "Put the spoon next to the plate."
+      ],
+      "translationEs": "Pon la cuchara junto al plato."
     }
   ],
   "audioMode": "browser",

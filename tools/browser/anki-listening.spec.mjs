@@ -70,12 +70,15 @@ test("Anki comparte documento, tema y progreso con LibroInteractivo", async ({ p
   expect(await app.evaluate(node => node.ownerDocument === document && getComputedStyle(node).overflowY === "visible")).toBe(true);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   await deck.click();
+  const studyAll = app.locator('[data-study-all="deck:a1-vocab-100"]');
+  await expect(studyAll).toBeVisible();
+  await studyAll.click();
   await app.getByRole("button", { name: "Mostrar respuesta", exact: true }).click();
   await app.locator('button[data-rate="3"]').click();
   await expect(app.locator("progress")).toHaveAttribute("value", "1");
   await page.goto("/ingles/anki/index.html");
   await expect(page.locator("#anki-theme")).toHaveValue("coal");
-  await expect(page.locator('[data-deck-id="deck:a1-vocab-100"] .anki-count-new')).toContainText("19");
+  await expect(page.locator('[data-deck-id="deck:a1-vocab-100"] .anki-deck-row-status')).toContainText("Nuevas: 19");
   await page.goto("/#ingles-anki");
   await expect(deck).toBeVisible();
   await page.evaluate(() => { location.hash = "m0-leccion-1"; });

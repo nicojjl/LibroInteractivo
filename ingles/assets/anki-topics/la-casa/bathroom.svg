@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" role="img" aria-label="Baño completo con ducha, lavamanos, espejo, jabón, toallero e inodoro">
+  <!-- Paredes y azulejos -->
+  <rect width="420" height="260" rx="12" fill="#ebf4f7"/>
+  <rect x="0" y="124" width="420" height="68" fill="#d9ebf0"/>
+  <line x1="0" y1="158" x2="420" y2="158" stroke="#bfd7df" stroke-width="1.5"/>
+  <line x1="84" y1="124" x2="84" y2="192" stroke="#bfd7df" stroke-width="1.5"/>
+  <line x1="168" y1="124" x2="168" y2="192" stroke="#bfd7df" stroke-width="1.5"/>
+  <line x1="252" y1="124" x2="252" y2="192" stroke="#bfd7df" stroke-width="1.5"/>
+  <line x1="336" y1="124" x2="336" y2="192" stroke="#bfd7df" stroke-width="1.5"/>
+  <!-- Piso -->
+  <rect x="0" y="192" width="420" height="68" fill="#c7d9de"/>
+  <line x1="0" y1="192" x2="420" y2="192" stroke="#85a1aa" stroke-width="2"/>
+  <!-- Ducha (izquierda) -->
+  <rect x="28" y="34" width="128" height="172" rx="4" fill="#d2e8f2" stroke="#4b6470" stroke-width="3"/>
+  <path d="M54 198 L54 58 C54 44 76 44 76 58" fill="none" stroke="#5b727d" stroke-width="4"/>
+  <path d="M64 58 L88 58 L82 68 L70 68 Z" fill="#8ca2ad" stroke="#4b6470" stroke-width="2"/>
+  <!-- Gotas de agua -->
+  <line x1="70" y1="76" x2="66" y2="92" stroke="#5da8d6" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="76" y1="76" x2="76" y2="96" stroke="#5da8d6" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="82" y1="76" x2="86" y2="92" stroke="#5da8d6" stroke-width="2.2" stroke-linecap="round"/>
+  <rect x="28" y="194" width="128" height="14" rx="2" fill="#ffffff" stroke="#4b6470" stroke-width="2.5"/>
+  <!-- Espejo y lavamanos (centro) -->
+  <rect x="192" y="42" width="76" height="66" rx="10" fill="#f7fcff" stroke="#4b6470" stroke-width="3"/>
+  <line x1="206" y1="54" x2="226" y2="74" stroke="#cfe5f0" stroke-width="4" stroke-linecap="round"/>
+  <rect x="184" y="138" width="92" height="14" rx="5" fill="#ffffff" stroke="#4b6470" stroke-width="2.5"/>
+  <rect x="218" y="152" width="24" height="54" fill="#eef5f7" stroke="#4b6470" stroke-width="2.5"/>
+  <path d="M230 138 L230 120 C230 112 242 112 242 122" fill="none" stroke="#6f848e" stroke-width="4" stroke-linecap="round"/>
+  <!-- Jabón -->
+  <rect x="194" y="128" width="16" height="10" rx="3" fill="#e89a9e" stroke="#6e4a4c" stroke-width="1.5"/>
+  <!-- Inodoro (derecha) -->
+  <rect x="316" y="106" width="54" height="46" rx="5" fill="#ffffff" stroke="#4b6470" stroke-width="2.5"/>
+  <rect x="312" y="152" width="66" height="12" rx="5" fill="#e6f0f2" stroke="#4b6470" stroke-width="2.5"/>
+  <path d="M318 164 C318 188 330 198 346 198 C362 198 374 188 374 164 Z" fill="#ffffff" stroke="#4b6470" stroke-width="2.5"/>
+  <rect x="330" y="196" width="32" height="14" fill="#ffffff" stroke="#4b6470" stroke-width="2.5"/>
+  <!-- Toallero -->
+  <line x1="292" y1="82" x2="310" y2="82" stroke="#4b6470" stroke-width="3"/>
+  <rect x="294" y="82" width="14" height="36" rx="2" fill="#f0b67f" stroke="#7d5c3c" stroke-width="1.5"/>
+</svg>

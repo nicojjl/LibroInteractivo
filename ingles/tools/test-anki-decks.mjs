@@ -16,8 +16,54 @@ console.log("=== TESTS UNITARIOS: Validador de Mazos Anki ===");
 test("Mazos A1 versionados cumplen IDs únicos, campos completos, autor/licencia y cero duplicados", () => {
   const res = validateDeckFiles(undefined, { requireAudio: true, allowPendingAudio: true });
   assert.equal(res.ok, true, JSON.stringify(res.results, null, 2));
-  assert.equal(res.results[0].count, 100);
-  assert.equal(res.results[1].count, 40);
+  assert.equal(res.results[0].count, 119);
+  assert.equal(res.results[1].count, 56);
+});
+
+test("Tema piloto «La casa» agrupa 30 palabras, 6 escenas <= 180 KB y 20 listening vinculados", () => {
+  const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "../..");
+  const topicsFile = JSON.parse(fs.readFileSync(path.join(root, "ingles/data/anki-a1-topics.json"), "utf8"));
+  const a1Vocab = JSON.parse(fs.readFileSync(path.join(root, "ingles/data/anki-a1-vocab.json"), "utf8"));
+  const a1Listen = JSON.parse(fs.readFileSync(path.join(root, "ingles/data/anki-a1-listening.json"), "utf8"));
+  const vocabByGuid = new Map(a1Vocab.cards.map((c) => [c.guid, c]));
+  const listenByGuid = new Map(a1Listen.cards.map((c) => [c.guid, c]));
+
+  const house = topicsFile.topics.find((t) => t.id === "la-casa");
+  assert.ok(house, "Debe existir el tema la-casa");
+  assert.equal(house.items.length, 30);
+  assert.equal(new Set(house.items.map((it) => it.guid)).size, 30);
+
+  const groupCounts = {};
+  for (const it of house.items) {
+    assert.ok(vocabByGuid.has(it.guid), `GUID vocab faltante: ${it.guid}`);
+    assert.ok(house.scenes[it.scene], `Escena faltante: ${it.scene}`);
+    assert.ok(String(it.alt || "").trim().length >= 20, `Alt insuficiente en ${it.guid}`);
+    const word = String(vocabByGuid.get(it.guid).word).toLowerCase();
+    assert.equal(it.alt.toLowerCase().includes(word), false, `El alt de ${it.guid} no debe revelar "${word}"`);
+    groupCounts[it.group] = (groupCounts[it.group] || 0) + 1;
+  }
+  assert.deepEqual(groupCounts, { habitaciones: 10, muebles: 10, objetos: 10 });
+
+  const sceneFiles = Object.values(house.scenes);
+  assert.ok(sceneFiles.length <= 6, "Máximo 6 escenas reutilizables");
+  let totalBytes = 0;
+  for (const rel of sceneFiles) {
+    const abs = path.resolve(root, "ingles/anki", rel);
+    assert.ok(fs.existsSync(abs), `Falta SVG: ${abs}`);
+    totalBytes += fs.statSync(abs).size;
+  }
+  assert.ok(totalBytes <= 180 * 1024, `Imágenes superan 180 KB: ${totalBytes}`);
+
+  assert.equal(house.listeningGuids.length, 20);
+  for (const lg of house.listeningGuids) {
+    assert.ok(listenByGuid.has(lg), `GUID listening faltante: ${lg}`);
+  }
+  // Verificar que todas las 30 palabras aparecen en al menos una frase de listening del tema
+  const joinedTargets = house.listeningGuids.map((lg) => listenByGuid.get(lg).target.toLowerCase()).join(" | ");
+  for (const it of house.items) {
+    const w = vocabByGuid.get(it.guid).word.toLowerCase();
+    assert.ok(joinedTargets.includes(w), `La palabra "${w}" falta en el listening de La casa`);
+  }
 });
 
 test("Detecta IDs duplicados y campos incompletos", () => {
@@ -147,4 +193,4 @@ test("Exige colocaciones y registro en niveles C1 y C2", () => {
   assert.equal(r2.ok, true);
 });
 
-console.log(`✅ ${passed}/6 pruebas de validador de mazos Anki pasaron.`);
+console.log(`✅ ${passed}/7 pruebas de validador de mazos Anki pasaron.`);

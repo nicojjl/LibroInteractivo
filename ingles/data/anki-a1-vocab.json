@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": 1,
+  "version": 2,
   "deckId": "deck:a1-vocab-100",
-  "title": "A1 · Vocabulario esencial (100 tarjetas)",
-  "description": "Cien palabras fundamentales de nivel A1 con significado en español y ejemplo en contexto. (ampliado con colocaciones, phrasal verbs, familias de palabras y listas abiertas).",
+  "title": "A1 · Vocabulario esencial (119 tarjetas)",
+  "description": "Vocabulario fundamental de nivel A1 con significado en español, ejemplo en contexto y el tema visual «La casa».",
   "level": "A1",
   "modelType": "basic",
   "author": "Nicolás Silva de la Rivera / LibroInteractivo",
@@ -1109,6 +1109,177 @@
       "collocation": "quite easy",
       "phrasalVerb": "come in (entrar)",
       "wordFamily": "easy (forma base), related easy forms"
+    },
+    {
+      "guid": "a1v-101",
+      "level": "A1",
+      "word": "bedroom",
+      "meaningEs": "dormitorio",
+      "example": "The bedroom has a big window.",
+      "sourceList": "LibroInteractivo · Tema La casa (A1)",
+      "collocation": "in the bedroom"
+    },
+    {
+      "guid": "a1v-102",
+      "level": "A1",
+      "word": "bathroom",
+      "meaningEs": "baño",
+      "example": "The bathroom is next to the hall.",
+      "sourceList": "LibroInteractivo · Tema La casa (A1)",
+      "collocation": "clean bathroom"
+    },
+    {
+      "guid": "a1v-103",
+      "level": "A1",
+      "word": "living room",
+      "meaningEs": "sala de estar / living",
+      "example": "We watch a film in the living room.",
+      "sourceList": "LibroInteractivo · Tema La casa (A1)",
+      "collocation": "in the living room"
+    },
+    {
+      "guid": "a1v-104",
+      "level": "A1",
+      "word": "dining room",
+      "meaningEs": "comedor",
+      "example": "Dinner is ready in the dining room.",
+      "sourceList": "LibroInteractivo · Tema La casa (A1)",
+      "collocation": "in the dining room"
+    },
+    {
+      "guid": "a1v-105",
+      "level": "A1",
+      "word": "garden",
+      "meaningEs": "jardín",
+      "example": "Flowers grow in the small garden.",
+      "sourceList": "LibroInteractivo · Tema La casa (A1)",
+      "collocation": "small garden"
+    },
+    {
+      "guid": "a1v-106",
+      "level": "A1",
+      "word": "hall",
+      "meaningEs": "pasillo / entrada",
+      "example": "Leave your coat in the hall.",
+      "sourceList": "LibroInteractivo · Tema La casa (A1)",
+      "collocation": "in the hall"
+    },
+    {
+      "guid": "a1v-107",
+      "level": "A1",
+      "word": "balcony",
+      "meaningEs": "balcón",
+      "example": "She drinks tea on the balcony.",
+      "sourceList": "LibroInteractivo · Tema La casa (A1)",
+      "collocation": "on the balcony"
+    },
+    {
+      "guid": "a1v-108",
+      "level": "A1",
+      "word": "sofa",
+      "meaningEs": "sofá",
+      "example": "He reads a book on the sofa.",
+      "sourceList": "LibroInteractivo · Tema La casa (A1)",
+      "collocation": "on the sofa"
+    },
+    {
+      "guid": "a1v-109",
+      "level": "A1",
+      "word": "armchair",
+      "meaningEs": "sillón",
+      "example": "My grandfather sits in the armchair.",
+      "sourceList": "LibroInteractivo · Tema La casa (A1)",
+      "collocation": "blue armchair"
+    },
+    {
+      "guid": "a1v-110",
+      "level": "A1",
+      "word": "desk",
+      "meaningEs": "escritorio",
+      "example": "My notebook is on the desk.",
+      "sourceList": "LibroInteractivo · Tema La casa (A1)",
+      "collocation": "at the desk"
+    },
+    {
+      "guid": "a1v-111",
+      "level": "A1",
+      "word": "wardrobe",
+      "meaningEs": "clóset / ropero",
+      "example": "Put your jacket in the wardrobe.",
+      "sourceList": "LibroInteractivo · Tema La casa (A1)",
+      "collocation": "inside the wardrobe"
+    },
+    {
+      "guid": "a1v-112",
+      "level": "A1",
+      "word": "shelf",
+      "meaningEs": "repisa / estante",
+      "example": "The book is on the top shelf.",
+      "sourceList": "LibroInteractivo · Tema La casa (A1)",
+      "collocation": "top shelf"
+    },
+    {
+      "guid": "a1v-113",
+      "level": "A1",
+      "word": "cabinet",
+      "meaningEs": "mueble de cocina / gabinete",
+      "example": "The cups are inside the cabinet.",
+      "sourceList": "LibroInteractivo · Tema La casa (A1)",
+      "collocation": "kitchen cabinet"
+    },
+    {
+      "guid": "a1v-114",
+      "level": "A1",
+      "word": "stool",
+      "meaningEs": "taburete / piso",
+      "example": "Sit on the stool near the counter.",
+      "sourceList": "LibroInteractivo · Tema La casa (A1)",
+      "collocation": "wooden stool"
+    },
+    {
+      "guid": "a1v-115",
+      "level": "A1",
+      "word": "lamp",
+      "meaningEs": "lámpara",
+      "example": "Turn on the lamp on the desk.",
+      "sourceList": "LibroInteractivo · Tema La casa (A1)",
+      "collocation": "desk lamp"
+    },
+    {
+      "guid": "a1v-116",
+      "level": "A1",
+      "word": "pillow",
+      "meaningEs": "almohada",
+      "example": "This pillow is very soft.",
+      "sourceList": "LibroInteractivo · Tema La casa (A1)",
+      "collocation": "soft pillow"
+    },
+    {
+      "guid": "a1v-117",
+      "level": "A1",
+      "word": "plate",
+      "meaningEs": "plato",
+      "example": "Put the warm bread on a plate.",
+      "sourceList": "LibroInteractivo · Tema La casa (A1)",
+      "collocation": "clean plate"
+    },
+    {
+      "guid": "a1v-118",
+      "level": "A1",
+      "word": "cup",
+      "meaningEs": "taza",
+      "example": "I drink hot tea from a blue cup.",
+      "sourceList": "LibroInteractivo · Tema La casa (A1)",
+      "collocation": "cup of tea"
+    },
+    {
+      "guid": "a1v-119",
+      "level": "A1",
+      "word": "spoon",
+      "meaningEs": "cuchara",
+      "example": "Use a clean spoon for the soup.",
+      "sourceList": "LibroInteractivo · Tema La casa (A1)",
+      "collocation": "clean spoon"
     }
   ]
 }

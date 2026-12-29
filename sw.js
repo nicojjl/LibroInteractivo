@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "a7efef34a4";
+const CACHE_VERSION = "4eefa66dd7";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -130,6 +130,12 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/a2/u9-l3.html",
   "ingles/anki/index.html",
   "ingles/assets/anki-blood.wasm",
+  "ingles/assets/anki-topics/la-casa/bathroom.svg",
+  "ingles/assets/anki-topics/la-casa/bedroom.svg",
+  "ingles/assets/anki-topics/la-casa/dining-room.svg",
+  "ingles/assets/anki-topics/la-casa/exterior.svg",
+  "ingles/assets/anki-topics/la-casa/kitchen.svg",
+  "ingles/assets/anki-topics/la-casa/living-room.svg",
   "ingles/assets/fonts/noto-color-emoji-flags.woff2",
   "ingles/assets/speaking-blood.wasm",
   "ingles/b1/evaluacion-a.html",
@@ -297,6 +303,7 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/css/themes.css",
   "ingles/css/writing.css",
   "ingles/data/anki-a1-listening.json",
+  "ingles/data/anki-a1-topics.json",
   "ingles/data/anki-a1-vocab.json",
   "ingles/data/anki-a2-listening.json",
   "ingles/data/anki-a2-vocab.json",

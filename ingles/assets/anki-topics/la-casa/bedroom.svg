@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" role="img" aria-label="Dormitorio con cama, almohada, escritorio con lámpara de mesa y clóset">
+  <!-- Paredes y piso -->
+  <rect width="420" height="260" rx="12" fill="#f2f0f7"/>
+  <rect x="0" y="186" width="420" height="74" fill="#d6be9c"/>
+  <line x1="0" y1="186" x2="420" y2="186" stroke="#998265" stroke-width="2"/>
+  <!-- Cuadro decorativo sobre la cama -->
+  <rect x="74" y="42" width="72" height="50" rx="4" fill="#dfebf7" stroke="#5a4e63" stroke-width="2.5"/>
+  <polygon points="82,84 106,58 124,78 134,68 140,84" fill="#7aa686"/>
+  <circle cx="128" cy="54" r="6" fill="#f2cc6f"/>
+  <!-- Cama (bed) -->
+  <rect x="34" y="116" width="16" height="94" rx="4" fill="#855b3c" stroke="#403025" stroke-width="2.5"/>
+  <rect x="190" y="148" width="14" height="62" rx="3" fill="#855b3c" stroke="#403025" stroke-width="2.5"/>
+  <rect x="50" y="160" width="140" height="36" fill="#c7a078" stroke="#403025" stroke-width="2.5"/>
+  <!-- Colchón y manta -->
+  <rect x="50" y="146" width="140" height="20" rx="4" fill="#ffffff" stroke="#403025" stroke-width="2"/>
+  <path d="M96 144 L190 144 L190 174 L96 174 Z" fill="#6b8eb5" stroke="#364b63" stroke-width="2"/>
+  <!-- Almohada (pillow) -->
+  <rect x="55" y="132" width="40" height="18" rx="7" fill="#fff9eb" stroke="#6d6459" stroke-width="2"/>
+  <!-- Escritorio (desk) -->
+  <rect x="218" y="144" width="96" height="10" rx="2" fill="#b08256" stroke="#403025" stroke-width="2.5"/>
+  <rect x="224" y="154" width="10" height="58" fill="#8d6540" stroke="#403025" stroke-width="2"/>
+  <rect x="298" y="154" width="10" height="58" fill="#8d6540" stroke="#403025" stroke-width="2"/>
+  <rect x="272" y="154" width="26" height="22" fill="#a1754c" stroke="#403025" stroke-width="2"/>
+  <circle cx="285" cy="165" r="2.5" fill="#f2d28b"/>
+  <!-- Cuaderno sobre el escritorio -->
+  <rect x="266" y="138" width="32" height="6" rx="1" fill="#e8e2d5" stroke="#403025" stroke-width="1.5"/>
+  <!-- Lámpara de escritorio (lamp) -->
+  <ellipse cx="242" cy="143" rx="12" ry="3.5" fill="#4f5d70"/>
+  <line x1="242" y1="142" x2="236" y2="112" stroke="#4f5d70" stroke-width="3"/>
+  <path d="M222 114 L256 114 L249 94 L229 94 Z" fill="#f5c962" stroke="#403025" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="222,116 256,116 266,142 214,142" fill="#ffeaa8" opacity="0.28"/>
+  <!-- Clóset / ropero (wardrobe) -->
+  <rect x="330" y="54" width="70" height="156" rx="4" fill="#9c7049" stroke="#403025" stroke-width="3"/>
+  <line x1="365" y1="54" x2="365" y2="206" stroke="#403025" stroke-width="2.5"/>
+  <rect x="338" y="64" width="20" height="132" rx="2" fill="#b3845b"/>
+  <rect x="372" y="64" width="20" height="132" rx="2" fill="#b3845b"/>
+  <circle cx="355" cy="134" r="3" fill="#f2d28b"/>
+  <circle cx="375" cy="134" r="3" fill="#f2d28b"/>
+  <!-- Alfombra pequeña junto a la cama -->
+  <rect x="52" y="218" width="136" height="22" rx="6" fill="#d4cde3" stroke="#9b8eb5" stroke-width="2"/>
+</svg>

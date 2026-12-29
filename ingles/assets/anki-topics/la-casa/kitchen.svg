@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" role="img" aria-label="Cocina con muebles altos y bajos, encimera, cocina, taza y taburete">
+  <!-- Paredes y piso -->
+  <rect width="420" height="260" rx="12" fill="#f4f6f4"/>
+  <!-- Azulejos de salpicadero -->
+  <rect x="0" y="108" width="420" height="44" fill="#e4eceb"/>
+  <line x1="0" y1="130" x2="420" y2="130" stroke="#cddad8" stroke-width="1.5"/>
+  <line x1="70" y1="108" x2="70" y2="152" stroke="#cddad8" stroke-width="1.5"/>
+  <line x1="140" y1="108" x2="140" y2="152" stroke="#cddad8" stroke-width="1.5"/>
+  <line x1="210" y1="108" x2="210" y2="152" stroke="#cddad8" stroke-width="1.5"/>
+  <line x1="280" y1="108" x2="280" y2="152" stroke="#cddad8" stroke-width="1.5"/>
+  <line x1="350" y1="108" x2="350" y2="152" stroke="#cddad8" stroke-width="1.5"/>
+  <!-- Piso -->
+  <rect x="0" y="200" width="420" height="60" fill="#d7d2c8"/>
+  <line x1="0" y1="200" x2="420" y2="200" stroke="#999287" stroke-width="2"/>
+  <!-- Mueble alto de cocina (cabinet) -->
+  <rect x="34" y="32" width="128" height="64" rx="4" fill="#d9a97c" stroke="#47382b" stroke-width="2.5"/>
+  <line x1="98" y1="32" x2="98" y2="96" stroke="#47382b" stroke-width="2.5"/>
+  <circle cx="90" cy="76" r="2.8" fill="#47382b"/>
+  <circle cx="106" cy="76" r="2.8" fill="#47382b"/>
+  <!-- Campana y estufa -->
+  <polygon points="210,32 288,32 300,66 198,66" fill="#c7d0d9" stroke="#434d56" stroke-width="2.5"/>
+  <rect x="234" y="0" width="30" height="32" fill="#b3bec9" stroke="#434d56" stroke-width="2"/>
+  <!-- Ventana derecha pequeña -->
+  <rect x="326" y="38" width="66" height="58" rx="3" fill="#cfe5f7" stroke="#47382b" stroke-width="2.5"/>
+  <line x1="359" y1="38" x2="359" y2="96" stroke="#47382b" stroke-width="2"/>
+  <!-- Encimera inferior y gabinetes -->
+  <rect x="26" y="142" width="280" height="12" rx="2" fill="#8f979e" stroke="#434d56" stroke-width="2.5"/>
+  <rect x="34" y="154" width="160" height="58" fill="#d9a97c" stroke="#47382b" stroke-width="2.5"/>
+  <line x1="114" y1="154" x2="114" y2="212" stroke="#47382b" stroke-width="2.5"/>
+  <rect x="48" y="164" width="52" height="12" rx="2" fill="#c59365" stroke="#47382b" stroke-width="1.5"/>
+  <rect x="128" y="164" width="52" height="12" rx="2" fill="#c59365" stroke="#47382b" stroke-width="1.5"/>
+  <!-- Horno/cocina -->
+  <rect x="198" y="154" width="98" height="58" fill="#edf1f5" stroke="#434d56" stroke-width="2.5"/>
+  <rect x="212" y="168" width="70" height="32" rx="3" fill="#3b434c" stroke="#22272e" stroke-width="2"/>
+  <circle cx="216" cy="160" r="3" fill="#5b6570"/>
+  <circle cx="234" cy="160" r="3" fill="#5b6570"/>
+  <circle cx="258" cy="160" r="3" fill="#5b6570"/>
+  <circle cx="276" cy="160" r="3" fill="#5b6570"/>
+  <!-- Tetera / olla -->
+  <rect x="218" y="124" width="42" height="18" rx="4" fill="#c76652" stroke="#4a2c26" stroke-width="2"/>
+  <rect x="233" y="118" width="12" height="6" rx="2" fill="#4a2c26"/>
+  <!-- Taza (cup) sobre la encimera izquierda -->
+  <path d="M126 118 L156 118 L152 141 C152 143 130 143 130 141 Z" fill="#4f86c6" stroke="#2a4566" stroke-width="2.2"/>
+  <path d="M155 122 C166 122 166 135 154 135" fill="none" stroke="#2a4566" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M136 112 C136 106 140 106 140 102" fill="none" stroke="#8aa0b5" stroke-width="2" stroke-linecap="round"/>
+  <path d="M145 112 C145 106 149 106 149 102" fill="none" stroke="#8aa0b5" stroke-width="2" stroke-linecap="round"/>
+  <!-- Taburete (stool) -->
+  <rect x="328" y="156" width="60" height="12" rx="5" fill="#9c6f44" stroke="#47382b" stroke-width="2.5"/>
+  <line x1="338" y1="168" x2="332" y2="230" stroke="#47382b" stroke-width="5" stroke-linecap="round"/>
+  <line x1="378" y1="168" x2="384" y2="230" stroke="#47382b" stroke-width="5" stroke-linecap="round"/>
+  <line x1="358" y1="168" x2="358" y2="226" stroke="#6d5640" stroke-width="4" stroke-linecap="round"/>
+  <line x1="335" y1="204" x2="381" y2="204" stroke="#6d5640" stroke-width="4" stroke-linecap="round"/>
+</svg>

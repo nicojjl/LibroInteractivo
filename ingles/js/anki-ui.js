@@ -39,6 +39,9 @@
   "use strict";
 
   const DEMO_DECK_ID = "deck:demo-a1-10";
+  const A1_VOCAB_DECK_ID = "deck:a1-vocab-100";
+  const A1_LISTENING_DECK_ID = "deck:a1-listening-40";
+  const A1_TOPICS_URL = "../data/anki-a1-topics.json";
   const LEVEL_ORDER = Object.freeze(["A1", "B1", "C1", "A2", "B2", "C2"]);
   const LEVEL_META = Object.freeze({
     A1: { label: "Principiante", tone: "a1" },
@@ -414,6 +417,13 @@
       storageStats: null,
       confirmDeleteDeckId: null,
       limitsOpen: false,
+      topicsDeckId: null,
+      topicsData: null,
+      topicsLoading: false,
+      topicsError: "",
+      topicsWordsOpen: false,
+      activeTopicGroup: "all",
+      activeSession: null, // { deckId, cardIdSet, topicId, modeLabel, routeLabel, returnView }
     };
 
     function announce(msg) {
@@ -566,12 +576,284 @@
       }
     }
 
-    function startStudy(deckId) {
+    function getActiveDeckCards(detail) {
+      if (!detail) return [];
+      const sess = state.activeSession;
+      if (sess && sess.deckId === detail.deck.id && sess.cardIdSet) {
+        return detail.cards.filter((c) => sess.cardIdSet.has(c.id));
+      }
+      return detail.cards;
+    }
+
+    function getActiveCounts(detail, now = nowFn()) {
+      if (!detail) {
+        return { newAvailable: 0, learningDue: 0, reviewAvailable: 0, totalAvailable: 0, newRemainingToday: 0, reviewRemainingToday: 0 };
+      }
+      return ankiScheduler.getDeckCounts(
+        getActiveDeckCards(detail),
+        detail.statesMap,
+        state.dailyTracker,
+        state.limits,
+        now
+      );
+    }
+
+    function getTopicEntryById(topicId) {
+      const list = state.topicsData && Array.isArray(state.topicsData.topics) ? state.topicsData.topics : [];
+      return list.find((t) => t.id === topicId) || null;
+    }
+
+    function getTopicVocabCards(topic, groupId = "all") {
+      if (!topic) return [];
+      const detail = state.deckDetails.get(topic.deckId);
+      if (!detail) return [];
+      const noteIdSet = new Set(
+        (topic.items || [])
+          .filter((it) => groupId === "all" || it.group === groupId)
+          .map((it) => ankiDB.makeNoteId(topic.deckId, it.guid))
+      );
+      return detail.cards.filter((c) => noteIdSet.has(c.noteId));
+    }
+
+    function getTopicListeningCards(topic) {
+      if (!topic || !topic.listeningDeckId) return [];
+      const detail = state.deckDetails.get(topic.listeningDeckId);
+      if (!detail) return [];
+      const noteIdSet = new Set(
+        (topic.listeningGuids || []).map((g) => ankiDB.makeNoteId(topic.listeningDeckId, g))
+      );
+      return detail.cards.filter((c) => noteIdSet.has(c.noteId));
+    }
+
+    function getTopicItemForCard(card) {
+      const sess = state.activeSession;
+      if (!sess || !sess.topicId || !card) return null;
+      const topic = getTopicEntryById(sess.topicId);
+      if (!topic) return null;
+      const detail = state.deckDetails.get(topic.deckId);
+      const note = detail ? detail.notesMap.get(card.noteId) : null;
+      const guid = note ? note.guid : null;
+      if (!guid) return null;
+      const item = (topic.items || []).find((it) => it.guid === guid);
+      if (!item) return null;
+      const groupObj = (topic.groups || []).find((g) => g.id === item.group);
+      return {
+        topic,
+        item,
+        sceneUrl: topic.scenes ? topic.scenes[item.scene] : "",
+        groupLabel: groupObj ? groupObj.label : "",
+      };
+    }
+
+    async function ensureTopicsLoaded() {
+      if (state.topicsData) return state.topicsData;
+      if (typeof fetch !== "function") return null;
+      state.topicsLoading = true;
+      state.topicsError = "";
+      try {
+        const resp = await fetch(assetUrl(A1_TOPICS_URL), { signal });
+        if (!resp || !resp.ok) {
+          throw new Error("No se pudieron cargar los temas de A1.");
+        }
+        const data = await resp.json();
+        state.topicsData = data;
+        return data;
+      } catch (err) {
+        if (!signal?.aborted) {
+          state.topicsError = err && err.message ? err.message : "No se pudieron cargar los temas de A1.";
+        }
+        return null;
+      } finally {
+        state.topicsLoading = false;
+      }
+    }
+
+    async function warmTopicAssetsOffline(topic) {
+      if (!topic || !topic.scenes) return;
+      const relUrls = [A1_TOPICS_URL, ...Object.values(topic.scenes)];
+      const absUrls = [...new Set(relUrls.map((u) => assetUrl(u)))];
+      // Pedir a SW si está activo
+      if (typeof navigator !== "undefined" && navigator.serviceWorker && navigator.serviceWorker.controller) {
+        try {
+          const swUrls = relUrls.map((u) => String(u).replace(/^\.\.\//, "ingles/"));
+          navigator.serviceWorker.controller.postMessage({ type: "CACHE_ANKI_DECK", urls: [...new Set(swUrls)] });
+        } catch {
+          // Ignorar error de mensajería SW
+        }
+      }
+      // Cachear también directamente en pybook-ingles para asegurar uso offline inmediato tras abrir el tema
+      const cacheApi = (win && win.caches) || (typeof caches !== "undefined" ? caches : null);
+      if (cacheApi && typeof cacheApi.open === "function" && typeof fetch === "function") {
+        try {
+          const cache = await cacheApi.open("pybook-ingles");
+          await Promise.allSettled(
+            absUrls.map(async (url) => {
+              const hit = await cache.match(url);
+              if (hit) return;
+              const resp = await fetch(url, { signal });
+              if (resp && resp.ok) await cache.put(url, resp);
+            })
+          );
+        } catch {
+          // Si no hay red o cuota disponible, usar caché existente sin bloquear
+        }
+      }
+    }
+
+    async function openDeckTopics(deckId) {
+      state.confirmDeleteDeckId = null;
+      state.topicsDeckId = deckId;
+      state.activeDeckId = null;
+      state.activeSession = null;
+      state.currentPick = null;
+      state.revealed = false;
+      state.errorMsg = "";
+      state.view = "topics";
+      render();
+      await ensureTopicsLoaded();
+      if (!signal?.aborted && state.view === "topics") {
+        render();
+      }
+    }
+
+    function startTopicStudy(topicId, mode = "visual", groupId = "all") {
+      const topic = getTopicEntryById(topicId);
+      if (!topic) return;
+      if (mode === "listening") {
+        const cards = getTopicListeningCards(topic);
+        if (cards.length === 0) return;
+        startStudy(topic.listeningDeckId, {
+          cardIdSet: new Set(cards.map((c) => c.id)),
+          topicId: topic.id,
+          modeLabel: "Repaso auditivo",
+          routeLabel: topic.title,
+          returnView: "topics",
+        });
+        return;
+      }
+      const cards = getTopicVocabCards(topic, groupId);
+      if (cards.length === 0) return;
+      const groupObj = groupId !== "all" ? (topic.groups || []).find((g) => g.id === groupId) : null;
+      warmTopicAssetsOffline(topic);
+      startStudy(topic.deckId, {
+        cardIdSet: new Set(cards.map((c) => c.id)),
+        topicId: topic.id,
+        modeLabel: "Repaso visual",
+        routeLabel: groupObj ? `${topic.title} · ${groupObj.label}` : topic.title,
+        returnView: "topics",
+      });
+    }
+
+    function createSceneFigure(topicInfo) {
+      const { topic, item, sceneUrl, groupLabel } = topicInfo;
+      const vb = topic.viewBox || { width: 420, height: 260 };
+      const img = el("img", {
+        className: "anki-scene-img",
+        src: assetUrl(sceneUrl),
+        alt: item.alt || "Escena ilustrada del hogar.",
+        width: String(vb.width),
+        height: String(vb.height),
+        decoding: "async",
+      });
+      const frameChildren = [img];
+      if (typeof doc.createElementNS === "function") {
+        const svgNS = "http://www.w3.org/2000/svg";
+        const overlay = doc.createElementNS(svgNS, "svg");
+        overlay.setAttribute("viewBox", `0 0 ${vb.width} ${vb.height}`);
+        overlay.setAttribute("class", "anki-scene-overlay");
+        overlay.setAttribute("aria-hidden", "true");
+        const hl = item.highlight || { whole: true };
+        if (hl.whole) {
+          const border = doc.createElementNS(svgNS, "rect");
+          border.setAttribute("x", "5");
+          border.setAttribute("y", "5");
+          border.setAttribute("width", String(vb.width - 10));
+          border.setAttribute("height", String(vb.height - 10));
+          border.setAttribute("rx", "10");
+          border.setAttribute("fill", "none");
+          border.setAttribute("stroke", "#ea580c");
+          border.setAttribute("stroke-width", "5");
+          border.setAttribute("stroke-dasharray", "12 7");
+          overlay.appendChild(border);
+        } else {
+          const maskId = `anki-spot-${item.guid}`;
+          const defs = doc.createElementNS(svgNS, "defs");
+          const mask = doc.createElementNS(svgNS, "mask");
+          mask.setAttribute("id", maskId);
+          const bg = doc.createElementNS(svgNS, "rect");
+          bg.setAttribute("x", "0");
+          bg.setAttribute("y", "0");
+          bg.setAttribute("width", String(vb.width));
+          bg.setAttribute("height", String(vb.height));
+          bg.setAttribute("fill", "#ffffff");
+          const hole = doc.createElementNS(svgNS, "rect");
+          hole.setAttribute("x", String(hl.x));
+          hole.setAttribute("y", String(hl.y));
+          hole.setAttribute("width", String(hl.w));
+          hole.setAttribute("height", String(hl.h));
+          hole.setAttribute("rx", "8");
+          hole.setAttribute("fill", "#000000");
+          mask.appendChild(bg);
+          mask.appendChild(hole);
+          defs.appendChild(mask);
+          overlay.appendChild(defs);
+
+          const dim = doc.createElementNS(svgNS, "rect");
+          dim.setAttribute("x", "0");
+          dim.setAttribute("y", "0");
+          dim.setAttribute("width", String(vb.width));
+          dim.setAttribute("height", String(vb.height));
+          dim.setAttribute("rx", "12");
+          dim.setAttribute("fill", "#0f172a");
+          dim.setAttribute("fill-opacity", "0.34");
+          dim.setAttribute("mask", `url(#${maskId})`);
+          overlay.appendChild(dim);
+
+          const halo = doc.createElementNS(svgNS, "rect");
+          halo.setAttribute("x", String(hl.x));
+          halo.setAttribute("y", String(hl.y));
+          halo.setAttribute("width", String(hl.w));
+          halo.setAttribute("height", String(hl.h));
+          halo.setAttribute("rx", "8");
+          halo.setAttribute("fill", "none");
+          halo.setAttribute("stroke", "#ffffff");
+          halo.setAttribute("stroke-width", "6");
+          overlay.appendChild(halo);
+
+          const focus = doc.createElementNS(svgNS, "rect");
+          focus.setAttribute("x", String(hl.x));
+          focus.setAttribute("y", String(hl.y));
+          focus.setAttribute("width", String(hl.w));
+          focus.setAttribute("height", String(hl.h));
+          focus.setAttribute("rx", "8");
+          focus.setAttribute("fill", "none");
+          focus.setAttribute("stroke", "#ea580c");
+          focus.setAttribute("stroke-width", "3.5");
+          overlay.appendChild(focus);
+        }
+        frameChildren.push(overlay);
+      }
+      return el("figure", { className: "anki-scene-figure" }, [
+        el("div", { className: "anki-scene-frame" }, frameChildren),
+        groupLabel ? el("figcaption", { className: "anki-scene-caption", textContent: `${topic.title} · ${groupLabel}` }) : null,
+      ]);
+    }
+
+    function startStudy(deckId, sessionOpts = null) {
       const now = nowFn();
       const detail = state.deckDetails.get(deckId);
       if (!detail) return;
       state.confirmDeleteDeckId = null;
       cacheDeckInServiceWorker(deckId);
+      const isListeningDeck = getDeckKindKey(detail.deck, detail) === "listening";
+      state.activeSession = {
+        deckId,
+        cardIdSet: sessionOpts && sessionOpts.cardIdSet ? sessionOpts.cardIdSet : null,
+        topicId: sessionOpts && sessionOpts.topicId ? sessionOpts.topicId : null,
+        modeLabel: (sessionOpts && sessionOpts.modeLabel) || (isListeningDeck ? "Listening" : "Vocabulario"),
+        routeLabel: (sessionOpts && sessionOpts.routeLabel) || detail.deck.level || "",
+        returnView: (sessionOpts && sessionOpts.returnView) || "decks",
+      };
       state.activeDeckId = deckId;
       state.sessionStats = { reviewed: 0, ratings: { 1: 0, 2: 0, 3: 0, 4: 0 } };
       state.undoStack = [];
@@ -583,7 +865,7 @@
       });
       refreshDeckCounts(deckId);
       state.currentPick = ankiScheduler.pickNextCard(
-        detail.cards,
+        getActiveDeckCards(detail),
         detail.statesMap,
         state.dailyTracker,
         state.limits,
@@ -921,7 +1203,7 @@
         state.revealed = false;
         resetListeningState();
         state.currentPick = ankiScheduler.pickNextCard(
-          detail.cards,
+          getActiveDeckCards(detail),
           detail.statesMap,
           state.dailyTracker,
           state.limits,
@@ -993,11 +1275,29 @@
       }
     }
 
+    function backFromStudy() {
+      const returnToTopics = state.activeSession && state.activeSession.returnView === "topics" && state.topicsDeckId;
+      revokeActiveMediaUrls();
+      resetListeningState();
+      state.activeDeckId = null;
+      state.activeSession = null;
+      state.currentPick = null;
+      state.revealed = false;
+      state.errorMsg = "";
+      for (const deckId of state.deckDetails.keys()) {
+        refreshDeckCounts(deckId);
+      }
+      state.view = returnToTopics ? "topics" : "decks";
+      render();
+    }
+
     function backToDecks() {
       revokeActiveMediaUrls();
       resetListeningState();
       state.view = "decks";
+      state.topicsDeckId = null;
       state.activeDeckId = null;
+      state.activeSession = null;
       state.currentPick = null;
       state.revealed = false;
       state.errorMsg = "";
@@ -1476,7 +1776,10 @@
             "data-study-deck": deck.id,
             textContent: counts.totalAvailable > 0 ? "Estudiar" : "Al día",
           });
-          studyBtn.addEventListener("click", () => startStudy(deck.id));
+          studyBtn.addEventListener("click", () => {
+            if (deck.id === A1_VOCAB_DECK_ID) openDeckTopics(deck.id);
+            else startStudy(deck.id);
+          });
 
           return el("div", { className: "anki-deck-row", "data-deck-id": deck.id }, [
             el("div", { className: "anki-deck-row-main" }, [
@@ -1600,7 +1903,10 @@
             "data-study-deck": deck.id,
             textContent: counts.totalAvailable > 0 ? "Estudiar" : "Al día",
           });
-          studyBtn.addEventListener("click", () => startStudy(deck.id));
+          studyBtn.addEventListener("click", () => {
+            if (deck.id === A1_VOCAB_DECK_ID) openDeckTopics(deck.id);
+            else startStudy(deck.id);
+          });
 
           const deckBytes = state.storageStats && state.storageStats.perDeckBytes
             ? (state.storageStats.perDeckBytes[deck.id] || 0)
@@ -1679,26 +1985,262 @@
       return blocks;
     }
 
+    function renderTopicsView() {
+      const deckId = state.topicsDeckId || A1_VOCAB_DECK_ID;
+      const detail = state.deckDetails.get(deckId);
+      const backBtn = el("button", {
+        type: "button",
+        className: "anki-btn anki-btn-secondary",
+        id: "anki-topics-back",
+        textContent: "← Volver a mazos",
+      });
+      backBtn.addEventListener("click", backToDecks);
+
+      const header = el("header", { className: "anki-topics-header" }, [
+        el("div", { className: "anki-topics-top" }, [backBtn]),
+        el("h1", { className: "anki-title", textContent: "A1 · Vocabulario por temas" }),
+        el("p", {
+          className: "anki-subtitle",
+          textContent: `Límite: ${state.limits.newPerDay} nuevas / ${state.limits.reviewPerDay} repasos · Cada tarjeta conserva su mismo ID e historial FSRS en todas las rutas.`,
+        }),
+      ]);
+
+      const blocks = [header];
+      if (state.topicsLoading) {
+        blocks.push(el("div", { className: "anki-empty-state", textContent: "Cargando temas de A1…" }));
+        return blocks;
+      }
+      if (state.topicsError) {
+        blocks.push(el("div", { className: "anki-alert", role: "alert", textContent: state.topicsError }));
+      }
+
+      const now = nowFn();
+      const topics = state.topicsData && Array.isArray(state.topicsData.topics) ? state.topicsData.topics : [];
+      const grid = el("div", { className: "anki-topics-grid" });
+
+      for (const topic of topics) {
+        const vocabCards = getTopicVocabCards(topic, "all");
+        const listenCards = getTopicListeningCards(topic);
+        const vocabDetail = state.deckDetails.get(topic.deckId);
+        const listenDetail = state.deckDetails.get(topic.listeningDeckId);
+        const vocabCounts = vocabDetail
+          ? ankiScheduler.getDeckCounts(vocabCards, vocabDetail.statesMap, state.dailyTracker, state.limits, now)
+          : { newAvailable: 0, learningDue: 0, reviewAvailable: 0, totalAvailable: 0 };
+        const listenCounts = listenDetail
+          ? ankiScheduler.getDeckCounts(listenCards, listenDetail.statesMap, state.dailyTracker, state.limits, now)
+          : { newAvailable: 0, learningDue: 0, reviewAvailable: 0, totalAvailable: 0 };
+
+        const visualBtn = el("button", {
+          type: "button",
+          className: "anki-btn anki-btn-primary anki-topic-action",
+          "data-study-topic": topic.id,
+          "data-topic-mode": "visual",
+          textContent: vocabCounts.totalAvailable > 0 ? "Estudiar visual" : "Al día",
+        });
+        visualBtn.addEventListener("click", () => startTopicStudy(topic.id, "visual", state.activeTopicGroup));
+
+        const audioBtn = el("button", {
+          type: "button",
+          className: "anki-btn anki-btn-study",
+          "data-study-topic": topic.id,
+          "data-topic-mode": "listening",
+          textContent: listenCounts.totalAvailable > 0 ? "Estudiar audio" : "Al día",
+        });
+        audioBtn.addEventListener("click", () => startTopicStudy(topic.id, "listening"));
+
+        const groupBtns = [
+          (() => {
+            const btn = el("button", {
+              type: "button",
+              className: `anki-topic-chip${state.activeTopicGroup === "all" ? " is-active" : ""}`,
+              "aria-pressed": state.activeTopicGroup === "all" ? "true" : "false",
+              textContent: `Todas (${vocabCards.length})`,
+            });
+            btn.addEventListener("click", () => { state.activeTopicGroup = "all"; render(); });
+            return btn;
+          })(),
+        ];
+        for (const g of topic.groups || []) {
+          const gCount = (topic.items || []).filter((it) => it.group === g.id).length;
+          const btn = el("button", {
+            type: "button",
+            className: `anki-topic-chip${state.activeTopicGroup === g.id ? " is-active" : ""}`,
+            "aria-pressed": state.activeTopicGroup === g.id ? "true" : "false",
+            textContent: `${g.label} (${gCount})`,
+          });
+          btn.addEventListener("click", () => { state.activeTopicGroup = g.id; render(); });
+          groupBtns.push(btn);
+        }
+
+        const selectedCards = getTopicVocabCards(topic, state.activeTopicGroup);
+        const selectedCounts = vocabDetail
+          ? ankiScheduler.getDeckCounts(selectedCards, vocabDetail.statesMap, state.dailyTracker, state.limits, now)
+          : vocabCounts;
+        const selectedGroup = (topic.groups || []).find((g) => g.id === state.activeTopicGroup);
+        const visualTitle = selectedGroup
+          ? `Repaso visual · ${selectedGroup.label} (${selectedCards.length})`
+          : `Repaso visual · Vocabulario (${vocabCards.length} tarjetas)`;
+
+        const wordsToggle = el("button", {
+          type: "button",
+          className: "anki-btn anki-btn-secondary anki-topic-words-toggle",
+          "aria-expanded": state.topicsWordsOpen ? "true" : "false",
+          textContent: state.topicsWordsOpen ? "Ocultar lista de 30 palabras" : "Ver las 30 palabras del tema",
+        });
+        wordsToggle.addEventListener("click", () => {
+          state.topicsWordsOpen = !state.topicsWordsOpen;
+          render();
+        });
+
+        const cardChildren = [
+          el("div", { className: "anki-level-card-head" }, [
+            el("span", { className: "anki-level-badge anki-level-a1", textContent: "A1" }),
+            el("div", { className: "anki-topic-title-wrap" }, [
+              el("h2", { className: "anki-level-label", textContent: topic.title }),
+              el("span", { className: "anki-topic-meta", textContent: topic.subtitle || "" }),
+            ]),
+          ]),
+          el("div", { className: "anki-topic-groups", role: "group", "aria-label": "Filtrar por grupo" }, groupBtns),
+          el("div", { className: "anki-level-rows" }, [
+            el("div", { className: "anki-deck-row", "data-topic-row": `${topic.id}-visual` }, [
+              el("div", { className: "anki-deck-row-main" }, [
+                el("div", { className: "anki-deck-row-heading" }, [
+                  createIcon(doc, "book", "anki-row-icon"),
+                  el("span", { className: "anki-deck-row-title", textContent: visualTitle }),
+                ]),
+                el("span", {
+                  className: "anki-deck-row-status",
+                  textContent: formatDeckStatusLine(selectedCounts),
+                }),
+              ]),
+              visualBtn,
+            ]),
+            el("div", { className: "anki-deck-row", "data-topic-row": `${topic.id}-listening` }, [
+              el("div", { className: "anki-deck-row-main" }, [
+                el("div", { className: "anki-deck-row-heading" }, [
+                  createIcon(doc, "headphones", "anki-row-icon"),
+                  el("span", {
+                    className: "anki-deck-row-title",
+                    textContent: `Repaso auditivo · Listening (${listenCards.length} ejercicios)`,
+                  }),
+                ]),
+                el("span", {
+                  className: "anki-deck-row-status",
+                  textContent: formatDeckStatusLine(listenCounts),
+                }),
+              ]),
+              audioBtn,
+            ]),
+          ]),
+          el("div", { className: "anki-topic-foot" }, [wordsToggle]),
+        ];
+
+        if (state.topicsWordsOpen && vocabDetail) {
+          const listWrap = el("div", { className: "anki-topic-wordlist" });
+          for (const g of topic.groups || []) {
+            const items = (topic.items || []).filter((it) => it.group === g.id);
+            const ul = el("ul", { className: "anki-topic-word-items" });
+            for (const it of items) {
+              const note = vocabDetail.notesMap.get(ankiDB.makeNoteId(topic.deckId, it.guid));
+              if (!note) continue;
+              ul.appendChild(
+                el("li", {}, [
+                  el("strong", { textContent: note.fields.front }),
+                  ` — ${String(note.fields.back || "").split(" [")[0]}`,
+                ])
+              );
+            }
+            listWrap.appendChild(
+              el("div", { className: "anki-topic-word-group" }, [
+                el("h3", { className: "anki-topic-word-group-title", textContent: `${g.label} (${items.length})` }),
+                ul,
+              ])
+            );
+          }
+          cardChildren.push(listWrap);
+        }
+
+        grid.appendChild(el("article", { className: "anki-level-card anki-topic-card", "data-topic-card": topic.id }, cardChildren));
+      }
+
+      if (detail) {
+        const allCounts = ankiScheduler.getDeckCounts(detail.cards, detail.statesMap, state.dailyTracker, state.limits, now);
+        const allBtn = el("button", {
+          type: "button",
+          className: "anki-btn anki-btn-study",
+          "data-study-all": detail.deck.id,
+          textContent: allCounts.totalAvailable > 0 ? "Estudiar todo A1" : "Al día",
+        });
+        allBtn.addEventListener("click", () => {
+          startStudy(detail.deck.id, {
+            cardIdSet: null,
+            topicId: null,
+            modeLabel: "Vocabulario",
+            routeLabel: "A1",
+            returnView: "topics",
+          });
+        });
+
+        grid.appendChild(
+          el("article", { className: "anki-level-card anki-all-a1-card", "data-deck-id": detail.deck.id }, [
+            el("div", { className: "anki-level-card-head" }, [
+              el("span", { className: "anki-level-badge anki-level-a1", textContent: "A1" }),
+              el("div", { className: "anki-topic-title-wrap" }, [
+                el("h2", { className: "anki-level-label", textContent: "Repasar todo A1" }),
+                el("span", {
+                  className: "anki-topic-meta",
+                  textContent: `Incluye las ${detail.cards.length} tarjetas de vocabulario A1 y comparte el mismo progreso FSRS.`,
+                }),
+              ]),
+            ]),
+            el("div", { className: "anki-level-rows" }, [
+              el("div", { className: "anki-deck-row" }, [
+                el("div", { className: "anki-deck-row-main" }, [
+                  el("div", { className: "anki-deck-row-heading" }, [
+                    createIcon(doc, "book", "anki-row-icon"),
+                    el("span", { className: "anki-deck-row-title", textContent: `Todo el vocabulario A1 (${detail.cards.length} tarjetas)` }),
+                  ]),
+                  el("span", {
+                    className: "anki-deck-row-status",
+                    textContent: formatDeckStatusLine(allCounts),
+                  }),
+                ]),
+                allBtn,
+              ]),
+            ]),
+          ])
+        );
+      }
+
+      blocks.push(grid);
+      return blocks;
+    }
+
     function renderStudyView() {
       const detail = state.deckDetails.get(state.activeDeckId);
+      const activeCards = getActiveDeckCards(detail);
       const { card, reviewState } = state.currentPick;
       const note = detail.notesMap.get(card.noteId);
       const fields = note?.fields || {};
       const example = fields.exampleSentence || fields.example || "";
       const collocation = fields.collocation;
-      const total = detail.cards.length;
+      const total = activeCards.length;
       const reviewed = Math.min(state.sessionStats.reviewed, total);
-      const deckTitle = detail.deck.title.replace(/\s*\(\d+ tarjetas\)$/, "");
-      const counts = detail.counts;
+      const sess = state.activeSession;
+      const deckTitle = sess && sess.topicId
+        ? `${sess.routeLabel}`
+        : detail.deck.title.replace(/\s*\(\d+ tarjetas\)$/, "");
+      const counts = getActiveCounts(detail);
       const now = nowFn();
+      const returnToTopics = sess && sess.returnView === "topics";
 
       const backBtn = el("button", {
         type: "button",
         className: "anki-btn",
         id: "anki-back-decks",
-        textContent: "← Volver a Mazos",
+        textContent: returnToTopics ? "← Volver a temas" : "← Volver a Mazos",
       });
-      backBtn.addEventListener("click", backToDecks);
+      backBtn.addEventListener("click", backFromStudy);
 
       const undoBtn = el("button", {
         type: "button",
@@ -1733,18 +2275,26 @@
       ]);
 
       const isListening = card.kind === "listening";
+      const modeText = (sess && sess.modeLabel) || (isListening ? "Repaso auditivo" : "Repaso visual");
+      const routeText = (sess && sess.routeLabel) || (fields.level || detail.deck.level || "");
       const meta = el("div", { className: "anki-face-meta" }, [
         el("span", {
           className: "anki-card-meta",
           textContent: ["Tarjeta " + Math.min(reviewed + 1, total) + " de " + total,
-            (fields.level || detail.deck.level) && "Nivel " + (fields.level || detail.deck.level),
-            isListening ? "Listening" : "Vocabulario"].filter(Boolean).join(" · "),
+            (fields.level || detail.deck.level) && "Nivel " + (fields.level || detail.deck.level)].filter(Boolean).join(" · "),
+        }),
+        el("span", {
+          className: `anki-card-meta ${isListening ? "anki-mode-audio" : "anki-mode-visual"}`,
+          "data-study-mode": isListening ? "audio" : "visual",
+          textContent: routeText ? `${modeText} · ${routeText}` : modeText,
         }),
       ]);
       const stageChildren = [meta];
 
       if (isListening) {
-        meta.appendChild(el("span", { className: "anki-card-meta anki-dictation-pill", textContent: "Dictado" }));
+        if (!meta.textContent?.includes("Dictado")) {
+          meta.appendChild(el("span", { className: "anki-card-meta anki-dictation-pill", textContent: "Dictado" }));
+        }
         const audioSrc = getListeningAudioSrc(card);
         const browserSpeech = detail.deck.source === "builtin" && Boolean(fields.speechLang);
         const speechSupported = Boolean(win?.speechSynthesis && win.SpeechSynthesisUtterance);
@@ -1883,6 +2433,10 @@
           );
         }
       } else {
+        const topicInfo = getTopicItemForCard(card);
+        if (topicInfo && topicInfo.sceneUrl) {
+          stageChildren.push(createSceneFigure(topicInfo));
+        }
         const frontNode = renderSafeRichContent(doc, win, card.front, state.activeCardMediaUrls, "anki-card-front");
         stageChildren.push(el("div", { className: "anki-card-prompt" }, [
           frontNode,
@@ -1892,7 +2446,7 @@
           const listen = el("button", { type: "button", className: "anki-btn anki-pronounce", textContent: "Escuchar" });
           listen.addEventListener("click", () => {
             const utterance = new win.SpeechSynthesisUtterance(frontNode.textContent.trim());
-            utterance.lang = "en";
+            utterance.lang = "en-US";
             win.speechSynthesis.cancel();
             win.speechSynthesis.speak(utterance);
           });
@@ -2027,14 +2581,19 @@
 
     function renderSummaryView() {
       const detail = state.deckDetails.get(state.activeDeckId);
-      const counts = detail ? detail.counts : { newRemainingToday: 0, reviewRemainingToday: 0 };
+      const sess = state.activeSession;
+      const returnToTopics = sess && sess.returnView === "topics";
+      const counts = detail ? getActiveCounts(detail) : { newRemainingToday: 0, reviewRemainingToday: 0 };
+      const summaryHeading = sess && sess.topicId
+        ? `${sess.modeLabel} · ${sess.routeLabel}`
+        : (detail ? detail.deck.title : "");
       const backBtn = el("button", {
         type: "button",
         className: "anki-btn anki-btn-primary",
         id: "anki-summary-back",
-        textContent: "Volver a mazos",
+        textContent: returnToTopics ? "Volver a temas" : "Volver a mazos",
       });
-      backBtn.addEventListener("click", backToDecks);
+      backBtn.addEventListener("click", backFromStudy);
 
       const undoBtn = el("button", {
         type: "button",
@@ -2048,7 +2607,7 @@
       const card = el("section", { className: "anki-summary-card", "aria-label": "Resumen de la sesión" }, [
         el("h2", {
           className: "anki-title",
-          textContent: `Sesión al día · ${detail ? detail.deck.title : ""}`,
+          textContent: `Sesión al día · ${summaryHeading}`,
         }),
         el("p", {
           className: "anki-subtitle",
@@ -2095,6 +2654,8 @@
         children.push(...renderStudyView());
       } else if (state.view === "summary") {
         children.push(...renderSummaryView());
+      } else if (state.view === "topics") {
+        children.push(...renderTopicsView());
       } else {
         children.push(...renderDecksView());
       }
@@ -2143,6 +2704,9 @@
       state,
       render,
       startStudy,
+      openDeckTopics,
+      startTopicStudy,
+      backFromStudy,
       revealAnswer,
       submitRating,
       undoLast,

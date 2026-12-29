@@ -1573,3 +1573,231 @@ body.anki-standalone .anki-shell:not(:has(.anki-study)):not(:has(.anki-summary-c
     font-size: 0.9rem;
   }
 }
+
+/* ==========================================================================
+   Vista de temas A1 («La casa» + «Repasar todo A1») y escenas visuales
+   ========================================================================== */
+.anki-topics-header {
+  margin: 0 0 20px;
+}
+
+.anki-topics-top {
+  margin-bottom: 12px;
+}
+
+.anki-topics-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.anki-topic-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.anki-topic-meta {
+  font-size: 0.84rem;
+  line-height: 1.35;
+  color: var(--fg-muted);
+}
+
+.anki-topic-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.anki-topic-chip {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--anki-btn-border);
+  background: var(--anki-btn-bg);
+  color: var(--anki-title-fg);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.anki-topic-chip:hover {
+  background: var(--anki-btn-hover);
+}
+
+.anki-topic-chip.is-active {
+  background: var(--anki-primary-bg);
+  border-color: var(--anki-primary-bg);
+  color: var(--anki-primary-fg);
+  font-weight: 600;
+}
+
+.anki-topic-action {
+  flex-shrink: 0;
+  min-height: 36px;
+  height: 36px;
+  padding: 0 14px;
+}
+
+.anki-topic-foot {
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--anki-row-divider);
+}
+
+.anki-topic-words-toggle {
+  min-height: 36px;
+  font-size: 0.84rem;
+}
+
+.anki-topic-wordlist {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.anki-topic-word-group-title {
+  margin: 0 0 6px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--anki-title-fg);
+}
+
+.anki-topic-word-items {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--fg-muted);
+}
+
+.anki-topic-word-items strong {
+  color: var(--anki-title-fg);
+}
+
+/* Identificación clara de modo visual vs auditivo en estudio */
+.anki-mode-visual,
+.anki-mode-audio {
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+.anki-mode-visual {
+  color: var(--anki-title-fg);
+  background: color-mix(in srgb, #2563eb 16%, var(--anki-panel-bg));
+  border-color: color-mix(in srgb, #2563eb 45%, var(--anki-panel-border));
+}
+
+.anki-mode-audio {
+  color: var(--anki-title-fg);
+  background: color-mix(in srgb, #0f7e65 18%, var(--anki-panel-bg));
+  border-color: color-mix(in srgb, #0f7e65 48%, var(--anki-panel-border));
+}
+
+/* Escena didáctica reutilizable con foco inequívoco */
+.anki-shell:has(.anki-scene-figure) .anki-card-stack,
+.anki-shell:has(.anki-dictation) .anki-card-stack {
+  margin-block: 1.15rem 1.25rem;
+}
+
+.anki-shell:has(.anki-scene-figure) .anki-card-stage {
+  min-height: 0;
+  gap: 0.6rem;
+  padding: 1rem 1.2rem;
+}
+
+.anki-shell:has(.anki-scene-figure) .anki-card-front {
+  font-size: clamp(1.65rem, 4vw, 2.25rem);
+  margin: 0.1rem 0;
+}
+
+.anki-shell:has(.anki-scene-figure) .anki-reveal-row {
+  margin-block: 0.1rem;
+}
+
+.anki-scene-figure {
+  margin: 2px auto 0;
+  width: 100%;
+  max-width: 340px;
+}
+
+.anki-scene-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 420 / 260;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--anki-panel-border);
+  background: #f4f1ea;
+}
+
+.anki-scene-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.anki-scene-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.anki-scene-caption {
+  margin-top: 6px;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--fg-muted);
+}
+
+.anki-dictation-panel .anki-btn:not(.anki-btn-primary) {
+  border-color: var(--anki-btn-border);
+  background: var(--anki-btn-bg);
+  color: var(--anki-title-fg);
+}
+
+.anki-dictation-panel #anki-listen-slow[aria-pressed="true"] {
+  border-color: var(--anki-primary-bg);
+  background: color-mix(in srgb, var(--anki-primary-bg) 16%, var(--anki-btn-bg));
+}
+
+@media (max-width: 960px) {
+  .anki-topics-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .anki-topic-wordlist {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .anki-topic-wordlist {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .anki-topic-chip,
+  .anki-topic-action,
+  .anki-topic-words-toggle {
+    min-height: 44px;
+    height: auto;
+  }
+
+  .anki-topic-card .anki-deck-row {
+    flex-wrap: wrap;
+  }
+
+  .anki-topic-card .anki-btn-study,
+  .anki-topic-card .anki-topic-action {
+    width: auto;
+  }
+}
