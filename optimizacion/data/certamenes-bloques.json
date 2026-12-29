@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "titulo": "Certámenes parciales por bloque (Optimización · Formas A y B)",
+  "notaConservacion": "Conserva intactos los 7 controles C1–C7 (controles.json) y el simulacro integrador de 90 min (certamen-final.json).",
+  "practicaDocumentacion": {
+    "titulo": "Práctica 0 · Cómo documentar un desarrollo completo antes de rendir",
+    "pasos": [
+      "1. Datos, supuestos y unidades (indicar qué es fijo y qué es supuesto del modelo).",
+      "2. Conjuntos, índices y variables con unidad y dominio explícito (continuo, entero o binario).",
+      "3. Función objetivo y restricciones rotuladas con unidades homogéneas por fila.",
+      "4. Traza de cálculo o árbol verificable (vértices, pivotes, cotas o balance por nodo).",
+      "5. Verificación de factibilidad, holguras e interpretación económica en una oración."
+    ],
+    "ejemploCorto": "En B1-A, comprobar (20, 60) en todas las cotas: 2(20)+60=100<=100, 20+60=80<=80, 20<=40, Z=30(20)+20(60)=1800."
+  },
+  "bloques": [
+    {
+      "id": "bloque-1",
+      "titulo": "Bloque I · Fundamentos, PL y Simplex (O0–O3)",
+      "semana": 6,
+      "controlesBase": ["opt-c1", "opt-c2", "opt-c3"],
+      "puntaje": { "formulacion": 35, "calculo": 40, "explicacion": 25, "total": 100 },
+      "aprendizajes": ["Formular con unidades homogéneas", "Resolver PL 2D por vértices/Simplex", "Interpretar holguras y sensibilidad básica"],
+      "formas": {
+        "A": {
+          "enunciado": "max Z = 30 x1 + 20 x2 s.a. 2 x1 + x2 <= 100 [h maq], x1 + x2 <= 80 [h mo], x1 <= 40 [u], x1, x2 >= 0.",
+          "solucionVerificada": "(x1, x2) = (20, 60), Z* = 1800 (holguras: s1=0, s2=0, s3=20)"
+        },
+        "B": {
+          "enunciado": "max Z = 40 x1 + 30 x2 s.a. x1 + 2 x2 <= 80 [h maq], 2 x1 + x2 <= 100 [h mo], x2 <= 35 [u], x1, x2 >= 0.",
+          "solucionVerificada": "(x1, x2) = (40, 20), Z* = 2200 (holguras: s1=0, s2=0, s3=15)"
+        }
+      }
+    },
+    {
+      "id": "bloque-2",
+      "titulo": "Bloque II · Enteros, B&B, CSP y transporte (O4–O7)",
+      "semana": 11,
+      "controlesBase": ["opt-c4", "opt-c5"],
+      "puntaje": { "formulacion": 35, "calculo": 40, "explicacion": 25, "total": 100 },
+      "aprendizajes": ["Modelar integralidad y activación binaria", "Trazar árbol Branch & Bound y justificar podas", "Resolver red de transporte verificando balances"],
+      "formas": {
+        "A": {
+          "enunciado": "Parte 1 (B&B): max 5x1+4x2 s.a. x1+x2<=5, 10x1+6x2<=45, enteras >=0. Parte 2 (Transporte): O=(10,15), D=(12,13), C=[[4,7],[6,3]].",
+          "solucionVerificada": "LP=(15/4,5/4), Z=95/4; IP=(3,2), Z*=23; Transp costo=$91 con [[10,0],[2,13]]"
+        },
+        "B": {
+          "enunciado": "Parte 1 (B&B): max 6x1+5x2 s.a. x1+x2<=5, 8x1+4x2<=27, enteras >=0. Parte 2 (Transporte): O=(14,16), D=(18,12), C=[[5,8],[7,4]].",
+          "solucionVerificada": "LP=(7/4,13/4), Z=107/4; IP=(1,4), Z*=26; Transp costo=$146 con [[14,0],[4,12]]"
+        }
+      }
+    },
+    {
+      "id": "bloque-3",
+      "titulo": "Bloque III · Redes, asignación, TSP e integración (O8–O12)",
+      "semana": 17,
+      "controlesBase": ["opt-c6", "opt-c7"],
+      "puntaje": { "formulacion": 35, "calculo": 40, "explicacion": 25, "total": 100 },
+      "aprendizajes": ["Plantear asignación 1-a-1 con binarias", "Detectar y eliminar subciclos en TSP", "Justificar decisiones y supuestos técnicos"],
+      "formas": {
+        "A": {
+          "enunciado": "Asignación 3x3: [[9,2,7],[6,4,3],[5,8,1]]. TSP 4 nodos: [[0,2,9,10],[2,0,8,4],[9,8,0,3],[10,4,3,0]] (explicar por qué (0-1)+(2-3) de costo 10 es inválido).",
+          "solucionVerificada": "Asig costo=$9, perm=(1,0,2); TSP tour mínimo=(0,1,3,2), costo=18 (vs 10 con 2 subciclos)"
+        },
+        "B": {
+          "enunciado": "Asignación 3x3: [[8,3,6],[5,7,2],[4,9,1]]. TSP 4 nodos: [[0,3,10,7],[3,0,6,4],[10,6,0,2],[7,4,2,0]] (explicar por qué (0-1)+(2-3) de costo 10 es inválido).",
+          "solucionVerificada": "Asig costo=$9, perm=(1,0,2); TSP tour mínimo=(0,1,2,3), costo=18 (vs 10 con 2 subciclos)"
+        }
+      }
+    }
+  ]
+}
