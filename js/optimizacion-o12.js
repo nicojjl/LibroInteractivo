@@ -47,6 +47,28 @@
         }
       }
 
+      const costAt = (dVal) => {
+        if (dVal > totalCap) return null;
+        if (policy === "A") {
+          const a = Math.min(dVal, cap1);
+          return 20 * a + 35 * Math.max(0, dVal - a);
+        }
+        if (dVal < 10) return null;
+        const a = Math.min(dVal - 5, cap1);
+        return 100 + 80 + 20 * a + 35 * (dVal - a);
+      };
+      const sx = (dVal) => 42 + ((dVal - 15) / (totalCap - 15 || 1)) * 280;
+      const maxZ = Math.max(1200, costAt(totalCap) || 1200);
+      const sy = (zVal) => 122 - (zVal / maxZ) * 98;
+      const pts = [];
+      for (let dVal = 15; dVal <= totalCap; dVal += 5) {
+        const zVal = costAt(dVal);
+        if (zVal !== null) pts.push(`${sx(dVal).toFixed(1)},${sy(zVal).toFixed(1)}`);
+      }
+      const kinkD = policy === "A" ? Math.min(cap1, totalCap) : Math.min(cap1 + 5, totalCap);
+      const kinkZ = costAt(kinkD);
+      const curZ = costAt(demand);
+
       PyBook.setSafeHtml(
         root,
         html`
@@ -63,6 +85,17 @@
                 <input type="range" min="20" max="45" step="5" value="${cap1}" data-sens-c />
               </label>
             </div>
+            <figure style="margin:0.75rem 0 0;">
+              <svg viewBox="0 0 345 148" class="opt-lp-svg" role="img" aria-label="Curva de costo mínimo Z(D) con cambio de pendiente al saturarse el nodo barato en ${kinkD} kW">
+                <line x1="42" y1="20" x2="42" y2="122" stroke="var(--fg-muted, #64748b)" stroke-width="1.2" />
+                <line x1="42" y1="122" x2="326" y2="122" stroke="var(--fg-muted, #64748b)" stroke-width="1.2" />
+                <polyline fill="none" stroke="var(--accent, #9a4a2a)" stroke-width="2.4" points="${pts.join(" ")}" />
+                ${kinkZ !== null ? html`<line x1="${sx(kinkD).toFixed(1)}" y1="22" x2="${sx(kinkD).toFixed(1)}" y2="122" stroke="var(--fg-muted, #64748b)" stroke-dasharray="4 3" stroke-width="1.1" /><text x="${Math.min(315, sx(kinkD) + 4).toFixed(1)}" y="31" font-size="9" fill="currentColor">Quiebre D=${kinkD}</text>` : ""}
+                ${curZ !== null ? html`<circle cx="${sx(demand).toFixed(1)}" cy="${sy(curZ).toFixed(1)}" r="5" fill="var(--accent, #9a4a2a)" stroke="var(--bg, #fff)" stroke-width="1.5" /><text x="${Math.min(265, sx(demand) + 7).toFixed(1)}" y="${Math.max(16, sy(curZ) - 6).toFixed(1)}" font-size="9" font-weight="700" fill="currentColor">(${demand}, $${curZ})</text>` : ""}
+                <text x="184" y="142" font-size="9.5" text-anchor="middle" fill="currentColor">Demanda D (kW) · pendiente sube de $20 a $35/kW al saturar Nodo 1</text>
+                <text x="12" y="72" font-size="9" text-anchor="middle" transform="rotate(-90 12 72)" fill="currentColor">Z(D) ($)</text>
+              </svg>
+            </figure>
             <div class="opt-solver-result" aria-live="polite">
               <strong>Método: ${method} · ${status}</strong>
               <p>${detail}</p>

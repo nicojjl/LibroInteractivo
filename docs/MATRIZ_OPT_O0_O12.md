@@ -20,8 +20,8 @@
 | `opt-o6-1` | `AllDifferent` y propagación de dominios | Tablero interactivo de dominios + recuperación activa + glosario contextual (`propagación`, `dominio`) | Ninguno |
 | `opt-o6-2` | No solapamiento y disyunción | Recuperación activa + glosario contextual | Diagrama de intervalos editable |
 | `opt-o7-1` | Red de transporte y balances fila/columna | Red sincronizada con tabla + recuperación activa + glosario contextual (`balance`) | Ninguno |
-| `opt-o7-2` | Desbalance, arcos prohibidos y capacidad | Recuperación activa + glosario contextual (`capacidad`) | Caso visual con arco cerrado |
-| `opt-o8-1` | Conservación en nodo hub | Recuperación activa + glosario contextual (`transbordo`, `balance`) | Diagrama entrada/salida editable |
+| `opt-o7-2` | Desbalance, arcos prohibidos y capacidad | Demo interactiva de arco cerrado `O1→D3` + tope `O2→D3` (`INFACTIBLE` vs `Factible`) + recuperación activa + glosario contextual | Ninguno |
+| `opt-o8-1` | Conservación en nodo hub | Explorador editable de salidas `H1→C1` / `H1→C2` (balance neto `0` vs desbalance) + recuperación activa + glosario contextual | Ninguno |
 | `opt-o8-2` | Caso telemático con tráfico agregado | Recuperación activa + glosario contextual | Ninguno |
 | `opt-o9-1` | Voraz vs óptimo global en asignación | Matriz interactiva (`$58` vs `$52`) + recuperación activa + glosario contextual (`asignación`, `cota`) | Ninguno |
 | `opt-o9-2` | Matriz rectangular e incompatibilidades | Recuperación activa + glosario contextual | Extensión Húngaro opcional |
@@ -29,5 +29,5 @@
 | `opt-o10-2` | Cortes DFJ/MTZ y brecha | Recuperación activa + glosario contextual (`cota`) | Ninguno |
 | `opt-o11-1` | `linprog`/`milp` con HiGHS en Pyodide | Laboratorio HiGHS + recuperación activa + glosario contextual (`relajación`) | Ninguno |
 | `opt-o11-2` | Verificación independiente de residuos | Recuperación activa + glosario contextual (`residuo`) | Ninguno |
-| `opt-o12-1` | Sensibilidad marginal y saturación | Recuperación activa + glosario contextual (`holgura`) | Gráfico de cambio de pendiente |
+| `opt-o12-1` | Sensibilidad marginal y saturación | Curva SVG `Z(D)` con quiebre de pendiente (`$20→$35/kW` al saturar Nodo 1) + recuperación activa + glosario contextual | Ninguno |
 | `opt-o12-2` | Defensa técnica y supuestos | Guía de defensa + recuperación activa + glosario contextual (`cota`) | Ninguno |

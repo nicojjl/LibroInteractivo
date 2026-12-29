@@ -310,6 +310,52 @@
     });
   }
 
+  function mountO72ClosedArcDemo(root) {
+    if (!root) return;
+    const { html } = PyBook._ctx;
+    let closed = true;
+    let capO2D3 = 20;
+    function draw() {
+      const capToD3 = (closed ? 0 : 60) + capO2D3;
+      const feas = capToD3 >= 25;
+      PyBook.setSafeHtml(
+        root,
+        html`
+          <div class="opt-solver-lab">
+            <div class="opt-guided-actions">
+              <button type="button" class="code-btn ${closed ? "opt-primary-btn" : ""}" data-o72-toggle>
+                ${closed ? "Arco O1→D3: CERRADO (x₁₃ = 0)" : "Arco O1→D3: ABIERTO"}
+              </button>
+              <label style="font-size:0.86rem;display:inline-flex;align-items:center;gap:0.35rem;">
+                Tope O2→D3: <strong>${capO2D3}</strong>
+                <input type="range" min="15" max="30" step="5" value="${capO2D3}" data-o72-cap />
+              </label>
+            </div>
+            <svg viewBox="0 0 360 112" class="opt-lp-svg" role="img" aria-label="Comparativa de capacidad de corte hacia el destino D3 con arco O1 a D3 ${closed ? "cerrado" : "abierto"}">
+              <circle cx="48" cy="28" r="18" fill="var(--accent-soft, #e0e7ff)" stroke="currentColor" stroke-width="1.5" />
+              <text x="48" y="32" font-size="10" font-weight="700" text-anchor="middle" fill="currentColor">O1 (60)</text>
+              <circle cx="48" cy="84" r="18" fill="var(--accent-soft, #e0e7ff)" stroke="currentColor" stroke-width="1.5" />
+              <text x="48" y="88" font-size="10" font-weight="700" text-anchor="middle" fill="currentColor">O2 (40)</text>
+              <circle cx="290" cy="56" r="20" fill="${feas ? "var(--accent-soft, #dcfce7)" : "#fee2e2"}" stroke="${feas ? "#15803d" : "#b91c1c"}" stroke-width="2" />
+              <text x="290" y="60" font-size="10" font-weight="700" text-anchor="middle" fill="currentColor">D3 (25)</text>
+              <line x1="66" y1="31" x2="270" y2="52" stroke="${closed ? "#b91c1c" : "#15803d"}" stroke-width="2.2" stroke-dasharray="${closed ? "5 4" : "none"}" />
+              <text x="168" y="33" font-size="9" text-anchor="middle" fill="currentColor">${closed ? "CERRADO (cap = 0)" : "Abierto (cap = 60)"}</text>
+              <line x1="66" y1="81" x2="270" y2="60" stroke="#2563eb" stroke-width="2.2" />
+              <text x="168" y="84" font-size="9" text-anchor="middle" fill="currentColor">O2→D3 (cap = ${capO2D3})</text>
+            </svg>
+            <p class="opt-lp-status" aria-live="polite">
+              Capacidad total entrante a D3: <strong>${capToD3}</strong> vs. demanda D3 = <strong>25</strong> →
+              <strong>${feas ? "✓ Factible" : "✗ INFACTIBLE (aunque oferta total 100 > demanda 90)"}</strong>
+            </p>
+          </div>
+        `
+      );
+      root.querySelector("[data-o72-toggle]")?.addEventListener("click", () => { closed = !closed; draw(); });
+      root.querySelector("[data-o72-cap]")?.addEventListener("input", (e) => { capO2D3 = Number(e.target.value); draw(); });
+    }
+    draw();
+  }
+
   PyBook.optLessonSpecs["opt-o7-2"] = {
     introduccion: {
       lead: "La oferta global puede alcanzar y aun así faltar una ruta hacia una tienda. Comprueba la capacidad que efectivamente puede llegar a cada destino.",
@@ -358,7 +404,8 @@
     },
     visualizacion: {
       title: "Modelo de flujo con capacidades y rutas cerradas",
-      summary: "El modelo de flujo y sus balances permiten trabajar con arcos capacitados y rutas prohibidas.",
+      summary: "Alterna el cierre de O1→D3 y mueve el tope de O2→D3 para ver cuándo un corte vuelve infactible cubrir D3=25 aunque sobre oferta total.",
+      interactiveMountId: "opt-o7-2-arc",
     },
     intuicion: "Poner igualdades ciegas en un modelo desbalanceado genera infactibilidad artificial. Siempre lee el encargo: si la oferta es capacidad de planta, usa <=; si es stock perecible que debe vaciarse, usa = (o nodo ficticio de descarte). Si la demanda es déficit tolerable, usa <= con penalización o demanda ficticia.",
     practicaGuiada: {
@@ -374,6 +421,7 @@
     cierre: "Completaste O7 · Transporte. En O8 generalizarás este modelo a flujo en redes con nodos de transbordo, flujo máximo y camino más corto.",
     nextLesson: { id: "opt-o8-1", label: "Continuar con O8-1 →" },
     mount(article) {
+      mountO72ClosedArcDemo(article.querySelector("#opt-o7-2-arc"));
       mountO72Exercises(article.querySelector("#opt-o7-2-ejercicios"));
     },
   };

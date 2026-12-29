@@ -73,14 +73,21 @@
             </div>
             <div class="opt-trans-panel">
               <h3>Balance del nodo seleccionado: ${sel.id} (${sel.role})</h3>
+              <div class="opt-guided-actions" style="margin:0.45rem 0;flex-wrap:wrap;align-items:center;">
+                <label style="font-size:0.86rem;">Salida H1→C1: <input type="number" min="0" max="45" step="5" value="${arcs[4].flow}" data-o8-h1c1 style="width:4.2rem;" /></label>
+                <label style="font-size:0.86rem;">Salida H1→C2: <input type="number" min="0" max="45" step="5" value="${arcs[5].flow}" data-o8-h1c2 style="width:4.2rem;" /></label>
+                <button type="button" class="code-btn" data-o8-reset>Restaurar balance (35/35)</button>
+              </div>
               <ul>
                 <li><strong>Flujo entrante:</strong> ${inSum} (${inArcs.map((a) => `${a.from}->${a.to}: ${a.flow}`).join(", ") || "ninguno"})</li>
                 <li><strong>Flujo saliente:</strong> ${outSum} (${outArcs.map((a) => `${a.from}->${a.to}: ${a.flow}`).join(", ") || "ninguno"})</li>
                 <li><strong>Balance neto (Saliente - Entrante):</strong> <code>${outSum} - ${inSum} = ${net}</code></li>
-                <li><strong>Oferta/Demanda requerida b_${sel.id}:</strong> <code>${sel.b}</code> (${ok ? "Conservación cumplida" : "Desbalanceado"})</li>
+                <li><strong>Oferta/Demanda requerida b_${sel.id}:</strong> <code>${sel.b}</code> (${ok ? "✓ Conservación cumplida" : `✗ Desbalanceado por ${net - sel.b}`})</li>
               </ul>
               <p class="opt-lp-status" aria-live="polite">
-                Pasar por el intermediario <strong>H1</strong> cuesta $2+$3 = $5 hacia C1 (vs. $8 directo) y $3+$4 = $7 hacia C2 (vs. $9 directo), además de evitar el tope de capacidad de 25 en las rutas directas.
+                ${ok
+                  ? "Conservación cumplida en este nodo. Pasar por H1 cuesta $2+$3 = $5 hacia C1 (vs. $8 directo) y $3+$4 = $7 hacia C2 (vs. $9 directo)."
+                  : "El flujo no conserva balance en este nodo: ajusta H1→C1 y H1→C2 para que su suma sea exactamente 70 (igual a P1→H1 + P2→H1)."}
               </p>
             </div>
           </div>
@@ -92,6 +99,19 @@
           selectedId = btn.dataset.selNode;
           draw();
         });
+      });
+      root.querySelector("[data-o8-h1c1]")?.addEventListener("change", (e) => {
+        arcs[4].flow = Math.max(0, Math.min(45, Number(e.target.value) || 0));
+        draw();
+      });
+      root.querySelector("[data-o8-h1c2]")?.addEventListener("change", (e) => {
+        arcs[5].flow = Math.max(0, Math.min(45, Number(e.target.value) || 0));
+        draw();
+      });
+      root.querySelector("[data-o8-reset]")?.addEventListener("click", () => {
+        arcs[4].flow = 35;
+        arcs[5].flow = 35;
+        draw();
       });
     }
     draw();
