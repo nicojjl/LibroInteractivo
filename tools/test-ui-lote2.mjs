@@ -208,8 +208,10 @@ try {
   await page.waitForTimeout(250);
   assert.ok(await page.locator("#anki-reveal-btn").count() > 0 || await page.locator(".anki-card").count() > 0, "Debe avanzar tras calificar tarjeta");
 
-  // Dictado: volver a temas -> abrir todo Listening A1
-  await page.getByRole("button", { name: /Volver a temas/i }).first().click();
+  // Dictado: volver a mazos (con panel A1 restaurado) -> expandir Listening A1 y abrir todo
+  await page.getByRole("button", { name: /Volver a Mazos/i }).first().click();
+  await page.waitForSelector('button[data-study-deck="deck:a1-listening-40"]');
+  await page.locator('button[data-study-deck="deck:a1-listening-40"]').click();
   await page.waitForSelector('button[data-study-all="deck:a1-listening-40"]');
   await page.locator('button[data-study-all="deck:a1-listening-40"]').click();
   await page.waitForSelector("#anki-listen-play");

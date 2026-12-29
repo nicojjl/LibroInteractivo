@@ -2384,6 +2384,235 @@ body.anki-standalone .anki-shell:not(:has(.anki-study)):not(:has(.anki-summary-c
   }
 }
 
+/* ==========================================================================
+   Panel desplegable de temas dentro de la tarjeta A1 (Vocabulario / Listening)
+   Con ramificaciones verticales sutiles al estilo del temario de Python.
+   ========================================================================== */
+.anki-deck-row-expanded {
+  padding-block: 8px 4px;
+}
+
+.anki-deck-row-expanded + .anki-deck-row,
+.anki-deck-row + .anki-deck-row-expanded {
+  border-top: 1px solid var(--anki-row-divider);
+}
+
+.anki-inline-topics {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--anki-panel-border);
+  background: color-mix(in srgb, var(--bg) 42%, var(--anki-panel-bg));
+  display: grid;
+  gap: 12px;
+}
+
+.anki-inline-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.anki-inline-head-title {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--anki-title-fg);
+}
+
+.anki-general-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--anki-primary-bg) 32%, var(--anki-panel-border));
+  background: color-mix(in srgb, var(--anki-primary-bg) 12%, var(--anki-panel-bg));
+}
+
+.anki-general-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.anki-general-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--anki-title-fg);
+}
+
+.anki-general-status {
+  font-size: 0.8rem;
+  color: var(--fg-muted);
+}
+
+.anki-general-btn {
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.anki-tree-section {
+  display: grid;
+  gap: 8px;
+}
+
+.anki-tree-heading {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--fg-muted);
+}
+
+.anki-topics-tree {
+  list-style: none;
+  margin: 0 0 0 10px;
+  padding: 0;
+  position: relative;
+}
+
+.anki-topics-tree::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 24px;
+  width: 1px;
+  background: color-mix(in srgb, var(--fg-muted) 42%, var(--anki-panel-border));
+}
+
+.chapter-article .anki-inline .anki-topics-tree {
+  list-style: none;
+  padding: 0;
+}
+
+.anki-tree-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0 8px 20px;
+}
+
+.anki-tree-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 13px;
+  height: 1px;
+  background: color-mix(in srgb, var(--fg-muted) 42%, var(--anki-panel-border));
+}
+
+.anki-tree-item:last-child {
+  padding-bottom: 4px;
+}
+
+.anki-tree-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.anki-tree-title {
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--anki-title-fg);
+}
+
+.anki-tree-status {
+  font-size: 0.78rem;
+  line-height: 1.3;
+  color: var(--fg-muted);
+}
+
+.anki-tree-btn {
+  flex-shrink: 0;
+  min-width: 78px;
+  min-height: 34px;
+  height: 34px;
+  padding: 0 12px;
+  font-size: 0.84rem;
+}
+
+.anki-inline-loading {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--fg-muted);
+}
+
+.anki-inline-foot {
+  display: flex;
+  justify-content: center;
+  padding-top: 8px;
+  border-top: 1px solid var(--anki-row-divider);
+}
+
+.anki-collapse-btn {
+  background: transparent;
+  border: 0;
+  color: var(--fg-muted);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.anki-collapse-btn:hover,
+.anki-collapse-btn:focus-visible {
+  color: var(--anki-title-fg);
+  background: var(--anki-btn-hover);
+}
+
+@media (max-width: 520px) {
+  .anki-inline-topics {
+    padding: 12px;
+  }
+
+  .anki-general-row {
+    flex-wrap: wrap;
+    align-items: stretch;
+  }
+
+  .anki-general-btn {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .anki-topics-tree {
+    margin-left: 4px;
+  }
+
+  .anki-tree-item {
+    padding-left: 14px;
+    gap: 8px;
+  }
+
+  .anki-tree-item::before {
+    width: 10px;
+  }
+
+  .anki-tree-btn {
+    min-height: 44px;
+    height: auto;
+  }
+
+  .anki-collapse-btn {
+    min-height: 44px;
+  }
+}
+
 .anki-study-listening .anki-rate-again {
   background: color-mix(in srgb, #dc2626 16%, var(--anki-panel-bg));
   border-color: color-mix(in srgb, #ef4444 60%, var(--anki-panel-border));
