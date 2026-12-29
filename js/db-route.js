@@ -721,37 +721,59 @@
     }
 
     if (lesson.quiz?.length) {
+      const dbSt = getLabState();
+      dbSt.practiceDrafts = dbSt.practiceDrafts && typeof dbSt.practiceDrafts === "object" ? dbSt.practiceDrafts : {};
+      const curDraft = dbSt.practiceDrafts[lesson.id];
+      const practiceSeed = curDraft && typeof curDraft.seed === "string" && curDraft.seed
+        ? curDraft.seed
+        : ((typeof crypto !== "undefined" && crypto.getRandomValues) ? String(crypto.getRandomValues(new Uint32Array(1))[0]) : `${Date.now().toString(36)}-${Math.floor(Math.random() * 1e9).toString(36)}`);
+      const practiceAnswers = curDraft?.answers && typeof curDraft.answers === "object" ? { ...curDraft.answers } : {};
+      if (!curDraft?.seed) {
+        dbSt.practiceDrafts[lesson.id] = { seed: practiceSeed, answers: practiceAnswers };
+        saveLabState(dbSt);
+      }
+
       const qSec = el("section", { class: "db-section" }, [el("h2", { text: "Comprobación rápida" })]);
       for (const [qi, q] of lesson.quiz.entries()) {
+        const qKey = q.id || String(qi);
         const card = el("div", { class: "db-quiz-card", "data-db-quiz": `${lesson.id}-${qi}` });
         card.appendChild(el("p", { style: "margin:0;font-weight:600;", text: `${qi + 1}. ${q.prompt}` }));
         const optsWrap = el("div", { class: "db-quiz-options" });
         const fb = el("div", { class: "db-feedback", hidden: true });
-        const dbSt = getLabState();
-        dbSt.practiceDrafts = dbSt.practiceDrafts && typeof dbSt.practiceDrafts === "object" ? dbSt.practiceDrafts : {};
-        if (!dbSt.practiceDrafts[lesson.id]?.seed) {
-          const rnd = (typeof crypto !== "undefined" && crypto.getRandomValues) ? String(crypto.getRandomValues(new Uint32Array(1))[0]) : `${Date.now().toString(36)}-${Math.floor(Math.random() * 1e9).toString(36)}`;
-          dbSt.practiceDrafts[lesson.id] = { seed: rnd };
-          saveLabState(dbSt);
-        }
         const orderedOpts = PyBook.shuffleOptionsSeeded
-          ? PyBook.shuffleOptionsSeeded(q.options, `${lesson.id}:${q.id || qi}:${dbSt.practiceDrafts[lesson.id].seed}`)
+          ? PyBook.shuffleOptionsSeeded(q.options, `${lesson.id}:${qKey}:${practiceSeed}`)
           : q.options;
+        const savedOptId = practiceAnswers[qKey];
         for (const opt of orderedOpts) {
+          const isPicked = savedOptId === opt.id;
+          const okInit = opt.id === q.answer;
           const btn = el("button", {
             type: "button",
-            class: "db-quiz-opt",
+            class: `db-quiz-opt${isPicked ? (okInit ? " is-correct" : " is-wrong") : ""}`,
+            "data-opt-id": opt.id,
+            "aria-pressed": String(isPicked),
             text: opt.text,
             onclick: () => {
               optsWrap.querySelectorAll(".db-quiz-opt").forEach((b) => {
                 b.classList.remove("is-selected", "is-correct", "is-wrong");
+                b.setAttribute("aria-pressed", "false");
               });
               const ok = opt.id === q.answer;
               btn.classList.add(ok ? "is-correct" : "is-wrong");
+              btn.setAttribute("aria-pressed", "true");
               fb.hidden = false;
               fb.textContent = `${ok ? "✓ Correcto. " : "✗ Revisa esto. "}${opt.feedback || q.explanation || ""}`;
+              practiceAnswers[qKey] = opt.id;
+              const nextSt = getLabState();
+              nextSt.practiceDrafts = nextSt.practiceDrafts && typeof nextSt.practiceDrafts === "object" ? nextSt.practiceDrafts : {};
+              nextSt.practiceDrafts[lesson.id] = { seed: practiceSeed, answers: { ...practiceAnswers } };
+              saveLabState(nextSt);
             },
           });
+          if (isPicked) {
+            fb.hidden = false;
+            fb.textContent = `${okInit ? "✓ Correcto. " : "✗ Revisa esto. "}${opt.feedback || q.explanation || ""}`;
+          }
           optsWrap.appendChild(btn);
         }
         card.append(optsWrap, fb);
