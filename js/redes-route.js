@@ -549,9 +549,10 @@
         b.classList.toggle("opt-primary-btn", i === activeIdx);
         b.setAttribute("aria-pressed", String(i === activeIdx));
       });
+      const { html } = PyBook;
       const needsList = (v.needs || []).map((n) => `${n.name} (${n.hosts} hosts)`).join(" · ");
-      const tableRows = (v.allocation || []).map((a) => `<tr><td>${a.name}</td><td><code>/${a.prefix}</code> (${a.size})</td><td><code>${a.network}</code></td><td><code>${a.firstUsable} – ${a.lastUsable}</code></td><td><code>${a.broadcast}</code></td></tr>`).join("");
-      const stepsHtml = (v.steps || []).map((s) => `<li>${s}</li>`).join("");
+      const tableRows = (v.allocation || []).map((a) => html`<tr><td>${a.name}</td><td><code>/${a.prefix}</code> (${a.size})</td><td><code>${a.network}</code></td><td><code>${a.firstUsable} – ${a.lastUsable}</code></td><td><code>${a.broadcast}</code></td></tr>`);
+      const stepsItems = (v.steps || []).map((s) => html`<li>${s}</li>`);
       body.textContent = "";
       const pBase = document.createElement("p");
       pBase.textContent = `Bloque base: ${v.baseCidr} (${v.totalAddresses} direcciones) · Necesidades: ${needsList}.`;
@@ -567,7 +568,10 @@
       const det = document.createElement("div");
       det.hidden = true;
       det.style.marginTop = "0.75rem";
-      det.innerHTML = `<div class="table-wrap"><table class="redes-table"><thead><tr><th>Subred</th><th>Prefijo</th><th>Red</th><th>Rango usable</th><th>Broadcast</th></tr></thead><tbody>${tableRows}</tbody></table></div><p><strong>Espacio libre:</strong> <code>${v.leftoverRange}</code> (${v.leftoverAddresses} direcciones).</p><ol>${stepsHtml}</ol>`;
+      PyBook.setSafeHtml(
+        det,
+        html`<div class="table-wrap"><table class="redes-table"><thead><tr><th>Subred</th><th>Prefijo</th><th>Red</th><th>Rango usable</th><th>Broadcast</th></tr></thead><tbody>${tableRows}</tbody></table></div><p><strong>Espacio libre:</strong> <code>${v.leftoverRange}</code> (${v.leftoverAddresses} direcciones).</p><ol>${stepsItems}</ol>`
+      );
       revealBtn.addEventListener("click", () => {
         det.hidden = !det.hidden;
         revealBtn.textContent = det.hidden ? "Mostrar pauta y comprobación" : "Ocultar pauta";
@@ -601,28 +605,34 @@
     const sec = document.createElement("section");
     sec.className = "redes-block";
     sec.dataset.redesPractice = "tcp-retardo";
+    const { html } = PyBook;
     const dp = tcpCache.delayProblem || {};
     const dc = tcpCache.diagnosticCase || {};
-    const traceRows = (tcpCache.trace || []).map((t) => `<tr><td>${t.tMs} ms</td><td>${t.dir}</td><td><code>${t.flags}</code></td><td>${t.seq}/${t.ack}</td><td>${t.lenBytes} B</td><td>${t.observed}</td><td>${t.inferred}</td></tr>`).join("");
-    sec.innerHTML = `
-      <h2>${tcpCache.title || "TCP, retardo y diagnóstico sustentado"}</h2>
-      <p style="font-size:0.9rem;color:var(--fg-muted);margin:0.25rem 0 0.75rem;">Modalidad: traza simulada de referencia y ejercicio de cálculo en papel (sin captura de red real).</p>
-      <figure class="redes-svg-wrap rfig-wrap"><img class="rfig-fallback" src="${tcpCache.figure || "redes/figuras/tcp-handshake.svg"}" alt="Diagrama del saludo TCP en tres pasos y entrega de 200 bytes" loading="lazy" /></figure>
-      <div class="table-wrap"><table class="redes-table"><thead><tr><th>t</th><th>Dir.</th><th>Flags</th><th>Seq/Ack</th><th>Bytes</th><th>Observado</th><th>No prueba aún</th></tr></thead><tbody>${traceRows}</tbody></table></div>
-      <h3>Cálculo de retardo (${dp.packetBits} bits · ${(dp.bandwidthBps / 1e6).toFixed(0)} Mbps · ${(dp.distanceMeters / 1e3).toFixed(0)} km)</h3>
-      <p>${dp.assumptions || ""}</p>
-      <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;margin:0.5rem 0;">
-        <label>Transmisión (ms): <input type="number" step="0.1" data-tcp-tx style="width:6rem;padding:0.35rem;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--fg);" /></label>
-        <label>Propagación (ms): <input type="number" step="0.1" data-tcp-prop style="width:6rem;padding:0.35rem;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--fg);" /></label>
-        <button type="button" class="code-btn opt-primary-btn" data-tcp-check>Comprobar cálculo</button>
-      </div>
-      <p data-tcp-fb role="status" aria-live="polite" style="margin:0.35rem 0 0.75rem;"></p>
-      <h3>Caso de diagnóstico</h3>
-      <p><strong>Síntoma:</strong> ${dc.symptom || ""}</p>
-      <ul>${(dc.evidence || []).map((e) => `<li>${e}</li>`).join("")}</ul>
-      <textarea rows="2" aria-label="Tu hipótesis verificable" placeholder="Escribe tu hipótesis y qué prueba la confirmaría o descartaría…" style="width:100%;box-sizing:border-box;padding:0.55rem 0.7rem;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--fg);font:inherit;margin:0.4rem 0;"></textarea>
-      <details class="redes-details"><summary>Ver hipótesis aceptadas</summary><ul>${(dc.acceptedHypotheses || []).map((h) => `<li>${h}</li>`).join("")}</ul></details>
-    `;
+    const traceRows = (tcpCache.trace || []).map((t) => html`<tr><td>${t.tMs} ms</td><td>${t.dir}</td><td><code>${t.flags}</code></td><td>${t.seq}/${t.ack}</td><td>${t.lenBytes} B</td><td>${t.observed}</td><td>${t.inferred}</td></tr>`);
+    const evItems = (dc.evidence || []).map((e) => html`<li>${e}</li>`);
+    const hypItems = (dc.acceptedHypotheses || []).map((h) => html`<li>${h}</li>`);
+    PyBook.setSafeHtml(
+      sec,
+      html`
+        <h2>${tcpCache.title || "TCP, retardo y diagnóstico sustentado"}</h2>
+        <p style="font-size:0.9rem;color:var(--fg-muted);margin:0.25rem 0 0.75rem;">Modalidad: traza simulada de referencia y ejercicio de cálculo en papel (sin captura de red real).</p>
+        <figure class="redes-svg-wrap rfig-wrap"><img class="rfig-fallback" src="${tcpCache.figure || "redes/figuras/tcp-handshake.svg"}" alt="Diagrama del saludo TCP en tres pasos y entrega de 200 bytes" loading="lazy" /></figure>
+        <div class="table-wrap"><table class="redes-table"><thead><tr><th>t</th><th>Dir.</th><th>Flags</th><th>Seq/Ack</th><th>Bytes</th><th>Observado</th><th>No prueba aún</th></tr></thead><tbody>${traceRows}</tbody></table></div>
+        <h3>Cálculo de retardo (${dp.packetBits} bits · ${(dp.bandwidthBps / 1e6).toFixed(0)} Mbps · ${(dp.distanceMeters / 1e3).toFixed(0)} km)</h3>
+        <p>${dp.assumptions || ""}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;margin:0.5rem 0;">
+          <label>Transmisión (ms): <input type="number" step="0.1" data-tcp-tx style="width:6rem;padding:0.35rem;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--fg);" /></label>
+          <label>Propagación (ms): <input type="number" step="0.1" data-tcp-prop style="width:6rem;padding:0.35rem;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--fg);" /></label>
+          <button type="button" class="code-btn opt-primary-btn" data-tcp-check>Comprobar cálculo</button>
+        </div>
+        <p data-tcp-fb role="status" aria-live="polite" style="margin:0.35rem 0 0.75rem;"></p>
+        <h3>Caso de diagnóstico</h3>
+        <p><strong>Síntoma:</strong> ${dc.symptom || ""}</p>
+        <ul>${evItems}</ul>
+        <textarea rows="2" aria-label="Tu hipótesis verificable" placeholder="Escribe tu hipótesis y qué prueba la confirmaría o descartaría…" style="width:100%;box-sizing:border-box;padding:0.55rem 0.7rem;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--fg);font:inherit;margin:0.4rem 0;"></textarea>
+        <details class="redes-details"><summary>Ver hipótesis aceptadas</summary><ul>${hypItems}</ul></details>
+      `
+    );
     const checkBtn = sec.querySelector("[data-tcp-check]");
     const fb = sec.querySelector("[data-tcp-fb]");
     checkBtn?.addEventListener("click", () => {
