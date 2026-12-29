@@ -243,6 +243,76 @@
       next ? el("a", { href: `#${next.id}`, text: `${next.title} →` }) : el("a", { href: `#${catalog.finalExamId}`, text: "Certamen final →" }),
     ]));
     article.textContent = ""; article.appendChild(shell);
+
+    if (course === "linux" && (lesson.id === "linux-m01-l2" || lesson.id === "linux-m02-l2")) {
+      mountLinuxLab(shell);
+    }
+  }
+
+  let linuxLabCache = null;
+  async function mountLinuxLab(shell) {
+    if (!linuxLabCache) {
+      const r = await fetch("linux/data/lab-permisos-servicios.json");
+      if (!r.ok) return;
+      linuxLabCache = await r.json();
+    }
+    const st = linuxLabCache.initialState || {};
+    const task = linuxLabCache.task || {};
+    const exp = linuxLabCache.expectedFinalState || {};
+    const sec = el("section", { class: "hub-sec", "data-linux-lab": linuxLabCache.id || "nexoapi" });
+    sec.appendChild(el("h2", { text: linuxLabCache.title || "Laboratorio reproducible NexoAPI" }));
+    sec.appendChild(el("div", { class: "hub-callout", text: `Modalidad: simulación reproducible (${linuxLabCache.environmentMode || "simulated"}). ${linuxLabCache.environmentNote || ""}` }));
+
+    const fileWrap = el("div", { class: "hub-table-wrap" });
+    const fileTable = el("table", { class: "hub-table" });
+    fileTable.appendChild(el("thead", {}, [el("tr", {}, ["Ruta", "Propietario:Grupo", "Modo", "Detalle"].map((h) => el("th", { text: h })))]));
+    const fBody = el("tbody");
+    (st.files || []).forEach((f) => {
+      fBody.appendChild(el("tr", {}, [
+        el("td", { text: f.path }),
+        el("td", { text: `${f.owner}:${f.group}` }),
+        el("td", { text: f.mode }),
+        el("td", { text: f.execStart || f.contains || "—" }),
+      ]));
+    });
+    fileTable.appendChild(fBody);
+    fileWrap.appendChild(fileTable);
+    sec.appendChild(fileWrap);
+
+    sec.appendChild(el("p", { style: "margin:0.5rem 0 0.25rem;font-weight:600;", text: "Paso 1 · Selecciona la primera línea útil del log simulado:" }));
+    const logFb = el("div", { class: "hub-fb", hidden: true, role: "status", "aria-live": "polite" });
+    const logOpts = el("div", { class: "hub-opts" });
+    (st.simulatedLogs || []).forEach((line, idx) => {
+      const btn = el("button", { type: "button", class: "hub-opt", style: "font-family:var(--font-mono,ui-monospace,monospace);font-size:0.82rem;text-align:left;", text: line, onclick: () => {
+        logOpts.querySelectorAll(".hub-opt").forEach((b) => b.classList.remove("is-correct", "is-wrong"));
+        const ok = idx === st.usefulFirstLineIndex;
+        btn.classList.add(ok ? "is-correct" : "is-wrong");
+        logFb.hidden = false;
+        logFb.textContent = ok
+          ? "✓ Correcto: esta es la primera causa accionable (ruta relativa resuelta desde /root)."
+          : "✗ Sigue buscando la primera línea que explica por qué el proceso principal terminó con status=1.";
+      }});
+      logOpts.appendChild(btn);
+    });
+    sec.append(logOpts, logFb);
+
+    sec.appendChild(el("p", { style: "margin:0.75rem 0 0.25rem;font-weight:600;", text: "Paso 2 · Consigna operativa:" }));
+    sec.appendChild(el("p", { style: "margin:0;", text: task.prompt || "" }));
+    const cmdInput = el("textarea", { rows: 3, placeholder: "Escribe los comandos mínimos (chown, chmod, ruta absoluta, systemctl) antes de revelar la pauta…", "aria-label": "Comandos de reparación NexoAPI", style: "width:100%;box-sizing:border-box;padding:0.55rem 0.7rem;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--fg);font-family:var(--font-mono,ui-monospace,monospace);font-size:0.85rem;margin:0.45rem 0;" });
+    sec.appendChild(cmdInput);
+
+    const pauta = el("details", { class: "hub-card hub-details" }, [
+      el("summary", { text: "Ver comandos mínimos, antipatrones rechazados y verificación simulada" }),
+      el("ul", {}, (task.requiredCommands || []).map((c) => el("li", {}, [el("code", { text: c.command }), document.createTextNode(` — ${c.purpose}`)]))),
+      el("p", { style: "margin:0.5rem 0 0.2rem;font-weight:600;", text: "Permisos rechazados:" }),
+      el("ul", {}, (task.rejectedAntiPatterns || []).map((a) => el("li", {}, [el("code", { text: a.mode }), document.createTextNode(` — ${a.reason}`)]))),
+      el("pre", { class: "hub-code", text: (exp.simulatedVerification || []).join("\n\n") }),
+    ]);
+    sec.appendChild(pauta);
+
+    const footer = shell.querySelector(".hub-footer");
+    if (footer) shell.insertBefore(sec, footer);
+    else shell.appendChild(sec);
   }
 
   async function renderExam(article, course, id) {
