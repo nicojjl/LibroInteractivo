@@ -45,8 +45,8 @@
 
 .chapter-article p {
   margin: 0 0 1.05rem;
-  text-align: justify;
-  hyphens: auto;
+  text-align: start;
+  hyphens: none;
 }
 
 .chapter-article ul,
@@ -3650,7 +3650,7 @@ body[data-course="optimizacion"] math[display="block"] {
 }
 
 .opt-intro-reading p {
-  max-inline-size: 74ch;
+  max-inline-size: 100%;
   overflow-wrap: break-word;
 }
 

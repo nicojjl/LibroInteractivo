@@ -412,7 +412,7 @@ scrollbar-color: color-mix(in srgb, var(--fg-muted) 45%, transparent) transparen
 .chapter-article > ul,
 .chapter-article > ol,
 .chapter-article .welcome-lead {
-max-width: 72ch;
+max-width: 100%;
 }
 .table-wrap,
 .chapter-article pre,
