@@ -867,6 +867,16 @@
     }
     const st = getLabState();
     const prevRes = st.examResults[examId] || { passed: false, taskOk: {} };
+    const taskResults = { ...(prevRes.taskOk || {}) };
+    const taskScores = {};
+    const taskMeta = { ...(prevRes.taskMeta || {}) };
+    for (const t of exam.tasks) {
+      if (typeof prevRes.taskScores?.[t.id] === "number") taskScores[t.id] = prevRes.taskScores[t.id];
+      else if (typeof prevRes.taskOk?.[t.id] === "boolean") taskScores[t.id] = prevRes.taskOk[t.id] ? 100 : 0;
+    }
+    const isLegacyResult = Object.keys(prevRes.taskOk || {}).length > 0 && !prevRes.taskScores;
+    const calcTotal = () => Math.round(exam.tasks.reduce((sum, t) => sum + (taskScores[t.id] ?? 0), 0) / Math.max(1, exam.tasks.length));
+    const rub = exam.partialCreditRubric || null;
 
     const shell = el("div", { class: "db-course-shell" });
     shell.appendChild(el("section", { class: "db-hero" }, [
@@ -875,12 +885,45 @@
       el("p", { text: exam.description }),
       el("div", { class: "db-meta-row" }, [
         el("span", { class: "db-pill", text: "Evaluado en SQLite/WASM con 2 datasets" }),
-        el("span", { class: "db-pill", id: "db-exam-score", text: `Estado: ${prevRes.passed ? "Aprobado ✓" : "Pendiente"}` }),
+        el("span", { class: "db-pill", id: "db-exam-score", text: `Puntaje: ${calcTotal()}/100 · ${prevRes.passed ? "Aprobado ✓" : isLegacyResult ? "Registro previo" : "Pendiente"}` }),
       ]),
     ]));
 
-    const taskResults = { ...(prevRes.taskOk || {}) };
+    if (rub || exam.equivalentsAccepted) {
+      const rubChildren = [el("h2", { style: "margin:0 0 0.4rem;font-size:1rem;", text: "Rúbrica de crédito parcial y equivalencias" })];
+      if (rub) {
+        rubChildren.push(el("ul", { style: "margin:0.25rem 0 0.45rem;padding-left:1.25rem;font-size:0.9rem;" }, [
+          el("li", { text: rub.full || "100%: cumple todos los criterios en ambos datasets." }),
+          el("li", { text: rub.mid || "50%: crédito parcial verificable." }),
+          el("li", { text: rub.zero || "0%: no cumple criterios mínimos." }),
+        ]));
+      }
+      if (exam.equivalentsAccepted) {
+        rubChildren.push(el("p", { style: "margin:0.25rem 0 0;font-size:0.88rem;color:var(--fg-muted);", text: `Equivalencias aceptadas: ${exam.equivalentsAccepted}` }));
+      }
+      rubChildren.push(el("p", { style: "margin:0.35rem 0 0;font-size:0.84rem;color:var(--fg-muted);", text: "Nota: el puntaje automático evalúa sintaxis, datasets principal/alternativo, columnas y orden. Los criterios de diseño o intención sin ejecución válida requieren revisión humana según esta pauta." }));
+      shell.appendChild(el("section", { class: "db-section", "data-db-rubric-panel": examId }, rubChildren));
+    }
+
     const scorePill = shell.querySelector("#db-exam-score");
+
+    function renderCriteriaList(container, meta, score) {
+      container.textContent = "";
+      if (!meta || !Array.isArray(meta.criteria) || !meta.criteria.length) {
+        if (typeof score === "number") {
+          container.appendChild(el("p", { style: "margin:0.25rem 0 0;font-size:0.85rem;color:var(--fg-muted);", text: `Puntaje registrado: ${score}/100${meta?.legacy ? " (resultado previo binario)" : ""}.` }));
+        }
+        return;
+      }
+      const ul = el("ul", { style: "margin:0.35rem 0 0;padding-left:1.2rem;font-size:0.86rem;" });
+      meta.criteria.forEach((c) => {
+        ul.appendChild(el("li", { text: `${c.ok ? "✓" : "✗"} ${c.label}${c.note ? ` — ${c.note}` : ""}` }));
+      });
+      container.appendChild(ul);
+      if (meta.humanReviewNote) {
+        container.appendChild(el("p", { style: "margin:0.3rem 0 0;font-size:0.84rem;color:var(--fg-muted);", text: `Pauta de revisión humana: ${meta.humanReviewNote}` }));
+      }
+    }
 
     for (const [ti, task] of exam.tasks.entries()) {
       const key = `${examId}:${task.id}`;
@@ -902,11 +945,22 @@
         saveLabState(curSt);
       });
 
+      const initScore = taskScores[task.id];
+      const statusText = typeof initScore === "number"
+        ? (initScore === 100
+          ? `✓ 100/100 · Aprobada en ambos datasets.${isLegacyResult ? " (registro previo)" : ""}`
+          : initScore === 50
+            ? "◐ 50/100 · Crédito parcial verificable."
+            : `✗ 0/100 · Aún no cumple criterios.${isLegacyResult ? " (registro previo)" : ""}`)
+        : "Sin evaluar todavía.";
       const status = el("div", {
-        class: `db-exam-status ${taskResults[task.id] ? "is-pass" : ""}`,
-        text: taskResults[task.id] ? "✓ Aprobada en ambos datasets." : "Sin evaluar todavía.",
+        class: `db-exam-status ${initScore === 100 ? "is-pass" : initScore === 50 ? "is-partial" : ""}`,
+        "data-db-task-score": typeof initScore === "number" ? String(initScore) : "",
+        text: statusText,
       });
-      const detail = el("div", { class: "db-status", hidden: true });
+      const criteriaBox = el("div", { "data-db-task-criteria": task.id });
+      renderCriteriaList(criteriaBox, taskMeta[task.id] || (isLegacyResult && typeof initScore === "number" ? { legacy: true } : null), initScore);
+      const detail = el("div", { class: "db-status", hidden: !taskMeta[task.id]?.reason, text: taskMeta[task.id]?.reason || "" });
       const checkBtn = el("button", {
         type: "button",
         class: "db-btn db-btn-primary",
@@ -917,27 +971,122 @@
           detail.className = "db-status";
           detail.textContent = "Evaluando contra dataset principal y alternativo…";
           try {
-            const res = await callWorker({
+            const sql = editor.value;
+            const strict = await callWorker({
               type: "grade",
               setupPrimary: exam.primaryDataset,
               setupAlt: exam.alternateDataset,
-              studentSql: editor.value,
+              studentSql: sql,
               refSql: task.referenceSql || "",
               orderMatters: Boolean(task.orderMatters),
               checkColumns: Boolean(task.checkColumns),
               expectConstraintError: Boolean(task.expectConstraintError),
             });
-            taskResults[task.id] = Boolean(res.ok);
+
+            let score = 0;
+            let level = "zero";
+            let reason = strict.reason || "";
+            let criteria = [];
+            let humanReviewNote = "";
+            const isSyntaxErr = /OperationalError|syntax error|no such table|no such column/i.test(strict.reason || "");
+
+            if (strict.ok) {
+              score = 100;
+              level = "full";
+              criteria = [
+                { label: "Sintaxis SQL válida", ok: true },
+                { label: task.expectConstraintError ? "Dispara la restricción esperada (IntegrityError)" : "Dataset principal", ok: true },
+                { label: task.expectConstraintError ? "Verificado en ambos datasets" : "Dataset alternativo", ok: true },
+                { label: "Columnas/alias y orden exigidos", ok: true },
+              ];
+            } else if (task.expectConstraintError) {
+              score = 0;
+              level = "zero";
+              criteria = [
+                { label: "Sintaxis SQL válida", ok: !isSyntaxErr, note: isSyntaxErr ? "Error de sintaxis" : "" },
+                { label: "Dispara IntegrityError esperado", ok: false },
+              ];
+              if (isSyntaxErr && rub?.mid) humanReviewNote = rub.mid;
+            } else if (isSyntaxErr) {
+              score = 0;
+              level = "zero";
+              criteria = [
+                { label: "Sintaxis SQL válida", ok: false, note: "OperationalError / consulta no ejecutable" },
+                { label: "Dataset principal y alternativo", ok: false },
+                { label: "Columnas/alias y orden exigidos", ok: false },
+              ];
+            } else {
+              const relaxed = await callWorker({
+                type: "grade",
+                setupPrimary: exam.primaryDataset,
+                setupAlt: exam.alternateDataset,
+                studentSql: sql,
+                refSql: task.referenceSql || "",
+                orderMatters: false,
+                checkColumns: false,
+                expectConstraintError: false,
+              });
+              const valuesBoth = Boolean(relaxed.ok);
+              const primaryOnly = Boolean(strict.primaryOk && !strict.alternateOk);
+              const txMissing = exam.id === "db-m08-examen" && !/\bBEGIN\b/i.test(sql);
+              if (valuesBoth) {
+                score = 50;
+                level = "mid";
+                reason = `Crédito parcial (50%): resultados correctos en ambos datasets, pero faltan alias/columnas exactas u ORDER BY. Detalle estricto: ${strict.reason}`;
+                criteria = [
+                  { label: "Sintaxis SQL válida", ok: true },
+                  { label: "Dataset principal y alternativo (valores)", ok: true },
+                  { label: "Columnas/alias y orden exigidos", ok: false, note: "Diferencia de alias, columnas u orden" },
+                ];
+              } else if (primaryOnly) {
+                score = 50;
+                level = "mid";
+                reason = `Crédito parcial (50%): pasa el dataset principal, pero falla en el alternativo. ${strict.reason}`;
+                criteria = [
+                  { label: "Sintaxis SQL válida", ok: true },
+                  { label: "Dataset principal", ok: true },
+                  { label: "Dataset alternativo (generalización / casos borde)", ok: false },
+                ];
+              } else {
+                score = 0;
+                level = "zero";
+                criteria = [
+                  { label: "Sintaxis SQL válida", ok: true },
+                  { label: "Dataset principal", ok: Boolean(strict.primaryOk) },
+                  { label: "Dataset alternativo", ok: Boolean(strict.alternateOk) },
+                ];
+              }
+              if (txMissing && rub?.mid) humanReviewNote = rub.mid;
+            }
+
+            taskResults[task.id] = score === 100;
+            taskScores[task.id] = score;
+            taskMeta[task.id] = { level, reason, criteria, humanReviewNote, legacy: false };
+            const totalScore = calcTotal();
             const curSt = getLabState();
             const allPassed = exam.tasks.every((t) => Boolean(taskResults[t.id]));
-            curSt.examResults[examId] = { passed: allPassed, taskOk: taskResults, updatedAt: new Date().toISOString() };
-            curSt.examDrafts[key] = editor.value;
+            curSt.examResults[examId] = {
+              passed: allPassed,
+              score: totalScore,
+              taskOk: taskResults,
+              taskScores,
+              taskMeta,
+              updatedAt: new Date().toISOString(),
+            };
+            curSt.examDrafts[key] = sql;
             saveLabState(curSt);
-            status.className = `db-exam-status ${res.ok ? "is-pass" : "is-fail"}`;
-            status.textContent = res.ok ? "✓ Aprobada (dataset principal + alternativo)." : "✗ Aún no cumple todos los criterios.";
-            detail.className = `db-status ${res.ok ? "is-ok" : "is-error-syntax"}`;
-            detail.textContent = res.reason;
-            scorePill.textContent = `Estado: ${allPassed ? "Aprobado ✓" : "En progreso"}`;
+
+            status.className = `db-exam-status ${score === 100 ? "is-pass" : score === 50 ? "is-partial" : "is-fail"}`;
+            status.dataset.dbTaskScore = String(score);
+            status.textContent = score === 100
+              ? "✓ 100/100 · Aprobada (dataset principal + alternativo)."
+              : score === 50
+                ? "◐ 50/100 · Crédito parcial verificable."
+                : "✗ 0/100 · Aún no cumple los criterios.";
+            detail.className = `db-status ${score === 100 ? "is-ok" : "is-error-syntax"}`;
+            detail.textContent = reason;
+            renderCriteriaList(criteriaBox, taskMeta[task.id], score);
+            scorePill.textContent = `Puntaje: ${totalScore}/100 · ${allPassed ? "Aprobado ✓" : "En progreso"}`;
             PyBook.nav?.renderSidebar?.();
           } catch (err) {
             detail.className = "db-status is-error-syntax";
@@ -952,7 +1101,7 @@
         el("p", { style: "margin:0.4rem 0;font-size:0.86rem;color:var(--fg-muted);", text: task.explanation || "" }),
         el("pre", { class: "db-code-block", text: task.referenceSql || "" }),
       ]);
-      card.append(editor, el("div", { class: "db-btn-row" }, [checkBtn]), status, detail, solDetails);
+      card.append(editor, el("div", { class: "db-btn-row" }, [checkBtn]), status, criteriaBox, detail, solDetails);
       shell.appendChild(card);
     }
 
