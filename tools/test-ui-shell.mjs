@@ -93,6 +93,14 @@ try {
   // 5. Panel único Personalizar + teclado Escape devuelve foco
   await page.click("#ui-custom-trigger");
   await page.waitForSelector("#ui-custom-panel");
+  const githubLink = page.locator("#github-link");
+  const hideGithub = page.locator("#ui-hide-github");
+  assert.equal(await githubLink.isVisible(), true);
+  await hideGithub.check();
+  assert.equal(await githubLink.isVisible(), false);
+  assert.equal(await page.getByRole("link", { name: "Repositorio GitHub", exact: true }).isVisible(), true);
+  await hideGithub.uncheck();
+  assert.equal(await githubLink.isVisible(), true);
   if (WRITE_SHOTS) await page.screenshot({ path: path.join(SHOTS, "after-customize-1280.png") });
   await page.keyboard.press("Escape");
   assert.equal(await page.locator("#ui-custom-panel").isVisible(), false);

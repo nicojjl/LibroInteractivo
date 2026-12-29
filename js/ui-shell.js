@@ -347,7 +347,11 @@
 
       const chkGh = el("label", "ui-custom-check");
       const iGh = el("input"); iGh.type = "checkbox"; iGh.checked = sp.hideGithub; iGh.id = "ui-hide-github";
-      iGh.addEventListener("change", () => { applyShellPrefs({ ...readShellPrefs(), hideGithub: iGh.checked, profile: null }); renderPanel(); });
+      iGh.addEventListener("change", () => {
+        applyShellPrefs({ ...readShellPrefs(), hideGithub: iGh.checked, profile: null });
+        renderPanel();
+        panel.querySelector("#ui-hide-github")?.focus({ preventScroll: true });
+      });
       chkGh.append(iGh, el("span", "", "Ocultar enlace GitHub de la barra"));
       sApp.append(chkPomo, chkGh);
 

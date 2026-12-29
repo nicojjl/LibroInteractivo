@@ -761,7 +761,7 @@ min-width: 560px;
 .topbar-right #fov-pill { padding: 0; background: none; font-variant-numeric: tabular-nums; }
 [data-theme="ayu"] .topbar-right { color: #bac4d1; }
 [data-hide-pomodoro="1"] .topbar-right #pomodoro-toggle,
-[data-hide-github="1"] .topbar-right .external-link { display: none; }
+[data-hide-github="1"] .topbar-right #github-link { display: none; }
 @media (max-width: 480px) {
   .topbar-right { gap: 3px; }
   .topbar-right :is(#ui-custom-trigger,#motion-toggle,#pomodoro-toggle,.external-link) {
