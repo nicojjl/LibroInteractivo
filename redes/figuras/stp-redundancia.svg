@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 250" role="img" aria-labelledby="stp-t stp-d">
+  <title id="stp-t">Redundancia Ethernet y estados STP antes y después de una caída</title>
+  <desc id="stp-d">Dos paneles comparativos. Izquierda: operación normal con tres switches SW1 (Root), SW2 y SW3. El enlace SW2-SW3 está bloqueado (BLK, trazo punteado) para evitar bucle. Derecha: tras caer el enlace SW1-SW2 (X, línea roja), STP pasa SW2-SW3 a Forwarding (FWD) para restaurar la conectividad sin bucle.</desc>
+  <g font-family="system-ui, sans-serif" font-size="12" fill="currentColor">
+    <!-- Panel izquierdo: normal -->
+    <rect x="10" y="10" width="320" height="230" rx="10" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+    <text x="170" y="32" text-anchor="middle" font-weight="700">1. Operación normal (sin bucle)</text>
+    <!-- Enlaces -->
+    <line x1="170" y1="76" x2="78" y2="168" stroke="currentColor" stroke-width="2.5"/>
+    <line x1="170" y1="76" x2="262" y2="168" stroke="currentColor" stroke-width="2.5"/>
+    <line x1="78" y1="184" x2="262" y2="184" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5"/>
+    <!-- Etiquetas de estado -->
+    <text x="104" y="118" font-size="11">FWD</text>
+    <text x="218" y="118" font-size="11">FWD</text>
+    <text x="170" y="205" text-anchor="middle" font-size="11" font-weight="700">Gi0/2: BLK [Bloqueado STP]</text>
+    <text x="170" y="224" text-anchor="middle" font-size="10" fill-opacity="0.75">Árbol activo: SW1 → SW2 y SW1 → SW3</text>
+    <!-- Nodos -->
+    <rect x="128" y="50" width="84" height="32" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>
+    <text x="170" y="70" text-anchor="middle" font-weight="700">SW1 (Root)</text>
+    <rect x="40" y="164" width="76" height="32" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>
+    <text x="78" y="184" text-anchor="middle" font-weight="700">SW2</text>
+    <rect x="224" y="164" width="76" height="32" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>
+    <text x="262" y="184" text-anchor="middle" font-weight="700">SW3</text>
+
+    <!-- Panel derecho: caída de enlace -->
+    <rect x="350" y="10" width="320" height="230" rx="10" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+    <text x="510" y="32" text-anchor="middle" font-weight="700">2. Caída de SW1–SW2 (reconvergencia)</text>
+    <!-- Enlaces -->
+    <line x1="510" y1="76" x2="418" y2="168" stroke="currentColor" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="3 4"/>
+    <text x="454" y="122" font-size="14" font-weight="700" text-anchor="middle">✕ CAÍDO</text>
+    <line x1="510" y1="76" x2="602" y2="168" stroke="currentColor" stroke-width="2.5"/>
+    <line x1="418" y1="184" x2="602" y2="184" stroke="currentColor" stroke-width="2.5"/>
+    <text x="562" y="118" font-size="11">FWD</text>
+    <text x="510" y="205" text-anchor="middle" font-size="11" font-weight="700">Gi0/2: FWD [Reactivado STP]</text>
+    <text x="510" y="224" text-anchor="middle" font-size="10" fill-opacity="0.75">Nuevo camino: SW1 → SW3 → SW2</text>
+    <!-- Nodos -->
+    <rect x="468" y="50" width="84" height="32" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>
+    <text x="510" y="70" text-anchor="middle" font-weight="700">SW1 (Root)</text>
+    <rect x="380" y="164" width="76" height="32" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>
+    <text x="418" y="184" text-anchor="middle" font-weight="700">SW2</text>
+    <rect x="564" y="164" width="76" height="32" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>
+    <text x="602" y="184" text-anchor="middle" font-weight="700">SW3</text>
+  </g>
+</svg>
