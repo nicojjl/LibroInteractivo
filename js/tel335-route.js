@@ -718,12 +718,12 @@
       `
     );
 
-    wireLesson(lesson, state, catalog);
+    wireLesson(lesson, state, catalog, mod);
     setPrevNext(prevRoute, nextRoute);
     return `Aplicación web · ${lesson.code} · ${lesson.rawTitle}`;
   }
 
-  function wireLesson(lesson, initialState, catalog) {
+  function wireLesson(lesson, initialState, catalog, mod) {
     const article = PyBook._ctx?.els?.article;
     if (!article) return;
     const steps = lesson.diagram.steps || [];
@@ -893,6 +893,124 @@
     });
 
     updateSummary();
+
+    if (mod.lessons?.at(-1)?.id === lesson.id) {
+      mountEntregasPequenas(article, mod);
+    }
+  }
+
+  let entregasCache = null;
+  async function mountEntregasPequenas(article, mod) {
+    const shell = article.querySelector(".tel335-shell") || article;
+    if (!entregasCache) {
+      const r = await fetch("tel335/data/entregas-pequenas.json");
+      if (!r.ok) return;
+      entregasCache = await r.json();
+    }
+    const modKey = (mod.code || "").toLowerCase();
+    const item = (entregasCache.modules || []).find((m) => m.moduleId === modKey);
+    if (!item) return;
+
+    const sec = document.createElement("section");
+    sec.className = "tel335-card";
+    sec.dataset.tel335Entrega = modKey;
+    sec.style.marginTop = "1.25rem";
+
+    const h2 = document.createElement("h2");
+    h2.textContent = `Entrega pequeña verificable · ${mod.code}`;
+    const modeP = document.createElement("p");
+    modeP.style.cssText = "color:var(--fg-muted);font-size:0.9rem;margin:0.25rem 0 0.65rem;";
+    const isPilot = entregasCache.apiContractPilot?.moduleId === modKey;
+    modeP.textContent = isPilot
+      ? "Modalidad: validación ejecutable localmente en JavaScript (sin servidor remoto) + justificación escrita."
+      : `Modalidad: ejercicio en papel / entrega breve (${item.kind}).`;
+    const promptP = document.createElement("p");
+    promptP.textContent = item.deliverable;
+    const area = document.createElement("textarea");
+    area.rows = 3;
+    area.placeholder = "Redacta tu respuesta o evidencia aquí antes de pasar al certamen…";
+    area.setAttribute("aria-label", `Entrega pequeña ${mod.code}`);
+    area.style.cssText = "width:100%;box-sizing:border-box;padding:0.55rem 0.7rem;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--fg);font:inherit;margin:0.4rem 0 0.65rem;";
+    sec.append(h2, modeP, promptP, area);
+
+    if (isPilot && entregasCache.apiContractPilot) {
+      const pilot = entregasCache.apiContractPilot;
+      const pilotBox = document.createElement("div");
+      pilotBox.style.cssText = "margin-top:0.75rem;padding:0.85rem;border:1px solid var(--border);border-radius:10px;background:var(--bg);";
+      const h3 = document.createElement("h3");
+      h3.style.margin = "0 0 0.35rem";
+      h3.textContent = `Laboratorio local: ${pilot.endpoint}`;
+      const pDesc = document.createElement("p");
+      pDesc.style.margin = "0 0 0.5rem";
+      pDesc.textContent = pilot.description;
+      const jsonInput = document.createElement("textarea");
+      jsonInput.rows = 3;
+      jsonInput.value = JSON.stringify(pilot.cases?.[0]?.input || {}, null, 2);
+      jsonInput.setAttribute("aria-label", "Payload JSON de prueba");
+      jsonInput.style.cssText = "width:100%;box-sizing:border-box;font-family:var(--font-mono,ui-monospace,monospace);font-size:0.85rem;padding:0.5rem;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--fg);";
+      const btnRow = document.createElement("div");
+      btnRow.style.cssText = "display:flex;flex-wrap:wrap;gap:0.45rem;margin:0.5rem 0;";
+      const out = document.createElement("pre");
+      out.className = "code-block";
+      out.setAttribute("role", "status");
+      out.setAttribute("aria-live", "polite");
+      out.textContent = "Pulsa «Validar payload» para probar la función validarNota().";
+
+      function runValidator(body) {
+        if (!body || typeof body !== "object" || Array.isArray(body)) return { status: 400, error: "Cuerpo JSON requerido" };
+        const titulo = typeof body.titulo === "string" ? body.titulo.trim() : "";
+        if (titulo.length < 3 || titulo.length > 80) return { status: 400, error: "titulo debe tener 3..80 caracteres" };
+        if (!Array.isArray(body.tags) || body.tags.some((t) => typeof t !== "string")) return { status: 400, error: "tags debe ser arreglo de strings" };
+        return { status: 201, data: { titulo, tags: [...new Set(body.tags.map((t) => t.trim().toLowerCase()).filter(Boolean))] } };
+      }
+
+      function execPayload(explanation = "") {
+        try {
+          const parsed = JSON.parse(jsonInput.value);
+          const res = runValidator(parsed);
+          out.textContent = `HTTP ${res.status}\n${JSON.stringify(res, null, 2)}${explanation ? `\n\nNota: ${explanation}` : ""}`;
+        } catch (err) {
+          out.textContent = `JSON inválido: ${err.message}`;
+        }
+      }
+
+      const runBtn = document.createElement("button");
+      runBtn.type = "button";
+      runBtn.className = "code-btn opt-primary-btn";
+      runBtn.textContent = "Validar payload";
+      runBtn.addEventListener("click", () => execPayload());
+      btnRow.append(runBtn);
+
+      (pilot.cases || []).forEach((c) => {
+        const cb = document.createElement("button");
+        cb.type = "button";
+        cb.className = "code-btn";
+        cb.textContent = `Caso: ${c.label} (${c.expectedStatus})`;
+        cb.addEventListener("click", () => {
+          jsonInput.value = JSON.stringify(c.input, null, 2);
+          execPayload(c.explanation);
+        });
+        btnRow.append(cb);
+      });
+
+      const det = document.createElement("details");
+      det.style.marginTop = "0.6rem";
+      const sum = document.createElement("summary");
+      sum.textContent = "Ver implementación de referencia (validarNota)";
+      const refPre = document.createElement("pre");
+      refPre.className = "code-block";
+      const refCode = document.createElement("code");
+      refCode.textContent = pilot.validatorJs;
+      refPre.append(refCode);
+      det.append(sum, refPre);
+
+      pilotBox.append(h3, pDesc, jsonInput, btnRow, out, det);
+      sec.append(pilotBox);
+    }
+
+    const finishSec = shell.querySelector("#tel335-finish-lesson")?.closest("section, footer, .tel335-footer");
+    if (finishSec && finishSec.parentNode === shell) shell.insertBefore(sec, finishSec);
+    else shell.append(sec);
   }
 
   function renderExamView(catalog, ev, prevRoute, nextRoute) {
