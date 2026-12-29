@@ -953,9 +953,8 @@
           border.setAttribute("height", String(vb.height - 10));
           border.setAttribute("rx", "10");
           border.setAttribute("fill", "none");
-          border.setAttribute("stroke", "#ea580c");
-          border.setAttribute("stroke-width", "5");
-          border.setAttribute("stroke-dasharray", "12 7");
+          border.setAttribute("stroke", "#2563eb");
+          border.setAttribute("stroke-width", "2");
           overlay.appendChild(border);
         } else {
           const maskId = `anki-spot-${item.guid}`;
@@ -1009,7 +1008,7 @@
           focus.setAttribute("height", String(hl.h));
           focus.setAttribute("rx", "8");
           focus.setAttribute("fill", "none");
-          focus.setAttribute("stroke", "#ea580c");
+          focus.setAttribute("stroke", "#2563eb");
           focus.setAttribute("stroke-width", "3.5");
           overlay.appendChild(focus);
         }
@@ -2516,51 +2515,37 @@
       });
       undoBtn.addEventListener("click", undoLast);
 
+      const countPill = (type, count, label) =>
+        el("span", { className: `anki-count-pill anki-count-${type}`, textContent: `${count} ${label}` });
       const topBar = el("div", { className: "anki-session-bar" }, [
-        el("div", { className: "anki-session-meta" }, [
+        el("div", { className: "anki-session-meta anki-session-heading" }, [
           backBtn,
-          el("strong", { textContent: deckTitle }),
+          el("strong", { className: "anki-session-title", textContent: deckTitle }),
           el("span", { className: "anki-card-meta", textContent: total + " tarjetas" }),
         ]),
-        el("div", { className: "anki-session-meta" }, [
-          el("span", { className: "anki-count-pill anki-count-new" }, [
-            "Nuevas: ",
-            el("strong", { textContent: String(counts.newAvailable) }),
-          ]),
-          el("span", { className: "anki-count-pill anki-count-learn" }, [
-            "Aprendizaje: ",
-            el("strong", { textContent: String(counts.learningDue) }),
-          ]),
-          el("span", { className: "anki-count-pill anki-count-review" }, [
-            "Repasar: ",
-            el("strong", { textContent: String(counts.reviewAvailable) }),
-          ]),
+        el("div", { className: "anki-session-meta anki-session-queue" }, [
+          countPill("new", counts.newAvailable, counts.newAvailable === 1 ? "nueva" : "nuevas"),
+          countPill("learn", counts.learningDue, "en aprendizaje"),
+          countPill("review", counts.reviewAvailable, "por repasar"),
           undoBtn,
         ]),
       ]);
 
       const isListening = card.kind === "listening";
-      const modeText = (sess && sess.modeLabel) || (isListening ? "Repaso auditivo" : "Repaso visual");
-      const routeText = (sess && sess.routeLabel) || (fields.level || detail.deck.level || "");
+      const isVisualPrompt = !isListening && Boolean(getTopicItemForCard(card)?.sceneUrl);
+      const level = fields.level || detail.deck.level;
       const meta = el("div", { className: "anki-face-meta" }, [
         el("span", {
-          className: "anki-card-meta",
-          textContent: ["Tarjeta " + Math.min(reviewed + 1, total) + " de " + total,
-            (fields.level || detail.deck.level) && "Nivel " + (fields.level || detail.deck.level)].filter(Boolean).join(" · "),
-        }),
-        el("span", {
-          className: `anki-card-meta ${isListening ? "anki-mode-audio" : "anki-mode-visual"}`,
+          className: "anki-card-meta anki-face-description",
           "data-study-mode": isListening ? "audio" : "visual",
-          textContent: routeText ? `${modeText} · ${routeText}` : modeText,
+          textContent: ["Tarjeta " + Math.min(reviewed + 1, total) + " de " + total,
+            level && "Nivel " + level, isListening ? "Listening" : "Vocabulario"].filter(Boolean).join(" · "),
         }),
       ]);
       const stageChildren = [meta];
 
-      const isVisualPrompt = !isListening && Boolean(getTopicItemForCard(card)?.sceneUrl);
       if (isListening) {
-        if (!meta.textContent?.includes("Dictado")) {
-          meta.appendChild(el("span", { className: "anki-card-meta anki-dictation-pill", textContent: "Dictado" }));
-        }
+        meta.appendChild(el("span", { className: "anki-card-meta anki-dictation-pill", textContent: "Dictado" }));
         const audioSrc = getListeningAudioSrc(card);
         const browserSpeech = detail.deck.source === "builtin" && Boolean(fields.speechLang);
         const speechSupported = Boolean(win?.speechSynthesis && win.SpeechSynthesisUtterance);
