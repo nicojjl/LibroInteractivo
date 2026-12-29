@@ -454,9 +454,9 @@ body.anki-standalone {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :where(.anki-shell, .anki-top) *,
-  :where(.anki-shell, .anki-top) *::before,
-  :where(.anki-shell, .anki-top) *::after {
+  :root:not([data-motion-on]) :where(.anki-shell, .anki-top) *,
+  :root:not([data-motion-on]) :where(.anki-shell, .anki-top) *::before,
+  :root:not([data-motion-on]) :where(.anki-shell, .anki-top) *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
