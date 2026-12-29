@@ -267,7 +267,13 @@
     });
     if (typeof spec.mount === "function") spec.mount(els.article);
     PyBook.optTemplates?.mountRetrieval?.(els.article);
-    PyBook.optTemplates?.mountIntroGlossary?.(els.article, catalog, spec.introduccion?.glossaryTerms);
+    PyBook.optTemplates?.mountIntroGlossary?.(
+      els.article,
+      catalog,
+      spec.introduccion?.glossaryTerms?.length
+        ? spec.introduccion.glossaryTerms
+        : (PyBook.optTemplates?.OPT_MODULE_GLOSSARY?.[lesson.moduleCode] || [])
+    );
     PyBook.optVisualizations?.mount(els.article);
     PyBook.optReview?.mountLessonCalibration(els.article, lesson);
     const miniLab = els.article.querySelector("[data-opt-mini-lab]");

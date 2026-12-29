@@ -275,6 +275,10 @@
     const pilot = lesson.lessonPilot || spec.lessonPilot;
     const sequence = lesson.sequence;
     const order = spec.lessonPilot ? DEFAULT_SECTION_ORDER : resolveSectionOrder(spec);
+    const modGlossary = spec.introduccion?.glossaryTerms?.length
+      ? spec.introduccion.glossaryTerms
+      : (OPT_MODULE_GLOSSARY[lesson.moduleCode] || []);
+    const hasGlossary = modGlossary.length > 0;
     const officialTags = (lesson.officialIds || []).length
       ? lesson.officialIds.map((id) => html`<span class="opt-tag">${id}</span>`)
       : [];
@@ -562,9 +566,9 @@
             <section class="opt-introduction" aria-label="Desarrollo del ejemplo" data-opt-intro>
               <div class="opt-intro-header-row">
                 <h2>${spec.introduccion.heading || "Del problema a la formulación"}</h2>
-                ${spec.introduccion.glossaryTerms?.length ? html`
+                ${hasGlossary ? html`
                   <button type="button" class="code-btn opt-gloss-toggle" data-opt-gloss-toggle aria-expanded="false" aria-controls="opt-gloss-panel-${lesson.id}">
-                    Glosario de la clase (${spec.introduccion.glossaryTerms.length})
+                    Glosario de la clase (${modGlossary.length})
                   </button>` : ""}
               </div>
               <p class="opt-intro-lead">${spec.introduccion.lead}</p>
@@ -611,7 +615,7 @@
                     </section>
                   `)}
                 </div>
-                ${(lesson.id === "opt-o0-2" || spec.introduccion.glossaryTerms?.length) ? html`
+                ${(lesson.id === "opt-o0-2" || hasGlossary) ? html`
                 <aside class="opt-intro-aside ${lesson.id === "opt-o0-2" ? "" : "is-glossary-drawer"}" aria-label="Apoyo visual y glosario" id="opt-gloss-panel-${lesson.id}" ${lesson.id === "opt-o0-2" ? "" : "hidden"}>
                   ${lesson.id === "opt-o0-2" ? html`
                     <figure class="opt-intro-figure">
@@ -1078,6 +1082,62 @@
     });
   }
 
+  const OPT_MODULE_GLOSSARY = {
+    O0: [
+      { term: "intersección", english: "intersection", definition: "Punto que satisface simultáneamente dos o más ecuaciones lineales del sistema.", lessonId: "opt-o0-1" },
+      { term: "semiplano", english: "half-plane", definition: "Región a un lado de una recta definida por una desigualdad lineal (≤ o ≥); incluye la frontera si la desigualdad no es estricta.", lessonId: "opt-o0-2" },
+    ],
+    O1: [
+      { term: "holgura", english: "slack", definition: "Capacidad sin utilizar en una restricción ≤: vale b − aᵀx y es 0 cuando la restricción está activa.", lessonId: "opt-o3-1" },
+      { term: "conjunto factible", english: "feasible region", definition: "Conjunto de todos los planes que cumplen simultáneamente todas las restricciones y el dominio.", lessonId: "opt-o1-3" },
+      { term: "función objetivo", english: "objective function", definition: "Expresión que asigna un puntaje o costo numérico a cada plan factible para ordenarlos.", lessonId: "opt-o1-1" },
+    ],
+    O2: [
+      { term: "recta de nivel", english: "level line / isoprofit", definition: "Recta donde la función objetivo mantiene un valor constante Z; desplazarla en paralelo revela el vértice óptimo.", lessonId: "opt-o2-1" },
+      { term: "vértice", english: "corner point", definition: "Punto extremo donde se cruzan restricciones activas; en PL acotada, al menos un óptimo se alcanza en un vértice.", lessonId: "opt-o2-1" },
+    ],
+    O3: [
+      { term: "holgura", english: "slack", definition: "Variable no negativa agregada a una restricción ≤ para convertirla en igualdad estándar.", lessonId: "opt-o3-1" },
+      { term: "pivote", english: "pivot element", definition: "Elemento en la intersección de columna entrante y fila saliente que se normaliza a 1 para actualizar la base.", lessonId: "opt-o3-1" },
+    ],
+    O4: [
+      { term: "relajación", english: "relaxation", definition: "Modelo obtenido al retirar la exigencia de integralidad, ampliando el conjunto factible.", lessonId: "opt-o4-1" },
+      { term: "integralidad", english: "integrality", definition: "Condición de que una variable solo tome valores enteros (o binarios {0,1}).", lessonId: "opt-o4-1" },
+    ],
+    O5: [
+      { term: "incumbente", english: "incumbent", definition: "Mejor solución entera factible encontrada hasta ahora; sirve para podar ramas cuya cota no la mejora.", lessonId: "opt-o5-1" },
+      { term: "cota", english: "bound", definition: "Límite garantizado para el óptimo dentro de un subproblema (superior en max, inferior en min).", lessonId: "opt-o5-1" },
+    ],
+    O6: [
+      { term: "propagación", english: "domain propagation", definition: "Eliminación de valores incompatibles de los dominios de las variables sin explorar aún el árbol de búsqueda.", lessonId: "opt-o6-1" },
+      { term: "dominio", english: "domain", definition: "Conjunto finito de valores permitidos para una variable en programación con restricciones.", lessonId: "opt-o6-1" },
+    ],
+    O7: [
+      { term: "balance", english: "flow balance", definition: "Igualdad o desigualdad que asegura que los envíos salientes no excedan la oferta ni falten en la demanda.", lessonId: "opt-o7-1" },
+      { term: "capacidad", english: "arc capacity", definition: "Flujo máximo permitido en una ruta específica entre origen y destino.", lessonId: "opt-o7-2" },
+    ],
+    O8: [
+      { term: "transbordo", english: "transshipment", definition: "Nodo intermedio (hub) cuyo flujo entrante iguala exactamente al saliente cuando no almacena ni consume.", lessonId: "opt-o8-1" },
+      { term: "balance", english: "conservation of flow", definition: "Regla entradas − salidas = demanda local en cada nodo de la red.", lessonId: "opt-o8-1" },
+    ],
+    O9: [
+      { term: "asignación", english: "assignment", definition: "Emparejamiento uno a uno entre agentes y tareas respetando compatibilidades.", lessonId: "opt-o9-1" },
+      { term: "cota", english: "lower bound", definition: "En minimización, la suma de mínimos por fila da una cota inferior válida, aunque no siempre factible.", lessonId: "opt-o9-1" },
+    ],
+    O10: [
+      { term: "subciclo", english: "subtour", definition: "Ciclo cerrado que visita solo parte de los nodos y rompe la condición de un único recorrido TSP.", lessonId: "opt-o10-1" },
+      { term: "cota", english: "bound", definition: "Un tour factible da una cota superior; la relajación sin subciclos completos da una cota inferior.", lessonId: "opt-o10-2" },
+    ],
+    O11: [
+      { term: "relajación", english: "relaxation", definition: "Solución continua del solver que no certifica integralidad en problemas MILP.", lessonId: "opt-o11-1" },
+      { term: "residuo", english: "feasibility residual", definition: "Desviación numérica al reevaluar la solución devuelta en las restricciones originales.", lessonId: "opt-o11-2" },
+    ],
+    O12: [
+      { term: "holgura", english: "slack", definition: "Margen sin consumir de un recurso; distingue restricciones activas (cuellos de botella) de las holgadas.", lessonId: "opt-o12-1" },
+      { term: "cota", english: "bound", definition: "Límite o brecha certificada que acompaña la recomendación técnica al defender el modelo.", lessonId: "opt-o12-2" },
+    ],
+  };
+
   const OPT_INTRO_RETRIEVAL = {
     "opt-o0-1": { prompt: "Tras eliminar una variable en un sistema 2×2, ¿por qué debes sustituir la solución encontrada en ambas ecuaciones originales?", hint: "Piensa si un error aritmético en una sola fila podría seguir satisfaciendo la ecuación modificada.", answer: "Porque comprobar en ambas ecuaciones originales garantiza que la equivalencia algebraica no introdujo un error y confirma que el par es realmente la intersección." },
     "opt-o0-2": { prompt: "Para saber de qué lado de 2x₁ + x₂ ≤ 10 queda el punto (3, 4), ¿basta con mirar el signo de los coeficientes?", hint: "Evalúa la suma del lado izquierdo y compárala exactamente con 10.", answer: "No: sustituye (3, 4) → 2(3) + 4 = 10 ≤ 10. Como coincide con el límite e incluye ≤, el punto pertenece a la frontera factible." },
@@ -1112,6 +1172,7 @@
   PyBook.optTemplates = {
     DEFAULT_SECTION_ORDER,
     LAYOUT_PRESETS,
+    OPT_MODULE_GLOSSARY,
     resolveSectionOrder,
     renderLesson,
     renderPrep,
