@@ -61,16 +61,19 @@
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
   <div class="predict-body">
-    <label for="pred-mexam-fundamentos-a">Si repruebas una pregunta del examen, ¿qué debes revisar primero según la retroalimentación?</label>
+    <label for="pred-mexam-fundamentos-a">Traza sin ejecutar: <code>a = [1, 2]; b = a; b.append(3); c = a[:]; c.append(4); print(a, c)</code>. ¿Qué imprime exactamente?</label>
     <textarea id="pred-mexam-fundamentos-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
-    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Debes revisar primero el enlace de la lección asociada al concepto fallado y practicar su ejercicio antes de reintentar.</p>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Imprime <code>[1, 2, 3] [1, 2, 3, 4]</code>. <code>b = a</code> crea un alias a la misma lista (mutar <code>b</code> muta <code>a</code>), mientras <code>a[:]</code> crea una copia superficial independiente.</p>
   </div>
 </details>
 <div class="code-playground" data-filename="mexam-fundamentos_borrador_1.py">
-  <textarea class="code-editor" spellcheck="false"># Borrador de verificacion rapida
-aprobado = lambda aciertos, ejs: aciertos >= 8 and ejs == 2
-print("8/10 + 2/2:", aprobado(8, 2))
-print("7/10 + 2/2:", aprobado(7, 2))</textarea>
+  <textarea class="code-editor" spellcheck="false"># Traza: alias frente a copia superficial
+a = [1, 2]
+b = a
+b.append(3)
+c = a[:]
+c.append(4)
+print(a, c)</textarea>
 </div>
 <p>Al resolver los ejercicios del examen, tómate un minuto para leer los casos de prueba visibles y anticipar qué casos borde podrían quedar ocultos: listas vacías. Valores límite iguales al umbral, entradas con tipos inválidos o secuencias repetidas. Un código robusto no solo aprueba el primer ejemplo del enunciado, sino que mantiene sus invariantes limpias frente a cualquier entrada válida o inválida prevista en la especificación.</p>
 <p>Ten en cuenta también cómo funciona la retroalimentación inmediata de las diez preguntas de selección múltiple. Cada opción incorrecta te remite directamente al número de módulo y lección donde se explica ese concepto, para que no pierdas tiempo buscando en todo el libro qué necesitas reforzar.</p>

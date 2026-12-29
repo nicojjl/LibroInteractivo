@@ -61,16 +61,19 @@
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
   <div class="predict-body">
-    <label for="pred-mexam-programador-a">Si repruebas una pregunta del examen, ¿qué debes revisar primero según la retroalimentación?</label>
+    <label for="pred-mexam-programador-a">Traza sin ejecutar: <code>def agregar(x, acc=[]): acc.append(x); return acc</code>. Si llamas primero <code>print(agregar(1))</code> y luego <code>print(agregar(2))</code>, ¿qué imprime la segunda llamada y por qué?</label>
     <textarea id="pred-mexam-programador-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
-    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Debes revisar primero el enlace de la lección asociada al concepto fallado y practicar su ejercicio antes de reintentar.</p>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> La primera imprime <code>[1]</code> y la segunda <code>[1, 2]</code>. El valor por defecto <code>[]</code> se evalúa una sola vez al definir la función y se comparte entre llamadas; para aislarlas se usa <code>acc=None</code>.</p>
   </div>
 </details>
 <div class="code-playground" data-filename="mexam-programador_borrador_1.py">
-  <textarea class="code-editor" spellcheck="false"># Borrador de verificacion rapida
-aprobado = lambda aciertos, ejs: aciertos >= 8 and ejs == 2
-print("8/10 + 2/2:", aprobado(8, 2))
-print("7/10 + 2/2:", aprobado(7, 2))</textarea>
+  <textarea class="code-editor" spellcheck="false"># Traza: argumento mutable por defecto
+def agregar(x, acc=[]):
+    acc.append(x)
+    return acc
+
+print(agregar(1))
+print(agregar(2))</textarea>
 </div>
 <p>Al resolver los ejercicios del examen, tómate un minuto para leer los casos de prueba visibles y anticipar qué casos borde podrían quedar ocultos: listas vacías. Valores límite iguales al umbral, entradas con tipos inválidos o secuencias repetidas. Un código robusto no solo aprueba el primer ejemplo del enunciado, sino que mantiene sus invariantes limpias frente a cualquier entrada válida o inválida prevista en la especificación.</p>
 <p>Ten en cuenta también cómo funciona la retroalimentación inmediata de las diez preguntas de selección múltiple. Cada opción incorrecta te remite directamente al número de módulo y lección donde se explica ese concepto, para que no pierdas tiempo buscando en todo el libro qué necesitas reforzar.</p>
