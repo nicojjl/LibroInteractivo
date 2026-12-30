@@ -7,6 +7,7 @@
   const ROUTES = {
     "proy-cierre-caja": { file: "js/proyecto-cierre-caja.js", fn: "_renderProyectoCierreCaja" },
     "proy-inventario-tienda": { file: "js/proyecto-inventario-tienda.js", fn: "_renderProyectoInventarioTienda" },
+    "proy-ordenes-servicio": { file: "js/proyecto-ordenes-servicio.js", fn: "_renderProyectoOrdenesServicio" },
   };
   const loaded = new Map();
 

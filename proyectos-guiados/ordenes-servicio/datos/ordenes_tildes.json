@@ -1,0 +1,12 @@
+[
+  {
+    "id": "O10",
+    "equipo": "Estación de soldadura",
+    "estado": "pendiente"
+  },
+  {
+    "id": "O11",
+    "equipo": "Cámara térmica",
+    "estado": "cerrada"
+  }
+]
