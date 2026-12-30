@@ -224,18 +224,14 @@
       return `${m}:${String(r).padStart(2, "0")}`;
     }
 
-    function ensureDeadlines(key, mock) {
+    function checkDeadlines(key) {
       const att = getAttempt(key);
       if (att.mode !== "simulacro" || !att.started) return false;
       const now = Date.now();
       let changed = false;
       for (const pk of PAPER_KEYS) {
-        if (!att.paperDeadlines[pk] || !Number.isFinite(Number(att.paperDeadlines[pk]))) {
-          const mins = Number(mock.papers[pk]?.minutes || 30);
-          att.paperDeadlines[pk] = now + mins * 60 * 1000;
-          changed = true;
-        }
-        if (now >= Number(att.paperDeadlines[pk]) && !att.paperExpired[pk]) {
+        const deadline = Number(att.paperDeadlines[pk]);
+        if (deadline > 0 && now >= deadline && !att.paperExpired[pk]) {
           att.paperExpired[pk] = true;
           att.paperSubmitted[pk] = true;
           changed = true;
@@ -249,7 +245,7 @@
       return changed;
     }
 
-    function startPaperTicker(key, mock) {
+    function startPaperTicker(key) {
       const att = getAttempt(key);
       if (timerId) {
         clearInterval(timerId);
@@ -659,7 +655,7 @@
       const att = getAttempt(key, "simulacro");
       const isSimulacro = att.mode === "simulacro";
 
-      if (att.started && isSimulacro) ensureDeadlines(key, mock);
+      if (att.started && isSimulacro) checkDeadlines(key);
 
       const modeRow = el(doc, "div", { className: "b1p-mode-bar" }, [
         el(doc, "span", { textContent: "Modo:" }),
@@ -668,7 +664,7 @@
           className: `b1p-chip${isSimulacro ? " is-active" : ""}`,
           "data-b1p-mode": "simulacro",
           "aria-pressed": isSimulacro ? "true" : "false",
-          disabled: Boolean(att.submitted),
+          disabled: Boolean(att.started || att.submitted),
           textContent: "Simulacro (relojes por prueba · 2 escuchas)",
         }),
         el(doc, "button", {
@@ -676,14 +672,14 @@
           className: `b1p-chip${!isSimulacro ? " is-active" : ""}`,
           "data-b1p-mode": "practica",
           "aria-pressed": !isSimulacro ? "true" : "false",
-          disabled: Boolean(att.submitted || Object.values(att.paperExpired).some(Boolean)),
+          disabled: Boolean(att.started || att.submitted),
           textContent: "Práctica con pistas (sin reloj)",
         }),
       ]);
       const [, simBtn, pracBtn] = modeRow.children;
-      simBtn.addEventListener("click", () => { if (!att.submitted) { att.mode = "simulacro"; ensureDeadlines(key, mock); persist(); render(); } });
+      simBtn.addEventListener("click", () => { if (!att.started && !att.submitted) { att.mode = "simulacro"; persist(); render(); } });
       pracBtn.addEventListener("click", () => {
-        if (!att.submitted && !Object.values(att.paperExpired).some(Boolean)) {
+        if (!att.started && !att.submitted) {
           att.mode = "practica";
           stopTimersAndAudio();
           persist();
@@ -713,14 +709,13 @@
           att.paperDeadlines = {};
           att.paperExpired = {};
           att.paperSubmitted = {};
-          if (att.mode === "simulacro") ensureDeadlines(key, mock);
           persist();
           render();
         });
         out.push(
           el(doc, "div", { className: "b1p-start-box" }, [
             el(doc, "p", { textContent: isSimulacro
-              ? "En modo Simulacro cada prueba tiene su propio reloj persistente (recargar o cambiar de pestaña no lo reinicia). Las respuestas, transcripciones y evidencias permanecen ocultas hasta entregar o vencer."
+              ? "En modo Simulacro el reloj de cada prueba arranca cuando la inicias. Recargar o cambiar de pestaña no lo reinicia. Las respuestas, transcripciones y evidencias permanecen ocultas hasta entregar o vencer."
               : "En modo Práctica puedes consultar pistas, trabajar sin reloj y reproducir los audios sin límite." }),
             startBtn,
           ])
@@ -729,7 +724,7 @@
       }
 
       if (isSimulacro && !att.submitted) {
-        startPaperTicker(key, mock);
+        startPaperTicker(key);
       }
 
       if (att.submitted || Object.values(att.paperExpired).some(Boolean)) {
@@ -749,9 +744,31 @@
         );
       }
 
+      function pendingPaper(pKey, title) {
+        if (!isSimulacro || att.submitted || att.paperSubmitted[pKey] || att.paperDeadlines[pKey] > 0) return false;
+        const startPaper = el(doc, "button", {
+          type: "button",
+          className: "b1p-btn b1p-btn-primary",
+          "data-b1p-start-paper": pKey,
+          textContent: `Iniciar ${title}`,
+        });
+        startPaper.addEventListener("click", () => {
+          att.paperDeadlines[pKey] = Date.now() + Number(mock.papers[pKey].minutes) * 60 * 1000;
+          persist();
+          render();
+          container.querySelector(`[data-b1p-paper-timer="${key}:${pKey}"]`)?.focus();
+        });
+        out.push(el(doc, "div", { className: "b1p-paper-bar" }, [
+          el(doc, "h3", { className: "b1p-section-h", style: "margin:0;", textContent: title }),
+          startPaper,
+        ]));
+        return true;
+      }
+
       // Render Reading & Listening con reloj persistente y bloqueo individual / post-entrega
       for (const pKey of ["reading", "listening"]) {
         const paper = mock.papers[pKey];
+        if (pendingPaper(pKey, paper.title)) continue;
         const paperExpired = Boolean(isSimulacro && att.paperExpired[pKey]);
         const paperDone = Boolean(att.submitted || (isSimulacro && att.paperSubmitted[pKey]));
         const paperLocked = Boolean(paperDone);
@@ -765,6 +782,7 @@
               className: "b1p-timer",
               "data-b1p-paper-timer": `${key}:${pKey}`,
               role: "timer",
+              tabindex: "-1",
               textContent: paperExpired ? "Tiempo agotado · Prueba bloqueada" : paperDone ? "Prueba entregada" : `Tiempo restante: ${formatClock(rem)}`,
             })
             : null,
@@ -790,59 +808,65 @@
       }
 
       // Writing (revisión humana separada + bloqueo al vencer o entregar)
-      const wExpired = Boolean(isSimulacro && att.paperExpired.writing);
-      const wLocked = Boolean(att.submitted || (isSimulacro && att.paperSubmitted.writing));
-      const wRem = att.paperDeadlines.writing ? Math.max(0, Math.ceil((Number(att.paperDeadlines.writing) - Date.now()) / 1000)) : 45 * 60;
-      out.push(el(doc, "div", { className: "b1p-paper-bar" }, [
-        el(doc, "h3", { className: "b1p-section-h", style: "margin:0;", textContent: "Writing (2 partes · 45 min) · Pendiente de revisión humana" }),
-        isSimulacro ? el(doc, "span", { className: "b1p-timer", "data-b1p-paper-timer": `${key}:writing`, role: "timer", textContent: wExpired ? "Tiempo agotado · Prueba bloqueada" : wLocked ? "Prueba entregada" : `Tiempo restante: ${formatClock(wRem)}` }) : null,
-      ]));
-      if (wExpired) {
-        out.push(el(doc, "div", { className: "b1p-expired-banner", role: "alert", textContent: "Tiempo agotado en Writing. Borrador conservado y bloqueado para revisión humana." }));
-      }
-      for (const it of mock.papers.writing.items) {
-        const ta = el(doc, "textarea", {
-          className: "b1p-textarea",
-          rows: "6",
-          value: att.writing[it.id] || "",
-          disabled: wLocked,
-          placeholder: "Escribe tu texto en inglés (~100 palabras)…",
-          "aria-label": it.part,
-        });
-        ta.addEventListener("input", () => { if (!wLocked) { att.writing[it.id] = ta.value; persist(); } });
-        out.push(
-          el(doc, "article", { className: "b1p-qcard" }, [
-            el(doc, "div", { className: "b1p-qhead" }, [
-              el(doc, "span", { className: "b1p-part-tag", textContent: it.part }),
-              el(doc, "span", { className: "b1p-status is-pending", textContent: "Pendiente de revisión humana" }),
-            ]),
-            el(doc, "p", { className: "b1p-prompt", textContent: it.prompt }),
-            ta,
-            el(doc, "ul", { className: "b1p-checklist" }, (it.checklist || []).map((c) => el(doc, "li", { textContent: `☐ ${c}` }))),
-          ])
-        );
+      if (!pendingPaper("writing", "Writing")) {
+        const wExpired = Boolean(isSimulacro && att.paperExpired.writing);
+        const wLocked = Boolean(att.submitted || (isSimulacro && att.paperSubmitted.writing));
+        const wRem = att.paperDeadlines.writing ? Math.max(0, Math.ceil((Number(att.paperDeadlines.writing) - Date.now()) / 1000)) : 45 * 60;
+        out.push(el(doc, "div", { className: "b1p-paper-bar" }, [
+          el(doc, "h3", { className: "b1p-section-h", style: "margin:0;", textContent: "Writing (2 partes · 45 min) · Pendiente de revisión humana" }),
+          isSimulacro ? el(doc, "span", { className: "b1p-timer", "data-b1p-paper-timer": `${key}:writing`, role: "timer", tabindex: "-1", textContent: wExpired ? "Tiempo agotado · Prueba bloqueada" : wLocked ? "Prueba entregada" : `Tiempo restante: ${formatClock(wRem)}` }) : null,
+        ]));
+        if (wExpired) {
+          out.push(el(doc, "div", { className: "b1p-expired-banner", role: "alert", textContent: "Tiempo agotado en Writing. Borrador conservado y bloqueado para revisión humana." }));
+        }
+        for (const it of mock.papers.writing.items) {
+          const ta = el(doc, "textarea", {
+            className: "b1p-textarea",
+            rows: "6",
+            value: att.writing[it.id] || "",
+            disabled: wLocked,
+            placeholder: "Escribe tu texto en inglés (~100 palabras)…",
+            "aria-label": it.part,
+          });
+          ta.addEventListener("input", () => { if (!wLocked) { att.writing[it.id] = ta.value; persist(); } });
+          out.push(
+            el(doc, "article", { className: "b1p-qcard" }, [
+              el(doc, "div", { className: "b1p-qhead" }, [
+                el(doc, "span", { className: "b1p-part-tag", textContent: it.part }),
+                el(doc, "span", { className: "b1p-status is-pending", textContent: "Pendiente de revisión humana" }),
+              ]),
+              el(doc, "p", { className: "b1p-prompt", textContent: it.prompt }),
+              ta,
+              el(doc, "ul", { className: "b1p-checklist" }, (it.checklist || []).map((c) => el(doc, "li", { textContent: `☐ ${c}` }))),
+            ])
+          );
+        }
+
       }
 
       // Speaking (foto real CC0 en Parte 2 + revisión humana separada)
-      const sExpired = Boolean(isSimulacro && att.paperExpired.speaking);
-      const sLocked = Boolean(att.submitted || (isSimulacro && att.paperSubmitted.speaking));
-      const sRem = att.paperDeadlines.speaking ? Math.max(0, Math.ceil((Number(att.paperDeadlines.speaking) - Date.now()) / 1000)) : 12 * 60;
-      out.push(el(doc, "div", { className: "b1p-paper-bar" }, [
-        el(doc, "h3", { className: "b1p-section-h", style: "margin:0;", textContent: "Speaking (4 partes · 10–12 min) · Pendiente de revisión humana" }),
-        isSimulacro ? el(doc, "span", { className: "b1p-timer", "data-b1p-paper-timer": `${key}:speaking`, role: "timer", textContent: sExpired ? "Tiempo agotado · Prueba bloqueada" : sLocked ? "Prueba entregada" : `Tiempo restante: ${formatClock(sRem)}` }) : null,
-      ]));
-      for (const it of mock.papers.speaking.items) {
-        out.push(
-          el(doc, "article", { className: "b1p-qcard" }, [
-            el(doc, "div", { className: "b1p-qhead" }, [
-              el(doc, "span", { className: "b1p-part-tag", textContent: it.part }),
-              el(doc, "span", { className: "b1p-status is-pending", textContent: "Pendiente de revisión humana" }),
-            ]),
-            it.photo ? renderSpeakingPhoto(it.photo, assetBase) : null,
-            el(doc, "p", { className: "b1p-prompt", textContent: it.prompt }),
-            el(doc, "p", { className: "b1p-hint", textContent: it.peerTip }),
-          ])
-        );
+      if (!pendingPaper("speaking", "Speaking")) {
+        const sExpired = Boolean(isSimulacro && att.paperExpired.speaking);
+        const sLocked = Boolean(att.submitted || (isSimulacro && att.paperSubmitted.speaking));
+        const sRem = att.paperDeadlines.speaking ? Math.max(0, Math.ceil((Number(att.paperDeadlines.speaking) - Date.now()) / 1000)) : 12 * 60;
+        out.push(el(doc, "div", { className: "b1p-paper-bar" }, [
+          el(doc, "h3", { className: "b1p-section-h", style: "margin:0;", textContent: "Speaking (4 partes · 10–12 min) · Pendiente de revisión humana" }),
+          isSimulacro ? el(doc, "span", { className: "b1p-timer", "data-b1p-paper-timer": `${key}:speaking`, role: "timer", tabindex: "-1", textContent: sExpired ? "Tiempo agotado · Prueba bloqueada" : sLocked ? "Prueba entregada" : `Tiempo restante: ${formatClock(sRem)}` }) : null,
+        ]));
+        for (const it of mock.papers.speaking.items) {
+          out.push(
+            el(doc, "article", { className: "b1p-qcard" }, [
+              el(doc, "div", { className: "b1p-qhead" }, [
+                el(doc, "span", { className: "b1p-part-tag", textContent: it.part }),
+                el(doc, "span", { className: "b1p-status is-pending", textContent: "Pendiente de revisión humana" }),
+              ]),
+              it.photo ? renderSpeakingPhoto(it.photo, assetBase) : null,
+              el(doc, "p", { className: "b1p-prompt", textContent: it.prompt }),
+              el(doc, "p", { className: "b1p-hint", textContent: it.peerTip }),
+            ])
+          );
+        }
+
       }
 
       const submitBtn = el(doc, "button", {

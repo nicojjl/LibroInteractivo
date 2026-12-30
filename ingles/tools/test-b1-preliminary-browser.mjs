@@ -50,10 +50,11 @@ const base = `http://127.0.0.1:${server.address().port}`;
 
 async function openB1(page) {
   await page.goto(`${base}/#ingles-certamenes`, { waitUntil: "domcontentloaded" });
-  await page.waitForSelector('button[data-b1p-open], .b1p-banner button, [data-tab="b1-prelim"]', { timeout: 15000 }).catch(() => {});
-  const direct = page.locator("button, a").filter({ hasText: /Preparación B1|Abrir B1 Preliminary|B1 Preliminary/i }).first();
-  if (await direct.count()) await direct.click();
-  await page.waitForSelector(".b1p-tabs", { timeout: 15000 });
+  const open = page.getByRole("button", { name: "Abrir B1 Preliminary", exact: true });
+  const tabs = page.locator(".b1p-tabs");
+  await open.or(tabs).first().waitFor();
+  if (!(await tabs.isVisible())) await open.click();
+  await tabs.waitFor();
 }
 
 const browser = await chromium.launch({ headless: true });
@@ -73,6 +74,23 @@ try {
     await page.click(`[data-b1p-tab="mock-${formKey}"]`);
     await page.waitForSelector(`[data-b1p-start="mock-${formKey}"]`);
     await page.click(`[data-b1p-start="mock-${formKey}"]`);
+    const readDeadlines = () => page.evaluate((key) =>
+      JSON.parse(localStorage.getItem("readbook_b1_prelim_v1"))[key].paperDeadlines, `mock-${formKey}`);
+    assert.deepEqual(await readDeadlines(), {}, "Abrir el simulacro no inicia ningún reloj");
+    assert.equal(await page.locator(".b1p-shared-card").count(), 0, "El contenido aparece al iniciar su prueba");
+    assert.equal(await page.locator('[data-b1p-mode="practica"]').isDisabled(), true);
+    await page.click('[data-b1p-start-paper="reading"]');
+    const readingDeadline = (await readDeadlines()).reading;
+    assert.ok(readingDeadline > Date.now());
+    assert.deepEqual(await readDeadlines(), { reading: readingDeadline });
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await openB1(page);
+    await page.click(`[data-b1p-tab="mock-${formKey}"]`);
+    assert.deepEqual(await readDeadlines(), { reading: readingDeadline }, "Recargar conserva Reading y deja las demás pendientes");
+    for (const paper of ["listening", "writing", "speaking"]) {
+      await page.click(`[data-b1p-start-paper="${paper}"]`);
+    }
+    assert.equal((await readDeadlines()).reading, readingDeadline);
     await page.waitForSelector(".b1p-shared-card");
 
     // 1. Reading P2: 8 textos compartidos y 8 opciones por persona (5 x 8 = 40)
@@ -164,6 +182,7 @@ try {
   await openB1(mPage);
   await mPage.click('[data-b1p-tab="mock-a"]');
   await mPage.click('[data-b1p-start="mock-a"]');
+  await mPage.click('[data-b1p-start-paper="reading"]');
   await mPage.waitForSelector(".b1p-shared-card");
   const ov = await mPage.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   assert.ok(ov <= 1, `Overflow móvil 390px en B1 Preliminary: ${ov}`);

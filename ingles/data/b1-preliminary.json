@@ -3893,5 +3893,5 @@
       "weightPct": 25
     }
   },
-  "expiryPolicy": "En modo simulacro cada prueba guarda su marca de vencimiento absoluta (deadlineAt). Recargar o cambiar de pestaña no reinicia el reloj. Si la página se cierra y se reabre después del vencimiento, la prueba se marca automáticamente como entregada por tiempo agotado, se bloquea la edición y se corrige únicamente con las respuestas guardadas antes de vencer."
+  "expiryPolicy": "En modo simulacro, el tiempo de cada prueba empieza al pulsar su botón Iniciar. Recargar o cambiar de pestaña no reinicia el reloj. Si la página se cierra y se reabre después del vencimiento, la prueba se marca automáticamente como entregada por tiempo agotado, se bloquea la edición y se corrige únicamente con las respuestas guardadas antes de vencer."
 }
