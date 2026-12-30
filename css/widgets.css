@@ -1255,7 +1255,7 @@ legend.quiz-question-title {
 .stepper-error,
 .stepper-answer[data-result="wrong"],
 .stepper-order [data-result="wrong"] .stepper-order-result {
-  color: var(--output-err, var(--danger));
+  color: var(--viz-del);
 }
 #m1-string-lab { display: grid; gap: 12px; }
 #m1-string-lab :is(.str-lab-input, .char-strip, .demo-controls, .slice-sliders) { margin: 0; }

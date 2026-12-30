@@ -8,15 +8,18 @@ test("La bienvenida organiza los cursos y los pasos sin listar módulos", async 
   await expect(welcome.getByRole("link", { name: /Aprende a programar/ })).toHaveAttribute("href", "#m0-leccion-1");
   await expect(welcome.getByRole("link", { name: /Practica inglés/ })).toHaveAttribute("href", "#ingles-diagnostico");
   await expect(welcome.getByRole("link", { name: /Aprende a optimizar/ })).toHaveAttribute("href", "#optimizacion-bienvenida");
-  await expect(welcome.locator(".welcome-course")).toHaveCount(5);
+  await expect(welcome.locator(".welcome-course")).toHaveCount(9);
+  for (const route of ["#tel335-bienvenida", "#redes-bienvenida", "#db-bienvenida", "#ia-bienvenida", "#aed-bienvenida", "#linux-bienvenida"]) {
+    await expect(welcome.locator(`.welcome-course[href="${route}"]`)).toBeVisible();
+  }
   await expect(welcome.locator(".welcome-steps li")).toHaveCount(3);
   await expect(page.locator(".chapter-actions")).toBeHidden();
   await expect(page.locator(".chapter-pager")).toBeHidden();
   await expect(welcome.getByRole("heading", { name: /Ruta del curso|Módulos de Python/ })).toHaveCount(0);
   const positions = () => welcome.locator(".welcome-course").evaluateAll(cards => cards.map(card => Math.round(card.getBoundingClientRect().top)));
-  expect(new Set(await positions()).size).toBeLessThanOrEqual(2);
+  expect(new Set(await positions()).size).toBe(3);
   await page.setViewportSize({ width: 390, height: 850 });
-  await expect.poll(async () => new Set(await positions()).size).toBe(5);
+  await expect.poll(async () => new Set(await positions()).size).toBe(9);
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
 

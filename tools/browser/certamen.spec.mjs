@@ -262,6 +262,7 @@ test("Preparación del certamen: diseño de lección normal, cuestionario, Pytho
       "3. Repaso frecuente",
       "4. Cuestionario de práctica",
       "5. Ejercicio práctico para el certamen",
+      ...(c.id === "m1" ? ["Piloto en papel · Variables y fundamentos (Forma A y B)"] : []),
     ]);
     await expect(page.locator('#chapter-article .chapter-pager a[href="#certamen-' + c.id + '"]')).toContainText("Ir al certamen del módulo →");
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);

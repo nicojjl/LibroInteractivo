@@ -5444,9 +5444,10 @@ line-height: 1.5;
 font-size: 1.06rem;
 line-height: 1.5;
 }
-:is(.code-output.has-error, .debug-narration.is-err, .quiz-feedback.is-wrong),
-.code-block[data-kind="error"] :is(pre, code, .code-block-header span:last-child) {
-color: var(--output-err, var(--danger));
+.debug-narration.is-err,
+.quiz-feedback.is-wrong,
+.code-block[data-kind="error"] :is(pre, code, .code-block-header > span:last-child) {
+color: var(--viz-del);
 }
 .interactive-widget {
 margin: 1.35rem 0;
@@ -6584,7 +6585,7 @@ line-height: 1.35;
 .stepper-error,
 .stepper-answer[data-result="wrong"],
 .stepper-order [data-result="wrong"] .stepper-order-result {
-color: var(--output-err, var(--danger));
+color: var(--viz-del);
 }
 #m1-string-lab { display: grid; gap: 12px; }
 #m1-string-lab :is(.str-lab-input, .char-strip, .demo-controls, .slice-sliders) { margin: 0; }

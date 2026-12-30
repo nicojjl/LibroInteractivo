@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "fb34b8d0c4";
+const CACHE_VERSION = "3d939fcadc";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -32,7 +32,7 @@ const PRECACHE_SHELL = [
   "assets/sidebar-icons.svg",
   "blood/optimizacion/kernels.mjs",
   "css/lenguajes.css?v=67dd423f",
-  "css/pasos-idea.css?v=5de9d75e",
+  "css/pasos-idea.css?v=199046c3",
   "css/ui-shell.css?v=0d2752fd",
   "data/glossary.json",
   "data/manifest.js?v=c11ee9b5",
@@ -55,7 +55,7 @@ const PRECACHE_SHELL = [
   "optimizacion/data/caso-telematico.json",
   "optimizacion/data/encargos.json",
   "optimizacion/semiplano.svg",
-  "styles.css?v=5218aac8"
+  "styles.css?v=a7529950"
 ];
 
 const OFFLINE_ENGLISH_ASSETS = [

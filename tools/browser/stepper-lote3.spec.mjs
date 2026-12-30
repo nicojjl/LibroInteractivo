@@ -23,7 +23,7 @@ test("las diez animaciones usan los controles compartidos a 375 px", async ({ pa
       await expect(stepper).toHaveAttribute("role", "region");
       const speed = stepper.getByLabel("Velocidad");
       await expect(speed).toHaveValue("1");
-      await expect(speed.locator("option")).toHaveText(["0.5×", "1×", "2×"]);
+      await expect(speed.locator("option")).toHaveText(["0.5×", "0.75×", "1×", "1.5×", "2×"]);
       await expect(stepper.getByRole("button", { name: "Reproducir" })).toBeDisabled();
       await expect(stepper.locator(":scope > .stepper-status")).toHaveText(/Paso 1 de (?:[6-9]|1[0-2])\./);
       expect(await stepper.evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true);

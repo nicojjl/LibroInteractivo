@@ -4700,7 +4700,8 @@ body[data-course="optimizacion"] math[display="block"] {
   font-size: 1.06rem;
   line-height: 1.5;
 }
-:is(.code-output.has-error, .debug-narration.is-err, .quiz-feedback.is-wrong),
-.code-block[data-kind="error"] :is(pre, code, .code-block-header span:last-child) {
-  color: var(--output-err, var(--danger));
+.debug-narration.is-err,
+.quiz-feedback.is-wrong,
+.code-block[data-kind="error"] :is(pre, code, .code-block-header > span:last-child) {
+  color: var(--viz-del);
 }

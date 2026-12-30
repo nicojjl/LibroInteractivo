@@ -32,7 +32,7 @@ test("las 14 animaciones y rutas cargan solo los datos de su módulo a 375 px", 
     await page.goto("/index.html#" + lesson);
     for (const id of ids) {
       const stepper = page.locator('[data-anim="' + id + '"]');
-      await expect(stepper.getByLabel("Velocidad").locator("option")).toHaveText(["0.5×", "1×", "2×"]);
+      await expect(stepper.getByLabel("Velocidad").locator("option")).toHaveText(["0.5×", "0.75×", "1×", "1.5×", "2×"]);
       await expect(stepper.getByRole("button", { name: "Reproducir" })).toBeDisabled();
       expect(await stepper.evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true);
     }

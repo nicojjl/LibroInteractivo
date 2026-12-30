@@ -288,7 +288,7 @@
   background: var(--code-card-bg);
 }
 .m2l1-quickcheck .pasos-idea__option { font-size: 1em; }
-.m2l1-quickcheck [data-result="wrong"] { color: var(--output-err, var(--danger)); }
+.m2l1-quickcheck [data-result="wrong"] { color: var(--viz-del); }
 .m2l1-quickcheck [data-pilot-check] { margin-inline-start: auto; }
 @media (max-width: 520px) {
   .chapter-article .m2l1-array { grid-template-columns: repeat(2, minmax(0, 1fr)); }
