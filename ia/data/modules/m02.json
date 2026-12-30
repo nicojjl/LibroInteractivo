@@ -126,6 +126,13 @@
           }
         },
         {
+          "heading": "Documentación completa vs. RAG y trampa de versión obsoleta",
+          "paragraphs": [
+            "Entregar toda la documentación (14.800 tokens en el ejemplo de ia/data/laboratorios/w3-rag-versiones-evidencia.json) llena la ventana y mezcla reglas antiguas con vigentes; recuperar fragmentos dirigidos (1.350 tokens, ahorro ~91 %) deja margen amplio pero puede devolver un fragmento correcto para otra versión si no filtra por metadatos.",
+            "En el caso reproducible (node tools/test-ia-w3-rag-versiones.mjs), docs/exportar-v1.md (2024-03-10, obsoleta) dice '10 MB en CSV', mientras docs/exportar-v2.md (2026-08-18, vigente) dice '25 MB en JSON UTF-8'. Por eso toda respuesta debe rastrear fuente, versión y fecha, y las preguntas de control distinguen recuperación, generación y verificación."
+          ]
+        },
+        {
           "heading": "Diagnostica dónde falló el flujo",
           "widget": {
             "type": "decision-scenario",

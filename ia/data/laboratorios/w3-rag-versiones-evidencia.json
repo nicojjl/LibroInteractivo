@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "id": "ia-w3-rag-versiones-evidencia",
+  "title": "Recuperación vs. documentación completa y fallo por versión desactualizada",
+  "comparison": {
+    "fullDocs": {
+      "tokens": 14800,
+      "pros": "No requiere índice ni ranking cuando el manual es pequeño.",
+      "cons": "Consume casi toda la ventana, mezcla notas antiguas con vigentes y eleva costo/latencia."
+    },
+    "targetedRag": {
+      "tokens": 1350,
+      "pros": "Mantiene margen amplio para código y pruebas; cita archivo, versión y fecha exacta.",
+      "cons": "Si el índice no filtra por versión o fecha, puede recuperar un fragmento verdadero pero obsoleto."
+    }
+  },
+  "corpus": [
+    {
+      "docId": "docs/exportar-v1.md",
+      "version": "1.0",
+      "updatedAt": "2024-03-10",
+      "status": "obsoleta",
+      "snippet": "Para exportar en NotaClave v1.0 se permite hasta 10 MB en formato CSV plano."
+    },
+    {
+      "docId": "docs/exportar-v2.md",
+      "version": "2.4",
+      "updatedAt": "2026-08-18",
+      "status": "vigente",
+      "snippet": "En NotaClave v2.4 el límite de exportación es 25 MB y el formato oficial es JSON UTF-8."
+    }
+  ],
+  "versionFailureCase": {
+    "question": "¿Cuál es el límite máximo y formato de exportación actual de NotaClave?",
+    "retrievedWrongVersion": "docs/exportar-v1.md",
+    "generatedAnswer": "El límite máximo es 10 MB en formato CSV plano [docs/exportar-v1.md].",
+    "whyItFails": "El fragmento recuperado es textualmente fiel, pero pertenece a v1.0 (2024-03-10, obsoleta). La respuesta correcta debe rastrear fuente, versión (2.4), fecha (2026-08-18) y vigencia antes de responder.",
+    "expectedSource": "docs/exportar-v2.md",
+    "expectedAnswerFacts": ["25 MB", "JSON UTF-8", "v2.4", "2026-08-18"]
+  },
+  "localRefs": [
+    "ia/data/modules/m01.json",
+    "ia/data/modules/m02.json",
+    "tools/test-ia-w3-rag-versiones.mjs"
+  ],
+  "controlQuestions": [
+    {
+      "id": "ctrl-rec",
+      "stage": "recuperación",
+      "prompt": "El modelo cita textualmente '10 MB en CSV' de exportar-v1.md cuando existe exportar-v2.md vigente (25 MB JSON). ¿Dónde ocurrió el fallo principal?",
+      "answer": "En recuperación (faltó filtrar por versión/fecha vigente antes de entregar el fragmento al modelo)."
+    },
+    {
+      "id": "ctrl-gen",
+      "stage": "generación",
+      "prompt": "El contexto sí incluyó exportar-v2.md ('25 MB JSON'), pero el modelo respondió '25 MB con cifrado AES-256' sin soporte documental. ¿Qué etapa falló?",
+      "answer": "En generación (inventó un detalle 'AES-256' que no aparece en la evidencia recibida)."
+    },
+    {
+      "id": "ctrl-ver",
+      "stage": "verificación",
+      "prompt": "Una respuesta cita un archivo existente pero no comprueba su fecha ni la versión instalada en package.json. ¿Qué control faltó?",
+      "answer": "En verificación (falta contrastar fuente, versión, fecha y código real antes de aceptar la afirmación)."
+    }
+  ]
+}
