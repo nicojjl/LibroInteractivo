@@ -1,0 +1,52 @@
+{
+  "id": "tel335-lab-frontend-a11y",
+  "title": "Laboratorio · Formulario y lista filtrable accesible",
+  "path": "tel335/laboratorios/frontend-a11y-reservas.html",
+  "relatedLessons": ["tel335-m03-l1", "tel335-m03-l2", "tel335-m03-l3", "tel335-m04-l1", "tel335-m04-l2"],
+  "skills": [
+    "Eventos submit/input/change/click/keydown",
+    "Estado inmutable con filter() y map() (sin splice destructivo)",
+    "Navegación por teclado (Tab, Enter, Escape)",
+    "Gestión de foco al validar errores y al cancelar filas",
+    "Etiquetas explícitas (<label for>), aria-invalid, aria-describedby y role=status aria-live",
+    "Adaptación móvil a 390 px sin scroll horizontal y blancos táctiles ≥ 44×44 px"
+  ],
+  "noStarterChallenge": {
+    "title": "Variante sin código inicial",
+    "prompt": "Parte de un archivo HTML en blanco e implementa el alta y filtrado de reservas usando exclusivamente APIs nativas del navegador (sin librerías externas).",
+    "requirements": [
+      "Etiquetas <label for> visibles y asociadas a todos los campos.",
+      "Rechazo de doble reserva (sala + fecha + bloque en estado CONFIRMED).",
+      "Filtrado por texto y estado sin mutar el arreglo maestro.",
+      "Escape limpia el filtro cuando el foco está en el buscador.",
+      "Renderizado seguro con textContent (nunca innerHTML con entradas de usuario)."
+    ]
+  },
+  "visualVsBehavioralBugs": [
+    {
+      "symptom": "Botones estilizados no responden a Enter/Espacio",
+      "cause": "<div onclick> en vez de <button>",
+      "fix": "Usar <button type='button|submit'> nativo y :focus-visible."
+    },
+    {
+      "symptom": "El lector de pantalla no anuncia el nombre del campo",
+      "cause": "Usar placeholder como único rótulo",
+      "fix": "Asociar <label for> visible + aria-describedby para ayudas y errores."
+    },
+    {
+      "symptom": "El error visual pasa inadvertido sin ratón",
+      "cause": "No mover el foco ni actualizar aria-invalid / aria-live",
+      "fix": "Fijar aria-invalid='true', anunciar en role='status' y enfocar el primer campo inválido."
+    },
+    {
+      "symptom": "Al limpiar el filtro faltan registros",
+      "cause": "Mutación destructiva con splice() sobre el arreglo original",
+      "fix": "Derivar la vista filtrada con filter()."
+    },
+    {
+      "symptom": "Inyección XSS en el correo o nota",
+      "cause": "Interpolar datos en innerHTML",
+      "fix": "Insertar texto mediante textContent."
+    }
+  ]
+}

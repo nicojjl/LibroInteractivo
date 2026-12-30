@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laboratorio · Formulario y lista filtrable accesible (ReservaSala)</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --ink: #1b2230;
+      --muted: #4e596d;
+      --line: #cfd6e2;
+      --accent: #1d4ed8;
+      --accent-ink: #ffffff;
+      --danger: #b42318;
+      --danger-bg: #fef3f2;
+      --ok: #067647;
+      --ok-bg: #ecfdf3;
+      --focus: #2563eb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #11161f;
+        --surface: #18202c;
+        --ink: #edf2f7;
+        --muted: #aab6c8;
+        --line: #313d50;
+        --accent: #60a5fa;
+        --accent-ink: #0f172a;
+        --danger: #fca5a5;
+        --danger-bg: #3f1d1d;
+        --ok: #6ee7b7;
+        --ok-bg: #0f2e22;
+        --focus: #93c5fd;
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      padding: 8px 12px;
+      border-radius: 6px;
+      z-index: 10;
+    }
+    .skip-link:focus { left: 12px; }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+    h1 { font-size: 1.5rem; margin: 0 0 8px; line-height: 1.25; }
+    h2 { font-size: 1.125rem; margin: 0 0 12px; }
+    .lead { color: var(--muted); margin: 0 0 24px; max-width: 68ch; }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    label { font-weight: 600; font-size: 0.9375rem; }
+    .hint { color: var(--muted); font-size: 0.8125rem; margin: 0; }
+    input, select, button {
+      font: inherit;
+      color: inherit;
+    }
+    input, select {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    input[aria-invalid="true"], select[aria-invalid="true"] {
+      border-color: var(--danger);
+    }
+    .field-error {
+      color: var(--danger);
+      font-size: 0.8125rem;
+      margin: 0;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: transparent;
+    }
+    .btn-danger {
+      color: var(--danger);
+      border-color: var(--danger);
+      background: transparent;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .status-region {
+      min-height: 24px;
+      margin: 0 0 12px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      border: 1px solid transparent;
+    }
+    .status-region[data-kind="ok"] {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border-color: var(--ok);
+    }
+    .status-region[data-kind="error"] {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+    .filter-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 148px) auto;
+      gap: 8px;
+      align-items: end;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 600px) {
+      .filter-bar { grid-template-columns: minmax(0, 1fr); }
+    }
+    .res-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .res-item {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .res-meta { min-width: 0; flex: 1 1 200px; }
+    .res-title { font-weight: 700; margin: 0 0 2px; }
+    .res-sub { color: var(--muted); font-size: 0.875rem; margin: 0; overflow-wrap: anywhere; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      margin-top: 4px;
+    }
+    .badge[data-status="CONFIRMED"] { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
+    .badge[data-status="CANCELLED"] { background: var(--danger-bg); color: var(--danger); border-color: var(--danger); }
+    .review {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 600px) {
+      table, thead, tbody, th, td, tr { display: block; width: 100%; }
+      thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      tbody tr {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 10px 12px;
+        margin-bottom: 10px;
+      }
+      tbody td { border: 0; padding: 3px 0; }
+      tbody td::before {
+        content: attr(data-label) ": ";
+        font-weight: 700;
+        color: var(--muted);
+      }
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      padding: 8px;
+      vertical-align: top;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido-lab">Saltar al laboratorio</a>
+  <main id="contenido-lab">
+    <h1>ReservaSala · Formulario y lista filtrable accesible</h1>
+    <p class="lead">Práctica sin servidor (datos locales en memoria, dominio <code>.example</code>). Practica eventos, estado inmutable, etiquetas explícitas, errores en vivo, teclado (<code>Tab</code>, <code>Enter</code>, <code>Escape</code>), foco y adaptación a 390&nbsp;px.</p>
+
+    <div id="live-status" class="status-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <div class="grid">
+      <section class="card" aria-labelledby="form-heading">
+        <h2 id="form-heading">Nueva reserva</h2>
+        <form id="reservation-form" novalidate>
+          <div class="field">
+            <label for="f-room">Sala</label>
+            <select id="f-room" name="roomId" required aria-describedby="err-room">
+              <option value="sala-a">Sala A · Pizarra (cap. 4)</option>
+              <option value="sala-b">Sala B · Proyector (cap. 6)</option>
+            </select>
+            <p class="field-error" id="err-room" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="f-date">Fecha</label>
+            <input id="f-date" name="date" type="date" value="2026-10-16" required aria-describedby="err-date">
+            <p class="field-error" id="err-date" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="f-slot">Bloque horario</label>
+            <select id="f-slot" name="slot" required aria-describedby="err-slot">
+              <option value="09:00-10:00">09:00–10:00</option>
+              <option value="10:00-11:00">10:00–11:00</option>
+              <option value="11:00-12:00">11:00–12:00</option>
+              <option value="14:00-15:00">14:00–15:00</option>
+            </select>
+            <p class="field-error" id="err-slot" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="f-email">Correo institucional (.example)</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" placeholder="ana@reservasalas.example" required aria-describedby="hint-email err-email">
+            <p class="hint" id="hint-email">Solo datos ficticios para la práctica local.</p>
+            <p class="field-error" id="err-email" hidden></p>
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary" id="btn-submit">Confirmar reserva</button>
+            <button type="button" class="btn" id="btn-reset">Limpiar formulario</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="list-heading">
+        <h2 id="list-heading">Reservas registradas (<span id="res-count">0</span>)</h2>
+
+        <div class="filter-bar">
+          <div class="field" style="margin:0;">
+            <label for="q-search">Buscar correo o sala</label>
+            <input id="q-search" type="search" placeholder="Ej. ana o Sala B">
+          </div>
+          <div class="field" style="margin:0;">
+            <label for="q-status">Estado</label>
+            <select id="q-status">
+              <option value="ALL">Todos</option>
+              <option value="CONFIRMED">Confirmadas</option>
+              <option value="CANCELLED">Canceladas</option>
+            </select>
+          </div>
+          <button type="button" class="btn" id="btn-clear-filter">Limpiar filtro</button>
+        </div>
+
+        <ul id="res-list" class="res-list"></ul>
+        <p id="empty-state" class="hint" hidden>No hay reservas que coincidan con el filtro actual. Usa «Limpiar filtro» (o <code>Escape</code> en el buscador) para ver todas.</p>
+      </section>
+    </div>
+
+    <div class="review">
+      <section class="card" aria-labelledby="bad-heading">
+        <h2 id="bad-heading">Por qué una versión «visualmente igual» falla por comportamiento</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Síntoma oculto</th><th scope="col">Causa</th><th scope="col">Corrección aplicada</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="Síntoma oculto">No se puede enviar ni cancelar con teclado</td><td data-label="Causa">Uso de <code>&lt;div onclick&gt;</code> en lugar de <code>&lt;button&gt;</code> y <code>&lt;form&gt;</code></td><td data-label="Corrección">Controles nativos con <code>:focus-visible</code></td></tr>
+              <tr><td data-label="Síntoma oculto">El lector dice «campo de edición» sin nombre</td><td data-label="Causa">Solo <code>placeholder</code> sin <code>&lt;label for&gt;</code></td><td data-label="Corrección">Etiquetas visibles y <code>aria-describedby</code></td></tr>
+              <tr><td data-label="Síntoma oculto">Los errores no se anuncian ni enfocan</td><td data-label="Causa">Mensaje pintado en rojo sin <code>aria-invalid</code> ni foco</td><td data-label="Corrección"><code>role="status" aria-live="polite"</code> + foco al primer error</td></tr>
+              <tr><td data-label="Síntoma oculto">Al filtrar desaparecen reservas para siempre</td><td data-label="Causa">Mutar el arreglo maestro con <code>splice()</code></td><td data-label="Corrección">Filtrado inmutable con <code>Array.prototype.filter()</code></td></tr>
+              <tr><td data-label="Síntoma oculto">El texto de usuario ejecuta scripts (XSS)</td><td data-label="Causa">Interpolación directa en <code>innerHTML</code></td><td data-label="Corrección">Construcción segura con <code>textContent</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="blank-heading">
+        <h2 id="blank-heading">Variante sin código inicial (reto abierto)</h2>
+        <p class="hint" style="margin-bottom:8px;">Reconstruye este flujo desde un archivo HTML vacío cumpliendo los siguientes criterios comprobables:</p>
+        <ol style="margin:0; padding-left:20px; font-size:0.9rem;">
+          <li>Al menos 3 campos con <code>&lt;label for&gt;</code> explícito y área táctil mínima de <code>44×44 px</code>.</li>
+          <li>Validar formato de correo y bloqueo de doble reserva (misma sala + fecha + bloque en estado <code>CONFIRMED</code>).</li>
+          <li>Mantener intacto el arreglo fuente al filtrar por texto o estado; <code>Escape</code> limpia la búsqueda.</li>
+          <li>Al cancelar una reserva, mover el foco al botón siguiente (o al buscador si no quedan filas) y anunciar el cambio.</li>
+          <li>Sin <code>innerHTML</code> con datos de entrada y sin desbordamiento horizontal a <code>390 px</code>.</li>
+        </ol>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const ROOM_NAMES = {
+        "sala-a": "Sala A · Pizarra",
+        "sala-b": "Sala B · Proyector"
+      };
+
+      // Fuente maestra inmutable por copia al agregar o cancelar.
+      let reservations = [
+        {
+          id: "res-1001",
+          roomId: "sala-a",
+          date: "2026-10-15",
+          slot: "10:00-11:00",
+          email: "ana@reservasalas.example",
+          status: "CONFIRMED"
+        },
+        {
+          id: "res-1002",
+          roomId: "sala-b",
+          date: "2026-10-15",
+          slot: "11:00-12:00",
+          email: "bruno@reservasalas.example",
+          status: "CANCELLED"
+        }
+      ];
+      let nextSeq = 1003;
+
+      const form = document.getElementById("reservation-form");
+      const fRoom = document.getElementById("f-room");
+      const fDate = document.getElementById("f-date");
+      const fSlot = document.getElementById("f-slot");
+      const fEmail = document.getElementById("f-email");
+      const errEmail = document.getElementById("err-email");
+      const errDate = document.getElementById("err-date");
+      const errSlot = document.getElementById("err-slot");
+      const errRoom = document.getElementById("err-room");
+      const liveStatus = document.getElementById("live-status");
+      const qSearch = document.getElementById("q-search");
+      const qStatus = document.getElementById("q-status");
+      const resList = document.getElementById("res-list");
+      const resCount = document.getElementById("res-count");
+      const emptyState = document.getElementById("empty-state");
+      const btnClearFilter = document.getElementById("btn-clear-filter");
+      const btnReset = document.getElementById("btn-reset");
+
+      function announce(msg, kind) {
+        liveStatus.dataset.kind = kind || "";
+        liveStatus.textContent = "";
+        liveStatus.textContent = msg;
+      }
+
+      function clearFieldErrors() {
+        for (const [input, err] of [
+          [fRoom, errRoom],
+          [fDate, errDate],
+          [fSlot, errSlot],
+          [fEmail, errEmail]
+        ]) {
+          input.removeAttribute("aria-invalid");
+          err.hidden = true;
+          err.textContent = "";
+        }
+      }
+
+      function setFieldError(input, err, msg) {
+        input.setAttribute("aria-invalid", "true");
+        err.textContent = msg;
+        err.hidden = false;
+      }
+
+      function getFiltered() {
+        const needle = qSearch.value.trim().toLowerCase();
+        const st = qStatus.value;
+        return reservations.filter((item) => {
+          if (st !== "ALL" && item.status !== st) return false;
+          if (!needle) return true;
+          const roomLabel = (ROOM_NAMES[item.roomId] || item.roomId).toLowerCase();
+          return (
+            item.email.toLowerCase().includes(needle) ||
+            roomLabel.includes(needle) ||
+            item.date.includes(needle) ||
+            item.slot.includes(needle)
+          );
+        });
+      }
+
+      function renderList(focusId) {
+        const visible = getFiltered();
+        resCount.textContent = String(visible.length);
+        resList.replaceChildren();
+
+        if (visible.length === 0) {
+          emptyState.hidden = false;
+          return;
+        }
+        emptyState.hidden = true;
+
+        visible.forEach((item) => {
+          const li = document.createElement("li");
+          li.className = "res-item";
+          li.dataset.resId = item.id;
+
+          const meta = document.createElement("div");
+          meta.className = "res-meta";
+
+          const title = document.createElement("p");
+          title.className = "res-title";
+          title.textContent = (ROOM_NAMES[item.roomId] || item.roomId) + " · " + item.date + " " + item.slot;
+
+          const sub = document.createElement("p");
+          sub.className = "res-sub";
+          sub.textContent = item.email + " (" + item.id + ")";
+
+          const badge = document.createElement("span");
+          badge.className = "badge";
+          badge.dataset.status = item.status;
+          badge.textContent = item.status === "CONFIRMED" ? "Confirmada" : "Cancelada";
+
+          meta.append(title, sub, badge);
+          li.appendChild(meta);
+
+          if (item.status === "CONFIRMED") {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "btn btn-danger";
+            btn.dataset.cancelId = item.id;
+            btn.textContent = "Cancelar";
+            btn.setAttribute(
+              "aria-label",
+              "Cancelar reserva " + item.id + " de " + (ROOM_NAMES[item.roomId] || item.roomId)
+            );
+            li.appendChild(btn);
+          }
+
+          resList.appendChild(li);
+        });
+
+        if (focusId) {
+          const nextEl = document.querySelector(focusId);
+          if (nextEl && typeof nextEl.focus === "function") nextEl.focus();
+        }
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        clearFieldErrors();
+
+        const roomId = fRoom.value;
+        const date = fDate.value.trim();
+        const slot = fSlot.value;
+        const email = fEmail.value.trim().toLowerCase();
+
+        let firstInvalid = null;
+        if (!ROOM_NAMES[roomId]) {
+          setFieldError(fRoom, errRoom, "Selecciona una sala activa.");
+          firstInvalid = firstInvalid || fRoom;
+        }
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+          setFieldError(fDate, errDate, "Ingresa una fecha válida (AAAA-MM-DD).");
+          firstInvalid = firstInvalid || fDate;
+        }
+        if (!slot) {
+          setFieldError(fSlot, errSlot, "Selecciona un bloque horario.");
+          firstInvalid = firstInvalid || fSlot;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          setFieldError(fEmail, errEmail, "Ingresa un correo válido (ej. ana@reservasalas.example).");
+          firstInvalid = firstInvalid || fEmail;
+        }
+
+        if (firstInvalid) {
+          announce("Revisa los campos marcados antes de confirmar.", "error");
+          firstInvalid.focus();
+          return;
+        }
+
+        const conflict = reservations.some(
+          (r) =>
+            r.status === "CONFIRMED" &&
+            r.roomId === roomId &&
+            r.date === date &&
+            r.slot === slot
+        );
+        if (conflict) {
+          setFieldError(fSlot, errSlot, "Ese bloque ya está confirmado para esta sala (409).");
+          announce("Conflicto: la sala ya está reservada en ese bloque.", "error");
+          fSlot.focus();
+          return;
+        }
+
+        const created = {
+          id: "res-" + nextSeq++,
+          roomId,
+          date,
+          slot,
+          email,
+          status: "CONFIRMED"
+        };
+        reservations = [created, ...reservations];
+        fEmail.value = "";
+        renderList();
+        announce("Reserva " + created.id + " confirmada para " + (ROOM_NAMES[roomId] || roomId) + ".", "ok");
+      });
+
+      resList.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-cancel-id]");
+        if (!btn) return;
+        const id = btn.dataset.cancelId;
+        clearFieldErrors();
+        reservations = reservations.map((r) => (r.id === id ? { ...r, status: "CANCELLED" } : r));
+        renderList();
+        const remainingBtn = resList.querySelector("button[data-cancel-id]");
+        if (remainingBtn) remainingBtn.focus();
+        else qSearch.focus();
+        announce("Reserva " + id + " cancelada. Bloque liberado.", "ok");
+      });
+
+      qSearch.addEventListener("input", () => renderList());
+      qStatus.addEventListener("change", () => renderList());
+
+      function clearFilters() {
+        qSearch.value = "";
+        qStatus.value = "ALL";
+        renderList();
+        announce("Filtros restablecidos. Mostrando todas las reservas.", "");
+      }
+
+      btnClearFilter.addEventListener("click", () => {
+        clearFilters();
+        qSearch.focus();
+      });
+
+      qSearch.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && (qSearch.value || qStatus.value !== "ALL")) {
+          e.preventDefault();
+          clearFilters();
+        }
+      });
+
+      btnReset.addEventListener("click", () => {
+        form.reset();
+        clearFieldErrors();
+        fRoom.focus();
+        announce("Formulario limpio.", "");
+      });
+
+      renderList();
+    })();
+  </script>
+</body>
+</html>
