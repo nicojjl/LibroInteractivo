@@ -198,6 +198,7 @@
   PyBook.ensureIaRoute=()=>PyBook._renderIaRoute?Promise.resolve():ensureGroup("ia",["js/quiz-shuffle.js","js/ia-widgets.js","js/ia-route.js"]);
   PyBook.ensureAedRoute=()=>PyBook._renderAedRoute?Promise.resolve():ensureGroup("ae",["js/quiz-shuffle.js","js/aed-route.js"]);
   PyBook.ensureHubRoute=()=>PyBook._renderHubRoute?Promise.resolve():ensureGroup("hb",["js/quiz-shuffle.js","js/hub-course.js"]);
+  PyBook.ensureProyectoRoute=()=>PyBook._renderProyectoRoute?Promise.resolve():ensureGroup("pr",["js/proyecto-cierre-caja.js"]);
   PyBook.ensureBackup = () => {
     const ctrl = PyBook._ctx?.backupCtrl;
     if (ctrl) return Promise.resolve(ctrl);

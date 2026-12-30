@@ -367,6 +367,7 @@
   }
 
   PyBook.ensurePyodide = ensurePyodide;
+  PyBook.resetPyodideWorker = resetWorker;
   PyBook.runPythonCode = runPythonCode;
   PyBook.runAstCheck = runAstCheck;
   PyBook.runWithInlineInput = runWithInlineInput;

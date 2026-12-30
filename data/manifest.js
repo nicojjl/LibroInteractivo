@@ -8417,7 +8417,7 @@ window.BOOK_MANIFEST = {
     "js/judge.js": "f838f20d",
     "js/pomodoro/logic.js": "e36e9af0",
     "js/pomodoro/ui.js": "ff775002",
-    "js/pyodide.js": "1c3c57e9",
+    "js/pyodide.js": "0f681d88",
     "js/search.worker.mjs": "ae5904fa",
     "js/widgets/core.js": "c34f96f2",
     "js/widgets/mod0.js": "352ba929",

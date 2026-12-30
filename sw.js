@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "a1d2076a37";
+const CACHE_VERSION = "860af0d930";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -10,7 +10,7 @@ const CRITICAL_SHELL = new Set(["index.html", "app.js", "data/manifest.js", "sty
 const SHELL_PENDING = new URL(".sw-shell-pending", self.registration.scope).href;
 const PRECACHE_SHELL = [
   "./",
-  "app.js?v=edecc2e6",
+  "app.js?v=ffb1658f",
   "assets/fonts/jetbrains-mono-latin-400-normal.woff2",
   "assets/fonts/jetbrains-mono-latin-500-normal.woff2",
   "assets/fonts/jetbrains-mono-latin-600-normal.woff2",
@@ -35,18 +35,18 @@ const PRECACHE_SHELL = [
   "css/pasos-idea.css?v=1ff09ce1",
   "css/ui-shell.css?v=560a53ad",
   "data/glossary.json",
-  "data/manifest.js?v=1f497fd6",
+  "data/manifest.js?v=52745af4",
   "index.html",
   "js/app/certamen.js?v=6f159c1d",
   "js/app/html.js?v=0f1fdb13",
-  "js/app/nav.js?v=8e9550b5",
+  "js/app/nav.js?v=99753ed0",
   "js/app/progress.js?v=57fc7ff4",
   "js/app/render.js?v=d5cd3f4f",
   "js/app/search.js?v=48432bcd",
   "js/app/theme.js?v=ce82f99a",
   "js/app/toast.js?v=220d1015",
   "js/lenguajes.js?v=2cc33c56",
-  "js/loader.js?v=01888800",
+  "js/loader.js?v=3ed1b6b0",
   "js/m2-l1-pilot.js?v=6126cb40",
   "js/seo-redirect.js",
   "js/storage.js?v=43b3a06a",
@@ -671,7 +671,7 @@ const OFFLINE_DATA_ASSETS = [
   "js/judge.js?v=f838f20d",
   "js/pomodoro/logic.js?v=e36e9af0",
   "js/pomodoro/ui.js?v=ff775002",
-  "js/pyodide.js?v=1c3c57e9",
+  "js/pyodide.js?v=0f681d88",
   "js/search.worker.mjs?v=ae5904fa",
   "js/tel335-route.js",
   "js/widgets/core.js?v=c34f96f2",

@@ -1,0 +1,117 @@
+/* Estilos del proyecto guiado Cierre de caja de un restaurante.
+ * Usa exclusivamente tokens de tema de LibroInteractivo para soportar Papel, Claro, Oscuro y Noche.
+ */
+.proy-shell { max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+.proy-hero, .proy-card {
+  background: var(--surface, var(--bg-card, #fff));
+  border: 1px solid var(--border, #d0d7de);
+  border-radius: 12px;
+  padding: 20px;
+}
+.proy-kicker {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent, #1d4ed8);
+  margin-bottom: 6px;
+}
+.proy-hero h1 { margin: 0 0 8px; font-size: 1.6rem; line-height: 1.25; }
+.proy-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.proy-pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border, #d0d7de);
+  font-size: 0.82rem;
+}
+.proy-steps { display: flex; flex-direction: column; gap: 12px; }
+.proy-step {
+  border: 1px solid var(--border, #d0d7de);
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: var(--surface, var(--bg-card, #fff));
+}
+.proy-step summary { cursor: pointer; font-weight: 700; list-style-position: outside; }
+.proy-step-body { margin-top: 10px; display: flex; flex-direction: column; gap: 10px; }
+.proy-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.proy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border, #d0d7de);
+  background: var(--surface, var(--bg-card, #fff));
+  color: var(--text, inherit);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+.proy-btn-primary {
+  background: var(--accent, #1d4ed8);
+  color: var(--accent-contrast, #fff);
+  border-color: transparent;
+}
+.proy-btn:focus-visible, .proy-editor:focus-visible, .proy-step summary:focus-visible {
+  outline: 3px solid var(--accent, #2563eb);
+  outline-offset: 2px;
+}
+.proy-editor {
+  width: 100%;
+  min-height: 280px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border, #d0d7de);
+  background: var(--code-bg, var(--bg, #f6f8fa));
+  color: var(--text, inherit);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  resize: vertical;
+  box-sizing: border-box;
+}
+.proy-pre {
+  margin: 0;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border, #d0d7de);
+  background: var(--code-bg, var(--bg, #f6f8fa));
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.proy-pre.is-error { border-color: #b42318; color: #b42318; }
+.proy-table-wrap { overflow-x: auto; }
+.proy-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.proy-table th, .proy-table td {
+  border-bottom: 1px solid var(--border, #d0d7de);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+.proy-status-pass { font-weight: 700; color: #067647; }
+.proy-status-fail { font-weight: 700; color: #b42318; }
+.proy-status-skip { font-weight: 700; color: var(--muted, #57606a); }
+.proy-panel-sub {
+  border-left: 3px solid var(--accent, #1d4ed8);
+  padding: 8px 12px;
+  background: var(--bg, rgba(0, 0, 0, 0.03));
+  border-radius: 0 8px 8px 0;
+}
+.proy-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+@media (max-width: 600px) {
+  .proy-hero, .proy-card { padding: 14px; }
+  .proy-hero h1 { font-size: 1.35rem; }
+  .proy-btn { width: 100%; }
+  .proy-table, .proy-table thead, .proy-table tbody, .proy-table th, .proy-table td, .proy-table tr { display: block; width: 100%; box-sizing: border-box; }
+  .proy-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .proy-table tbody tr { border: 1px solid var(--border, #d0d7de); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; }
+  .proy-table tbody td { border: 0; padding: 2px 0; overflow-wrap: anywhere; }
+  .proy-table tbody td::before { content: attr(data-label) ": "; font-weight: 700; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .proy-shell *, .proy-shell *::before, .proy-shell *::after { transition: none !important; animation: none !important; }
+}

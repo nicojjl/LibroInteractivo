@@ -182,7 +182,7 @@
     initPomodoroLazy();
     const baseRenderChapter = PyBook.render.renderChapter;
     PyBook.render.renderChapter = async function (id, ...rest) {
-      const k=typeof id==="string"&&(/^(optimizacion-bienvenida|opt-)/.test(id)?"Optimizacion":/^tel335-/.test(id)?"Tel335":/^redes-/.test(id)?"Redes":/^db-/.test(id)?"Db":/^ia-/.test(id)?"Ia":/^aed-/.test(id)?"Aed":/^(linux|elec)-/.test(id)?"Hub":"");
+      const k=typeof id==="string"&&(/^(optimizacion-bienvenida|opt-)/.test(id)?"Optimizacion":/^tel335-/.test(id)?"Tel335":/^redes-/.test(id)?"Redes":/^db-/.test(id)?"Db":/^ia-/.test(id)?"Ia":/^aed-/.test(id)?"Aed":/^proy-/.test(id)?"Proyecto":/^(linux|elec)-/.test(id)?"Hub":"");
       if (k) {
         const t = ++ctx.activeRenderToken;
         ctx.activeRenderController?.abort();

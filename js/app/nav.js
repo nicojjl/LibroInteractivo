@@ -71,17 +71,8 @@
 
     const diag = manifest.diagnostic;
     if (diag && diag.id) {
-      const isCurrent = diag.id === ctx.currentChapterId;
-      const mark = inglesDone.has(diag.lessonId) ? "✓" : "";
-      parts.push(html`
-        <li>
-          <div class="nav-row ${isCurrent ? "active" : ""}" data-chapter-row="${diag.id}">
-            <span class="nav-caret-spacer" aria-hidden="true"></span>
-            <a href="#${diag.id}" class="nav-label" data-id="${diag.id}"${raw(isCurrent ? ' aria-current="page"' : "")}>${diag.shortTitle}</a>
-            <span class="nav-status-icon" aria-hidden="true">${mark}</span>
-          </div>
-        </li>
-      `);
+      const isCurrent = diag.id === ctx.currentChapterId, mark = inglesDone.has(diag.lessonId) ? "✓" : "";
+      parts.push(html`<li><div class="nav-row ${isCurrent?"active":""}" data-chapter-row="${diag.id}"><span class="nav-caret-spacer" aria-hidden="true"></span><a href="#${diag.id}" class="nav-label" data-id="${diag.id}"${raw(isCurrent?' aria-current="page"':"")}>${diag.shortTitle}</a><span class="nav-status-icon" aria-hidden="true">${mark}</span></div></li>`);
     }
 
     const levels = Array.isArray(manifest.levels) ? manifest.levels : [];
@@ -98,15 +89,7 @@
         const lessonsHtml = unitLessons.map((l) => {
           const mark = inglesDone.has(l.lessonId) ? "✓" : "";
           const isCurrent = l.id === ctx.currentChapterId;
-          return html`
-            <li>
-              <div class="nav-row ${isCurrent ? "active" : ""}" data-chapter-row="${l.id}">
-                <span class="nav-caret-spacer" aria-hidden="true"></span>
-                <a href="#${l.id}" class="nav-label" data-id="${l.id}"${raw(isCurrent ? ' aria-current="page"' : "")}>${l.shortTitle}</a>
-                <span class="nav-status-icon" aria-hidden="true">${mark}</span>
-              </div>
-            </li>
-          `;
+          return html`<li><div class="nav-row ${isCurrent?"active":""}" data-chapter-row="${l.id}"><span class="nav-caret-spacer" aria-hidden="true"></span><a href="#${l.id}" class="nav-label" data-id="${l.id}"${raw(isCurrent?' aria-current="page"':"")}>${l.shortTitle}</a><span class="nav-status-icon" aria-hidden="true">${mark}</span></div></li>`;
         });
         return html`<li class="nav-group ${unitExpanded ? "is-expanded" : ""}" data-node-id="${unitNodeId}">${navRowBtns(unitNodeId, unitExpanded, unit.title, unitDisplayTitle, "is-module", html`<span class="nav-status-icon" aria-hidden="true">${unitMark}</span>`)}<ul id="nav-children-${unitNodeId}" class="nav-list nav-children">${lessonsHtml}</ul></li>`;
       });
@@ -214,49 +197,15 @@
     const m=navMessage("Cargando temario..."),ol=(f,c)=>PyBook[`_render${f}Outline`]?.(ctx[c])||raw("");
     const courses=[["optimizacion","Optimización","Optimizacion","optCatalog"],["tel335","Aplicación web","Tel335","tel335Catalog","web"],["redes","Redes de computadoras","Redes","redesCatalog"],["db","Bases de datos","Db","dbCatalog"],["ia","Ingeniería con IA","Ia","iaCatalog"],["aed","Algoritmos y datos","Aed","aedCatalog"],["linux","Linux y servicios","Linux","linuxCatalog"]];
     const inglesBody=html`${[["texto","Inglés · Texto (A1–C2)",textoHtml.value?textoHtml:syllabusMessage("ingles","Sin lecciones de Texto."),"book"],["listening","Inglés · Listening (A1–C2)",listeningHtml.value?listeningHtml:syllabusMessage("listening","Próximamente."),"speaker"],["speaking","Inglés · Speaking (A1–C2)",speakingHtml.value?speakingHtml:syllabusMessage("speaking","Próximamente."),"microphone"],["examenes","Certámenes por destreza (MCER A1–C2)",html`<li><div class="nav-row"><a href="#ingles-certamenes" class="nav-label" data-id="ingles-certamenes">Elegir destreza o simulacro</a></div></li>`,"certamen"],["anki","Anki · Tarjetas de repaso (A1–C2)",html`<li><div class="nav-row"><a href="#ingles-anki" class="nav-label" data-id="ingles-anki">Abrir mazos y repaso</a></div></li>`,"review"]].map(([t,l,b,i])=>renderInglesTrack(`ingles-track-${t}`,l,b,{icon:i}))}`;
-    PyBook.setSafeHtml(els.nav,html`<ul class="nav-list">${renderCourseRoot("course-python","Python",sidebarIcon("python"),tracksHtml)}${renderCourseRoot("course-ingles","Inglés",sidebarIcon("english"),inglesBody)}${courses.map(([id,l,f,c,ic])=>{const h=ol(f,c);return renderCourseRoot(`course-${id}`,l,sidebarIcon(ic||id),h.value?h:m);})}</ul>`);
+    const proyHtml=renderInglesTrack("track-proyectos","Proyectos guiados",renderInglesTrack("proy-basico","Básico (M0–M3)",html`<li><div class="nav-row ${ctx.currentChapterId==="proy-cierre-caja"?"active":""}" data-chapter-row="proy-cierre-caja"><span class="nav-caret-spacer" aria-hidden="true"></span><a href="#proy-cierre-caja" class="nav-label" data-id="proy-cierre-caja"${raw(ctx.currentChapterId==="proy-cierre-caja"?' aria-current="page"':"")}>Cierre de caja de un restaurante</a></div></li>`),{icon:"folder"});
+    PyBook.setSafeHtml(els.nav,html`<ul class="nav-list">${renderCourseRoot("course-python","Python",sidebarIcon("python"),html`${tracksHtml}${proyHtml}`)}${renderCourseRoot("course-ingles","Inglés",sidebarIcon("english"),inglesBody)}${courses.map(([id,l,f,c,ic])=>{const h=ol(f,c);return renderCourseRoot(`course-${id}`,l,sidebarIcon(ic||id),h.value?h:m);})}</ul>`);
   }
 
-  function setMainInert(state) {
-    const els = PyBook._ctx?.els;
-    if (els?.main && "inert" in HTMLElement.prototype) {
-      els.main.inert = Boolean(state);
-    }
-  }
+  const setMainInert=s=>{const m=PyBook._ctx?.els?.main;if(m&&"inert"in HTMLElement.prototype)m.inert=Boolean(s);};
+  function closeMobileSidebar({returnFocus=false}={}){const e=PyBook._ctx?.els;if(!e)return;const w=document.body.classList.contains("sidebar-open-mobile");if(w)e.sidebarToggle?.setAttribute("aria-expanded","false");document.body.classList.remove("sidebar-open-mobile");e.sidebarOverlay.classList.add("hidden");setMainInert(false);if(returnFocus&&w&&e.sidebarToggle)e.sidebarToggle.focus();}
 
-  function closeMobileSidebar({ returnFocus = false } = {}) {
-    const els = PyBook._ctx?.els;
-    if (!els) return;
-    const wasOpen = document.body.classList.contains("sidebar-open-mobile");
-    if (wasOpen) els.sidebarToggle?.setAttribute("aria-expanded", "false");
-    document.body.classList.remove("sidebar-open-mobile");
-    els.sidebarOverlay.classList.add("hidden");
-    setMainInert(false);
-    if (returnFocus && wasOpen && els.sidebarToggle) {
-      els.sidebarToggle.focus();
-    }
-  }
-
-  function scrollToSection(sectionId, { focusTarget = false } = {}) {
-    const target = document.getElementById(sectionId);
-    if (!target) return;
-    const top = target.getBoundingClientRect().top + window.scrollY - 64;
-    window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
-    if (focusTarget) {
-      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
-      target.focus({ preventScroll: true });
-    }
-  }
-
-  function initSidebarControls() {
-    const ctx = PyBook._ctx;
-    if (!ctx) return;
-    const { els, expandedNodes } = ctx;
-
-    function refreshSidebar() {
-      renderSidebar();
-      PyBook.progress.updateProgressUI();
-    }
+  function scrollToSection(id,{focusTarget=false}={}){const t=document.getElementById(id);if(!t)return;window.scrollTo({top:Math.max(0,t.getBoundingClientRect().top+window.scrollY-64),behavior:"auto"});if(focusTarget){if(!t.hasAttribute("tabindex"))t.setAttribute("tabindex","-1");t.focus({preventScroll:true});}}
+  function initSidebarControls(){const ctx=PyBook._ctx;if(!ctx)return;const{els,expandedNodes}=ctx;const refreshSidebar=()=>{renderSidebar();PyBook.progress.updateProgressUI();};
 
     els.nav.addEventListener("click", (e) => {
       const caret = e.target.closest(".nav-toggle-caret");

@@ -1,0 +1,10 @@
+{
+  "descripcion": "Ventas ficticias en pesos enteros para pruebas del cierre de caja",
+  "ejemplo_publico": [4500, 3200, 8800, 3500],
+  "fixture_verificador": [6000, 6000, 0, 8000],
+  "extension_descuento": {
+    "bajo_umbral": [10000, 9990],
+    "en_umbral": [12000, 8000],
+    "sobre_umbral": [15000, 5010]
+  }
+}
