@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "id": "aed-w2-complejidad-recurrencias",
+  "title": "Demostraciones acotadas de O, Ω, Θ, árboles de recurrencia y trampa del cronómetro",
+  "asymptoticProof": {
+    "function": "f(n) = 3n² + 5n + 2",
+    "claim": "f(n) ∈ Θ(n²)",
+    "upperBoundO": { "c2": 10, "n0": 1, "inequality": "3n² + 5n + 2 ≤ 3n² + 5n² + 2n² = 10n² para todo n ≥ 1" },
+    "lowerBoundOmega": { "c1": 3, "n0": 1, "inequality": "3n² + 5n + 2 ≥ 3n² para todo n ≥ 1" },
+    "edgeCountercheck": "Para n = 0, f(0) = 2 > 10·0² = 0, por lo que n0 debe ser ≥ 1 (n0 = 0 invalida la prueba)."
+  },
+  "recurrenceTree": {
+    "recurrence": "T(n) = 2·T(n/2) + n, con T(1) = 1 (n potencia de 2)",
+    "levels": [
+      { "level": 0, "nodes": 1, "costPerNode": "n", "levelTotal": "n" },
+      { "level": 1, "nodes": 2, "costPerNode": "n/2", "levelTotal": "n" },
+      { "level": "k", "nodes": "2^k", "costPerNode": "n/2^k", "levelTotal": "n" },
+      { "level": "log2(n)", "nodes": "n", "costPerNode": "1", "levelTotal": "n" }
+    ],
+    "closedForm": "T(n) = n · (log2(n) + 1) ∈ Θ(n log n)",
+    "note": "El árbol se expande ANTES de usar el Teorema Maestro (caso 2: a=2, b=2, n^(log_b a)=n = f(n))."
+  },
+  "timerCounterexample": {
+    "description": "Comparar una búsqueda cuadrática simple (baja constante) frente a una versión O(n log n) con constante alta en n pequeño (n = 20): el cronómetro favorece engañosamente al algoritmo O(n²). Al crecer n (n = 600), el crecimiento asintótico domina.",
+    "lesson": "El cronómetro depende de constantes, caché, interpretación y tamaño n; no reemplaza el conteo de operaciones ni la demostración acotada."
+  },
+  "justificationRubric": [
+    { "id": "witness", "points": 40, "criterion": "Exhibe testigos explícitos (c1, c2, n0) y verifica que fallar n0 invalida la desigualdad." },
+    { "id": "tree", "points": 35, "criterion": "Construye al menos 3 niveles + hojas del árbol de recurrencia antes de enunciar Θ(n log n)." },
+    { "id": "counter", "points": 25, "criterion": "Explica por qué un cronómetro en n pequeño invierte el ganador respecto al límite asintótico." }
+  ]
+}
