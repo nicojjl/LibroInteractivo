@@ -48,9 +48,14 @@ try {
   await page.waitForSelector(".welcome-course");
   timings.openBookMs = Date.now() - tOpen0;
 
-  // Portada simplificada: sin "En 30 segundos" y con los 5 cursos
+  // La portada muestra todos los cursos vigentes.
   assert.equal(await page.locator(".tldr-box").count(), 0, "Portada no debe repetir el recuadro 'En 30 segundos'");
-  assert.equal(await page.locator(".welcome-course").count(), 5, "Portada debe mostrar los 5 cursos");
+  assert.deepEqual(
+    await page.locator(".welcome-course").evaluateAll(cards => cards.map(card => card.getAttribute("href"))),
+    ["#m0-leccion-1", "#ingles-diagnostico", "#optimizacion-bienvenida", "#tel335-bienvenida",
+      "#redes-bienvenida", "#db-bienvenida", "#ia-bienvenida", "#aed-bienvenida", "#linux-bienvenida"],
+    "Portada debe enlazar a los nueve cursos vigentes en el orden del índice",
+  );
 
   // Medir desplegar Progreso
   timings.expandProgressMs = await page.evaluate(() => new Promise((resolve) => {
@@ -133,7 +138,7 @@ try {
     checkedRoutesMobile: ROUTES.length,
     pageErrors: 0,
   }, null, 2));
-  console.log("✅ test-ui-regressions OK (5 cursos + Anki + Redes en 1280 px y 390 px, zoom 200%, 4 temas, progreso 1% persistente, 0 errores)");
+  console.log("✅ test-ui-regressions OK (rutas de cursos, Anki y Redes en 1280 px y 390 px, zoom 200%, 4 temas, progreso 1% persistente, 0 errores)");
 } finally {
   await browser.close();
   server.close();
