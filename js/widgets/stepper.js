@@ -67,7 +67,7 @@
           arrow.setAttribute("aria-hidden", "true");
           item.append(arrow);
         }
-        const description = text("span", detail);
+        const description = text("span", detail, detail.trim().startsWith("✗") ? "stepper-error" : "");
         if (underline) {
           const offset = detail.indexOf(underline);
           description.replaceChildren(detail.slice(0, offset), text("u", underline), detail.slice(offset + underline.length));
@@ -200,12 +200,12 @@
     progress.setAttribute("role", "group");
     progress.setAttribute("aria-label", "Elegir paso");
     const view = text("div", "", "stepper-view");
-    const question = text("div", "");
+    const question = text("div", "", "stepper-question");
     const announcement = text("p", "", "stepper-status");
     announcement.setAttribute("role", "status");
     announcement.setAttribute("aria-live", "polite");
     announcement.setAttribute("aria-atomic", "true");
-    const feedback = text("p", "");
+    const feedback = text("p", "", "stepper-answer");
     feedback.setAttribute("role", "status");
     const transcript = text("details", "", "stepper-alternative stepper-transcript");
     const transcriptList = document.createElement("ol");
@@ -234,7 +234,7 @@
     const play = button("Reproducir", togglePlayback);
     const restart = button("Reiniciar", () => { pause(); speed.value = "1"; decisions.clear(); go(0); });
     const speed = document.createElement("select");
-    for (const rate of [0.5, 1, 2]) speed.append(new Option(rate + "×", rate));
+    for (const rate of [0.5, 0.75, 1, 1.5, 2]) speed.append(new Option(rate + "×", rate));
     speed.value = "1";
     prev.classList.add("stepper-prev");
     next.classList.add("stepper-next");
@@ -263,10 +263,8 @@
     function togglePlayback() {
       if (timer) return pause();
       if (playbackBlocked() || locked(index)) return;
-      if (index === animation.steps.length - 1) {
-        if (!animation.allowStepPlayback) return;
-        go(0);
-      }
+      if (index === animation.steps.length - 1) go(0);
+      if (locked(index)) return;
       play.textContent = "Pausar";
       play.classList.add("stepper-playing");
       play.setAttribute("aria-pressed", "true");
@@ -277,7 +275,7 @@
           return;
         }
         go(index + 1, true);
-      }, 1800 / Number(speed.value));
+      }, 2800 / Number(speed.value));
     }
 
     function go(target, playing = false) {
@@ -295,7 +293,7 @@
       const last = index === animation.steps.length - 1;
       prev.disabled = index === 0;
       next.disabled = last || locked(index);
-      play.disabled = animation.steps.length < 2 || (last && !animation.allowStepPlayback) || locked(index) || playbackBlocked();
+      play.disabled = animation.steps.length < 2 || locked(index) || playbackBlocked();
     }
 
     function draw() {
@@ -335,11 +333,13 @@
       syncControls();
       question.replaceChildren();
       feedback.textContent = "";
+      delete feedback.dataset.result;
       if (!step.predict) return;
       const { q, options, answer, why } = step.predict;
       question.append(text("p", q));
       if (decisions.has(index)) {
         feedback.textContent = decisions.get(index) + " " + why;
+        if (feedback.textContent.startsWith("✗")) feedback.dataset.result = "wrong";
         return;
       }
       function respond(choice) {

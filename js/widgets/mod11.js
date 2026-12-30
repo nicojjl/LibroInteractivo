@@ -103,8 +103,8 @@
     const lgBox = document.getElementById("m11-loop-game");
     if (lgBox) {
       const code = 'res = []\nfor x in nums:\n    if x > 0:\n        res.append(x * 2)';
-      lgBox.innerHTML = `
-        <pre style="margin:0 0 8px;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--code-card-bg);"><code>${highlightPython(code)}</code></pre>
+      lgBox.innerHTML = html`
+        <pre style="margin:0 0 8px;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--code-card-bg);"><code>${html.python(code)}</code></pre>
         <div class="demo-controls" style="gap:6px;flex-wrap:wrap;">
           <button type="button" class="code-btn" data-lg="a">[x * 2 for x in nums if x &gt; 0]</button>
           <button type="button" class="code-btn" data-lg="b">[x for x in nums if x * 2 &gt; 0]</button>

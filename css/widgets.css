@@ -1238,3 +1238,38 @@ legend.quiz-question-title {
   background: var(--accent-soft);
   font-family: system-ui, sans-serif;
 }
+
+/* Controles de demostraciones compartidas */
+.stepper-question {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.stepper-question p { flex-basis: 100%; margin: 0; }
+.pb-stepper .stepper-question .code-btn,
+.pb-stepper .stepper-controls .code-btn {
+  font-size: .9rem;
+  line-height: 1.35;
+}
+.stepper-answer:not(:empty) { font-size: 1em; }
+.stepper-error,
+.stepper-answer[data-result="wrong"],
+.stepper-order [data-result="wrong"] .stepper-order-result {
+  color: var(--output-err, var(--danger));
+}
+#m1-string-lab { display: grid; gap: 12px; }
+#m1-string-lab :is(.str-lab-input, .char-strip, .demo-controls, .slice-sliders) { margin: 0; }
+#m1-string-lab :is(.str-lab-input, .char-cell-glyph, .demo-code-line, .slice-sliders) { font-size: 1rem; }
+#m1-string-lab :is(.slice-sliders, .demo-code-line) {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--code-card-bg);
+}
+#m1-string-lab .slice-sliders input { inline-size: min(22vw, 100px); }
+#m1-string-lab .str-lab-caption { margin: 0; color: var(--fg-muted); }
+#m1-string-lab .char-cell.is-sliced {
+  transform: none;
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 18%, var(--code-card-bg));
+}

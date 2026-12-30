@@ -116,7 +116,8 @@ print("Unidas con guion:", "-".join(palabras))</textarea>
 
       <div class="interactive-widget" id="m1-string-lab">
         <div class="widget-title">Laboratorio visual de Strings y <span lang="en">Slicing</span></div>
-        <input type="text" class="str-lab-input" id="m1-str-input" value="  ada lovelace  " aria-label="Texto de prueba" />
+        <p class="str-lab-caption">Explora cómo Python corta una cadena por posiciones.</p>
+        <input type="text" maxlength="120" class="str-lab-input" id="m1-str-input" value="  ada lovelace  " aria-label="Texto de prueba" />
         <div class="demo-controls">
           <button type="button" class="code-btn btn-viz-add" data-str-op="strip">.strip()</button>
           <button type="button" class="code-btn btn-viz-copy" data-str-op="title">.title()</button>
@@ -136,7 +137,7 @@ print("Unidas con guion:", "-".join(palabras))</textarea>
           </label>
         </div>
         <div class="char-strip" id="m1-str-chars"></div>
-        <div class="demo-code-line" id="m1-str-code"></div>
+        <div class="demo-code-line" id="m1-str-code" role="status"></div>
       </div>
 
       <h2>3. Normalización, <em><span lang="en">f-strings</span></em> y secuencias de escape</h2>
@@ -223,7 +224,7 @@ print(r"Raw string (sin escape): C:\nuevo\archivo.txt")</textarea>
 
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">3. (Aplicación) Quieres quitar <code>"https://"</code> del inicio de una dirección web. ¿Qué método es el más preciso?</p>
-          <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: lstrip() elimina cualquier carácter del conjunto, no el prefijo exacto.">
+          <label class="quiz-option" data-misconception="confundir-tipo-str-y-numero" data-feedback="Incorrecto: lstrip() elimina cualquier carácter del conjunto, no el prefijo exacto.">
             <input type="radio" name="q-m1-3-3" value="a" /> <code>.lstrip("https://")</code>
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! removeprefix() elimina exactamente ese prefijo solo si aparece al inicio.">

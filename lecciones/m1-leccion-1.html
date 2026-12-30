@@ -87,7 +87,9 @@
           <div class="flow-node-sub"><code>¡Hola, mundo desde Python!</code></div>
         </div>
         <div class="flow-controls">
-          <button type="button" class="code-btn" id="m1-flow-sim-btn">▶ Simular ejecución</button>
+          <button type="button" class="code-btn" id="m1-flow-sim-btn" aria-pressed="false">Reproducir</button>
+          <button type="button" class="code-btn" id="m1-flow-next">Siguiente paso</button>
+          <label>Velocidad <select id="m1-flow-speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></label>
           <span id="m1-flow-status" class="flow-status">Pulsa simular para ver el paso a paso.</span>
         </div>
       </div>
@@ -185,7 +187,7 @@ dis.dis('print("Hola")')</textarea>
         Equivocarse es normal al programar. Cuando rompes una regla de escritura, Python muestra una <strong>traza de error</strong> (<em><span lang="en">traceback</span></em>) con el archivo, la línea y un puntero <code>^</code> que señala el problema.
       </p>
 
-      <div class="code-block">
+      <div class="code-block" data-kind="error">
         <div class="code-block-header"><span>error_sintaxis.py (<span lang="en">Traceback</span> real)</span><span>SyntaxError</span></div>
         <pre><code>  File "error_sintaxis.py", line 2
     print("Esta línea nunca cerrará"

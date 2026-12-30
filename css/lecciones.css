@@ -4675,3 +4675,32 @@ body[data-course="optimizacion"] math[display="block"] {
   gap: 0.4rem;
 }
 
+/* Lectura y ejecución de ejercicios */
+.code-playground :is(.code-editor, .code-highlight, .code-gutter),
+.certamen-frame :is(.code-editor, .code-highlight, .code-gutter) {
+  font-size: calc(1rem * var(--reading-fov, 1));
+  line-height: 1.55;
+}
+.code-playground .code-editor { min-block-size: 9rem; }
+.code-playground :is(.code-output, .debug-code-box, .debug-stdout, .debug-narration) {
+  font-size: .95rem;
+}
+.debug-speed {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.debug-speed select { font: inherit; }
+.chapter-article :is(label.quiz-option, .quiz-feedback) {
+  font-size: 1em;
+  line-height: 1.5;
+}
+.certamen-hero .certamen-hero-status,
+.certamen-ready-status {
+  font-size: 1.06rem;
+  line-height: 1.5;
+}
+:is(.code-output.has-error, .debug-narration.is-err, .quiz-feedback.is-wrong),
+.code-block[data-kind="error"] :is(pre, code, .code-block-header span:last-child) {
+  color: var(--output-err, var(--danger));
+}

@@ -5420,6 +5420,34 @@ margin: 0.5rem 0 0.75rem 1.25rem;
 display: grid;
 gap: 0.4rem;
 }
+.code-playground :is(.code-editor, .code-highlight, .code-gutter),
+.certamen-frame :is(.code-editor, .code-highlight, .code-gutter) {
+font-size: calc(1rem * var(--reading-fov, 1));
+line-height: 1.55;
+}
+.code-playground .code-editor { min-block-size: 9rem; }
+.code-playground :is(.code-output, .debug-code-box, .debug-stdout, .debug-narration) {
+font-size: .95rem;
+}
+.debug-speed {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+}
+.debug-speed select { font: inherit; }
+.chapter-article :is(label.quiz-option, .quiz-feedback) {
+font-size: 1em;
+line-height: 1.5;
+}
+.certamen-hero .certamen-hero-status,
+.certamen-ready-status {
+font-size: 1.06rem;
+line-height: 1.5;
+}
+:is(.code-output.has-error, .debug-narration.is-err, .quiz-feedback.is-wrong),
+.code-block[data-kind="error"] :is(pre, code, .code-block-header span:last-child) {
+color: var(--output-err, var(--danger));
+}
 .interactive-widget {
 margin: 1.35rem 0;
 padding: 16px;
@@ -6540,6 +6568,39 @@ border-inline-start: .22rem solid var(--accent-link);
 border-radius: .55rem;
 background: var(--accent-soft);
 font-family: system-ui, sans-serif;
+}
+.stepper-question {
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+}
+.stepper-question p { flex-basis: 100%; margin: 0; }
+.pb-stepper .stepper-question .code-btn,
+.pb-stepper .stepper-controls .code-btn {
+font-size: .9rem;
+line-height: 1.35;
+}
+.stepper-answer:not(:empty) { font-size: 1em; }
+.stepper-error,
+.stepper-answer[data-result="wrong"],
+.stepper-order [data-result="wrong"] .stepper-order-result {
+color: var(--output-err, var(--danger));
+}
+#m1-string-lab { display: grid; gap: 12px; }
+#m1-string-lab :is(.str-lab-input, .char-strip, .demo-controls, .slice-sliders) { margin: 0; }
+#m1-string-lab :is(.str-lab-input, .char-cell-glyph, .demo-code-line, .slice-sliders) { font-size: 1rem; }
+#m1-string-lab :is(.slice-sliders, .demo-code-line) {
+padding: 12px;
+border: 1px solid var(--border);
+border-radius: 8px;
+background: var(--code-card-bg);
+}
+#m1-string-lab .slice-sliders input { inline-size: min(22vw, 100px); }
+#m1-string-lab .str-lab-caption { margin: 0; color: var(--fg-muted); }
+#m1-string-lab .char-cell.is-sliced {
+transform: none;
+border-color: var(--accent);
+background: color-mix(in srgb, var(--accent) 18%, var(--code-card-bg));
 }
 :focus-visible,
 .code-editor-wrap:focus-within {

@@ -73,13 +73,11 @@ Alcance: `app.js` y todos los JavaScript bajo `js/`, incluidos `js/widgets/`. Se
 | [`js/widgets/mod10.js:276`](../js/widgets/mod10.js#L276) | `statusEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz <!-- revisión:dcfc6a52cd2b6893d06a --> |
 | [`js/widgets/mod11.js:40`](../js/widgets/mod11.js#L40) | `baBox.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz <!-- revisión:b2b8f3292a957b0d3eef --> |
 | [`js/widgets/mod11.js:75`](../js/widgets/mod11.js#L75) | `vennBox.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz |
-| [`js/widgets/mod11.js:106`](../js/widgets/mod11.js#L106) | `lgBox.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz <!-- revisión:55aecf93cbc9f3461c34 --> |
 | [`js/widgets/mod11.js:125`](../js/widgets/mod11.js#L125) | `matchBox.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz |
 | [`js/widgets/mod11.js:189`](../js/widgets/mod11.js#L189) | `codeEl.innerHTML` | A | Código fijo de la demostración, resaltado con escape |
 | [`js/widgets/mod11.js:190`](../js/widgets/mod11.js#L190) | `cellsEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz <!-- revisión:c968fbd8781b2c4b215d --> |
 | [`js/widgets/mod11.js:201`](../js/widgets/mod11.js#L201) | `legendEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz |
 | [`js/widgets/mod12.js:30`](../js/widgets/mod12.js#L30) | `legbBox.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz <!-- revisión:0463328e2680327af33f --> |
-| [`js/widgets/mod12.js:53`](../js/widgets/mod12.js#L53) | `sgBox.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz <!-- revisión:1cd5e41f7bcad1e2fe8a --> |
 | [`js/widgets/mod12.js:80`](../js/widgets/mod12.js#L80) | `decoBox.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz <!-- revisión:3b42bc840f8c6804ea96 --> |
 | [`js/widgets/mod12.js:97`](../js/widgets/mod12.js#L97) | `genBox.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz <!-- revisión:5383bb13c12bc3c32472 --> |
 | [`js/widgets/mod12.js:123`](../js/widgets/mod12.js#L123) | `gvlBox.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz <!-- revisión:5b1d276b5546b9fa8987 --> |

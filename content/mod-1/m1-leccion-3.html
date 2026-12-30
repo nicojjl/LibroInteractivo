@@ -80,7 +80,8 @@ print("Unidas con guion:", "-".join(palabras))</textarea>
 
       <div class="interactive-widget" id="m1-string-lab">
         <div class="widget-title">Laboratorio visual de Strings y <span lang="en">Slicing</span></div>
-        <input type="text" class="str-lab-input" id="m1-str-input" value="  ada lovelace  " aria-label="Texto de prueba" />
+        <p class="str-lab-caption">Explora cómo Python corta una cadena por posiciones.</p>
+        <input type="text" maxlength="120" class="str-lab-input" id="m1-str-input" value="  ada lovelace  " aria-label="Texto de prueba" />
         <div class="demo-controls">
           <button type="button" class="code-btn btn-viz-add" data-str-op="strip">.strip()</button>
           <button type="button" class="code-btn btn-viz-copy" data-str-op="title">.title()</button>
@@ -100,7 +101,7 @@ print("Unidas con guion:", "-".join(palabras))</textarea>
           </label>
         </div>
         <div class="char-strip" id="m1-str-chars"></div>
-        <div class="demo-code-line" id="m1-str-code"></div>
+        <div class="demo-code-line" id="m1-str-code" role="status"></div>
       </div>
 
       <h2>3. Normalización, <em><span lang="en">f-strings</span></em> y secuencias de escape</h2>

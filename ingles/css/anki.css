@@ -1875,7 +1875,7 @@ body.anki-standalone .anki-shell:not(:has(.anki-study)):not(:has(.anki-summary-c
 }
 
 .anki-study-vocab .anki-card-front {
-  font-family: var(--reading-font-family, "STIX Two Text", Georgia, serif);
+  font-family: "STIX Two Text", Georgia, serif;
   font-size: clamp(2rem, 5.2vw, 2.55rem);
   font-weight: 500;
   line-height: 1.15;

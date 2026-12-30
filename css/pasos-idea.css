@@ -252,3 +252,44 @@
     text-align: center;
   }
 }
+
+/* Cada posición y su referencia se leen como una columna. */
+.chapter-article .m2l1-array {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+}
+.m2l1-array li {
+  display: grid;
+  justify-items: stretch;
+  text-align: center;
+  min-width: 0;
+}
+.m2l1-array li > code {
+  display: block;
+  padding: 8px 4px;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--code-card-bg);
+}
+.m2l1-array li.en-foco > code {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 15%, var(--code-card-bg));
+}
+.m2l1-array li > span { color: var(--accent); }
+.m2l1-quickcheck {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--code-card-bg);
+}
+.m2l1-quickcheck .pasos-idea__option { font-size: 1em; }
+.m2l1-quickcheck [data-result="wrong"] { color: var(--output-err, var(--danger)); }
+.m2l1-quickcheck [data-pilot-check] { margin-inline-start: auto; }
+@media (max-width: 520px) {
+  .chapter-article .m2l1-array { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

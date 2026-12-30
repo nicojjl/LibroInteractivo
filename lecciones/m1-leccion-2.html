@@ -90,22 +90,47 @@ print(mensaje, "| nuevo id:", id(mensaje))</textarea>
       <div class="pb-stepper" data-anim="m1-input-print"></div>
 
       <p>
-        Ahora observa qué ocurre cuando asignas una variable a otra (<code>b = a</code>). Ambas etiquetas apuntan al <strong>mismo objeto</strong> en memoria hasta que reasignes alguna de las dos. Comprueba el efecto en el siguiente bloque y en el simulador interactivo:
+        Ahora observa qué ocurre cuando asignas una variable a otra (<code>b = a</code>) frente a mutar una lista en el sitio (<em>adelanto visual de M2</em>). Usa esta tabla como brújula:
       </p>
+      <table>
+        <thead>
+          <tr><th scope="col">Operación</th><th scope="col">Ejemplo</th><th scope="col">¿Cambia <code>id()</code>?</th><th scope="col">¿Afecta a otros alias?</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Creación</strong></td><td><code>a = 1000</code> / <code>xs = [10, 20]</code></td><td>Crea un objeto con <code>id()</code> nuevo</td><td>No (solo nace esa etiqueta)</td></tr>
+          <tr><td><strong>Alias</strong></td><td><code>b = a</code> / <code>ys = xs</code></td><td>No (dos etiquetas, un mismo <code>id()</code>)</td><td>Comparten el mismo objeto</td></tr>
+          <tr><td><strong>Reasignación</strong></td><td><code>a = 2000</code> / <code>zs = [99]</code></td><td>Sí (mueve solo esa etiqueta)</td><td>No (el otro alias sigue en el objeto anterior)</td></tr>
+          <tr><td><strong>Mutación</strong> <em>(adelanto M2)</em></td><td><code>ys.append(30)</code></td><td>No (modifica el objeto en el sitio)</td><td><strong>Sí</strong> (<code>xs</code> también ve el <code>30</code>)</td></tr>
+        </tbody>
+      </table>
 
-      <div class="code-playground" data-filename="referencias_compartidas.py">
-        <textarea class="code-editor" spellcheck="false">a = 1000
+      <div class="code-playground" data-filename="contraste_reasignacion_vs_mutacion.py">
+        <textarea class="code-editor" spellcheck="false"># Caso A: reasignación sobre enteros (inmutables)
+a = 1000
 b = a
-print("¿Mismo objeto?", id(a) == id(b))
-
+id_a0, id_b0 = id(a), id(b)
 a = 2000
-print("a:", a, "| b:", b, "| ¿Mismo objeto?", id(a) == id(b))</textarea>
+print("Reasignación (int):", "mismo_id_inicial=", id_a0 == id_b0,
+      "mismo_id_final=", id(a) == id(b), "a=", a, "b=", b)
+
+# Caso B: mutación vs reasignación sobre listas (mutables, se verán en M2)
+xs = [10, 20]
+ys = xs
+id_xs0 = id(xs)
+ys.append(30)
+print("Mutación (list):", "mismo_id=", id(xs) == id(ys) == id_xs0,
+      "xs=", xs, "ys=", ys)
+
+zs = xs
+zs = [99]
+print("Reasignar alias (list):", "mismo_id_xs_zs=", id(xs) == id(zs),
+      "xs=", xs, "zs=", zs)</textarea>
       </div>
 
       <div class="callout">
         <div class="callout-title">🔍 Investiga y modifica</div>
         <p>
-          En <code>referencias_compartidas.py</code>, agrega una línea final <code>b = 2000</code> e imprime <code>a</code> y <code>b</code>. Comprueba que <code>a</code> y <code>b</code> ahora valen lo mismo sin interferir entre sí.
+          En <code>contraste_reasignacion_vs_mutacion.py</code>, agrega <code>b = 2000</code> al final del Caso A y verifica que <code>a</code> y <code>b</code> valen lo mismo sin interferir entre sí. En el Caso B, explica por qué <code>xs</code> cambió al llamar <code>ys.append(30)</code> pero no al hacer <code>zs = [99]</code>.
         </p>
       </div>
 
@@ -114,7 +139,8 @@ print("a:", a, "| b:", b, "| ¿Mismo objeto?", id(a) == id(b))</textarea>
         <div class="demo-controls">
           <button type="button" class="code-btn btn-viz-add" data-var-step="1">1. message = "Hola"</button>
           <button type="button" class="code-btn btn-viz-mod" data-var-step="2">2. message = "Adiós"</button>
-          <button type="button" class="code-btn btn-viz-copy" data-var-step="3">3. a = 10; b = a; a = 20</button>
+          <button type="button" class="code-btn btn-viz-copy" data-var-step="3">3. a = 10; b = a</button>
+          <button type="button" class="code-btn btn-viz-mod" data-var-step="4">4. a = 20</button>
           <button type="button" class="code-btn" data-var-step="reset">↺ Reiniciar</button>
         </div>
         <div class="mem-grid" id="m1-vars-grid"></div>

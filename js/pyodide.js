@@ -408,6 +408,7 @@
 
     let idx = 0;
     let isPlaying = false;
+    let rate = 1;
 
     const stopPlay = () => {
       isPlaying = false;
@@ -526,6 +527,11 @@
               <button type="button" class="code-btn debug-prev" ${idx === 0 ? "disabled" : ""} aria-label="Paso anterior" title="Paso anterior">◀</button>
               <button type="button" class="code-btn debug-btn-primary debug-next" ${isLast ? "disabled" : ""} aria-label="Siguiente paso">▶ Siguiente Paso</button>
               <button type="button" class="code-btn debug-play" ${isLast && !isPlaying ? "disabled" : ""} aria-label="${isPlaying ? "Pausar reproducción automática" : "Reproducir automáticamente"}">${isPlaying ? "⏸ Pausar" : "⏯ Auto"}</button>
+              <label class="debug-speed">Velocidad <select aria-label="Velocidad del código paso a paso">
+                <option value="0.5" ${rate === 0.5 ? "selected" : ""}>0.5×</option>
+                <option value="1" ${rate === 1 ? "selected" : ""}>1×</option>
+                <option value="1.5" ${rate === 1.5 ? "selected" : ""}>1.5×</option>
+              </select></label>
               <button type="button" class="code-btn debug-first" ${idx === 0 ? "disabled" : ""} aria-label="Reiniciar visualización">↺ Reiniciar</button>
             </div>
             <p class="debug-narration ${isErr ? "is-err" : isLast ? "is-done" : ""}" role="status" aria-live="polite">${narration}</p>
@@ -561,26 +567,38 @@
         if (isPlaying) {
           stopPlay();
           draw();
+          panelEl.querySelector(".debug-play")?.focus();
           return;
         }
         if (idx >= steps.length - 1) idx = 0;
         isPlaying = true;
         draw();
-        panelEl._debugTimer = setInterval(() => {
-          if (idx < steps.length - 1) {
-            idx++;
-            draw();
-          } else {
-            stopPlay();
-            draw();
-          }
-        }, 850);
+        scheduleAdvance();
+        panelEl.querySelector(".debug-play")?.focus();
+      });
+      panelEl.querySelector(".debug-speed select")?.addEventListener("change", (event) => {
+        rate = Number(event.target.value);
+        if (isPlaying) scheduleAdvance();
       });
       panelEl.querySelector(".debug-close-btn")?.addEventListener("click", () => {
         stopPlay();
         panelEl.classList.add("hidden");
       });
     };
+    function scheduleAdvance() {
+      clearInterval(panelEl._debugTimer);
+      panelEl._debugTimer = setInterval(() => {
+        if (!panelEl.isConnected) return stopPlay();
+        if (idx < steps.length - 1) idx++;
+        if (idx === steps.length - 1) stopPlay();
+        const focusedControl = document.activeElement?.closest(".debug-play, .debug-speed select");
+        draw();
+        if (focusedControl) {
+          const selector = focusedControl.matches("select") ? ".debug-speed select" : ".debug-play:not(:disabled)";
+          (panelEl.querySelector(selector) || panelEl.querySelector(".debug-first"))?.focus();
+        }
+      }, 1800 / rate);
+    }
     draw();
   }
 

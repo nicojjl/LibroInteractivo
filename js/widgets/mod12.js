@@ -2,6 +2,7 @@
   "use strict";
 
   const PyBook = (window.PyBook = window.PyBook || {});
+  const { html } = PyBook;
   const {
     registerTimeout,
     registerInterval,
@@ -50,8 +51,8 @@
     // 2. Juego "¿Qué valor tiene x?" (Lección 2)
     const sgBox = document.getElementById("m12-scope-game");
     if (sgBox) {
-      sgBox.innerHTML = `
-        <pre style="margin:0 0 8px;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--code-card-bg);"><code>${highlightPython('x = 10\ndef f():\n    x = 5\nf()\nprint(x)')}</code></pre>
+      sgBox.innerHTML = html`
+        <pre style="margin:0 0 8px;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--code-card-bg);"><code>${html.python('x = 10\ndef f():\n    x = 5\nf()\nprint(x)')}</code></pre>
         <div class="demo-controls" style="gap:6px;">
           <button type="button" class="code-btn" data-sg="10">10</button>
           <button type="button" class="code-btn" data-sg="5">5</button>

@@ -8,10 +8,12 @@
     if (!fb) return;
     var sel = box.querySelector('input[name="m2l1-qc"]:checked');
     if (!sel) {
+      delete fb.dataset.result;
       fb.textContent = 'Elige una opción antes de comprobar.';
       return;
     }
     var expected = box.getAttribute('data-expected') || 'b';
+    fb.dataset.result = sel.value === expected ? 'right' : 'wrong';
     if (sel.value === expected) {
       fb.textContent = box.getAttribute('data-ok-msg') || 'Correcto: los índices empiezan en 0, así que pedidos[2] salta directo a la tercera casilla ("medialuna").';
     } else {

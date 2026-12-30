@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "971a51d4c9";
+const CACHE_VERSION = "e0691944f8";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -32,10 +32,10 @@ const PRECACHE_SHELL = [
   "assets/sidebar-icons.svg",
   "blood/optimizacion/kernels.mjs",
   "css/lenguajes.css?v=67dd423f",
-  "css/pasos-idea.css?v=1ff09ce1",
-  "css/ui-shell.css?v=560a53ad",
+  "css/pasos-idea.css?v=5de9d75e",
+  "css/ui-shell.css?v=61db4692",
   "data/glossary.json",
-  "data/manifest.js?v=52745af4",
+  "data/manifest.js?v=4a96b61f",
   "index.html",
   "js/app/certamen.js?v=6f159c1d",
   "js/app/html.js?v=0f1fdb13",
@@ -47,7 +47,7 @@ const PRECACHE_SHELL = [
   "js/app/toast.js?v=220d1015",
   "js/lenguajes.js?v=2cc33c56",
   "js/loader.js?v=a8bf130f",
-  "js/m2-l1-pilot.js?v=6126cb40",
+  "js/m2-l1-pilot.js?v=af3449aa",
   "js/seo-redirect.js",
   "js/storage.js?v=43b3a06a",
   "js/ui-shell.js?v=bae6582c",
@@ -55,7 +55,7 @@ const PRECACHE_SHELL = [
   "optimizacion/data/caso-telematico.json",
   "optimizacion/data/encargos.json",
   "optimizacion/semiplano.svg",
-  "styles.css?v=7d17d17b"
+  "styles.css?v=5218aac8"
 ];
 
 const OFFLINE_ENGLISH_ASSETS = [
@@ -604,9 +604,9 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod16.js?v=960cd17d",
   "data/mod17.js?v=41f5291d",
   "data/mod18.js?v=d8b7ba3b",
-  "data/mod1_part1.js?v=08d1d684",
+  "data/mod1_part1.js?v=e641b11c",
   "data/mod1_part2.js?v=8c667423",
-  "data/mod2_part1.js?v=8459da70",
+  "data/mod2_part1.js?v=924cee24",
   "data/mod2_part2.js?v=327cdf0d",
   "data/mod3_part1.js?v=6abd24ef",
   "data/mod3_part2.js?v=db0ae782",
@@ -629,7 +629,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod_portafolio.js?v=4ff98032",
   "data/mod_web.js?v=b01fa03f",
   "data/python-transfer.json",
-  "data/search-index.json?v=6ab388a5",
+  "data/search-index.json?v=7f56ab2d",
   "data/solutions/mauto.js?v=fbfe1094",
   "data/solutions/mdatos.js?v=0f583876",
   "data/solutions/mdb.js?v=db6491f0",
@@ -671,15 +671,15 @@ const OFFLINE_DATA_ASSETS = [
   "js/judge.js?v=f838f20d",
   "js/pomodoro/logic.js?v=e36e9af0",
   "js/pomodoro/ui.js?v=ff775002",
-  "js/pyodide.js?v=0f681d88",
+  "js/pyodide.js?v=91d3d812",
   "js/search.worker.mjs?v=ae5904fa",
   "js/tel335-route.js",
   "js/widgets/core.js?v=c34f96f2",
   "js/widgets/mod0.js?v=352ba929",
-  "js/widgets/mod1.js?v=8251316d",
+  "js/widgets/mod1.js?v=8b6f74e4",
   "js/widgets/mod10.js?v=2bb9c712",
-  "js/widgets/mod11.js?v=2d063317",
-  "js/widgets/mod12.js?v=d0e0a05a",
+  "js/widgets/mod11.js?v=23656bdb",
+  "js/widgets/mod12.js?v=85164620",
   "js/widgets/mod13.js?v=20104b5f",
   "js/widgets/mod14.js?v=4e3ea5c1",
   "js/widgets/mod15.js?v=f57a51d4",
@@ -694,7 +694,7 @@ const OFFLINE_DATA_ASSETS = [
   "js/widgets/mod7.js?v=9864c209",
   "js/widgets/mod8.js?v=e3894def",
   "js/widgets/mod9.js?v=041f4a8c",
-  "js/widgets/stepper.js?v=fce218f5",
+  "js/widgets/stepper.js?v=c242c60f",
   "linux/data/lab-permisos-servicios.json",
   "redes/data/tcp-retardo-diagnostico.json",
   "redes/data/vlsm-practica.json",

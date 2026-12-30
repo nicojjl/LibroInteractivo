@@ -25,7 +25,7 @@
     const arrows = diagram.querySelectorAll(".flow-arrow");
     const msgs = [
       "Paso 1: El intérprete abre y lee el código fuente de saludo.py.",
-      "Paso 2: Traduce las instrucciones a bytecode y las ejecuta línea por línea.",
+      "Paso 2: Comprueba la sintaxis y compila el código a bytecode.",
       "Paso 3: La PVM envía la salida '¡Hola, mundo desde Python!' a la pantalla."
     ];
 
@@ -34,25 +34,54 @@
       arrows.forEach((a) => a.classList.remove("is-active"));
     };
 
-    simBtn.addEventListener("click", () => {
-      clearWidgetTimers();
-      clearHighlights();
+    let step = -1;
+    let playing = false;
+    let timer;
+    const nextBtn = document.getElementById("m1-flow-next");
+    const rate = document.getElementById("m1-flow-speed");
 
-      [0, 1, 2].forEach((step) => {
-        registerTimeout(() => {
-          clearHighlights();
-          nodes[step]?.classList.add("is-active");
-          if (step > 0) arrows[step - 1]?.classList.add("is-active");
-          statusEl.textContent = msgs[step];
-        }, step * 600);
-      });
+    function pause() {
+      clearTimeout(timer);
+      playing = false;
+      simBtn.textContent = "Reproducir";
+      simBtn.setAttribute("aria-pressed", "false");
+    }
+
+    function advance() {
+      step = (step + 1) % nodes.length;
+      clearHighlights();
+      nodes[step]?.classList.add("is-active");
+      if (step > 0) arrows[step - 1]?.classList.add("is-active");
+      statusEl.textContent = msgs[step];
+      if (step === nodes.length - 1) pause();
+    }
+
+    function schedule() {
+      clearTimeout(timer);
+      timer = registerTimeout(() => {
+        if (!diagram.isConnected) return pause();
+        advance();
+        if (playing) schedule();
+      }, 2500 / Number(rate.value));
+    }
+
+    simBtn.addEventListener("click", () => {
+      if (playing) return pause();
+      playing = true;
+      if (step < 0 || step === nodes.length - 1) advance();
+      simBtn.textContent = "Pausar";
+      simBtn.setAttribute("aria-pressed", "true");
+      schedule();
     });
+    nextBtn.addEventListener("click", () => { pause(); advance(); });
+    rate.addEventListener("change", () => { if (playing) schedule(); });
+
   }
 
   function initMod1VarsWidget() {
     const box = document.getElementById("m1-vars-memory");
     if (!box) return;
-    const { escapeHtml, highlightPython } = PyBook;
+    const { escapeHtml } = PyBook;
     const gridEl = document.getElementById("m1-vars-grid");
     const codeEl = document.getElementById("m1-vars-code");
     const explainEl = document.getElementById("m1-vars-explain");
@@ -109,16 +138,15 @@
           "a = 10\nb = a",
           "Primero a y b apuntan exactamente al mismo objeto 10 en memoria..."
         );
-        registerTimeout(() => {
-          renderState(
-            [
-              { label: "b", obj: "10", varCls: "is-add", objCls: "is-add" },
-              { label: "a", obj: "20 (nuevo objeto)", varCls: "is-mod", objCls: "is-mod" }
-            ],
-            "a = 10\nb = a\na = 20",
-            "...luego a salta al nuevo objeto 20, mientras b sigue apuntando a 10."
-          );
-        }, 850);
+      } else if (step === "4") {
+        renderState(
+          [
+            { label: "a", obj: "20", varCls: "is-mod", objCls: "is-mod" },
+            { label: "b", obj: "10", varCls: "is-add", objCls: "is-add" },
+          ],
+          "a = 10\nb = a\na = 20",
+          "La etiqueta a ahora apunta al 20. La etiqueta b sigue apuntando al 10."
+        );
       } else {
         setInitial();
       }
@@ -143,11 +171,12 @@
 
     const render = () => {
       const txt = inputEl.value;
-      const len = txt.length;
+      const chars = Array.from(txt);
+      const len = chars.length;
       startRange.max = String(len);
       endRange.max = String(len);
-      let s = Math.min(Number(startRange.value), len);
-      let e = Math.min(Number(endRange.value), len);
+      const s = Math.min(Number(startRange.value), len);
+      const e = Math.min(Number(endRange.value), len);
       const step = stepSelect ? Number(stepSelect.value) : 1;
       startRange.value = String(s);
       endRange.value = String(e);
@@ -160,16 +189,16 @@
       if (step === -1) {
         for (let i = len - 1; i >= 0; i--) {
           pickedIndices.add(i);
-          slicedText += txt[i];
+          slicedText += chars[i];
         }
       } else {
         for (let i = s; i < e; i += step) {
           pickedIndices.add(i);
-          slicedText += txt[i];
+          slicedText += chars[i];
         }
       }
 
-      charsEl.innerHTML = len ? html`${[...txt]
+      charsEl.innerHTML = len ? html`${chars
             .map((ch, i) => {
               const sliced = pickedIndices.has(i);
               const glyph = ch === " " ? "␣" : ch;
@@ -182,9 +211,9 @@
             })}` : html`<div class="demo-code-line">"" (cadena vacía)</div>`;
 
       const sliceExpr = step === 1 ? `[${s}:${e}]` : step === -1 ? `[::-1]` : `[${s}:${e}:${step}]`;
-      codeEl.innerHTML = html.python(
-        `texto = ${JSON.stringify(txt)}\nresultado = texto${sliceExpr}  # -> ${JSON.stringify(slicedText)}`
-      );
+      codeEl.innerHTML = html.python(`texto${sliceExpr}`);
+      codeEl.append(" → " + JSON.stringify(slicedText));
+      startRange.disabled = endRange.disabled = step < 0;
     };
 
     box.addEventListener("click", (e) => {
