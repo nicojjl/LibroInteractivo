@@ -178,7 +178,36 @@
                     "10": "2 exclusiones claras + evidencia que haría reconsiderarlas."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Tabla Dado/Cuando/Entonces y ficha de alcance MVP (1 página)",
+                "autoChecks": "Cada criterio incluye precondición, acción y umbral/código HTTP verificable.",
+                "humanReview": "Distinción real entre evidencia del caso y supuestos; pertinencia de exclusiones MVP.",
+                "equivalentSolutions": "Válidos en formato tabla, Gherkin o lista numerada siempre que sean comprobables."
+              },
+              "calibratedPartial": {
+                "score": "15/30 pts",
+                "answer": "Actores: cliente y recepcionista. RF: el sistema permite reservar una hora. RNF: debe ser rápido y moderno. Fuera del MVP: programa de puntos.",
+                "breakdown": [
+                  {
+                    "criterion": "Actores y separación evidencia/supuestos",
+                    "awarded": 5,
+                    "reason": "Nombra 2 actores (falta el tercero, p. ej. dueño/administrador) y no vincula sus necesidades a la evidencia de choques."
+                  },
+                  {
+                    "criterion": "RF y RNF medibles",
+                    "awarded": 5,
+                    "reason": "El RF es comprensible pero omite la regla de conflicto (409); el RNF 'rápido y moderno' carece de umbral verificable."
+                  },
+                  {
+                    "criterion": "Alcance MVP y condición de revisión",
+                    "awarded": 5,
+                    "reason": "Excluye el programa de puntos, pero falta una segunda exclusión y la condición medible para reconsiderarla."
+                  }
+                ],
+                "howToReachFull": "Agregar el tercer actor con necesidad concreta, precisar HTTP 409 + umbral (ej. 390 px en ≤3 pasos o p95 < 400 ms) y sumar un disparador de revisión por hito."
+              },
+              "rubricMode": "observable-evidence-v1"
             },
             {
               "id": "m01a-d2",
@@ -224,7 +253,14 @@
                     "10": "Pasos exactos, salida esperada y criterio binario de aceptación."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Tabla Dado/Cuando/Entonces y ficha de alcance MVP (1 página)",
+                "autoChecks": "Cada criterio incluye precondición, acción y umbral/código HTTP verificable.",
+                "humanReview": "Distinción real entre evidencia del caso y supuestos; pertinencia de exclusiones MVP.",
+                "equivalentSolutions": "Válidos en formato tabla, Gherkin o lista numerada siempre que sean comprobables."
+              },
+              "rubricMode": "observable-evidence-v1"
             }
           ]
         },
@@ -379,7 +415,14 @@
                     "10": "Dos exclusiones claras + evidencia que reactivaría cada una."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Tabla Dado/Cuando/Entonces y ficha de alcance MVP (1 página)",
+                "autoChecks": "Cada criterio incluye precondición, acción y umbral/código HTTP verificable.",
+                "humanReview": "Distinción real entre evidencia del caso y supuestos; pertinencia de exclusiones MVP.",
+                "equivalentSolutions": "Válidos en formato tabla, Gherkin o lista numerada siempre que sean comprobables."
+              },
+              "rubricMode": "observable-evidence-v1"
             },
             {
               "id": "m01b-d2",
@@ -425,7 +468,14 @@
                     "10": "Pasos claros, resultado esperado y condición para aceptar."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Tabla Dado/Cuando/Entonces y ficha de alcance MVP (1 página)",
+                "autoChecks": "Cada criterio incluye precondición, acción y umbral/código HTTP verificable.",
+                "humanReview": "Distinción real entre evidencia del caso y supuestos; pertinencia de exclusiones MVP.",
+                "equivalentSolutions": "Válidos en formato tabla, Gherkin o lista numerada siempre que sean comprobables."
+              },
+              "rubricMode": "observable-evidence-v1"
             }
           ]
         }
@@ -609,7 +659,14 @@
                     "10": "Token opaco + HttpOnly + Secure + SameSite + revocación logout."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Traza HTTP/TLS anotada (cabeceras, códigos y etapa de fallo)",
+                "autoChecks": "Coherencia de etapas (DNS → TCP → TLS → HTTP) y atributos de cookie/estado.",
+                "humanReview": "Diagnóstico causal sin atribuir fallos de TLS o DNS a la capa equivocada.",
+                "equivalentSolutions": "Válido usar salida de curl -v, captura de DevTools Network o diagrama secuencial."
+              },
+              "rubricMode": "observable-evidence-v1"
             },
             {
               "id": "m02a-d2",
@@ -655,7 +712,14 @@
                     "10": "2 pruebas concretas verificando status y ausencia de cuerpo en 304."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Traza HTTP/TLS anotada (cabeceras, códigos y etapa de fallo)",
+                "autoChecks": "Coherencia de etapas (DNS → TCP → TLS → HTTP) y atributos de cookie/estado.",
+                "humanReview": "Diagnóstico causal sin atribuir fallos de TLS o DNS a la capa equivocada.",
+                "equivalentSolutions": "Válido usar salida de curl -v, captura de DevTools Network o diagrama secuencial."
+              },
+              "rubricMode": "observable-evidence-v1"
             }
           ]
         },
@@ -810,7 +874,14 @@
                     "10": "Cookie HttpOnly/Secure/SameSite o cabecera Authorization."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Traza HTTP/TLS anotada (cabeceras, códigos y etapa de fallo)",
+                "autoChecks": "Coherencia de etapas (DNS → TCP → TLS → HTTP) y atributos de cookie/estado.",
+                "humanReview": "Diagnóstico causal sin atribuir fallos de TLS o DNS a la capa equivocada.",
+                "equivalentSolutions": "Válido usar salida de curl -v, captura de DevTools Network o diagrama secuencial."
+              },
+              "rubricMode": "observable-evidence-v1"
             },
             {
               "id": "m02b-d2",
@@ -856,7 +927,14 @@
                     "10": "Verifica GET rechazado (405/404) y DELETE autorizado (200/204)."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Traza HTTP/TLS anotada (cabeceras, códigos y etapa de fallo)",
+                "autoChecks": "Coherencia de etapas (DNS → TCP → TLS → HTTP) y atributos de cookie/estado.",
+                "humanReview": "Diagnóstico causal sin atribuir fallos de TLS o DNS a la capa equivocada.",
+                "equivalentSolutions": "Válido usar salida de curl -v, captura de DevTools Network o diagrama secuencial."
+              },
+              "rubricMode": "observable-evidence-v1"
             }
           ]
         }
@@ -1040,7 +1118,14 @@
                     "10": "Justifica por qué descarta overflow:hidden o PNG frente a su opción."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Capturas a 390 px y 1280 px + registro de recorrido por teclado (Tab/Enter/Escape)",
+                "autoChecks": "scrollWidth <= innerWidth, áreas táctiles ≥44×44 px, <label for> y contraste ≥4.5:1.",
+                "humanReview": "Claridad de jerarquía visual, comunicación de estados más allá del color y foco lógico.",
+                "equivalentSolutions": "Equivalentes Flexbox o Grid; CSS nativo o utilidades siempre que cumplan el comportamiento."
+              },
+              "rubricMode": "observable-evidence-v1"
             },
             {
               "id": "m03a-d2",
@@ -1086,7 +1171,14 @@
                     "10": "Condición clara que bloquea aceptar la entrega si falla."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Capturas a 390 px y 1280 px + registro de recorrido por teclado (Tab/Enter/Escape)",
+                "autoChecks": "scrollWidth <= innerWidth, áreas táctiles ≥44×44 px, <label for> y contraste ≥4.5:1.",
+                "humanReview": "Claridad de jerarquía visual, comunicación de estados más allá del color y foco lógico.",
+                "equivalentSolutions": "Equivalentes Flexbox o Grid; CSS nativo o utilidades siempre que cumplan el comportamiento."
+              },
+              "rubricMode": "observable-evidence-v1"
             }
           ]
         },
@@ -1241,7 +1333,14 @@
                     "10": "Contraste >=4.5:1 + @media (prefers-reduced-motion: reduce)."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Capturas a 390 px y 1280 px + registro de recorrido por teclado (Tab/Enter/Escape)",
+                "autoChecks": "scrollWidth <= innerWidth, áreas táctiles ≥44×44 px, <label for> y contraste ≥4.5:1.",
+                "humanReview": "Claridad de jerarquía visual, comunicación de estados más allá del color y foco lógico.",
+                "equivalentSolutions": "Equivalentes Flexbox o Grid; CSS nativo o utilidades siempre que cumplan el comportamiento."
+              },
+              "rubricMode": "observable-evidence-v1"
             },
             {
               "id": "m03b-d2",
@@ -1287,7 +1386,14 @@
                     "10": "Condición medible que detiene publicación si se incumple."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Capturas a 390 px y 1280 px + registro de recorrido por teclado (Tab/Enter/Escape)",
+                "autoChecks": "scrollWidth <= innerWidth, áreas táctiles ≥44×44 px, <label for> y contraste ≥4.5:1.",
+                "humanReview": "Claridad de jerarquía visual, comunicación de estados más allá del color y foco lógico.",
+                "equivalentSolutions": "Equivalentes Flexbox o Grid; CSS nativo o utilidades siempre que cumplan el comportamiento."
+              },
+              "rubricMode": "observable-evidence-v1"
             }
           ]
         }
@@ -1471,7 +1577,14 @@
                     "10": "res.ok + AbortController + finally + justificación técnica framework."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Diff de código JS + salida de prueba de eventos, estado y errores",
+                "autoChecks": "Ausencia de innerHTML con entrada de usuario, arreglo fuente sin mutar y botón restaurado en finally.",
+                "humanReview": "Legibilidad de módulos, manejo real de estados de carga/error y justificación de no usar framework.",
+                "equivalentSolutions": "Válidos funciones puras con filter/map, clases ligeras o módulos ES equivalentes."
+              },
+              "rubricMode": "observable-evidence-v1"
             },
             {
               "id": "m04a-d2",
@@ -1517,7 +1630,14 @@
                     "10": "Condiciones binarias que aprueban o rechazan el PR."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Diff de código JS + salida de prueba de eventos, estado y errores",
+                "autoChecks": "Ausencia de innerHTML con entrada de usuario, arreglo fuente sin mutar y botón restaurado en finally.",
+                "humanReview": "Legibilidad de módulos, manejo real de estados de carga/error y justificación de no usar framework.",
+                "equivalentSolutions": "Válidos funciones puras con filter/map, clases ligeras o módulos ES equivalentes."
+              },
+              "rubricMode": "observable-evidence-v1"
             }
           ]
         },
@@ -1672,7 +1792,14 @@
                     "10": "Hash/History API que restaura vista y admite reload."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Diff de código JS + salida de prueba de eventos, estado y errores",
+                "autoChecks": "Ausencia de innerHTML con entrada de usuario, arreglo fuente sin mutar y botón restaurado en finally.",
+                "humanReview": "Legibilidad de módulos, manejo real de estados de carga/error y justificación de no usar framework.",
+                "equivalentSolutions": "Válidos funciones puras con filter/map, clases ligeras o módulos ES equivalentes."
+              },
+              "rubricMode": "observable-evidence-v1"
             },
             {
               "id": "m04b-d2",
@@ -1718,7 +1845,14 @@
                     "10": "Regla medible para rechazar el cambio si algo falla."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Diff de código JS + salida de prueba de eventos, estado y errores",
+                "autoChecks": "Ausencia de innerHTML con entrada de usuario, arreglo fuente sin mutar y botón restaurado en finally.",
+                "humanReview": "Legibilidad de módulos, manejo real de estados de carga/error y justificación de no usar framework.",
+                "equivalentSolutions": "Válidos funciones puras con filter/map, clases ligeras o módulos ES equivalentes."
+              },
+              "rubricMode": "observable-evidence-v1"
             }
           ]
         }
@@ -1902,7 +2036,14 @@
                     "10": "Streaming asíncrono o worker thread/cola + 500 genérico."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Contrato OpenAPI/JSON + salida de solicitudes válidas e inválidas (curl/test Node)",
+                "autoChecks": "Códigos 201/401/403/404/409/422, lista blanca de campos y sobre de error uniforme.",
+                "humanReview": "Semántica REST correcta, claridad de mensajes de error y ausencia de filtración de rutas internas.",
+                "equivalentSolutions": "Equivalentes Express, Fastify, HTTP nativo de Node o especificación OpenAPI comprobada."
+              },
+              "rubricMode": "observable-evidence-v1"
             },
             {
               "id": "m05a-d2",
@@ -1948,7 +2089,14 @@
                     "10": "Criterio claro que bloquea despliegue si cualquiera falla."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Contrato OpenAPI/JSON + salida de solicitudes válidas e inválidas (curl/test Node)",
+                "autoChecks": "Códigos 201/401/403/404/409/422, lista blanca de campos y sobre de error uniforme.",
+                "humanReview": "Semántica REST correcta, claridad de mensajes de error y ausencia de filtración de rutas internas.",
+                "equivalentSolutions": "Equivalentes Express, Fastify, HTTP nativo de Node o especificación OpenAPI comprobada."
+              },
+              "rubricMode": "observable-evidence-v1"
             }
           ]
         },
@@ -2103,7 +2251,14 @@
                     "10": "Coexistencia dual, actualización clientes y retiro tardío o /v2."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Contrato OpenAPI/JSON + salida de solicitudes válidas e inválidas (curl/test Node)",
+                "autoChecks": "Códigos 201/401/403/404/409/422, lista blanca de campos y sobre de error uniforme.",
+                "humanReview": "Semántica REST correcta, claridad de mensajes de error y ausencia de filtración de rutas internas.",
+                "equivalentSolutions": "Equivalentes Express, Fastify, HTTP nativo de Node o especificación OpenAPI comprobada."
+              },
+              "rubricMode": "observable-evidence-v1"
             },
             {
               "id": "m05b-d2",
@@ -2149,7 +2304,14 @@
                     "10": "Fallo de contrato bloquea publicación hasta corregir o versionar."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Contrato OpenAPI/JSON + salida de solicitudes válidas e inválidas (curl/test Node)",
+                "autoChecks": "Códigos 201/401/403/404/409/422, lista blanca de campos y sobre de error uniforme.",
+                "humanReview": "Semántica REST correcta, claridad de mensajes de error y ausencia de filtración de rutas internas.",
+                "equivalentSolutions": "Equivalentes Express, Fastify, HTTP nativo de Node o especificación OpenAPI comprobada."
+              },
+              "rubricMode": "observable-evidence-v1"
             }
           ]
         }
@@ -2333,7 +2495,36 @@
                     "10": "Ubicación separada, cifrado, alertas y restore en entorno limpio."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "DDL/índices + salida de prueba concurrente (Promise.all o transacción real)",
+                "autoChecks": "Restricción única parcial en CONFIRMED que produce exactamente 1 éxito y rechazo 409 en choques.",
+                "humanReview": "Idempotencia del backfill, snapshot histórico y viabilidad real de rollback.",
+                "equivalentSolutions": "Equivalente índice único parcial en PostgreSQL/SQLite o partialFilterExpression en MongoDB."
+              },
+              "calibratedPartial": {
+                "score": "15/30 pts",
+                "answer": "Para evitar reservas duplicadas haría un SELECT/findOne antes de insertar y, si está libre, guardaría la reserva. Usaría un índice normal en roomId.",
+                "breakdown": [
+                  {
+                    "criterion": "Criterio 1",
+                    "awarded": 5,
+                    "reason": "Identifica la necesidad de verificar disponibilidad, pero leer-luego-escribir deja abierta la ventana de carrera concurrente."
+                  },
+                  {
+                    "criterion": "Criterio 2",
+                    "awarded": 5,
+                    "reason": "Propone un índice, pero no es único ni parcial sobre status='CONFIRMED', por lo que no impide duplicados."
+                  },
+                  {
+                    "criterion": "Criterio 3",
+                    "awarded": 5,
+                    "reason": "No muestra cómo mapear el error de clave duplicada a 409 Conflict ni cómo verificarlo bajo Promise.all."
+                  }
+                ],
+                "howToReachFull": "Declarar índice único parcial en (roomId, date, slot) con status='CONFIRMED', capturar E11000/23505 devolviendo 409 y demostrarlo con 10 POST simultáneos."
+              },
+              "rubricMode": "observable-evidence-v1"
             },
             {
               "id": "m06a-d2",
@@ -2379,7 +2570,14 @@
                     "10": "Restauración en DB limpia validando conteos y lectura real."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "DDL/índices + salida de prueba concurrente (Promise.all o transacción real)",
+                "autoChecks": "Restricción única parcial en CONFIRMED que produce exactamente 1 éxito y rechazo 409 en choques.",
+                "humanReview": "Idempotencia del backfill, snapshot histórico y viabilidad real de rollback.",
+                "equivalentSolutions": "Equivalente índice único parcial en PostgreSQL/SQLite o partialFilterExpression en MongoDB."
+              },
+              "rubricMode": "observable-evidence-v1"
             }
           ]
         },
@@ -2534,7 +2732,14 @@
                     "10": "Backfill reejecutable, backup externo y vuelta atrás segura."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "DDL/índices + salida de prueba concurrente (Promise.all o transacción real)",
+                "autoChecks": "Restricción única parcial en CONFIRMED que produce exactamente 1 éxito y rechazo 409 en choques.",
+                "humanReview": "Idempotencia del backfill, snapshot histórico y viabilidad real de rollback.",
+                "equivalentSolutions": "Equivalente índice único parcial en PostgreSQL/SQLite o partialFilterExpression en MongoDB."
+              },
+              "rubricMode": "observable-evidence-v1"
             },
             {
               "id": "m06b-d2",
@@ -2580,7 +2785,14 @@
                     "10": "Solo retira fecha_txt cuando ningún cliente lo lee."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "DDL/índices + salida de prueba concurrente (Promise.all o transacción real)",
+                "autoChecks": "Restricción única parcial en CONFIRMED que produce exactamente 1 éxito y rechazo 409 en choques.",
+                "humanReview": "Idempotencia del backfill, snapshot histórico y viabilidad real de rollback.",
+                "equivalentSolutions": "Equivalente índice único parcial en PostgreSQL/SQLite o partialFilterExpression en MongoDB."
+              },
+              "rubricMode": "observable-evidence-v1"
             }
           ]
         }
@@ -2764,7 +2976,14 @@
                     "10": "onSaveInstanceState/ViewModel + permiso contextual sin crash."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Diagrama/código de capas (Repository + mapper) + salida de test unitario JUnit/equivalente",
+                "autoChecks": "Uso de dp/sp, manejo seguro de nulos y degradación sin crash al negar permisos opcionales.",
+                "humanReview": "Separación clara entre UI y dominio; criterio realista de canal (web/PWA vs nativo).",
+                "equivalentSolutions": "Equivalentes Java o Kotlin, XML o Jetpack Compose mientras mantengan testabilidad."
+              },
+              "rubricMode": "observable-evidence-v1"
             },
             {
               "id": "m07a-d2",
@@ -2810,7 +3029,14 @@
                     "10": "Cualquier crash o duplicado bloquea la entrega."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Diagrama/código de capas (Repository + mapper) + salida de test unitario JUnit/equivalente",
+                "autoChecks": "Uso de dp/sp, manejo seguro de nulos y degradación sin crash al negar permisos opcionales.",
+                "humanReview": "Separación clara entre UI y dominio; criterio realista de canal (web/PWA vs nativo).",
+                "equivalentSolutions": "Equivalentes Java o Kotlin, XML o Jetpack Compose mientras mantengan testabilidad."
+              },
+              "rubricMode": "observable-evidence-v1"
             }
           ]
         },
@@ -2965,7 +3191,14 @@
                     "10": "optString/default en mapper + invariantes en constructor."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Diagrama/código de capas (Repository + mapper) + salida de test unitario JUnit/equivalente",
+                "autoChecks": "Uso de dp/sp, manejo seguro de nulos y degradación sin crash al negar permisos opcionales.",
+                "humanReview": "Separación clara entre UI y dominio; criterio realista de canal (web/PWA vs nativo).",
+                "equivalentSolutions": "Equivalentes Java o Kotlin, XML o Jetpack Compose mientras mantengan testabilidad."
+              },
+              "rubricMode": "observable-evidence-v1"
             },
             {
               "id": "m07b-d2",
@@ -3011,7 +3244,14 @@
                     "10": "Criterio reproducible para aprobar o devolver."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Diagrama/código de capas (Repository + mapper) + salida de test unitario JUnit/equivalente",
+                "autoChecks": "Uso de dp/sp, manejo seguro de nulos y degradación sin crash al negar permisos opcionales.",
+                "humanReview": "Separación clara entre UI y dominio; criterio realista de canal (web/PWA vs nativo).",
+                "equivalentSolutions": "Equivalentes Java o Kotlin, XML o Jetpack Compose mientras mantengan testabilidad."
+              },
+              "rubricMode": "observable-evidence-v1"
             }
           ]
         }
@@ -3195,7 +3435,14 @@
                     "10": "Índice único + etiqueta 'Pendiente de confirmación'."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Traza de red con corte/timeout + captura de estados vacío, carga y pendiente",
+                "autoChecks": "Reuso de Idempotency-Key tras timeout, validación de 2xx/Content-Type y cola local intacta antes del 2xx.",
+                "humanReview": "Veracidad de los mensajes mostrados al usuario ante fallo o sincronización pendiente.",
+                "equivalentSolutions": "Equivalentes Room/SQLite local o cola persistida en disco siempre que sea durable."
+              },
+              "rubricMode": "observable-evidence-v1"
             },
             {
               "id": "m08a-d2",
@@ -3241,7 +3488,14 @@
                     "10": "Duplicado o pérdida silenciosa rechaza la entrega."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Traza de red con corte/timeout + captura de estados vacío, carga y pendiente",
+                "autoChecks": "Reuso de Idempotency-Key tras timeout, validación de 2xx/Content-Type y cola local intacta antes del 2xx.",
+                "humanReview": "Veracidad de los mensajes mostrados al usuario ante fallo o sincronización pendiente.",
+                "equivalentSolutions": "Equivalentes Room/SQLite local o cola persistida en disco siempre que sea durable."
+              },
+              "rubricMode": "observable-evidence-v1"
             }
           ]
         },
@@ -3396,7 +3650,14 @@
                     "10": "UUID por intención persistido y deduplicado en servidor."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Traza de red con corte/timeout + captura de estados vacío, carga y pendiente",
+                "autoChecks": "Reuso de Idempotency-Key tras timeout, validación de 2xx/Content-Type y cola local intacta antes del 2xx.",
+                "humanReview": "Veracidad de los mensajes mostrados al usuario ante fallo o sincronización pendiente.",
+                "equivalentSolutions": "Equivalentes Room/SQLite local o cola persistida en disco siempre que sea durable."
+              },
+              "rubricMode": "observable-evidence-v1"
             },
             {
               "id": "m08b-d2",
@@ -3442,7 +3703,14 @@
                     "10": "Criterio medible de rechazo."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Traza de red con corte/timeout + captura de estados vacío, carga y pendiente",
+                "autoChecks": "Reuso de Idempotency-Key tras timeout, validación de 2xx/Content-Type y cola local intacta antes del 2xx.",
+                "humanReview": "Veracidad de los mensajes mostrados al usuario ante fallo o sincronización pendiente.",
+                "equivalentSolutions": "Equivalentes Room/SQLite local o cola persistida en disco siempre que sea durable."
+              },
+              "rubricMode": "observable-evidence-v1"
             }
           ]
         }
@@ -3626,7 +3894,14 @@
                     "10": "Separa cambios en PRs pequeños y fija DoD con checks verdes."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Diff revisado, salida de git status/revert y checklist DoD ejecutado",
+                "autoChecks": "Sin secretos ni archivos locales en el commit; suite ejecutada con salida registrada.",
+                "humanReview": "Priorización de hallazgos (seguridad antes que estilo) y rigor al validar cambios asistidos por IA.",
+                "equivalentSolutions": "Equivalentes git revert o PR de reversión; cualquier plantilla ADR/DoD concisa y trazable."
+              },
+              "rubricMode": "observable-evidence-v1"
             },
             {
               "id": "m09a-d2",
@@ -3672,7 +3947,14 @@
                     "10": "Diff limpio, salida de pruebas reales y pendientes explícitos."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Diff revisado, salida de git status/revert y checklist DoD ejecutado",
+                "autoChecks": "Sin secretos ni archivos locales en el commit; suite ejecutada con salida registrada.",
+                "humanReview": "Priorización de hallazgos (seguridad antes que estilo) y rigor al validar cambios asistidos por IA.",
+                "equivalentSolutions": "Equivalentes git revert o PR de reversión; cualquier plantilla ADR/DoD concisa y trazable."
+              },
+              "rubricMode": "observable-evidence-v1"
             }
           ]
         },
@@ -3827,7 +4109,14 @@
                     "10": "Diff leído + pruebas ejecutadas + lista de hallazgos."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Diff revisado, salida de git status/revert y checklist DoD ejecutado",
+                "autoChecks": "Sin secretos ni archivos locales en el commit; suite ejecutada con salida registrada.",
+                "humanReview": "Priorización de hallazgos (seguridad antes que estilo) y rigor al validar cambios asistidos por IA.",
+                "equivalentSolutions": "Equivalentes git revert o PR de reversión; cualquier plantilla ADR/DoD concisa y trazable."
+              },
+              "rubricMode": "observable-evidence-v1"
             },
             {
               "id": "m09b-d2",
@@ -3873,7 +4162,14 @@
                     "10": "Tests pasando, diff revisado y verificación accesible."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Diff revisado, salida de git status/revert y checklist DoD ejecutado",
+                "autoChecks": "Sin secretos ni archivos locales en el commit; suite ejecutada con salida registrada.",
+                "humanReview": "Priorización de hallazgos (seguridad antes que estilo) y rigor al validar cambios asistidos por IA.",
+                "equivalentSolutions": "Equivalentes git revert o PR de reversión; cualquier plantilla ADR/DoD concisa y trazable."
+              },
+              "rubricMode": "observable-evidence-v1"
             }
           ]
         }
@@ -4057,7 +4353,14 @@
                     "10": "Flujo real, reload, 390 px y 0 pageerror/console.error."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Salida de suite (unitaria, contrato o E2E en 390 px) + diff de regresión",
+                "autoChecks": "Test reproducible con reloj fijo, sin setTimeout ciego, 0 console.error y scrollWidth <= innerWidth.",
+                "humanReview": "Calidad de aserciones (prueban comportamiento real y no mocks congelados) y honestidad ante pendientes.",
+                "equivalentSolutions": "Equivalentes node:test, Jest, Vitest o Playwright siempre que fallen antes del fix."
+              },
+              "rubricMode": "observable-evidence-v1"
             },
             {
               "id": "m10a-d2",
@@ -4103,7 +4406,14 @@
                     "10": "Pasos reproducibles en entorno limpio sin depender del laptop."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Salida de suite (unitaria, contrato o E2E en 390 px) + diff de regresión",
+                "autoChecks": "Test reproducible con reloj fijo, sin setTimeout ciego, 0 console.error y scrollWidth <= innerWidth.",
+                "humanReview": "Calidad de aserciones (prueban comportamiento real y no mocks congelados) y honestidad ante pendientes.",
+                "equivalentSolutions": "Equivalentes node:test, Jest, Vitest o Playwright siempre que fallen antes del fix."
+              },
+              "rubricMode": "observable-evidence-v1"
             }
           ]
         },
@@ -4258,7 +4568,14 @@
                     "10": "Falla sin fix y pasa con '2,5' y entradas inválidas."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Salida de suite (unitaria, contrato o E2E en 390 px) + diff de regresión",
+                "autoChecks": "Test reproducible con reloj fijo, sin setTimeout ciego, 0 console.error y scrollWidth <= innerWidth.",
+                "humanReview": "Calidad de aserciones (prueban comportamiento real y no mocks congelados) y honestidad ante pendientes.",
+                "equivalentSolutions": "Equivalentes node:test, Jest, Vitest o Playwright siempre que fallen antes del fix."
+              },
+              "rubricMode": "observable-evidence-v1"
             },
             {
               "id": "m10b-d2",
@@ -4304,7 +4621,14 @@
                     "10": "Condición explícita para detener publicación."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Salida de suite (unitaria, contrato o E2E en 390 px) + diff de regresión",
+                "autoChecks": "Test reproducible con reloj fijo, sin setTimeout ciego, 0 console.error y scrollWidth <= innerWidth.",
+                "humanReview": "Calidad de aserciones (prueban comportamiento real y no mocks congelados) y honestidad ante pendientes.",
+                "equivalentSolutions": "Equivalentes node:test, Jest, Vitest o Playwright siempre que fallen antes del fix."
+              },
+              "rubricMode": "observable-evidence-v1"
             }
           ]
         }
@@ -4488,7 +4812,14 @@
                     "10": "Logs estructurados sin PII/secretos + solo campos necesarios."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Diff de remediación + evidencia de rotación/mínimo privilegio + registro de incidentes",
+                "autoChecks": "Sin contraseñas/tokens en logs o URLs, puertos internos cerrados y hashing lento con salt.",
+                "humanReview": "Orden correcto de respuesta (revocar/rotar antes de limpiar historial) y minimización de datos.",
+                "equivalentSolutions": "Equivalentes Argon2id, scrypt o bcrypt; cookies HttpOnly/Secure o Authorization Bearer."
+              },
+              "rubricMode": "observable-evidence-v1"
             },
             {
               "id": "m11a-d2",
@@ -4534,7 +4865,14 @@
                     "10": "Cualquier secreto o clave en logs bloquea la entrega."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Diff de remediación + evidencia de rotación/mínimo privilegio + registro de incidentes",
+                "autoChecks": "Sin contraseñas/tokens en logs o URLs, puertos internos cerrados y hashing lento con salt.",
+                "humanReview": "Orden correcto de respuesta (revocar/rotar antes de limpiar historial) y minimización de datos.",
+                "equivalentSolutions": "Equivalentes Argon2id, scrypt o bcrypt; cookies HttpOnly/Secure o Authorization Bearer."
+              },
+              "rubricMode": "observable-evidence-v1"
             }
           ]
         },
@@ -4689,7 +5027,14 @@
                     "10": "Semillas sintéticas .example y política de retención."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Diff de remediación + evidencia de rotación/mínimo privilegio + registro de incidentes",
+                "autoChecks": "Sin contraseñas/tokens en logs o URLs, puertos internos cerrados y hashing lento con salt.",
+                "humanReview": "Orden correcto de respuesta (revocar/rotar antes de limpiar historial) y minimización de datos.",
+                "equivalentSolutions": "Equivalentes Argon2id, scrypt o bcrypt; cookies HttpOnly/Secure o Authorization Bearer."
+              },
+              "rubricMode": "observable-evidence-v1"
             },
             {
               "id": "m11b-d2",
@@ -4735,7 +5080,14 @@
                     "10": "Criterio reproducible para aprobar."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Diff de remediación + evidencia de rotación/mínimo privilegio + registro de incidentes",
+                "autoChecks": "Sin contraseñas/tokens en logs o URLs, puertos internos cerrados y hashing lento con salt.",
+                "humanReview": "Orden correcto de respuesta (revocar/rotar antes de limpiar historial) y minimización de datos.",
+                "equivalentSolutions": "Equivalentes Argon2id, scrypt o bcrypt; cookies HttpOnly/Secure o Authorization Bearer."
+              },
+              "rubricMode": "observable-evidence-v1"
             }
           ]
         }
@@ -4919,7 +5271,14 @@
                     "10": "Alertas 50/80/100%, RPO/RTO claros y plan de rollback."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Salida de /api/health, log correlacionado con requestId y resultado de rollback/restauración",
+                "autoChecks": "p95 medido, presupuesto de assets respetado y restauración de respaldo verificada.",
+                "humanReview": "Alertas accionables sin ruido y coherencia entre objetivos RPO/RTO y plan operativo.",
+                "equivalentSolutions": "Equivalentes logs JSON con Pino/Winston/nativo o scripts propios de smoke/rollback."
+              },
+              "rubricMode": "observable-evidence-v1"
             },
             {
               "id": "m12a-d2",
@@ -4965,7 +5324,14 @@
                     "10": "Umbral exacto de 5xx/p95 que activa reversión inmediata."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Salida de /api/health, log correlacionado con requestId y resultado de rollback/restauración",
+                "autoChecks": "p95 medido, presupuesto de assets respetado y restauración de respaldo verificada.",
+                "humanReview": "Alertas accionables sin ruido y coherencia entre objetivos RPO/RTO y plan operativo.",
+                "equivalentSolutions": "Equivalentes logs JSON con Pino/Winston/nativo o scripts propios de smoke/rollback."
+              },
+              "rubricMode": "observable-evidence-v1"
             }
           ]
         },
@@ -5120,7 +5486,14 @@
                     "10": "Separa logs informativos de alertas sostenidas 5xx/p95."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Salida de /api/health, log correlacionado con requestId y resultado de rollback/restauración",
+                "autoChecks": "p95 medido, presupuesto de assets respetado y restauración de respaldo verificada.",
+                "humanReview": "Alertas accionables sin ruido y coherencia entre objetivos RPO/RTO y plan operativo.",
+                "equivalentSolutions": "Equivalentes logs JSON con Pino/Winston/nativo o scripts propios de smoke/rollback."
+              },
+              "rubricMode": "observable-evidence-v1"
             },
             {
               "id": "m12b-d2",
@@ -5166,7 +5539,14 @@
                     "10": "Smoke test /health + 5xx estabilizado."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Salida de /api/health, log correlacionado con requestId y resultado de rollback/restauración",
+                "autoChecks": "p95 medido, presupuesto de assets respetado y restauración de respaldo verificada.",
+                "humanReview": "Alertas accionables sin ruido y coherencia entre objetivos RPO/RTO y plan operativo.",
+                "equivalentSolutions": "Equivalentes logs JSON con Pino/Winston/nativo o scripts propios de smoke/rollback."
+              },
+              "rubricMode": "observable-evidence-v1"
             }
           ]
         }
@@ -5350,7 +5730,14 @@
                     "10": "Costos fijos / margen unitario correcto con sensibilidad."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Tabla de costos/margen verificada + embudo de conversión y guion de entrevista de hechos",
+                "autoChecks": "Cálculo aritmético exacto de margen de contribución y punto de equilibrio con soporte incluido.",
+                "humanReview": "Preguntas sin sesgo de cortesía y lectura realista de retención, churn y competencia manual.",
+                "equivalentSolutions": "Equivalentes hoja de cálculo, tabla Markdown o script de verificación numérica."
+              },
+              "rubricMode": "observable-evidence-v1"
             },
             {
               "id": "m13a-d2",
@@ -5396,7 +5783,14 @@
                     "10": "Cambio específico + meta medible + tiempo de evaluación."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Tabla de costos/margen verificada + embudo de conversión y guion de entrevista de hechos",
+                "autoChecks": "Cálculo aritmético exacto de margen de contribución y punto de equilibrio con soporte incluido.",
+                "humanReview": "Preguntas sin sesgo de cortesía y lectura realista de retención, churn y competencia manual.",
+                "equivalentSolutions": "Equivalentes hoja de cálculo, tabla Markdown o script de verificación numérica."
+              },
+              "rubricMode": "observable-evidence-v1"
             }
           ]
         },
@@ -5551,7 +5945,14 @@
                     "10": "Demo en vivo + piloto acotado con métrica observable."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Tabla de costos/margen verificada + embudo de conversión y guion de entrevista de hechos",
+                "autoChecks": "Cálculo aritmético exacto de margen de contribución y punto de equilibrio con soporte incluido.",
+                "humanReview": "Preguntas sin sesgo de cortesía y lectura realista de retención, churn y competencia manual.",
+                "equivalentSolutions": "Equivalentes hoja de cálculo, tabla Markdown o script de verificación numérica."
+              },
+              "rubricMode": "observable-evidence-v1"
             },
             {
               "id": "m13b-d2",
@@ -5597,7 +5998,14 @@
                     "10": "Pregunta causa de baja + acción por tipo de motivo + métrica 30d."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Tabla de costos/margen verificada + embudo de conversión y guion de entrevista de hechos",
+                "autoChecks": "Cálculo aritmético exacto de margen de contribución y punto de equilibrio con soporte incluido.",
+                "humanReview": "Preguntas sin sesgo de cortesía y lectura realista de retención, churn y competencia manual.",
+                "equivalentSolutions": "Equivalentes hoja de cálculo, tabla Markdown o script de verificación numérica."
+              },
+              "rubricMode": "observable-evidence-v1"
             }
           ]
         }
@@ -5781,7 +6189,14 @@
                     "10": "Contexto, 2 opciones, elección, limitación y disparador."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Plan de hitos verificables + ADR + guion/video de demo (caso feliz + error 409) del commit actual",
+                "autoChecks": "Cada hito tiene fecha, riesgo y criterio medible; demo reproducible en local sin Wi-Fi.",
+                "humanReview": "Solidez técnica al admitir límites no medidos y asumir responsabilidad sobre código generado.",
+                "equivalentSolutions": "Equivalentes presentación breve, README ejecutivo o demo grabada del mismo SHA."
+              },
+              "rubricMode": "observable-evidence-v1"
             },
             {
               "id": "m14a-d2",
@@ -5827,7 +6242,14 @@
                     "10": "Margen/soporte/equilibrio y honestidad ante lo no probado."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Plan de hitos verificables + ADR + guion/video de demo (caso feliz + error 409) del commit actual",
+                "autoChecks": "Cada hito tiene fecha, riesgo y criterio medible; demo reproducible en local sin Wi-Fi.",
+                "humanReview": "Solidez técnica al admitir límites no medidos y asumir responsabilidad sobre código generado.",
+                "equivalentSolutions": "Equivalentes presentación breve, README ejecutivo o demo grabada del mismo SHA."
+              },
+              "rubricMode": "observable-evidence-v1"
             }
           ]
         },
@@ -5982,7 +6404,14 @@
                     "10": "Manual corto, variables requeridas (sin valores), backups y pendientes."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Plan de hitos verificables + ADR + guion/video de demo (caso feliz + error 409) del commit actual",
+                "autoChecks": "Cada hito tiene fecha, riesgo y criterio medible; demo reproducible en local sin Wi-Fi.",
+                "humanReview": "Solidez técnica al admitir límites no medidos y asumir responsabilidad sobre código generado.",
+                "equivalentSolutions": "Equivalentes presentación breve, README ejecutivo o demo grabada del mismo SHA."
+              },
+              "rubricMode": "observable-evidence-v1"
             },
             {
               "id": "m14b-d2",
@@ -6028,7 +6457,14 @@
                     "10": "Explica campos excluidos, logs sanitizados y pendientes honestos."
                   }
                 }
-              ]
+              ],
+              "evidenceSpec": {
+                "artifact": "Plan de hitos verificables + ADR + guion/video de demo (caso feliz + error 409) del commit actual",
+                "autoChecks": "Cada hito tiene fecha, riesgo y criterio medible; demo reproducible en local sin Wi-Fi.",
+                "humanReview": "Solidez técnica al admitir límites no medidos y asumir responsabilidad sobre código generado.",
+                "equivalentSolutions": "Equivalentes presentación breve, README ejecutivo o demo grabada del mismo SHA."
+              },
+              "rubricMode": "observable-evidence-v1"
             }
           ]
         }

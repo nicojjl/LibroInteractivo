@@ -150,7 +150,10 @@ async function main() {
     assert.equal(afterSubmit.length, 1, "Entrega simultánea debe consumir un solo intento");
     assert.equal(afterSubmit[0].estado, "entregado");
     const winningForm = afterSubmit[0].revision === 2 ? "B" : "A";
-    const expectedScore = winningForm === "A" ? 10 : 0;
+    const evData = JSON.parse(fs.readFileSync(path.join(ROOT, "tel335/data/evaluaciones.json"), "utf8"));
+    const m01Exam = evData.evaluations.find((e) => e.id === EXAM_ID);
+    const slot0CorrectId = m01Exam.versions[winningForm].mcQuestions[0].options.find((o) => o.ok).id;
+    const expectedScore = chosenVal === slot0CorrectId ? 10 : 0;
     const finalTotal = afterSubmit[0].total;
     assert.equal(finalTotal, expectedScore, `Puntaje esperado para Forma ${winningForm} con opción '${chosenVal}' es ${expectedScore}/40`);
     assert.equal(JSON.parse(afterSubmit[0].codigos[4]).text, devText, "El texto guardado en pestaña 2 debe quedar congelado en el intento entregado");

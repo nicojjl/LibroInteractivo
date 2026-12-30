@@ -64,11 +64,6 @@
     };
   }
 
-  function countKeywordHits(text, keywords) {
-    const norm = String(text || "").toLowerCase();
-    return (keywords || []).filter((kw) => norm.includes(String(kw).toLowerCase()));
-  }
-
   function getCompletedSet() {
     const raw = PyBook.storage?.get(PROGRESS_KEY, []);
     return new Set(Array.isArray(raw) ? raw : []);
@@ -1192,8 +1187,9 @@
       const devBlocks = devTs.map((t, dIdx) => {
         const slotIdx = mcQs.length + dIdx;
         const draft = readDraft(slotIdx);
-        const kwHits = countKeywordHits(draft.text, t.minKeywords);
         const hasCriteria = Array.isArray(t.criteria) && t.criteria.length > 0;
+        const evSpec = t.evidenceSpec && typeof t.evidenceSpec === "object" ? t.evidenceSpec : null;
+        const cal = t.calibratedPartial && typeof t.calibratedPartial === "object" ? t.calibratedPartial : null;
         const taskEval = calcTaskSelf(t, selfScores);
         const taskSelfPts = taskEval.pts;
         const legacyNote = taskEval.legacy
@@ -1202,15 +1198,37 @@
         const pendingNote = !taskEval.graded
           ? html`<p class="tel335-data-note">○ Pendiente de autoevaluación escrita.</p>`
           : "";
+        const evidenceHtml = evSpec
+          ? html`
+              <div class="tel335-evidence-spec">
+                <p><strong>Evidencia observable requerida:</strong> ${evSpec.artifact}</p>
+                <p><strong>Comprobación automática:</strong> ${evSpec.autoChecks}</p>
+                <p><strong>Revisión humana:</strong> ${evSpec.humanReview}</p>
+                <p><strong>Implementaciones equivalentes aceptadas:</strong> ${evSpec.equivalentSolutions}</p>
+              </div>
+            `
+          : "";
+        const calibratedHtml = cal
+          ? html`
+              <div class="tel335-data-note">
+                <p><strong>Ejemplo calibrado parcialmente correcto (${cal.score}):</strong> ${cal.answer}</p>
+                <ul>
+                  ${(cal.breakdown || []).map((b) => html`<li><strong>${b.criterion} (${b.awarded}/10):</strong> ${b.reason}</li>`)}
+                </ul>
+                <p><strong>Cómo subir a puntaje completo:</strong> ${cal.howToReachFull}</p>
+              </div>
+            `
+          : "";
         const rubricHtml = isReviewed
           ? html`
               <details class="tel335-details" open>
                 <summary>Autoevaluación (no automática) · Pauta de corrección (${taskSelfPts}/${t.points} pts)</summary>
                 <p><strong>Criterio completo:</strong> ${t.rubric}</p>
                 <p><em>${t.partialExample}</em></p>
+                ${evidenceHtml}
+                ${calibratedHtml}
                 ${legacyNote}
                 ${pendingNote}
-                <p><strong>Pista léxica automática (solo referencia):</strong> ${kwHits.length}/${(t.minKeywords || []).length} conceptos clave mencionados.</p>
                 ${hasCriteria
                   ? html`
                       <div class="tel335-rubric-grid">
