@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "aed-w4-arboles-grafos",
+  "title": "BST, AVL con rotaciones trazables, BFS/DFS desconectados y MST vs. Dijkstra",
+  "avlRotations": [
+    { "case": "LL", "insertOrder": [30, 20, 10], "expectedRoot": 20, "rotation": "rotación simple derecha en 30" },
+    { "case": "RR", "insertOrder": [10, 20, 30], "expectedRoot": 20, "rotation": "rotación simple izquierda en 10" },
+    { "case": "LR", "insertOrder": [30, 10, 20], "expectedRoot": 20, "rotation": "rotación izquierda en 10 + derecha en 30" },
+    { "case": "RL", "insertOrder": [10, 30, 20], "expectedRoot": 20, "rotation": "rotación derecha en 30 + izquierda en 10" }
+  ],
+  "mstVsShortestPath": {
+    "nodes": ["A", "B", "C", "D", "E"],
+    "edges": [
+      ["A", "B", 3],
+      ["B", "C", 3],
+      ["A", "C", 5],
+      ["D", "E", 2]
+    ],
+    "note": "Incluye empate de pesos (A-B=3, B-C=3) y componente desconectada (D-E). En la componente principal {A,B,C}: el árbol de expansión mínima (Kruskal) elige A-B y B-C (peso total 6; distancia A→C dentro del MST = 6), mientras el camino mínimo (Dijkstra) desde A a C elige la arista directa A-C (costo 5 < 6)."
+  }
+}
