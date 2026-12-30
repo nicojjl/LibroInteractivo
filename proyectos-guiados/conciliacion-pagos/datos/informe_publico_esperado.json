@@ -1,0 +1,21 @@
+{
+  "coincidencias": [
+    { "id": "V02", "monto": 500 }
+  ],
+  "ventas_sin_pago": [
+    { "id": "V03", "monto": 800 }
+  ],
+  "pagos_sin_venta": [
+    { "id": "P09", "monto": 700 }
+  ],
+  "diferencias": [
+    { "id": "V01", "venta": 1200, "pago": 1100, "diferencia": -100 }
+  ],
+  "duplicados": [
+    { "fuente": "ventas", "id": "V04", "lineas": [5, 6] }
+  ],
+  "filas_invalidas": [
+    { "fuente": "pagos", "linea": 6, "motivo": "monto inválido", "crudo": "V06,-50" },
+    { "fuente": "ventas", "linea": 7, "motivo": "monto inválido", "crudo": "V05,abc" }
+  ]
+}
