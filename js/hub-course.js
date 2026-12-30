@@ -1,6 +1,5 @@
-/* Motor diferido compartido para:
- *   - linux (Linux y operación de servicios)
- *   - elec  (Electrónica digital)
+/* Motor diferido para linux (Linux y operación de servicios).
+ * Electrónica digital fue retirada; los enlaces antiguos #elec-* muestran aviso de retiro.
  * Reutiliza componentes, variables de tema y almacenamiento aislado pybook_<id>_progress_v1.
  */
 (function () {
@@ -9,7 +8,6 @@
   const PyBook = (window.PyBook = window.PyBook || {});
   const COURSE_NAMES = {
     linux: "Linux y operación de servicios",
-    elec: "Electrónica digital",
   };
   const modCache = new Map();
   const examCache = new Map();
@@ -439,8 +437,35 @@
     article.textContent = ""; article.appendChild(shell);
   }
 
+  function renderRetiredElec(article, id) {
+    const shell = el("div", { class: "hub-shell" }, [
+      el("div", { class: "hub-hero" }, [
+        el("span", { class: "hub-kicker", text: "Curso retirado" }),
+        el("h1", { text: "Electrónica digital fue retirado" }),
+        el("p", { text: `El enlace antiguo (#${id}) corresponde a un curso retirado de LibroInteractivo. El historial se conserva en Git y los respaldos de los demás cursos siguen siendo compatibles.` }),
+        el("div", { class: "hub-nav-footer" }, [
+          el("a", { class: "hub-btn hub-btn-primary", href: "#portada", text: "← Volver a la portada" }),
+        ]),
+      ]),
+    ]);
+    article.textContent = "";
+    article.appendChild(shell);
+  }
+
   async function renderHubRoute(id, token) {
-    const m = /^(linux|elec)-/.exec(id || "");
+    if (/^elec-/.test(id || "")) {
+      await loadCss("css/hub-courses.css");
+      const ctx = PyBook._ctx, article = ctx?.els?.article;
+      if (!article || (token !== undefined && token !== ctx.activeRenderToken)) return;
+      ctx.currentChapterId = id;
+      setTopbar("Curso retirado · Electrónica digital");
+      setPrevNext(null, null);
+      renderRetiredElec(article, id);
+      PyBook.nav?.renderSidebar?.();
+      window.scrollTo({ top: 0, behavior: "auto" });
+      return;
+    }
+    const m = /^(linux)-/.exec(id || "");
     if (!m) return;
     const course = m[1];
     await loadCss("css/hub-courses.css");
@@ -471,7 +496,7 @@
 
   function toggleHubComplete() {
     const id = PyBook._ctx?.currentChapterId || "";
-    const m = /^(linux|elec)-m\d+-l\d+$/.exec(id);
+    const m = /^(linux)-m\d+-l\d+$/.exec(id);
     if (!m) return false;
     const c = m[1], s = getDone(c), added = !s.has(id);
     if (added) s.add(id); else s.delete(id);
@@ -484,5 +509,4 @@
   PyBook._ensureHubCatalog = ensureHubCatalog;
   PyBook._toggleHubComplete = toggleHubComplete;
   PyBook._renderLinuxOutline = (cat) => renderOutline("linux", cat);
-  PyBook._renderElecOutline = (cat) => renderOutline("elec", cat);
 })();

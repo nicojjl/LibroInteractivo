@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "9b370dfe56";
+const CACHE_VERSION = "a1d2076a37";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -40,7 +40,7 @@ const PRECACHE_SHELL = [
   "js/app/certamen.js?v=6f159c1d",
   "js/app/html.js?v=0f1fdb13",
   "js/app/nav.js?v=8e9550b5",
-  "js/app/progress.js?v=3fe7e881",
+  "js/app/progress.js?v=57fc7ff4",
   "js/app/render.js?v=d5cd3f4f",
   "js/app/search.js?v=48432bcd",
   "js/app/theme.js?v=ce82f99a",

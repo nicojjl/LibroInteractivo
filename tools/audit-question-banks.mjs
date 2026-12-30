@@ -141,7 +141,6 @@ const report = [
   ...collectCourseModuleQuizzes("db", "BD · práctica"),
   ...collectCourseModuleQuizzes("aed", "AED · práctica"),
   ...collectCourseModuleQuizzes("linux", "Linux · práctica"),
-  ...collectCourseModuleQuizzes("elec", "Elec · práctica"),
   ...collectCourseModuleQuizzes("redes", "Redes · práctica"),
   ...collectRedesGuides(),
   ...collectTel335Practice(),

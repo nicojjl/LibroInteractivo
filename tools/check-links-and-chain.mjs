@@ -22,7 +22,7 @@ const tel335 = JSON.parse(fs.readFileSync(path.join(ROOT, "tel335/data/catalog.j
 validIds.add(tel335.welcomeId);
 const redes = JSON.parse(fs.readFileSync(path.join(ROOT, "redes/data/catalog.json"), "utf8"));
 validIds.add(redes.welcomeId);
-for (const c of ["db", "ia", "aed", "linux", "elec"]) {
+for (const c of ["db", "ia", "aed", "linux"]) {
   const f = path.join(ROOT, c, "data/catalog.json");
   if (fs.existsSync(f)) validIds.add(JSON.parse(fs.readFileSync(f, "utf8")).welcomeId);
 }
