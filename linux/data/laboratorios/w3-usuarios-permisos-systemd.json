@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "linux-w3-usuarios-permisos-systemd",
+  "title": "Carpeta compartida (SGID 2770), permisos mínimos y unidad systemd (NexoAPI)",
+  "environmentNote": "Salidas de systemd/sudo simuladas y verificadas lógicamente; para ejecutarlas en vivo se requiere Linux/VM con systemd (no disponible en este runner Windows).",
+  "sharedFolder": {
+    "path": "/srv/nexo-compartido",
+    "owner": "root",
+    "group": "nexo-ops",
+    "mode": "2770",
+    "whySgid": "El bit SGID (2xxx) hace que los archivos nuevos hereden automáticamente el grupo nexo-ops, evitando que solo quien los creó pueda leerlos o editarlos.",
+    "checksByUser": [
+      { "user": "ana", "groups": ["nexo-ops"], "canRead": true, "canWrite": true, "canEnter": true },
+      { "user": "nexo", "groups": ["nexo", "nexo-ops"], "canRead": true, "canWrite": true, "canEnter": true },
+      { "user": "invitado", "groups": ["invitado"], "canRead": false, "canWrite": false, "canEnter": false }
+    ]
+  },
+  "systemdUnit": {
+    "path": "/etc/systemd/system/nexoapi.service",
+    "content": "[Unit]\nDescription=NexoAPI servicio interno de practica\nAfter=network-online.target\nWants=network-online.target\n\n[Service]\nType=simple\nUser=nexo\nGroup=nexo\nWorkingDirectory=/srv/nexo\nEnvironmentFile=/etc/nexo/nexo.env\nExecStart=/usr/bin/node /srv/nexo/server.js\nRestart=on-failure\nRestartSec=5\nNoNewPrivileges=true\nProtectSystem=strict\nReadWritePaths=/var/lib/nexo\n\n[Install]\nWantedBy=multi-user.target"
+  },
+  "operations": [
+    { "cmd": "systemctl status nexoapi.service", "requiresRoot": false, "purpose": "Ver estado, PID y últimas líneas." },
+    { "cmd": "journalctl -u nexoapi.service -n 50 --no-pager", "requiresRoot": false, "note": "Normal si el usuario pertenece al grupo systemd-journal/adm.", "purpose": "Leer causa raíz en logs." },
+    { "cmd": "chown root:nexo /etc/nexo/nexo.env && chmod 640 /etc/nexo/nexo.env", "requiresRoot": true, "purpose": "Aplicar mínimo privilegio al archivo de entorno." },
+    { "cmd": "systemctl daemon-reload && systemctl restart nexoapi.service", "requiresRoot": true, "purpose": "Recargar unidad modificada y recuperar el servicio." }
+  ]
+}
