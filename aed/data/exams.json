@@ -28,7 +28,11 @@
           ],
           "answer": "a"
         }
-      ]
+      ],
+      "format": "mixto-traza-justificacion-implementacion",
+      "traceTask": "Cuenta exactamente cuántas comparaciones realiza un doble bucle (0 <= i < j < n) para n=1, n=4 y n=8.",
+      "justificationTask": "Demuestra c1, c2 y n0 para 3n²+5n+2 ∈ Θ(n²) y explica por qué un cronómetro en n=20 puede engañar.",
+      "implementationTask": "Escribe count_pairs(n) y comprueba la razón count_pairs(400)/count_pairs(200) ≈ 4."
     },
     {
       "id": "aed-m02-examen",
@@ -57,7 +61,11 @@
           ],
           "answer": "b"
         }
-      ]
+      ],
+      "format": "mixto-traza-justificacion-implementacion",
+      "traceTask": "Traza paso a paso una ColaCircular(cap=2): enqueue(T1), enqueue(T2), dequeue(), enqueue(T3), enqueue(T4).",
+      "justificationTask": "Justifica por qué deque/cola circular gana a list.pop(0) para FIFO y por qué MinHeap con secuencia resuelve desempates.",
+      "implementationTask": "Implementa ColaCircular con crecimiento automático y manejo de cola vacía (IndexError)."
     },
     {
       "id": "aed-m03-examen",
@@ -86,7 +94,11 @@
           ],
           "answer": "c"
         }
-      ]
+      ],
+      "format": "mixto-traza-justificacion-implementacion",
+      "traceTask": "Traza cubetas de TablaHash(cap=4) al insertar 'A', 'E', 'I' con h(k)=ord(k[0])%4 y luego 'M' (resize).",
+      "justificationTask": "Explica cómo el factor de carga > 0.75 y la calidad del hash evitan degradación a O(n).",
+      "implementationTask": "Implementa TablaHash con encadenamiento, sobrescritura de duplicados y _resize() al duplicar."
     },
     {
       "id": "aed-m04-examen",
@@ -115,7 +127,11 @@
           ],
           "answer": "a"
         }
-      ]
+      ],
+      "format": "mixto-traza-justificacion-implementacion",
+      "traceTask": "Traza búsqueda binaria [lo, mid, hi] buscando 13 en [2, 5, 8, 13, 21] y buscando 14 (ausente).",
+      "justificationTask": "Compara cuándo ordenar para bisect frente a búsqueda lineal única y por qué importa estabilidad con empates.",
+      "implementationTask": "Implementa búsqueda binaria iterativa devolviendo índice o -1 sin desbordar índices."
     },
     {
       "id": "aed-m05-examen",
@@ -144,7 +160,11 @@
           ],
           "answer": "b"
         }
-      ]
+      ],
+      "format": "mixto-traza-justificacion-implementacion",
+      "traceTask": "Traza BFS/DFS desde A en A-B(3), B-C(3), A-C(5), D-E(2) y señala qué nodos quedan inalcanzables.",
+      "justificationTask": "Explica por qué Kruskal MST (A→C cuesta 6) diverge de Dijkstra (A→C cuesta 5) en el mismo grafo.",
+      "implementationTask": "Implementa Kruskal o Dijkstra con heapq/desempate determinista y prueba con componente desconectada."
     },
     {
       "id": "aed-m06-examen",
@@ -173,7 +193,11 @@
           ],
           "answer": "c"
         }
-      ]
+      ],
+      "format": "mixto-traza-justificacion-implementacion",
+      "traceTask": "Construye la tabla dp[0..6] y choice[0..6] para monedas [1, 3, 4] y target=6; reconstruye la lista exacta.",
+      "justificationTask": "Contrasta voraz en [1,5,10,25] target=30 (óptimo) vs [1,3,4] target=6 (falla: 3 vs 2).",
+      "implementationTask": "Implementa cambio_dp(coins, target) validando 0..18 contra oráculo BFS y target=5000 en <200 ms."
     },
     {
       "id": "aed-examen-final",
@@ -225,7 +249,11 @@
           ],
           "answer": "a"
         }
-      ]
+      ],
+      "format": "mixto-traza-justificacion-implementacion",
+      "traceTask": "Traza la divergencia MST vs Dijkstra y la tabla DP [1,3,4] target=6 mostrando estado y reconstrucción.",
+      "justificationTask": "Justifica elección de estructura y técnica algorítmica considerando escala, estabilidad y desempates.",
+      "implementationTask": "Entrega función verificable con casos pequeños (oráculo), caso borde vacío/imposible y caso grande acotado."
     }
   ]
 }

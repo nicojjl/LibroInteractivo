@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "id": "aed-w5-voraces-dp",
+  "title": "Voraces (éxito vs. fallo), DP con reconstrucción, oráculo y presupuesto",
+  "greedyComparison": {
+    "works": { "coins": [1, 5, 10, 25], "target": 30, "greedy": [25, 5], "optimal": [25, 5], "why": "Sistema canónico: la elección local mayor nunca bloquea una combinación más corta." },
+    "fails": { "coins": [1, 3, 4], "target": 6, "greedy": [4, 1, 1], "optimal": [3, 3], "why": "Elegir 4 primero obliga a completar con 1+1 (3 monedas) cuando 3+3 usa solo 2." }
+  },
+  "dpSpec": {
+    "state": "dp[x] = mínimo número de monedas para formar exactamente el monto x (0 ≤ x ≤ target).",
+    "base": "dp[0] = 0; dp[x] = +∞ para x > 0.",
+    "transition": "dp[x] = min(dp[x - c] + 1) para toda moneda c ≤ x con dp[x - c] < +∞.",
+    "reconstruction": "choice[x] guarda la última moneda c usada para alcanzar dp[x]; retroceder x ← x - choice[x] hasta x = 0 reconstruye la solución exacta.",
+    "oracleStrategy": "Casos pequeños (0..18) validados contra un oráculo BFS independiente; caso grande (target=5000) ejecutado bajo presupuesto de 200 ms.",
+    "judgeReuse": "Reutiliza el patrón del juez Python existente (js/judge.js) evaluando función, salida y límites con casos ocultos verificables."
+  }
+}
