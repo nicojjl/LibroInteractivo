@@ -8,7 +8,7 @@
   },
   "chapters": {
     "portada": {
-      "htmlSha256": "d081bfae9a9b5f2774a04bcb81e850586ff32523a65252946fb3224c80ce02e0",
+      "htmlSha256": "e23e3dae4b4359c5404d58844176137714caefbc870edf77a7e7027efae96361",
       "widgets": []
     },
     "m0-leccion-1": {
@@ -4242,6 +4242,7 @@
       ":root[data-motion-off] *",
       ":root[data-motion-off] *::after",
       ":root[data-motion-off] *::before",
+      ":root[data-motion=\"off\"] .chapter-nav > ul > .course-panel-open > .nav-children",
       ":where(button",
       "> ul > .nav-group > .nav-children",
       "[aria-disabled=\"true\"])",
@@ -4255,6 +4256,7 @@
       "[data-motion-off] *",
       "[data-motion-off] *::after",
       "[data-motion-off] *::before",
+      "[data-motion=\"off\"] .chapter-nav > ul > .course-panel-open > .nav-children",
       "[data-opt-math])",
       "[data-opt-observation]):focus-visible",
       "[data-sidebar-density=\"compact\"] .chapter-nav .nav-course-root > .nav-row",

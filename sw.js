@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "9ebb4a49dc";
+const CACHE_VERSION = "22b4bbde11";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -35,7 +35,7 @@ const PRECACHE_SHELL = [
   "css/pasos-idea.css?v=5de9d75e",
   "css/ui-shell.css?v=0d2752fd",
   "data/glossary.json",
-  "data/manifest.js?v=4a96b61f",
+  "data/manifest.js?v=c11ee9b5",
   "index.html",
   "js/app/certamen.js?v=6f159c1d",
   "js/app/html.js?v=0f1fdb13",
@@ -592,7 +592,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/exercises/mod-9.js?v=305c02c7",
   "data/exercises/mportafolio.js?v=f8cdd7e7",
   "data/exercises/mweb.js?v=ee6193d6",
-  "data/intro.js?v=f0848c22",
+  "data/intro.js?v=6c6604d9",
   "data/mod0.js?v=96182f60",
   "data/mod10_part1.js?v=74560d2b",
   "data/mod10_part2.js?v=6919d99f",
@@ -629,7 +629,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod_portafolio.js?v=4ff98032",
   "data/mod_web.js?v=b01fa03f",
   "data/python-transfer.json",
-  "data/search-index.json?v=7f56ab2d",
+  "data/search-index.json?v=420a3652",
   "data/solutions/mauto.js?v=fbfe1094",
   "data/solutions/mdatos.js?v=0f583876",
   "data/solutions/mdb.js?v=db6491f0",
