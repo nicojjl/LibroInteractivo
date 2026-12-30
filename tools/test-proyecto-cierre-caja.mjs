@@ -66,6 +66,22 @@ try {
   assert.match(await page.textContent(".proy-hero"), /4 ventas, total 20000 y promedio 5000\.00/);
   assert.ok(await page.locator('#nav-children-track-proyectos a[href="#proy-cierre-caja"]').count() >= 1, "Debe aparecer en Python -> Proyectos guiados");
 
+  // 1b. Comprobación anti-regresión: nunca fondo claro con texto claro en Oscuro (coal)
+  await page.evaluate(() => document.documentElement.setAttribute("data-theme", "coal"));
+  const coalCheck = await page.evaluate(() => {
+    const parse = (s) => { const m = s.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/); return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : [0, 0, 0]; };
+    const lum = ([r, g, b]) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+    return [".proy-hero", ".proy-card", ".proy-step", ".proy-btn"].map((sel) => {
+      const cs = getComputedStyle(document.querySelector(sel));
+      return { sel, lBg: lum(parse(cs.backgroundColor)), lFg: lum(parse(cs.color)) };
+    });
+  });
+  for (const r of coalCheck) {
+    assert.ok(!(r.lBg > 0.5 && r.lFg > 0.5), `Fondo claro + texto claro en ${r.sel} (coal)`);
+    assert.ok(r.lBg < 0.25, `Superficie demasiado clara en ${r.sel} (coal): lBg=${r.lBg}`);
+  }
+  await page.evaluate(() => document.documentElement.setAttribute("data-theme", "paper"));
+
   // 2. Descargable ZIP existe y responde 200
   const zipResp = await page.request.get(`http://127.0.0.1:${server.address().port}/assets/proyectos/cierre-caja-restaurante.zip`);
   assert.equal(zipResp.status(), 200);
