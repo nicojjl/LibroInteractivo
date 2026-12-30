@@ -20,7 +20,8 @@
       "collocation": "Hello my name",
       "wordFamily": "hello (interj/n), greeting (n), greet (v)",
       "exampleEs": "Hola, mi nombre es Clara.",
-      "equivalentEs": "Hola"
+      "equivalentEs": "Hola",
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-002",
@@ -32,7 +33,8 @@
       "collocation": "Goodbye see you",
       "wordFamily": "goodbye (interj/n), farewell (n)",
       "exampleEs": "¡Adiós, nos vemos mañana en la mañana!",
-      "equivalentEs": "Adiós"
+      "equivalentEs": "Adiós",
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-003",
@@ -44,7 +46,8 @@
       "collocation": "door please",
       "wordFamily": "please (adv/v), pleasant (adj), pleasure (n)",
       "exampleEs": "Abre la puerta, por favor.",
-      "equivalentEs": "por favor"
+      "equivalentEs": "por favor",
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-004",
@@ -55,7 +58,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Thank you for",
       "exampleEs": "Gracias por tu ayuda hoy.",
-      "equivalentEs": "Gracias"
+      "equivalentEs": "Gracias",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-005",
@@ -67,7 +72,8 @@
       "collocation": "Sorry I am",
       "wordFamily": "sorry (adj), sorrow (n), sorrowful (adj)",
       "exampleEs": "Perdón, llego cinco minutos tarde.",
-      "equivalentEs": "Perdón"
+      "equivalentEs": "Perdón",
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-006",
@@ -78,7 +84,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Yes I like",
       "exampleEs": "Sí, me gusta el té con limón.",
-      "equivalentEs": "Sí"
+      "equivalentEs": "Sí",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-007",
@@ -89,7 +97,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "No I do",
       "exampleEs": "No, no tengo auto.",
-      "equivalentEs": "No"
+      "equivalentEs": "No",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-008",
@@ -100,7 +110,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "first name",
       "exampleEs": "¿Cuál es tu primer nombre?",
-      "equivalentEs": "nombre"
+      "equivalentEs": "nombre",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-009",
@@ -111,7 +123,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "best friend",
       "exampleEs": "Daniel es mi mejor amigo.",
-      "equivalentEs": "amigo"
+      "equivalentEs": "amigo",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-010",
@@ -123,7 +137,8 @@
       "collocation": "My family lives in",
       "wordFamily": "fami (adj), family (adv), faminess (n)",
       "exampleEs": "Mi familia vive en un pueblo pequeño.",
-      "equivalentEs": "familia"
+      "equivalentEs": "familia",
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-011",
@@ -134,7 +149,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "My mother cooks dinner",
       "exampleEs": "Mi mamá cocina la cena a las siete.",
-      "equivalentEs": "mamá"
+      "equivalentEs": "mamá",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-012",
@@ -145,7 +162,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "My father works in",
       "exampleEs": "Mi papá trabaja en un hospital.",
-      "equivalentEs": "papá"
+      "equivalentEs": "papá",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-013",
@@ -156,7 +175,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "younger brother plays football",
       "exampleEs": "Su hermano menor juega fútbol.",
-      "equivalentEs": "hermano"
+      "equivalentEs": "hermano",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-014",
@@ -167,7 +188,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "My sister studies art",
       "exampleEs": "Mi hermana estudia arte en la universidad.",
-      "equivalentEs": "hermana"
+      "equivalentEs": "hermana",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-015",
@@ -178,7 +201,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "The teacher writes on",
       "exampleEs": "El profesor escribe en la pizarra.",
-      "equivalentEs": "profesor"
+      "equivalentEs": "profesor",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-016",
@@ -189,7 +214,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Today is a",
       "exampleEs": "Hoy es un lunes soleado.",
-      "equivalentEs": "Hoy"
+      "equivalentEs": "Hoy",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-017",
@@ -200,7 +227,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "class tomorrow",
       "exampleEs": "Mañana tenemos clase de inglés.",
-      "equivalentEs": "Mañana"
+      "equivalentEs": "Mañana",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-018",
@@ -211,7 +240,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Yesterday I walked",
       "exampleEs": "Ayer caminé al mercado.",
-      "equivalentEs": "Ayer"
+      "equivalentEs": "Ayer",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-019",
@@ -222,7 +253,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "every morning",
       "exampleEs": "Tomo café todas las mañanas.",
-      "equivalentEs": "mañanas"
+      "equivalentEs": "mañanas",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-020",
@@ -233,7 +266,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the afternoon",
       "exampleEs": "Ella lee en la tarde.",
-      "equivalentEs": "tarde"
+      "equivalentEs": "tarde",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-021",
@@ -244,7 +279,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the evening",
       "exampleEs": "Vemos una película en la noche.",
-      "equivalentEs": "noche"
+      "equivalentEs": "noche",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-022",
@@ -256,7 +293,9 @@
       "collocation": "Good night sleep well",
       "exampleEs": "Buenas noches, que duermas bien.",
       "equivalentEs": "noches",
-      "translationNote": "En la despedida 'Good night', en español se usa la forma plural 'Buenas noches'."
+      "translationNote": "En la despedida 'Good night', en español se usa la forma plural 'Buenas noches'.",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-023",
@@ -267,7 +306,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "a week",
       "exampleEs": "Hay siete días en una semana.",
-      "equivalentEs": "semana"
+      "equivalentEs": "semana",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-024",
@@ -278,7 +319,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "first month of the",
       "exampleEs": "Enero es el primer mes del año.",
-      "equivalentEs": "mes"
+      "equivalentEs": "mes",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-025",
@@ -289,7 +332,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "This year I want",
       "exampleEs": "Este año quiero aprender inglés.",
-      "equivalentEs": "año"
+      "equivalentEs": "año",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-026",
@@ -300,7 +345,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "one hour",
       "exampleEs": "El viaje en bus dura una hora.",
-      "equivalentEs": "hora"
+      "equivalentEs": "hora",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-027",
@@ -311,7 +358,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "one minute please",
       "exampleEs": "Espera un minuto, por favor.",
-      "equivalentEs": "minuto"
+      "equivalentEs": "minuto",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-028",
@@ -322,7 +371,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "leave now",
       "exampleEs": "Estoy listo para salir ahora.",
-      "equivalentEs": "ahora"
+      "equivalentEs": "ahora",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-029",
@@ -333,7 +384,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "He always arrives on",
       "exampleEs": "Él siempre llega a tiempo.",
-      "equivalentEs": "siempre"
+      "equivalentEs": "siempre",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-030",
@@ -344,7 +397,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "They never eat fast",
       "exampleEs": "Ellos nunca comen comida rápida.",
-      "equivalentEs": "nunca"
+      "equivalentEs": "nunca",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-031",
@@ -355,7 +410,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Their house has a",
       "exampleEs": "Su casa tiene un jardín verde.",
-      "equivalentEs": "casa"
+      "equivalentEs": "casa",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-032",
@@ -366,7 +423,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "My room is clean",
       "exampleEs": "Mi habitación está limpia y luminosa.",
-      "equivalentEs": "habitación"
+      "equivalentEs": "habitación",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-033",
@@ -377,7 +436,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the kitchen",
       "exampleEs": "La leche está en la cocina.",
-      "equivalentEs": "cocina"
+      "equivalentEs": "cocina",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-034",
@@ -388,7 +449,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "to bed at ten",
       "exampleEs": "Me voy a la cama a las diez en punto.",
-      "equivalentEs": "cama"
+      "equivalentEs": "cama",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-035",
@@ -399,7 +462,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "this chair",
       "exampleEs": "Por favor, siéntate en esta silla.",
-      "equivalentEs": "silla"
+      "equivalentEs": "silla",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-036",
@@ -410,7 +475,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the table",
       "exampleEs": "Las llaves están sobre la mesa.",
-      "equivalentEs": "mesa"
+      "equivalentEs": "mesa",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-037",
@@ -421,7 +488,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the window for fresh",
       "exampleEs": "Abre la ventana para que entre aire fresco.",
-      "equivalentEs": "ventana"
+      "equivalentEs": "ventana",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-038",
@@ -432,7 +501,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "front door quietly",
       "exampleEs": "Cierra la puerta de entrada sin hacer ruido.",
-      "equivalentEs": "puerta"
+      "equivalentEs": "puerta",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-039",
@@ -443,7 +514,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "house key",
       "exampleEs": "No puedo encontrar la llave de mi casa.",
-      "equivalentEs": "llave"
+      "equivalentEs": "llave",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-040",
@@ -454,7 +527,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "your bag",
       "exampleEs": "Guarda tu cuaderno dentro de tu bolso.",
-      "equivalentEs": "bolso"
+      "equivalentEs": "bolso",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-041",
@@ -465,7 +540,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "This book is easy",
       "exampleEs": "Este libro es fácil de leer.",
-      "equivalentEs": "libro"
+      "equivalentEs": "libro",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-042",
@@ -476,7 +553,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "blue pen",
       "exampleEs": "¿Tienes un bolígrafo azul?",
-      "equivalentEs": "bolígrafo"
+      "equivalentEs": "bolígrafo",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-043",
@@ -487,7 +566,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "My phone battery is",
       "exampleEs": "La batería de mi teléfono está baja.",
-      "equivalentEs": "teléfono"
+      "equivalentEs": "teléfono",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-044",
@@ -498,7 +579,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the clock on the",
       "exampleEs": "Mira el reloj en la pared.",
-      "equivalentEs": "reloj"
+      "equivalentEs": "reloj",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-045",
@@ -509,7 +592,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the light in the",
       "exampleEs": "Enciende la luz del pasillo.",
-      "equivalentEs": "luz"
+      "equivalentEs": "luz",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-046",
@@ -520,7 +605,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "of water",
       "exampleEs": "Tomo un vaso de agua.",
-      "equivalentEs": "agua"
+      "equivalentEs": "agua",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-047",
@@ -531,7 +618,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "fresh bread every day",
       "exampleEs": "Compramos pan fresco todos los días.",
-      "equivalentEs": "pan"
+      "equivalentEs": "pan",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-048",
@@ -542,7 +631,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "cold milk in her",
       "exampleEs": "Ella le pone leche fría a su té.",
-      "equivalentEs": "leche"
+      "equivalentEs": "leche",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-049",
@@ -553,7 +644,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "black coffee at work",
       "exampleEs": "Él toma café negro en el trabajo.",
-      "equivalentEs": "café"
+      "equivalentEs": "café",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-050",
@@ -564,7 +657,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "of tea",
       "exampleEs": "¿Te gustaría una taza de té?",
-      "equivalentEs": "té"
+      "equivalentEs": "té",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-051",
@@ -575,7 +670,9 @@
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "collocation": "red apple for lunch",
       "exampleEs": "Como una manzana roja de almuerzo.",
-      "equivalentEs": "manzana"
+      "equivalentEs": "manzana",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-052",
@@ -586,7 +683,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "cook rice with vegetables",
       "exampleEs": "Cocinamos arroz con verduras.",
-      "equivalentEs": "arroz"
+      "equivalentEs": "arroz",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-053",
@@ -599,7 +698,10 @@
       "equivalentEs": "huevos",
       "matchForms": [
         "eggs"
-      ]
+      ],
+      "collocation": "have eggs for breakfast / boiled egg",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-054",
@@ -610,7 +712,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "and cheese",
       "exampleEs": "Este sándwich tiene tomate y queso.",
-      "equivalentEs": "queso"
+      "equivalentEs": "queso",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-055",
@@ -621,7 +725,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "grilled fish on Friday",
       "exampleEs": "Ellos comen pescado a la plancha los viernes.",
-      "equivalentEs": "pescado"
+      "equivalentEs": "pescado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-056",
@@ -632,7 +738,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Breakfast is at",
       "exampleEs": "El desayuno es a las siete y media.",
-      "equivalentEs": "desayuno"
+      "equivalentEs": "desayuno",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-057",
@@ -643,7 +751,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "for lunch",
       "exampleEs": "¿Qué quieres de almuerzo?",
-      "equivalentEs": "almuerzo"
+      "equivalentEs": "almuerzo",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-058",
@@ -655,7 +765,9 @@
       "collocation": "have dinner together at",
       "exampleEs": "Cenamos juntos en casa.",
       "equivalentEs": "Cenamos",
-      "translationNote": "En inglés la expresión 'have dinner' se traduce naturalmente con el verbo 'cenar'."
+      "translationNote": "En inglés la expresión 'have dinner' se traduce naturalmente con el verbo 'cenar'.",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-059",
@@ -666,7 +778,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "without sugar",
       "exampleEs": "Tomo mi café sin azúcar.",
-      "equivalentEs": "azúcar"
+      "equivalentEs": "azúcar",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-060",
@@ -677,7 +791,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the salt please",
       "exampleEs": "Pásame la sal, por favor.",
-      "equivalentEs": "sal"
+      "equivalentEs": "sal",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-061",
@@ -688,7 +804,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "this street",
       "exampleEs": "Mi escuela está en esta calle.",
-      "equivalentEs": "calle"
+      "equivalentEs": "calle",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-062",
@@ -699,7 +817,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "big city",
       "exampleEs": "Santiago es una ciudad muy grande.",
-      "equivalentEs": "ciudad"
+      "equivalentEs": "ciudad",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-063",
@@ -710,7 +830,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "to school",
       "exampleEs": "Los niños caminan a la escuela.",
-      "equivalentEs": "escuela"
+      "equivalentEs": "escuela",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-064",
@@ -721,7 +843,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "to work by train",
       "exampleEs": "Ella va al trabajo en tren.",
-      "equivalentEs": "trabajo"
+      "equivalentEs": "trabajo",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-065",
@@ -733,7 +857,9 @@
       "collocation": "bread shop opens at",
       "exampleEs": "La panadería abre a las ocho.",
       "equivalentEs": "panadería",
-      "translationNote": "En este contexto, 'bread shop' equivale naturalmente a 'panadería'."
+      "translationNote": "En este contexto, 'bread shop' equivale naturalmente a 'panadería'.",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-066",
@@ -744,7 +870,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the market",
       "exampleEs": "Compramos fruta en el mercado.",
-      "equivalentEs": "mercado"
+      "equivalentEs": "mercado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-067",
@@ -755,7 +883,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "The hospital is near",
       "exampleEs": "El hospital está cerca del parque.",
-      "equivalentEs": "hospital"
+      "equivalentEs": "hospital",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-068",
@@ -766,7 +896,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the park on Sunday",
       "exampleEs": "La gente corre en el parque los domingos.",
-      "equivalentEs": "parque"
+      "equivalentEs": "parque",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-069",
@@ -777,7 +909,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the bus to the",
       "exampleEs": "Tomo el bus al centro.",
-      "equivalentEs": "bus"
+      "equivalentEs": "bus",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-070",
@@ -788,7 +922,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "The train leaves at",
       "exampleEs": "El tren sale a las nueve en punto.",
-      "equivalentEs": "tren"
+      "equivalentEs": "tren",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-071",
@@ -799,7 +935,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "small car",
       "exampleEs": "Mi tío maneja un auto pequeño.",
-      "equivalentEs": "auto"
+      "equivalentEs": "auto",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-072",
@@ -810,7 +948,9 @@
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "his bicycle to class",
       "exampleEs": "Él va en su bicicleta a clases.",
-      "equivalentEs": "bicicleta"
+      "equivalentEs": "bicicleta",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-073",
@@ -821,7 +961,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "train station",
       "exampleEs": "Nos vemos en la estación de tren.",
-      "equivalentEs": "estación"
+      "equivalentEs": "estación",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-074",
@@ -832,7 +974,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "bus ticket before boarding",
       "exampleEs": "Compra un pasaje de bus antes de subir.",
-      "equivalentEs": "pasaje"
+      "equivalentEs": "pasaje",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-075",
@@ -843,7 +987,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "a map of the",
       "exampleEs": "Necesitamos un mapa de la ciudad.",
-      "equivalentEs": "mapa"
+      "equivalentEs": "mapa",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-076",
@@ -854,7 +1000,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "We go to the",
       "exampleEs": "Vamos a la playa en verano.",
-      "equivalentEs": "Vamos"
+      "equivalentEs": "Vamos",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-077",
@@ -865,7 +1013,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Come here and",
       "exampleEs": "Ven acá y mira esta foto.",
-      "equivalentEs": "Ven"
+      "equivalentEs": "Ven",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-078",
@@ -876,7 +1026,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "can see the mountains",
       "exampleEs": "Puedo ver las montañas desde aquí.",
-      "equivalentEs": "ver"
+      "equivalentEs": "ver",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-079",
@@ -887,7 +1039,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Look at the",
       "exampleEs": "Mira el cielo azul hoy.",
-      "equivalentEs": "Mira"
+      "equivalentEs": "Mira",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-080",
@@ -898,7 +1052,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Listen carefully to",
       "exampleEs": "Escucha con atención el audio.",
-      "equivalentEs": "Escucha"
+      "equivalentEs": "Escucha",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-081",
@@ -909,7 +1065,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "you speak Spanish or",
       "exampleEs": "¿Hablas español o inglés?",
-      "equivalentEs": "Hablas"
+      "equivalentEs": "Hablas",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-082",
@@ -920,7 +1078,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "I read ten pages",
       "exampleEs": "Leo diez páginas todas las noches.",
-      "equivalentEs": "Leo"
+      "equivalentEs": "Leo",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-083",
@@ -931,7 +1091,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Write your answer",
       "exampleEs": "Escribe tu respuesta en el recuadro.",
-      "equivalentEs": "Escribe"
+      "equivalentEs": "Escribe",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-084",
@@ -943,7 +1105,9 @@
       "collocation": "We eat dinner at",
       "exampleEs": "Comemos a las ocho en punto.",
       "equivalentEs": "Comemos",
-      "translationNote": "En Chile y gran parte de Latinoamérica, 'comer' en la noche equivale a cenar."
+      "translationNote": "En Chile y gran parte de Latinoamérica, 'comer' en la noche equivale a cenar.",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-085",
@@ -954,7 +1118,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Drink plenty of",
       "exampleEs": "Toma mucha agua al caminar.",
-      "equivalentEs": "Toma"
+      "equivalentEs": "Toma",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-086",
@@ -965,7 +1131,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Cats sleep many hours",
       "exampleEs": "Los gatos duermen muchas horas al día.",
-      "equivalentEs": "duermen"
+      "equivalentEs": "duermen",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-087",
@@ -976,7 +1144,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "to buy a new",
       "exampleEs": "Necesito comprar un cuaderno nuevo.",
-      "equivalentEs": "comprar"
+      "equivalentEs": "comprar",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-088",
@@ -987,7 +1157,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "you help me with",
       "exampleEs": "¿Me puedes ayudar con este bolso?",
-      "equivalentEs": "ayudar"
+      "equivalentEs": "ayudar",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-089",
@@ -998,7 +1170,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "I like music and",
       "exampleEs": "Me gusta la música y las mañanas tranquilas.",
-      "equivalentEs": "gusta"
+      "equivalentEs": "gusta",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-090",
@@ -1009,7 +1183,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "They want a table",
       "exampleEs": "Ellos quieren una mesa cerca de la ventana.",
-      "equivalentEs": "quieren"
+      "equivalentEs": "quieren",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-091",
@@ -1020,7 +1196,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "very good idea",
       "exampleEs": "Esa es una muy buena idea.",
-      "equivalentEs": "buena"
+      "equivalentEs": "buena",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-092",
@@ -1031,7 +1209,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "is bad this afternoon",
       "exampleEs": "El clima está malo esta tarde.",
-      "equivalentEs": "malo"
+      "equivalentEs": "malo",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-093",
@@ -1042,7 +1222,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "a big apartment",
       "exampleEs": "Viven en un departamento grande.",
-      "equivalentEs": "grande"
+      "equivalentEs": "grande",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-094",
@@ -1053,7 +1235,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "a small dog at",
       "exampleEs": "Tengo un perro pequeño en casa.",
-      "equivalentEs": "pequeño"
+      "equivalentEs": "pequeño",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-095",
@@ -1064,7 +1248,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "a new pair of",
       "exampleEs": "Ella tiene un par de zapatos nuevos.",
-      "equivalentEs": "nuevos"
+      "equivalentEs": "nuevos",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-096",
@@ -1075,7 +1261,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "an old stone bridge",
       "exampleEs": "Este es un puente de piedra antiguo.",
-      "equivalentEs": "antiguo"
+      "equivalentEs": "antiguo",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-097",
@@ -1086,7 +1274,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "is hot",
       "exampleEs": "Ten cuidado, la sopa está caliente.",
-      "equivalentEs": "caliente"
+      "equivalentEs": "caliente",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-098",
@@ -1097,7 +1287,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "is cold outside in",
       "exampleEs": "Hace frío afuera en invierno.",
-      "equivalentEs": "frío"
+      "equivalentEs": "frío",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-099",
@@ -1108,7 +1300,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "very happy to see",
       "exampleEs": "Estoy muy feliz de verte.",
-      "equivalentEs": "feliz"
+      "equivalentEs": "feliz",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-100",
@@ -1119,7 +1313,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "quite easy",
       "exampleEs": "El primer ejercicio es bastante fácil.",
-      "equivalentEs": "fácil"
+      "equivalentEs": "fácil",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-101",
@@ -1130,7 +1326,9 @@
       "sourceList": "LibroInteractivo · Tema La casa (A1)",
       "collocation": "in the bedroom",
       "exampleEs": "El dormitorio tiene una ventana grande.",
-      "equivalentEs": "dormitorio"
+      "equivalentEs": "dormitorio",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-102",
@@ -1141,7 +1339,9 @@
       "sourceList": "LibroInteractivo · Tema La casa (A1)",
       "collocation": "clean bathroom",
       "exampleEs": "El baño está al lado del pasillo.",
-      "equivalentEs": "baño"
+      "equivalentEs": "baño",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-103",
@@ -1152,7 +1352,9 @@
       "sourceList": "LibroInteractivo · Tema La casa (A1)",
       "collocation": "in the living room",
       "exampleEs": "Vemos una película en la sala de estar.",
-      "equivalentEs": "sala de estar"
+      "equivalentEs": "sala de estar",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-104",
@@ -1163,7 +1365,9 @@
       "sourceList": "LibroInteractivo · Tema La casa (A1)",
       "collocation": "in the dining room",
       "exampleEs": "La cena está lista en el comedor.",
-      "equivalentEs": "comedor"
+      "equivalentEs": "comedor",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-105",
@@ -1174,7 +1378,9 @@
       "sourceList": "LibroInteractivo · Tema La casa (A1)",
       "collocation": "small garden",
       "exampleEs": "Las flores crecen en el jardín pequeño.",
-      "equivalentEs": "jardín"
+      "equivalentEs": "jardín",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-106",
@@ -1185,7 +1391,9 @@
       "sourceList": "LibroInteractivo · Tema La casa (A1)",
       "collocation": "in the hall",
       "exampleEs": "Deja tu abrigo en la entrada.",
-      "equivalentEs": "entrada"
+      "equivalentEs": "entrada",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-107",
@@ -1196,7 +1404,9 @@
       "sourceList": "LibroInteractivo · Tema La casa (A1)",
       "collocation": "on the balcony",
       "exampleEs": "Ella toma té en el balcón.",
-      "equivalentEs": "balcón"
+      "equivalentEs": "balcón",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-108",
@@ -1207,7 +1417,9 @@
       "sourceList": "LibroInteractivo · Tema La casa (A1)",
       "collocation": "on the sofa",
       "exampleEs": "Él lee un libro en el sofá.",
-      "equivalentEs": "sofá"
+      "equivalentEs": "sofá",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-109",
@@ -1218,7 +1430,9 @@
       "sourceList": "LibroInteractivo · Tema La casa (A1)",
       "collocation": "blue armchair",
       "exampleEs": "Mi abuelo se sienta en el sillón.",
-      "equivalentEs": "sillón"
+      "equivalentEs": "sillón",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-110",
@@ -1229,7 +1443,9 @@
       "sourceList": "LibroInteractivo · Tema La casa (A1)",
       "collocation": "at the desk",
       "exampleEs": "Mi cuaderno está sobre el escritorio.",
-      "equivalentEs": "escritorio"
+      "equivalentEs": "escritorio",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-111",
@@ -1240,7 +1456,9 @@
       "sourceList": "LibroInteractivo · Tema La casa (A1)",
       "collocation": "inside the wardrobe",
       "exampleEs": "Guarda tu chaqueta en el clóset.",
-      "equivalentEs": "clóset"
+      "equivalentEs": "clóset",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-112",
@@ -1251,7 +1469,9 @@
       "sourceList": "LibroInteractivo · Tema La casa (A1)",
       "collocation": "top shelf",
       "exampleEs": "El libro está en la repisa de arriba.",
-      "equivalentEs": "repisa"
+      "equivalentEs": "repisa",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-113",
@@ -1262,7 +1482,9 @@
       "sourceList": "LibroInteractivo · Tema La casa (A1)",
       "collocation": "kitchen cabinet",
       "exampleEs": "Las tazas están dentro del gabinete.",
-      "equivalentEs": "gabinete"
+      "equivalentEs": "gabinete",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-114",
@@ -1273,7 +1495,9 @@
       "sourceList": "LibroInteractivo · Tema La casa (A1)",
       "collocation": "wooden stool",
       "exampleEs": "Siéntate en el taburete cerca del mesón.",
-      "equivalentEs": "taburete"
+      "equivalentEs": "taburete",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-115",
@@ -1284,7 +1508,9 @@
       "sourceList": "LibroInteractivo · Tema La casa (A1)",
       "collocation": "desk lamp",
       "exampleEs": "Enciende la lámpara del escritorio.",
-      "equivalentEs": "lámpara"
+      "equivalentEs": "lámpara",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-116",
@@ -1295,7 +1521,9 @@
       "sourceList": "LibroInteractivo · Tema La casa (A1)",
       "collocation": "soft pillow",
       "exampleEs": "Esta almohada es muy suave.",
-      "equivalentEs": "almohada"
+      "equivalentEs": "almohada",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-117",
@@ -1306,7 +1534,9 @@
       "sourceList": "LibroInteractivo · Tema La casa (A1)",
       "collocation": "clean plate",
       "exampleEs": "Pon el pan tibio en un plato.",
-      "equivalentEs": "plato"
+      "equivalentEs": "plato",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-118",
@@ -1317,7 +1547,9 @@
       "sourceList": "LibroInteractivo · Tema La casa (A1)",
       "collocation": "cup of tea",
       "exampleEs": "Tomo té caliente en una taza azul.",
-      "equivalentEs": "taza"
+      "equivalentEs": "taza",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-119",
@@ -1328,7 +1560,9 @@
       "sourceList": "LibroInteractivo · Tema La casa (A1)",
       "collocation": "clean spoon",
       "exampleEs": "Usa una cuchara limpia para la sopa.",
-      "equivalentEs": "cuchara"
+      "equivalentEs": "cuchara",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-120",
@@ -1338,7 +1572,10 @@
       "example": "Take your blue coat because it is cold outside.",
       "exampleEs": "Lleva tu abrigo azul porque hace frío afuera.",
       "equivalentEs": "abrigo",
-      "collocation": "winter coat / put on a coat"
+      "collocation": "winter coat / put on a coat",
+      "sourceList": "LibroInteractivo · Temario interno A1 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-121",
@@ -1348,7 +1585,10 @@
       "example": "She wears a red scarf in winter.",
       "exampleEs": "Ella usa una bufanda roja en invierno.",
       "equivalentEs": "bufanda",
-      "collocation": "warm scarf / red scarf"
+      "collocation": "warm scarf / red scarf",
+      "sourceList": "LibroInteractivo · Temario interno A1 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-122",
@@ -1358,7 +1598,10 @@
       "example": "Bring an umbrella when it rains.",
       "exampleEs": "Trae un paraguas cuando llueva.",
       "equivalentEs": "paraguas",
-      "collocation": "yellow umbrella / open an umbrella"
+      "collocation": "yellow umbrella / open an umbrella",
+      "sourceList": "LibroInteractivo · Temario interno A1 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-123",
@@ -1368,7 +1611,10 @@
       "example": "These dark boots keep my feet dry.",
       "exampleEs": "Estas botas oscuras mantienen mis pies secos.",
       "equivalentEs": "botas",
-      "collocation": "rain boots / dark boots"
+      "collocation": "rain boots / dark boots",
+      "sourceList": "LibroInteractivo · Temario interno A1 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-124",
@@ -1378,7 +1624,10 @@
       "example": "Put on a hat on sunny days.",
       "exampleEs": "Ponte un sombrero en los días soleados.",
       "equivalentEs": "sombrero",
-      "collocation": "sun hat / warm hat"
+      "collocation": "sun hat / warm hat",
+      "sourceList": "LibroInteractivo · Temario interno A1 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-125",
@@ -1388,7 +1637,10 @@
       "example": "He wears a white shirt to class.",
       "exampleEs": "Él usa una camisa blanca para ir a clase.",
       "equivalentEs": "camisa",
-      "collocation": "white shirt / clean shirt"
+      "collocation": "white shirt / clean shirt",
+      "sourceList": "LibroInteractivo · Temario interno A1 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-126",
@@ -1398,7 +1650,10 @@
       "example": "That green dress is very light for summer.",
       "exampleEs": "Ese vestido verde es muy liviano para el verano.",
       "equivalentEs": "vestido",
-      "collocation": "green dress / summer dress"
+      "collocation": "green dress / summer dress",
+      "sourceList": "LibroInteractivo · Temario interno A1 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-127",
@@ -1408,7 +1663,10 @@
       "example": "Today is sunny and warm in the afternoon.",
       "exampleEs": "Hoy está soleado y cálido por la tarde.",
       "equivalentEs": "soleado",
-      "collocation": "sunny day / sunny afternoon"
+      "collocation": "sunny day / sunny afternoon",
+      "sourceList": "LibroInteractivo · Temario interno A1 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-128",
@@ -1418,7 +1676,10 @@
       "example": "It is a rainy Monday, so take the bus.",
       "exampleEs": "Es un lunes lluvioso, así que toma el bus.",
       "equivalentEs": "lluvioso",
-      "collocation": "rainy day / rainy morning"
+      "collocation": "rainy day / rainy morning",
+      "sourceList": "LibroInteractivo · Temario interno A1 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-129",
@@ -1431,7 +1692,10 @@
       "matchForms": [
         "red"
       ],
-      "collocation": "red scarf / red bag"
+      "collocation": "red scarf / red bag",
+      "sourceList": "LibroInteractivo · Temario interno A1 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-130",
@@ -1441,7 +1705,10 @@
       "example": "He buys a blue coat for winter.",
       "exampleEs": "Él compra un abrigo azul para el invierno.",
       "equivalentEs": "azul",
-      "collocation": "blue coat / blue sky"
+      "collocation": "blue coat / blue sky",
+      "sourceList": "LibroInteractivo · Temario interno A1 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-131",
@@ -1451,7 +1718,10 @@
       "example": "The park is very green after the rain.",
       "exampleEs": "El parque está muy verde después de la lluvia.",
       "equivalentEs": "verde",
-      "collocation": "green dress / green park"
+      "collocation": "green dress / green park",
+      "sourceList": "LibroInteractivo · Temario interno A1 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-132",
@@ -1461,7 +1731,10 @@
       "example": "Where is my yellow umbrella?",
       "exampleEs": "¿Dónde está mi paraguas amarillo?",
       "equivalentEs": "amarillo",
-      "collocation": "yellow umbrella / yellow sun"
+      "collocation": "yellow umbrella / yellow sun",
+      "sourceList": "LibroInteractivo · Temario interno A1 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-133",
@@ -1471,7 +1744,10 @@
       "example": "She has a white shirt on the chair.",
       "exampleEs": "Ella tiene una camisa blanca sobre la silla.",
       "equivalentEs": "blanca",
-      "collocation": "white shirt / white window"
+      "collocation": "white shirt / white window",
+      "sourceList": "LibroInteractivo · Temario interno A1 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-134",
@@ -1481,7 +1757,10 @@
       "example": "My black boots are near the door.",
       "exampleEs": "Mis botas negras están cerca de la puerta.",
       "equivalentEs": "negras",
-      "collocation": "black boots / black bag"
+      "collocation": "black boots / black bag",
+      "sourceList": "LibroInteractivo · Temario interno A1 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "a1v-135",
@@ -1491,7 +1770,10 @@
       "example": "Wear a warm hat when the wind is cold.",
       "exampleEs": "Usa un gorro abrigado cuando el viento esté frío.",
       "equivalentEs": "abrigado",
-      "collocation": "warm hat / warm water"
+      "collocation": "warm hat / warm water",
+      "sourceList": "LibroInteractivo · Temario interno A1 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     }
   ]
 }

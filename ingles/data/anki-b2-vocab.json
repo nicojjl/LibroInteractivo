@@ -21,7 +21,10 @@
       "equivalentEs": "reconoce",
       "matchForms": [
         "acknowledges"
-      ]
+      ],
+      "collocation": "acknowledge a limitation / acknowledge the mistake",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-002",
@@ -32,7 +35,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "planners advocate wider sidewalks",
       "exampleEs": "Los urbanistas promueven aceras más anchas cerca de los centros de transporte.",
-      "equivalentEs": "promueven"
+      "equivalentEs": "promueven",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-003",
@@ -43,7 +48,9 @@
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "collocation": "to allocate extra funds",
       "exampleEs": "El consejo decidió asignar fondos adicionales a las bibliotecas públicas.",
-      "equivalentEs": "asignar"
+      "equivalentEs": "asignar",
+      "wordFamily": "allocate (v), allocation (n), allocative (adj)",
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-004",
@@ -54,7 +61,9 @@
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "collocation": "somewhat ambiguous",
       "exampleEs": "La redacción de esa cláusula es algo ambigua.",
-      "equivalentEs": "ambigua"
+      "equivalentEs": "ambigua",
+      "wordFamily": "ambiguous (adj), ambiguously (adv), ambiguity (n)",
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-005",
@@ -65,7 +74,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Engineers anticipate higher demand",
       "exampleEs": "Los ingenieros prevén una mayor demanda durante los meses de invierno.",
-      "equivalentEs": "prevén"
+      "equivalentEs": "prevén",
+      "wordFamily": "anticipate (v), anticipation (n), anticipatory (adj)",
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-006",
@@ -76,7 +87,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "to assess the environmental",
       "exampleEs": "Necesitamos evaluar el impacto ambiental antes de construir.",
-      "equivalentEs": "evaluar"
+      "equivalentEs": "evaluar",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-007",
@@ -87,7 +100,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "not assume that every",
       "exampleEs": "No asumas que cada lector comparte los mismos conocimientos previos.",
-      "equivalentEs": "asumas"
+      "equivalentEs": "asumas",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-008",
@@ -98,7 +113,9 @@
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "collocation": "a coherent argument backed",
       "exampleEs": "Presentó un argumento coherente respaldado por evidencia clara.",
-      "equivalentEs": "coherente"
+      "equivalentEs": "coherente",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-009",
@@ -109,7 +126,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "a comprehensive overview of",
       "exampleEs": "La guía ofrece una visión general exhaustiva de las normas tributarias locales.",
-      "equivalentEs": "exhaustiva"
+      "equivalentEs": "exhaustiva",
+      "wordFamily": "comprehensive (adj), comprehensively (adv)",
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-010",
@@ -120,7 +139,9 @@
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "collocation": "measurements contradict our earlier",
       "exampleEs": "Las nuevas mediciones contradicen nuestra suposición anterior.",
-      "equivalentEs": "contradicen"
+      "equivalentEs": "contradicen",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-011",
@@ -131,7 +152,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "a controversial measure",
       "exampleEs": "El cobro por congestión resultó ser una medida polémica.",
-      "equivalentEs": "polémica"
+      "equivalentEs": "polémica",
+      "wordFamily": "controversial (adj), controversially (adv), controversy (n)",
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-012",
@@ -142,7 +165,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "transparent criteria",
       "exampleEs": "Selecciona la propuesta ganadora usando criterios transparentes.",
-      "equivalentEs": "criterios"
+      "equivalentEs": "criterios",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-013",
@@ -153,7 +178,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "is crucial for preventing",
       "exampleEs": "Las pruebas tempranas son cruciales para prevenir fallas costosas.",
-      "equivalentEs": "cruciales"
+      "equivalentEs": "cruciales",
+      "wordFamily": "crucial (adj), crucially (adv)",
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-014",
@@ -166,7 +193,10 @@
       "equivalentEs": "demuestra",
       "matchForms": [
         "demonstrates"
-      ]
+      ],
+      "collocation": "demonstrate a link / clearly demonstrate",
+      "wordFamily": "demonstrate (v), demonstration (n), demonstrative (adj)",
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-015",
@@ -177,7 +207,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "to distinguish between correlation",
       "exampleEs": "Aprende a distinguir entre correlación y causalidad.",
-      "equivalentEs": "distinguir"
+      "equivalentEs": "distinguir",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-016",
@@ -191,7 +223,9 @@
       "equivalentEs": "enfatizó",
       "matchForms": [
         "emphasized"
-      ]
+      ],
+      "collocation": "emphasize the importance / strongly emphasize",
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-017",
@@ -202,7 +236,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "us evaluate both alternatives",
       "exampleEs": "Evaluemos ambas alternativas después de que termine el piloto.",
-      "equivalentEs": "Evaluemos"
+      "equivalentEs": "Evaluemos",
+      "wordFamily": "evaluate (v), evaluation (n), evaluative (adj)",
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-018",
@@ -213,7 +249,9 @@
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "collocation": "became evident that the",
       "exampleEs": "Se hizo evidente que el servidor antiguo no podía manejar la carga.",
-      "equivalentEs": "evidente"
+      "equivalentEs": "evidente",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-019",
@@ -225,7 +263,8 @@
       "collocation": "necessarily imply lower cost",
       "wordFamily": "imp (adj), imply (adv), impness (n)",
       "exampleEs": "Una mayor eficiencia no implica necesariamente un menor costo.",
-      "equivalentEs": "implica"
+      "equivalentEs": "implica",
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-020",
@@ -236,7 +275,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "you justify spending half",
       "exampleEs": "¿Puedes justificar gastar la mitad del presupuesto en marketing?",
-      "equivalentEs": "justificar"
+      "equivalentEs": "justificar",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-021",
@@ -247,7 +288,9 @@
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "collocation": "search algorithm ranks results",
       "exampleEs": "El algoritmo de búsqueda ordena los resultados por relevancia y actualidad.",
-      "equivalentEs": "algoritmo"
+      "equivalentEs": "algoritmo",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-022",
@@ -258,7 +301,9 @@
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "collocation": "Autonomous sensors monitor",
       "exampleEs": "Sensores autónomos monitorean la humedad del suelo en todo el valle.",
-      "equivalentEs": "autónomos"
+      "equivalentEs": "autónomos",
+      "wordFamily": "autonomous (adj), autonomously (adv), autonomy (n)",
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-023",
@@ -269,7 +314,9 @@
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "collocation": "more bandwidth than plain",
       "exampleEs": "Las videollamadas consumen mucho más ancho de banda que el audio solo.",
-      "equivalentEs": "ancho de banda"
+      "equivalentEs": "ancho de banda",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-024",
@@ -280,7 +327,9 @@
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "is compatible with older",
       "exampleEs": "Verifica si el nuevo controlador es compatible con hardware más antiguo.",
-      "equivalentEs": "compatible"
+      "equivalentEs": "compatible",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-025",
@@ -291,7 +340,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Memory constraint forced us",
       "exampleEs": "La restricción de memoria nos obligó a optimizar el cargador de imágenes.",
-      "equivalentEs": "restricción"
+      "equivalentEs": "restricción",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-026",
@@ -302,7 +353,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "lightweight database",
       "exampleEs": "El almacenamiento local indexado funciona como una base de datos ligera.",
-      "equivalentEs": "base de datos"
+      "equivalentEs": "base de datos",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-027",
@@ -313,7 +366,9 @@
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "will deploy the updated",
       "exampleEs": "Desplegaremos la compilación actualizada después de ejecutar todas las verificaciones.",
-      "equivalentEs": "Desplegaremos"
+      "equivalentEs": "Desplegaremos",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-028",
@@ -324,7 +379,9 @@
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "collocation": "Accurate diagnosis depends on",
       "exampleEs": "Un diagnóstico preciso depende de recopilar todos los síntomas.",
-      "equivalentEs": "diagnóstico"
+      "equivalentEs": "diagnóstico",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-029",
@@ -337,7 +394,10 @@
       "equivalentEs": "emisiones",
       "matchForms": [
         "emissions"
-      ]
+      ],
+      "collocation": "carbon emissions / reduce emissions",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-030",
@@ -348,7 +408,9 @@
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "collocation": "Always encrypt sensitive backups",
       "exampleEs": "Cifra siempre las copias de seguridad sensibles antes de subirlas.",
-      "equivalentEs": "Cifra"
+      "equivalentEs": "Cifra",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-031",
@@ -359,7 +421,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "This framework simplifies building",
       "exampleEs": "Este marco de trabajo simplifica la creación de formularios web accesibles.",
-      "equivalentEs": "marco de trabajo"
+      "equivalentEs": "marco de trabajo",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-032",
@@ -370,7 +434,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "scientific hypothesis must be",
       "exampleEs": "Toda hipótesis científica debe ser comprobable mediante la observación.",
-      "equivalentEs": "hipótesis"
+      "equivalentEs": "hipótesis",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-033",
@@ -381,7 +447,9 @@
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "rail infrastructure connects regional",
       "exampleEs": "Una infraestructura ferroviaria confiable conecta las ciudades regionales de manera eficiente.",
-      "equivalentEs": "infraestructura"
+      "equivalentEs": "infraestructura",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-034",
@@ -392,7 +460,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "technical innovation",
       "exampleEs": "El reciclaje de baterías es un área de rápida innovación técnica.",
-      "equivalentEs": "innovación"
+      "equivalentEs": "innovación",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-035",
@@ -403,7 +473,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "locking mechanism prevents accidental",
       "exampleEs": "El mecanismo de bloqueo evita la eliminación accidental de registros.",
-      "equivalentEs": "mecanismo"
+      "equivalentEs": "mecanismo",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-036",
@@ -415,7 +487,8 @@
       "collocation": "to optimize page loading",
       "wordFamily": "optimize (v), optimization (n)",
       "exampleEs": "Comprime los recursos estáticos para optimizar la velocidad de carga de la página.",
-      "equivalentEs": "optimizar"
+      "equivalentEs": "optimizar",
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-037",
@@ -426,7 +499,9 @@
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "collocation": "spacing parameter without touching",
       "exampleEs": "Ajusta el parámetro de espaciado sin tocar la interfaz de usuario.",
-      "equivalentEs": "parámetro"
+      "equivalentEs": "parámetro",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-038",
@@ -437,7 +512,9 @@
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "collocation": "working prototype with twelve",
       "exampleEs": "Probaron un prototipo funcional con doce voluntarios.",
-      "equivalentEs": "prototipo"
+      "equivalentEs": "prototipo",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-039",
@@ -448,7 +525,9 @@
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "collocation": "can simulate a full",
       "exampleEs": "Podemos simular un año completo de repasos usando un reloj fijo.",
-      "equivalentEs": "simular"
+      "equivalentEs": "simular",
+      "wordFamily": "simulate (v), simulation (n), simulated (adj)",
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-040",
@@ -459,7 +538,9 @@
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "collocation": "alert threshold when disk",
       "exampleEs": "Configura un umbral de alerta cuando el uso del disco supere el ochenta por ciento.",
-      "equivalentEs": "umbral"
+      "equivalentEs": "umbral",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-041",
@@ -470,7 +551,9 @@
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "financial accountability",
       "exampleEs": "Las instituciones públicas requieren una clara rendición de cuentas financiera.",
-      "equivalentEs": "rendición de cuentas"
+      "equivalentEs": "rendición de cuentas",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-042",
@@ -481,7 +564,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the acquisition of three",
       "exampleEs": "El museo anunció la adquisición de tres mapas históricos.",
-      "equivalentEs": "adquisición"
+      "equivalentEs": "adquisición",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-043",
@@ -492,7 +577,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the agenda before the",
       "exampleEs": "Revisemos la agenda antes de que comience la reunión del directorio.",
-      "equivalentEs": "agenda"
+      "equivalentEs": "agenda",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-044",
@@ -503,7 +590,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "major asset for any",
       "exampleEs": "El personal bilingüe es un recurso valioso para cualquier equipo de atención al cliente.",
-      "equivalentEs": "recurso valioso"
+      "equivalentEs": "recurso valioso",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-045",
@@ -514,7 +603,9 @@
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "collocation": "independent audit verified all",
       "exampleEs": "Una auditoría independiente verificó todas las cuentas trimestrales.",
-      "equivalentEs": "auditoría"
+      "equivalentEs": "auditoría",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-046",
@@ -525,7 +616,9 @@
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "baseline benchmark",
       "exampleEs": "Usa la tasa de retención del año pasado como nuestra referencia base.",
-      "equivalentEs": "referencia"
+      "equivalentEs": "referencia",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-047",
@@ -536,7 +629,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "full capacity two days",
       "exampleEs": "El taller alcanzó su capacidad máxima dos días después de abrir.",
-      "equivalentEs": "capacidad"
+      "equivalentEs": "capacidad",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-048",
@@ -549,7 +644,10 @@
       "equivalentEs": "colaboraron",
       "matchForms": [
         "collaborated"
-      ]
+      ],
+      "collocation": "collaborate on a project / closely collaborate",
+      "wordFamily": "collaborate (v), collaboration (n), collaborative (adj)",
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-049",
@@ -560,7 +658,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Fair compensation helps retain",
       "exampleEs": "Una remuneración justa ayuda a retener a los técnicos con experiencia.",
-      "equivalentEs": "remuneración"
+      "equivalentEs": "remuneración",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-050",
@@ -571,7 +671,9 @@
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "collocation": "a consensus",
       "exampleEs": "Tras una hora de debate, el grupo llegó a un consenso.",
-      "equivalentEs": "consenso"
+      "equivalentEs": "consenso",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-051",
@@ -582,7 +684,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Consumer demand for",
       "exampleEs": "La demanda del consumidor por dispositivos electrónicos reparables sigue aumentando.",
-      "equivalentEs": "consumidor"
+      "equivalentEs": "consumidor",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-052",
@@ -593,7 +697,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "budget deficit by cutting",
       "exampleEs": "El municipio redujo su déficit presupuestario recortando el desperdicio.",
-      "equivalentEs": "déficit"
+      "equivalentEs": "déficit",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-053",
@@ -607,7 +713,10 @@
       "matchForms": [
         "Biodiversity"
       ],
-      "translationNote": "En la oración aparece el término compuesto 'Biodiversity' (biodiversidad) en lugar de 'diversity'."
+      "translationNote": "En la oración aparece el término compuesto 'Biodiversity' (biodiversidad) en lugar de 'diversity'.",
+      "collocation": "cultural diversity / preserve biodiversity",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-054",
@@ -618,7 +727,9 @@
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "Educational equity ensures rural",
       "exampleEs": "La equidad educativa garantiza que las escuelas rurales reciban recursos iguales.",
-      "equivalentEs": "equidad"
+      "equivalentEs": "equidad",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-055",
@@ -629,7 +740,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Maintenance expenditure increased as",
       "exampleEs": "El gasto en mantenimiento aumentó a medida que la flota envejecía.",
-      "equivalentEs": "gasto"
+      "equivalentEs": "gasto",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-056",
@@ -640,7 +753,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "strong incentive to insulate",
       "exampleEs": "Los descuentos tributarios ofrecen un fuerte incentivo para aislar viviendas antiguas.",
-      "equivalentEs": "incentivo"
+      "equivalentEs": "incentivo",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-057",
@@ -651,7 +766,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "neighborhood initiative planted eighty",
       "exampleEs": "La iniciativa vecinal plantó ochenta árboles nativos.",
-      "equivalentEs": "iniciativa"
+      "equivalentEs": "iniciativa",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-058",
@@ -662,7 +779,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the liability terms before",
       "exampleEs": "Revisa las cláusulas de responsabilidad legal antes de firmar el contrato de arriendo.",
-      "equivalentEs": "responsabilidad legal"
+      "equivalentEs": "responsabilidad legal",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-059",
@@ -673,7 +792,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "final outcome exceeded everyones",
       "exampleEs": "El resultado final superó las expectativas de todos.",
-      "equivalentEs": "resultado"
+      "equivalentEs": "resultado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-060",
@@ -684,7 +805,9 @@
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "collocation": "Long-term sustainability depends on",
       "exampleEs": "La sostenibilidad a largo plazo depende de reutilizar materiales locales.",
-      "equivalentEs": "sostenibilidad"
+      "equivalentEs": "sostenibilidad",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-061",
@@ -695,7 +818,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Children acquire pronunciation patterns",
       "exampleEs": "Los niños adquieren patrones de pronunciación notablemente rápido.",
-      "equivalentEs": "adquieren"
+      "equivalentEs": "adquieren",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-062",
@@ -706,7 +831,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "not alter the original",
       "exampleEs": "No modifiques el archivo original antes de guardar una copia de seguridad.",
-      "equivalentEs": "modifiques"
+      "equivalentEs": "modifiques",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-063",
@@ -717,7 +844,9 @@
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "helps cultivate a broader",
       "exampleEs": "Leer artículos variados ayuda a cultivar un vocabulario más amplio.",
-      "equivalentEs": "cultivar"
+      "equivalentEs": "cultivar",
+      "wordFamily": "cultivate (v), cultivation (n)",
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-064",
@@ -730,7 +859,10 @@
       "equivalentEs": "Recopilamos",
       "matchForms": [
         "compiled"
-      ]
+      ],
+      "collocation": "compile feedback / compile a report",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-065",
@@ -742,7 +874,8 @@
       "collocation": "must comply with strict",
       "wordFamily": "comp (adj), comply (adv), compness (n)",
       "exampleEs": "Todas las clínicas deben cumplir con estrictas normas de higiene.",
-      "equivalentEs": "cumplir"
+      "equivalentEs": "cumplir",
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-066",
@@ -753,7 +886,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "authors conclude that shorter",
       "exampleEs": "Los autores concluyen que los intervalos más cortos ayudan a recordar.",
-      "equivalentEs": "concluyen"
+      "equivalentEs": "concluyen",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-067",
@@ -766,7 +901,10 @@
       "equivalentEs": "Llevaron a cabo",
       "matchForms": [
         "conducted"
-      ]
+      ],
+      "collocation": "conduct a trial / conduct research",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-068",
@@ -777,7 +915,9 @@
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "must confront rising summer",
       "exampleEs": "Las ciudades deben enfrentar el aumento de las temperaturas de verano de manera proactiva.",
-      "equivalentEs": "enfrentar"
+      "equivalentEs": "enfrentar",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-069",
@@ -788,7 +928,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "chapters constitute the core",
       "exampleEs": "Estos doce capítulos constituyen el currículo central.",
-      "equivalentEs": "constituyen"
+      "equivalentEs": "constituyen",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-070",
@@ -801,7 +943,10 @@
       "equivalentEs": "contribuyó",
       "matchForms": [
         "contributed"
-      ]
+      ],
+      "collocation": "contribute ideas / contribute to a project",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-071",
@@ -812,7 +957,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "to decline",
       "exampleEs": "Las suscripciones a periódicos impresos siguieron disminuyendo.",
-      "equivalentEs": "disminuyendo"
+      "equivalentEs": "disminuyendo",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-072",
@@ -823,7 +970,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "terms derive from Greek",
       "exampleEs": "Muchos términos médicos en inglés derivan del griego o del latín.",
-      "equivalentEs": "derivan"
+      "equivalentEs": "derivan",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-073",
@@ -834,7 +983,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "tests eliminate many repetitive",
       "exampleEs": "Las pruebas automatizadas eliminan muchas revisiones manuales repetitivas.",
-      "equivalentEs": "eliminan"
+      "equivalentEs": "eliminan",
+      "wordFamily": "eliminate (v), elimination (n)",
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-074",
@@ -847,7 +998,10 @@
       "equivalentEs": "permite",
       "matchForms": [
         "enables"
-      ]
+      ],
+      "collocation": "enable access / enable remote work",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-075",
@@ -860,7 +1014,10 @@
       "equivalentEs": "mejora",
       "matchForms": [
         "enhances"
-      ]
+      ],
+      "collocation": "enhance performance / enhance readability",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-076",
@@ -871,7 +1028,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Establish clear naming",
       "exampleEs": "Establece reglas de nomenclatura claras antes de importar mazos externos.",
-      "equivalentEs": "Establece"
+      "equivalentEs": "Establece",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-077",
@@ -882,7 +1041,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Exclude draft notes",
       "exampleEs": "Excluye las notas en borrador de la exportación final.",
-      "equivalentEs": "Excluye"
+      "equivalentEs": "Excluye",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-078",
@@ -893,7 +1054,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "to expand the listening",
       "exampleEs": "Planeamos ampliar la biblioteca de audio el próximo trimestre.",
-      "equivalentEs": "ampliar"
+      "equivalentEs": "ampliar",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-079",
@@ -904,7 +1067,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "to implement the security",
       "exampleEs": "Tomó tres sprints implementar el entorno aislado de seguridad.",
-      "equivalentEs": "implementar"
+      "equivalentEs": "implementar",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-080",
@@ -915,7 +1080,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Maintain a steady",
       "exampleEs": "Mantén un ritmo constante en lugar de estudiar todo a última hora antes de los exámenes.",
-      "equivalentEs": "Mantén"
+      "equivalentEs": "Mantén",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-081",
@@ -926,7 +1093,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "is adequate contrast between",
       "exampleEs": "Asegúrate de que haya un contraste adecuado entre el texto y el fondo.",
-      "equivalentEs": "adecuado"
+      "equivalentEs": "adecuado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-082",
@@ -937,7 +1106,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "No apparent errors appeared",
       "exampleEs": "No aparecieron errores evidentes durante la prueba de estrés.",
-      "equivalentEs": "evidentes"
+      "equivalentEs": "evidentes",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-083",
@@ -948,7 +1119,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Consistent daily practice",
       "exampleEs": "La práctica diaria constante supera a las sesiones maratónicas ocasionales.",
-      "equivalentEs": "constante"
+      "equivalentEs": "constante",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-084",
@@ -959,7 +1132,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "on contemporary Latin American",
       "exampleEs": "La galería se centra en el arte latinoamericano contemporáneo.",
-      "equivalentEs": "contemporáneo"
+      "equivalentEs": "contemporáneo",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-085",
@@ -970,7 +1145,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "required considerable effort",
       "exampleEs": "Convertir los archivos heredados requirió un esfuerzo considerable.",
-      "equivalentEs": "considerable"
+      "equivalentEs": "considerable",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-086",
@@ -981,7 +1158,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "a dramatic drop in",
       "exampleEs": "Hubo una caída drástica en los errores después de agregar validación.",
-      "equivalentEs": "drástica"
+      "equivalentEs": "drástica",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-087",
@@ -992,7 +1171,9 @@
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "collocation": "Give explicit instructions so",
       "exampleEs": "Da instrucciones explícitas para que ningún paso quede librado a suposiciones.",
-      "equivalentEs": "explícitas"
+      "equivalentEs": "explícitas",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-088",
@@ -1003,7 +1184,9 @@
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "collocation": "now feasible",
       "exampleEs": "Ejecutar el modelo sin conexión en un computador portátil ahora es factible.",
-      "equivalentEs": "factible"
+      "equivalentEs": "factible",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-089",
@@ -1014,7 +1197,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "is fundamental before writing",
       "exampleEs": "Comprender la sintaxis básica es fundamental antes de escribir scripts.",
-      "equivalentEs": "fundamental"
+      "equivalentEs": "fundamental",
+      "wordFamily": "fundamental (adj), fundamentally (adv), fundamentality (n)",
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-090",
@@ -1025,7 +1210,9 @@
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "usually gradual",
       "exampleEs": "La mejora notable en la comprensión auditiva suele ser gradual.",
-      "equivalentEs": "gradual"
+      "equivalentEs": "gradual",
+      "wordFamily": "gradual (adj), gradually (adv)",
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-091",
@@ -1036,7 +1223,9 @@
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "are inevitable when typing",
       "exampleEs": "Los errores tipográficos ocasionales son inevitables al escribir rápido.",
-      "equivalentEs": "inevitables"
+      "equivalentEs": "inevitables",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-092",
@@ -1047,7 +1236,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Our initial estimate of",
       "exampleEs": "Nuestra estimación inicial del tamaño de almacenamiento fue demasiado alta.",
-      "equivalentEs": "inicial"
+      "equivalentEs": "inicial",
+      "wordFamily": "initial (adj), initially (adv)",
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-093",
@@ -1058,7 +1249,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Intense heat delayed",
       "exampleEs": "El calor intenso retrasó la construcción al aire libre hasta el otoño.",
-      "equivalentEs": "intenso"
+      "equivalentEs": "intenso",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-094",
@@ -1069,7 +1262,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "compact moreover it works",
       "exampleEs": "El formato es compacto; además, funciona sin conexión.",
-      "equivalentEs": "además"
+      "equivalentEs": "además",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-095",
@@ -1080,7 +1275,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "steep nevertheless we reached",
       "exampleEs": "El sendero era empinado; sin embargo, llegamos a la cima.",
-      "equivalentEs": "sin embargo"
+      "equivalentEs": "sin embargo",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-096",
@@ -1092,7 +1289,8 @@
       "collocation": "Use precise timestamps when",
       "wordFamily": "precise (v), precisation (n)",
       "exampleEs": "Usa marcas de tiempo precisas al registrar el historial de repasos.",
-      "equivalentEs": "precisas"
+      "equivalentEs": "precisas",
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-097",
@@ -1103,7 +1301,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "only relevant examples in",
       "exampleEs": "Incluye solo ejemplos pertinentes en el resumen.",
-      "equivalentEs": "pertinentes"
+      "equivalentEs": "pertinentes",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-098",
@@ -1114,7 +1314,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "a significant improvement in",
       "exampleEs": "Hubo una mejora significativa en la retención después de dos semanas.",
-      "equivalentEs": "significativa"
+      "equivalentEs": "significativa",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-099",
@@ -1125,7 +1327,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "brought substantial savings in",
       "exampleEs": "La actualización trajo ahorros sustanciales en la duración de la batería.",
-      "equivalentEs": "sustanciales"
+      "equivalentEs": "sustanciales",
+      "wordFamily": "substantial (adj), substantially (adv)",
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-100",
@@ -1136,7 +1340,9 @@
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "collocation": "achieved widespread adoption across",
       "exampleEs": "El trabajo remoto ha logrado una adopción generalizada en todos los sectores.",
-      "equivalentEs": "generalizada"
+      "equivalentEs": "generalizada",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-101",
@@ -1150,7 +1356,10 @@
       "tags": [
         "negociar",
         "condiciones"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · Temario interno B2 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-102",
@@ -1163,7 +1372,10 @@
       "collocation": "in other words, + clause",
       "tags": [
         "reformulación"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · Temario interno B2 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-103",
@@ -1181,7 +1393,11 @@
       ],
       "tags": [
         "negociar"
-      ]
+      ],
+      "collocation": "reach a compromise / find a workable compromise",
+      "sourceList": "LibroInteractivo · Temario interno B2 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-104",
@@ -1195,7 +1411,10 @@
       "tags": [
         "comparar",
         "contraste"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · Temario interno B2 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-105",
@@ -1208,7 +1427,10 @@
       "collocation": "reduce your carbon footprint",
       "tags": [
         "medioambiente"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · Temario interno B2 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-106",
@@ -1222,7 +1444,10 @@
       "tags": [
         "medios",
         "evaluar"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · Temario interno B2 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-107",
@@ -1235,7 +1460,10 @@
       "collocation": "to put it simply",
       "tags": [
         "reformulación"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · Temario interno B2 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-108",
@@ -1249,7 +1477,10 @@
       "tags": [
         "comparar",
         "justificar"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · Temario interno B2 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-109",
@@ -1263,7 +1494,10 @@
       "tags": [
         "medios",
         "evidencia"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · Temario interno B2 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-110",
@@ -1277,7 +1511,10 @@
       "tags": [
         "empleo",
         "comparar"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · Temario interno B2 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-111",
@@ -1292,7 +1529,10 @@
       "tags": [
         "registro formal",
         "contraste"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · Temario interno B2 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b2v-112",
@@ -1306,7 +1546,10 @@
       "tags": [
         "cultura",
         "educación"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · Temario interno B2 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     }
   ]
 }

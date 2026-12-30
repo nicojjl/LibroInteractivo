@@ -21,7 +21,8 @@
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "wordFamily": "alleviate (v), alleviation (n), alleviating (adj)",
       "exampleEs": "Los subsidios focalizados pueden aliviar los costos energéticos a corto plazo.",
-      "equivalentEs": "aliviar"
+      "equivalentEs": "aliviar",
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-002",
@@ -33,7 +34,9 @@
       "register": "formal / periodístico",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "A lo largo de tres décadas, el archivo logró acumular grabaciones poco comunes.",
-      "equivalentEs": "acumular"
+      "equivalentEs": "acumular",
+      "wordFamily": "amass (v), mass (n), massive (adj), massively (adv)",
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-003",
@@ -46,7 +49,8 @@
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "wordFamily": "anomaly (n), anomalous (adj), anomalously (adv)",
       "exampleEs": "Una leve anomalía estadística llevó a los ingenieros a revisar nuevamente los sensores.",
-      "equivalentEs": "anomalía"
+      "equivalentEs": "anomalía",
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-004",
@@ -59,7 +63,8 @@
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "wordFamily": "arbitrary (adj), arbitrarily (adv), arbitrariness (n)",
       "exampleEs": "Los críticos sostuvieron que la fecha límite era completamente arbitraria.",
-      "equivalentEs": "arbitraria"
+      "equivalentEs": "arbitraria",
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-005",
@@ -74,7 +79,9 @@
       "equivalentEs": "articuló",
       "matchForms": [
         "articulated"
-      ]
+      ],
+      "wordFamily": "articulate (v/adj), articulation (n)",
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-006",
@@ -86,7 +93,9 @@
       "register": "formal / legal",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "Los auditores trabajaron para averiguar la causa exacta de la discrepancia.",
-      "equivalentEs": "averiguar"
+      "equivalentEs": "averiguar",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-007",
@@ -98,7 +107,9 @@
       "register": "formal / técnico",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "Las tarjetas con audio complementan la conversación en clase en lugar de reemplazarla.",
-      "equivalentEs": "complementan"
+      "equivalentEs": "complementan",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-008",
@@ -110,7 +121,9 @@
       "register": "formal / literario",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "Un inicio auspicioso de la cosecha impulsó las exportaciones rurales.",
-      "equivalentEs": "auspicioso"
+      "equivalentEs": "auspicioso",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-009",
@@ -122,7 +135,9 @@
       "register": "formal / periodístico",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "La replicación independiente reforzará la confianza en los hallazgos.",
-      "equivalentEs": "reforzará"
+      "equivalentEs": "reforzará",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-010",
@@ -134,7 +149,9 @@
       "register": "neutro / profesional",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "Entregó una evaluación franca sobre por qué se estancó el primer prototipo.",
-      "equivalentEs": "franca"
+      "equivalentEs": "franca",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-011",
@@ -146,7 +163,9 @@
       "register": "formal",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "La sequía actuó como un catalizador para modernizar el riego.",
-      "equivalentEs": "catalizador"
+      "equivalentEs": "catalizador",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-012",
@@ -161,7 +180,9 @@
       "equivalentEs": "eludan",
       "matchForms": [
         "circumventing"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-013",
@@ -173,7 +194,9 @@
       "register": "formal / académico",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "Grupos de trabajo separados comenzaron a converger en torno a un mismo estándar.",
-      "equivalentEs": "converger"
+      "equivalentEs": "converger",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-014",
@@ -185,7 +208,9 @@
       "register": "formal / profesional",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "Un equipo cohesionado resuelve prioridades en conflicto sin fricciones.",
-      "equivalentEs": "cohesionado"
+      "equivalentEs": "cohesionado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-015",
@@ -198,7 +223,9 @@
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "Los puntajes altos en las pruebas no deben volvernos confiados en exceso respecto a la seguridad.",
       "equivalentEs": "confiados en exceso",
-      "translationNote": "En inglés «complacent» implica bajar la guardia por exceso de confianza, no ser amable ni condescendiente."
+      "translationNote": "En inglés «complacent» implica bajar la guardia por exceso de confianza, no ser amable ni condescendiente.",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-016",
@@ -210,7 +237,9 @@
       "register": "formal",
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "exampleEs": "Incluso los opositores admiten que la conexión ferroviaria redujo los tiempos de viaje.",
-      "equivalentEs": "admiten"
+      "equivalentEs": "admiten",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-017",
@@ -222,7 +251,9 @@
       "register": "formal",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "Una habitación tranquila con iluminación cálida es propicia para la concentración profunda.",
-      "equivalentEs": "propicia"
+      "equivalentEs": "propicia",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-018",
@@ -234,7 +265,9 @@
       "register": "formal / académico",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "Sin registros primarios, cualquier cronología sigue siendo pura conjetura.",
-      "equivalentEs": "conjetura"
+      "equivalentEs": "conjetura",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-019",
@@ -246,7 +279,9 @@
       "register": "formal / institucional",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "Dirigir una sesión de forma eficaz depende de una paciente construcción de consenso.",
-      "equivalentEs": "construcción de consenso"
+      "equivalentEs": "construcción de consenso",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-020",
@@ -261,7 +296,9 @@
       "equivalentEs": "corroboraron",
       "matchForms": [
         "corroborated"
-      ]
+      ],
+      "wordFamily": "corroborate (v), corroboration (n), corroborative (adj)",
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-021",
@@ -273,7 +310,9 @@
       "register": "formal",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "Años de trabajo de restauración culminarán con la reapertura del museo.",
-      "equivalentEs": "culminarán"
+      "equivalentEs": "culminarán",
+      "wordFamily": "culminate (v), culmination (n)",
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-022",
@@ -285,7 +324,9 @@
       "register": "formal / periodístico",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "La escasez de agua obligó a los predios agrícolas a recortar la siembra de invierno.",
-      "equivalentEs": "recortar"
+      "equivalentEs": "recortar",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-023",
@@ -297,7 +338,9 @@
       "register": "formal / culto",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "Existe una escasez de estudios longitudinales confiables sobre el tema.",
-      "equivalentEs": "escasez"
+      "equivalentEs": "escasez",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-024",
@@ -312,7 +355,9 @@
       "equivalentEs": "delimita",
       "matchForms": [
         "delineates"
-      ]
+      ],
+      "wordFamily": "delineate (v), delineation (n)",
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-025",
@@ -324,7 +369,9 @@
       "register": "formal / científico",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "Las olas de calor repetidas agotan la humedad del suelo más rápido de lo que la lluvia la repone.",
-      "equivalentEs": "agotan"
+      "equivalentEs": "agotan",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-026",
@@ -336,7 +383,9 @@
       "register": "formal",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "La falta crónica de sueño es perjudicial para la consolidación de la memoria.",
-      "equivalentEs": "perjudicial"
+      "equivalentEs": "perjudicial",
+      "wordFamily": "detrimental (adj), detrimentally (adv), detriment (n)",
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-027",
@@ -348,7 +397,9 @@
       "register": "formal / técnico",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "Rastreamos la discrepancia hasta una coma sin escapar en el archivo CSV.",
-      "equivalentEs": "discrepancia"
+      "equivalentEs": "discrepancia",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-028",
@@ -360,7 +411,9 @@
       "register": "formal / académico",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "Las revistas abiertas difunden hallazgos de investigación sin muros de pago.",
-      "equivalentEs": "difunden"
+      "equivalentEs": "difunden",
+      "wordFamily": "disseminate (v), dissemination (n)",
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-029",
@@ -372,7 +425,9 @@
       "register": "formal",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "Sus interpretaciones divergen marcadamente respecto a la tercera cláusula.",
-      "equivalentEs": "divergen"
+      "equivalentEs": "divergen",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-030",
@@ -384,7 +439,9 @@
       "register": "formal / literario",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "Su elocuente defensa de las bibliotecas públicas conmovió a toda la sala.",
-      "equivalentEs": "elocuente"
+      "equivalentEs": "elocuente",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-031",
@@ -396,7 +453,9 @@
       "register": "académico",
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "exampleEs": "La afirmación se basa en la observación empírica más que en la teoría por sí sola.",
-      "equivalentEs": "empírica"
+      "equivalentEs": "empírica",
+      "wordFamily": "empirical (adj), empirically (adv)",
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-032",
@@ -408,7 +467,9 @@
       "register": "formal",
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "exampleEs": "La auditoría abarcará tanto los flujos de trabajo de escritorio como los móviles.",
-      "equivalentEs": "abarcará"
+      "equivalentEs": "abarcará",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-033",
@@ -420,7 +481,9 @@
       "register": "científico / formal",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "Varias especies de plantas endémicas prosperan solo en esos acantilados costeros.",
-      "equivalentEs": "endémicas"
+      "equivalentEs": "endémicas",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-034",
@@ -432,7 +495,9 @@
       "register": "culto / literario",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "Las tendencias de las redes sociales son notoriamente efímeras en comparación con los libros.",
-      "equivalentEs": "efímeras"
+      "equivalentEs": "efímeras",
+      "wordFamily": "ephemeral (adj), ephemerally (adv)",
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-035",
@@ -444,7 +509,9 @@
       "register": "formal / institucional",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "El directorio propuso una distribución más equitativa de las subvenciones.",
-      "equivalentEs": "equitativa"
+      "equivalentEs": "equitativa",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-036",
@@ -456,7 +523,9 @@
       "register": "formal / neutro",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "Ráfagas de viento erráticas retrasaron una hora el cruce del transbordador.",
-      "equivalentEs": "erráticas"
+      "equivalentEs": "erráticas",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-037",
@@ -468,7 +537,9 @@
       "register": "formal",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "El alza de los arriendos agrava la escasez de personal en los hospitales de la ciudad.",
-      "equivalentEs": "agrava"
+      "equivalentEs": "agrava",
+      "wordFamily": "exacerbate (v), exacerbation (n)",
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-038",
@@ -483,7 +554,9 @@
       "equivalentEs": "ejemplifica",
       "matchForms": [
         "exemplifies"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-039",
@@ -495,7 +568,9 @@
       "register": "formal",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "Una búsqueda exhaustiva en el archivo sacó a la luz tres cartas.",
-      "equivalentEs": "exhaustiva"
+      "equivalentEs": "exhaustiva",
+      "wordFamily": "exhaustive (adj), exhaustively (adv)",
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-040",
@@ -507,7 +582,9 @@
       "register": "formal / administrativo",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "Las firmas digitales agilizan la renovación de contratos entre oficinas.",
-      "equivalentEs": "agilizan"
+      "equivalentEs": "agilizan",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-041",
@@ -519,7 +596,9 @@
       "register": "académico / argumentativo",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "Suponer que lo más nuevo significa automáticamente mejor es una falacia común.",
-      "equivalentEs": "falacia"
+      "equivalentEs": "falacia",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-042",
@@ -531,7 +610,9 @@
       "register": "formal",
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "exampleEs": "Las sesiones de revisión entre pares fomentan la crítica constructiva entre estudiantes.",
-      "equivalentEs": "fomentan"
+      "equivalentEs": "fomentan",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-043",
@@ -543,7 +624,9 @@
       "register": "formal / legal",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "El tribunal desestimó la apelación por frívola e infundada.",
-      "equivalentEs": "frívola"
+      "equivalentEs": "frívola",
+      "wordFamily": "frivolous (adj), frivolously (adv), frivolity (n)",
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-044",
@@ -560,7 +643,8 @@
       "matchForms": [
         "galvanized"
       ],
-      "translationNote": "En este contexto equivale a movilizar o impulsar a la acción, más natural que «galvanizar»."
+      "translationNote": "En este contexto equivale a movilizar o impulsar a la acción, más natural que «galvanizar».",
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-045",
@@ -575,7 +659,9 @@
       "equivalentEs": "cosechó",
       "matchForms": [
         "garnered"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-046",
@@ -587,7 +673,9 @@
       "register": "literario / formal",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "Las flores tempranas en julio suelen ser un presagio de un invierno benigno.",
-      "equivalentEs": "presagio"
+      "equivalentEs": "presagio",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-047",
@@ -599,7 +687,9 @@
       "register": "formal",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "Los conductores deben hacer caso a las alertas de inundación costera antes de salir.",
-      "equivalentEs": "hacer caso"
+      "equivalentEs": "hacer caso",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-048",
@@ -611,7 +701,9 @@
       "register": "formal",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "Las nubes oscuras anunciaban un aguacero inminente sobre el valle.",
-      "equivalentEs": "inminente"
+      "equivalentEs": "inminente",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-049",
@@ -623,7 +715,9 @@
       "register": "formal / legal",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "Un mediador imparcial ayudó a ambas partes a redactar un acuerdo.",
-      "equivalentEs": "imparcial"
+      "equivalentEs": "imparcial",
+      "wordFamily": "impartial (adj), impartially (adv), impartiality (n)",
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-050",
@@ -635,7 +729,9 @@
       "register": "formal",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "Los enlaces rotos obstaculizan la navegación con lector de pantalla en formularios complejos.",
-      "equivalentEs": "obstaculizan"
+      "equivalentEs": "obstaculizan",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-051",
@@ -647,7 +743,9 @@
       "register": "formal",
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "exampleEs": "Es imprescindible respaldar las bases de datos locales antes de migrar.",
-      "equivalentEs": "imprescindible"
+      "equivalentEs": "imprescindible",
+      "wordFamily": "imperative (adj/n), imperatively (adv)",
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-052",
@@ -660,7 +758,8 @@
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "wordFamily": "inadvertent (adj), inadvertently (adv), inadvertentness (n)",
       "exampleEs": "Una edición apresurada rompió sin querer la regla de contraste del modo oscuro.",
-      "equivalentEs": "sin querer"
+      "equivalentEs": "sin querer",
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-053",
@@ -672,7 +771,9 @@
       "register": "formal / crítico",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "Su crítica incisiva señaló la falla con exactitud en dos oraciones.",
-      "equivalentEs": "incisiva"
+      "equivalentEs": "incisiva",
+      "wordFamily": "incisive (adj), incisively (adv)",
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-054",
@@ -684,7 +785,9 @@
       "register": "formal / académico",
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "exampleEs": "Los canales de riego indígenas aún irrigan los campos en todo el oasis.",
-      "equivalentEs": "indígenas"
+      "equivalentEs": "indígenas",
+      "wordFamily": "indigenous (adj)",
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-055",
@@ -696,7 +799,9 @@
       "register": "formal",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "El control de versiones se ha vuelto indispensable para la escritura colaborativa.",
-      "equivalentEs": "indispensable"
+      "equivalentEs": "indispensable",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-056",
@@ -708,7 +813,9 @@
       "register": "formal / científico",
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "exampleEs": "El miedo a equivocarse puede inhibir el habla espontánea.",
-      "equivalentEs": "inhibir"
+      "equivalentEs": "inhibir",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-057",
@@ -720,7 +827,9 @@
       "register": "formal",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "El relojero reparó a mano el intrincado engranaje de bronce.",
-      "equivalentEs": "intrincado"
+      "equivalentEs": "intrincado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-058",
@@ -735,7 +844,9 @@
       "equivalentEs": "yuxtapone",
       "matchForms": [
         "juxtaposes"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-059",
@@ -747,7 +858,9 @@
       "register": "formal",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "El prefacio ofrece una explicación lúcida del modelo de puntuación.",
-      "equivalentEs": "lúcida"
+      "equivalentEs": "lúcida",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-060",
@@ -759,7 +872,9 @@
       "register": "formal / científico",
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "exampleEs": "Pocos anticiparon la magnitud de la marejada costera.",
-      "equivalentEs": "magnitud"
+      "equivalentEs": "magnitud",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-061",
@@ -771,7 +886,9 @@
       "register": "formal",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "Una revisión meticulosa detectó tres sutiles discordancias de fechas.",
-      "equivalentEs": "meticulosa"
+      "equivalentEs": "meticulosa",
+      "wordFamily": "meticulous (adj), meticulously (adv)",
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-062",
@@ -783,7 +900,9 @@
       "register": "formal / técnico",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "Los humedales costeros ayudan a mitigar la fuerza del oleaje invernal.",
-      "equivalentEs": "mitigar"
+      "equivalentEs": "mitigar",
+      "wordFamily": "mitigate (v), mitigation (n), mitigative (adj)",
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-063",
@@ -795,7 +914,9 @@
       "register": "formal / culto",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "Traducir el humor exige sensibilidad frente a los matices culturales.",
-      "equivalentEs": "matices"
+      "equivalentEs": "matices",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-064",
@@ -807,7 +928,9 @@
       "register": "neutro / técnico",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "Los cursos basados en Flash quedaron obsoletos cuando los navegadores dejaron de darles soporte.",
-      "equivalentEs": "obsoletos"
+      "equivalentEs": "obsoletos",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-065",
@@ -820,7 +943,8 @@
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "wordFamily": "ostensib (adj), ostensibly (adv), ostensibness (n)",
       "exampleEs": "El memorando era aparentemente rutinario, aunque cambió todos los plazos.",
-      "equivalentEs": "aparentemente"
+      "equivalentEs": "aparentemente",
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-066",
@@ -832,7 +956,9 @@
       "register": "académico / técnico",
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "exampleEs": "Las aplicaciones locales representan un cambio respecto al paradigma centrado solo en la nube.",
-      "equivalentEs": "paradigma"
+      "equivalentEs": "paradigma",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-067",
@@ -844,7 +970,9 @@
       "register": "formal",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "Los estereotipos sin cuestionar perpetúan barreras en la contratación.",
-      "equivalentEs": "perpetúan"
+      "equivalentEs": "perpetúan",
+      "wordFamily": "perpetuate (v), perpetuation (n)",
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-068",
@@ -856,7 +984,9 @@
       "register": "formal",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "Los flujos algorítmicos se han vuelto omnipresentes en la lectura diaria de noticias.",
-      "equivalentEs": "omnipresentes"
+      "equivalentEs": "omnipresentes",
+      "wordFamily": "pervasive (adj), pervasively (adv)",
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-069",
@@ -868,7 +998,9 @@
       "register": "formal / neutro",
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "exampleEs": "Esa es una explicación plausible, aunque todavía nos faltan registros.",
-      "equivalentEs": "plausible"
+      "equivalentEs": "plausible",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-070",
@@ -880,7 +1012,9 @@
       "register": "formal / profesional",
       "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
       "exampleEs": "Un acuerdo pragmático mantuvo el lanzamiento dentro del plazo.",
-      "equivalentEs": "pragmático"
+      "equivalentEs": "pragmático",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-071",
@@ -892,7 +1026,9 @@
       "register": "formal / legal",
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "exampleEs": "Publicar el conjunto de datos sin procesar sentó un precedente útil para la transparencia.",
-      "equivalentEs": "precedente"
+      "equivalentEs": "precedente",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-072",
@@ -904,7 +1040,9 @@
       "register": "formal",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "El almacenamiento en caché sin conexión no imposibilita sincronizar actualizaciones al conectarse.",
-      "equivalentEs": "imposibilita"
+      "equivalentEs": "imposibilita",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-073",
@@ -916,7 +1054,9 @@
       "register": "formal",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "Las herramientas comunitarias comenzaron a proliferar tras abrirse la especificación.",
-      "equivalentEs": "proliferar"
+      "equivalentEs": "proliferar",
+      "wordFamily": "proliferate (v), proliferation (n), proliferative (adj)",
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-074",
@@ -931,7 +1071,9 @@
       "equivalentEs": "consecuencias",
       "matchForms": [
         "ramifications"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-075",
@@ -943,7 +1085,9 @@
       "register": "formal",
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "exampleEs": "Debemos conciliar la rapidez con una validación exhaustiva de los datos de entrada.",
-      "equivalentEs": "conciliar"
+      "equivalentEs": "conciliar",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-076",
@@ -956,7 +1100,9 @@
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "El empaquetado automatizado volvió prescindible el script de copia manual.",
       "equivalentEs": "prescindible",
-      "translationNote": "En inglés técnico o británico, «redundant» suele significar innecesario o prescindible, no repetitivo."
+      "translationNote": "En inglés técnico o británico, «redundant» suele significar innecesario o prescindible, no repetitivo.",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-077",
@@ -968,7 +1114,9 @@
       "register": "formal",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "Los arbustos costeros nativos son resilientes frente a la brisa marina y la sequía.",
-      "equivalentEs": "resilientes"
+      "equivalentEs": "resilientes",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-078",
@@ -981,7 +1129,8 @@
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "wordFamily": "scrutinize (v), scrutinization (n)",
       "exampleEs": "Los revisores examinan con lupa cada cita antes de aprobar la publicación.",
-      "equivalentEs": "examinan con lupa"
+      "equivalentEs": "examinan con lupa",
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-079",
@@ -993,7 +1142,9 @@
       "register": "formal / académico",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "Por favor, sustenta tu estimación con las métricas del trimestre pasado.",
-      "equivalentEs": "sustenta"
+      "equivalentEs": "sustenta",
+      "wordFamily": "substantiate (v), substantiation (n)",
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-080",
@@ -1005,7 +1156,9 @@
       "register": "formal",
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "exampleEs": "El vínculo entre esas dos variables resultó ser débil.",
-      "equivalentEs": "débil"
+      "equivalentEs": "débil",
+      "wordFamily": "tenuous (adj), tenuously (adv)",
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-081",
@@ -1017,7 +1170,9 @@
       "register": "neutro / formal",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "exampleEs": "Ten en cuenta que los navegadores antiguos carecen de soporte completo para compresión.",
-      "equivalentEs": "Ten en cuenta"
+      "equivalentEs": "Ten en cuenta",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-082",
@@ -1029,7 +1184,9 @@
       "register": "neutro / periodístico",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "exampleEs": "Por lo general, los participantes prefirieron bloques diarios de repaso más cortos.",
-      "equivalentEs": "Por lo general"
+      "equivalentEs": "Por lo general",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-083",
@@ -1041,7 +1198,9 @@
       "register": "neutro / formal",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "exampleEs": "Los comercios pequeños tuvieron que asimilar el alza en los costos de envío.",
-      "equivalentEs": "asimilar"
+      "equivalentEs": "asimilar",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-084",
@@ -1053,7 +1212,9 @@
       "register": "coloquial / profesional",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "exampleEs": "Nunca escatimes en la depuración de entradas al analizar archivos externos.",
-      "equivalentEs": "escatimes"
+      "equivalentEs": "escatimes",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-085",
@@ -1065,7 +1226,9 @@
       "register": "neutro / idiomático",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "exampleEs": "Agradecemos las ediciones de la comunidad, pero ponemos un límite en las afirmaciones sin verificar.",
-      "equivalentEs": "ponemos un límite"
+      "equivalentEs": "ponemos un límite",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-086",
@@ -1080,7 +1243,9 @@
       "equivalentEs": "se quedaron cortas frente a",
       "matchForms": [
         "fell short of"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-087",
@@ -1092,7 +1257,9 @@
       "register": "neutro / formal",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "exampleEs": "Mantén claros los nombres de las funciones por el bien de quienes mantengan el código en el futuro.",
-      "equivalentEs": "por el bien de"
+      "equivalentEs": "por el bien de",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-088",
@@ -1104,7 +1271,9 @@
       "register": "coloquial / cotidiano",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "exampleEs": "Una vez que le agarras el truco a los atajos de teclado, los repasos pasan volando.",
-      "equivalentEs": "le agarras el truco"
+      "equivalentEs": "le agarras el truco",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-089",
@@ -1116,7 +1285,9 @@
       "register": "formal",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "exampleEs": "En vista de los comentarios recientes, simplificamos el botón de exportación.",
-      "equivalentEs": "En vista de"
+      "equivalentEs": "En vista de",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-090",
@@ -1128,7 +1299,9 @@
       "register": "neutro",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "exampleEs": "Escribir pruebas ahorra horas de depuración a la larga.",
-      "equivalentEs": "a la larga"
+      "equivalentEs": "a la larga",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-091",
@@ -1140,7 +1313,9 @@
       "register": "neutro / profesional",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "exampleEs": "Una revisión final de calidad resolverá los fallos de diseño pendientes.",
-      "equivalentEs": "resolverá"
+      "equivalentEs": "resolverá",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-092",
@@ -1152,7 +1327,9 @@
       "register": "neutro / cotidiano",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "exampleEs": "El alza en los precios de los alimentos dificultó que las familias lograran llegar a fin de mes.",
-      "equivalentEs": "llegar a fin de mes"
+      "equivalentEs": "llegar a fin de mes",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-093",
@@ -1164,7 +1341,9 @@
       "register": "neutro / formal",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "exampleEs": "El jardín botánico estaba al borde de cerrar antes de que llegaran las donaciones.",
-      "equivalentEs": "al borde de"
+      "equivalentEs": "al borde de",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-094",
@@ -1176,7 +1355,9 @@
       "register": "neutro / enfático",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "exampleEs": "Subir registros privados de estudio sin consentimiento está fuera de discusión.",
-      "equivalentEs": "fuera de discusión"
+      "equivalentEs": "fuera de discusión",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-095",
@@ -1188,7 +1369,9 @@
       "register": "formal",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "exampleEs": "Tres ingenieros propusieron una arquitectura de caché más limpia.",
-      "equivalentEs": "propusieron"
+      "equivalentEs": "propusieron",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-096",
@@ -1200,7 +1383,9 @@
       "register": "formal / periodístico",
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "exampleEs": "Las transcripciones de las entrevistas arrojan luz sobre por qué los estudiantes abandonan pronto.",
-      "equivalentEs": "arrojan luz sobre"
+      "equivalentEs": "arrojan luz sobre",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-097",
@@ -1212,7 +1397,9 @@
       "register": "neutro / formal",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "exampleEs": "Los algoritmos deben tomar en cuenta los cambios de zona horaria al reiniciar las cuotas.",
-      "equivalentEs": "tomar en cuenta"
+      "equivalentEs": "tomar en cuenta",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-098",
@@ -1224,7 +1411,9 @@
       "register": "formal / literario",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "exampleEs": "Reiniciaron el router dos veces sin éxito antes de llamar a soporte.",
-      "equivalentEs": "sin éxito"
+      "equivalentEs": "sin éxito",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-099",
@@ -1236,7 +1425,9 @@
       "register": "formal / enfático",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "exampleEs": "Bajo ninguna circunstancia debe el HTML no confiable ejecutar scripts en línea.",
-      "equivalentEs": "Bajo ninguna circunstancia"
+      "equivalentEs": "Bajo ninguna circunstancia",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-100",
@@ -1248,7 +1439,9 @@
       "register": "formal",
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "exampleEs": "Modularizamos el analizador con miras a soportar formatos futuros.",
-      "equivalentEs": "con miras a"
+      "equivalentEs": "con miras a",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-101",
@@ -1264,7 +1457,10 @@
       "tags": [
         "cautela",
         "evidencia"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · Temario interno C1 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-102",
@@ -1280,7 +1476,10 @@
       "tags": [
         "registro formal",
         "evidencia"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · Temario interno C1 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-103",
@@ -1294,7 +1493,10 @@
       "register": "formal / profesional",
       "tags": [
         "acuerdo parcial"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · Temario interno C1 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-104",
@@ -1308,7 +1510,10 @@
       "register": "formal / analítico",
       "tags": [
         "cautela"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · Temario interno C1 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-105",
@@ -1323,7 +1528,10 @@
       "usageNote": "Equivale a «despite», pero propio de informes legales, ejecutivos o académicos.",
       "tags": [
         "registro formal"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · Temario interno C1 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-106",
@@ -1338,7 +1546,10 @@
       "tags": [
         "ironía",
         "matiz"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · Temario interno C1 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-107",
@@ -1353,7 +1564,10 @@
       "tags": [
         "cautela",
         "desacuerdo matizado"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · Temario interno C1 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-108",
@@ -1367,7 +1581,10 @@
       "register": "formal / académico",
       "tags": [
         "evidencia"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · Temario interno C1 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-109",
@@ -1381,7 +1598,10 @@
       "register": "profesional / académico",
       "tags": [
         "cautela"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · Temario interno C1 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-110",
@@ -1396,7 +1616,10 @@
       "tags": [
         "matiz",
         "acuerdo parcial"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · Temario interno C1 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-111",
@@ -1410,7 +1633,10 @@
       "register": "formal / profesional",
       "tags": [
         "argumentación"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · Temario interno C1 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "c1v-112",
@@ -1425,7 +1651,10 @@
       "tags": [
         "cautela",
         "acuerdo parcial"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · Temario interno C1 (curado)",
+      "wordFamily": null,
+      "phrasalVerb": null
     }
   ]
 }

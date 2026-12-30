@@ -22,7 +22,9 @@
       "equivalentEs": "lograr",
       "tags": [
         "contar una experiencia"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-002",
@@ -36,7 +38,9 @@
       "equivalentEs": "ambición",
       "tags": [
         "opinar"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-003",
@@ -50,7 +54,9 @@
       "equivalentEs": "postulación",
       "tags": [
         "pedir aclaración"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-004",
@@ -64,7 +70,9 @@
       "equivalentEs": "tarea",
       "tags": [
         "organizar"
-      ]
+      ],
+      "wordFamily": "assign (v), assignment (n), assignable (adj)",
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-005",
@@ -81,7 +89,9 @@
       "collocation": "strong candidate / interview candidates",
       "tags": [
         "comparar"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-006",
@@ -95,7 +105,9 @@
       "equivalentEs": "carrera",
       "tags": [
         "contar una experiencia"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-007",
@@ -106,7 +118,9 @@
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "earn a certificate / digital certificate",
       "exampleEs": "Recibirás un certificado digital al terminar el curso.",
-      "equivalentEs": "certificado"
+      "equivalentEs": "certificado",
+      "wordFamily": "certificate (n), certify (v), certification (n)",
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-008",
@@ -120,7 +134,9 @@
       "equivalentEs": "desafío",
       "tags": [
         "contar una experiencia"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-009",
@@ -131,7 +147,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "attend a conference / annual conference",
       "exampleEs": "Investigadores de doce países asistieron a la conferencia.",
-      "equivalentEs": "conferencia"
+      "equivalentEs": "conferencia",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-010",
@@ -145,7 +163,9 @@
       "equivalentEs": "contrato",
       "tags": [
         "pedir aclaración"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-011",
@@ -159,7 +179,9 @@
       "equivalentEs": "fecha límite",
       "tags": [
         "reprogramar"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-012",
@@ -170,7 +192,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "university degree / hold a degree",
       "exampleEs": "Tiene un título universitario en ingeniería civil.",
-      "equivalentEs": "título universitario"
+      "equivalentEs": "título universitario",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-013",
@@ -181,7 +205,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "customer service department / work in a department",
       "exampleEs": "Comunícate con el departamento de recursos humanos para más detalles.",
-      "equivalentEs": "departamento"
+      "equivalentEs": "departamento",
+      "wordFamily": "depart (v), department (n)",
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-014",
@@ -195,7 +221,9 @@
       "equivalentEs": "esfuerzo",
       "tags": [
         "justificar"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-015",
@@ -206,7 +234,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "full-time employee / train employees",
       "exampleEs": "Cada empleado tiene acceso a la plataforma de capacitación.",
-      "equivalentEs": "empleado"
+      "equivalentEs": "empleado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-016",
@@ -220,7 +250,9 @@
       "equivalentEs": "experiencia",
       "tags": [
         "contar una experiencia"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-017",
@@ -234,7 +266,9 @@
       "equivalentEs": "meta",
       "tags": [
         "sugerir"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-018",
@@ -248,7 +282,9 @@
       "equivalentEs": "entrevista",
       "tags": [
         "contar una experiencia"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-019",
@@ -262,7 +298,9 @@
       "equivalentEs": "oportunidad",
       "tags": [
         "opinar"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-020",
@@ -276,7 +314,9 @@
       "equivalentEs": "habilidad",
       "tags": [
         "comparar"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-021",
@@ -290,7 +330,9 @@
       "equivalentEs": "Estoy de acuerdo",
       "tags": [
         "acordar"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-022",
@@ -304,7 +346,9 @@
       "equivalentEs": "disculparse",
       "tags": [
         "disculparse"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-023",
@@ -322,7 +366,9 @@
       "tags": [
         "discrepar con cortesía",
         "justificar"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-024",
@@ -336,7 +382,9 @@
       "equivalentEs": "aclarar",
       "tags": [
         "pedir aclaración"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-025",
@@ -349,7 +397,10 @@
       "equivalentEs": "comentarios",
       "matchForms": [
         "comments"
-      ]
+      ],
+      "collocation": "leave a comment / thoughtful comment",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-026",
@@ -363,7 +414,9 @@
       "equivalentEs": "Compara",
       "tags": [
         "comparar"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-027",
@@ -381,7 +434,9 @@
       "tags": [
         "pedir aclaración",
         "justificar"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-028",
@@ -396,7 +451,9 @@
       "tags": [
         "acordar",
         "reprogramar"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-029",
@@ -414,7 +471,9 @@
       "tags": [
         "justificar",
         "sugerir"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-030",
@@ -425,7 +484,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "lively debate on urban",
       "exampleEs": "Los estudiantes sostuvieron un animado debate sobre el ciclismo urbano.",
-      "equivalentEs": "debate"
+      "equivalentEs": "debate",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-031",
@@ -439,7 +500,9 @@
       "equivalentEs": "Describe",
       "tags": [
         "contar una experiencia"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-032",
@@ -454,7 +517,9 @@
       "tags": [
         "comparar",
         "acordar"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-033",
@@ -468,7 +533,9 @@
       "equivalentEs": "animan",
       "tags": [
         "sugerir"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-034",
@@ -479,7 +546,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "she mention when the",
       "exampleEs": "¿Mencionó ella cuándo llegará el técnico de reparaciones?",
-      "equivalentEs": "Mencionó"
+      "equivalentEs": "Mencionó",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-035",
@@ -493,7 +562,9 @@
       "equivalentEs": "opinión",
       "tags": [
         "opinar"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-036",
@@ -504,7 +575,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "to persuade him to",
       "exampleEs": "Lo intentaron persuadir de unirse al club de senderismo.",
-      "equivalentEs": "persuadir"
+      "equivalentEs": "persuadir",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-037",
@@ -518,7 +591,9 @@
       "equivalentEs": "pronostican",
       "tags": [
         "opinar"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-038",
@@ -533,7 +608,9 @@
       "tags": [
         "sugerir",
         "opinar"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-039",
@@ -548,7 +625,9 @@
       "tags": [
         "sugerir",
         "reprogramar"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-040",
@@ -565,7 +644,9 @@
       "collocation": "warn someone about / warn passengers",
       "tags": [
         "pedir aclaración"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-041",
@@ -580,7 +661,9 @@
       "tags": [
         "comparar",
         "justificar"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-042",
@@ -594,7 +677,9 @@
       "equivalentEs": "asequibles",
       "tags": [
         "comparar"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-043",
@@ -605,7 +690,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "The average temperature in",
       "exampleEs": "La temperatura promedio en enero es de veinticuatro grados.",
-      "equivalentEs": "promedio"
+      "equivalentEs": "promedio",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-044",
@@ -622,7 +709,9 @@
       "collocation": "health benefit / main benefit",
       "tags": [
         "justificar"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-045",
@@ -633,7 +722,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "local community organized a",
       "exampleEs": "Nuestra comunidad local organizó un intercambio vecinal de libros.",
-      "equivalentEs": "comunidad"
+      "equivalentEs": "comunidad",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-046",
@@ -648,7 +739,9 @@
       "tags": [
         "comparar",
         "reprogramar"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-047",
@@ -659,7 +752,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Chilean culture",
       "exampleEs": "La música es una parte esencial de la cultura chilena.",
-      "equivalentEs": "cultura"
+      "equivalentEs": "cultura",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-048",
@@ -673,7 +768,9 @@
       "matchForms": [
         "customers"
       ],
-      "collocation": "loyal customer / customer support"
+      "collocation": "loyal customer / customer support",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-049",
@@ -684,7 +781,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "electronic device / mobile device",
       "exampleEs": "Actualiza el software de tu dispositivo antes de viajar.",
-      "equivalentEs": "dispositivo"
+      "equivalentEs": "dispositivo",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-050",
@@ -695,7 +794,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Digital textbooks are",
       "exampleEs": "Los libros de texto digitales son más livianos de llevar que los impresos.",
-      "equivalentEs": "digitales"
+      "equivalentEs": "digitales",
+      "wordFamily": "digital (adj), digitally (adv)",
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-051",
@@ -706,7 +807,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "protect the environment / local environment",
       "exampleEs": "Reciclar ayuda a proteger el medioambiente local.",
-      "equivalentEs": "medioambiente"
+      "equivalentEs": "medioambiente",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-052",
@@ -717,7 +820,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "sports equipment / safety equipment",
       "exampleEs": "Revisa el equipo de camping antes de salir de la ciudad.",
-      "equivalentEs": "equipo"
+      "equivalentEs": "equipo",
+      "wordFamily": "equip (v), equipment (n)",
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-053",
@@ -731,7 +836,9 @@
       "equivalentEs": "función",
       "tags": [
         "comparar"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-054",
@@ -742,7 +849,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "local government funded two",
       "exampleEs": "El gobierno local financió dos nuevas ciclovías.",
-      "equivalentEs": "gobierno"
+      "equivalentEs": "gobierno",
+      "wordFamily": "govern (v), government (n), governable (adj)",
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-055",
@@ -753,7 +862,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "energy industry has grown",
       "exampleEs": "La industria de la energía solar ha crecido rápidamente.",
-      "equivalentEs": "industria"
+      "equivalentEs": "industria",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-056",
@@ -764,7 +875,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "the information using official",
       "exampleEs": "Verifica la información usando fuentes oficiales.",
-      "equivalentEs": "información"
+      "equivalentEs": "información",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-057",
@@ -775,7 +888,9 @@
       "sourceList": "Léxico curado MCER (CC BY 4.0)",
       "collocation": "free internet access",
       "exampleEs": "Las bibliotecas públicas ofrecen acceso gratuito a internet.",
-      "equivalentEs": "internet"
+      "equivalentEs": "internet",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-058",
@@ -786,7 +901,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "towns population doubled over",
       "exampleEs": "La población del pueblo se duplicó en veinte años.",
-      "equivalentEs": "población"
+      "equivalentEs": "población",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-059",
@@ -797,7 +914,9 @@
       "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
       "collocation": "protect your privacy / privacy settings",
       "exampleEs": "Protege tu privacidad manteniendo tus copias de seguridad cifradas.",
-      "equivalentEs": "privacidad"
+      "equivalentEs": "privacidad",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-060",
@@ -812,7 +931,9 @@
       "tags": [
         "sugerir",
         "justificar"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-061",
@@ -823,7 +944,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "to adapt to the",
       "exampleEs": "Tomó algunas semanas adaptarse al clima más frío.",
-      "equivalentEs": "adaptarse"
+      "equivalentEs": "adaptarse",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-062",
@@ -838,7 +961,9 @@
       "tags": [
         "comparar",
         "justificar"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-063",
@@ -852,7 +977,9 @@
       "equivalentEs": "evitar",
       "tags": [
         "sugerir"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-064",
@@ -863,7 +990,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "to behave calmly in",
       "exampleEs": "El perro sabe comportarse con calma en lugares concurridos.",
-      "equivalentEs": "comportarse"
+      "equivalentEs": "comportarse",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-065",
@@ -877,7 +1006,9 @@
       "equivalentEs": "cancelar",
       "tags": [
         "reprogramar"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-066",
@@ -888,7 +1019,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "celebrate a birthday / celebrate an event",
       "exampleEs": "Nos reunimos en casa para celebrar su graduación.",
-      "equivalentEs": "celebrar"
+      "equivalentEs": "celebrar",
+      "wordFamily": "celebrate (v), celebration (n), celebratory (adj)",
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-067",
@@ -899,7 +1032,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Volunteers collect old coats",
       "exampleEs": "Los voluntarios recolectan abrigos usados cada otoño.",
-      "equivalentEs": "recolectan"
+      "equivalentEs": "recolectan",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-068",
@@ -910,7 +1045,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "concentrate on studying",
       "exampleEs": "Desactiva las notificaciones para poder concentrarte.",
-      "equivalentEs": "concentrarte"
+      "equivalentEs": "concentrarte",
+      "wordFamily": "concentrate (v), concentration (n), concentrated (adj)",
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-069",
@@ -924,7 +1061,9 @@
       "matchForms": [
         "connects"
       ],
-      "collocation": "connect to Wi-Fi / connect with someone"
+      "collocation": "connect to Wi-Fi / connect with someone",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-070",
@@ -937,7 +1076,10 @@
       "equivalentEs": "creó",
       "matchForms": [
         "created"
-      ]
+      ],
+      "collocation": "create a schedule / create an account",
+      "wordFamily": "create (v), creation (n), creative (adj)",
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-071",
@@ -948,7 +1090,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "deliver a package / deliver on time",
       "exampleEs": "El repartidor entregará el paquete antes del mediodía.",
-      "equivalentEs": "entregará"
+      "equivalentEs": "entregará",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-072",
@@ -959,7 +1103,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "plans depend on the",
       "exampleEs": "Nuestros planes de fin de semana dependen del clima en la montaña.",
-      "equivalentEs": "dependen"
+      "equivalentEs": "dependen",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-073",
@@ -972,7 +1118,10 @@
       "equivalentEs": "desarrolló",
       "matchForms": [
         "developed"
-      ]
+      ],
+      "collocation": "develop a method / develop skills",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-074",
@@ -985,7 +1134,10 @@
       "equivalentEs": "Descubrimos",
       "matchForms": [
         "discovered"
-      ]
+      ],
+      "collocation": "discover a trail / discover a solution",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-075",
@@ -999,7 +1151,9 @@
       "equivalentEs": "mejorará",
       "tags": [
         "sugerir"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-076",
@@ -1010,7 +1164,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "price include museum entry",
       "exampleEs": "¿El precio de la entrada incluye el acceso al museo?",
-      "equivalentEs": "incluye"
+      "equivalentEs": "incluye",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-077",
@@ -1027,7 +1183,9 @@
       "collocation": "manage time / manage to arrive",
       "tags": [
         "contar una experiencia"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-078",
@@ -1039,7 +1197,8 @@
       "collocation": "organize a trip / organize chores",
       "wordFamily": "organize (v), organization (n)",
       "exampleEs": "Organicemos las carpetas por tema y fecha.",
-      "equivalentEs": "Organicemos"
+      "equivalentEs": "Organicemos",
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-079",
@@ -1050,7 +1209,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "protect your skin / protect wildlife",
       "exampleEs": "El protector solar ayuda a proteger tu piel a gran altitud.",
-      "equivalentEs": "proteger"
+      "equivalentEs": "proteger",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-080",
@@ -1065,7 +1226,9 @@
       "tags": [
         "sugerir",
         "justificar"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-081",
@@ -1076,7 +1239,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "is accurate and natural",
       "exampleEs": "Asegúrate de que la traducción sea precisa y natural.",
-      "equivalentEs": "precisa"
+      "equivalentEs": "precisa",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-082",
@@ -1091,7 +1256,9 @@
       "tags": [
         "comparar",
         "discrepar con cortesía"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-083",
@@ -1102,7 +1269,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "felt anxious before giving",
       "exampleEs": "Se sintió ansioso antes de dar su primera presentación.",
-      "equivalentEs": "ansioso"
+      "equivalentEs": "ansioso",
+      "wordFamily": "anxious (adj), anxiously (adv), anxiety (n)",
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-084",
@@ -1113,7 +1282,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "more confident speaking English",
       "exampleEs": "La práctica la hizo sentirse más segura hablando inglés.",
-      "equivalentEs": "segura"
+      "equivalentEs": "segura",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-085",
@@ -1124,7 +1295,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "naturally curious about how",
       "exampleEs": "Los niños son curiosos por naturaleza sobre cómo funcionan las máquinas.",
-      "equivalentEs": "curiosos"
+      "equivalentEs": "curiosos",
+      "wordFamily": "curious (adj), curiously (adv), curiosity (n)",
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-086",
@@ -1135,7 +1308,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "an efficient way to",
       "exampleEs": "La repetición espaciada es una forma eficiente de retener palabras.",
-      "equivalentEs": "eficiente"
+      "equivalentEs": "eficiente",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-087",
@@ -1146,7 +1321,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "are essential before updating",
       "exampleEs": "Las copias de seguridad son esenciales antes de actualizar cualquier sistema.",
-      "equivalentEs": "esenciales"
+      "equivalentEs": "esenciales",
+      "wordFamily": "essential (adj), essentially (adv)",
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-088",
@@ -1157,7 +1334,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "sounds familiar though I",
       "exampleEs": "Esa melodía me suena familiar, aunque olvidé su nombre.",
-      "equivalentEs": "familiar"
+      "equivalentEs": "familiar",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-089",
@@ -1168,7 +1347,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "a flexible schedule on",
       "exampleEs": "Nuestro grupo de estudio tiene un horario flexible los viernes.",
-      "equivalentEs": "flexible"
+      "equivalentEs": "flexible",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-090",
@@ -1183,7 +1364,9 @@
       "tags": [
         "comparar",
         "discrepar con cortesía"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-091",
@@ -1194,7 +1377,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Independent learners review",
       "exampleEs": "Los estudiantes independientes repasan sus propios errores.",
-      "equivalentEs": "independientes"
+      "equivalentEs": "independientes",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-092",
@@ -1210,7 +1395,9 @@
       "tags": [
         "sugerir",
         "reprogramar"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-093",
@@ -1221,7 +1408,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "it necessary to bring",
       "exampleEs": "¿Es necesario llevar documento de identidad al examen?",
-      "equivalentEs": "necesario"
+      "equivalentEs": "necesario",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-094",
@@ -1232,7 +1421,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "was obvious once we",
       "exampleEs": "El error de tipeo fue obvio apenas leímos la línea en voz alta.",
-      "equivalentEs": "obvio"
+      "equivalentEs": "obvio",
+      "wordFamily": "obvious (adj), obviously (adv)",
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-095",
@@ -1243,7 +1434,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "Be patient with yourself",
       "exampleEs": "Sé paciente contigo mismo al aprender una nueva regla gramatical.",
-      "equivalentEs": "paciente"
+      "equivalentEs": "paciente",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-096",
@@ -1254,7 +1447,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "it possible to reschedule",
       "exampleEs": "¿Es posible reprogramar la llamada para el jueves?",
-      "equivalentEs": "posible"
+      "equivalentEs": "posible",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-097",
@@ -1266,7 +1461,8 @@
       "collocation": "prefers practical examples over",
       "wordFamily": "practical (adj), practically (adv), practicality (n)",
       "exampleEs": "Ella prefiere los ejemplos prácticos a las reglas abstractas.",
-      "equivalentEs": "prácticos"
+      "equivalentEs": "prácticos",
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-098",
@@ -1281,7 +1477,9 @@
       "tags": [
         "comparar",
         "opinar"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-099",
@@ -1295,7 +1493,9 @@
       "equivalentEs": "por lo tanto",
       "tags": [
         "justificar"
-      ]
+      ],
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-100",
@@ -1306,7 +1506,9 @@
       "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
       "collocation": "was valuable for improving",
       "exampleEs": "Tus comentarios fueron valiosos para mejorar la guía.",
-      "equivalentEs": "valiosos"
+      "equivalentEs": "valiosos",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-101",
@@ -1320,7 +1522,10 @@
       "tags": [
         "pedir aclaración"
       ],
-      "usageNote": "Se opone a arrival (llegada). En estaciones y aeropuertos aparece en plural: Departures."
+      "usageNote": "Se opone a arrival (llegada). En estaciones y aeropuertos aparece en plural: Departures.",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-102",
@@ -1334,7 +1539,10 @@
       "tags": [
         "pedir aclaración",
         "reprogramar"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-103",
@@ -1349,7 +1557,10 @@
         "justificar",
         "reprogramar"
       ],
-      "usageNote": "Funciona como sustantivo (a delay) y como verbo (be delayed by 25 minutes)."
+      "usageNote": "Funciona como sustantivo (a delay) y como verbo (be delayed by 25 minutes).",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-104",
@@ -1363,7 +1574,10 @@
       "tags": [
         "pedir aclaración"
       ],
-      "usageNote": "En inglés británico se usa timetable; en EE. UU. también es muy común schedule (A2)."
+      "usageNote": "En inglés británico se usa timetable; en EE. UU. también es muy común schedule (A2).",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-105",
@@ -1376,7 +1590,10 @@
       "collocation": "print a boarding pass / show your boarding pass",
       "tags": [
         "pedir aclaración"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-106",
@@ -1390,7 +1607,10 @@
       "tags": [
         "comparar"
       ],
-      "usageNote": "En inglés británico equivale a return ticket; el pasaje solo de ida es single / one-way ticket."
+      "usageNote": "En inglés británico equivale a return ticket; el pasaje solo de ida es single / one-way ticket.",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-107",
@@ -1404,7 +1624,10 @@
       "tags": [
         "contar una experiencia",
         "reprogramar"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-108",
@@ -1419,7 +1642,10 @@
         "reprogramar",
         "acordar"
       ],
-      "usageNote": "También se usa booking en situaciones cotidianas (confirm a booking)."
+      "usageNote": "También se usa booking en situaciones cotidianas (confirm a booking).",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-109",
@@ -1429,7 +1655,10 @@
       "example": "Her suitcase was too heavy for the overhead locker.",
       "exampleEs": "Su maleta era demasiado pesada para el compartimento superior.",
       "equivalentEs": "maleta",
-      "collocation": "pack a suitcase / carry a suitcase"
+      "collocation": "pack a suitcase / carry a suitcase",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-110",
@@ -1443,7 +1672,10 @@
       "tags": [
         "comparar",
         "contar una experiencia"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-111",
@@ -1456,7 +1688,10 @@
       "collocation": "take a detour / make a detour",
       "tags": [
         "justificar"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-112",
@@ -1470,7 +1705,10 @@
       "tags": [
         "comparar"
       ],
-      "usageNote": "No confundir fare (precio del pasaje) con price (precio general de un producto)."
+      "usageNote": "No confundir fare (precio del pasaje) con price (precio general de un producto).",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-113",
@@ -1480,7 +1718,10 @@
       "example": "Write your final destination clearly on the luggage tag.",
       "exampleEs": "Escribe tu destino final claramente en la etiqueta del equipaje.",
       "equivalentEs": "destino",
-      "collocation": "final destination / reach a destination"
+      "collocation": "final destination / reach a destination",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-114",
@@ -1501,7 +1742,10 @@
       "tags": [
         "reprogramar",
         "pedir aclaración"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-115",
@@ -1512,7 +1756,10 @@
       "exampleEs": "A pesar de la neblina, el transbordador llegó justo a tiempo.",
       "equivalentEs": "a tiempo",
       "collocation": "arrive on time / depart on time",
-      "usageNote": "On time significa a la hora programada; in time significa con margen suficiente antes de que sea tarde."
+      "usageNote": "On time significa a la hora programada; in time significa con margen suficiente antes de que sea tarde.",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-116",
@@ -1526,7 +1773,10 @@
       "tags": [
         "comparar",
         "opinar"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-117",
@@ -1536,7 +1786,10 @@
       "example": "The check-in desk closes forty-five minutes before takeoff.",
       "exampleEs": "El mostrador de registro cierra cuarenta y cinco minutos antes del despegue.",
       "equivalentEs": "mostrador de registro",
-      "collocation": "go to the check-in desk"
+      "collocation": "go to the check-in desk",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-118",
@@ -1555,7 +1808,10 @@
       ],
       "tags": [
         "sugerir"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-119",
@@ -1565,7 +1821,10 @@
       "example": "Place smaller backpacks inside the overhead locker.",
       "exampleEs": "Coloca las mochilas pequeñas dentro del compartimento superior.",
       "equivalentEs": "compartimento superior",
-      "collocation": "stow in the overhead locker"
+      "collocation": "stow in the overhead locker",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-120",
@@ -1576,7 +1835,10 @@
       "exampleEs": "Un pasaje solo de ida a Valparaíso cuesta menos los martes.",
       "equivalentEs": "pasaje solo de ida",
       "collocation": "buy a single ticket",
-      "usageNote": "Sinónimo muy frecuente en EE. UU.: one-way ticket."
+      "usageNote": "Sinónimo muy frecuente en EE. UU.: one-way ticket.",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-121",
@@ -1590,7 +1852,10 @@
       "tags": [
         "justificar",
         "reprogramar"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-122",
@@ -1601,7 +1866,10 @@
       "exampleEs": "Mi compañero de departamento siempre apaga la calefacción antes de salir.",
       "equivalentEs": "compañero de departamento",
       "collocation": "live with a flatmate / talk to your flatmate",
-      "usageNote": "En EE. UU. se prefiere roommate; ambos son válidos en B1."
+      "usageNote": "En EE. UU. se prefiere roommate; ambos son válidos en B1.",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-123",
@@ -1615,7 +1883,10 @@
       "tags": [
         "acordar",
         "sugerir"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-124",
@@ -1628,7 +1899,10 @@
       "collocation": "call the landlord / notify the landlord",
       "tags": [
         "pedir aclaración"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-125",
@@ -1641,7 +1915,10 @@
       "collocation": "pay monthly rent / share the rent",
       "tags": [
         "comparar"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-126",
@@ -1655,7 +1932,10 @@
       "tags": [
         "sugerir",
         "acordar"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-127",
@@ -1666,7 +1946,10 @@
       "exampleEs": "Nuestra vecina de abajo dejó una nota amable sobre el paquete.",
       "equivalentEs": "vecina",
       "collocation": "friendly neighbor / next-door neighbor",
-      "usageNote": "En inglés británico se escribe neighbour."
+      "usageNote": "En inglés británico se escribe neighbour.",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-128",
@@ -1687,7 +1970,10 @@
       "tags": [
         "disculparse",
         "reprogramar"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-129",
@@ -1702,7 +1988,10 @@
         "disculparse",
         "reprogramar",
         "sugerir"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-130",
@@ -1716,7 +2005,10 @@
       "tags": [
         "pedir aclaración",
         "sugerir"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-131",
@@ -1736,7 +2028,10 @@
       "tags": [
         "sugerir",
         "pedir aclaración"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-132",
@@ -1753,7 +2048,10 @@
       ],
       "tags": [
         "contar una experiencia"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-133",
@@ -1767,7 +2065,10 @@
       "tags": [
         "sugerir",
         "acordar"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-134",
@@ -1794,7 +2095,10 @@
         "reprogramar",
         "disculparse",
         "sugerir"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-135",
@@ -1804,7 +2108,10 @@
       "example": "I usually do the laundry on Saturday morning.",
       "exampleEs": "Normalmente lavo la ropa el sábado por la mañana.",
       "equivalentEs": "lavo la ropa",
-      "collocation": "do the laundry / fold the laundry"
+      "collocation": "do the laundry / fold the laundry",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-136",
@@ -1818,7 +2125,10 @@
       "tags": [
         "sugerir",
         "acordar"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-137",
@@ -1833,7 +2143,10 @@
       "tags": [
         "pedir aclaración",
         "justificar"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-138",
@@ -1854,7 +2167,10 @@
       "tags": [
         "pedir aclaración",
         "comparar"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-139",
@@ -1867,7 +2183,10 @@
       "collocation": "student discount / offer a discount",
       "tags": [
         "comparar"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-140",
@@ -1880,7 +2199,10 @@
       "collocation": "under warranty / two-year warranty",
       "tags": [
         "justificar"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-141",
@@ -1890,7 +2212,10 @@
       "example": "For the main course, I'd like the grilled salmon with vegetables.",
       "exampleEs": "Como plato principal, quisiera el salmón a la plancha con verduras.",
       "equivalentEs": "plato principal",
-      "collocation": "order a main course"
+      "collocation": "order a main course",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-142",
@@ -1901,7 +2226,10 @@
       "exampleEs": "Pedimos una sopa caliente de entrada antes de la pasta.",
       "equivalentEs": "entrada",
       "collocation": "as a starter",
-      "usageNote": "En inglés de EE. UU. también es muy común appetizer."
+      "usageNote": "En inglés de EE. UU. también es muy común appetizer.",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-143",
@@ -1912,7 +2240,10 @@
       "exampleEs": "¿Nos podría traer la cuenta cuando tenga un momento, por favor?",
       "equivalentEs": "la cuenta",
       "collocation": "ask for the bill / split the bill",
-      "usageNote": "En EE. UU. suele decirse check en restaurantes; bill se usa para cuentas de servicios (electricity bill) en ambos."
+      "usageNote": "En EE. UU. suele decirse check en restaurantes; bill se usa para cuentas de servicios (electricity bill) en ambos.",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-144",
@@ -1925,7 +2256,10 @@
       "collocation": "temporarily out of stock",
       "tags": [
         "pedir aclaración"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-145",
@@ -1938,7 +2272,10 @@
       "collocation": "faulty item / faulty cable",
       "tags": [
         "justificar"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-146",
@@ -1951,7 +2288,10 @@
       "collocation": "fresh ingredients / list of ingredients",
       "matchForms": [
         "ingredients"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-147",
@@ -1962,7 +2302,10 @@
       "exampleEs": "Estábamos demasiado cansados para cocinar, así que pedimos comida para llevar.",
       "equivalentEs": "comida para llevar",
       "collocation": "order a takeaway",
-      "usageNote": "En EE. UU. suele decirse takeout."
+      "usageNote": "En EE. UU. suele decirse takeout.",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-148",
@@ -1976,7 +2319,10 @@
       "tags": [
         "comparar",
         "opinar"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-149",
@@ -1989,7 +2335,10 @@
       "collocation": "include a service charge",
       "tags": [
         "pedir aclaración"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-150",
@@ -2002,7 +2351,10 @@
       "collocation": "make a complaint / handle a complaint",
       "tags": [
         "justificar"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-151",
@@ -2013,7 +2365,10 @@
       "exampleEs": "Estos pantalones no me quedan bien de cintura; necesito una talla mayor.",
       "equivalentEs": "quedan bien",
       "collocation": "fit well / doesn't fit",
-      "usageNote": "Fit habla de tamaño/talla; suit habla de estilo/color que favorece."
+      "usageNote": "Fit habla de tamaño/talla; suit habla de estilo/color que favorece.",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-152",
@@ -2023,7 +2378,10 @@
       "example": "Write down each symptom before your doctor's appointment.",
       "exampleEs": "Anota cada síntoma antes de tu consulta médica.",
       "equivalentEs": "síntoma",
-      "collocation": "common symptom / mild symptoms"
+      "collocation": "common symptom / mild symptoms",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-153",
@@ -2034,7 +2392,10 @@
       "exampleEs": "Necesitas una receta médica para comprar esos antibióticos.",
       "equivalentEs": "receta médica",
       "collocation": "fill a prescription / write a prescription",
-      "usageNote": "No confundir prescription (receta médica) con recipe (receta de cocina)."
+      "usageNote": "No confundir prescription (receta médica) con recipe (receta de cocina).",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-154",
@@ -2044,7 +2405,10 @@
       "example": "I book a dental check-up every six months.",
       "exampleEs": "Agendo un chequeo dental cada seis meses.",
       "equivalentEs": "chequeo",
-      "collocation": "annual check-up / dental check-up"
+      "collocation": "annual check-up / dental check-up",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-155",
@@ -2058,7 +2422,10 @@
       "tags": [
         "sugerir",
         "justificar"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-156",
@@ -2077,7 +2444,10 @@
       ],
       "tags": [
         "sugerir"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-157",
@@ -2087,7 +2457,10 @@
       "example": "Warm tea with honey helped soothe my sore throat.",
       "exampleEs": "El té tibio con miel me ayudó a calmar el dolor de garganta.",
       "equivalentEs": "dolor de garganta",
-      "collocation": "have a sore throat"
+      "collocation": "have a sore throat",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-158",
@@ -2097,7 +2470,10 @@
       "example": "It took her a week to recover from the flu.",
       "exampleEs": "Le tomó una semana recuperarse de la gripe.",
       "equivalentEs": "recuperarse",
-      "collocation": "recover quickly / recover from illness"
+      "collocation": "recover quickly / recover from illness",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-159",
@@ -2111,7 +2487,10 @@
       "tags": [
         "sugerir",
         "justificar"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-160",
@@ -2124,7 +2503,10 @@
       "collocation": "feel stressed / stressed out",
       "tags": [
         "contar una experiencia"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-161",
@@ -2137,7 +2519,10 @@
       "collocation": "stretch before running / stretch your legs",
       "tags": [
         "sugerir"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-162",
@@ -2147,7 +2532,10 @@
       "example": "He has a mild pollen allergy every spring.",
       "exampleEs": "Tiene una alergia leve al polen cada primavera.",
       "equivalentEs": "alergia",
-      "collocation": "food allergy / suffer from an allergy"
+      "collocation": "food allergy / suffer from an allergy",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-163",
@@ -2157,7 +2545,10 @@
       "example": "Our college is hosting a chess tournament next weekend.",
       "exampleEs": "Nuestro instituto organiza un torneo de ajedrez el próximo fin de semana.",
       "equivalentEs": "torneo",
-      "collocation": "enter a tournament / local tournament"
+      "collocation": "enter a tournament / local tournament",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-164",
@@ -2170,7 +2561,10 @@
       "collocation": "gym membership / cancel a membership",
       "tags": [
         "comparar"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-165",
@@ -2183,7 +2577,10 @@
       "collocation": "attend a training session",
       "tags": [
         "reprogramar"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-166",
@@ -2193,7 +2590,10 @@
       "example": "The photography exhibition runs until the end of May.",
       "exampleEs": "La exposición de fotografía estará abierta hasta fines de mayo.",
       "equivalentEs": "exposición",
-      "collocation": "visit an exhibition / photo exhibition"
+      "collocation": "visit an exhibition / photo exhibition",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-167",
@@ -2203,7 +2603,10 @@
       "example": "The audience applauded loudly after the final song.",
       "exampleEs": "El público aplaudió fuerte después de la canción final.",
       "equivalentEs": "público",
-      "collocation": "live audience / entertain the audience"
+      "collocation": "live audience / entertain the audience",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-168",
@@ -2223,7 +2626,10 @@
       "tags": [
         "sugerir",
         "contar una experiencia"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-169",
@@ -2233,7 +2639,10 @@
       "example": "Our coach gave us practical advice before the match.",
       "exampleEs": "Nuestro entrenador nos dio consejos prácticos antes del partido.",
       "equivalentEs": "entrenador",
-      "collocation": "team coach / ask the coach"
+      "collocation": "team coach / ask the coach",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-170",
@@ -2246,7 +2655,10 @@
       "collocation": "outdoor activity / outdoor concert",
       "tags": [
         "comparar"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-171",
@@ -2260,7 +2672,10 @@
       "tags": [
         "opinar",
         "sugerir"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-172",
@@ -2273,7 +2688,10 @@
       "collocation": "sign up for a course / sign up online",
       "tags": [
         "sugerir"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-173",
@@ -2284,7 +2702,10 @@
       "exampleEs": "Gira a la derecha en el cruce peatonal justo frente a la biblioteca.",
       "equivalentEs": "cruce peatonal",
       "collocation": "cross at the crosswalk",
-      "usageNote": "En inglés británico se suele decir zebra crossing o pedestrian crossing."
+      "usageNote": "En inglés británico se suele decir zebra crossing o pedestrian crossing.",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-174",
@@ -2294,7 +2715,10 @@
       "example": "The post office is directly opposite the public library.",
       "exampleEs": "La oficina postal está justo frente a la biblioteca pública.",
       "equivalentEs": "frente a",
-      "collocation": "opposite the bank / directly opposite"
+      "collocation": "opposite the bank / directly opposite",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-175",
@@ -2304,7 +2728,10 @@
       "example": "You can renew your local card at the town hall desk.",
       "exampleEs": "Puedes renovar tu tarjeta vecinal en el mesón de la municipalidad.",
       "equivalentEs": "municipalidad",
-      "collocation": "inside the town hall / town hall square"
+      "collocation": "inside the town hall / town hall square",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-176",
@@ -2320,7 +2747,10 @@
       ],
       "tags": [
         "sugerir"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-177",
@@ -2330,7 +2760,10 @@
       "example": "Use a strong password and never share it by email.",
       "exampleEs": "Usa una contraseña segura y nunca la compartas por correo.",
       "equivalentEs": "contraseña",
-      "collocation": "reset a password / strong password"
+      "collocation": "reset a password / strong password",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-178",
@@ -2343,7 +2776,10 @@
       "collocation": "open an attachment / send as an attachment",
       "tags": [
         "disculparse"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-179",
@@ -2356,7 +2792,10 @@
       "collocation": "phone charger / plug in the charger",
       "tags": [
         "pedir aclaración"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-180",
@@ -2367,7 +2806,10 @@
       "exampleEs": "Mi navegador tiende a congelarse cuando hay demasiadas pestañas abiertas.",
       "equivalentEs": "congelarse",
       "collocation": "screen freezes / app froze",
-      "usageNote": "En tecnología significa dejar de responder; en clima significa helar."
+      "usageNote": "En tecnología significa dejar de responder; en clima significa helar.",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-181",
@@ -2377,7 +2819,10 @@
       "example": "Restart the laptop after installing the security update.",
       "exampleEs": "Reinicia el computador portátil después de instalar la actualización de seguridad.",
       "equivalentEs": "actualización",
-      "collocation": "install an update / update the app"
+      "collocation": "install an update / update the app",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-182",
@@ -2387,7 +2832,10 @@
       "example": "Download the vocabulary deck so you can review offline.",
       "exampleEs": "Descarga el mazo de vocabulario para poder repasar sin conexión.",
       "equivalentEs": "sin conexión",
-      "collocation": "work offline / offline mode"
+      "collocation": "work offline / offline mode",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-183",
@@ -2401,7 +2849,10 @@
       "tags": [
         "justificar",
         "reprogramar"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-184",
@@ -2414,7 +2865,10 @@
       "collocation": "mild weather / mild winter",
       "tags": [
         "comparar"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-185",
@@ -2427,7 +2881,10 @@
       "collocation": "heavy thunderstorm / thunderstorm warning",
       "tags": [
         "justificar"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-186",
@@ -2437,7 +2894,10 @@
       "example": "Drive slowly this morning because the valley is very foggy.",
       "exampleEs": "Conduce despacio esta mañana porque el valle tiene mucha neblina.",
       "equivalentEs": "con neblina",
-      "collocation": "foggy morning / thick fog"
+      "collocation": "foggy morning / thick fog",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-187",
@@ -2447,7 +2907,10 @@
       "example": "Our building placed separate bins for recycling glass and paper.",
       "exampleEs": "Nuestro edificio instaló contenedores separados para reciclar vidrio y papel.",
       "equivalentEs": "reciclaje",
-      "collocation": "recycling bin / home recycling"
+      "collocation": "recycling bin / home recycling",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-188",
@@ -2461,7 +2924,10 @@
       "tags": [
         "opinar",
         "justificar"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-189",
@@ -2474,7 +2940,10 @@
       "collocation": "summer heatwave",
       "tags": [
         "sugerir"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-190",
@@ -2487,7 +2956,10 @@
       "collocation": "reusable bag / reusable bottle",
       "tags": [
         "sugerir"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-191",
@@ -2501,7 +2973,10 @@
       "tags": [
         "sugerir",
         "justificar"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-192",
@@ -2511,7 +2986,10 @@
       "example": "Stay on the marked path so you do not disturb local wildlife.",
       "exampleEs": "Mantente en el sendero marcado para no molestar a la fauna silvestre.",
       "equivalentEs": "fauna silvestre",
-      "collocation": "protect wildlife / local wildlife"
+      "collocation": "protect wildlife / local wildlife",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-193",
@@ -2526,7 +3004,10 @@
         "discrepar con cortesía",
         "comparar"
       ],
-      "usageNote": "Sirve para expresar desacuerdo con respeto antes de presentar tu alternativa."
+      "usageNote": "Sirve para expresar desacuerdo con respeto antes de presentar tu alternativa.",
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-194",
@@ -2539,7 +3020,10 @@
       "collocation": "Would you mind repeating + noun?",
       "tags": [
         "pedir aclaración"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-195",
@@ -2553,7 +3037,10 @@
       "tags": [
         "sugerir",
         "reprogramar"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     },
     {
       "guid": "b1v-196",
@@ -2567,7 +3054,10 @@
       "tags": [
         "acordar",
         "reprogramar"
-      ]
+      ],
+      "sourceList": "LibroInteractivo · B1 Preliminary curado",
+      "wordFamily": null,
+      "phrasalVerb": null
     }
   ]
 }

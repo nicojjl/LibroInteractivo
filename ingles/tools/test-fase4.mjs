@@ -33,13 +33,55 @@ const fu = eb.generateFollowupExercise(errEntry);
 assert.equal(fu.category, "gramatica");
 assert.ok(Array.isArray(fu.options) && fu.options.length >= 3);
 
-// 24. Vocabulario ampliado sin duplicados entre niveles
+import { validateDeckFiles } from "./validate-anki-decks.mjs";
+
+// 24. Vocabulario ampliado: conteo contra catálogo publicado, metadatos explícitos, unicidad y consistencia
+const catalogCheck = validateDeckFiles(undefined, { requireAudio: true, allowPendingAudio: true });
+assert.equal(catalogCheck.ok, true, `Catálogo Anki inválido: ${JSON.stringify(catalogCheck.results)}`);
+const catalogCountByFile = new Map(catalogCheck.results.map((r) => [r.file, r.count]));
 const seenWords = new Set();
+const seenGuids = new Set();
+let totalValidWordFamilies = 0;
+
 for (const lvl of ["a1", "a2", "b1", "b2", "c1", "c2"]) {
-  const deck = JSON.parse(fs.readFileSync(path.join(ROOT, `ingles/data/anki-${lvl}-vocab.json`), "utf8"));
-  assert.equal(deck.cards.length, 100);
+  const relFile = `ingles/data/anki-${lvl}-vocab.json`;
+  const deck = JSON.parse(fs.readFileSync(path.join(ROOT, relFile), "utf8"));
+  const topics = JSON.parse(fs.readFileSync(path.join(ROOT, `ingles/data/anki-${lvl}-topics.json`), "utf8"));
+  const expectedCount = catalogCountByFile.get(relFile);
+  assert.ok(expectedCount >= 100, `Conteo de catálogo inesperado para ${lvl.toUpperCase()}: ${expectedCount}`);
+  assert.equal(deck.cards.length, expectedCount, `Desfase entre mazo y catálogo publicado en ${lvl.toUpperCase()}`);
+
+  const deckGuids = new Set(deck.cards.map((c) => c.guid));
+  const topicGuids = new Set((topics.topics || []).flatMap((t) => t.vocabGuids || (t.items || []).map((i) => i.guid)));
+  assert.ok(topicGuids.size > 0, `${lvl.toUpperCase()} debe tener temas con GUIDs`);
+  for (const tg of topicGuids) {
+    assert.ok(deckGuids.has(tg), `GUID de tema ${tg} no existe en ${relFile}`);
+  }
+  assert.ok(deck.cards.length >= topicGuids.size, `El mazo ${lvl.toUpperCase()} debe cubrir todas las tarjetas temáticas`);
+
   for (const c of deck.cards) {
-    assert.ok(c.collocation && c.phrasalVerb && c.wordFamily && c.sourceList, `Falta enriquecimiento en ${c.guid}`);
+    assert.ok(!seenGuids.has(c.guid), `GUID duplicado: ${c.guid}`);
+    seenGuids.add(c.guid);
+    assert.ok(c.meaningEs && c.example && c.exampleEs, `Falta significado o ejemplo en contexto en ${c.guid}`);
+
+    // Todos los campos de enriquecimiento deben existir explícitamente (null cuando no aplica)
+    for (const k of ["collocation", "phrasalVerb", "wordFamily", "sourceList"]) {
+      assert.ok(Object.hasOwn(c, k), `Falta propiedad explícita ${k} en ${c.guid}`);
+    }
+    assert.equal(typeof c.collocation, "string", `collocation debe ser texto en ${c.guid}`);
+    assert.ok(c.collocation.trim().length > 0 && !/^use "/i.test(c.collocation) && !/everyday \w+$/i.test(c.collocation), `collocation sintética o vacía en ${c.guid}: ${c.collocation}`);
+    assert.equal(typeof c.sourceList, "string", `sourceList debe ser texto en ${c.guid}`);
+    assert.ok(c.sourceList.trim().length > 0, `sourceList vacío en ${c.guid}`);
+
+    for (const optKey of ["phrasalVerb", "wordFamily"]) {
+      const val = c[optKey];
+      assert.ok(val === null || (typeof val === "string" && val.trim().length > 0), `${optKey} inválido en ${c.guid}`);
+      if (typeof val === "string") {
+        assert.ok(!/forma base|related .* forms|ousity|iveity|\b(ambie|applice|aberre|ste|mene|popule|solue|innove|ramifice|acquisie|goally|goality|hospitally|giveity|arrively|arriveity)\b|hospital \(adj\)/i.test(val), `${optKey} sintético en ${c.guid}: ${val}`);
+      }
+    }
+    if (typeof c.wordFamily === "string") totalValidWordFamilies++;
+
     const k = c.word.trim().toLowerCase().replace(/\s+/g, " ");
     if (!(c.newSense === true && c.senseNote)) {
       assert.ok(!seenWords.has(k), `Palabra duplicada entre niveles: ${c.word}`);
@@ -47,6 +89,7 @@ for (const lvl of ["a1", "a2", "b1", "b2", "c1", "c2"]) {
     }
   }
 }
+assert.ok(totalValidWordFamilies >= 100, `Se perdieron wordFamily válidas (solo ${totalValidWordFamilies})`);
 
 // 25. Ruta de gramática sobre lessons.json + producción activa
 const lessons = JSON.parse(fs.readFileSync(path.join(ROOT, "ingles/data/lessons.json"), "utf8"));

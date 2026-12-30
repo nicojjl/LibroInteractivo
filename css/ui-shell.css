@@ -801,11 +801,16 @@ min-width: 560px;
   .topbar-right:has(.pomodoro-status-dot:not(.hidden)) #fov-pill { color: #6aafff; }
 
 @keyframes course-panel-enter {
-  from { opacity: 0; transform: translateX(-10px); }
-  to { opacity: 1; transform: translateX(0); }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 .chapter-nav > ul > .course-panel-open > .nav-children {
-  animation: course-panel-enter 240ms var(--ui-ease-out, ease-out) both;
+  animation: course-panel-enter 220ms var(--ui-ease-out, ease-out) both;
+}
+
+:root[data-motion="off"] .chapter-nav > ul > .course-panel-open > .nav-children,
+[data-motion="off"] .chapter-nav > ul > .course-panel-open > .nav-children {
+  animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
