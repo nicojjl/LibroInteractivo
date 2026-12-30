@@ -1,0 +1,23 @@
+{
+  "descripcion": "Inventario inicial ficticio (SKU -> cantidad entera)",
+  "inventario_inicial": {
+    "TAZA": 5,
+    "VASO": 0
+  },
+  "secuencia_publica": [
+    "3",
+    "taza",
+    "2",
+    "3",
+    "TAZA",
+    "4",
+    "2",
+    " vaso ",
+    "3",
+    "1",
+    "TAZA",
+    "1",
+    "VASO",
+    "4"
+  ]
+}

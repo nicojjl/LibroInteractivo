@@ -128,31 +128,9 @@
       if (activeModId !== "intro") expandedNodes.add("course-python");
     }
 
-    const isIntermediateMod = (modId) => ["mod-11", "mod-12", "mod-13", "mod-14"].includes(modId);
-    const isProMod = (modId) => ["mod-15", "mod-16", "mod-17", "mod-18"].includes(modId);
-    const isSpecialtyRoute = (modId) => ["mdb", "mauto", "mweb", "mdatos"].includes(modId);
-    const isPortafolioMod = (modId) => modId === "mportafolio";
-    const isEvalMod = (modId) => ["mdiag", "mexam"].includes(modId);
-    const activeTrack = isEvalMod(activeModId)
-      ? "track-evaluacion"
-      : isPortafolioMod(activeModId)
-        ? "track-portafolio"
-        : isSpecialtyRoute(activeModId)
-          ? "track-rutas"
-          : isProMod(activeModId)
-            ? "track-profesional"
-            : isIntermediateMod(activeModId)
-              ? "track-intermedio"
-              : "track-basico";
-    expandedNodes.add(activeTrack);
-
-    const tracks = [
-      { id: "track-basico", title: "Python - Básico", mods: modules.filter((m) => !isIntermediateMod(m.id) && !isProMod(m.id) && !isSpecialtyRoute(m.id) && !isPortafolioMod(m.id) && !isEvalMod(m.id)) },
-      { id: "track-intermedio", title: "Python - Intermedio", mods: modules.filter((m) => isIntermediateMod(m.id)) },
-      { id: "track-profesional", title: "Python - Profesional y Experto", mods: modules.filter((m) => isProMod(m.id)) },
-      { id: "track-rutas", title: "Rutas de Especialización", mods: modules.filter((m) => isSpecialtyRoute(m.id)) },
-      { id: "track-portafolio", title: "Proyecto Final de Portafolio", mods: modules.filter((m) => isPortafolioMod(m.id)) }
-    ].filter((t) => t.mods.length > 0);
+    const isMid=id=>["mod-11","mod-12","mod-13","mod-14"].includes(id),isPro=id=>["mod-15","mod-16","mod-17","mod-18"].includes(id),isSpec=id=>["mdb","mauto","mweb","mdatos"].includes(id),isPort=id=>id==="mportafolio",isEval=id=>["mdiag","mexam"].includes(id);
+    expandedNodes.add(isEval(activeModId)?"track-evaluacion":isPort(activeModId)?"track-portafolio":isSpec(activeModId)?"track-rutas":isPro(activeModId)?"track-profesional":isMid(activeModId)?"track-intermedio":"track-basico");
+    const tracks=[["track-basico","Python - Básico",m=>!isMid(m.id)&&!isPro(m.id)&&!isSpec(m.id)&&!isPort(m.id)&&!isEval(m.id)],["track-intermedio","Python - Intermedio",m=>isMid(m.id)],["track-profesional","Python - Profesional y Experto",m=>isPro(m.id)],["track-rutas","Rutas de Especialización",m=>isSpec(m.id)],["track-portafolio","Proyecto Final de Portafolio",m=>isPort(m.id)]].map(([id,title,fn])=>({id,title,mods:modules.filter(fn)})).filter(t=>t.mods.length);
 
     const prepIcon = raw('<svg class="nav-entry-icon" aria-hidden="true" focusable="false"><use href="assets/sidebar-icons.svg#certamen-prep"></use></svg>');
 
@@ -172,7 +150,7 @@
           return html`<li class="nav-group ${chExpanded ? "is-expanded" : ""}" data-node-id="${ch.id}"><div class="nav-row ${isCurrent ? "active" : ""}" data-chapter-row="${ch.id}">${hasChildren ? html`<button type="button" class="nav-toggle-caret" aria-expanded="${chExpanded ? "true" : "false"}" aria-controls="${chListId}" aria-label="Expandir o colapsar lección">▸</button>` : raw(`<span class="nav-caret-spacer" aria-hidden="true"></span>`)}<a href="#${ch.id}" class="nav-label" data-id="${ch.id}"${raw(isCurrent ? ' aria-current="page"' : "")}>${ch.title}</a><span class="nav-status-icon" data-chapter-status="${ch.id}" aria-hidden="true"></span></div>${subHtml}</li>`;
         });
 
-        const extraTag = isSpecialtyRoute(mod.id) ? raw(`<span class="nav-extra-badge">Ruta opcional</span>`) : mod.id === "mod-18" ? raw(`<span class="nav-extra-badge">Extra / Experto</span>`) : isProMod(mod.id) ? raw(`<span class="nav-extra-badge">Extra / Profesional</span>`) : isIntermediateMod(mod.id) ? raw(`<span class="nav-extra-badge">Extra / Intermedio</span>`) : raw("");
+        const extraTag = isSpec(mod.id) ? raw(`<span class="nav-extra-badge">Ruta opcional</span>`) : mod.id === "mod-18" ? raw(`<span class="nav-extra-badge">Extra / Experto</span>`) : isPro(mod.id) ? raw(`<span class="nav-extra-badge">Extra / Profesional</span>`) : isMid(mod.id) ? raw(`<span class="nav-extra-badge">Extra / Intermedio</span>`) : raw("");
         return html`<li class="nav-group ${modExpanded ? "is-expanded" : ""}" data-node-id="${mod.id}">${navRowBtns(mod.id, modExpanded, "módulo", html`${mod.title} ${extraTag}`, "is-module", html`<span class="nav-status-icon" data-module-status="${mod.id}" aria-hidden="true"></span>`)}<ul id="${modListId}" class="nav-list nav-children">${chaptersHtml}${mod.id === "mod-0" ? html`<li><a href="#mdiag-inicial" class="nav-label">Evaluación diagnóstica</a></li>` : raw("")}${(() => {
           const certRoute = PyBook.certamen?.routeFor(mod.id);
           const prepRoute = PyBook.certamen?.prepRouteFor?.(mod.id);
@@ -197,7 +175,8 @@
     const m=navMessage("Cargando temario..."),ol=(f,c)=>PyBook[`_render${f}Outline`]?.(ctx[c])||raw("");
     const courses=[["optimizacion","Optimización","Optimizacion","optCatalog"],["tel335","Aplicación web","Tel335","tel335Catalog","web"],["redes","Redes de computadoras","Redes","redesCatalog"],["db","Bases de datos","Db","dbCatalog"],["ia","Ingeniería con IA","Ia","iaCatalog"],["aed","Algoritmos y datos","Aed","aedCatalog"],["linux","Linux y servicios","Linux","linuxCatalog"]];
     const inglesBody=html`${[["texto","Inglés · Texto (A1–C2)",textoHtml.value?textoHtml:syllabusMessage("ingles","Sin lecciones de Texto."),"book"],["listening","Inglés · Listening (A1–C2)",listeningHtml.value?listeningHtml:syllabusMessage("listening","Próximamente."),"speaker"],["speaking","Inglés · Speaking (A1–C2)",speakingHtml.value?speakingHtml:syllabusMessage("speaking","Próximamente."),"microphone"],["examenes","Certámenes por destreza (MCER A1–C2)",html`<li><div class="nav-row"><a href="#ingles-certamenes" class="nav-label" data-id="ingles-certamenes">Elegir destreza o simulacro</a></div></li>`,"certamen"],["anki","Anki · Tarjetas de repaso (A1–C2)",html`<li><div class="nav-row"><a href="#ingles-anki" class="nav-label" data-id="ingles-anki">Abrir mazos y repaso</a></div></li>`,"review"]].map(([t,l,b,i])=>renderInglesTrack(`ingles-track-${t}`,l,b,{icon:i}))}`;
-    const proyHtml=renderInglesTrack("track-proyectos","Proyectos guiados",renderInglesTrack("proy-basico","Básico (M0–M3)",html`<li><div class="nav-row ${ctx.currentChapterId==="proy-cierre-caja"?"active":""}" data-chapter-row="proy-cierre-caja"><span class="nav-caret-spacer" aria-hidden="true"></span><a href="#proy-cierre-caja" class="nav-label" data-id="proy-cierre-caja"${raw(ctx.currentChapterId==="proy-cierre-caja"?' aria-current="page"':"")}>Cierre de caja de un restaurante</a></div></li>`),{icon:"folder"});
+    const pL=(id,t)=>html`<li><div class="nav-row ${ctx.currentChapterId===id?"active":""}" data-chapter-row="${id}"><span class="nav-caret-spacer" aria-hidden="true"></span><a href="#${id}" class="nav-label" data-id="${id}"${raw(ctx.currentChapterId===id?' aria-current="page"':"")}>${t}</a></div></li>`;
+    const proyHtml=renderInglesTrack("track-proyectos","Proyectos guiados",html`${renderInglesTrack("proy-basico","Básico (M0–M3)",pL("proy-cierre-caja","Cierre de caja de un restaurante"))}${renderInglesTrack("proy-basico-m4","Básico (M4–M6)",pL("proy-inventario-tienda","Inventario de una tienda"))}`,{icon:"folder"});
     PyBook.setSafeHtml(els.nav,html`<ul class="nav-list">${renderCourseRoot("course-python","Python",sidebarIcon("python"),html`${tracksHtml}${proyHtml}`)}${renderCourseRoot("course-ingles","Inglés",sidebarIcon("english"),inglesBody)}${courses.map(([id,l,f,c,ic])=>{const h=ol(f,c);return renderCourseRoot(`course-${id}`,l,sidebarIcon(ic||id),h.value?h:m);})}</ul>`);
   }
 

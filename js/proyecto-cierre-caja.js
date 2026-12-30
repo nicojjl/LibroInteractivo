@@ -558,5 +558,5 @@
     if (token !== undefined) window.scrollTo({ top: 0, behavior: "auto" });
   }
 
-  PyBook._renderProyectoRoute = renderProyectoCierreCaja;
+  PyBook._renderProyectoCierreCaja = renderProyectoCierreCaja;
 })();
