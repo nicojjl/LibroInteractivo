@@ -9,6 +9,7 @@
     "proy-inventario-tienda": { file: "js/proyecto-inventario-tienda.js", fn: "_renderProyectoInventarioTienda" },
     "proy-ordenes-servicio": { file: "js/proyecto-ordenes-servicio.js", fn: "_renderProyectoOrdenesServicio" },
     "proy-conciliacion-pagos": { file: "js/proyecto-conciliacion-pagos.js", fn: "_renderProyectoConciliacionPagos" },
+    "proy-reservas-sqlite": { file: "js/proyecto-reservas-sqlite.js", fn: "_renderProyectoReservasSqlite" },
   };
   const loaded = new Map();
 
