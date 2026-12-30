@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "id": "db-w4-ventanas-indices-explain",
+  "title": "Informe con funciones de ventana (ranking, acumulados, empates) y planes con/sin índice",
+  "windowReport": {
+    "setupSql": "CREATE TABLE ventas_hist (id INT PRIMARY KEY, cliente TEXT NOT NULL, fecha TEXT NOT NULL, estado TEXT NOT NULL, monto INT NOT NULL);\nINSERT INTO ventas_hist VALUES\n  (1,'Norte','2026-10-01','PAGADA',500),\n  (2,'Norte','2026-10-02','PAGADA',500),\n  (3,'Norte','2026-10-03','PAGADA',300),\n  (4,'Norte','2026-10-04','ANULADA',999),\n  (5,'Sur','2026-10-01','PAGADA',200),\n  (6,'Sur','2026-10-02','PAGADA',200);",
+    "sql": "SELECT\n  id, cliente, fecha, monto,\n  ROW_NUMBER() OVER (PARTITION BY cliente ORDER BY monto DESC, id ASC) AS rn,\n  RANK()       OVER (PARTITION BY cliente ORDER BY monto DESC) AS rnk,\n  DENSE_RANK() OVER (PARTITION BY cliente ORDER BY monto DESC) AS drnk,\n  SUM(monto)   OVER (PARTITION BY cliente ORDER BY fecha ASC, id ASC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS acumulado\nFROM ventas_hist\nWHERE estado = 'PAGADA'\nORDER BY cliente, fecha, id;",
+    "tieExplanation": "En 'Norte' los registros id=1 e id=2 empatan en monto=500: ROW_NUMBER asigna 1 y 2 usando id como desempate; RANK asigna 1, 1 y salta a 3; DENSE_RANK asigna 1, 1 y continúa en 2. 'ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW' garantiza acumulado fila por fila sin mezclar fechas empatadas."
+  },
+  "indexComparison": {
+    "rowCount": 20000,
+    "setupSql": "CREATE TABLE ventas_perf (id INTEGER PRIMARY KEY, cliente TEXT NOT NULL, estado TEXT NOT NULL, monto INTEGER NOT NULL);\nWITH RECURSIVE seq(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM seq WHERE n < 20000)\nINSERT INTO ventas_perf (id, cliente, estado, monto)\nSELECT n, printf('cliente-%03d', ((n - 1) % 200) + 1), CASE WHEN n % 5 = 0 THEN 'ANULADA' WHEN n % 3 = 0 THEN 'PENDIENTE' ELSE 'PAGADA' END, 1000 + (n * 37) % 19000 FROM seq;",
+    "querySql": "SELECT id, cliente, estado, monto FROM ventas_perf WHERE cliente = 'cliente-042' AND estado = 'PAGADA' ORDER BY id;",
+    "planSql": "EXPLAIN QUERY PLAN SELECT id, cliente, estado, monto FROM ventas_perf WHERE cliente = 'cliente-042' AND estado = 'PAGADA' ORDER BY id;",
+    "indexSql": "CREATE INDEX idx_vp_cliente_estado ON ventas_perf (cliente, estado);",
+    "nonSargablePlanSql": "EXPLAIN QUERY PLAN SELECT id, cliente, estado, monto FROM ventas_perf WHERE LOWER(estado) = 'pagada';",
+    "whyResultIdentical": "Un índice es una estructura física auxiliar de acceso (árbol B). No altera el predicado WHERE ni los datos de la tabla: solo reduce cuántas filas inspecciona el motor para entregar exactamente el mismo conjunto lógico."
+  },
+  "sqliteVsPostgres": [
+    { "aspect": "Plan de ejecución", "sqlite": "EXPLAIN QUERY PLAN (muestra SCAN/SEARCH, no tiempos por nodo)", "postgres": "EXPLAIN (ANALYZE, BUFFERS) (tiempos reales, filas estimadas vs reales y bloques)" },
+    { "aspect": "Clave primaria entera", "sqlite": "INTEGER PRIMARY KEY es alias directo del rowid interno", "postgres": "GENERATED ALWAYS AS IDENTITY crea secuencia e índice B-tree explícito" },
+    { "aspect": "Índices funcionales/parciales", "sqlite": "Soporta índices de expresión y WHERE parcial desde 3.8/3.9", "postgres": "Soporta GIN/GiST/BRIN, índices parciales y de expresión con estadísticas por columna" },
+    { "aspect": "Concurrencia de escritura", "sqlite": "1 escritor simultáneo por archivo (WAL permite lectores concurrentes)", "postgres": "Múltiples escritores concurrentes mediante MVCC y bloqueos a nivel de fila" }
+  ]
+}

@@ -77,6 +77,13 @@
             "Contraejemplo donde un índice NO resuelve el problema: si la consulta envuelve la columna en una función no indexada (`WHERE LOWER(estado) = 'abierta'`) o usa un patrón con comodín inicial (`WHERE cliente LIKE '%042'`), o si la condición selecciona la mayoría de las filas de una tabla pequeña, SQLite sigue haciendo `SCAN`. Nota específica de SQLite: la clave primaria entera (`INTEGER PRIMARY KEY`) es alias del `rowid`, por lo que no requiere un índice secundario adicional."
           ],
           "code": "CREATE INDEX idx_ev_cliente_estado ON eventos_venta (cliente, estado);\nEXPLAIN QUERY PLAN\nSELECT id, cliente, total\nFROM eventos_venta\nWHERE cliente = 'cliente-042' AND estado = 'PAGADA';"
+        },
+        {
+          "heading": "Ventanas con empates y diferencias SQLite vs. PostgreSQL",
+          "paragraphs": [
+            "En db/data/laboratorios/w4-ventanas-indices-explain.json se construye un informe de historial con ROW_NUMBER (desempate por id), RANK (1, 1, 3), DENSE_RANK (1, 1, 2) y SUM acumulado con marco explícito ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW.",
+            "El índice compuesto (cliente, estado) sobre 20.000 filas cambia SCAN ventas_perf a SEARCH USING INDEX idx_vp_cliente_estado manteniendo idéntico el conjunto lógico devuelto. Diferencias clave con PostgreSQL: EXPLAIN QUERY PLAN vs. EXPLAIN (ANALYZE, BUFFERS), rowid alias vs. IDENTITY, y un escritor WAL frente a MVCC por fila. Ejecutable con node tools/test-db-w4-ventanas-explain.mjs."
+          ]
         }
       ],
       "quiz": [
