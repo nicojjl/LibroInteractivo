@@ -28,6 +28,25 @@
           ],
           "answer": "a"
         }
+      ],
+      "format": "practica-con-rubrica",
+      "practiceTask": "En un directorio temporal (/tmp/nexo-p1), crea .env.example con modo 640 y demuestra por qué una ruta absoluta funciona desde cualquier cwd.",
+      "rubric": [
+        {
+          "id": "r1",
+          "points": 40,
+          "criterion": "Ruta absoluta correcta independiente de cwd."
+        },
+        {
+          "id": "r2",
+          "points": 35,
+          "criterion": "Permiso mínimo 640 (rechaza 777/644)."
+        },
+        {
+          "id": "r3",
+          "points": 25,
+          "criterion": "Evidencia verificable (ls -l y test -r)."
+        }
       ]
     },
     {
@@ -56,6 +75,25 @@
             }
           ],
           "answer": "b"
+        }
+      ],
+      "format": "practica-con-rubrica",
+      "practiceTask": "Analiza un log de arranque en crash-loop, extrae la primera línea útil previa al exit status y documenta los comandos de lectura y reinicio.",
+      "rubric": [
+        {
+          "id": "r1",
+          "points": 40,
+          "criterion": "Cita la primera línea útil real del log."
+        },
+        {
+          "id": "r2",
+          "points": 35,
+          "criterion": "Distingue proceso, servicio y puerto."
+        },
+        {
+          "id": "r3",
+          "points": 25,
+          "criterion": "Separa comandos de usuario normal vs. sudo."
         }
       ]
     },
@@ -86,6 +124,25 @@
           ],
           "answer": "c"
         }
+      ],
+      "format": "practica-con-rubrica",
+      "practiceTask": "Ejecuta generar-informe-logs.sh sobre una carpeta con un archivo con espacios, uno vacío y una ruta ausente; adjunta códigos de salida.",
+      "rubric": [
+        {
+          "id": "r1",
+          "points": 40,
+          "criterion": "Maneja espacios y vacío sin error."
+        },
+        {
+          "id": "r2",
+          "points": 35,
+          "criterion": "Error claro en stderr y exit code != 0 ante ausente."
+        },
+        {
+          "id": "r3",
+          "points": 25,
+          "criterion": "Reejecución idempotente byte a byte."
+        }
       ]
     },
     {
@@ -114,6 +171,25 @@
             }
           ],
           "answer": "a"
+        }
+      ],
+      "format": "practica-con-rubrica",
+      "practiceTask": "Diagnostica los 3 casos de red (loopback-only, DNS sin resolver y puerto no publicado en contenedor) indicando comando de observación y fix.",
+      "rubric": [
+        {
+          "id": "r1",
+          "points": 35,
+          "criterion": "Capa exacta identificada en los 3 casos."
+        },
+        {
+          "id": "r2",
+          "points": 35,
+          "criterion": "Línea de salida citada como evidencia."
+        },
+        {
+          "id": "r3",
+          "points": 30,
+          "criterion": "Corrección mínima y verificación posterior."
         }
       ]
     },
@@ -144,6 +220,25 @@
           ],
           "answer": "b"
         }
+      ],
+      "format": "practica-con-rubrica",
+      "practiceTask": "Redacta el comando de contenedor con volumen persistente y publicación de puerto a 127.0.0.1:8080:8080, más la prueba de sobrevivencia tras recrear.",
+      "rubric": [
+        {
+          "id": "r1",
+          "points": 40,
+          "criterion": "Volumen persistente montado en la ruta de datos."
+        },
+        {
+          "id": "r2",
+          "points": 30,
+          "criterion": "Publicación de puerto acotada sin exponer DB."
+        },
+        {
+          "id": "r3",
+          "points": 30,
+          "criterion": "Prueba de datos intactos tras rm/run."
+        }
       ]
     },
     {
@@ -172,6 +267,25 @@
             }
           ],
           "answer": "c"
+        }
+      ],
+      "format": "practica-con-rubrica",
+      "practiceTask": "Ejecuta un respaldo y restauración en /tmp comparando SHA-256 antes y después, y justifica cuándo hacer rollback vs. restaurar copia.",
+      "rubric": [
+        {
+          "id": "r1",
+          "points": 40,
+          "criterion": "Distingue rollback de código vs. restauración de datos."
+        },
+        {
+          "id": "r2",
+          "points": 35,
+          "criterion": "Integridad verificada (hash o PRAGMA integrity_check)."
+        },
+        {
+          "id": "r3",
+          "points": 25,
+          "criterion": "Estima RPO y evidencia de recuperación."
         }
       ]
     },
@@ -224,6 +338,30 @@
             }
           ],
           "answer": "b"
+        }
+      ],
+      "format": "practica-con-rubrica",
+      "practiceTask": "Completa la práctica integradora de NexoAPI (Forma A, B o C en linux/data/practica-integradora.json) entregando runbook, diagnóstico, corrección mínima y evidencia de respaldo/restauración.",
+      "rubric": [
+        {
+          "id": "r1",
+          "points": 25,
+          "criterion": "Runbook reproducible y separación root/normal."
+        },
+        {
+          "id": "r2",
+          "points": 25,
+          "criterion": "Diagnóstico con línea exacta de evidencia."
+        },
+        {
+          "id": "r3",
+          "points": 25,
+          "criterion": "Corrección mínima segura sin 777 ni pérdida de datos."
+        },
+        {
+          "id": "r4",
+          "points": 25,
+          "criterion": "Respaldo, restauración y smoke check verificados."
         }
       ]
     }

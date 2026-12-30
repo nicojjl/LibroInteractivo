@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "id": "linux-practica-integradora",
+  "title": "Práctica laboral integradora · Servicio interno NexoAPI",
+  "deliverables": [
+    "Archivo de configuración (/etc/nexo/nexo.env) con mínimo privilegio 0640 root:nexo (sin secretos reales).",
+    "Usuario de servicio no privilegiado (nexo) ejecutando unidad systemd endurecida.",
+    "Lectura de logs (journalctl / archivos .log) con informe reproducible usando generar-informe-logs.sh.",
+    "Respaldo consistente y prueba real de restauración verificada antes de dar por cerrado el cambio.",
+    "Runbook operativo de 1 página: síntoma, diagnóstico, corrección, verificación posterior y rollback."
+  ],
+  "forms": [
+    {
+      "id": "forma-a",
+      "incident": "Permiso erróneo en archivo de entorno",
+      "symptom": "EACCES: permission denied, open '/etc/nexo/nexo.env' (actualmente 0600 root:root).",
+      "expectedDiagnosis": "Identificar EACCES en primera línea útil del log y propietario/modo incompatible con User=nexo.",
+      "safeFix": "chown root:nexo /etc/nexo/nexo.env && chmod 640 /etc/nexo/nexo.env && systemctl restart nexoapi.service",
+      "recoveryEvidence": "sudo -u nexo test -r OK, sudo -u nobody test -r FAIL, systemctl is-active -> active, curl /health -> 200."
+    },
+    {
+      "id": "forma-b",
+      "incident": "Disco simulado lleno por logs sin rotación",
+      "symptom": "ENOSPC: no space left on device al escribir archivo temporal o respaldo (df -h al 100 % en partición /var/log/nexo).",
+      "expectedDiagnosis": "Localizar el subdirectorio mayor con df -h y du -sh /var/log/nexo/* sin borrar la base de datos.",
+      "safeFix": "Archivar/comprimir o truncar logs antiguos ya respaldados y configurar política de rotación (logrotate).",
+      "recoveryEvidence": "df -h muestra espacio liberado, generación de informe/respaldo finaliza con exit 0 y SHA coincide tras restaurar."
+    },
+    {
+      "id": "forma-c",
+      "incident": "Servicio detenido tras actualización con variable ausente",
+      "symptom": "nexoapi.service inactive (failed): falta variable obligatoria NEXO_PORT en la config desplegada.",
+      "expectedDiagnosis": "Revisar journalctl -u nexoapi.service -n 30 y comparar config actual contra respaldo previo.",
+      "safeFix": "Restaurar variable desde copia consistente (o revertir release con rollback) y reiniciar servicio.",
+      "recoveryEvidence": "systemctl is-active -> active, ss -tlnp muestra puerto esperado, curl /health -> 200 y log registra causa/hora."
+    }
+  ],
+  "rubric": [
+    { "id": "runbook", "points": 25, "criterion": "Runbook claro con pasos reproducibles, comandos de observación, rollback y distinción root vs. usuario normal." },
+    { "id": "diagnosis", "points": 25, "criterion": "Aísla la causa raíz citando la línea exacta de log, permiso, df/du o puerto." },
+    { "id": "safeFix", "points": 25, "criterion": "Aplica el cambio mínimo seguro (sin chmod 777 ni borrar datos de negocio ni desactivar controles)." },
+    { "id": "backupRecovery", "points": 25, "criterion": "Demuestra respaldo, restauración consistente y verificación posterior del servicio." }
+  ]
+}
