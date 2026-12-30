@@ -13,8 +13,31 @@
           "heading": "Tarea concreta en NotaClave: ¿qué le envías al modelo para corregir la búsqueda?",
           "paragraphs": [
             "En NotaClave, un cambio reciente rompió la búsqueda de códigos con guion (por ejemplo, `ERR-42` devuelve 0 resultados). Tienes un diff del buscador, una salida de prueba fallida, un fragmento de documentación del índice y un registro completo de servidor.",
-            "Antes de pedir un parche, decide qué cabe en el contexto del modelo y qué evidencia no puede faltar. Un LLM predice el siguiente token a partir del texto recibido: si omites el caso fallido o la regla del índice, completará los huecos con suposiciones plausibles pero no verificadas."
+            "Antes de pedir un parche, predice qué 3 piezas mínimas necesita el agente (y qué es ruido que solo consume tokens). Un LLM predice el siguiente token a partir del texto recibido: si omites el caso fallido o la regla del índice, completará los huecos con suposiciones plausibles pero no verificadas (por ejemplo, inventar un método como `buscar_hibrido()` que nunca existió en el repositorio).",
+            "Tanto el conteo exacto de tokens como el comportamiento al superar el límite (rechazar con error, truncar inicio/final o resumir) dependen del modelo y de la integración utilizada."
           ],
+          "table": {
+            "headers": [
+              "Presupuesto supuesto",
+              "Entrada elegida",
+              "Reserva salida",
+              "Qué cabe / qué queda fuera"
+            ],
+            "rows": [
+              [
+                "Ajustado (8 000 tok)",
+                "reglas resumen (600) + diff resumen (1 200) + prueba (1 500) = 3 300",
+                "3 000",
+                "Margen 1 700 · Quedan fuera docs completos y logs (conviene revisar el diff real fuera)"
+              ],
+              [
+                "Estándar (16 000 tok)",
+                "reglas (1 400) + diff (3 800) + prueba (1 500) + docs resumen (1 100) = 7 800",
+                "3 000",
+                "Margen 5 200 · Queda fuera el log completo rutinario (4 800 tok)"
+              ]
+            ]
+          },
           "widget": {
             "type": "token-sample",
             "title": "Qué es un token (ejemplo ilustrativo)",
@@ -109,7 +132,7 @@
                 "fullTokens": 5200,
                 "summaryTokens": 1100,
                 "critical": false,
-                "defaultMode": "include"
+                "defaultMode": "summary"
               },
               {
                 "id": "logs",
@@ -118,7 +141,7 @@
                 "fullTokens": 4800,
                 "summaryTokens": 500,
                 "critical": false,
-                "defaultMode": "include"
+                "defaultMode": "discard"
               }
             ]
           }

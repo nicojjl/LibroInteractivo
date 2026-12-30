@@ -85,13 +85,21 @@ try {
   assert.match(await page.textContent(".ia-hero h1"), /Ingeniería de software con IA/);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false, "Overflow en #ia-bienvenida a 390px");
 
-  // Widget de ventana de contexto (M01·C1)
+  // Widget de ventana de contexto (M01·C1): estado inicial válido, borde de desborde y movimiento reducido
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(`${baseUrl}#ia-m01-l1`, { waitUntil: "domcontentloaded" });
   await page.waitForSelector('[data-ia-widget="context-budget"]');
-  assert.match(await page.textContent('[data-ia-widget="context-budget"] .ia-status'), /Dentro del presupuesto/);
-  await page.locator('[data-ia-widget="context-budget"] input[type="range"]').nth(1).fill("14000");
-  await page.locator('[data-ia-widget="context-budget"] input[type="range"]').nth(1).dispatchEvent("input");
+  assert.match(await page.textContent('[data-ia-widget="context-budget"] .ia-status'), /Dentro del supuesto/);
+  // Borde: incluir documentación y log completos desborda la ventana (16.700 + 3.000 = 19.700 / 16.000)
+  await page.locator('[data-ia-widget="context-budget"] .ia-triage-list .ia-choice-group').nth(3).locator("button").first().click();
+  await page.locator('[data-ia-widget="context-budget"] .ia-triage-list .ia-choice-group').nth(4).locator("button").first().click();
   assert.match(await page.textContent('[data-ia-widget="context-budget"] .ia-status'), /Desborde:/);
+  // Restaurar borde mínimo de reserva de salida (1000) y comprobar que las transiciones respetan reduced-motion
+  await page.locator('[data-ia-widget="context-budget"] input[type="range"]').first().fill("1000");
+  await page.locator('[data-ia-widget="context-budget"] input[type="range"]').first().dispatchEvent("input");
+  const transitionDur = await page.evaluate(() => getComputedStyle(document.querySelector('[data-ia-widget="context-budget"] .ia-meter-in')).transitionDuration);
+  assert.ok(transitionDur === "0s" || transitionDur === "0.01ms" || parseFloat(transitionDur) <= 0.001, `Transición no reducida: ${transitionDur}`);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
 
   // Widget revisor de diff (M05·C1)
   await page.goto(`${baseUrl}#ia-m05-l1`, { waitUntil: "domcontentloaded" });
