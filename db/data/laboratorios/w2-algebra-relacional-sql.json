@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "id": "db-w2-algebra-relacional-sql",
+  "title": "Álgebra relacional ↔ SQL: σ, π, ∪, ⋈, duplicados y NULL",
+  "schemaSql": "CREATE TABLE tecnicos (id INT PRIMARY KEY, nombre TEXT NOT NULL, area TEXT);\nCREATE TABLE talleres (id INT PRIMARY KEY, nombre TEXT NOT NULL, area TEXT);\nCREATE TABLE asignaciones (id INT PRIMARY KEY, tecnico_id INT, estado TEXT);",
+  "datasets": [
+    {
+      "id": "ds-a",
+      "name": "Dataset A (con duplicados, NULL y fila sin pareja)",
+      "seedSql": "INSERT INTO tecnicos VALUES (1,'Ana','Redes'),(2,'Luis','Redes'),(3,'Sofía',NULL);\nINSERT INTO talleres VALUES (1,'Sede Norte','Redes'),(2,'Sede Sur','Eléctrica');\nINSERT INTO asignaciones VALUES (10,1,'activa'),(11,1,'cerrada'),(12,2,'cerrada'),(13,99,'activa');"
+    },
+    {
+      "id": "ds-b",
+      "name": "Dataset B alternativo (todos sin activa y sin talleres en común)",
+      "seedSql": "INSERT INTO tecnicos VALUES (1,'Eva','Clima'),(2,'Tom',NULL);\nINSERT INTO talleres VALUES (1,'Bodega','Seguridad');\nINSERT INTO asignaciones VALUES (20,1,'cerrada');"
+    }
+  ],
+  "translations": [
+    {
+      "id": "sel",
+      "op": "Selección (σ)",
+      "algebra": "σ_{area='Redes'}(tecnicos)",
+      "sql": "SELECT id, nombre, area FROM tecnicos WHERE area = 'Redes'",
+      "orderIndependent": true,
+      "expectedByDataset": {
+        "ds-a": [[1, "Ana", "Redes"], [2, "Luis", "Redes"]],
+        "ds-b": []
+      },
+      "prediction": "Predice cuántas filas salen cuando area es NULL en Sofía (ds-a) o Tom (ds-b): NULL = 'Redes' evalúa a UNKNOWN y WHERE lo descarta."
+    },
+    {
+      "id": "proj-dup",
+      "op": "Proyección pura (π, sin duplicados) vs. SQL sin DISTINCT",
+      "algebra": "π_{area}(tecnicos)",
+      "sqlDistinct": "SELECT DISTINCT area FROM tecnicos",
+      "sqlBag": "SELECT area FROM tecnicos",
+      "orderIndependent": true,
+      "expectedDistinctByDataset": {
+        "ds-a": [["Redes"], [null]],
+        "ds-b": [["Clima"], [null]]
+      },
+      "expectedBagByDataset": {
+        "ds-a": [["Redes"], ["Redes"], [null]],
+        "ds-b": [["Clima"], [null]]
+      },
+      "prediction": "SQL opera con multiconjuntos (bags): sin DISTINCT repite 'Redes' dos veces en ds-a; con DISTINCT conserva una sola fila por valor (y un solo NULL)."
+    },
+    {
+      "id": "union-pair",
+      "op": "Unión de conjuntos (∪) vs. UNION ALL",
+      "algebra": "π_{area}(tecnicos) ∪ π_{area}(talleres)",
+      "sqlSet": "SELECT area FROM tecnicos UNION SELECT area FROM talleres",
+      "sqlBag": "SELECT area FROM tecnicos UNION ALL SELECT area FROM talleres",
+      "orderIndependent": true,
+      "expectedSetByDataset": {
+        "ds-a": [["Eléctrica"], ["Redes"], [null]],
+        "ds-b": [["Clima"], ["Seguridad"], [null]]
+      },
+      "expectedBagByDataset": {
+        "ds-a": [["Eléctrica"], ["Redes"], ["Redes"], ["Redes"], [null]],
+        "ds-b": [["Clima"], ["Seguridad"], [null]]
+      },
+      "prediction": "Casi idénticas: UNION elimina duplicados (incluyendo las 3 ocurrencias de 'Redes' en ds-a); UNION ALL los conserva todos."
+    },
+    {
+      "id": "join-null-pair",
+      "op": "Reunión externa izquierda (⟕) y trampa WHERE vs. ON",
+      "algebra": "tecnicos ⟕_{id=tecnico_id ∧ estado='activa'} asignaciones",
+      "sqlFixed": "SELECT t.nombre, a.id FROM tecnicos t LEFT JOIN asignaciones a ON t.id = a.tecnico_id AND a.estado = 'activa'",
+      "sqlBuggy": "SELECT t.nombre, a.id FROM tecnicos t LEFT JOIN asignaciones a ON t.id = a.tecnico_id WHERE a.estado = 'activa'",
+      "orderIndependent": true,
+      "expectedFixedByDataset": {
+        "ds-a": [["Ana", 10], ["Luis", null], ["Sofía", null]],
+        "ds-b": [["Eva", null], ["Tom", null]]
+      },
+      "expectedBuggyByDataset": {
+        "ds-a": [["Ana", 10]],
+        "ds-b": []
+      },
+      "prediction": "Mover estado='activa' al WHERE elimina Luis, Sofía, Eva y Tom (donde a.estado es NULL) y convierte el LEFT JOIN en INNER JOIN."
+    },
+    {
+      "id": "count-null-pair",
+      "op": "Conteo con NULL: COUNT(*) vs. COUNT(area)",
+      "algebra": "γ_{COUNT(*), COUNT(area)}(tecnicos)",
+      "sql": "SELECT COUNT(*) AS filas_totales, COUNT(area) AS con_area FROM tecnicos",
+      "orderIndependent": true,
+      "expectedByDataset": {
+        "ds-a": [[3, 2]],
+        "ds-b": [[2, 1]]
+      },
+      "prediction": "COUNT(*) cuenta todas las filas; COUNT(area) omite NULL (Sofía en ds-a, Tom en ds-b)."
+    }
+  ]
+}

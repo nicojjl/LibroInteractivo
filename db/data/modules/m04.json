@@ -79,6 +79,13 @@
             "Diagnóstico primero: ¿por qué falta el cliente 'Marta' cuando agregas `WHERE o.estado = 'pagada'` a un `LEFT JOIN`? Porque el filtro descarta las filas donde `o.estado` es `NULL`. Mueve la condición al `ON` y, para totales sin fan-out, agrega primero en un `WITH` (CTE) por `factura_id`."
           ],
           "code": "WITH abonado AS (\n  SELECT factura_id, SUM(monto) AS pagado\n  FROM abonos\n  GROUP BY factura_id\n)\nSELECT f.cliente, f.total, COALESCE(a.pagado, 0) AS pagado\nFROM facturas f\nLEFT JOIN abonado a ON f.id = a.factura_id\nORDER BY f.id;"
+        },
+        {
+          "heading": "Álgebra relacional ↔ SQL: predicción con duplicados y NULL",
+          "paragraphs": [
+            "Traducción en ambos sentidos sobre tablas pequeñas: σ_{area='Redes'}(tecnicos) ↔ WHERE area = 'Redes'; π_{area}(tecnicos) ↔ SELECT DISTINCT area (SQL sin DISTINCT conserva duplicados como multiconjunto); π(T1) ∪ π(T2) ↔ UNION (frente a UNION ALL, que repite); T1 ⟕_{ON} T2 ↔ LEFT JOIN.",
+            "Antes de ejecutar, predice la diferencia en dos pares casi iguales: (1) UNION vs. UNION ALL sobre tecnicos y talleres (3 repeticiones de 'Redes' vs. 1); (2) COUNT(*) vs. COUNT(area) cuando hay NULL (3 vs. 2). Ambos casos y sus resultados independientes del orden sobre dos datasets alternativos se verifican en db/data/laboratorios/w2-algebra-relacional-sql.json (node tools/test-db-w2-algebra.mjs)."
+          ]
         }
       ],
       "quiz": [
