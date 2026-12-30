@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "id": "ingles-gramatica-productiva",
+  "title": "Gramática productiva en contexto (completar, transformar y reescribir)",
+  "items": [
+    {
+      "id": "gp-01-complete-ukus",
+      "type": "completar",
+      "level": "B1",
+      "dimension": "estructura",
+      "checkCase": false,
+      "checkPunctuation": false,
+      "context": "A colleague asks where the invoice is. It arrived a moment ago.",
+      "prompt": "The invoice ____ (just / arrive).",
+      "accepted": [
+        { "text": "has just arrived", "variant": "UK/formal" },
+        { "text": "just arrived", "variant": "US" }
+      ],
+      "errorDiagnostics": [
+        { "pattern": "just have arrived", "dimension": "estructura", "feedback": "Con 'the invoice' (3.ª persona singular) usa 'has', y coloca 'just' entre el auxiliar y el participio." },
+        { "pattern": "is just arrived", "dimension": "estructura", "feedback": "El presente perfecto de 'arrive' se forma con 'has arrived', no con 'is'." }
+      ]
+    },
+    {
+      "id": "gp-02-transform-register",
+      "type": "transformar",
+      "level": "B2",
+      "dimension": "registro",
+      "checkCase": true,
+      "checkPunctuation": true,
+      "context": "Rewrite the direct email line into a polite request for a client (must start with capital letter and end with question mark).",
+      "prompt": "Send me the updated file today.",
+      "accepted": [
+        { "text": "Could you please send me the updated file today?", "variant": "UK/US formal" },
+        { "text": "Could you send me the updated file today, please?", "variant": "UK/US formal" }
+      ],
+      "errorDiagnostics": [
+        { "pattern": "send me", "dimension": "registro", "feedback": "El imperativo directo suena brusco frente a un cliente; usa 'Could you (please)...?'." },
+        { "pattern": "can you send me", "dimension": "registro", "feedback": "'Can you...?' es válido entre pares, pero 'Could you...?' encaja mejor en un correo formal." }
+      ]
+    },
+    {
+      "id": "gp-03-rewrite-spelling",
+      "type": "reescribir",
+      "level": "B1",
+      "dimension": "significado",
+      "checkCase": false,
+      "checkPunctuation": false,
+      "context": "Combine both facts: the meeting was called off because the manager fell ill.",
+      "prompt": "Rewrite using the passive verb 'cancel' (UK or US spelling accepted).",
+      "accepted": [
+        { "text": "The meeting was cancelled because the manager was ill", "variant": "UK" },
+        { "text": "The meeting was canceled because the manager was ill", "variant": "US" },
+        { "text": "The meeting was cancelled because the manager fell ill", "variant": "UK" },
+        { "text": "The meeting was canceled because the manager fell ill", "variant": "US" }
+      ],
+      "errorDiagnostics": [
+        { "pattern": "meeting cancelled", "dimension": "estructura", "feedback": "Falta el auxiliar 'was' para formar la voz pasiva en pasado." },
+        { "pattern": "postponed", "dimension": "significado", "feedback": "'Postponed' cambia el significado a aplazar; 'cancelled/canceled' indica suspensión." }
+      ]
+    }
+  ]
+}
