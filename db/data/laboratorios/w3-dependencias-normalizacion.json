@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "id": "db-w3-dependencias-normalizacion",
+  "title": "Dependencias funcionales, cierre, claves candidatas, anomalía y Forma B",
+  "updateAnomalyDemo": {
+    "setupSql": "CREATE TABLE pedidos_plano (linea_id INT PRIMARY KEY, cliente_id INT, email_cliente TEXT, sku TEXT);\nINSERT INTO pedidos_plano VALUES (1,10,'viejo@nexo.example','EL-101'),(2,10,'viejo@nexo.example','MD-201');",
+    "badUpdateSql": "UPDATE pedidos_plano SET email_cliente = 'nuevo@nexo.example' WHERE linea_id = 1;",
+    "checkInconsistencySql": "SELECT COUNT(DISTINCT email_cliente) FROM pedidos_plano WHERE cliente_id = 10;",
+    "normalizedSchemaSql": "PRAGMA foreign_keys = ON;\nCREATE TABLE clientes (id INT PRIMARY KEY, email TEXT NOT NULL);\nCREATE TABLE lineas_norm (linea_id INT PRIMARY KEY, cliente_id INT NOT NULL REFERENCES clientes(id), sku TEXT NOT NULL);\nINSERT INTO clientes VALUES (10,'viejo@nexo.example');\nINSERT INTO lineas_norm VALUES (1,10,'EL-101'),(2,10,'MD-201');",
+    "goodUpdateSql": "UPDATE clientes SET email = 'nuevo@nexo.example' WHERE id = 10;",
+    "checkNormalizedSql": "SELECT l.linea_id, c.email, l.sku FROM lineas_norm l JOIN clientes c ON c.id = l.cliente_id ORDER BY l.linea_id;"
+  },
+  "forms": [
+    {
+      "id": "forma-a",
+      "title": "Forma A · Inscripciones (2 claves candidatas solapadas, 3FN pero NO BCNF)",
+      "attributes": ["A", "R", "D"],
+      "legend": { "A": "alumno", "R": "ramo", "D": "docente" },
+      "fds": [
+        { "lhs": ["A", "R"], "rhs": ["D"] },
+        { "lhs": ["D"], "rhs": ["R"] }
+      ],
+      "expectedCandidateKeys": [["A", "R"], ["A", "D"]],
+      "closureExamples": [
+        { "seed": ["D"], "expectedClosure": ["D", "R"] },
+        { "seed": ["A", "R"], "expectedClosure": ["A", "D", "R"] },
+        { "seed": ["A", "D"], "expectedClosure": ["A", "D", "R"] }
+      ],
+      "decomposition": [["D", "R"], ["A", "D"]],
+      "lossless": true,
+      "preservesAllFds": false,
+      "lostFds": [{ "lhs": ["A", "R"], "rhs": ["D"] }],
+      "explanation": "La intersección {D} es superclave de R1(D,R) → reunión sin pérdida. Sin embargo, (A,R)→D queda repartida entre R1 y R2 y no se puede verificar en una sola tabla sin JOIN."
+    },
+    {
+      "id": "forma-b",
+      "title": "Forma B · Turnos de sede (1 clave compuesta, viola 2FN y 3FN, preserva TODAS las DF)",
+      "attributes": ["P", "S", "H", "Z"],
+      "legend": { "P": "profesional", "S": "sede", "H": "horario (1:N por profesional)", "Z": "zona" },
+      "fds": [
+        { "lhs": ["P"], "rhs": ["S"] },
+        { "lhs": ["S"], "rhs": ["Z"] }
+      ],
+      "expectedCandidateKeys": [["H", "P"]],
+      "closureExamples": [
+        { "seed": ["P"], "expectedClosure": ["P", "S", "Z"] },
+        { "seed": ["S"], "expectedClosure": ["S", "Z"] },
+        { "seed": ["H", "P"], "expectedClosure": ["H", "P", "S", "Z"] }
+      ],
+      "decomposition": [["P", "S"], ["S", "Z"], ["H", "P"]],
+      "lossless": true,
+      "preservesAllFds": true,
+      "lostFds": [],
+      "explanation": "Cambia la estructura respecto a Forma A: existe una sola clave candidata (H,P) porque un profesional cubre varios horarios. P→S es dependencia parcial (viola 2FN) y S→Z es transitiva (viola 3FN). Al descomponer en (P,S), (S,Z) y (H,P) se logra reunión sin pérdida y preservación total de dependencias."
+    }
+  ]
+}

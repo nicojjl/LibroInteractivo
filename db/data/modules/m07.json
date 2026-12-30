@@ -101,6 +101,13 @@
             "Excepción intencional: el precio_unitario en un ítem histórico de factura SÍ se copia al momento de la venta, porque representa el precio histórico de esa transacción, no el precio vigente del catálogo."
           ],
           "callout": "Normaliza los datos maestros (catálogo, clientes, proveedores). Congela en tablas de hechos los valores históricos que no deben cambiar retroactivamente."
+        },
+        {
+          "heading": "Cierre de atributos, anomalía reproducible y Forma B distinta",
+          "paragraphs": [
+            "En db/data/laboratorios/w3-dependencias-normalizacion.json se incluye una anomalía de actualización reproducible en SQLite (pedidos_plano deja 2 correos distintos para cliente_id = 10; normalizar en clientes + lineas_norm deja 1 solo punto de verdad).",
+            "Además se comparan dos estructuras distintas (no simples renombrados): Forma A (A,R,D con (A,R)→D y D→R: 2 claves candidatas solapadas, 3FN pero no BCNF, reunión sin pérdida pero pierde preservación directa de (A,R)→D) frente a Forma B (P,S,H,Z con P→S y S→Z: 1 sola clave candidata (H,P), viola 2FN y 3FN, y su descomposición (P,S), (S,Z), (H,P) sí es sin pérdida y preserva todas las dependencias). Verifica cierres paso a paso con node tools/test-db-w3-normalizacion.mjs."
+          ]
         }
       ],
       "quiz": [
