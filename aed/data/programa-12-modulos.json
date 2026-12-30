@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "title": "Programa universitario AED en Python (12 módulos)",
+  "language": "Python 3.12 (referencias a C11 opcionales donde ya existen)",
+  "orderingRule": "Primero invariantes, contratos y análisis de complejidad/recurrencias (U01–U03); después estructuras y algoritmos (U04–U12).",
+  "preservedRoutes": "Todos los IDs y rutas existentes (aed-m01..aed-m06, aed-bienvenida, aed-examen-final) y sus exámenes/progreso se conservan intactos.",
+  "modules": [
+    {
+      "unit": "U01",
+      "title": "Especificación, invariantes de ciclo y pruebas",
+      "phase": "fundamentos",
+      "pythonPrereqs": ["#m1-leccion-2", "#m5-leccion-1", "#m10-leccion-1"],
+      "aedLinks": ["aed-m01-l1"],
+      "verifiableOutcome": "Escribir precondición, postcondición e invariante de ciclo verificada con assert en Python.",
+      "examSpec": "Desarrollo: invariante de búsqueda/acumulador + contraejemplo si falla el caso base.",
+      "status": "completo"
+    },
+    {
+      "unit": "U02",
+      "title": "Conteo de operaciones y cotas O, Ω y Θ",
+      "phase": "fundamentos",
+      "pythonPrereqs": ["#m6-leccion-1"],
+      "aedLinks": ["aed-m01-l1", "aed-m01-l2"],
+      "verifiableOutcome": "Demostrar cotas (c, n0) para f(n) y refutar inferir complejidad solo con un cronómetro.",
+      "examSpec": "Desarrollo: demostración acotada + tabla de conteo real al duplicar n.",
+      "status": "completo",
+      "labFile": "aed/data/laboratorios/w2-complejidad-recurrencias.json"
+    },
+    {
+      "unit": "U03",
+      "title": "Recursión, árboles de recurrencia y verificación",
+      "phase": "fundamentos",
+      "pythonPrereqs": ["#m7-leccion-1"],
+      "aedLinks": ["aed-m06-l1"],
+      "verifiableOutcome": "Expandir un árbol de recurrencia antes de aplicar un atajo y justificar costo por nivel.",
+      "examSpec": "Desarrollo: árbol de recurrencia + costo total + comprobación numérica en Python.",
+      "status": "completo",
+      "labFile": "aed/data/laboratorios/w2-complejidad-recurrencias.json"
+    },
+    {
+      "unit": "U04",
+      "title": "Arreglos dinámicos, pilas y colas circulares",
+      "phase": "estructuras",
+      "pythonPrereqs": ["#m8-leccion-1"],
+      "aedLinks": ["aed-m02-l1", "aed-m02-l2"],
+      "verifiableOutcome": "Implementar y trazar LIFO/FIFO (evitando pop(0)) incluyendo cola circular con desborde.",
+      "examSpec": "Desarrollo: traza mutación por mutación + elección deque vs lista.",
+      "status": "completo",
+      "labFile": "aed/data/cola-circular-c.json"
+    },
+    {
+      "unit": "U05",
+      "title": "Colas de prioridad y heaps binarios",
+      "phase": "estructuras",
+      "pythonPrereqs": ["#m8-leccion-1", "#m9-leccion-1"],
+      "aedLinks": ["aed-m02-l2"],
+      "verifiableOutcome": "Construir MinHeap con push/pop en O(log n) y desempate estable ante prioridades iguales.",
+      "examSpec": "Desarrollo: traza sift-up/sift-down + justificación cola de trabajo vs prioridad.",
+      "status": "completo",
+      "labFile": "aed/data/laboratorios/w3-lineales-heap-hash.json"
+    },
+    {
+      "unit": "U06",
+      "title": "Tablas hash, colisiones y factor de carga",
+      "phase": "estructuras",
+      "pythonPrereqs": ["#m9-leccion-1"],
+      "aedLinks": ["aed-m03-l1"],
+      "verifiableOutcome": "Implementar TablaHash con encadenamiento, redimensionamiento automático y diagnóstico de colisiones.",
+      "examSpec": "Desarrollo: traza de cubetas con colisión forzada + cálculo de factor de carga.",
+      "status": "completo",
+      "labFile": "aed/data/laboratorios/w3-lineales-heap-hash.json"
+    },
+    {
+      "unit": "U07",
+      "title": "Búsqueda, ordenamiento y estabilidad",
+      "phase": "algoritmos",
+      "pythonPrereqs": ["#m6-leccion-1", "#m8-leccion-1"],
+      "aedLinks": ["aed-m04-l1", "aed-m04-l2"],
+      "verifiableOutcome": "Demostrar estabilidad con empates y justificar cuándo ordenar antes de buscar con bisect.",
+      "examSpec": "Desarrollo: traza de partición/búsqueda binaria y costo amortizado.",
+      "status": "parcial",
+      "pending": "Agregar ejercicios guiados de merge sort/quicksort con partición trazada."
+    },
+    {
+      "unit": "U08",
+      "title": "Árboles binarios de búsqueda (BST) y AVL",
+      "phase": "estructuras",
+      "pythonPrereqs": ["#m7-leccion-1", "#m13-leccion-1"],
+      "aedLinks": ["aed-m03-l2"],
+      "verifiableOutcome": "Implementar BST y AVL verificando factor de equilibrio en {-1,0,1} y rotaciones LL/RR/LR/RL.",
+      "examSpec": "Desarrollo: dibujar árbol antes/después de rotación y justificar altura O(log n).",
+      "status": "completo",
+      "labFile": "aed/data/laboratorios/w4-arboles-grafos.json"
+    },
+    {
+      "unit": "U09",
+      "title": "Grafos, recorridos BFS y DFS y componentes",
+      "phase": "grafos",
+      "pythonPrereqs": ["#m8-leccion-1", "#m9-leccion-1"],
+      "aedLinks": ["aed-m05-l1"],
+      "verifiableOutcome": "Ejecutar BFS/DFS en listas de adyacencia incluyendo grafos desconectados y orden de frontera.",
+      "examSpec": "Desarrollo: traza de cola/pila/visitados + conteo de componentes conexas.",
+      "status": "completo",
+      "labFile": "aed/data/laboratorios/w4-arboles-grafos.json"
+    },
+    {
+      "unit": "U10",
+      "title": "Caminos mínimos (Dijkstra) vs. MST (Kruskal)",
+      "phase": "grafos",
+      "pythonPrereqs": ["#m9-leccion-1", "#m11-leccion-1"],
+      "aedLinks": ["aed-m05-l2"],
+      "verifiableOutcome": "Diferenciar árbol de expansión mínima y camino mínimo con un grafo donde ambos divergen.",
+      "examSpec": "Desarrollo: traza de aristas elegidas con empates de peso y justificación de optimidad.",
+      "status": "completo",
+      "labFile": "aed/data/laboratorios/w4-arboles-grafos.json"
+    },
+    {
+      "unit": "U11",
+      "title": "Algoritmos voraces y contraejemplos",
+      "phase": "tecnicas",
+      "pythonPrereqs": ["#m6-leccion-1", "#m10-leccion-1"],
+      "aedLinks": ["aed-examen-final"],
+      "verifiableOutcome": "Demostrar un caso donde la elección local es óptima y construir un contraejemplo donde falla.",
+      "examSpec": "Desarrollo: justificar elección voraz o exhibir instancia mínima donde pierde contra el óptimo.",
+      "status": "completo",
+      "labFile": "aed/data/laboratorios/w5-voraces-dp.json"
+    },
+    {
+      "unit": "U12",
+      "title": "Programación dinámica, reconstrucción y juez",
+      "phase": "tecnicas",
+      "pythonPrereqs": ["#m7-leccion-1", "#m10-leccion-1"],
+      "aedLinks": ["aed-m06-l1", "aed-m06-l2"],
+      "verifiableOutcome": "Definir estado, transición, base, reconstrucción y validar contra oráculo independiente + presupuesto.",
+      "examSpec": "Desarrollo: tabla DP, reconstrucción de solución e implementación bajo límite de escala.",
+      "status": "completo",
+      "labFile": "aed/data/laboratorios/w5-voraces-dp.json"
+    }
+  ],
+  "scheduledExtensions": [
+    "U07 · Traza interactiva de merge sort y quicksort con pivote fijo vs. aleatorio.",
+    "U10 · Bellman-Ford para aristas con peso negativo y detección de ciclos negativos.",
+    "U12 · Problema de mochila 0/1 con reconstrucción y compresión de espacio 1D."
+  ]
+}
