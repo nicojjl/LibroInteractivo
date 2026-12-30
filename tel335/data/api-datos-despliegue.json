@@ -1,0 +1,23 @@
+{
+  "id": "tel335-api-datos-despliegue",
+  "title": "ReservaSala · Contrato API, persistencia atómica y verificación post-despliegue",
+  "requiresExternalInfra": false,
+  "endpoints": [
+    { "method": "GET", "path": "/api/health", "auth": "public", "responses": [200, 503], "purpose": "Confirmar proceso y conexión a persistencia." },
+    { "method": "POST", "path": "/api/reservations", "auth": "session", "headers": ["Idempotency-Key (opcional recomendado)"], "responses": [201, 200, 401, 409, 422, 500], "purpose": "Crear reserva con lista blanca de campos y control atómico de choque." },
+    { "method": "PATCH", "path": "/api/reservations/:id/cancel", "auth": "owner|admin", "responses": [200, 401, 403, 404], "purpose": "Cancelar reserva y liberar el bloque único." }
+  ],
+  "errorEnvelope": {
+    "code": "SLOT_CONFLICT | VALIDATION_ERROR | UNAUTHORIZED | FORBIDDEN | NOT_FOUND | INTERNAL_ERROR",
+    "message": "Mensaje legible sin stack trace ni rutas internas.",
+    "fields": "Mapa opcional campo -> motivo (solo en 422).",
+    "requestId": "UUID único correlacionable con logs estructurados del servidor."
+  },
+  "sqlSchema": "CREATE TABLE reservations (id TEXT PRIMARY KEY, room_id TEXT NOT NULL, user_id TEXT NOT NULL, date TEXT NOT NULL CHECK(length(date) = 10), slot TEXT NOT NULL, status TEXT NOT NULL CHECK(status IN ('CONFIRMED','CANCELLED')), created_at TEXT NOT NULL); CREATE UNIQUE INDEX idx_active_slot ON reservations(room_id, date, slot) WHERE status = 'CONFIRMED';",
+  "mongoIndex": "db.reservations.createIndex({ roomId: 1, date: 1, slot: 1 }, { unique: true, partialFilterExpression: { status: 'CONFIRMED' } })",
+  "localAlternatives": [
+    { "option": "Simulador Node en memoria (incluido)", "command": "node tools/test-tel335-api-concurrencia.mjs", "whenToUse": "Estudio inmediato y reproducción determinista de la carrera Promise.all sin instalar DB." },
+    { "option": "SQLite local (módulo sql-wasm o CLI)", "whenToUse": "Probar el DDL y el índice único parcial real en un archivo local." },
+    { "option": "Contenedor opcional (PostgreSQL / MongoDB)", "whenToUse": "Verificar comportamiento de E11000 / SQLSTATE 23505 antes de desplegar." }
+  ]
+}
