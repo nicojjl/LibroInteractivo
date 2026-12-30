@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "id": "linux-w1-terminal-local",
+  "title": "Terminal local y diagnóstico inicial con archivos ficticios (NexoAPI)",
+  "environmentModes": {
+    "webReadable": "Lectura de árbol de archivos, salidas esperadas y análisis de permisos (sin terminal en navegador).",
+    "requiresLocalEnv": "Ejecutar comandos reales de navegación, lectura de ayuda (--help / man) y reinicio de entorno en Bash, WSL o contenedor desechable."
+  },
+  "disposableEnvSetup": {
+    "containerOption": "docker run --rm -it --name nexo-lab ubuntu:24.04 bash",
+    "wslOption": "wsl -e bash (o Git Bash en Windows para prácticas de rutas/tuberías sin systemd)",
+    "reset": "Borrar la carpeta temporal del ejercicio (rm -rf /tmp/nexo-practica) o salir del contenedor --rm para volver al estado limpio."
+  },
+  "steps": [
+    {
+      "id": "s1-nav",
+      "mode": "requiresLocalEnv",
+      "task": "Navegar al árbol ficticio y listar archivos ocultos (.env.example) con rutas absolutas.",
+      "commands": ["cd \"$LAB/srv/nexo\"", "pwd", "ls -la"],
+      "expectedState": "Muestra ruta absoluta terminada en /srv/nexo y lista .env.example, config y docs.",
+      "verificationCheck": "test -f \"$LAB/srv/nexo/.env.example\""
+    },
+    {
+      "id": "s2-perm",
+      "mode": "webReadable+requiresLocalEnv",
+      "task": "Inspeccionar permisos y propietario de config/nexo.env sin modificarlo ni usar chmod 777.",
+      "commands": ["ls -l \"$LAB/srv/nexo/.env.example\""],
+      "expectedState": "Devuelve línea con modo, propietario y tamaño sin lanzar Permission denied.",
+      "verificationCheck": "test -r \"$LAB/srv/nexo/.env.example\""
+    },
+    {
+      "id": "s3-docs",
+      "mode": "requiresLocalEnv",
+      "task": "Leer documentación local del proyecto y la ayuda integrada del comando ls.",
+      "commands": ["head -n 3 \"$LAB/srv/nexo/docs/LEEME.txt\"", "ls --help | head -n 5"],
+      "expectedState": "Muestra las primeras 3 líneas de LEEME.txt y el encabezado Usage de ls.",
+      "verificationCheck": "grep -q 'NexoAPI' \"$LAB/srv/nexo/docs/LEEME.txt\""
+    }
+  ],
+  "scopeRule": "Toda la práctica ocurre en una carpeta temporal propia (/tmp o os.tmpdir()) con datos ficticios .example; nunca sobre máquinas ni cuentas ajenas."
+}
