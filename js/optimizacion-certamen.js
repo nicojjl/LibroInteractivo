@@ -480,8 +480,345 @@
     draw();
   }
 
+  const BLOQUES_STORAGE_KEY = "pybook_opt_bloques_v1";
+  const BLOQUE_BACK = {
+    "bloque-1": { id: "opt-o3-2", title: "O3-2" },
+    "bloque-2": { id: "opt-o7-2", title: "O7-2" },
+    "bloque-3": { id: "opt-o12-2", title: "O12-2" },
+  };
+
+  function ensureBloquesData() {
+    const ctx = PyBook._ctx;
+    if (!ctx) return Promise.resolve(null);
+    if (ctx.optBloquesData) return Promise.resolve(ctx.optBloquesData);
+    if (ctx.optBloquesPromise) return ctx.optBloquesPromise;
+    ctx.optBloquesPromise = fetch("optimizacion/data/certamenes-bloques.json")
+      .then((res) => (res.ok ? res.json() : null))
+      .catch(() => null)
+      .then((data) => {
+        ctx.optBloquesData = data || { schemaVersion: 1, bloques: [] };
+        return ctx.optBloquesData;
+      });
+    return ctx.optBloquesPromise;
+  }
+
+  function loadBloquesStore() {
+    try {
+      const raw = localStorage.getItem(BLOQUES_STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function saveBloquesStore(store) {
+    try {
+      localStorage.setItem(BLOQUES_STORAGE_KEY, JSON.stringify(store));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function parseNumericValue(raw) {
+    const s = String(raw || "").trim().replace(/^\$/, "").replace(/,/g, ".").replace(/\s+/g, "");
+    if (!s) return NaN;
+    if (/^-?\d+\/-?\d+$/.test(s)) {
+      const [n, d] = s.split("/").map(Number);
+      return d !== 0 ? n / d : NaN;
+    }
+    const val = Number(s);
+    return Number.isFinite(val) ? val : NaN;
+  }
+
+  function numsEqual(raw, target, tol = 1e-4) {
+    const v = parseNumericValue(raw);
+    return Number.isFinite(v) && Math.abs(v - target) <= tol;
+  }
+
+  function parseIntTuple(raw) {
+    const m = String(raw || "").match(/-?\d+/g);
+    return m ? m.map(Number) : [];
+  }
+
+  function sameCycle(raw, target) {
+    const arr = parseIntTuple(raw);
+    if (arr.length !== target.length) return false;
+    const eq = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+    const rev = [...target].reverse();
+    for (let i = 0; i < target.length; i++) {
+      const rot = target.slice(i).concat(target.slice(0, i));
+      const rrot = rev.slice(i).concat(rev.slice(0, i));
+      if (eq(arr, rot) || eq(arr, rrot)) return true;
+    }
+    return false;
+  }
+
+  const BLOQUE_CHECKS = {
+    "bloque-1": {
+      A: [
+        { key: "zOpt", label: "Valor óptimo Z*", test: (d) => numsEqual(d.zOpt, 1800), expected: "1800" },
+        { key: "xOpt", label: "Punto óptimo (x1*, x2*)", test: (d) => { const t = parseIntTuple(d.xOpt); return t.length === 2 && t[0] === 20 && t[1] === 60; }, expected: "(20, 60)" },
+        { key: "slacks", label: "Holguras (s1, s2, s3)", test: (d) => { const t = parseIntTuple(d.slacks); return t.length === 3 && t[0] === 0 && t[1] === 0 && t[2] === 20; }, expected: "(0, 0, 20)" },
+      ],
+      B: [
+        { key: "zOpt", label: "Valor óptimo Z*", test: (d) => numsEqual(d.zOpt, 2200), expected: "2200" },
+        { key: "xOpt", label: "Punto óptimo (x1*, x2*)", test: (d) => { const t = parseIntTuple(d.xOpt); return t.length === 2 && t[0] === 40 && t[1] === 20; }, expected: "(40, 20)" },
+        { key: "slacks", label: "Holguras (s1, s2, s3)", test: (d) => { const t = parseIntTuple(d.slacks); return t.length === 3 && t[0] === 0 && t[1] === 0 && t[2] === 15; }, expected: "(0, 0, 15)" },
+      ],
+    },
+    "bloque-2": {
+      A: [
+        { key: "zLp", label: "Cota LP raíz (fracción o decimal)", test: (d) => numsEqual(d.zLp, 95 / 4), expected: "95/4 (23.75)" },
+        { key: "zIp", label: "Óptimo entero Z*", test: (d) => numsEqual(d.zIp, 23), expected: "23" },
+        { key: "xOpt", label: "Punto entero (x1*, x2*)", test: (d) => { const t = parseIntTuple(d.xOpt); return t.length === 2 && t[0] === 3 && t[1] === 2; }, expected: "(3, 2)" },
+        { key: "transpCost", label: "Costo mínimo de transporte", test: (d) => numsEqual(d.transpCost, 91), expected: "91" },
+      ],
+      B: [
+        { key: "zLp", label: "Cota LP raíz (fracción o decimal)", test: (d) => numsEqual(d.zLp, 107 / 4), expected: "107/4 (26.75)" },
+        { key: "zIp", label: "Óptimo entero Z*", test: (d) => numsEqual(d.zIp, 26), expected: "26" },
+        { key: "xOpt", label: "Punto entero (x1*, x2*)", test: (d) => { const t = parseIntTuple(d.xOpt); return t.length === 2 && t[0] === 1 && t[1] === 4; }, expected: "(1, 4)" },
+        { key: "transpCost", label: "Costo mínimo de transporte", test: (d) => numsEqual(d.transpCost, 146), expected: "146" },
+      ],
+    },
+    "bloque-3": {
+      A: [
+        { key: "asigCost", label: "Costo mínimo de asignación", test: (d) => numsEqual(d.asigCost, 9), expected: "9" },
+        { key: "tspCost", label: "Costo tour TSP óptimo", test: (d) => numsEqual(d.tspCost, 18), expected: "18" },
+        { key: "tspTour", label: "Tour TSP equivalente (ciclo o reverso)", test: (d) => sameCycle(d.tspTour, [0, 1, 3, 2]), expected: "(0, 1, 3, 2)" },
+      ],
+      B: [
+        { key: "asigCost", label: "Costo mínimo de asignación", test: (d) => numsEqual(d.asigCost, 9), expected: "9" },
+        { key: "tspCost", label: "Costo tour TSP óptimo", test: (d) => numsEqual(d.tspCost, 18), expected: "18" },
+        { key: "tspTour", label: "Tour TSP equivalente (ciclo o reverso)", test: (d) => sameCycle(d.tspTour, [0, 1, 2, 3]), expected: "(0, 1, 2, 3)" },
+      ],
+    },
+  };
+
+  function numericFieldsForBlock(blockId) {
+    if (blockId === "bloque-1") {
+      return [
+        ["zOpt", "Valor óptimo Z*", "Ej.: 1800"],
+        ["xOpt", "Punto óptimo (x1*, x2*)", "Ej.: (20, 60)"],
+        ["slacks", "Holguras (s1, s2, s3)", "Ej.: (0, 0, 20)"],
+        ["traceNotes", "Vértices / pivotes Simplex", "Ej.: (0,0) -> (40,0) -> (20,60), entra x2 sale s1"],
+      ];
+    }
+    if (blockId === "bloque-2") {
+      return [
+        ["zLp", "Cota LP raíz Z_LP", "Ej.: 95/4 o 23.75"],
+        ["zIp", "Óptimo entero Z*", "Ej.: 23"],
+        ["xOpt", "Punto entero (x1*, x2*)", "Ej.: (3, 2)"],
+        ["transpCost", "Costo mínimo transporte", "Ej.: 91"],
+        ["bbNodes", "Registro de cotas y podas B&B", "Ej.: N0 LP=23.75 -> N1 x1<=3 (inc=23) -> N2 x1>=4 (podado)"],
+      ];
+    }
+    return [
+      ["asigCost", "Costo mínimo de asignación", "Ej.: 9"],
+      ["tspCost", "Costo óptimo TSP", "Ej.: 18"],
+      ["tspTour", "Tour TSP (acepta rotaciones/reverso)", "Ej.: (0, 1, 3, 2)"],
+      ["subcycleNote", "Subciclo inválido descartado", "Ej.: (0-1)+(2-3) cuesta 10 pero desconecta los nodos"],
+    ];
+  }
+
+  async function renderBloqueParcial(catalog, blockId, preferredForm) {
+    const ctx = PyBook._ctx;
+    const { els, html, raw, activeRenderToken } = ctx;
+    const data = await ensureBloquesData();
+    if (activeRenderToken !== ctx.activeRenderToken) return;
+    const bloque = (data.bloques || []).find((b) => b.id === blockId);
+    if (!bloque) {
+      PyBook.setSafeHtml(els.article, html`<section class="callout" role="alert"><p>Parcial no encontrado: <code>${blockId}</code>.</p></section>`);
+      return;
+    }
+
+    const backMod = BLOQUE_BACK[blockId] || { id: catalog.welcomeId || "optimizacion-bienvenida", title: "Temario" };
+    let selectedForm = preferredForm === "B" ? "B" : "A";
+    let showHistory = false;
+
+    function getBucket() {
+      const store = loadBloquesStore();
+      if (!store[blockId]) store[blockId] = { attempts: [] };
+      if (!Array.isArray(store[blockId].attempts)) store[blockId].attempts = [];
+      return { store, bucket: store[blockId] };
+    }
+
+    function draw() {
+      const { store, bucket } = getBucket();
+      const active = bucket.attempts.find((a) => a.estado === "en_curso") || null;
+      const latestDelivered = [...bucket.attempts].reverse().find((a) => a.estado === "entregado") || null;
+      const current = active || (showHistory ? null : latestDelivered);
+      const isRunning = Boolean(active);
+      const isReviewed = Boolean(!active && latestDelivered && !showHistory);
+      const effForm = current ? current.forma : selectedForm;
+      const formSpec = bloque.formas[effForm] || bloque.formas.A;
+      const draft = current?.draft || {};
+      const checks = BLOQUE_CHECKS[blockId]?.[effForm] || [];
+      const evalResults = isReviewed
+        ? checks.map((c) => ({ ...c, ok: c.test(draft) }))
+        : [];
+      const autoPassed = evalResults.filter((r) => r.ok).length;
+      const fields = numericFieldsForBlock(blockId);
+
+      PyBook.setSafeHtml(
+        els.article,
+        html`
+          <article class="opt-lesson-shell opt-template-control" data-opt-bloque="${blockId}">
+            <nav class="opt-breadcrumb" aria-label="Ruta del parcial">
+              <a href="#${catalog.welcomeId || "optimizacion-bienvenida"}">Optimización</a>
+              <span aria-hidden="true">/</span>
+              <a href="#${backMod.id}">Volver a ${backMod.title}</a>
+              <span aria-hidden="true">/</span>
+              <span>${bloque.titulo}</span>
+            </nav>
+
+            <header class="opt-lesson-header">
+              <div class="opt-lesson-badges">
+                <span class="opt-badge opt-badge-prep">Certamen parcial (práctica)</span>
+                <span class="opt-tag">Semana ${bloque.semana}</span>
+                <span class="opt-tag">Forma ${effForm}</span>
+                <span class="opt-tag">${bloque.puntaje.total} pts</span>
+              </div>
+              <h1 tabindex="-1">${bloque.titulo}</h1>
+              <p class="opt-lead">
+                Puntaje: Formulación <strong>${bloque.puntaje.formulacion} pts</strong> ·
+                Cálculo <strong>${bloque.puntaje.calculo} pts</strong> ·
+                Explicación <strong>${bloque.puntaje.explicacion} pts</strong>.
+                Se conservan intactos los controles base (${(bloque.controlesBase || []).map((c) => c.replace("opt-", "").toUpperCase()).join(", ")}) y el simulacro final.
+              </p>
+            </header>
+
+            ${!current ? html`
+              <section class="opt-meta-card opt-block" data-opt-bloque-stage="preparacion">
+                <h2>Preparación antes de rendir</h2>
+                <p><strong>Temas evaluados:</strong></p>
+                <ul>${(bloque.aprendizajes || []).map((t) => html`<li>${t}</li>`)}</ul>
+                <p><strong>Práctica 0 · Cómo documentar el desarrollo:</strong></p>
+                <ol>${(data.practicaDocumentacion?.pasos || []).map((p) => html`<li>${String(p).replace(/^\d+\.\s*/, "")}</li>`)}</ol>
+                <p class="opt-note"><strong>Forma a rendir:</strong></p>
+                <div class="opt-hero-actions" role="group" aria-label="Elegir forma A o B">
+                  <button type="button" class="code-btn ${selectedForm === "A" ? "opt-primary-btn" : ""}" data-blq-form="A" aria-pressed="${selectedForm === "A" ? "true" : "false"}">Forma A</button>
+                  <button type="button" class="code-btn ${selectedForm === "B" ? "opt-primary-btn" : ""}" data-blq-form="B" aria-pressed="${selectedForm === "B" ? "true" : "false"}">Forma B</button>
+                  <button type="button" class="code-btn opt-primary-btn" id="opt-blq-start">Iniciar intento (Forma ${selectedForm})</button>
+                </div>
+                <p><a href="#${backMod.id}">← Volver a ${backMod.title}</a> · <a href="#opt-certamen-final">Ir al simulacro final (90 min)</a></p>
+              </section>
+            ` : html`
+              <section class="opt-meta-card opt-block" data-opt-bloque-stage="${isRunning ? "intento" : "revision"}">
+                <h2>${isRunning ? `Intento en curso · Forma ${effForm}` : `Revisión de intento · Forma ${effForm}`}</h2>
+                <p>${isRunning ? "Tu borrador se guarda automáticamente al escribir. La pauta se revela después de entregar." : "Intento entregado y bloqueado para edición. Los resultados numéricos se verifican automáticamente; la formulación y la explicación abierta requieren revisión humana."}</p>
+                <div class="callout">
+                  <div class="callout-title">Enunciado completo · Forma ${effForm}</div>
+                  <p>${formSpec.enunciado}</p>
+                </div>
+
+                <h3>Resultados verificables y traza técnica</h3>
+                <div class="opt-meta-grid">
+                  ${fields.map(([k, label, ph]) => html`
+                    <label class="opt-meta-card" style="display:grid;gap:6px;">
+                      <strong>${label}</strong>
+                      <input type="text" class="code-input" data-blq-field="${k}" value="${draft[k] || ""}" placeholder="${ph}"${raw(isReviewed ? " disabled" : "")} />
+                    </label>
+                  `)}
+                </div>
+
+                <h3>Formulación (${bloque.puntaje.formulacion} pts · revisión humana)</h3>
+                <textarea class="code-input" style="width:100%;box-sizing:border-box;" rows="4" data-blq-field="formulacion" placeholder="Variables, unidades, dominio, función objetivo y restricciones homogéneas..."${raw(isReviewed ? " disabled" : "")}>${draft.formulacion || ""}</textarea>
+
+                <h3>Cálculo y desarrollo auditable (${bloque.puntaje.calculo} pts)</h3>
+                <textarea class="code-input" style="width:100%;box-sizing:border-box;" rows="5" data-blq-field="calculo" placeholder="Vértices/pivotes, árbol B&B con cotas/podas, balances o permutaciones y eliminación de subciclos..."${raw(isReviewed ? " disabled" : "")}>${draft.calculo || ""}</textarea>
+
+                <h3>Explicación económica / técnica (${bloque.puntaje.explicacion} pts · revisión humana)</h3>
+                <textarea class="code-input" style="width:100%;box-sizing:border-box;" rows="3" data-blq-field="explicacion" placeholder="Interpreta holguras, podas o el subciclo descartado..."${raw(isReviewed ? " disabled" : "")}>${draft.explicacion || ""}</textarea>
+
+                <div class="opt-hero-actions" style="margin-top:16px;">
+                  ${isRunning
+                    ? html`<button type="button" class="code-btn opt-primary-btn" id="opt-blq-submit">Entregar y ver pauta</button>`
+                    : html`<button type="button" class="code-btn opt-primary-btn" id="opt-blq-new">Nuevo intento</button>`}
+                  <a href="#${backMod.id}" class="code-btn">← Volver a ${backMod.title}</a>
+                </div>
+              </section>
+
+              ${isReviewed ? html`
+                <section class="opt-meta-card opt-block" role="status" data-opt-bloque-pauta>
+                  <h2>Corrección automática y pauta revelada</h2>
+                  <p><strong>Resultados numéricos exactos:</strong> ${autoPassed}/${evalResults.length} verificados automáticamente.</p>
+                  <p><strong>Criterios pendientes de revisión humana:</strong> Formulación (${bloque.puntaje.formulacion} pts), procedimiento abierto en Cálculo y Explicación (${bloque.puntaje.explicacion} pts).</p>
+                  <ul>
+                    ${evalResults.map((r) => html`<li><strong>${r.ok ? "✓ Pasó" : "✗ Revisar"}</strong> · ${r.label} (esperado: <code>${r.expected}</code>; ingresado: <code>${draft[r.key] || "vacío"}</code>)</li>`)}
+                  </ul>
+                  <div class="callout">
+                    <div class="callout-title">Pauta oficial verificada · Forma ${effForm}</div>
+                    <p><code>${formSpec.solucionVerificada}</code></p>
+                  </div>
+                </section>
+              ` : ""}
+            `}
+          </article>
+        `
+      );
+
+      els.article.querySelectorAll("[data-blq-form]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedForm = btn.dataset.blqForm === "B" ? "B" : "A";
+          draw();
+        });
+      });
+
+      els.article.querySelector("#opt-blq-start")?.addEventListener("click", () => {
+        const s = getBucket();
+        s.bucket.attempts.push({
+          id: `${blockId}-${selectedForm}-${Date.now()}`,
+          forma: selectedForm,
+          estado: "en_curso",
+          startedAt: new Date().toISOString(),
+          draft: {},
+        });
+        showHistory = false;
+        saveBloquesStore(s.store);
+        draw();
+      });
+
+      els.article.querySelectorAll("[data-blq-field]").forEach((inp) => {
+        inp.addEventListener("input", () => {
+          if (!isRunning) return;
+          const s = getBucket();
+          const att = s.bucket.attempts.find((a) => a.id === current.id);
+          if (!att || att.estado !== "en_curso") return;
+          att.draft[inp.dataset.blqField] = inp.value;
+          saveBloquesStore(s.store);
+        });
+      });
+
+      els.article.querySelector("#opt-blq-submit")?.addEventListener("click", () => {
+        const s = getBucket();
+        const att = s.bucket.attempts.find((a) => a.id === current.id);
+        if (!att) return;
+        att.estado = "entregado";
+        att.submittedAt = new Date().toISOString();
+        saveBloquesStore(s.store);
+        draw();
+      });
+
+      els.article.querySelector("#opt-blq-new")?.addEventListener("click", () => {
+        showHistory = true;
+        draw();
+      });
+
+      PyBook.optMath?.mount(els.article);
+    }
+
+    draw();
+  }
+
   PyBook.optCertamenFinal = {
     ensureCertamenData,
     render: renderCertamenFinal,
+  };
+  PyBook.optBloques = {
+    STORAGE_KEY: BLOQUES_STORAGE_KEY,
+    ensureBloquesData,
+    render: renderBloqueParcial,
   };
 })();

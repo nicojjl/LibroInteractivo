@@ -101,6 +101,17 @@
                 <span class="opt-syllabus-status" aria-hidden="true">→</span>
               </a>
             </li>
+            ${mod.id === "opt-o3" || mod.id === "opt-o7" || mod.id === "opt-o12" ? (() => {
+              const bid = mod.id === "opt-o3" ? "opt-bloque-1" : mod.id === "opt-o7" ? "opt-bloque-2" : "opt-bloque-3";
+              const bCode = mod.id === "opt-o3" ? "Parcial I" : mod.id === "opt-o7" ? "Parcial II" : "Parcial III";
+              return html`<li class="opt-syllabus-item opt-syllabus-prep">
+                <a href="#${bid}" class="opt-syllabus-link">
+                  <span class="opt-syllabus-code">${bCode}</span>
+                  <span class="opt-syllabus-title">Certamen parcial del bloque (Formas A/B)</span>
+                  <span class="opt-syllabus-status" aria-hidden="true">→</span>
+                </a>
+              </li>`;
+            })() : raw("")}
           </ul>
         </details>
       `;
@@ -185,6 +196,17 @@
                   <span class="opt-module-meta">50% de la nota final · Pro ≥ ${formula.minProjectsAvg || 50}</span>
                 </summary>
                 <ul class="opt-eval-list">${projectsHtml}</ul>
+              </details>
+              <details class="opt-module-card" open>
+                <summary class="opt-module-summary">
+                  <span class="opt-module-title">Certámenes parciales por bloque (Formas A/B)</span>
+                  <span class="opt-module-meta">Práctica con pauta revelada tras entregar (100 pts)</span>
+                </summary>
+                <ul class="opt-eval-list">
+                  <li><a href="#opt-bloque-1" class="opt-eval-link"><strong>Bloque I</strong> · Semana 6 — Fundamentos, PL y Simplex (O0–O3)</a></li>
+                  <li><a href="#opt-bloque-2" class="opt-eval-link"><strong>Bloque II</strong> · Semana 11 — Enteros, B&amp;B y transporte (O4–O7)</a></li>
+                  <li><a href="#opt-bloque-3" class="opt-eval-link"><strong>Bloque III</strong> · Semana 17 — Redes, asignación y TSP (O8–O12)</a></li>
+                </ul>
               </details>
             </div>
           </section>
@@ -328,7 +350,16 @@
     expandedNodes.add("course-optimizacion");
 
     let pageTitle = "Optimización (INF30625)";
-    if (routeId === "opt-certamen-final" && PyBook.optCertamenFinal) {
+    if (/^opt-bloque-([123])$/.test(routeId) && PyBook.optBloques) {
+      const num = routeId.match(/^opt-bloque-([123])$/)[1];
+      const blockId = `bloque-${num}`;
+      const backMap = { "1": "opt-o3", "2": "opt-o7", "3": "opt-o12" };
+      pageTitle = `Parcial Bloque ${num === "1" ? "I" : num === "2" ? "II" : "III"} (Formas A/B)`;
+      expandedNodes.add(backMap[num]);
+      setPrevNext({ id: `${backMap[num]}-prep`, title: `Preparación Bloque ${num}` }, null);
+      await PyBook.optBloques.render(catalog, blockId, window.location.hash.includes("~B") ? "B" : "A");
+      if (token !== ctx.activeRenderToken) return true;
+    } else if (routeId === "opt-certamen-final" && PyBook.optCertamenFinal) {
       pageTitle = "Certamen final integrador (Simulacro 90 min)";
       expandedNodes.add("opt-proyectos");
       setPrevNext(projects[projects.length - 1] || { id: welcomeId, title: "Bienvenida y temario" }, null);
@@ -593,6 +624,12 @@
                 <a href="#${mod.id}-prep" class="nav-label" data-id="${mod.id}-prep"${raw(`${mod.id}-prep` === ctx.currentChapterId ? ' aria-current="page"' : "")}>${mod.code} · Preparación</a>
               </div>
             </li>
+            ${mod.id === "opt-o3" || mod.id === "opt-o7" || mod.id === "opt-o12" ? (() => {
+              const bid = mod.id === "opt-o3" ? "opt-bloque-1" : mod.id === "opt-o7" ? "opt-bloque-2" : "opt-bloque-3";
+              const bLbl = mod.id === "opt-o3" ? "Bloque I · Parcial (A/B)" : mod.id === "opt-o7" ? "Bloque II · Parcial (A/B)" : "Bloque III · Parcial (A/B)";
+              const cur = bid === ctx.currentChapterId;
+              return html`<li><div class="nav-row ${cur ? "active" : ""}" data-chapter-row="${bid}"><span class="nav-caret-spacer" aria-hidden="true"></span><a href="#${bid}" class="nav-label" data-id="${bid}"${raw(cur ? ' aria-current="page"' : "")}>${bLbl}</a></div></li>`;
+            })() : raw("")}
           </ul>
         </li>
       `);
