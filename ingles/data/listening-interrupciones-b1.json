@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "id": "ingles-listening-interrupciones-b1",
+  "title": "Listening ampliado (diálogo, anuncio, interrupción controlada) y contraste B1 oficial",
+  "audioProvenance": {
+    "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience (según ingles/data/audio-manifest.json)",
+    "markedAsTts": true,
+    "onDemandDownload": "Las pistas MP3/OGG viven fuera del precache inicial y se descargan bajo demanda desde la vista de Listening o el paquete opcional de inglés en sw.js."
+  },
+  "certificationBoundary": {
+    "internalDiagnostic": "Las evaluaciones y simulacros de LibroInteractivo son práctica interna orientativa para detectar brechas por habilidad.",
+    "notOfficialCertificate": "No equivalen ni reemplazan una certificación oficial de Cambridge English ni otorgan puntaje CEFR oficial."
+  },
+  "items": [
+    {
+      "id": "lis-dlg-change",
+      "kind": "dialogo",
+      "level": "B1",
+      "isTts": true,
+      "accentVariants": ["en-GB", "en-US"],
+      "transcriptHiddenUntilAnswered": true,
+      "transcript": "A: Shall we meet at Platform 4 at 10:15? B: Wait, my ticket says Platform 6, and the train leaves at 10:25 now. A: Oh right, I will head to Platform 6 then.",
+      "question": "Which platform and departure time do they finally agree on?",
+      "answer": "Platform 6 at 10:25",
+      "distractorNote": "La propuesta inicial (Platform 4 at 10:15) se descarta durante el diálogo."
+    },
+    {
+      "id": "lis-ann-delay",
+      "kind": "anuncio",
+      "level": "B1",
+      "isTts": true,
+      "accentVariants": ["en-GB", "en-US"],
+      "transcriptHiddenUntilAnswered": true,
+      "transcript": "Attention passengers: the 14:40 coach to Brighton is delayed by 20 minutes due to roadworks near Exit B. Please board from Bay 3 instead of Bay 1.",
+      "question": "What is the new departure time and boarding bay?",
+      "answer": "15:00 from Bay 3",
+      "distractorNote": "Combina cálculo aritmético (14:40 + 20 min) y sustitución de andén (Bay 1 → Bay 3)."
+    },
+    {
+      "id": "lis-int-controlled",
+      "kind": "interrupcion-controlada",
+      "level": "B2",
+      "isTts": true,
+      "accentVariants": ["en-GB", "en-US"],
+      "transcriptHiddenUntilAnswered": true,
+      "transcript": "Speaker A: So our backup runs every night at two — [interruption: 'Sorry to jump in, did you switch the Friday job too?'] — yes, Friday now runs at three to avoid overlapping the weekly export.",
+      "question": "What time does the Friday backup run after the interruption?",
+      "answer": "03:00 (three o'clock)",
+      "distractorNote": "Quien solo recuerda el primer dato ('two') pierde la corrección detonada por la interrupción."
+    }
+  ],
+  "b1OfficialCoverageRef": {
+    "file": "ingles/data/b1-preliminary.json",
+    "expectedParts": ["Reading", "Writing", "Listening", "Speaking"],
+    "note": "Solo verificación de cobertura (sin modificar el archivo aprobado de Cambridge)."
+  }
+}

@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "140c2b7cee";
+const CACHE_VERSION = "9b370dfe56";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -329,12 +329,17 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/data/b1-preliminary.json",
   "ingles/data/cognates.json",
   "ingles/data/exam-specs.json",
+  "ingles/data/gramatica-productiva.json",
   "ingles/data/lessons.json",
+  "ingles/data/listening-interrupciones-b1.json",
   "ingles/data/listening.json",
+  "ingles/data/mapa-habilidades-a1-c2.json",
   "ingles/data/speaking-dictionary.json",
   "ingles/data/speaking-lexicon.json",
+  "ingles/data/speaking-sin-guion.json",
   "ingles/data/speaking.json",
   "ingles/data/unidad-integrada-referencia.json",
+  "ingles/data/writing-revision-graduada.json",
   "ingles/diagnostico.html",
   "ingles/examenes/index.html",
   "ingles/index.html",
