@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "id": "db-w1-er-taller-nexo",
+  "title": "Taller Nexo · Requisitos contradictorios, ER, entidades débiles y tablas de unión",
+  "contradictions": [
+    {
+      "id": "c1",
+      "pair": "«Todo movimiento nace de una orden» vs. «También entran reposiciones del proveedor sin orden»",
+      "resolution": "movimientos.orden_id es opcional (NULL) y se exige CHECK: (tipo = 'SALIDA' AND orden_id IS NOT NULL) OR tipo IN ('ENTRADA','AJUSTE').",
+      "impact": "Evita crear una orden ficticia '000' y conserva integridad referencial."
+    },
+    {
+      "id": "c2",
+      "pair": "«Cada orden la atiende un solo técnico» vs. «En reparaciones grandes apoyan dos o tres técnicos con distinto rol»",
+      "resolution": "Se introduce la tabla de unión asignaciones_orden(orden_id, tecnico_id, rol) en lugar de ordenes.tecnico_id.",
+      "impact": "Modela la relación N:M con atributo propio (rol: 'PRINCIPAL'|'APOYO')."
+    },
+    {
+      "id": "c3",
+      "pair": "«El precio vive en productos» vs. «Si cambia el catálogo, las órdenes antiguas no deben alterar su total»",
+      "resolution": "Se agrega la entidad débil orden_items(orden_id, nro_linea, producto_id, cantidad, precio_unitario_historico).",
+      "impact": "Su identidad depende de la orden (PK compuesta) y congela el precio cobrado."
+    }
+  ],
+  "erDiagram": [
+    "categorias (1) ──< productos (0..N) >── (1) proveedores",
+    "sucursales (1) ──< ordenes (0..N)",
+    "ordenes (1) ══< orden_items [entidad débil] (1..N) >── (1) productos",
+    "ordenes (0..N) ──< asignaciones_orden [tabla de unión] >── (0..N) tecnicos",
+    "productos (1) ──< movimientos (0..N) >── (0..1) ordenes"
+  ],
+  "lossyVsValid": {
+    "validModel": "Separar asignaciones_orden (N:M) y orden_items (PK compuesta orden_id, nro_linea con precio_unitario_historico) preserva todos los técnicos, líneas y montos históricos aunque suba el catálogo.",
+    "lossyModel": "Guardar solo ordenes(id, tecnico_principal, sku_principal) pierde al segundo técnico, impide agregar un segundo repuesto y borra el precio cobrado al actualizar productos.precio.",
+    "whyItLosesData": "Al colapsar una cardinalidad 1:N o N:M en una sola columna o sin snapshot histórico, un UPDATE sobrescribe información irrecuperable."
+  },
+  "schemaSql": "PRAGMA foreign_keys = ON;\nCREATE TABLE categorias (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL UNIQUE);\nCREATE TABLE proveedores (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL UNIQUE, correo TEXT NOT NULL UNIQUE);\nCREATE TABLE sucursales (id INTEGER PRIMARY KEY, codigo TEXT NOT NULL UNIQUE, nombre TEXT NOT NULL);\nCREATE TABLE productos (\n  id INTEGER PRIMARY KEY,\n  sku TEXT NOT NULL UNIQUE,\n  nombre TEXT NOT NULL,\n  categoria_id INTEGER NOT NULL REFERENCES categorias(id) ON DELETE RESTRICT,\n  proveedor_id INTEGER NOT NULL REFERENCES proveedores(id) ON DELETE RESTRICT,\n  precio INTEGER NOT NULL CHECK (precio > 0),\n  stock INTEGER NOT NULL DEFAULT 0 CHECK (stock >= 0)\n);\nCREATE TABLE tecnicos (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL, sucursal_id INTEGER NOT NULL REFERENCES sucursales(id));\nCREATE TABLE ordenes (\n  id INTEGER PRIMARY KEY,\n  codigo TEXT NOT NULL UNIQUE,\n  sucursal_id INTEGER NOT NULL REFERENCES sucursales(id),\n  estado TEXT NOT NULL CHECK (estado IN ('ABIERTA','CERRADA','CANCELADA'))\n);\nCREATE TABLE orden_items (\n  orden_id INTEGER NOT NULL REFERENCES ordenes(id) ON DELETE CASCADE,\n  nro_linea INTEGER NOT NULL CHECK (nro_linea >= 1),\n  producto_id INTEGER NOT NULL REFERENCES productos(id) ON DELETE RESTRICT,\n  cantidad INTEGER NOT NULL CHECK (cantidad > 0),\n  precio_unitario_historico INTEGER NOT NULL CHECK (precio_unitario_historico > 0),\n  PRIMARY KEY (orden_id, nro_linea)\n);\nCREATE TABLE asignaciones_orden (\n  orden_id INTEGER NOT NULL REFERENCES ordenes(id) ON DELETE CASCADE,\n  tecnico_id INTEGER NOT NULL REFERENCES tecnicos(id) ON DELETE RESTRICT,\n  rol TEXT NOT NULL CHECK (rol IN ('PRINCIPAL','APOYO')),\n  PRIMARY KEY (orden_id, tecnico_id)\n);\nCREATE TABLE movimientos (\n  id INTEGER PRIMARY KEY,\n  producto_id INTEGER NOT NULL REFERENCES productos(id) ON DELETE RESTRICT,\n  orden_id INTEGER REFERENCES ordenes(id) ON DELETE SET NULL,\n  tipo TEXT NOT NULL CHECK (tipo IN ('ENTRADA','SALIDA','AJUSTE')),\n  cantidad INTEGER NOT NULL CHECK (cantidad > 0),\n  CHECK ((tipo = 'SALIDA' AND orden_id IS NOT NULL) OR tipo IN ('ENTRADA','AJUSTE'))\n);",
+  "seedSql": "INSERT INTO categorias VALUES (1,'Eléctricas'),(2,'Medición');\nINSERT INTO proveedores VALUES (1,'ElectroRed','pedidos@electrored.example');\nINSERT INTO sucursales VALUES (1,'S-CTR','Taller Centro');\nINSERT INTO productos VALUES (1,'EL-101','Taladro 750W',1,1,68000,6),(2,'MD-201','Multímetro',2,1,32000,5);\nINSERT INTO tecnicos VALUES (1,'Camila Vera',1),(2,'Diego Pino',1);\nINSERT INTO ordenes VALUES (1,'OT-001',1,'ABIERTA');\nINSERT INTO orden_items VALUES (1,1,1,1,65000),(1,2,2,2,30000);\nINSERT INTO asignaciones_orden VALUES (1,1,'PRINCIPAL'),(1,2,'APOYO');\nINSERT INTO movimientos VALUES (1,1,NULL,'ENTRADA',10),(2,1,1,'SALIDA',1);",
+  "invalidInserts": [
+    { "name": "SKU duplicado (UNIQUE)", "sql": "INSERT INTO productos VALUES (9,'EL-101','Otro',1,1,1000,1);", "expectError": "UNIQUE constraint failed" },
+    { "name": "Stock negativo (CHECK)", "sql": "INSERT INTO productos VALUES (9,'EL-999','Negativo',1,1,1000,-3);", "expectError": "CHECK constraint failed" },
+    { "name": "Categoría huérfana (FK)", "sql": "INSERT INTO productos VALUES (9,'EL-998','Huérfano',999,1,1000,1);", "expectError": "FOREIGN KEY constraint failed" },
+    { "name": "Entidad débil sin orden padre (FK)", "sql": "INSERT INTO orden_items VALUES (999,1,1,1,65000);", "expectError": "FOREIGN KEY constraint failed" },
+    { "name": "Técnico duplicado en misma orden (PK compuesta)", "sql": "INSERT INTO asignaciones_orden VALUES (1,1,'APOYO');", "expectError": "UNIQUE constraint failed" },
+    { "name": "SALIDA sin orden_id (CHECK condicional)", "sql": "INSERT INTO movimientos VALUES (9,1,NULL,'SALIDA',2);", "expectError": "CHECK constraint failed" },
+    { "name": "Rol inválido en tabla de unión (CHECK)", "sql": "INSERT INTO asignaciones_orden VALUES (1,2,'GERENTE');", "expectError": "CHECK constraint failed" }
+  ],
+  "historicalPreservationCheck": {
+    "updateSql": "UPDATE productos SET precio = 80000 WHERE id = 1;",
+    "verifySql": "SELECT o.codigo, oi.nro_linea, oi.precio_unitario_historico, p.precio AS precio_actual FROM orden_items oi JOIN ordenes o ON o.id = oi.orden_id JOIN productos p ON p.id = oi.producto_id WHERE oi.orden_id = 1 AND oi.nro_linea = 1;",
+    "expected": [["OT-001", 1, 65000, 80000]]
+  }
+}

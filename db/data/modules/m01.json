@@ -141,6 +141,13 @@
           ],
           "code": "SELECT p.sku, p.nombre, c.nombre AS categoria, p.stock\nFROM productos p\nJOIN categorias c ON c.id = p.categoria_id\nORDER BY p.sku;",
           "callout": "Puedes ejecutar esta consulta en SQLite local o sobre los datos de db/data/scenarios.json (el laboratorio en navegador fue retirado)."
+        },
+        {
+          "heading": "Requisitos contradictorios, entidad débil y contraste con pérdida",
+          "paragraphs": [
+            "En Taller Nexo aparecen tres contradicciones reales: (1) «toda salida exige orden» frente a «llegan reposiciones sin orden» → movimientos.orden_id acepta NULL con CHECK condicional para SALIDA; (2) «un técnico por orden» frente a «apoyan varios con distinto rol» → tabla de unión asignaciones_orden(orden_id, tecnico_id, rol); (3) «el precio vive en productos» frente a «no alterar boletas antiguas» → entidad débil orden_items(orden_id, nro_linea, producto_id, cantidad, precio_unitario_historico).",
+            "Contraste: un modelo con pérdida que guarda solo ordenes(id, tecnico_principal, sku_principal) pierde al segundo técnico, impide añadir un segundo repuesto y sobrescribe el precio cobrado cuando cambia productos.precio. El esquema completo y sus 7 inserciones inválidas verificadas en SQLite viven en db/data/laboratorios/w1-er-taller-nexo.json (ejecutable con node tools/test-db-w1-er.mjs)."
+          ]
         }
       ],
       "quiz": [
