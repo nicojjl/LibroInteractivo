@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "linux-w4-redes-contenedores",
+  "title": "Diagnóstico por capas: loopback, DNS y puerto no publicado en contenedor",
+  "environmentNote": "Datos ficticios (.example y 192.0.2.x / 203.0.113.x). La prueba local de Node verifica el socket HTTP en 127.0.0.1; los comandos docker/ss/ip/getent corresponden a entornos Linux con contenedores.",
+  "cases": [
+    {
+      "id": "net-loopback",
+      "layer": "L4 (socket / bind)",
+      "symptom": "curl http://127.0.0.1:8080/health responde 200 en el servidor, pero desde otro host (http://203.0.113.10:8080/health) da Connection refused.",
+      "observationCmd": "ss -tlnp | grep 8080",
+      "sampleOutput": "LISTEN 0 511 127.0.0.1:8080 0.0.0.0:* users:((\"node\",pid=1420,fd=18))",
+      "rootCause": "El proceso enlaza únicamente a la interfaz loopback (127.0.0.1) y no escucha en la interfaz externa.",
+      "fix": "Configurar HOST=0.0.0.0 (o la IP interna específica 192.0.2.10) y proteger acceso con firewall/reverse proxy.",
+      "verifyCmd": "ss -tlnp | grep 8080 -> LISTEN ... 0.0.0.0:8080"
+    },
+    {
+      "id": "net-dns",
+      "layer": "L7 / resolución de nombres",
+      "symptom": "ping 203.0.113.25 responde, pero curl http://api.nexo.example/health falla con 'Could not resolve host'.",
+      "observationCmd": "getent hosts api.nexo.example; cat /etc/resolv.conf",
+      "sampleOutput": "(vacío, exit code 2)",
+      "rootCause": "La conectividad IP funciona; falla únicamente la resolución DNS (registro inexistente o resolver incorrecto).",
+      "fix": "Corregir registro A/AAAA en DNS interno (o entrada local en /etc/hosts durante pruebas aisladas).",
+      "verifyCmd": "getent hosts api.nexo.example -> 203.0.113.25 api.nexo.example"
+    },
+    {
+      "id": "net-container-port",
+      "layer": "Contenedor / mapeo de puertos",
+      "symptom": "El contenedor nexoapi está 'Up', dentro responde curl 127.0.0.1:8080/health, pero desde el host falla http://127.0.0.1:8080/health.",
+      "observationCmd": "docker ps --format '{{.Names}}\\t{{.Ports}}'",
+      "sampleOutput": "nexoapi\t8080/tcp (sin mapeo 127.0.0.1:8080->8080/tcp)",
+      "rootCause": "El puerto 8080 está escuchando dentro del namespace del contenedor pero nunca se publicó hacia el host (-p).",
+      "fix": "Recrear el contenedor conservando el volumen de datos y publicando -p 127.0.0.1:8080:8080 (además de bind 0.0.0.0 dentro del contenedor).",
+      "verifyCmd": "docker port nexoapi 8080 -> 127.0.0.1:8080"
+    }
+  ],
+  "rubric": [
+    { "id": "layer", "points": 30, "criterion": "Identifica la capa exacta (bind, DNS o mapeo de contenedor) descartando hipótesis con un comando de observación." },
+    { "id": "explain", "points": 35, "criterion": "Cita la línea exacta de salida (127.0.0.1:8080, exit 2 o 8080/tcp sin flecha ->) que sustenta la causa." },
+    { "id": "fix", "points": 35, "criterion": "Propone corrección mínima segura (sin exponer DB ni perder el volumen) y comando de comprobación posterior." }
+  ]
+}
