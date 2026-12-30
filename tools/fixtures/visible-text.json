@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "totalFiles": 514,
+  "totalFiles": 517,
   "files": {
     "404.html": {
       "sha256": "92e7b0104fd42e3a1796af6f93cf6271deab7efe4512ce790a6de02b261428a5",
@@ -67,8 +67,8 @@
       "length": 3247
     },
     "content/mdb/mdb-leccion-1.html": {
-      "sha256": "e1c41c8a21fea314f374340d2adb49ccbc45b6c56c516a11a92d2a8abd6799bf",
-      "length": 8957
+      "sha256": "426be2613928f51933849dfae14e6365b96602aa55fa8f4dce8a1ff367a79061",
+      "length": 9323
     },
     "content/mdb/mdb-leccion-2.html": {
       "sha256": "9114c93b91f2f6d5815ece72ee4a63a14dea8c2c4cd39380ac319d0c7b93492f",
@@ -91,36 +91,36 @@
       "length": 10787
     },
     "content/mdb/mdb-resumen.html": {
-      "sha256": "95dfe0b90046aef237dd91d13abb62c0ac67e59b1575024872b2ca214d9e6be3",
-      "length": 3444
+      "sha256": "d3d5f5e5ec63a3a906714337b760564f233b0f61f0be1b8947653a1826deae76",
+      "length": 3593
     },
     "content/mdiag/mdiag-inicial.html": {
-      "sha256": "58344a0cbd12d1cd3f2b8660dd8345f8c2f90ff08ad4d0db5af7929fbf2c9583",
-      "length": 7310
+      "sha256": "49c600fabd9253f371664cb3e96fad654a6a9ff3e6a4c9c34882fafa8b1c417a",
+      "length": 8482
     },
     "content/mexam/mexam-algoritmico.html": {
-      "sha256": "00ac528319b873f393875a18e5576059aead1dad99f5cb68bfb43b3438049c88",
-      "length": 7413
+      "sha256": "baa68aad5d9a2118dc17df2b57900cf7894e1ec71fb95eac4b37e47a2068bf00",
+      "length": 7294
     },
     "content/mexam/mexam-competencias.html": {
       "sha256": "9e1fce10e8852d0c195b5911590d9df752e20a6009d82ffa17cac59c3030a52c",
       "length": 2140
     },
     "content/mexam/mexam-experto.html": {
-      "sha256": "7ee71bbc64032f8f5d6ee6233abeccd009e14513286b1b063f1b7cc1485e4297",
-      "length": 8258
+      "sha256": "515e7ff6f345f2f42f6c029c51321d677782b21ff84b78a77769d0c699d08b73",
+      "length": 8185
     },
     "content/mexam/mexam-fundamentos.html": {
-      "sha256": "4a342760fcfb5f203c7d82d429b429975d86fee8872ebbfcc1f4a9497212f31d",
-      "length": 6952
+      "sha256": "03d0b4f66d1c753cd90a89f20a050bb66cd922407bfff6ebba175bedce3db1f7",
+      "length": 6823
     },
     "content/mexam/mexam-profesional.html": {
-      "sha256": "24ccbc8f0d57196a1128f83cd0620b42e312bc7526b6b6a7f736e13866527e25",
-      "length": 7597
+      "sha256": "e82f7949f8bfe2dfc830bdf0a98478db500b9a8dbd5a5cecd6ad5ce0a72a00cc",
+      "length": 7442
     },
     "content/mexam/mexam-programador.html": {
-      "sha256": "dffcb5424ce6e1662837f2546068509d0786f77ccc793c25e4e4367571045ade",
-      "length": 7360
+      "sha256": "d208820a16563d2eeebf0b7c5670f8cf54781cf3e3d8fd31dbc0f5660b1cd19c",
+      "length": 7248
     },
     "content/mod-0/m0-diagnostico.html": {
       "sha256": "0677d87203d94902b1a0e731acf5ba6bf15e76ca87f079e90d25f1da1b8b7fa3",
@@ -147,16 +147,16 @@
       "length": 6566
     },
     "content/mod-1/m1-leccion-1.html": {
-      "sha256": "32b17bde79b25a9d330bcb7a1342bfb73e8f6a90b44f61105f5791c928bf5273",
-      "length": 8592
+      "sha256": "4fb912f2b9af2fe267a05c0eb7f5266e544a009bea6b43358e3be8c816bcaf6d",
+      "length": 8621
     },
     "content/mod-1/m1-leccion-2.html": {
-      "sha256": "1f7677a3a1aea5586e8833beaa50820f43b3e497dc34f46272c4d3ff15983b61",
-      "length": 7361
+      "sha256": "6b9254a6225f4aa8b641b859bbfeddc1f10508ed625c32c10baca013bc458c7f",
+      "length": 8238
     },
     "content/mod-1/m1-leccion-3.html": {
-      "sha256": "05c5b8e33edd21a886b63f4d43f3c6a9669cc630489333d4a6a6bec55e034b34",
-      "length": 7751
+      "sha256": "3a98bda5972192f607b5b8ff4bd73b3846c82d1c442d7d242f9ed0d00c193d18",
+      "length": 7804
     },
     "content/mod-1/m1-leccion-4.html": {
       "sha256": "1975929778c905db79f8bd686e692387c6a89d0510a3a8f3469c95786a9cda57",
@@ -207,8 +207,8 @@
       "length": 9424
     },
     "content/mod-11/m11-resumen.html": {
-      "sha256": "fecacf43b77e833c66717646042f8f015d874bfaa4da0e6657b19c9038f2f9f6",
-      "length": 4772
+      "sha256": "d74b082ac91c4906d9e719bd7aea226dc5abbb53b66b7c356a0a57302782d77e",
+      "length": 5967
     },
     "content/mod-12/m12-leccion-1.html": {
       "sha256": "fd021f99471be676331709e79b98556ec6b972a14e0b3062a324ef891c3a0c95",
@@ -331,8 +331,8 @@
       "length": 9883
     },
     "content/mod-15/m15-resumen.html": {
-      "sha256": "90ab481ce7614065a35f163f35505feb4e822c3d00687083fe01fe42c26dba66",
-      "length": 3561
+      "sha256": "4e307304ee3ecd7ea4fa46aa47f16617b29fd7d8f4b910bae315c9e1613c0131",
+      "length": 4805
     },
     "content/mod-16/m16-l3.html": {
       "sha256": "e45e526d556d843615f2b9c0fc5996158432edb0ac2cceca009ce9cc5949936f",
@@ -435,8 +435,8 @@
       "length": 4211
     },
     "content/mod-2/m2-leccion-1.html": {
-      "sha256": "08e098f29bd65c7189fae2a4ded7dc00b69cacc661c89426a0af24465a2bccaf",
-      "length": 8130
+      "sha256": "077c95cf78372eef876af53d0af5760518f779d4c7348bfc274d53e3ebe67785",
+      "length": 9381
     },
     "content/mod-2/m2-leccion-2.html": {
       "sha256": "6524849f367c10946574dd3fcf5e83a8cb417c348a7531b39ded4a00372695b7",
@@ -667,8 +667,8 @@
       "length": 3269
     },
     "index.html": {
-      "sha256": "b536c4defbc2c589369517c377760f971740733ff8d9656e32be0965ac365c92",
-      "length": 824
+      "sha256": "4d03bc569a6bbb6641f5c7b66f564edca2fa56fbc0b487b0a6b0c358450ce83d",
+      "length": 1040
     },
     "ingles/a1-u1-l2.html": {
       "sha256": "80a91fe9e39e54941a8bd83275d8b55ce7b37b9ea5a445ee7e9b55a1fbfcd0d4",
@@ -695,8 +695,8 @@
       "length": 3802
     },
     "ingles/a1/u1-l2.html": {
-      "sha256": "1734075b1d337b231684a2ef38050c6bec499a453a61f3da18e73a5776532126",
-      "length": 4541
+      "sha256": "f2b50d1e4bdca1d9776bf030db5feb2474db47f04c028c63371bde203dfbbd02",
+      "length": 5002
     },
     "ingles/a1/u1-l3.html": {
       "sha256": "ea2e9f8e5c2f6a35da9d889425bd5455beb79072cdfd8e3476defbb1a9d36086",
@@ -947,8 +947,8 @@
       "length": 4470
     },
     "ingles/anki/index.html": {
-      "sha256": "639cb3e757027e98d7b4d4268002c8dc1007c74a4c6506c99afb470974fd3b58",
-      "length": 149
+      "sha256": "9ce12e97515eea6d9fbf05a61993d562d0e69372d3f1fb6e117534ff1e1dfc48",
+      "length": 173
     },
     "ingles/b1/evaluacion-a.html": {
       "sha256": "0595ba6433ed3440fdc343445fddfc4979aee11cec83859515029108c821012e",
@@ -1135,8 +1135,8 @@
       "length": 7524
     },
     "ingles/b2/u1-l1.html": {
-      "sha256": "7f85a6667c1381230ad09c25ec09da90aa00ea55d5d7a5f1cfad5db43c5ecdd7",
-      "length": 7225
+      "sha256": "3aed92af93a7108d2493aca55ab5e7aa9cd6f41d91bfce255252963d16372138",
+      "length": 8141
     },
     "ingles/b2/u1-l2.html": {
       "sha256": "0635d8e6fb349b9adf480fe835efe22e1d2c627dcbc4749339d44a805456fd0b",
@@ -1299,8 +1299,8 @@
       "length": 10686
     },
     "ingles/c1/u1-l1.html": {
-      "sha256": "3882670499b57f5c291595b50d3cc92bc1ec018449cbb8134ce0915f54363e0b",
-      "length": 10296
+      "sha256": "e2a58644bc510d122cae8d73decfacbad686e00c0faa6d99f477e212e7ae8084",
+      "length": 11453
     },
     "ingles/c1/u1-l2.html": {
       "sha256": "310c92351d40077c7a9aaf4e9ea6415723de00212995634413b9dfb08823afb9",
@@ -1551,12 +1551,12 @@
       "length": 18704
     },
     "ingles/diagnostico.html": {
-      "sha256": "41d6ef5298dc62a4b0f61e4492356f0667fd00a7e78adbbbf5c600acd9a3b3ed",
-      "length": 7522
+      "sha256": "0ef52bb7d25f13dea2db68be9ddf5038119f714a23fbea301060babab9b7fee1",
+      "length": 12930
     },
     "ingles/examenes/index.html": {
-      "sha256": "20af4976106ab323e5341ca857d860031d2dd29fd869404e4296aeebd8a2921d",
-      "length": 227
+      "sha256": "fe5431d2bb94da873aa935ea3ee858cf88dc13301eb5af5a6ec80f0f1ba10afd",
+      "length": 283
     },
     "ingles/index.html": {
       "sha256": "91ff5da3b7b49c99256a2b702303f94d5cc0b320520c7cf1d47b135e2a2031dd",
@@ -1659,8 +1659,8 @@
       "length": 7943
     },
     "ingles/listening/b1/u1-l1.html": {
-      "sha256": "c7b661e8c119323d31fe009ecdad48212686c7c36657c72a5c59449d60a65970",
-      "length": 3734
+      "sha256": "4d57f07493ebe28064d10afd7c6ba594fe2d53386312cb59a1762d62959fea04",
+      "length": 3895
     },
     "ingles/listening/b1/u1-l2.html": {
       "sha256": "c9cc87e9b03c4cd251499baccebc7850629f2e02c851e9b664d0b12102bfd044",
@@ -1699,8 +1699,8 @@
       "length": 10161
     },
     "ingles/listening/b2/u1-l1.html": {
-      "sha256": "9f9c22bc0f2e8a520f9d1d6d4562a2eaf63f67f39feb17487e5f5261aeac47a7",
-      "length": 4775
+      "sha256": "a8f0531611ea116f44d9b8b19617bb3541b13ea773b46ee5f564c8495c9cf742",
+      "length": 4928
     },
     "ingles/listening/b2/u1-l2.html": {
       "sha256": "e6d6d33a721350802df6fb927540060e360289c8f8fcd99de1c00cb9ab548edc",
@@ -1810,6 +1810,10 @@
       "sha256": "54776a087d65d020c355196ba0bf7078ddd76fddf0e52d8b2ddb33f226274c34",
       "length": 8697
     },
+    "ingles/practica/index.html": {
+      "sha256": "12491099937bc208f792530d449c66446234a88dae7c9311f46929a53422597f",
+      "length": 130
+    },
     "ingles/speaking/a1/evaluacion-a.html": {
       "sha256": "696b4d95535d44c833909ac972528666d43075a2bc5e83bd10234d28915e71c1",
       "length": 388
@@ -1907,8 +1911,8 @@
       "length": 294
     },
     "ingles/speaking/b1/u1-l1.html": {
-      "sha256": "c55c6a34bde58eba0dfb9b85561a4b5de620edde69b9ef9060906856621bf35d",
-      "length": 292
+      "sha256": "82cd326b39dfee672168d22aea32cb65f4cf3ecd45f25f3c7aadec762a7c4932",
+      "length": 599
     },
     "ingles/speaking/b1/u1-l2.html": {
       "sha256": "b9c30b1f541024cdd600fa9c1808f2a51cdafda97aaecceccac34db61c0eb858",
@@ -1947,8 +1951,8 @@
       "length": 267
     },
     "ingles/speaking/b2/u1-l1.html": {
-      "sha256": "e098f4c859d82cee79849e558856d62a9ad3679f9e0f051695ffc5faeeac405e",
-      "length": 302
+      "sha256": "c9155dfbf77f3e1c4287c5028949a35efd8d6d677a55a61e980e74c407ab7ee5",
+      "length": 609
     },
     "ingles/speaking/b2/u1-l2.html": {
       "sha256": "101a72e2f89277ee9a42f0ae4b1ba136f3425c0f3f19d680072f1c277d07d9d0",
@@ -1987,8 +1991,8 @@
       "length": 272
     },
     "ingles/speaking/c1/u1-l1.html": {
-      "sha256": "9f1978b9b484ca3e29e2e4fdf81b47a101996b1d0e1ff1bcbb81f1c02d722314",
-      "length": 326
+      "sha256": "4e9ef9f8725ee661a99ef361f788d11347ca80c33bb11310244a332b38fb4126",
+      "length": 633
     },
     "ingles/speaking/c1/u1-l2.html": {
       "sha256": "ff1f9da25bd35c9271c7dacfb41c9aa0cf3eeb2e1722bdf93614c1edea79868e",
@@ -2027,8 +2031,8 @@
       "length": 281
     },
     "ingles/speaking/c2/u1-l1.html": {
-      "sha256": "31b11066a0b598fefc14d8d5f1aea0af29984d92cb2a3d0bfe00b18b14b7190a",
-      "length": 326
+      "sha256": "a4ebfcaf12a4f3fa946fc380a0b338f106f76fe4e2909333f3ac5d18b9f7195b",
+      "length": 633
     },
     "ingles/speaking/c2/u1-l2.html": {
       "sha256": "0031ca1a36e53257ba7691b4f34d6e74565931809fa48edb2495bddbd0398d2c",
@@ -2057,6 +2061,14 @@
     "ingles/speaking/c2/u3-l2.html": {
       "sha256": "954433ac7ab25c0e7c37d6fbc88adb1d632ebf617243b8cb1c1b680ce6d80e76",
       "length": 316
+    },
+    "ingles/speaking/simulacro.html": {
+      "sha256": "b07e8fa286b6cd35ff7f2b44bc9bfd48c8d2632cc8e1240ce6ad63d592ee0cbe",
+      "length": 113
+    },
+    "ingles/writing/index.html": {
+      "sha256": "332e6391a8d9422ccd0c0b6e307fde0b59b55ea94b69a0bda74e6440e34fe7b8",
+      "length": 113
     }
   }
 }

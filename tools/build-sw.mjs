@@ -30,7 +30,7 @@ export function computeSwPayload({ extraHashSalt = "" } = {}) {
 
   const englishSet = new Set();
   const inglesDir = path.join(ROOT, "ingles");
-  const INGLES_EXTS = new Set([".html", ".css", ".js", ".mjs", ".json", ".woff2", ".wasm", ".mp3", ".ogg", ".wav", ".svg"]);
+  const INGLES_EXTS = new Set([".html", ".css", ".js", ".mjs", ".json", ".woff2", ".wasm", ".mp3", ".ogg", ".wav", ".svg", ".jpg"]);
   function walkIngles(dir) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
       if (entry.name.startsWith(".") || entry.name === "tools" || entry.name === "node_modules" || entry.name === "audio") continue;
@@ -88,6 +88,7 @@ export function computeSwPayload({ extraHashSalt = "" } = {}) {
     "aed/data/cola-circular-c.json",
     "linux/data/lab-permisos-servicios.json",
     "db/data/ejercicios-recuperados.json",
+    "optimizacion/data/certamenes-bloques.json",
   ];
   for (const rel of extraPracticeFiles) dataSet.add(rel);
   const dataList = [...dataSet].sort();

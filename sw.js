@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "22b4bbde11";
+const CACHE_VERSION = "fb34b8d0c4";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -139,6 +139,8 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/assets/anki-topics/la-casa/exterior.svg",
   "ingles/assets/anki-topics/la-casa/kitchen.svg",
   "ingles/assets/anki-topics/la-casa/living-room.svg",
+  "ingles/assets/b1-preliminary/speaking-a-station.jpg",
+  "ingles/assets/b1-preliminary/speaking-b-crosswalk.jpg",
   "ingles/assets/fonts/noto-color-emoji-flags.woff2",
   "ingles/assets/speaking-blood.wasm",
   "ingles/b1/evaluacion-a.html",
@@ -696,6 +698,7 @@ const OFFLINE_DATA_ASSETS = [
   "js/widgets/mod9.js?v=041f4a8c",
   "js/widgets/stepper.js?v=c242c60f",
   "linux/data/lab-permisos-servicios.json",
+  "optimizacion/data/certamenes-bloques.json",
   "redes/data/tcp-retardo-diagnostico.json",
   "redes/data/vlsm-practica.json",
   "tel335/data/catalog.json",
