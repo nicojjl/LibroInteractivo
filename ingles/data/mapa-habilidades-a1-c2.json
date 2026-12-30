@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "id": "ingles-mapa-habilidades-a1-c2",
+  "title": "Mapa de habilidades A1–C2 (sin duplicar Anki ni Cambridge)",
+  "dependenciesReadOnly": {
+    "anki": "Mazós oficiales A1–C2 (anki-*-vocab.json y anki-*-listening.json) conservados como dependencia de solo lectura.",
+    "cambridgeB1": "ingles/data/b1-preliminary.json (consultado 2026-12-29, 2 simulacros y práctica por partes) conservado como dependencia de solo lectura."
+  },
+  "levels": [
+    {
+      "level": "A1",
+      "reading": 31,
+      "listening": 10,
+      "speaking": 10,
+      "writing": 1,
+      "ankiVocabDep": 135,
+      "ankiListeningDep": 62,
+      "singleSkillAlert": "Writing tiene solo 1 tarea frente a 31 lecturas; priorizar mensajes breves guiados.",
+      "verifiableOralProduct": "Presentar datos personales, rutina diaria y ubicación de un objeto cotidiano en 45–60 s.",
+      "verifiableWrittenProduct": "Escribir un mensaje breve de 30–40 palabras confirmando hora, lugar y un cambio simple."
+    },
+    {
+      "level": "A2",
+      "reading": 37,
+      "listening": 12,
+      "speaking": 12,
+      "writing": 2,
+      "ankiVocabDep": 112,
+      "ankiListeningDep": 46,
+      "singleSkillAlert": "Writing tiene 2 tareas; ampliar correos cotidianos con cambio de plan o reserva.",
+      "verifiableOralProduct": "Reprogramar una cita indicando dos franjas horarias y una restricción en 60–90 s.",
+      "verifiableWrittenProduct": "Redactar un correo de 50–70 palabras pidiendo cambiar una reserva y explicando el motivo."
+    },
+    {
+      "level": "B1",
+      "reading": 41,
+      "listening": 10,
+      "speaking": 10,
+      "writing": 3,
+      "ankiVocabDep": 196,
+      "ankiListeningDep": 68,
+      "singleSkillAlert": "Reading sólida (41); reforzar Writing/Speaking sin duplicar simulacros de b1-preliminary.json.",
+      "verifiableOralProduct": "Negociar una opción entre dos alternativas justificando ventajas y concesiones en 2 min.",
+      "verifiableWrittenProduct": "Redactar correo de 90–110 palabras respondiendo a 4 puntos obligatorios con enlace coherente."
+    },
+    {
+      "level": "B2",
+      "reading": 41,
+      "listening": 10,
+      "speaking": 10,
+      "writing": 5,
+      "ankiVocabDep": 112,
+      "ankiListeningDep": 46,
+      "singleSkillAlert": "Cobertura equilibrada; mantener foco en argumentación, evidencia y registro.",
+      "verifiableOralProduct": "Defender una postura frente a una objeción inesperada (repregunta) en 2–3 min.",
+      "verifiableWrittenProduct": "Escribir ensayo o informe breve de 160–190 palabras comparando dos posturas con evidencia."
+    },
+    {
+      "level": "C1",
+      "reading": 37,
+      "listening": 10,
+      "speaking": 10,
+      "writing": 5,
+      "ankiVocabDep": 112,
+      "ankiListeningDep": 46,
+      "singleSkillAlert": "Profundizar matiz, mitigación de críticas (hedging) e inferencia en audio.",
+      "verifiableOralProduct": "Negociar un acuerdo técnico matizando condiciones, riesgos y objeciones en 3 min.",
+      "verifiableWrittenProduct": "Redactar propuesta ejecutiva de 220–260 palabras adaptando registro y cautela retórica."
+    },
+    {
+      "level": "C2",
+      "reading": 31,
+      "listening": 10,
+      "speaking": 10,
+      "writing": 5,
+      "ankiVocabDep": 112,
+      "ankiListeningDep": 46,
+      "singleSkillAlert": "Cobertura sólida; priorizar precisión léxica, ironía y reformulación ante preguntas difíciles.",
+      "verifiableOralProduct": "Debatir un caso controvertido reformulando supuestos implícitos ante repreguntas en 3–4 min.",
+      "verifiableWrittenProduct": "Escribir crítica o memo de síntesis de 260–320 palabras con cohesión y tono calibrado."
+    }
+  ]
+}
