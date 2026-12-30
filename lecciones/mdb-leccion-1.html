@@ -54,6 +54,10 @@
     </ul>
   </div>
 </section>
+<section class="callout callout-note" aria-label="Alcance de esta ruta frente al curso completo">
+  <div class="callout-title">Ruta introductoria vs. curso completo de Bases de datos</div>
+  <p>Esta sección (<code>mdb</code>, 5 lecciones) es la <strong>ruta introductoria de <code>sqlite3</code> desde Python</strong> para integrar persistencia en Mini Banco v7. Si buscas modelado ER, normalización, transacciones avanzadas y un laboratorio SQLite dedicado sin duplicar este contenido, abre el curso completo <a href="#db-bienvenida">Bases de datos y diseño de datos</a>.</p>
+</section>
 <p class="lesson-hook">Hasta ahora en este libro guardaste datos en listas, diccionarios y archivos JSON. Eso funciona muy bien para colecciones pequeñas que caben completas en memoria. Sin embargo, cuando una cooperativa en Valdivia o una feria de libros en Bogotá acumula miles de socios y decenas de miles de movimientos. Buscar sin escanear todo el archivo, impedir saldos negativos y evitar datos corruptos a mitad de un fallo se vuelve difícil. Para resolver exactamente ese problema nacieron las <strong>bases de datos relacionales</strong> y <strong>SQLite</strong>, incluido de serie en Python mediante <code>sqlite3</code>.</p>
 <h2>1. Modelo mental: una hoja de cálculo con reglas estrictas</h2>
 <p>Imagina una <strong>tabla</strong> como una hoja de cálculo disciplinada. Cada <strong>columna</strong> tiene un nombre y un tipo esperado (<code>INTEGER</code>, <code>TEXT</code>, <code>REAL</code>), cada <strong>fila</strong> representa una entidad completa (un socio. Un producto, una cuenta) y una columna especial llamada <strong>clave primaria (<code>PRIMARY KEY</code>)</strong> identifica de forma única a cada fila como su número de cédula o código interno.</p>

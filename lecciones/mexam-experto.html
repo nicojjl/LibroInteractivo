@@ -43,7 +43,7 @@
 <section class="lesson-meta" aria-label="Metadatos de la lección">
   <div class="lesson-meta-row">
     <span class="lesson-meta-pill">⏱ Tiempo estimado: 45 min</span>
-    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#m18-leccion-1">Bloque correspondiente</a></span>
+    <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m12-leccion-2">M12-L2 (Cierres/LEGB)</a>, <a href="#m17-leccion-1">M17</a> y <a href="#m18-leccion-1">M18</a></span>
   </div>
   <div class="lesson-meta-objectives">
     <strong>Al terminar esta evaluación podrás:</strong>
@@ -61,9 +61,9 @@
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
   <div class="predict-body">
-    <label for="pred-mexam-experto-a">Traza sin ejecutar: <code>fns = [lambda: i for i in range(3)]; print([f() for f in fns])</code>. ¿Qué imprime y cómo se corrige sin crear clases?</label>
+    <label for="pred-mexam-experto-a">Traza sin ejecutar: <code>fns = [lambda: i for i in range(3)]; print([f() for f in fns])</code>. Explica <strong>por qué</strong> imprime <code>[2, 2, 2]</code> y corrígelo bajo la restricción de <strong>no crear clases ni importar <code>functools</code></strong>.</label>
     <textarea id="pred-mexam-experto-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
-    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Imprime <code>[2, 2, 2]</code> por captura tardía (<em>late binding</em>): las tres lambdas miran el mismo <code>i</code> final del bucle. Se corrige fijando el valor actual con <code>lambda i=i: i</code>.</p>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Imprime <code>[2, 2, 2]</code> por enlace tardío (<em>late binding</em>): las tres lambdas consultan el valor final de <code>i</code> al invocarse. Corrección sin clases ni <code>functools</code>: <code>[lambda i=i: i for i in range(3)]</code> → <code>[0, 1, 2]</code>.</p>
   </div>
 </details>
 <div class="code-playground" data-filename="mexam-experto_borrador_1.py">
@@ -72,7 +72,7 @@ fns = [lambda: i for i in range(3)]
 print([f() for f in fns])
 # Correccion: fns_ok = [lambda i=i: i for i in range(3)]</textarea>
 </div>
-<p>Al resolver los ejercicios del examen, tómate un minuto para leer los casos de prueba visibles y anticipar qué casos borde podrían quedar ocultos: listas vacías. Valores límite iguales al umbral, entradas con tipos inválidos o secuencias repetidas. Un código robusto no solo aprueba el primer ejemplo del enunciado, sino que mantiene sus invariantes limpias frente a cualquier entrada válida o inválida prevista en la especificación.</p>
+<p>Antes de enviar al juez, comprueba explícitamente en tus ejercicios: cadenas vacías o con tildes en regex, cierres dentro de bucles y corrutinas aguardadas con <code>await</code>.</p>
 <p>Ten en cuenta también cómo funciona la retroalimentación inmediata de las diez preguntas de selección múltiple. Cada opción incorrecta te remite directamente al número de módulo y lección donde se explica ese concepto, para que no pierdas tiempo buscando en todo el libro qué necesitas reforzar.</p>
 <h2>2. Trampas frecuentes del bloque</h2>
 <p>Repasa estas dos trampas clásicas de Python 3.12 antes de enviar tus soluciones al juez.</p>

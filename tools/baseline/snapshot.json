@@ -54,18 +54,20 @@
       "widgets": []
     },
     "m1-leccion-1": {
-      "htmlSha256": "8a879c4577d774561a31fcaaa5583068c54600bcb6d682b466682f20455802c7",
+      "htmlSha256": "a1ea94bdee4cc2e58c7a09268da327c5c04a3cc64819e4cc92889d2d4d7c6558",
       "widgets": [
         "exercise:ej-m1-1-1",
         "exercise:ej-m1-1-2",
         "exercise:ej-m1-1-3",
         "m1-flow-diagram",
+        "m1-flow-next",
         "m1-flow-sim-btn",
+        "m1-flow-speed",
         "m1-flow-status"
       ]
     },
     "m1-leccion-2": {
-      "htmlSha256": "07354e491f5b3b4e7ed63dd9f7a7807540b0e8222a6c379c2618e04edbdd83ed",
+      "htmlSha256": "a2006f0833b55c6a0ff8f63094838fc51d4f8c58ebbab2bbc3fc416f3ecee3f0",
       "widgets": [
         "exercise:ej-m1-2-3",
         "exercise:ej-m1-p1",
@@ -77,7 +79,7 @@
       ]
     },
     "m1-leccion-3": {
-      "htmlSha256": "752e41fa388761882bda1d0786988a632a14bbfa3500f9367fe6312de5ec27e7",
+      "htmlSha256": "fca2e6a98ac00e6d8b4778c09b89ccb73d237105e8bb2dc4715dd7dd0b50e31f",
       "widgets": [
         "exercise:ej-m1-p3",
         "exercise:ej-m1-p4",
@@ -128,11 +130,11 @@
       ]
     },
     "m1-resumen": {
-      "htmlSha256": "90cabb432ed2c4a313772abfbe5642e19ac20c6f40af3c77c1175e3ee3580c8e",
+      "htmlSha256": "12ad4df81c9c518e1e9a78f732f7d56c3e1c942d11a43275158aa789da2fdbd9",
       "widgets": []
     },
     "m2-leccion-1": {
-      "htmlSha256": "b5c5b39c350a72286e60e3614740f358856971be69fdc20dc702a342cba79006",
+      "htmlSha256": "7564b8dbfe7a00a8aa66fbbbdbac866fde1efe0ecb9f68699270bb270001ec97",
       "widgets": [
         "exercise:ej-m2-p1",
         "exercise:ej-m2-p2",
@@ -182,7 +184,7 @@
       ]
     },
     "m2-resumen": {
-      "htmlSha256": "58f3daba98c469ad17c7613d6b61cc2796b99505699baf0a4d9f7116266b3377",
+      "htmlSha256": "d0db9d37a8904ee99cc7f49b11fb121cb67bb77a5d100fb5e2353df786b558a6",
       "widgets": [
         "m2-badges",
         "m2-cheat-table",
@@ -214,7 +216,7 @@
       ]
     },
     "m3-leccion-3": {
-      "htmlSha256": "1d83252f40d1d7aae2053548ecaa52381fdb1fea2c61f24c5f013d776070d31b",
+      "htmlSha256": "ad6201184c8a7548a93a5869db811654a77214b21b8b64c0301bf8d6db51826a",
       "widgets": [
         "exercise:ej-m3-p3",
         "exercise:ej-m3-p4",
@@ -281,7 +283,7 @@
       ]
     },
     "m3-resumen": {
-      "htmlSha256": "19d5fa0d71fd04cb86003a15a4ce4d2cf48cebdf61827afd49fe0b622a7dea9e",
+      "htmlSha256": "6884417575de432b02e8d8fba9651b5ff02ce261f1ef4cca695b034ee5d6bfc4",
       "widgets": [
         "m3-badges",
         "m3-download-cheat",
@@ -369,7 +371,7 @@
       ]
     },
     "m4-resumen": {
-      "htmlSha256": "eb23b8c40714b533a144bf562c7c684d1a71a55cba5e46adfe8d57540afbe5b6",
+      "htmlSha256": "82134c42d965b7703f80d38335ff85ee38076289e058fcdab7b85c57cf7805fb",
       "widgets": [
         "m4-badges",
         "m4-download-cheat",
@@ -435,7 +437,7 @@
       ]
     },
     "m5-resumen": {
-      "htmlSha256": "21989efc7040d6cfce85ccf8ae0e9c935c877f6e3ec4081b45e40b726dadf7e7",
+      "htmlSha256": "72d1539054ac7a5e5d9df308547245a86bfd031b3b4c2d5d1557fb607a2845cb",
       "widgets": [
         "m5-badges",
         "m5-download-cheat",
@@ -498,7 +500,7 @@
       ]
     },
     "m6-resumen": {
-      "htmlSha256": "4d7f6958dc679d0a9716bbfef2e41981e0fda4708e72b7c58c01272ba93041de",
+      "htmlSha256": "7a0192acd66829b4b8f4674d71d2a01572b9f394447251a3f2804fadda40adf7",
       "widgets": [
         "m6-badges",
         "m6-download-cheat",
@@ -506,7 +508,7 @@
       ]
     },
     "m6-proyecto-2": {
-      "htmlSha256": "b918f00c5c34dbb626d35fe22f00c62c5a8685e4eb2ca430473e5330fe0a47d3",
+      "htmlSha256": "4788281e3df6e8889482099ed08682517ab388e1f36ee951ad4f4a546a27571d",
       "widgets": [
         "exercise:ej-m6-p2-1",
         "exercise:ej-m6-p2-2",
@@ -588,7 +590,7 @@
       ]
     },
     "m7-leccion-6": {
-      "htmlSha256": "826f29945ffc386faaca84c8f237c1effc3787feefa1c7ce7b5d389d9d5c2a19",
+      "htmlSha256": "5298e9d251f38636104da81be0fcdc43ceafa750fe201ded7ca0a0a10375b142",
       "widgets": [
         "exercise:ej-m7-p15",
         "exercise:ej-m7-p16",
@@ -611,7 +613,7 @@
       ]
     },
     "m7-resumen": {
-      "htmlSha256": "797f11ba74e3ff85d1234a68f49c0e3c5568c022c5e116ce52bc1a17551e4fb8",
+      "htmlSha256": "8f9b66af7af8fdaa60a953f478f6b989a123a84dfc959affe18485030f74f883",
       "widgets": [
         "m7-badges",
         "m7-download-cheat",
@@ -672,7 +674,7 @@
       ]
     },
     "m8-leccion-6": {
-      "htmlSha256": "e635377738222d7f69403388d2c36b30950409a033a2d62a73782de5497a13d7",
+      "htmlSha256": "8f51d0d4c47667df963df275b207d060005a6434ccea6b34bf3b2016ab0c123b",
       "widgets": [
         "exercise:ej-m8-6-1",
         "exercise:ej-m8-6-2",
@@ -680,7 +682,7 @@
       ]
     },
     "m8-resumen": {
-      "htmlSha256": "274fd90fa128be5eb637da86f5962a31597ed54c72c50bb0da68b1770d172d46",
+      "htmlSha256": "4be9002f07712691d028c18ba0e1284021fd4a844abb9455460e6f4c37e03245",
       "widgets": [
         "m8-b1",
         "m8-b2",
@@ -716,7 +718,7 @@
       ]
     },
     "m9-leccion-3": {
-      "htmlSha256": "6fc83dcc2ceb2b48ea86d41e980ed9c04b146dc665cd830518a50ae3fed39983",
+      "htmlSha256": "612cb96bef6cf0e0ca70ac02166e3cf1b7ee6f8c4a661bbec6679bd56ede721b",
       "widgets": [
         "exercise:ej-m9-p10",
         "exercise:ej-m9-p6",
@@ -728,7 +730,7 @@
       ]
     },
     "m9-leccion-4": {
-      "htmlSha256": "f0ae81f7c23a0f8f591c5da202da7f3d3b9ed1b92d7b83fff57af6f951609602",
+      "htmlSha256": "0ebc8a79ee4971a10983847dbd4dd2d5f1a5ba72b9eb858f2392b5a7220f1fb6",
       "widgets": [
         "exercise:ej-m9-p11",
         "exercise:ej-m9-p12",
@@ -737,7 +739,7 @@
       ]
     },
     "m9-resumen": {
-      "htmlSha256": "180aa1c95d8bdab73c22834b319a065d0b27538dc25f54dee1053e176411ea0a",
+      "htmlSha256": "83417bfa66e4f9b7b4515b84ef6b7774a1b6b736dcb4589dd5ea11b2ae48e48a",
       "widgets": [
         "m9-b1",
         "m9-b2",
@@ -759,7 +761,7 @@
       ]
     },
     "m10-leccion-1": {
-      "htmlSha256": "fc0d0a114e9d2c3f29b806e25aa950cf613ce4b95740b5bb99dd47975d9c0986",
+      "htmlSha256": "d1cfb8ff493ed4d5f30b315f236d5f08f291c0078c3ee13cfc873fceb4fd8163",
       "widgets": [
         "exercise:ej-m10-1-3",
         "exercise:ej-m10-p1",
@@ -769,7 +771,7 @@
       ]
     },
     "m10-leccion-2": {
-      "htmlSha256": "adb8e3f2171f2eca37aaadc830f7924ba7644cd2e5c672bf3d095546e9c30c6d",
+      "htmlSha256": "4679d8dbc5fa601a3b0e5d29f450be16a440423b5fdb45c7c9f5e6bd334552d9",
       "widgets": [
         "exercise:ej-m10-2-2",
         "exercise:ej-m10-2-3",
@@ -793,7 +795,7 @@
       ]
     },
     "m10-resumen": {
-      "htmlSha256": "920171f7c73eb0dffce15fe38e30264492cde452c5013c9d86543cb791f17b0c",
+      "htmlSha256": "fdc4fa648f41f8224d5281a7ff5c7e3138fe36e2b571f937b524657cfff26359",
       "widgets": [
         "m10-b1",
         "m10-b2",
@@ -842,7 +844,7 @@
       ]
     },
     "m11-resumen": {
-      "htmlSha256": "84facc4b5199ba071d17dd54d628a0aa095e187402269f1fba0b656751459ea4",
+      "htmlSha256": "a06e793dbc304140f1ff53578c94f57cd757fdd5e7db239667f9ff4091fcd856",
       "widgets": [
         "m11-b1",
         "m11-b2",
@@ -895,7 +897,7 @@
       ]
     },
     "m12-resumen": {
-      "htmlSha256": "cf44e6ea32781164bd7eb54acd898823c9b7e84b9dea6f74b019f2d48448cd13",
+      "htmlSha256": "63ae3f9ff3f758a09bc5aab7f06a062e4988a75fc7c28c5346a7095e75ac06f8",
       "widgets": [
         "m12-b1",
         "m12-b2",
@@ -962,7 +964,7 @@
       ]
     },
     "m13-resumen": {
-      "htmlSha256": "d924a211cbb7006bb99620f28d267f21a3c17e4669dff20b33c4caf258341267",
+      "htmlSha256": "d6b1a44c1e6c0e491af37d0f0f8f9c7c3030e2a05de53c60a474b6c79c1baffe",
       "widgets": [
         "m13-b1",
         "m13-b2",
@@ -1026,7 +1028,7 @@
       ]
     },
     "m14-resumen": {
-      "htmlSha256": "7c5336cb469586f9d87324ac3fe4abef7e43523b312a09b83d97582665408978",
+      "htmlSha256": "962e326a70bdfd198505f720b00955f2d80b88dcab33061046c61d9da6d5c2b5",
       "widgets": [
         "m14-b1",
         "m14-b2",
@@ -1098,7 +1100,7 @@
       ]
     },
     "m15-resumen": {
-      "htmlSha256": "cc076ade18e40b8cb51e220e30fd7dd7197f898e2717da94c9b3b5d17f6e66f9",
+      "htmlSha256": "7f27aacb981ca9e09abae078bc306dd200d2a5eeba2b64caa7a470a8dddacb3c",
       "widgets": [
         "m15-b1",
         "m15-b2",
@@ -1187,7 +1189,7 @@
       ]
     },
     "m16-resumen": {
-      "htmlSha256": "e474f8af3683af8b7933b52ad1b488b02141ec6f2589fcca9bc4869e6ae68c95",
+      "htmlSha256": "261a26b6593879bb861438a253ef3229de78520f50bf6522fab9fe53a283dc5b",
       "widgets": [
         "m16-b1",
         "m16-b2",
@@ -1251,7 +1253,7 @@
       ]
     },
     "m17-resumen": {
-      "htmlSha256": "8337c42c37ff6332952dabf8310e8b05186db3e09e1bc4a5d1cdb5edcea58d18",
+      "htmlSha256": "94ec1fbbaad0d8049caa90556a2648ed83fa1e14144f4825ec5883c2e0c6110f",
       "widgets": [
         "m17-b1",
         "m17-b2",
@@ -1318,7 +1320,7 @@
       ]
     },
     "m18-resumen": {
-      "htmlSha256": "4a28d3c2b20cc2044bc23efb21ab706e999f693a28270ce9b756b2315fcf8ab5",
+      "htmlSha256": "1fac51b73ff559249e2b6114902da645151edb6dd729ecf0e1101282b058b898",
       "widgets": [
         "m18-b1",
         "m18-b2",
@@ -1338,7 +1340,7 @@
       ]
     },
     "mdb-leccion-1": {
-      "htmlSha256": "eca149367b9e7485f86f7071c39c6105e3b5a174b880b197c2d7556b7100cc70",
+      "htmlSha256": "b25cc035541e0b4107b7916ea4d12f781b8d9a9841677bd65166d3592e07fd6d",
       "widgets": [
         "exercise:ej-mdb-1-1",
         "exercise:ej-mdb-1-2"
@@ -1376,7 +1378,7 @@
       ]
     },
     "mdb-resumen": {
-      "htmlSha256": "abf96651e6851210941255017b1dfde9b0b47c5fcb5b00a94511c7b5fca51669",
+      "htmlSha256": "3f2a52bf98bc8ecb4c6157c9e0d5404959c8b9a9dcc6daf069b5880a8b314536",
       "widgets": []
     },
     "mdb-proyecto-minibanco-v7": {
@@ -1551,39 +1553,41 @@
       ]
     },
     "mdiag-inicial": {
-      "htmlSha256": "1cad5a7db3a94eb54c447d0c8fbd32808c42e37253e1ed7cccac58d3943250a2",
-      "widgets": []
+      "htmlSha256": "65106c7014fdb9ab12b92eab49dd21ecd0e8e7652e35b8725522bf6d26345a16",
+      "widgets": [
+        "mdiag-quiz"
+      ]
     },
     "mexam-fundamentos": {
-      "htmlSha256": "a60cbfff60a23502de7f1605dceb48558bacceb28ac9bd0a90dd4bbdbb9057ce",
+      "htmlSha256": "9bd8f3640d3e4d3ff84ffaf07d5d04f8e345efe93e0b45cc03afe3243e8720f6",
       "widgets": [
         "exercise:ej-mexam-fundamentos-1",
         "exercise:ej-mexam-fundamentos-2"
       ]
     },
     "mexam-programador": {
-      "htmlSha256": "845294006432ac2bb2cd95e5fa4185af07fe382da76a4eebae1619863f0a46d8",
+      "htmlSha256": "4584681379c58839940b421d5396e2a4da55710db0b08099dbe37729d1a770d5",
       "widgets": [
         "exercise:ej-mexam-programador-1",
         "exercise:ej-mexam-programador-2"
       ]
     },
     "mexam-profesional": {
-      "htmlSha256": "4e030958d98fd0f5b455587a6e561da5fa4b8811bbc6fdac0460374c6242c2c3",
+      "htmlSha256": "7b2dca153d5555715fb2fb0ad85dc878efdf3d405a01fbdfc9c5048e11b84b8f",
       "widgets": [
         "exercise:ej-mexam-profesional-1",
         "exercise:ej-mexam-profesional-2"
       ]
     },
     "mexam-algoritmico": {
-      "htmlSha256": "18f7b12e407f95f8cf2499e02b454b92514225b7d7974adaf1298c5f284c0e85",
+      "htmlSha256": "dfa1f3699a438460d55ad79083408deb60cfa73d347df8f432172613b0f05e42",
       "widgets": [
         "exercise:ej-mexam-algoritmico-1",
         "exercise:ej-mexam-algoritmico-2"
       ]
     },
     "mexam-experto": {
-      "htmlSha256": "6eea89e15cca476f20b3126ead4a1ee3a8b0c4c7aea31e08cbead318eb91156f",
+      "htmlSha256": "5dbe7c90333328b57dbb225ebb27511c90002f373814944c9def4a3f0da04b04",
       "widgets": [
         "exercise:ej-mexam-experto-1",
         "exercise:ej-mexam-experto-2"
@@ -2072,6 +2076,12 @@
     ],
     "selectors": [
       "#chapter-article .tldr-box[aria-label=\"En 30 segundos\"]:has(+ .lesson-meta)",
+      "#m1-string-lab",
+      "#m1-string-lab .char-cell.is-sliced",
+      "#m1-string-lab .slice-sliders input",
+      "#m1-string-lab .str-lab-caption",
+      "#m1-string-lab :is(.slice-sliders",
+      "#m1-string-lab :is(.str-lab-input",
       "#mark-complete-btn",
       "#mark-complete-btn):hover:not(:disabled)",
       "#mark-complete-btn.completed",
@@ -2244,6 +2254,7 @@
       ".certamen-header .theme-menu",
       ".certamen-header :is(.fov-picker",
       ".certamen-header time",
+      ".certamen-hero .certamen-hero-status",
       ".certamen-hero-prep",
       ".certamen-hero-status",
       ".certamen-history-list",
@@ -2320,12 +2331,14 @@
       ".chapter-article .certamen-frame :is(h1",
       ".chapter-article .certamen-result-card > p",
       ".chapter-article .certamen-result-notice p",
+      ".chapter-article .m2l1-array",
       ".chapter-article .stepper-code",
       ".chapter-article .stepper-eyebrow",
       ".chapter-article .stepper-flow",
       ".chapter-article .stepper-status",
       ".chapter-article .stepper-table table",
       ".chapter-article .welcome-lead",
+      ".chapter-article :is(label.quiz-option",
       ".chapter-article > ol",
       ".chapter-article > p",
       ".chapter-article > ul",
@@ -2405,6 +2418,8 @@
       ".code-block pre",
       ".code-block pre code",
       ".code-block-header",
+      ".code-block-header span:last-child)",
+      ".code-block[data-kind=\"error\"] :is(pre",
       ".code-btn",
       ".code-btn.check-btn",
       ".code-btn.check-btn:hover",
@@ -2431,6 +2446,9 @@
       ".code-output.has-error",
       ".code-output:not(.hidden)",
       ".code-playground",
+      ".code-playground .code-editor",
+      ".code-playground :is(.code-editor",
+      ".code-playground :is(.code-output",
       ".code-symbol-bar",
       ".code-symbol-btn",
       ".code-tab-btn",
@@ -2547,12 +2565,15 @@
       ".debug-ln",
       ".debug-meta",
       ".debug-narration",
+      ".debug-narration)",
       ".debug-narration.is-done",
       ".debug-narration.is-err",
       ".debug-panel",
       ".debug-panel:not(.hidden)",
       ".debug-progress-bar",
       ".debug-progress-fill",
+      ".debug-speed",
+      ".debug-speed select",
       ".debug-stdout",
       ".debug-subhead",
       ".debug-subhead-mem",
@@ -2567,6 +2588,7 @@
       ".debug-var-val",
       ".debug-vars-list",
       ".demo-code-line",
+      ".demo-code-line)",
       ".demo-controls",
       ".design-guide-box",
       ".design-guide-box summary",
@@ -2879,6 +2901,14 @@
       ".listening-summary-drawer [data-listening-summary]:not([hidden])",
       ".listening-transcript[open] > ol",
       ".m2l1-anim-lead",
+      ".m2l1-array li",
+      ".m2l1-array li > code",
+      ".m2l1-array li > span",
+      ".m2l1-array li.en-foco > code",
+      ".m2l1-quickcheck",
+      ".m2l1-quickcheck .pasos-idea__option",
+      ".m2l1-quickcheck [data-pilot-check]",
+      ".m2l1-quickcheck [data-result=\"wrong\"]",
       ".main-wrapper",
       ".mem-arrow",
       ".mem-col-title",
@@ -3236,8 +3266,10 @@
       ".opt-simplex-table .is-pivot-cell",
       ".opt-simplex-table .is-pivot-col",
       ".opt-simplex-table .is-pivot-row",
+      ".opt-simplex-table caption",
       ".opt-simplex-table td",
       ".opt-simplex-table th",
+      ".opt-simplex-table tr > th:first-child",
       ".opt-solver-editor-label",
       ".opt-solver-lab",
       ".opt-solver-result",
@@ -3345,6 +3377,8 @@
       ".pasos-idea__visual figcaption",
       ".pasos-idea__visual svg",
       ".pb-stepper",
+      ".pb-stepper .stepper-controls .code-btn",
+      ".pb-stepper .stepper-question .code-btn",
       ".pb-stepper .stepper-shared-value",
       ".pb-stepper :is(button",
       ".pb-stepper > h3",
@@ -3521,6 +3555,44 @@
       ".project-review-kit",
       ".project-review-kit h2",
       ".project-rubric-list",
+      ".proy-actions",
+      ".proy-btn",
+      ".proy-btn-primary",
+      ".proy-btn:focus-visible",
+      ".proy-card",
+      ".proy-editor",
+      ".proy-editor:focus-visible",
+      ".proy-hero",
+      ".proy-hero h1",
+      ".proy-kicker",
+      ".proy-links",
+      ".proy-meta",
+      ".proy-panel-sub",
+      ".proy-pill",
+      ".proy-pre",
+      ".proy-pre.is-error",
+      ".proy-shell",
+      ".proy-shell *",
+      ".proy-shell *::after",
+      ".proy-shell *::before",
+      ".proy-status-fail",
+      ".proy-status-pass",
+      ".proy-status-skip",
+      ".proy-step",
+      ".proy-step summary",
+      ".proy-step summary:focus-visible",
+      ".proy-step-body",
+      ".proy-steps",
+      ".proy-table",
+      ".proy-table tbody",
+      ".proy-table tbody td",
+      ".proy-table tbody td::before",
+      ".proy-table tbody tr",
+      ".proy-table td",
+      ".proy-table th",
+      ".proy-table thead",
+      ".proy-table tr",
+      ".proy-table-wrap",
       ".pset-badge",
       ".pt-cable-cancel",
       ".pt-cable-lbl",
@@ -3595,8 +3667,10 @@
       ".quiz-diagnostic-rec",
       ".quiz-diagnostic-rec a",
       ".quiz-feedback",
+      ".quiz-feedback)",
       ".quiz-feedback.is-correct",
       ".quiz-feedback.is-wrong",
+      ".quiz-feedback.is-wrong)",
       ".quiz-footer",
       ".quiz-misconception-badge",
       ".quiz-option",
@@ -3888,6 +3962,7 @@
       ".skip-link:focus-visible",
       ".slice-sliders",
       ".slice-sliders label",
+      ".slice-sliders)",
       ".solution-code",
       ".solution-code code",
       ".solution-gate",
@@ -3904,6 +3979,8 @@
       ".sr-only",
       ".stage-card:empty",
       ".stepper-alternative",
+      ".stepper-answer:not(:empty)",
+      ".stepper-answer[data-result=\"wrong\"]",
       ".stepper-code code",
       ".stepper-controls",
       ".stepper-controls .code-btn",
@@ -3911,12 +3988,14 @@
       ".stepper-controls :is(.stepper-prev",
       ".stepper-controls select",
       ".stepper-diff",
+      ".stepper-error",
       ".stepper-flow li",
       ".stepper-flow span",
       ".stepper-flow-arrow",
       ".stepper-markers [aria-current=\"step\"]",
       ".stepper-next::after",
       ".stepper-order",
+      ".stepper-order [data-result=\"wrong\"] .stepper-order-result",
       ".stepper-order li",
       ".stepper-order li > span::before",
       ".stepper-order li[data-result=\"right\"]",
@@ -3930,6 +4009,8 @@
       ".stepper-play::before",
       ".stepper-playing::before",
       ".stepper-prev::before",
+      ".stepper-question",
+      ".stepper-question p",
       ".stepper-restart)::before",
       ".stepper-restart::before",
       ".stepper-segment",
@@ -4145,6 +4226,7 @@
       ".widget-title",
       ":focus-visible",
       ":is(#prev-chapter",
+      ":is(.code-output.has-error",
       ":is(.theme-menu",
       ":root",
       ":root::-webkit-scrollbar",
@@ -4265,6 +4347,8 @@
       "cellExit",
       "cellPulse",
       "certamen-apertura",
+      "code",
+      "course-panel-enter",
       "debugSlideIn",
       "details[open] > *:not(summary)",
       "fieldset.quiz-question",
