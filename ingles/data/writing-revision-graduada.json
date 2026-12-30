@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "id": "ingles-writing-revision-graduada",
+  "title": "Writing graduado con propósito, destinatario, ejemplo parcial y revisión humana",
+  "feedbackPolicy": {
+    "autoFeedbackLabel": "Comprobación automática orientativa (conteo de palabras, saludo/cierre, presencia de puntos requeridos).",
+    "humanReviewRequired": "Revisión humana requerida para tono, registro, cohesión discursiva, precisión idiomática y pertinencia argumentativa."
+  },
+  "tasks": [
+    {
+      "id": "wr-a2-reschedule",
+      "level": "A2",
+      "purpose": "Reprogramar una consulta médica por conflicto de horario",
+      "recipient": "Recepcionista de clínica (registro cordial sencillo)",
+      "wordRange": [50, 70],
+      "requiredPoints": ["greeting", "original day", "new option", "closing"],
+      "workflow": ["draft_v1", "criteria_review", "partial_example_comments", "rewrite_v2", "full_model"],
+      "partialExample": {
+        "text": "Hi, I cannot go on Tuesday. Can we change?",
+        "comments": [
+          "Falta un saludo más apropiado para clínica (ej. 'Hello,' o 'Dear Reception,').",
+          "No indica el día ni la hora exacta que deseas proponer (ej. 'Thursday afternoon').",
+          "Falta cierre y nombre para que la clínica identifique tu reserva."
+        ]
+      },
+      "fullModel": "Hello, I have an appointment on Tuesday at 10:00, but I cannot attend because of a class. Could we move it to Thursday afternoon instead? Thank you very much. Best regards, Camila"
+    },
+    {
+      "id": "wr-b1-booking-change",
+      "level": "B1",
+      "purpose": "Responder a un correo de cambio en una reserva de sala",
+      "recipient": "Coordinador de biblioteca (neutro/formal)",
+      "wordRange": [90, 110],
+      "requiredPoints": ["acknowledge change", "confirm attendance", "request projector", "ask cancellation policy"],
+      "workflow": ["draft_v1", "criteria_review", "partial_example_comments", "rewrite_v2", "full_model"],
+      "partialExample": {
+        "text": "Thanks for your email about the room. I still want the room next Monday. Also I need a projector for my group.",
+        "comments": [
+          "Responde 3 puntos parciales pero omite preguntar por la política de cancelación.",
+          "Repite 'the room' tres veces; usa 'it' o 'the booking' para mejorar cohesión.",
+          "Falta una pregunta cortés ('Could you confirm whether...?')."
+        ]
+      },
+      "fullModel": "Dear Coordinator, Thank you for letting me know about the room change for next Monday. I would like to confirm that our group will still attend the session at the new time. Could you please check whether the room has a projector available, as we need to share slides? Finally, I would appreciate it if you could confirm the cancellation policy in case one of our members is ill. Many thanks for your help. Best regards, Diego"
+    },
+    {
+      "id": "wr-b2-proposal",
+      "level": "B2",
+      "purpose": "Proponer horarios híbridos de estudio comparando ventajas y límites",
+      "recipient": "Dirección académica (formal)",
+      "wordRange": [150, 190],
+      "requiredPoints": ["clear stance", "two arguments", "counterargument/limit", "concrete trial"],
+      "workflow": ["draft_v1", "criteria_review", "partial_example_comments", "rewrite_v2", "full_model"],
+      "partialExample": {
+        "text": "Hybrid study rooms are better because students live far away. Everyone prefers them and we should change all rooms immediately.",
+        "comments": [
+          "Afirmación categórica sin evidencia ('Everyone prefers them'). Modera con 'many students report'.",
+          "Omite el contraargumento o límite (ruido, conectividad o acceso equitativo).",
+          "Falta una propuesta acotada y medible (ej. piloto de 4 semanas en 2 salas)."
+        ]
+      },
+      "fullModel": "Dear Academic Office, I am writing to propose piloting hybrid booking slots in two study rooms next semester. Many students commute over an hour, so remote participation would reduce missed group sessions and widen access for part-time learners. At the same time, hybrid setups carry practical limits: reliable microphones are essential, and mixed discussions can feel uneven without clear turn-taking norms. Rather than converting every space at once, a four-week trial using Room A and Room B would let us gather attendance data and student feedback before scaling up. I would be glad to share a brief plan and evaluation criteria at your convenience. Yours sincerely, Sofía Herrera"
+    }
+  ]
+}
