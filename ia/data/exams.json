@@ -522,6 +522,12 @@
         "decision": "Compuerta de entrega con evidencia completa y rollback probado",
         "why": "Permite aprobar, devolver o detener cambios con criterios objetivos y recuperar rápido."
       }
-    ]
+    ],
+    "unseenTask": {
+      "title": "Tarea inédita · Filtro por múltiples etiquetas en NotaClave",
+      "prompt": "Especifica ?tags=bug,ux (AND vs OR), implementa sin mutar ni usar innerHTML, agrega 4 evals (normal, borde sin tags, ambigua, regresión ERR-42), ejecuta revisión en solo lectura citando archivo#línea y documenta rollback.",
+      "suiteFile": "ia/data/laboratorios/w5-evals-caso-final.json"
+    },
+    "observedDate": "2026-12-29"
   }
 }

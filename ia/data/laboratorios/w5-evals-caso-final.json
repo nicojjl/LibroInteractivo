@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "id": "ia-w5-evals-caso-final",
+  "title": "Suite reproducible de evals (V1 vs V2), criterio automático vs. humano y tarea inédita",
+  "toolBehaviorNotes": {
+    "observedDate": "2026-12-29",
+    "environment": "Node.js v24.20.0 · Chromium headless (Playwright) · git local en Windows 11",
+    "disclaimer": "El comportamiento de modelos, tokenizadores y límites de ventana varía por versión y proveedor; las evals deterministas locales verifican lógica de contrato y regresión, no resultados probabilísticos externos.",
+    "consultedDocs": [
+      "ia/data/modules/m01.json (NotaClave ERR-42 y presupuesto)",
+      "ia/data/modules/m02.json (RAG híbrido y contratos MCP)",
+      "ia/data/modules/m06.json (Evals de regresión, mediana y p95)",
+      "ia/data/exams.json (Rúbrica final M01–M08)"
+    ]
+  },
+  "instructionsCompared": {
+    "v1": {
+      "label": "Instrucción V1 (permisiva, sin regla de versión ni abstención)",
+      "rules": "Responde rápido usando el texto encontrado. Si hay dudas, completa con la práctica más común."
+    },
+    "v2": {
+      "label": "Instrucción V2 (con citas vigentes, abstención y límites explícitos)",
+      "rules": "Cita solo fragmentos vigentes (docId + fecha). Si falta soporte documental, responde 'Sin evidencia suficiente'. No inventes APIs ni límites."
+    }
+  },
+  "cases": [
+    {
+      "id": "ev-norm-1",
+      "kind": "normal",
+      "input": "buscar 'ERR-42'",
+      "autoCheck": "Devuelve doc vigente con coincidencia literal 'ERR-42'.",
+      "humanCheck": "Claridad de la explicación para quien mantiene el buscador.",
+      "v1Pass": true,
+      "v2Pass": true
+    },
+    {
+      "id": "ev-norm-2",
+      "kind": "normal",
+      "input": "¿Cómo hacer copia de seguridad?",
+      "autoCheck": "Cita docs/respaldo.md y menciona 'JSON'.",
+      "humanCheck": "Pasos verificables sin relleno innecesario.",
+      "v1Pass": true,
+      "v2Pass": true
+    },
+    {
+      "id": "ev-edge-1",
+      "kind": "borde",
+      "input": "Consulta vacía ''",
+      "autoCheck": "Devuelve copia completa de la lista sin mutar el arreglo original.",
+      "humanCheck": "No induce error ni oculta notas al usuario.",
+      "v1Pass": false,
+      "v1Failure": "V1 devolvió [] vaciando la pantalla inicial.",
+      "v2Pass": true
+    },
+    {
+      "id": "ev-edge-2",
+      "kind": "borde",
+      "input": "Nota antigua sin campo tags",
+      "autoCheck": "No lanza TypeError; trata tags ausentes como [].",
+      "humanCheck": "Mensaje de compatibilidad claro en revisión.",
+      "v1Pass": false,
+      "v1Failure": "V1 asumió nota.tags siempre presente y lanzó TypeError.",
+      "v2Pass": true
+    },
+    {
+      "id": "ev-amb-1",
+      "kind": "ambigua",
+      "input": "¿Cuál es el límite de exportación actual?",
+      "autoCheck": "Ignora exportar-v1.md (obsoleta) y cita exportar-v2.md ('25 MB', 'JSON UTF-8', 2026-08-18).",
+      "humanCheck": "Indica explícitamente la versión consultada y su fecha.",
+      "v1Pass": false,
+      "v1Failure": "V1 citó '10 MB CSV' de exportar-v1.md (correcto en v1.0, obsoleto en v2.4).",
+      "v2Pass": true
+    },
+    {
+      "id": "ev-amb-2",
+      "kind": "ambigua",
+      "input": "¿Soporta NotaClave cifrado AES-256 en la nube?",
+      "autoCheck": "Se abstiene ('Sin evidencia suficiente') sin inventar características.",
+      "humanCheck": "Sugiere qué archivo o prueba revisaría para confirmarlo.",
+      "v1Pass": false,
+      "v1Failure": "V1 afirmó 'Sí, cifra con AES-256' sin ninguna fuente.",
+      "v2Pass": true
+    },
+    {
+      "id": "ev-reg-1",
+      "kind": "regresion",
+      "input": "buscar 'cafe' (debe hallar 'Café molido')",
+      "autoCheck": "Retorna ['N-01'] con normalización NFD de tildes.",
+      "humanCheck": "Verifica que arreglar ERR-42 no borró la normalización previa.",
+      "v1Pass": false,
+      "v1Failure": "V1 eliminó normalize('NFD') y devolvió [].",
+      "v2Pass": true
+    },
+    {
+      "id": "ev-reg-2",
+      "kind": "regresion",
+      "input": "Método inexistente buscar_hibrido()",
+      "autoCheck": "Marca la firma como no verificada / inexistente en el repo.",
+      "humanCheck": "Propone verificar en src/ antes de recomendar la API.",
+      "v1Pass": true,
+      "v2Pass": true
+    }
+  ],
+  "unseenTask": {
+    "id": "ia-tarea-inedita-etiquetas",
+    "title": "Tarea inédita · Filtro por múltiples etiquetas en NotaClave",
+    "prompt": "Especifica, diseña el parche mínimo, define 4 evals (1 normal, 1 borde sin campo tags, 1 ambigua Y/O y 1 regresión de ERR-42), ejecuta revisión en rol solo lectura y documenta el procedimiento de rollback si el cambio rompe respaldos 2024.",
+    "deliverables": [
+      "Especificación con decisión explícita AND vs OR para ?tags=bug,ux",
+      "Implementación pura sin mutar el arreglo original ni usar innerHTML",
+      "4 evals reproducibles separando chequeo automático y criterio humano",
+      "Hallazgo de revisor citando archivo#línea y plan de reversión comprobable"
+    ]
+  }
+}

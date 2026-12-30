@@ -119,7 +119,7 @@ try {
   await page.goto(`${baseUrl}#ia-proyecto-final`, { waitUntil: "domcontentloaded" });
   await page.waitForSelector("#ia-rubric-card");
   await page.locator("#ia-rubric-card select").first().selectOption("10");
-  await page.waitForFunction(() => JSON.parse(localStorage.getItem("pybook_ia_state_v1") || "{}").rubric?.spec === 10);
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem("pybook_ia_state_v1") || "{}").rubric?.m01_ctx === 10);
   assert.match(await page.textContent("#ia-rubric-total"), /10\/50/);
 
   if (process.env.SAVE_IA_SHOTS) {
