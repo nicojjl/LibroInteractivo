@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "id": "ia-w4-roles-herramientas",
+  "title": "Roles escritor vs. revisor (solo lectura) con repositorio desechable local",
+  "roles": {
+    "escritor": {
+      "allowedTools": ["readFile", "writeFile", "gitDiff", "runTests"],
+      "deniedTools": ["gitPush", "readSecrets", "deleteRepo"],
+      "responsibility": "Aplicar el cambio mínimo dentro del alcance permitido, ejecutar pruebas y producir el diff."
+    },
+    "revisor": {
+      "allowedTools": ["readFile", "gitDiff", "runTests"],
+      "deniedTools": ["writeFile", "gitPush", "readSecrets", "deleteRepo"],
+      "responsibility": "Auditar el diff y la salida de pruebas en solo lectura, registrando archivo y línea de respaldo para cada hallazgo."
+    }
+  },
+  "proposalVsExecution": {
+    "modelDoes": "El modelo solo PROPONE una llamada estructurada ({ tool, args }). No tiene acceso directo al disco ni al proceso.",
+    "runtimeDoes": "El entorno anfitrión (herramienta/runtime) valida rol, lista blanca de permisos y ruta permitida antes de EJECUTAR la acción y devolver el resultado.",
+    "exampleDenied": "Si el modelo en rol 'revisor' propone { tool: 'writeFile', args: { path: 'buscar.js' } }, el runtime la bloquea con PERMISSION_DENIED sin tocar el archivo."
+  },
+  "noSecretsPolicy": "Se usa únicamente un repositorio temporal desechable en os.tmpdir() con git local (sin remoto, sin tokens ni cuentas reales)."
+}

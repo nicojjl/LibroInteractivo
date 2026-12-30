@@ -90,6 +90,13 @@
           }
         },
         {
+          "heading": "Roles escritor vs. revisor (solo lectura) y propuesta vs. ejecución",
+          "paragraphs": [
+            "El modelo nunca ejecuta comandos por sí mismo: solo PROPONE una llamada estructurada ({ tool, args }). El entorno anfitrión valida el rol y la ruta antes de EJECUTAR. En ia/data/laboratorios/w4-roles-herramientas.json el rol escritor puede readFile/writeFile/gitDiff/runTests (pero nunca gitPush), mientras el rol revisor solo tiene lectura (readFile/gitDiff/runTests) y recibe PERMISSION_DENIED si intenta escribir o salir del repo.",
+            "La demostración reproducible sobre un repositorio Git desechable (sin cuentas ni claves reales) corre con node tools/test-ia-w4-roles-repo.mjs y vincula cada hallazgo con archivo y línea (buscar.js#L1 + buscar.test.js)."
+          ]
+        },
+        {
           "heading": "Caso nuevo: decide cuándo parar",
           "widget": {
             "type": "transfer-task",
