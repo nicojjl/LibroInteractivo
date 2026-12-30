@@ -327,3 +327,118 @@
     flex: 1 1 auto;
   }
 }
+
+.b1p-shared-texts {
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--code-card-bg);
+  display: grid;
+  gap: 10px;
+}
+
+.b1p-shared-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+}
+
+.b1p-shared-card {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-size: 0.88rem;
+  display: grid;
+  gap: 4px;
+}
+
+.b1p-match-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.b1p-vis-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.b1p-vis-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 8px;
+  min-height: 112px;
+  text-align: center;
+}
+
+.b1p-vis-svg {
+  width: 68px;
+  height: 56px;
+  flex-shrink: 0;
+}
+
+.b1p-vis-caption {
+  font-size: 0.82rem;
+  line-height: 1.3;
+}
+
+.b1p-photo-card {
+  margin: 4px 0 0;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.b1p-photo-card img {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+}
+
+.b1p-photo-card figcaption {
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  color: var(--fg-muted);
+  border-top: 1px solid var(--border);
+}
+
+.b1p-paper-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--callout-bg);
+}
+
+.b1p-expired-banner {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #dc2626;
+  background: color-mix(in srgb, #dc2626 10%, var(--callout-bg));
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.b1p-policy {
+  margin: 6px 0 0;
+  font-size: 0.83rem;
+  color: var(--fg-muted);
+}
+
+@media (max-width: 640px) {
+  .b1p-match-grid,
+  .b1p-vis-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -507,42 +507,59 @@
               "part": "P2 · Emparejamiento",
               "skill": "reading",
               "type": "mc",
-              "text": "A. Riverwalk Café (quiet Wi-Fi, open 7–20) · B. City Climbing Gym (evening beginner classes) · C. Oakwood Hostel (shared kitchen, near station) · D. Harbor Museum (free entry Sundays, photo show) · E. Green Market (local fruit, Saturdays only) · F. Night Bike Club (fast group rides, lights required) · G. Central Language Hub (conversation pairs, Tuesday evenings) · H. Coast Ferry Tour (morning wildlife trips, waterproof jackets supplied)",
-              "prompt": "1. Nora necesita un lugar tranquilo con internet para repasar apuntes temprano.",
+              "text": "",
+              "prompt": "1. Nora necesita un lugar tranquilo con internet para repasar apuntes a las 07:30.",
               "options": [
                 {
                   "id": "a",
-                  "text": "F. Night Bike Club"
-                },
-                {
-                  "id": "b",
-                  "text": "E. Green Market"
-                },
-                {
-                  "id": "c",
                   "text": "A. Riverwalk Café"
                 },
                 {
-                  "id": "d",
+                  "id": "b",
                   "text": "B. City Climbing Gym"
+                },
+                {
+                  "id": "c",
+                  "text": "C. Oakwood Hostel"
+                },
+                {
+                  "id": "d",
+                  "text": "D. Harbor Museum"
+                },
+                {
+                  "id": "e",
+                  "text": "E. Green Market"
+                },
+                {
+                  "id": "f",
+                  "text": "F. Night Bike Club"
+                },
+                {
+                  "id": "g",
+                  "text": "G. Central Language Hub"
+                },
+                {
+                  "id": "h",
+                  "text": "H. Coast Ferry Tour"
                 }
               ],
-              "correctOptionId": "c",
-              "evidence": "A ofrece «quiet Wi-Fi, open 7–20».",
+              "correctOptionId": "a",
+              "evidence": "A cumple las dos condiciones («quiet seating», «fast Wi-Fi», «open daily from 07:00»). G solo abre los martes a las 18:00.",
               "errorCategory": "condición",
-              "topicId": "estudios-y-trabajo"
+              "topicId": "estudios-y-trabajo",
+              "usesSharedTexts": true
             },
             {
               "id": "b1ma-r2-2",
               "part": "P2 · Emparejamiento",
               "skill": "reading",
               "type": "mc",
-              "text": "A. Riverwalk Café (quiet Wi-Fi, open 7–20) · B. City Climbing Gym (evening beginner classes) · C. Oakwood Hostel (shared kitchen, near station) · D. Harbor Museum (free entry Sundays, photo show) · E. Green Market (local fruit, Saturdays only) · F. Night Bike Club (fast group rides, lights required) · G. Central Language Hub (conversation pairs, Tuesday evenings) · H. Coast Ferry Tour (morning wildlife trips, waterproof jackets supplied)",
+              "text": "",
               "prompt": "2. Mateo busca empezar a escalar por las tardes sin experiencia previa.",
               "options": [
                 {
                   "id": "a",
-                  "text": "D. Harbor Museum"
+                  "text": "A. Riverwalk Café"
                 },
                 {
                   "id": "b",
@@ -550,107 +567,175 @@
                 },
                 {
                   "id": "c",
-                  "text": "F. Night Bike Club"
+                  "text": "C. Oakwood Hostel"
                 },
                 {
                   "id": "d",
-                  "text": "C. Oakwood Hostel"
+                  "text": "D. Harbor Museum"
+                },
+                {
+                  "id": "e",
+                  "text": "E. Green Market"
+                },
+                {
+                  "id": "f",
+                  "text": "F. Night Bike Club"
+                },
+                {
+                  "id": "g",
+                  "text": "G. Central Language Hub"
+                },
+                {
+                  "id": "h",
+                  "text": "H. Coast Ferry Tour"
                 }
               ],
               "correctOptionId": "b",
-              "evidence": "B incluye «evening beginner classes».",
+              "evidence": "B ofrece «beginner classes» de 18:30 a 20:00. F es actividad vespertina pero exige «experienced riders only».",
               "errorCategory": "condición",
-              "topicId": "ocio-y-deporte"
+              "topicId": "ocio-y-deporte",
+              "usesSharedTexts": true
             },
             {
               "id": "b1ma-r2-3",
               "part": "P2 · Emparejamiento",
               "skill": "reading",
               "type": "mc",
-              "text": "A. Riverwalk Café (quiet Wi-Fi, open 7–20) · B. City Climbing Gym (evening beginner classes) · C. Oakwood Hostel (shared kitchen, near station) · D. Harbor Museum (free entry Sundays, photo show) · E. Green Market (local fruit, Saturdays only) · F. Night Bike Club (fast group rides, lights required) · G. Central Language Hub (conversation pairs, Tuesday evenings) · H. Coast Ferry Tour (morning wildlife trips, waterproof jackets supplied)",
+              "text": "",
               "prompt": "3. Sara viaja en tren y prefiere cocinar su propia cena cerca de la estación.",
               "options": [
                 {
                   "id": "a",
-                  "text": "C. Oakwood Hostel"
-                },
-                {
-                  "id": "b",
-                  "text": "H. Coast Ferry Tour"
-                },
-                {
-                  "id": "c",
                   "text": "A. Riverwalk Café"
                 },
                 {
+                  "id": "b",
+                  "text": "B. City Climbing Gym"
+                },
+                {
+                  "id": "c",
+                  "text": "C. Oakwood Hostel"
+                },
+                {
                   "id": "d",
+                  "text": "D. Harbor Museum"
+                },
+                {
+                  "id": "e",
                   "text": "E. Green Market"
+                },
+                {
+                  "id": "f",
+                  "text": "F. Night Bike Club"
+                },
+                {
+                  "id": "g",
+                  "text": "G. Central Language Hub"
+                },
+                {
+                  "id": "h",
+                  "text": "H. Coast Ferry Tour"
                 }
               ],
-              "correctOptionId": "a",
-              "evidence": "C tiene «shared kitchen, near station».",
+              "correctOptionId": "c",
+              "evidence": "C está a «two minutes from the main railway station» y tiene «shared kitchen». A vende snacks pero no permite cocinar.",
               "errorCategory": "condición",
-              "topicId": "viajes-y-transporte"
+              "topicId": "viajes-y-transporte",
+              "usesSharedTexts": true
             },
             {
               "id": "b1ma-r2-4",
               "part": "P2 · Emparejamiento",
               "skill": "reading",
               "type": "mc",
-              "text": "A. Riverwalk Café (quiet Wi-Fi, open 7–20) · B. City Climbing Gym (evening beginner classes) · C. Oakwood Hostel (shared kitchen, near station) · D. Harbor Museum (free entry Sundays, photo show) · E. Green Market (local fruit, Saturdays only) · F. Night Bike Club (fast group rides, lights required) · G. Central Language Hub (conversation pairs, Tuesday evenings) · H. Coast Ferry Tour (morning wildlife trips, waterproof jackets supplied)",
+              "text": "",
               "prompt": "4. David quiere practicar inglés hablando con otra persona los martes por la tarde.",
               "options": [
                 {
                   "id": "a",
-                  "text": "D. Harbor Museum"
-                },
-                {
-                  "id": "b",
                   "text": "A. Riverwalk Café"
                 },
                 {
-                  "id": "c",
+                  "id": "b",
                   "text": "B. City Climbing Gym"
                 },
                 {
+                  "id": "c",
+                  "text": "C. Oakwood Hostel"
+                },
+                {
                   "id": "d",
+                  "text": "D. Harbor Museum"
+                },
+                {
+                  "id": "e",
+                  "text": "E. Green Market"
+                },
+                {
+                  "id": "f",
+                  "text": "F. Night Bike Club"
+                },
+                {
+                  "id": "g",
                   "text": "G. Central Language Hub"
+                },
+                {
+                  "id": "h",
+                  "text": "H. Coast Ferry Tour"
                 }
               ],
-              "correctOptionId": "d",
-              "evidence": "G organiza «conversation pairs, Tuesday evenings».",
+              "correctOptionId": "g",
+              "evidence": "G organiza «conversation pairs» los martes de 18:00 a 19:30. D ofrece audio guías en inglés pero es solo museo los domingos.",
               "errorCategory": "condición",
-              "topicId": "estudios-y-trabajo"
+              "topicId": "estudios-y-trabajo",
+              "usesSharedTexts": true
             },
             {
               "id": "b1ma-r2-5",
               "part": "P2 · Emparejamiento",
               "skill": "reading",
               "type": "mc",
-              "text": "A. Riverwalk Café (quiet Wi-Fi, open 7–20) · B. City Climbing Gym (evening beginner classes) · C. Oakwood Hostel (shared kitchen, near station) · D. Harbor Museum (free entry Sundays, photo show) · E. Green Market (local fruit, Saturdays only) · F. Night Bike Club (fast group rides, lights required) · G. Central Language Hub (conversation pairs, Tuesday evenings) · H. Coast Ferry Tour (morning wildlife trips, waterproof jackets supplied)",
-              "prompt": "5. Lucía desea ver fauna marina sin preocuparse de llevar ropa impermeable.",
+              "text": "",
+              "prompt": "5. Lucía desea ver una exposición de fotografía gratis un domingo.",
               "options": [
                 {
                   "id": "a",
-                  "text": "F. Night Bike Club"
+                  "text": "A. Riverwalk Café"
                 },
                 {
                   "id": "b",
-                  "text": "C. Oakwood Hostel"
+                  "text": "B. City Climbing Gym"
                 },
                 {
                   "id": "c",
-                  "text": "H. Coast Ferry Tour"
+                  "text": "C. Oakwood Hostel"
                 },
                 {
                   "id": "d",
+                  "text": "D. Harbor Museum"
+                },
+                {
+                  "id": "e",
                   "text": "E. Green Market"
+                },
+                {
+                  "id": "f",
+                  "text": "F. Night Bike Club"
+                },
+                {
+                  "id": "g",
+                  "text": "G. Central Language Hub"
+                },
+                {
+                  "id": "h",
+                  "text": "H. Coast Ferry Tour"
                 }
               ],
-              "correctOptionId": "c",
-              "evidence": "H incluye «wildlife trips, waterproof jackets supplied».",
+              "correctOptionId": "d",
+              "evidence": "D combina «photography exhibition» con «free entry on Sundays». E también es diurno pero abre solo los sábados.",
               "errorCategory": "condición",
-              "topicId": "clima-y-entorno"
+              "topicId": "clima-y-entorno",
+              "usesSharedTexts": true
             },
             {
               "id": "b1ma-r3-1",
@@ -1160,6 +1245,56 @@
               "errorCategory": "gramática_cohesión",
               "topicId": "viajes-y-transporte"
             }
+          ],
+          "part2Texts": [
+            {
+              "id": "a",
+              "label": "A",
+              "title": "Riverwalk Café",
+              "body": "Quiet seating upstairs with fast Wi-Fi and power outlets. Open daily from 07:00 to 20:00. Light snacks and coffee available."
+            },
+            {
+              "id": "b",
+              "label": "B",
+              "title": "City Climbing Gym",
+              "body": "Indoor bouldering and rope walls with beginner classes every Monday and Wednesday from 18:30 to 20:00. Shoes included."
+            },
+            {
+              "id": "c",
+              "label": "C",
+              "title": "Oakwood Hostel",
+              "body": "Two minutes from the main railway station. Shared kitchen open until 22:30 for guests who prefer cooking their own dinner."
+            },
+            {
+              "id": "d",
+              "label": "D",
+              "title": "Harbor Museum",
+              "body": "Contemporary photography exhibition with free entry on Sundays. Audio guides are available in English and Spanish."
+            },
+            {
+              "id": "e",
+              "label": "E",
+              "title": "Green Market",
+              "body": "Local fruit, vegetables, and fresh bread sold by small farms. Open Saturdays only from 08:00 to 14:00."
+            },
+            {
+              "id": "f",
+              "label": "F",
+              "title": "Night Bike Club",
+              "body": "Fast evening group rides covering 30 km around the river. Experienced riders only; front and rear lights required."
+            },
+            {
+              "id": "g",
+              "label": "G",
+              "title": "Central Language Hub",
+              "body": "Informal English conversation pairs meeting every Tuesday from 18:00 to 19:30. All intermediate levels welcome."
+            },
+            {
+              "id": "h",
+              "label": "H",
+              "title": "Coast Ferry Tour",
+              "body": "Morning wildlife cruises departing at 09:00 daily. Waterproof jackets are provided free of charge if it rains."
+            }
           ]
         },
         "listening": {
@@ -1178,21 +1313,37 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "10:15"
+                  "text": "10:15",
+                  "visual": {
+                    "kind": "clock",
+                    "value": "10:15",
+                    "alt": "Reloj marcando las 10:15"
+                  }
                 },
                 {
                   "id": "b",
-                  "text": "10:25"
+                  "text": "10:25",
+                  "visual": {
+                    "kind": "clock",
+                    "value": "10:25",
+                    "alt": "Reloj marcando las 10:25"
+                  }
                 },
                 {
                   "id": "c",
-                  "text": "10:40"
+                  "text": "10:40",
+                  "visual": {
+                    "kind": "clock",
+                    "value": "10:40",
+                    "alt": "Reloj marcando las 10:40"
+                  }
                 }
               ],
               "correctOptionId": "c",
               "evidence": "«Please board at ten forty from platform four.»",
               "errorCategory": "decisión_final",
-              "topicId": "viajes-y-transporte"
+              "topicId": "viajes-y-transporte",
+              "visualChoices": true
             },
             {
               "id": "b1ma-l1-2",
@@ -1204,21 +1355,37 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Azul"
+                  "text": "Azul",
+                  "visual": {
+                    "kind": "jacket",
+                    "value": "blue",
+                    "alt": "Chaqueta de color azul"
+                  }
                 },
                 {
                   "id": "b",
-                  "text": "Verde"
+                  "text": "Verde",
+                  "visual": {
+                    "kind": "jacket",
+                    "value": "green",
+                    "alt": "Chaqueta de color verde"
+                  }
                 },
                 {
                   "id": "c",
-                  "text": "Negra"
+                  "text": "Negra",
+                  "visual": {
+                    "kind": "jacket",
+                    "value": "black",
+                    "alt": "Chaqueta de color negro"
+                  }
                 }
               ],
               "correctOptionId": "b",
               "evidence": "«so I took the green one.»",
               "errorCategory": "decisión_final",
-              "topicId": "compras-comida-y-servicios"
+              "topicId": "compras-comida-y-servicios",
+              "visualChoices": true
             },
             {
               "id": "b1ma-l1-3",
@@ -1230,21 +1397,37 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Frente a la oficina postal."
+                  "text": "Frente a la oficina postal.",
+                  "visual": {
+                    "kind": "place",
+                    "value": "post",
+                    "alt": "Edificio de oficina postal"
+                  }
                 },
                 {
                   "id": "b",
-                  "text": "Dentro del gimnasio."
+                  "text": "Dentro del gimnasio.",
+                  "visual": {
+                    "kind": "place",
+                    "value": "gym",
+                    "alt": "Interior de gimnasio con pesas"
+                  }
                 },
                 {
                   "id": "c",
-                  "text": "En la parada del aeropuerto."
+                  "text": "En la parada del aeropuerto.",
+                  "visual": {
+                    "kind": "place",
+                    "value": "airport",
+                    "alt": "Parada de autobús del aeropuerto"
+                  }
                 }
               ],
               "correctOptionId": "a",
               "evidence": "«meet outside the post office at six thirty»",
               "errorCategory": "idea_principal",
-              "topicId": "ciudad-y-tecnologia"
+              "topicId": "ciudad-y-tecnologia",
+              "visualChoices": true
             },
             {
               "id": "b1ma-l1-4",
@@ -1256,21 +1439,37 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Martes por la mañana"
+                  "text": "Martes por la mañana",
+                  "visual": {
+                    "kind": "calendar",
+                    "value": "MAR\nAM",
+                    "alt": "Calendario: martes por la mañana"
+                  }
                 },
                 {
                   "id": "b",
-                  "text": "Jueves a las 11:15"
+                  "text": "Jueves a las 11:15",
+                  "visual": {
+                    "kind": "calendar",
+                    "value": "JUE\n11:15",
+                    "alt": "Calendario: jueves 11:15"
+                  }
                 },
                 {
                   "id": "c",
-                  "text": "Miércoles a las 11:15"
+                  "text": "Miércoles a las 11:15",
+                  "visual": {
+                    "kind": "calendar",
+                    "value": "MIÉ\n11:15",
+                    "alt": "Calendario: miércoles 11:15"
+                  }
                 }
               ],
               "correctOptionId": "c",
               "evidence": "«moved... to Wednesday at eleven fifteen.»",
               "errorCategory": "decisión_final",
-              "topicId": "salud-y-habitos"
+              "topicId": "salud-y-habitos",
+              "visualChoices": true
             },
             {
               "id": "b1ma-l1-5",
@@ -1282,21 +1481,37 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Almorzar afuera."
+                  "text": "Almorzar afuera.",
+                  "visual": {
+                    "kind": "activity",
+                    "value": "lunch",
+                    "alt": "Mesa para almorzar al aire libre"
+                  }
                 },
                 {
                   "id": "b",
-                  "text": "Ir al museo."
+                  "text": "Ir al museo.",
+                  "visual": {
+                    "kind": "activity",
+                    "value": "museum",
+                    "alt": "Edificio con columnas de museo"
+                  }
                 },
                 {
                   "id": "c",
-                  "text": "Salir en bici."
+                  "text": "Salir en bici.",
+                  "visual": {
+                    "kind": "activity",
+                    "value": "bike",
+                    "alt": "Bicicleta para pasear"
+                  }
                 }
               ],
               "correctOptionId": "b",
               "evidence": "«so let's visit the museum instead.»",
               "errorCategory": "decisión_final",
-              "topicId": "clima-y-entorno"
+              "topicId": "clima-y-entorno",
+              "visualChoices": true
             },
             {
               "id": "b1ma-l1-6",
@@ -1308,21 +1523,37 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Una botella reutilizable."
+                  "text": "Una botella reutilizable.",
+                  "visual": {
+                    "kind": "item",
+                    "value": "bottle",
+                    "alt": "Botella reutilizable"
+                  }
                 },
                 {
                   "id": "b",
-                  "text": "Vasos plásticos propios."
+                  "text": "Vasos plásticos propios.",
+                  "visual": {
+                    "kind": "item",
+                    "value": "cups",
+                    "alt": "Vasos plásticos desechables"
+                  }
                 },
                 {
                   "id": "c",
-                  "text": "Dos toallas adicionales."
+                  "text": "Dos toallas adicionales.",
+                  "visual": {
+                    "kind": "item",
+                    "value": "towels",
+                    "alt": "Dos toallas dobladas"
+                  }
                 }
               ],
               "correctOptionId": "a",
               "evidence": "«Please bring a reusable bottle»",
               "errorCategory": "condición",
-              "topicId": "clima-y-entorno"
+              "topicId": "clima-y-entorno",
+              "visualChoices": true
             },
             {
               "id": "b1ma-l1-7",
@@ -1334,21 +1565,37 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Hablar dos idiomas extra."
+                  "text": "Hablar dos idiomas extra.",
+                  "visual": {
+                    "kind": "skill",
+                    "value": "lang",
+                    "alt": "Dos globos de diálogo representando idiomas"
+                  }
                 },
                 {
                   "id": "b",
-                  "text": "Tener cinco años previos."
+                  "text": "Tener cinco años previos.",
+                  "visual": {
+                    "kind": "skill",
+                    "value": "exp",
+                    "alt": "Insignia con el número 5 años"
+                  }
                 },
                 {
                   "id": "c",
-                  "text": "Saber hojas de cálculo."
+                  "text": "Saber hojas de cálculo.",
+                  "visual": {
+                    "kind": "skill",
+                    "value": "sheet",
+                    "alt": "Hoja de cálculo con filas y columnas"
+                  }
                 }
               ],
               "correctOptionId": "c",
               "evidence": "«spreadsheet skills are required»",
               "errorCategory": "condición",
-              "topicId": "estudios-y-trabajo"
+              "topicId": "estudios-y-trabajo",
+              "visualChoices": true
             },
             {
               "id": "b1ma-l2-1",
@@ -1770,7 +2017,8 @@
                 "Expliqué el motivo del cambio",
                 "Propuse una alternativa concreta",
                 "Pregunté qué llevar (~100 palabras)"
-              ]
+              ],
+              "humanReviewStatus": "pending"
             },
             {
               "id": "b1ma-w2",
@@ -1782,7 +2030,8 @@
                 "Ideas organizadas en párrafos",
                 "Conectores variados (although, however, so)",
                 "Cierre claro (~100 palabras)"
-              ]
+              ],
+              "humanReviewStatus": "pending"
             }
           ]
         },
@@ -1796,25 +2045,37 @@
               "id": "b1ma-s1",
               "part": "P1 · Preguntas personales (2 min)",
               "prompt": "Responde en voz alta: 1) Where do you live and what do you enjoy about it? 2) How do you usually travel to work or class? 3) What did you do last weekend?",
-              "peerTip": "En pareja: túrnense haciendo una pregunta de seguimiento (Why? How often?)."
+              "peerTip": "En pareja: túrnense haciendo una pregunta de seguimiento (Why? How often?).",
+              "humanReviewStatus": "pending"
             },
             {
               "id": "b1ma-s2",
               "part": "P2 · Descripción de foto (3 min)",
-              "prompt": "Describe una situación cotidiana en una estación de tren (usa el plano de estación o imagina personas esperando frente al panel): quién está ahí, qué llevan y qué parece ocurrir.",
-              "peerTip": "En pareja: pide a tu compañero que anote 3 conectores que usaste."
+              "prompt": "Observa la fotografía y habla durante ~1 minuto: ¿qué tipo de lugar es?, ¿cómo están dispuestos los trenes y las vías?, ¿qué detalles concretos notas (colores, luces, números, vagones de dos pisos)? y ¿qué tiempo parece hacer según el cielo?",
+              "peerTip": "En pareja: pide a tu compañero que anote 3 conectores que usaste.",
+              "photo": {
+                "src": "assets/b1-preliminary/speaking-a-station.jpg",
+                "alt": "Vista elevada de varios trenes de cercanías alineados en vías paralelas; dos unidades frontales tienen luces encendidas y se ven vagones de dos pisos y cielo nublado.",
+                "author": "Maxim Melnikov (bbsody)",
+                "license": "CC0 1.0 (Dominio público)",
+                "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+                "sourceUrl": "https://commons.wikimedia.org/wiki/File:Train_station_and_tracks_(Unsplash).jpg"
+              },
+              "humanReviewStatus": "pending"
             },
             {
               "id": "b1ma-s3",
               "part": "P3 · Decisión en pareja (4 min · simulación)",
               "prompt": "Simulación individual: compara 3 actividades para un sábado lluvioso (museo, natación bajo techo, café de reparaciones). Indica ventajas, desventajas y decide una con una razón.",
-              "peerTip": "Con otra persona: turnen opiniones usando «I see your point, but...» y «What about...?»."
+              "peerTip": "Con otra persona: turnen opiniones usando «I see your point, but...» y «What about...?».",
+              "humanReviewStatus": "pending"
             },
             {
               "id": "b1ma-s4",
               "part": "P4 · Conversación general (3 min)",
               "prompt": "Responde: Do you prefer indoor or outdoor hobbies? Why? How does weather change your weekend plans?",
-              "peerTip": "En pareja: acuerden o discrepen con cortesía justificando sus respuestas."
+              "peerTip": "En pareja: acuerden o discrepen con cortesía justificando sus respuestas.",
+              "humanReviewStatus": "pending"
             }
           ]
         }
@@ -1970,46 +2231,63 @@
               "part": "P2 · Emparejamiento",
               "skill": "reading",
               "type": "mc",
-              "text": "A. Pine Trail Lodge (mountain cabins, fireplace) · B. Harbor Library (free study booths, printing) · C. Metro Swim Center (heated indoor lanes, monthly pass) · D. Corner Repair Café (fix small appliances, free Sundays) · E. Sunside Bakery (sourdough & takeaway lunches) · F. Old Town Theater (weekend comedies, student rates) · G. Valley Coding Lab (beginner workshops, laptops provided) · H. Botanical Greenhouse (tropical plants, guided walks)",
-              "prompt": "1. Elena quiere reparar una lámpara averiada sin pagar servicio técnico.",
+              "text": "",
+              "prompt": "1. Andrés quiere nadar bajo techo en una piscina temperada usando pase mensual.",
               "options": [
                 {
                   "id": "a",
-                  "text": "G. Valley Coding Lab"
+                  "text": "A. Pine Trail Lodge"
                 },
                 {
                   "id": "b",
-                  "text": "E. Sunside Bakery"
+                  "text": "B. Harbor Library"
                 },
                 {
                   "id": "c",
-                  "text": "A. Pine Trail Lodge"
+                  "text": "C. Metro Swim Center"
                 },
                 {
                   "id": "d",
                   "text": "D. Corner Repair Café"
+                },
+                {
+                  "id": "e",
+                  "text": "E. Sunside Bakery"
+                },
+                {
+                  "id": "f",
+                  "text": "F. Old Town Theater"
+                },
+                {
+                  "id": "g",
+                  "text": "G. Valley Coding Lab"
+                },
+                {
+                  "id": "h",
+                  "text": "H. Botanical Greenhouse"
                 }
               ],
-              "correctOptionId": "d",
-              "evidence": "D ofrece «fix small appliances, free Sundays».",
+              "correctOptionId": "c",
+              "evidence": "C ofrece «heated indoor lanes» y «monthly pass». H también es interior pero solo exhibe plantas.",
               "errorCategory": "condición",
-              "topicId": "rutinas-relaciones-vivienda"
+              "topicId": "rutinas-relaciones-vivienda",
+              "usesSharedTexts": true
             },
             {
               "id": "b1mb-r2-2",
               "part": "P2 · Emparejamiento",
               "skill": "reading",
               "type": "mc",
-              "text": "A. Pine Trail Lodge (mountain cabins, fireplace) · B. Harbor Library (free study booths, printing) · C. Metro Swim Center (heated indoor lanes, monthly pass) · D. Corner Repair Café (fix small appliances, free Sundays) · E. Sunside Bakery (sourdough & takeaway lunches) · F. Old Town Theater (weekend comedies, student rates) · G. Valley Coding Lab (beginner workshops, laptops provided) · H. Botanical Greenhouse (tropical plants, guided walks)",
-              "prompt": "2. Tomás busca nadar en piscina temperada con suscripción mensual.",
+              "text": "",
+              "prompt": "2. Paula necesita reparar una lámpara pequeña sin pagar el domingo.",
               "options": [
                 {
                   "id": "a",
-                  "text": "H. Botanical Greenhouse"
+                  "text": "A. Pine Trail Lodge"
                 },
                 {
                   "id": "b",
-                  "text": "F. Old Town Theater"
+                  "text": "B. Harbor Library"
                 },
                 {
                   "id": "c",
@@ -2017,59 +2295,46 @@
                 },
                 {
                   "id": "d",
-                  "text": "A. Pine Trail Lodge"
+                  "text": "D. Corner Repair Café"
+                },
+                {
+                  "id": "e",
+                  "text": "E. Sunside Bakery"
+                },
+                {
+                  "id": "f",
+                  "text": "F. Old Town Theater"
+                },
+                {
+                  "id": "g",
+                  "text": "G. Valley Coding Lab"
+                },
+                {
+                  "id": "h",
+                  "text": "H. Botanical Greenhouse"
                 }
               ],
-              "correctOptionId": "c",
-              "evidence": "C tiene «heated indoor lanes, monthly pass».",
+              "correctOptionId": "d",
+              "evidence": "D permite «repair» de «broken lamps» con «free entry every Sunday». B es gratuito pero no es taller de reparación.",
               "errorCategory": "condición",
-              "topicId": "ocio-y-deporte"
+              "topicId": "ocio-y-deporte",
+              "usesSharedTexts": true
             },
             {
               "id": "b1mb-r2-3",
               "part": "P2 · Emparejamiento",
               "skill": "reading",
               "type": "mc",
-              "text": "A. Pine Trail Lodge (mountain cabins, fireplace) · B. Harbor Library (free study booths, printing) · C. Metro Swim Center (heated indoor lanes, monthly pass) · D. Corner Repair Café (fix small appliances, free Sundays) · E. Sunside Bakery (sourdough & takeaway lunches) · F. Old Town Theater (weekend comedies, student rates) · G. Valley Coding Lab (beginner workshops, laptops provided) · H. Botanical Greenhouse (tropical plants, guided walks)",
+              "text": "",
               "prompt": "3. Carla no tiene computador portátil pero desea aprender programación básica.",
               "options": [
                 {
                   "id": "a",
-                  "text": "E. Sunside Bakery"
+                  "text": "A. Pine Trail Lodge"
                 },
                 {
                   "id": "b",
-                  "text": "G. Valley Coding Lab"
-                },
-                {
-                  "id": "c",
                   "text": "B. Harbor Library"
-                },
-                {
-                  "id": "d",
-                  "text": "D. Corner Repair Café"
-                }
-              ],
-              "correctOptionId": "b",
-              "evidence": "G especifica «beginner workshops, laptops provided».",
-              "errorCategory": "condición",
-              "topicId": "ciudad-y-tecnologia"
-            },
-            {
-              "id": "b1mb-r2-4",
-              "part": "P2 · Emparejamiento",
-              "skill": "reading",
-              "type": "mc",
-              "text": "A. Pine Trail Lodge (mountain cabins, fireplace) · B. Harbor Library (free study booths, printing) · C. Metro Swim Center (heated indoor lanes, monthly pass) · D. Corner Repair Café (fix small appliances, free Sundays) · E. Sunside Bakery (sourdough & takeaway lunches) · F. Old Town Theater (weekend comedies, student rates) · G. Valley Coding Lab (beginner workshops, laptops provided) · H. Botanical Greenhouse (tropical plants, guided walks)",
-              "prompt": "4. Diego busca un lugar gratuito con cabinas silenciosas para estudiar.",
-              "options": [
-                {
-                  "id": "a",
-                  "text": "B. Harbor Library"
-                },
-                {
-                  "id": "b",
-                  "text": "F. Old Town Theater"
                 },
                 {
                   "id": "c",
@@ -2077,43 +2342,124 @@
                 },
                 {
                   "id": "d",
-                  "text": "A. Pine Trail Lodge"
+                  "text": "D. Corner Repair Café"
+                },
+                {
+                  "id": "e",
+                  "text": "E. Sunside Bakery"
+                },
+                {
+                  "id": "f",
+                  "text": "F. Old Town Theater"
+                },
+                {
+                  "id": "g",
+                  "text": "G. Valley Coding Lab"
+                },
+                {
+                  "id": "h",
+                  "text": "H. Botanical Greenhouse"
                 }
               ],
-              "correctOptionId": "a",
-              "evidence": "B indica «free study booths».",
+              "correctOptionId": "g",
+              "evidence": "G incluye «beginner programming workshops» y «laptops are provided». B es gratuito para estudiar pero exige traer tu propio portátil.",
               "errorCategory": "condición",
-              "topicId": "estudios-y-trabajo"
+              "topicId": "ciudad-y-tecnologia",
+              "usesSharedTexts": true
+            },
+            {
+              "id": "b1mb-r2-4",
+              "part": "P2 · Emparejamiento",
+              "skill": "reading",
+              "type": "mc",
+              "text": "",
+              "prompt": "4. Diego busca un lugar gratuito con cabinas silenciosas para estudiar.",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A. Pine Trail Lodge"
+                },
+                {
+                  "id": "b",
+                  "text": "B. Harbor Library"
+                },
+                {
+                  "id": "c",
+                  "text": "C. Metro Swim Center"
+                },
+                {
+                  "id": "d",
+                  "text": "D. Corner Repair Café"
+                },
+                {
+                  "id": "e",
+                  "text": "E. Sunside Bakery"
+                },
+                {
+                  "id": "f",
+                  "text": "F. Old Town Theater"
+                },
+                {
+                  "id": "g",
+                  "text": "G. Valley Coding Lab"
+                },
+                {
+                  "id": "h",
+                  "text": "H. Botanical Greenhouse"
+                }
+              ],
+              "correctOptionId": "b",
+              "evidence": "B ofrece «free silent study booths». A es tranquilo pero es cabaña de montaña sin escritorio ni Wi-Fi.",
+              "errorCategory": "condición",
+              "topicId": "estudios-y-trabajo",
+              "usesSharedTexts": true
             },
             {
               "id": "b1mb-r2-5",
               "part": "P2 · Emparejamiento",
               "skill": "reading",
               "type": "mc",
-              "text": "A. Pine Trail Lodge (mountain cabins, fireplace) · B. Harbor Library (free study booths, printing) · C. Metro Swim Center (heated indoor lanes, monthly pass) · D. Corner Repair Café (fix small appliances, free Sundays) · E. Sunside Bakery (sourdough & takeaway lunches) · F. Old Town Theater (weekend comedies, student rates) · G. Valley Coding Lab (beginner workshops, laptops provided) · H. Botanical Greenhouse (tropical plants, guided walks)",
+              "text": "",
               "prompt": "5. Sofía quiere ver comedia el fin de semana con descuento estudiantil.",
               "options": [
                 {
                   "id": "a",
-                  "text": "H. Botanical Greenhouse"
+                  "text": "A. Pine Trail Lodge"
                 },
                 {
                   "id": "b",
-                  "text": "E. Sunside Bakery"
+                  "text": "B. Harbor Library"
                 },
                 {
                   "id": "c",
-                  "text": "D. Corner Repair Café"
+                  "text": "C. Metro Swim Center"
                 },
                 {
                   "id": "d",
+                  "text": "D. Corner Repair Café"
+                },
+                {
+                  "id": "e",
+                  "text": "E. Sunside Bakery"
+                },
+                {
+                  "id": "f",
                   "text": "F. Old Town Theater"
+                },
+                {
+                  "id": "g",
+                  "text": "G. Valley Coding Lab"
+                },
+                {
+                  "id": "h",
+                  "text": "H. Botanical Greenhouse"
                 }
               ],
-              "correctOptionId": "d",
-              "evidence": "F ofrece «weekend comedies, student rates».",
+              "correctOptionId": "f",
+              "evidence": "F programa «weekend comedy plays» con «reduced student tickets». G es vespertino pero no es espectáculo de teatro.",
               "errorCategory": "condición",
-              "topicId": "ocio-y-deporte"
+              "topicId": "ocio-y-deporte",
+              "usesSharedTexts": true
             },
             {
               "id": "b1mb-r3-1",
@@ -2624,6 +2970,56 @@
               "errorCategory": "gramática_cohesión",
               "topicId": "clima-y-entorno"
             }
+          ],
+          "part2Texts": [
+            {
+              "id": "a",
+              "label": "A",
+              "title": "Pine Trail Lodge",
+              "body": "Quiet wooden cabins in the mountains with a fireplace and forest walks. No Wi-Fi or study desks inside the cabins."
+            },
+            {
+              "id": "b",
+              "label": "B",
+              "title": "Harbor Library",
+              "body": "Free silent study booths and low-cost printing. Open Monday to Saturday from 09:00 to 20:00. Bring your own laptop."
+            },
+            {
+              "id": "c",
+              "label": "C",
+              "title": "Metro Swim Center",
+              "body": "Heated indoor 25-meter lanes with coached sessions and a flexible monthly pass. Open daily until 21:00."
+            },
+            {
+              "id": "d",
+              "label": "D",
+              "title": "Corner Repair Café",
+              "body": "Bring broken lamps, toasters, or small radios to repair with volunteers. Free entry every Sunday afternoon."
+            },
+            {
+              "id": "e",
+              "label": "E",
+              "title": "Sunside Bakery",
+              "body": "Fresh sourdough bread, sandwiches, and takeaway lunches prepared each morning. Limited outdoor seating only."
+            },
+            {
+              "id": "f",
+              "label": "F",
+              "title": "Old Town Theater",
+              "body": "Weekend comedy plays starting Friday and Saturday at 20:00. Reduced student tickets available with ID."
+            },
+            {
+              "id": "g",
+              "label": "G",
+              "title": "Valley Coding Lab",
+              "body": "Beginner programming workshops every Thursday evening. Laptops are provided for every participant at no extra cost."
+            },
+            {
+              "id": "h",
+              "label": "H",
+              "title": "Botanical Greenhouse",
+              "body": "Warm indoor glasshouses with tropical plants and guided morning tours at 10:30. Café closed on Mondays."
+            }
           ]
         },
         "listening": {
@@ -2642,21 +3038,37 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Puerta 2"
+                  "text": "Puerta 2",
+                  "visual": {
+                    "kind": "gate",
+                    "value": "2",
+                    "alt": "Señal de aeropuerto: puerta 2"
+                  }
                 },
                 {
                   "id": "b",
-                  "text": "Puerta 12"
+                  "text": "Puerta 12",
+                  "visual": {
+                    "kind": "gate",
+                    "value": "12",
+                    "alt": "Señal de aeropuerto: puerta 12"
+                  }
                 },
                 {
                   "id": "c",
-                  "text": "Puerta 7"
+                  "text": "Puerta 7",
+                  "visual": {
+                    "kind": "gate",
+                    "value": "7",
+                    "alt": "Señal de aeropuerto: puerta 7"
+                  }
                 }
               ],
               "correctOptionId": "b",
               "evidence": "«leaves from gate twelve instead of gate seven»",
               "errorCategory": "decisión_final",
-              "topicId": "viajes-y-transporte"
+              "topicId": "viajes-y-transporte",
+              "visualChoices": true
             },
             {
               "id": "b1mb-l1-2",
@@ -2668,21 +3080,37 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Pollo a la plancha"
+                  "text": "Pollo a la plancha",
+                  "visual": {
+                    "kind": "food",
+                    "value": "chicken",
+                    "alt": "Plato con pechuga de pollo a la plancha"
+                  }
                 },
                 {
                   "id": "b",
-                  "text": "Salmón"
+                  "text": "Salmón",
+                  "visual": {
+                    "kind": "food",
+                    "value": "salmon",
+                    "alt": "Plato con filete de salmón"
+                  }
                 },
                 {
                   "id": "c",
-                  "text": "Sopa de verduras"
+                  "text": "Sopa de verduras",
+                  "visual": {
+                    "kind": "food",
+                    "value": "soup",
+                    "alt": "Tazón de sopa de verduras"
+                  }
                 }
               ],
               "correctOptionId": "a",
               "evidence": "«I ordered the grilled chicken»",
               "errorCategory": "decisión_final",
-              "topicId": "compras-comida-y-servicios"
+              "topicId": "compras-comida-y-servicios",
+              "visualChoices": true
             },
             {
               "id": "b1mb-l1-3",
@@ -2694,21 +3122,37 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "A las 5:00"
+                  "text": "A las 5:00",
+                  "visual": {
+                    "kind": "clock",
+                    "value": "5:00",
+                    "alt": "Reloj marcando las 5:00"
+                  }
                 },
                 {
                   "id": "b",
-                  "text": "A las 4:00"
+                  "text": "A las 4:00",
+                  "visual": {
+                    "kind": "clock",
+                    "value": "4:00",
+                    "alt": "Reloj marcando las 4:00"
+                  }
                 },
                 {
                   "id": "c",
-                  "text": "A las 6:30"
+                  "text": "A las 6:30",
+                  "visual": {
+                    "kind": "clock",
+                    "value": "6:30",
+                    "alt": "Reloj marcando las 6:30"
+                  }
                 }
               ],
               "correctOptionId": "c",
               "evidence": "«so six thirty works better.»",
               "errorCategory": "decisión_final",
-              "topicId": "rutinas-relaciones-vivienda"
+              "topicId": "rutinas-relaciones-vivienda",
+              "visualChoices": true
             },
             {
               "id": "b1mb-l1-4",
@@ -2720,21 +3164,37 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Pagar en efectivo."
+                  "text": "Pagar en efectivo.",
+                  "visual": {
+                    "kind": "return",
+                    "value": "cash",
+                    "alt": "Billete representando pago en efectivo"
+                  }
                 },
                 {
                   "id": "b",
-                  "text": "Conservar caja y boleta."
+                  "text": "Conservar caja y boleta.",
+                  "visual": {
+                    "kind": "return",
+                    "value": "box",
+                    "alt": "Caja con boleta de compra"
+                  }
                 },
                 {
                   "id": "c",
-                  "text": "Llamar tres semanas antes."
+                  "text": "Llamar tres semanas antes.",
+                  "visual": {
+                    "kind": "return",
+                    "value": "phone",
+                    "alt": "Teléfono con calendario de tres semanas"
+                  }
                 }
               ],
               "correctOptionId": "b",
               "evidence": "«as long as you keep the box and receipt.»",
               "errorCategory": "condición",
-              "topicId": "compras-comida-y-servicios"
+              "topicId": "compras-comida-y-servicios",
+              "visualChoices": true
             },
             {
               "id": "b1mb-l1-5",
@@ -2746,21 +3206,37 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Desactivar notificaciones extra."
+                  "text": "Desactivar notificaciones extra.",
+                  "visual": {
+                    "kind": "phone",
+                    "value": "mute",
+                    "alt": "Teléfono con campana tachada"
+                  }
                 },
                 {
                   "id": "b",
-                  "text": "Estudiar solo con música alta."
+                  "text": "Estudiar solo con música alta.",
+                  "visual": {
+                    "kind": "phone",
+                    "value": "music",
+                    "alt": "Auriculares con música a volumen alto"
+                  }
                 },
                 {
                   "id": "c",
-                  "text": "Reiniciar el teléfono cada hora."
+                  "text": "Reiniciar el teléfono cada hora.",
+                  "visual": {
+                    "kind": "phone",
+                    "value": "restart",
+                    "alt": "Teléfono con flecha circular de reinicio"
+                  }
                 }
               ],
               "correctOptionId": "a",
               "evidence": "«Turn off extra notifications»",
               "errorCategory": "idea_principal",
-              "topicId": "ciudad-y-tecnologia"
+              "topicId": "ciudad-y-tecnologia",
+              "visualChoices": true
             },
             {
               "id": "b1mb-l1-6",
@@ -2772,21 +3248,37 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "En el estadio abierto."
+                  "text": "En el estadio abierto.",
+                  "visual": {
+                    "kind": "venue",
+                    "value": "stadium",
+                    "alt": "Estadio abierto al aire libre"
+                  }
                 },
                 {
                   "id": "b",
-                  "text": "Se suspendió todo el mes."
+                  "text": "Se suspendió todo el mes.",
+                  "visual": {
+                    "kind": "venue",
+                    "value": "cancel",
+                    "alt": "Calendario con cruz de cancelado"
+                  }
                 },
                 {
                   "id": "c",
-                  "text": "En un recinto interior."
+                  "text": "En un recinto interior.",
+                  "visual": {
+                    "kind": "venue",
+                    "value": "indoor",
+                    "alt": "Recinto techado interior"
+                  }
                 }
               ],
               "correctOptionId": "c",
               "evidence": "«moved Tuesday's running session indoors»",
               "errorCategory": "decisión_final",
-              "topicId": "ocio-y-deporte"
+              "topicId": "ocio-y-deporte",
+              "visualChoices": true
             },
             {
               "id": "b1mb-l1-7",
@@ -2798,21 +3290,37 @@
               "options": [
                 {
                   "id": "a",
-                  "text": "Las caminatas diarias."
+                  "text": "Las caminatas diarias.",
+                  "visual": {
+                    "kind": "habit",
+                    "value": "walk",
+                    "alt": "Huellas de caminata diaria"
+                  }
                 },
                 {
                   "id": "b",
-                  "text": "El café después de almuerzo."
+                  "text": "El café después de almuerzo.",
+                  "visual": {
+                    "kind": "habit",
+                    "value": "coffee",
+                    "alt": "Taza de café caliente"
+                  }
                 },
                 {
                   "id": "c",
-                  "text": "El agua fría por la mañana."
+                  "text": "El agua fría por la mañana.",
+                  "visual": {
+                    "kind": "habit",
+                    "value": "water",
+                    "alt": "Vaso con agua fría"
+                  }
                 }
               ],
               "correctOptionId": "b",
               "evidence": "«cut down on coffee after lunch.»",
               "errorCategory": "vocabulario",
-              "topicId": "salud-y-habitos"
+              "topicId": "salud-y-habitos",
+              "visualChoices": true
             },
             {
               "id": "b1mb-l2-1",
@@ -3233,7 +3741,8 @@
                 "Describí el defecto claramente",
                 "Elegí cambio (exchange) o reembolso (refund)",
                 "Pregunté cómo devolverlos (~100 palabras)"
-              ]
+              ],
+              "humanReviewStatus": "pending"
             },
             {
               "id": "b1mb-w2",
@@ -3245,7 +3754,8 @@
                 "Vocabulario variado de B1",
                 "Tiempo verbal coherente",
                 "Cierre natural (~100 palabras)"
-              ]
+              ],
+              "humanReviewStatus": "pending"
             }
           ]
         },
@@ -3259,25 +3769,37 @@
               "id": "b1mb-s1",
               "part": "P1 · Preguntas personales (2 min)",
               "prompt": "Responde en voz alta: 1) What kind of music or sport do you enjoy? 2) Tell me about a healthy habit you try to keep. 3) Do you prefer shopping online or in person?",
-              "peerTip": "En pareja: pidan ejemplos concretos de la respuesta."
+              "peerTip": "En pareja: pidan ejemplos concretos de la respuesta.",
+              "humanReviewStatus": "pending"
             },
             {
               "id": "b1mb-s2",
               "part": "P2 · Descripción de foto (3 min)",
-              "prompt": "Describe una esquina urbana con biblioteca, farmacia, oficina postal y cruce peatonal: ubicación de los lugares, personas cruzando y clima del día.",
-              "peerTip": "En pareja: el otro oyente debe adivinar a qué edificio apuntas."
+              "prompt": "Observa la fotografía y habla durante ~1 minuto: ¿qué hay en primer plano?, ¿qué están haciendo las personas y el ciclista al otro lado de la calle?, ¿qué tipo de edificios y tiendas se distinguen? y ¿cómo es la luz del día?",
+              "peerTip": "En pareja: el otro oyente debe adivinar a qué edificio apuntas.",
+              "photo": {
+                "src": "assets/b1-preliminary/speaking-b-crosswalk.jpg",
+                "alt": "Cruce peatonal urbano con franjas blancas anchas en primer plano; al otro lado esperan peatones junto a un semáforo y entrada de metro, un ciclista, un auto oscuro y edificios con tiendas iluminadas.",
+                "author": "Daryan Shamkhali (daryan)",
+                "license": "CC0 1.0 (Dominio público)",
+                "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+                "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tokyo_crosswalk_(Unsplash).jpg"
+              },
+              "humanReviewStatus": "pending"
             },
             {
               "id": "b1mb-s3",
               "part": "P3 · Decisión en pareja (4 min · simulación)",
               "prompt": "Simulación individual: organiza un viaje de fin de semana comparando tren, bus nocturno y bicicleta. Propón la mejor opción considerando tiempo, costo y comodidad.",
-              "peerTip": "Con otra persona: negocien una condición usando «as long as» o «instead of»."
+              "peerTip": "Con otra persona: negocien una condición usando «as long as» o «instead of».",
+              "humanReviewStatus": "pending"
             },
             {
               "id": "b1mb-s4",
               "part": "P4 · Conversación general (3 min)",
               "prompt": "Responde: What makes a trip memorable for you? How can travelers reduce waste while visiting a new city?",
-              "peerTip": "En pareja: comparen dos ideas y resuman un acuerdo final."
+              "peerTip": "En pareja: comparen dos ideas y resuman un acuerdo final.",
+              "humanReviewStatus": "pending"
             }
           ]
         }
@@ -3342,5 +3864,34 @@
       ],
       "humanReviewNote": "Speaking y Writing requieren criterio comunicativo: en la plataforma se registran como «Pendiente de revisión humana» hasta que un docente, tutor o compañero confirme la evaluación."
     }
-  }
+  },
+  "modality": "B1 Preliminary (adultos / general)",
+  "officialFormat": {
+    "reading": {
+      "parts": 6,
+      "questions": 32,
+      "minutes": 45,
+      "weightPct": 25
+    },
+    "writing": {
+      "parts": 2,
+      "questions": 2,
+      "minutes": 45,
+      "weightPct": 25
+    },
+    "listening": {
+      "parts": 4,
+      "questions": 25,
+      "minutes": 30,
+      "playsInExam": 2,
+      "weightPct": 25
+    },
+    "speaking": {
+      "parts": 4,
+      "questions": 4,
+      "minutes": 12,
+      "weightPct": 25
+    }
+  },
+  "expiryPolicy": "En modo simulacro cada prueba guarda su marca de vencimiento absoluta (deadlineAt). Recargar o cambiar de pestaña no reinicia el reloj. Si la página se cierra y se reabre después del vencimiento, la prueba se marca automáticamente como entregada por tiempo agotado, se bloquea la edición y se corrige únicamente con las respuestas guardadas antes de vencer."
 }
