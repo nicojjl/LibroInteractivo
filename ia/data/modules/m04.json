@@ -45,6 +45,13 @@
           }
         },
         {
+          "heading": "Caso ejecutable: inicial, diff convincente con regresión y corregido",
+          "paragraphs": [
+            "En ia/data/laboratorios/w2-ticket-regresion.json se entrega el ticket ambiguo de NotaClave con tres versiones ejecutables de buscarNotas(notas, q): (1) inicial pierde el guion y confunde 'ERR 42' con 'ERR-42'; (2) incorrecto luce más breve y arregla 'ERR-42', pero elimina la normalización de tildes ('cafe'→[]) y devuelve [] para consulta vacía; (3) corregido preserva todas las invariantes sin mutar el arreglo fuente.",
+            "Ejecuta node tools/test-ia-w2-regresion.mjs para verificar cómo la suite detecta la regresión aunque el diff parezca convincente."
+          ]
+        },
+        {
           "heading": "Práctica guiada: elige el criterio verificable",
           "widget": {
             "type": "decision-scenario",

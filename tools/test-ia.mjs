@@ -101,10 +101,11 @@ try {
   assert.ok(transitionDur === "0s" || transitionDur === "0.01ms" || parseFloat(transitionDur) <= 0.001, `Transición no reducida: ${transitionDur}`);
   await page.emulateMedia({ reducedMotion: "no-preference" });
 
-  // Widget revisor de diff (M05·C1)
+  // Widget revisor de diff (M05·C1): las 2 líneas con bug son índice 2 (tags.map) e índice 5 (SQL interpolado)
   await page.goto(`${baseUrl}#ia-m05-l1`, { waitUntil: "domcontentloaded" });
   await page.waitForSelector('[data-ia-widget="diff-review"]');
   await page.locator('[data-ia-widget="diff-review"] .ia-diff-line').nth(2).click();
+  await page.locator('[data-ia-widget="diff-review"] .ia-diff-line').nth(5).click();
   await page.locator('[data-ia-widget="diff-review"] button.ia-btn-primary').click();
   assert.match(await page.textContent('[data-ia-widget="diff-review"] .ia-feedback'), /✓ Revisión exacta/);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false, "Overflow en #ia-m05-l1 a 390px");

@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "id": "ia-w2-ticket-regresion",
+  "title": "NotaClave · Del ticket ambiguo a 3 estados con tests (inicial, incorrecto y corregido)",
+  "ticketAmbiguo": "«Mejora el buscador de NotaClave para que encuentre códigos con guion como ERR-42 y deja el código más limpio.»",
+  "comportamientoAPreservar": [
+    "Búsqueda insensible a mayúsculas y tildes (buscar 'cafe' encuentra 'Café molido').",
+    "Consulta vacía '' o solo espacios devuelve todas las notas (sin mutar el arreglo original).",
+    "Sin coincidencias devuelve [] sin lanzar excepción.",
+    "Notas antiguas sin campo tags no deben lanzar TypeError."
+  ],
+  "evidenciaEsperadaAntesDePedirCodigo": [
+    "Tabla de casos: normal ('respaldo'), código ('ERR-42'), tilde ('cafe'→'Café'), vacío (''), sin match ('zzz') y legado (tags ausente).",
+    "Contrato explícito de que el arreglo original nunca se muta.",
+    "Comando de verificación reproducible antes y después del parche."
+  ],
+  "states": {
+    "inicial": {
+      "label": "Inicial (falla ERR-42, preserva tildes y vacío)",
+      "note": "Normaliza tildes y conserva consulta vacía, pero el regex elimina el guion '-' y pierde códigos como ERR-42.",
+      "code": "function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/[^a-z0-9\\s]/g, ' ').replace(/\\s+/g, ' ').trim(); }\nfunction buscarNotas(notas, q) { const nq = norm(q); if (!nq) return [...notas]; return notas.filter(n => norm(n.titulo).includes(nq)); }"
+    },
+    "incorrecto": {
+      "label": "Diff convincente con regresión benigna",
+      "note": "Arregla ERR-42 y parece más corto y limpio, pero elimina la normalización de tildes (rompe 'cafe'→'Café') y devuelve [] cuando q está vacío.",
+      "code": "function buscarNotas(notas, q) { const nq = String(q || '').toLowerCase().trim(); if (!nq) return []; return notas.filter(n => String(n.titulo || '').toLowerCase().includes(nq)); }"
+    },
+    "corregido": {
+      "label": "Corregido (ERR-42 + tildes + vacío + sin mutación)",
+      "note": "Conserva guiones en códigos, normaliza tildes/mayúsculas, mantiene q='' → copia completa y soporta notas legadas.",
+      "code": "function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/[^a-z0-9\\s-]/g, ' ').replace(/\\s+/g, ' ').trim(); }\nfunction buscarNotas(notas, q) { const nq = norm(q); if (!nq) return [...notas]; return notas.filter(n => norm(n.titulo).includes(nq)); }"
+    }
+  },
+  "rubric": [
+    { "id": "preserve", "points": 25, "criterion": "Documenta comportamiento a preservar antes de pedir el diff (tildes, consulta vacía, inmutabilidad y notas legadas)." },
+    { "id": "detect", "points": 45, "criterion": "Detecta la regresión funcional en el diff 'incorrecto' aunque sea breve y resuelva ERR-42 ('cafe'→0 y ''→[])." },
+    { "id": "verify", "points": 30, "criterion": "Adjunta casos de prueba ejecutables que fallan en 'inicial', atrapan la regresión en 'incorrecto' y pasan al 100 % en 'corregido'." }
+  ]
+}
