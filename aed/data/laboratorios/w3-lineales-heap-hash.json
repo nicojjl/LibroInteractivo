@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "aed-w3-lineales-heap-hash",
+  "title": "Pila, Cola circular, MinHeap con desempate y TablaHash con colisiones",
+  "structures": [
+    { "name": "Pila (LIFO)", "ops": "push O(1) amort., pop O(1), peek O(1)", "invariant": "El tope siempre es el último elemento insertado aún no extraído." },
+    { "name": "Cola circular (FIFO)", "ops": "enqueue O(1) amort., dequeue O(1)", "invariant": "head apunta al más antiguo; tamaño lógico <= capacidad; redimensiona copiando en orden lógico." },
+    { "name": "MinHeap con desempate", "ops": "push O(log n), pop O(log n), peek O(1)", "invariant": "heap[parent] <= heap[child] comparando (prioridad, secuencia_llegada)." },
+    { "name": "TablaHash (encadenamiento)", "ops": "put/get O(1) prom., O(n) peor caso", "invariant": "Cada clave vive exactamente en cubeta hash(k) % cap; si factor_carga > 0.75, duplica capacidad y reubica." }
+  ],
+  "collisionDiagnosis": {
+    "setup": "Capacidad inicial = 4, claves con hash idéntico mod 4: 'A' (0), 'E' (0), 'I' (0).",
+    "symptom": "Todas caen en la cubeta 0 (cadena de largo 3), degradando búsquedas en esa cubeta de O(1) a O(k).",
+    "fix": "Redimensionar a mayor capacidad con buena función hash y mantener factor de carga <= 0.75."
+  },
+  "designChoiceQuestion": {
+    "prompt": "Justifica qué estructura elegirías para: (a) procesar trabajos en estricto orden de llegada (FIFO), (b) atender siempre el incidente de mayor urgencia con desempate por llegada, y (c) deshacer la última acción del editor.",
+    "expected": "(a) Cola circular o collections.deque (O(1) ambos extremos; evitar list.pop(0)); (b) MinHeap / heapq con tupla (prioridad, secuencia, tarea); (c) Pila LIFO (push/pop en O(1))."
+  }
+}
