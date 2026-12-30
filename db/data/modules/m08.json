@@ -104,6 +104,13 @@
             "Atomicidad: todo o nada (ROLLBACK). Consistencia: la transacción deja vigentes todas las restricciones (PK, UNIQUE, CHECK, FK). Aislamiento: otras conexiones no ven tus cambios sin confirmar. Durabilidad: tras COMMIT, el registro se sincroniza en disco (o diario WAL) para sobrevivir a un reinicio.",
             "Traza temporal con dos sesiones (distinción ejecutado vs. simulación pedagógica): en `sql-wasm.js` (`:memory:`), dos instancias `SQL.Database()` son aisladas en memoria y permiten verificar `BEGIN`/`INSERT`/`ROLLBACK` independientes (verificado en `tools/test-db-profundizacion.mjs`). En cambio, la contención de bloqueo de escritura entre dos conexiones sobre un MISMO archivo en disco (SQLite en modo rollback journal o WAL) se presenta aquí como simulación pedagógica: T1 `S1: BEGIN; UPDATE stock=5` → T2 `S2: SELECT stock` lee el valor previo confirmado (`10`) → T3 `S1: COMMIT` → T4 `S2: SELECT stock` ya observa `5`. En SQLite solo un escritor modifica el archivo a la vez (a diferencia de motores MVCC con múltiples escritores por fila como PostgreSQL)."
           ]
+        },
+        {
+          "heading": "Con/sin transacción, bloqueo real, restauración y Relacional vs. Documento",
+          "paragraphs": [
+            "En db/data/laboratorios/w5-aislamiento-bloqueos-nosql.json y tools/test-db-w5-sesiones.py se ejecuta el caso real con dos conexiones SQLite sobre archivo WAL: (1) sin transacción, acreditar +150 antes de fallar CHECK deja stock total 270; con BEGIN/ROLLBACK se conserva (100, 20); (2) S2 lee 100 mientras S1 no confirma, recibe 'database is locked' al intentar escribir y lee 55 tras COMMIT; (3) conn.backup() pasa PRAGMA integrity_check y restaura (55, 20).",
+            "Relacional vs. documento para el mismo requisito (ordenes + ítems con precio histórico): el esquema relacional evita duplicar correos del proveedor y asegura FK/ACID multi-tabla; el documento lee la orden completa en un acceso sin JOIN, pero exige cuidado si replica atributos mutables (ej. correo) y usa índices únicos parciales o transacciones multi-documento para invariantes globales. El laboratorio global #db-laboratorio sigue retirado por decisión de producto."
+          ]
         }
       ],
       "quiz": [

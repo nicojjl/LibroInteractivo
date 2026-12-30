@@ -167,12 +167,12 @@ try {
   let overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
   assert.equal(overflow, false, "Overflow horizontal en #db-bienvenida a 390px");
 
-  // Lección + quiz + completar + recarga
+  // Lección + quiz + completar + recarga (selecciona por texto correcto, independiente del barajado)
   const m01q = loadJson("db/data/modules/m01.json").lessons[0].quiz[0];
-  const ansIdx = m01q.options.findIndex((o) => o.id === m01q.answer);
+  const ansText = m01q.options.find((o) => o.id === m01q.answer).text;
   await page.goto(`${baseUrl}#db-m01-l1`, { waitUntil: "domcontentloaded" });
   await page.waitForSelector(".db-quiz-card");
-  await page.locator(".db-quiz-card").first().locator(".db-quiz-opt").nth(ansIdx).click();
+  await page.locator(".db-quiz-card").first().locator(".db-quiz-opt", { hasText: ansText }).click();
   assert.match(await page.locator(".db-quiz-card").first().locator(".db-feedback").textContent(), /✓ Correcto/);
   await page.locator(".db-nav-footer button.db-btn-primary").click();
   await page.waitForFunction(() => JSON.parse(localStorage.getItem("pybook_db_progress_v1") || "[]").includes("db-m01-l1"));
@@ -181,19 +181,16 @@ try {
   await page.waitForSelector(".db-nav-footer button.db-btn-primary");
   assert.match(await page.locator(".db-nav-footer button.db-btn-primary").textContent(), /Completada ✓/);
 
-  // Laboratorio SQLite (draft persistence en pybook_db_lab_v1 sin tocar otros cursos)
+  // Laboratorio SQLite global retirado por decisión de producto (no debe reintroducirse #db-sql-editor)
   await page.goto(`${baseUrl}#db-laboratorio`, { waitUntil: "domcontentloaded" });
-  await page.waitForSelector("#db-sql-editor");
+  await page.waitForSelector("h1");
+  assert.match(await page.textContent("main"), /laboratorio en navegador fue retirado/i);
+  assert.equal(await page.locator("#db-sql-editor").count(), 0, "No debe reintroducirse el laboratorio global retirado");
   overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
   assert.equal(overflow, false, "Overflow horizontal en #db-laboratorio a 390px");
-  await page.fill("#db-sql-editor", "SELECT sku, nombre FROM productos;");
-  await page.waitForFunction(() => {
-    const st = JSON.parse(localStorage.getItem("pybook_db_lab_v1") || "{}");
-    return st?.drafts?.["taller-base"] === "SELECT sku, nombre FROM productos;";
-  });
-  // Verificar que existe el escenario transacciones-stock y se puede cambiar
-  await page.selectOption("#db-scenario-select", "transacciones-stock");
-  await page.waitForFunction(() => JSON.parse(localStorage.getItem("pybook_db_lab_v1") || "{}").scenarioId === "transacciones-stock");
+  // Verificar que el progreso de la lección completada sigue intacto al visitar la ruta retirada
+  const persisted = await page.evaluate(() => JSON.parse(localStorage.getItem("pybook_db_progress_v1") || "[]"));
+  assert.ok(persisted.includes("db-m01-l1"), "El progreso guardado debe conservarse tras visitar #db-laboratorio");
   // Capturas 390px si se solicita
   if (process.env.SAVE_DB_SHOTS) {
     fs.mkdirSync(process.env.SAVE_DB_SHOTS, { recursive: true });
@@ -204,7 +201,7 @@ try {
     await page.screenshot({ path: path.join(process.env.SAVE_DB_SHOTS, "db-bienvenida-coal-390.png"), fullPage: true });
     await page.evaluate(() => document.documentElement.setAttribute("data-theme", "paper"));
     await page.goto(`${baseUrl}#db-laboratorio`, { waitUntil: "domcontentloaded" });
-    await page.waitForSelector("#db-sql-editor");
+    await page.waitForSelector("h1");
     await page.screenshot({ path: path.join(process.env.SAVE_DB_SHOTS, "db-lab-390.png"), fullPage: true });
   }
 

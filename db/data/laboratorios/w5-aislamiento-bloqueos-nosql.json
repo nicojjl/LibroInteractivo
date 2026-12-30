@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "id": "db-w5-aislamiento-bloqueos-nosql",
+  "title": "Dos sesiones controladas, con/sin transacción, recuperación y Relacional vs. Documento",
+  "linksToExistingM08": {
+    "lesson": "db/data/modules/m08.json (db-m08-l1, db-m08-l2)",
+    "exam": "db/data/exams.json (db-m08-examen)",
+    "recoveredExercise": "db/data/ejercicios-recuperados.json (rec-transaccion-stock)",
+    "existingTests": ["tools/test-db-profundizacion.mjs", "tools/test-db-recuperados.mjs"]
+  },
+  "retiredLabPolicy": "El laboratorio global #db-laboratorio permanece retirado por decisión de producto. Toda la verificación de dos sesiones se ejecuta en pruebas reproducibles locales (tools/test-db-w5-sesiones.py).",
+  "withVsWithoutTransaction": {
+    "scenario": "Transferir 150 desde Bodega Central (stock=100, CHECK stock>=0) a Taller Norte (stock=20).",
+    "withoutTransactionResult": "Si se acredita Taller Norte (+150 → 170) antes de descontar Bodega Central (-150 → falla CHECK), quedan 100 y 170 (stock total inventado = 270 en vez de 120).",
+    "withTransactionResult": "Con BEGIN ... ROLLBACK, al fallar CHECK se revierte también el +150 y el total permanece intacto en (100, 20) = 120."
+  },
+  "twoSessionsWal": {
+    "steps": [
+      "S1 ejecuta BEGIN IMMEDIATE y UPDATE stock = 5 WHERE id = 1 (sin COMMIT).",
+      "S2 (en modo WAL) ejecuta SELECT stock WHERE id = 1 → lee la última instantánea confirmada (10), sin lectura sucia.",
+      "S2 intenta UPDATE stock = 8 WHERE id = 1 con busy_timeout corto → recibe OperationalError: database is locked.",
+      "S1 ejecuta COMMIT → ahora S2 lee 5 y puede completar su propia escritura en orden."
+    ]
+  },
+  "backupRestore": {
+    "method": "Copia consistente en caliente mediante SQLite Online Backup API (conn.backup()) hacia un archivo independiente, verificación de integridad (PRAGMA integrity_check) y restauración tras simular pérdida del archivo principal.",
+    "invariant": "Todas las filas confirmadas antes del respaldo coinciden exactamente tras restaurar."
+  },
+  "relationalVsDocument": {
+    "requirement": "Registrar una orden de Taller Nexo con sus ítems (precio histórico) y poder consultar: (a) una orden completa por código, (b) cuánto se ha vendido de un producto entre todas las órdenes, (c) actualizar el correo de un proveedor.",
+    "relational": {
+      "schema": "ordenes(id, codigo, estado) + orden_items(orden_id, nro_linea, producto_id, cantidad, precio_unitario_historico) + productos(id, proveedor_id, ...) + proveedores(id, correo)",
+      "strengths": "Integridad referencial nativa, actualización de correo en 1 sola fila, agregaciones por producto sin escanear arreglos embebidos y transacciones ACID multi-tabla.",
+      "tradeoffs": "Reconstruir la orden completa requiere JOIN entre ordenes y orden_items."
+    },
+    "document": {
+      "schema": "{ _id: 'OT-001', estado: 'ABIERTA', items: [{ productoId: 1, sku: 'EL-101', cantidad: 1, precioHistorico: 65000 }], proveedorSnapshot: { nombre: 'ElectroRed' } }",
+      "strengths": "Lectura de la orden completa en 1 solo acceso sin JOIN; estructura natural para congelar ítems históricos.",
+      "tradeoffs": "Si se duplica el correo del proveedor en cada documento, actualizarlo obliga a reescribir múltiples documentos (riesgo de inconsistencia). Exige partialFilterExpression o transacciones multi-documento para invariantes globales."
+    }
+  }
+}
