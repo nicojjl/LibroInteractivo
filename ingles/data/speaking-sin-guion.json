@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "id": "ingles-speaking-sin-guion",
   "title": "Speaking sin guion: metas y restricciones asimétricas, repregunta y rúbrica",
   "assessmentPolicy": {
@@ -10,39 +10,136 @@
   },
   "scenarios": [
     {
+      "id": "spk-a1-cafe-order",
+      "level": "A1",
+      "goal": "Pedir una bebida y confirmar un precio y horario de cierre.",
+      "participantA": {
+        "role": "Cliente",
+        "constraint": "Solo tiene $5 y no puede tomar café después de las 17:00."
+      },
+      "participantB": {
+        "role": "Barista",
+        "constraint": "El té cuesta $3, el café $4 y la tienda cierra a las 17:30."
+      },
+      "followUpQuestion": "Repregunta nueva: 'Do you want to sit inside or take it away, and can you pay by card?'",
+      "practiceMode": "Grabación voluntaria (sin envío externo) o práctica en pareja.",
+      "revealModelAfterAttempt": true,
+      "posteriorModel": "A: 'Hello, can I have a tea, please? How much is it?' B: 'It is three dollars. We close at 5:30.' A: 'Great, thank you!'",
+      "rubric": [
+        "Formula pedido y pregunta de precio",
+        "Respeta presupuesto y hora",
+        "Responde a la repregunta nueva"
+      ]
+    },
+    {
       "id": "spk-a2-appointment",
       "level": "A2",
       "goal": "Acordar un horario válido para revisar una tarea grupal.",
-      "participantA": { "role": "Estudiante A", "constraint": "Solo puede el martes antes de las 15:00 o el jueves después de las 17:00." },
-      "participantB": { "role": "Estudiante B", "constraint": "Tiene laboratorio el martes por la mañana y trabaja el jueves hasta las 18:00." },
+      "participantA": {
+        "role": "Estudiante A",
+        "constraint": "Solo puede el martes antes de las 15:00 o el jueves después de las 17:00."
+      },
+      "participantB": {
+        "role": "Estudiante B",
+        "constraint": "Tiene laboratorio el martes por la mañana y trabaja el jueves hasta las 18:00."
+      },
       "practiceMode": "Grabación voluntaria (sin envío externo) o práctica en vivo con otra persona.",
       "revealModelAfterAttempt": true,
       "posteriorModel": "A: 'Are you free on Tuesday morning?' B: 'No, I have a lab. What about Thursday at 18:30?' A: 'That works for me!'",
-      "rubric": ["Cumple su restricción horaria", "Formula y responde una pregunta clara", "Confirma el acuerdo final"]
+      "rubric": [
+        "Cumple su restricción horaria",
+        "Formula y responde una pregunta clara",
+        "Confirma el acuerdo final"
+      ],
+      "followUpQuestion": "Repregunta nueva: 'If Thursday at 18:30 is full in the library, where else can you meet and how will you confirm?'"
+    },
+    {
+      "id": "spk-b1-return-item",
+      "level": "B1",
+      "goal": "Solicitar el cambio o reembolso de un teclado defectuoso con boleta parcial.",
+      "participantA": {
+        "role": "Comprador",
+        "constraint": "Perdió la caja original pero conserva el comprobante digital del 12 de octubre."
+      },
+      "participantB": {
+        "role": "Atención al cliente",
+        "constraint": "Solo ofrece cambio inmediato si hay comprobante y stock; sin caja exige nota del técnico."
+      },
+      "followUpQuestion": "Repregunta nueva: 'If the replacement model is out of stock until Monday, would you accept store credit or prefer waiting?'",
+      "practiceMode": "Grabación voluntaria (local) o diálogo en pareja (2 min).",
+      "revealModelAfterAttempt": true,
+      "posteriorModel": "A: 'I have the digital receipt from October 12, though not the box. Can we arrange a replacement?' B: 'A technician will check it first; would you wait until Monday or take credit?'",
+      "rubric": [
+        "Explica problema y restricción",
+        "Negocia condición alternativa",
+        "Responde con claridad a la repregunta"
+      ]
     },
     {
       "id": "spk-b2-deadline",
       "level": "B2",
       "goal": "Negociar una extensión parcial de 48 horas frente a una fecha fija.",
-      "participantA": { "role": "Líder de equipo", "constraint": "Debe defender la entrega final porque el cliente ya agendó la demo el viernes." },
-      "participantB": { "role": "Coordinador técnico", "constraint": "La integración de pagos falló en pruebas y no puede garantizar seguridad antes del jueves." },
+      "participantA": {
+        "role": "Líder de equipo",
+        "constraint": "Debe defender la entrega final porque el cliente ya agendó la demo el viernes."
+      },
+      "participantB": {
+        "role": "Coordinador técnico",
+        "constraint": "La integración de pagos falló en pruebas y no puede garantizar seguridad antes del jueves."
+      },
       "followUpQuestion": "Repregunta obligatoria: 'If we delay payments by 48 hours, what concrete risk remains for Friday's demo and how will you show it honestly?'",
       "practiceMode": "Grabación voluntaria (local) o diálogo en pareja cronometrado (2–3 min).",
       "revealModelAfterAttempt": true,
       "posteriorModel": "B: 'We can ship the core booking flow by Thursday and isolate payments behind a local stub for Friday's demo, while completing the security check on Monday.'",
-      "rubric": ["Mantiene su restricción sin ceder todo", "Justifica concesiones ante la repregunta", "Propone alternativa comprobable"]
+      "rubric": [
+        "Mantiene su restricción sin ceder todo",
+        "Justifica concesiones ante la repregunta",
+        "Propone alternativa comprobable"
+      ]
     },
     {
       "id": "spk-c1-policy",
       "level": "C1",
       "goal": "Acordar una política de trabajo híbrido conciliando flexibilidad y cobertura presencial.",
-      "participantA": { "role": "Representante de soporte", "constraint": "Los incidentes en hardware exigen presencia física al menos 3 días por semana." },
-      "participantB": { "role": "Representante de desarrollo", "constraint": "Dos integrantes viven a 90 minutos y la rotación subió tras exigir asistencia diaria." },
+      "participantA": {
+        "role": "Representante de soporte",
+        "constraint": "Los incidentes en hardware exigen presencia física al menos 3 días por semana."
+      },
+      "participantB": {
+        "role": "Representante de desarrollo",
+        "constraint": "Dos integrantes viven a 90 minutos y la rotación subió tras exigir asistencia diaria."
+      },
       "followUpQuestion": "Repregunta obligatoria: 'How would your compromise avoid creating a two-tier team where remote staff feel excluded from key decisions?'",
       "practiceMode": "Grabación voluntaria o debate con evaluador humano (3–4 min).",
       "revealModelAfterAttempt": true,
       "posteriorModel": "B: 'We could set rotating on-site days tied to hardware labs, while keeping every design decision documented asynchronously so remote members have equal input.'",
-      "rubric": ["Usa matiz y registro profesional (hedging)", "Responde a la repregunta con criterio operativo", "Cierra con criterios medibles de revisión"]
+      "rubric": [
+        "Usa matiz y registro profesional (hedging)",
+        "Responde a la repregunta con criterio operativo",
+        "Cierra con criterios medibles de revisión"
+      ]
+    },
+    {
+      "id": "spk-c2-panel-rebuttal",
+      "level": "C2",
+      "goal": "Responder a una objeción inesperada durante un panel sobre gobernanza de datos.",
+      "participantA": {
+        "role": "Moderador crítico",
+        "constraint": "Cuestiona que el consentimiento informado sea suficiente cuando los usuarios no leen términos largos."
+      },
+      "participantB": {
+        "role": "Panelista técnico",
+        "constraint": "Debe defender transparencia práctica sin caer en regulación excesiva que frene proyectos pequeños."
+      },
+      "followUpQuestion": "Repregunta nueva: 'What concrete signal would persuade you that your lightweight safeguard failed and stronger oversight is warranted?'",
+      "practiceMode": "Grabación voluntaria o debate evaluado por persona (4 min).",
+      "revealModelAfterAttempt": true,
+      "posteriorModel": "B: 'You are right that dense legal text rarely informs anyone; layered plain-language defaults work far better, with mandatory escalation triggered the moment opt-out rates or complaint patterns spike.'",
+      "rubric": [
+        "Reconoce matiz de la objeción",
+        "Formula criterio verificable ante la repregunta",
+        "Mantiene registro preciso y fluido"
+      ]
     }
   ]
 }

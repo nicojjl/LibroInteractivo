@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "id": "ingles-writing-revision-graduada",
   "title": "Writing graduado con propósito, destinatario, ejemplo parcial y revisión humana",
   "feedbackPolicy": {
@@ -8,13 +8,76 @@
   },
   "tasks": [
     {
+      "id": "wr-a1-invitation",
+      "level": "A1",
+      "purpose": "Invitar a un compañero a estudiar en la biblioteca",
+      "recipient": "Compañero de curso (cercano y claro)",
+      "wordRange": [
+        30,
+        50
+      ],
+      "requiredPoints": [
+        "greeting",
+        "day and time",
+        "place",
+        "question to confirm"
+      ],
+      "workflow": [
+        "draft_v1",
+        "criteria_review",
+        "partial_example_comments",
+        "rewrite_v2",
+        "full_model"
+      ],
+      "partialExample": {
+        "text": "Hi! Come study library tomorrow.",
+        "comments": [
+          "Falta la hora exacta de encuentro (ej. 'at 4 p.m.').",
+          "Falta preposición 'to the' ('study at the library').",
+          "Falta pregunta final para confirmar y tu nombre."
+        ]
+      },
+      "fullModel": "Hi Sam! Do you want to study at the library tomorrow at 4 p.m.? We can review Unit 2 together. Are you free? Best, Ana",
+      "rubric": [
+        {
+          "id": "content",
+          "label": "Cumplimiento de consigna y puntos requeridos",
+          "max": 5
+        },
+        {
+          "id": "register",
+          "label": "Adecuación de propósito, destinatario y registro",
+          "max": 5
+        },
+        {
+          "id": "cohesion",
+          "label": "Cohesión, estructura y precisión lingüística",
+          "max": 5
+        }
+      ]
+    },
+    {
       "id": "wr-a2-reschedule",
       "level": "A2",
       "purpose": "Reprogramar una consulta médica por conflicto de horario",
       "recipient": "Recepcionista de clínica (registro cordial sencillo)",
-      "wordRange": [50, 70],
-      "requiredPoints": ["greeting", "original day", "new option", "closing"],
-      "workflow": ["draft_v1", "criteria_review", "partial_example_comments", "rewrite_v2", "full_model"],
+      "wordRange": [
+        50,
+        70
+      ],
+      "requiredPoints": [
+        "greeting",
+        "original day",
+        "new option",
+        "closing"
+      ],
+      "workflow": [
+        "draft_v1",
+        "criteria_review",
+        "partial_example_comments",
+        "rewrite_v2",
+        "full_model"
+      ],
       "partialExample": {
         "text": "Hi, I cannot go on Tuesday. Can we change?",
         "comments": [
@@ -23,16 +86,47 @@
           "Falta cierre y nombre para que la clínica identifique tu reserva."
         ]
       },
-      "fullModel": "Hello, I have an appointment on Tuesday at 10:00, but I cannot attend because of a class. Could we move it to Thursday afternoon instead? Thank you very much. Best regards, Camila"
+      "fullModel": "Hello, I have an appointment on Tuesday at 10:00, but I cannot attend because of a class. Could we move it to Thursday afternoon instead? Thank you very much. Best regards, Camila",
+      "rubric": [
+        {
+          "id": "content",
+          "label": "Cumplimiento de consigna y puntos requeridos",
+          "max": 5
+        },
+        {
+          "id": "register",
+          "label": "Adecuación de propósito, destinatario y registro",
+          "max": 5
+        },
+        {
+          "id": "cohesion",
+          "label": "Cohesión, estructura y precisión lingüística",
+          "max": 5
+        }
+      ]
     },
     {
       "id": "wr-b1-booking-change",
       "level": "B1",
       "purpose": "Responder a un correo de cambio en una reserva de sala",
       "recipient": "Coordinador de biblioteca (neutro/formal)",
-      "wordRange": [90, 110],
-      "requiredPoints": ["acknowledge change", "confirm attendance", "request projector", "ask cancellation policy"],
-      "workflow": ["draft_v1", "criteria_review", "partial_example_comments", "rewrite_v2", "full_model"],
+      "wordRange": [
+        90,
+        110
+      ],
+      "requiredPoints": [
+        "acknowledge change",
+        "confirm attendance",
+        "request projector",
+        "ask cancellation policy"
+      ],
+      "workflow": [
+        "draft_v1",
+        "criteria_review",
+        "partial_example_comments",
+        "rewrite_v2",
+        "full_model"
+      ],
       "partialExample": {
         "text": "Thanks for your email about the room. I still want the room next Monday. Also I need a projector for my group.",
         "comments": [
@@ -41,16 +135,47 @@
           "Falta una pregunta cortés ('Could you confirm whether...?')."
         ]
       },
-      "fullModel": "Dear Coordinator, Thank you for letting me know about the room change for next Monday. I would like to confirm that our group will still attend the session at the new time. Could you please check whether the room has a projector available, as we need to share slides? Finally, I would appreciate it if you could confirm the cancellation policy in case one of our members is ill. Many thanks for your help. Best regards, Diego"
+      "fullModel": "Dear Coordinator, Thank you for letting me know about the room change for next Monday. I would like to confirm that our group will still attend the session at the new time. Could you please check whether the room has a projector available, as we need to share slides? Finally, I would appreciate it if you could confirm the cancellation policy in case one of our members is ill. Many thanks for your help. Best regards, Diego",
+      "rubric": [
+        {
+          "id": "content",
+          "label": "Cumplimiento de consigna y puntos requeridos",
+          "max": 5
+        },
+        {
+          "id": "register",
+          "label": "Adecuación de propósito, destinatario y registro",
+          "max": 5
+        },
+        {
+          "id": "cohesion",
+          "label": "Cohesión, estructura y precisión lingüística",
+          "max": 5
+        }
+      ]
     },
     {
       "id": "wr-b2-proposal",
       "level": "B2",
       "purpose": "Proponer horarios híbridos de estudio comparando ventajas y límites",
       "recipient": "Dirección académica (formal)",
-      "wordRange": [150, 190],
-      "requiredPoints": ["clear stance", "two arguments", "counterargument/limit", "concrete trial"],
-      "workflow": ["draft_v1", "criteria_review", "partial_example_comments", "rewrite_v2", "full_model"],
+      "wordRange": [
+        150,
+        190
+      ],
+      "requiredPoints": [
+        "clear stance",
+        "two arguments",
+        "counterargument/limit",
+        "concrete trial"
+      ],
+      "workflow": [
+        "draft_v1",
+        "criteria_review",
+        "partial_example_comments",
+        "rewrite_v2",
+        "full_model"
+      ],
       "partialExample": {
         "text": "Hybrid study rooms are better because students live far away. Everyone prefers them and we should change all rooms immediately.",
         "comments": [
@@ -59,7 +184,123 @@
           "Falta una propuesta acotada y medible (ej. piloto de 4 semanas en 2 salas)."
         ]
       },
-      "fullModel": "Dear Academic Office, I am writing to propose piloting hybrid booking slots in two study rooms next semester. Many students commute over an hour, so remote participation would reduce missed group sessions and widen access for part-time learners. At the same time, hybrid setups carry practical limits: reliable microphones are essential, and mixed discussions can feel uneven without clear turn-taking norms. Rather than converting every space at once, a four-week trial using Room A and Room B would let us gather attendance data and student feedback before scaling up. I would be glad to share a brief plan and evaluation criteria at your convenience. Yours sincerely, Sofía Herrera"
+      "fullModel": "Dear Academic Office, I am writing to propose piloting hybrid booking slots in two study rooms next semester. Many students commute over an hour, so remote participation would reduce missed group sessions and widen access for part-time learners. At the same time, hybrid setups carry practical limits: reliable microphones are essential, and mixed discussions can feel uneven without clear turn-taking norms. Rather than converting every space at once, a four-week trial using Room A and Room B would let us gather attendance data and student feedback before scaling up. I would be glad to share a brief plan and evaluation criteria at your convenience. Yours sincerely, Sofía Herrera",
+      "rubric": [
+        {
+          "id": "content",
+          "label": "Cumplimiento de consigna y puntos requeridos",
+          "max": 5
+        },
+        {
+          "id": "register",
+          "label": "Adecuación de propósito, destinatario y registro",
+          "max": 5
+        },
+        {
+          "id": "cohesion",
+          "label": "Cohesión, estructura y precisión lingüística",
+          "max": 5
+        }
+      ]
+    },
+    {
+      "id": "wr-c1-memo-tradeoffs",
+      "level": "C1",
+      "purpose": "Redactar un memorando ejecutivo comparando dos estrategias de mantenimiento técnico",
+      "recipient": "Comité de operaciones (formal y preciso)",
+      "wordRange": [
+        200,
+        250
+      ],
+      "requiredPoints": [
+        "context",
+        "comparison of two options",
+        "risk mitigation",
+        "weighted recommendation"
+      ],
+      "workflow": [
+        "draft_v1",
+        "criteria_review",
+        "partial_example_comments",
+        "rewrite_v2",
+        "full_model"
+      ],
+      "partialExample": {
+        "text": "We should obviously use Option B because it is cheaper and everyone knows Option A fails sometimes.",
+        "comments": [
+          "El tono es demasiado categórico ('obviously', 'everyone knows') para un memorando C1.",
+          "No presenta métricas comparables ni criterios explícitos (costo, riesgo, tiempo de indisponibilidad).",
+          "Carece de mitigación de riesgos o plan de reversión para la recomendación."
+        ]
+      },
+      "fullModel": "To: Operations Committee. Subject: Maintenance Window Options. While Option A minimizes disruption through rolling updates, it doubles engineering overhead across two consecutive weekends. Conversely, Option B lowers direct costs by roughly twenty percent, yet concentrates outage risk into a single Saturday window. On balance, I would recommend piloting Option B only if automated backups and a tested thirty-minute rollback checklist are verified in advance; otherwise, the operational exposure outweighs the short-term saving. Should the committee agree, we can run a dry rehearsal next Wednesday and confirm the final date on Friday. Kind regards, Martín Silva",
+      "rubric": [
+        {
+          "id": "content",
+          "label": "Cumplimiento de consigna y puntos requeridos",
+          "max": 5
+        },
+        {
+          "id": "register",
+          "label": "Adecuación de propósito, destinatario y registro",
+          "max": 5
+        },
+        {
+          "id": "cohesion",
+          "label": "Cohesión, estructura y precisión lingüística",
+          "max": 5
+        }
+      ]
+    },
+    {
+      "id": "wr-c2-editorial-response",
+      "level": "C2",
+      "purpose": "Responder con matiz a una columna que critica las evaluaciones automatizadas en educación",
+      "recipient": "Editor y lectores de revista educativa (registro ensayístico)",
+      "wordRange": [
+        240,
+        290
+      ],
+      "requiredPoints": [
+        "concede valid point",
+        "nuanced distinction",
+        "evidence-based qualification",
+        "measured conclusion"
+      ],
+      "workflow": [
+        "draft_v1",
+        "criteria_review",
+        "partial_example_comments",
+        "rewrite_v2",
+        "full_model"
+      ],
+      "partialExample": {
+        "text": "The article is completely wrong because automated tests are fast and save teachers time. Critics just fear technology.",
+        "comments": [
+          "Ataca al autor ('fear technology') en lugar de responder al argumento con concesión razonada.",
+          "No distingue entre verificar hechos observables y evaluar razonamiento abierto.",
+          "Carece de conclusión matizada y de registro propio de nivel C2."
+        ]
+      },
+      "fullModel": "Sir, Ms. Patel rightly warns against mistaking automated scores for genuine judgement. Where an argument, ethical choice, or nuance of tone is at stake, no script can replace an attentive human reader. Yet dismissing every machine-assisted check risks throwing out a modest but practical gain: automated verification frees instructors from repetitive tallying of verifiable constraints, giving them more—not less—time to scrutinise reasoning, offer tailored feedback, and talk with students about what their errors reveal. The real danger lies not in automation itself, but in presenting its narrow verdicts as comprehensive proof of mastery. Label what is checked automatically, keep open-ended interpretation firmly in human hands, and technology becomes a servant of sound assessment rather than its caricature. Yours faithfully, Elena Rojas",
+      "rubric": [
+        {
+          "id": "content",
+          "label": "Cumplimiento de consigna y puntos requeridos",
+          "max": 5
+        },
+        {
+          "id": "register",
+          "label": "Adecuación de propósito, destinatario y registro",
+          "max": 5
+        },
+        {
+          "id": "cohesion",
+          "label": "Cohesión, estructura y precisión lingüística",
+          "max": 5
+        }
+      ]
     }
-  ]
+  ],
+  "certificationBoundary": "Práctica interna con feedback automático orientativo y revisión humana pendiente; no otorga certificación oficial."
 }

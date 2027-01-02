@@ -15,7 +15,10 @@
         "en_GB-cori-medium"
       ],
       "durationSec": 8.46,
-      "ambient": "subtle-pink-noise-900hz"
+      "ambient": "subtle-pink-noise-900hz",
+      "isTts": true,
+      "origin": "piper-tts-local",
+      "license": "MIT"
     },
     "a2f-l1-2": {
       "id": "a2f-l1-2",
@@ -30,7 +33,10 @@
         "en_GB-cori-medium"
       ],
       "durationSec": 6.43,
-      "ambient": "subtle-pink-noise-900hz"
+      "ambient": "subtle-pink-noise-900hz",
+      "isTts": true,
+      "origin": "piper-tts-local",
+      "license": "MIT"
     },
     "a2f-l1-3": {
       "id": "a2f-l1-3",
@@ -45,7 +51,10 @@
         "en_GB-cori-medium"
       ],
       "durationSec": 7.42,
-      "ambient": "subtle-pink-noise-900hz"
+      "ambient": "subtle-pink-noise-900hz",
+      "isTts": true,
+      "origin": "piper-tts-local",
+      "license": "MIT"
     },
     "a2f-l1-4": {
       "id": "a2f-l1-4",
@@ -60,7 +69,10 @@
         "en_GB-cori-medium"
       ],
       "durationSec": 6.95,
-      "ambient": "subtle-pink-noise-900hz"
+      "ambient": "subtle-pink-noise-900hz",
+      "isTts": true,
+      "origin": "piper-tts-local",
+      "license": "MIT"
     },
     "a2f-l1-5": {
       "id": "a2f-l1-5",
@@ -75,7 +87,10 @@
         "en_GB-cori-medium"
       ],
       "durationSec": 6.77,
-      "ambient": "subtle-pink-noise-900hz"
+      "ambient": "subtle-pink-noise-900hz",
+      "isTts": true,
+      "origin": "piper-tts-local",
+      "license": "MIT"
     },
     "a2f-l2": {
       "id": "a2f-l2",
@@ -89,7 +104,10 @@
         "en_GB-alba-medium"
       ],
       "durationSec": 29.49,
-      "ambient": "subtle-pink-noise-900hz"
+      "ambient": "subtle-pink-noise-900hz",
+      "isTts": true,
+      "origin": "piper-tts-local",
+      "license": "MIT"
     },
     "a2f-l3": {
       "id": "a2f-l3",
@@ -104,7 +122,10 @@
         "en_GB-cori-medium"
       ],
       "durationSec": 37.9,
-      "ambient": "subtle-pink-noise-900hz"
+      "ambient": "subtle-pink-noise-900hz",
+      "isTts": true,
+      "origin": "piper-tts-local",
+      "license": "MIT"
     },
     "a2f-l4-1": {
       "id": "a2f-l4-1",
@@ -118,7 +139,10 @@
         "en_GB-alba-medium"
       ],
       "durationSec": 7.31,
-      "ambient": "subtle-pink-noise-900hz"
+      "ambient": "subtle-pink-noise-900hz",
+      "isTts": true,
+      "origin": "piper-tts-local",
+      "license": "MIT"
     },
     "a2f-l4-2": {
       "id": "a2f-l4-2",
@@ -132,7 +156,10 @@
         "en_GB-alba-medium"
       ],
       "durationSec": 6.74,
-      "ambient": "subtle-pink-noise-900hz"
+      "ambient": "subtle-pink-noise-900hz",
+      "isTts": true,
+      "origin": "piper-tts-local",
+      "license": "MIT"
     },
     "a2f-l4-3": {
       "id": "a2f-l4-3",
@@ -146,7 +173,10 @@
         "en_GB-alba-medium"
       ],
       "durationSec": 5.85,
-      "ambient": "subtle-pink-noise-900hz"
+      "ambient": "subtle-pink-noise-900hz",
+      "isTts": true,
+      "origin": "piper-tts-local",
+      "license": "MIT"
     },
     "a2f-l4-4": {
       "id": "a2f-l4-4",
@@ -160,7 +190,10 @@
         "en_GB-alba-medium"
       ],
       "durationSec": 6.27,
-      "ambient": "subtle-pink-noise-900hz"
+      "ambient": "subtle-pink-noise-900hz",
+      "isTts": true,
+      "origin": "piper-tts-local",
+      "license": "MIT"
     },
     "a2f-l4-5": {
       "id": "a2f-l4-5",
@@ -174,7 +207,10 @@
         "en_GB-alba-medium"
       ],
       "durationSec": 6.56,
-      "ambient": "subtle-pink-noise-900hz"
+      "ambient": "subtle-pink-noise-900hz",
+      "isTts": true,
+      "origin": "piper-tts-local",
+      "license": "MIT"
     },
     "a2f-l5": {
       "id": "a2f-l5",
@@ -189,7 +225,10 @@
         "en_GB-cori-medium"
       ],
       "durationSec": 26.15,
-      "ambient": "subtle-pink-noise-900hz"
+      "ambient": "subtle-pink-noise-900hz",
+      "isTts": true,
+      "origin": "piper-tts-local",
+      "license": "MIT"
     },
     "a1-p1-0": {
       "id": "a1-p1-0",
@@ -205,7 +244,10 @@
         "en_US-libritts_r-medium"
       ],
       "durationSec": 10.11,
-      "ambient": "subtle-pink-noise-900hz"
+      "ambient": "subtle-pink-noise-900hz",
+      "isTts": true,
+      "origin": "piper-tts-local",
+      "license": "MIT"
     },
     "a1-p1-1": {
       "id": "a1-p1-1",
@@ -219,7 +261,10 @@
         "en_GB-alba-medium"
       ],
       "durationSec": 7.68,
-      "ambient": "subtle-pink-noise-900hz"
+      "ambient": "subtle-pink-noise-900hz",
+      "isTts": true,
+      "origin": "piper-tts-local",
+      "license": "MIT"
     },
     "a1-p2": {
       "id": "a1-p2",
@@ -233,7 +278,10 @@
         "en_GB-alba-medium"
       ],
       "durationSec": 12.9,
-      "ambient": "subtle-pink-noise-900hz"
+      "ambient": "subtle-pink-noise-900hz",
+      "isTts": true,
+      "origin": "piper-tts-local",
+      "license": "MIT"
     },
     "a1-p3": {
       "id": "a1-p3",
@@ -250,7 +298,10 @@
         "en_US-libritts_r-medium"
       ],
       "durationSec": 16.09,
-      "ambient": "subtle-pink-noise-900hz"
+      "ambient": "subtle-pink-noise-900hz",
+      "isTts": true,
+      "origin": "piper-tts-local",
+      "license": "MIT"
     },
     "a1-p4": {
       "id": "a1-p4",
@@ -266,7 +317,10 @@
         "en_US-joe-medium"
       ],
       "durationSec": 16.56,
-      "ambient": "subtle-pink-noise-900hz"
+      "ambient": "subtle-pink-noise-900hz",
+      "isTts": true,
+      "origin": "piper-tts-local",
+      "license": "MIT"
     },
     "b1-p1-0": {
       "id": "b1-p1-0",
@@ -280,7 +334,10 @@
         "en_GB-alba-medium"
       ],
       "durationSec": 8.62,
-      "ambient": "subtle-pink-noise-900hz"
+      "ambient": "subtle-pink-noise-900hz",
+      "isTts": true,
+      "origin": "piper-tts-local",
+      "license": "MIT"
     },
     "b1-p1-1": {
       "id": "b1-p1-1",
@@ -294,7 +351,10 @@
         "en_US-joe-medium"
       ],
       "durationSec": 8.72,
-      "ambient": "subtle-pink-noise-900hz"
+      "ambient": "subtle-pink-noise-900hz",
+      "isTts": true,
+      "origin": "piper-tts-local",
+      "license": "MIT"
     },
     "b1-p2": {
       "id": "b1-p2",
@@ -308,7 +368,10 @@
         "en_GB-alba-medium"
       ],
       "durationSec": 13.32,
-      "ambient": "subtle-pink-noise-900hz"
+      "ambient": "subtle-pink-noise-900hz",
+      "isTts": true,
+      "origin": "piper-tts-local",
+      "license": "MIT"
     },
     "b1-p3": {
       "id": "b1-p3",
@@ -325,7 +388,10 @@
         "en_US-libritts_r-medium"
       ],
       "durationSec": 18.94,
-      "ambient": "subtle-pink-noise-900hz"
+      "ambient": "subtle-pink-noise-900hz",
+      "isTts": true,
+      "origin": "piper-tts-local",
+      "license": "MIT"
     },
     "b1-p4": {
       "id": "b1-p4",
@@ -341,7 +407,10 @@
         "en_US-joe-medium"
       ],
       "durationSec": 18.47,
-      "ambient": "subtle-pink-noise-900hz"
+      "ambient": "subtle-pink-noise-900hz",
+      "isTts": true,
+      "origin": "piper-tts-local",
+      "license": "MIT"
     },
     "b2-p1-0": {
       "id": "b2-p1-0",
@@ -355,7 +424,10 @@
         "en_GB-alba-medium"
       ],
       "durationSec": 9.9,
-      "ambient": "subtle-pink-noise-900hz"
+      "ambient": "subtle-pink-noise-900hz",
+      "isTts": true,
+      "origin": "piper-tts-local",
+      "license": "MIT"
     },
     "b2-p1-1": {
       "id": "b2-p1-1",
@@ -369,7 +441,10 @@
         "en_US-joe-medium"
       ],
       "durationSec": 9.77,
-      "ambient": "subtle-pink-noise-900hz"
+      "ambient": "subtle-pink-noise-900hz",
+      "isTts": true,
+      "origin": "piper-tts-local",
+      "license": "MIT"
     },
     "b2-p2": {
       "id": "b2-p2",
@@ -383,7 +458,10 @@
         "en_US-joe-medium"
       ],
       "durationSec": 15.52,
-      "ambient": "subtle-pink-noise-900hz"
+      "ambient": "subtle-pink-noise-900hz",
+      "isTts": true,
+      "origin": "piper-tts-local",
+      "license": "MIT"
     },
     "b2-p3": {
       "id": "b2-p3",
@@ -400,7 +478,10 @@
         "en_GB-cori-medium"
       ],
       "durationSec": 23.14,
-      "ambient": "subtle-pink-noise-900hz"
+      "ambient": "subtle-pink-noise-900hz",
+      "isTts": true,
+      "origin": "piper-tts-local",
+      "license": "MIT"
     },
     "b2-p4": {
       "id": "b2-p4",
@@ -416,7 +497,10 @@
         "en_US-libritts_r-medium"
       ],
       "durationSec": 16.8,
-      "ambient": "subtle-pink-noise-900hz"
+      "ambient": "subtle-pink-noise-900hz",
+      "isTts": true,
+      "origin": "piper-tts-local",
+      "license": "MIT"
     },
     "c1-p1-0": {
       "id": "c1-p1-0",
@@ -430,7 +514,10 @@
         "en_GB-alba-medium"
       ],
       "durationSec": 8.1,
-      "ambient": "subtle-pink-noise-900hz"
+      "ambient": "subtle-pink-noise-900hz",
+      "isTts": true,
+      "origin": "piper-tts-local",
+      "license": "MIT"
     },
     "c1-p1-1": {
       "id": "c1-p1-1",
@@ -444,7 +531,10 @@
         "en_US-joe-medium"
       ],
       "durationSec": 7.21,
-      "ambient": "subtle-pink-noise-900hz"
+      "ambient": "subtle-pink-noise-900hz",
+      "isTts": true,
+      "origin": "piper-tts-local",
+      "license": "MIT"
     },
     "c1-p2": {
       "id": "c1-p2",
@@ -458,7 +548,10 @@
         "en_GB-alba-medium"
       ],
       "durationSec": 18.52,
-      "ambient": "subtle-pink-noise-900hz"
+      "ambient": "subtle-pink-noise-900hz",
+      "isTts": true,
+      "origin": "piper-tts-local",
+      "license": "MIT"
     },
     "c1-p3": {
       "id": "c1-p3",
@@ -475,7 +568,10 @@
         "en_US-libritts_r-medium"
       ],
       "durationSec": 13.3,
-      "ambient": "subtle-pink-noise-900hz"
+      "ambient": "subtle-pink-noise-900hz",
+      "isTts": true,
+      "origin": "piper-tts-local",
+      "license": "MIT"
     },
     "c1-p4": {
       "id": "c1-p4",
@@ -491,7 +587,10 @@
         "en_US-joe-medium"
       ],
       "durationSec": 21.19,
-      "ambient": "subtle-pink-noise-900hz"
+      "ambient": "subtle-pink-noise-900hz",
+      "isTts": true,
+      "origin": "piper-tts-local",
+      "license": "MIT"
     },
     "c2-p1-0": {
       "id": "c2-p1-0",
@@ -505,7 +604,10 @@
         "en_GB-alba-medium"
       ],
       "durationSec": 8.49,
-      "ambient": "subtle-pink-noise-900hz"
+      "ambient": "subtle-pink-noise-900hz",
+      "isTts": true,
+      "origin": "piper-tts-local",
+      "license": "MIT"
     },
     "c2-p1-1": {
       "id": "c2-p1-1",
@@ -519,7 +621,10 @@
         "en_US-joe-medium"
       ],
       "durationSec": 8.15,
-      "ambient": "subtle-pink-noise-900hz"
+      "ambient": "subtle-pink-noise-900hz",
+      "isTts": true,
+      "origin": "piper-tts-local",
+      "license": "MIT"
     },
     "c2-p2": {
       "id": "c2-p2",
@@ -533,7 +638,10 @@
         "en_GB-alba-medium"
       ],
       "durationSec": 13.84,
-      "ambient": "subtle-pink-noise-900hz"
+      "ambient": "subtle-pink-noise-900hz",
+      "isTts": true,
+      "origin": "piper-tts-local",
+      "license": "MIT"
     },
     "c2-p3": {
       "id": "c2-p3",
@@ -551,7 +659,10 @@
         "en_US-libritts_r-medium"
       ],
       "durationSec": 16.12,
-      "ambient": "subtle-pink-noise-900hz"
+      "ambient": "subtle-pink-noise-900hz",
+      "isTts": true,
+      "origin": "piper-tts-local",
+      "license": "MIT"
     },
     "c2-p4": {
       "id": "c2-p4",
@@ -566,7 +677,14 @@
         "en_GB-cori-medium"
       ],
       "durationSec": 20.06,
-      "ambient": "subtle-pink-noise-900hz"
+      "ambient": "subtle-pink-noise-900hz",
+      "isTts": true,
+      "origin": "piper-tts-local",
+      "license": "MIT"
     }
-  }
+  },
+  "isTts": true,
+  "origin": "Síntesis local propia con Piper TTS para LibroInteractivo (sin grabaciones de terceros).",
+  "license": "MIT (motor Piper TTS); pistas generadas localmente para este repositorio.",
+  "humanRecordingsStatus": "Pendiente: todas las pistas actuales están etiquetadas como TTS (no se presentan como voz humana)."
 }

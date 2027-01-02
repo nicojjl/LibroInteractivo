@@ -17,8 +17,14 @@ const b1 = r("ingles/data/b1-preliminary.json");
 const audioMan = r("ingles/data/audio-manifest.json");
 
 assert.equal(data.audioProvenance.markedAsTts, true);
+assert.equal(audioMan.isTts, true);
+assert.ok(audioMan.origin && audioMan.license, "audio-manifest debe declarar origin y license");
 assert.match(audioMan.engine, /Piper TTS.*MIT/i);
 assert.ok(Object.keys(audioMan.tracks || {}).length >= 30, "Deben existir pistas verificadas en audio-manifest.json");
+for (const tr of Object.values(audioMan.tracks)) {
+  assert.equal(tr.isTts, true, `${tr.id}: debe marcar isTts`);
+  assert.ok(tr.origin && tr.license, `${tr.id}: falta origin/license`);
+}
 
 const kinds = new Set(data.items.map((x) => x.kind));
 for (const k of ["dialogo", "anuncio", "interrupcion-controlada"]) {
@@ -26,7 +32,11 @@ for (const k of ["dialogo", "anuncio", "interrupcion-controlada"]) {
 }
 for (const item of data.items) {
   assert.equal(item.isTts, true, `${item.id}: debe marcar TTS`);
+  assert.ok(item.origin && item.license, `${item.id}: falta origin/license`);
   assert.equal(item.transcriptHiddenUntilAnswered, true, `${item.id}: transcripción debe ocultarse hasta responder`);
+  assert.equal(item.evidenceRevealAfterSubmit, true, `${item.id}: evidencia debe revelarse tras enviar`);
+  const cc = item.comprehensionChecks || {};
+  assert.ok(cc.gist && cc.detail && cc.inference && cc.evidenceQuote, `${item.id}: requiere idea general, detalle, inferencia y cita de evidencia`);
   assert.ok(item.accentVariants.includes("en-GB") && item.accentVariants.includes("en-US"));
   assert.ok(item.transcript && item.question && item.answer);
 }
