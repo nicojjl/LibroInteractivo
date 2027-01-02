@@ -1028,23 +1028,45 @@
       if (!r.ok) throw new Error(`HTTP ${r.status} al cargar redes/data/practica-final.json`);
       const pf = await r.json();
       if (myToken !== undefined && myToken !== ctx.activeRenderToken) return false;
+      const pfKey = "pybook_redes_practica_v1";
+      const readPfState = () => {
+        const raw = PyBook.storage?.get(pfKey, null);
+        return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+      };
+      const pfState = readPfState();
+      const savePfField = (caseId, field, value) => {
+        const cur = readPfState();
+        cur[caseId] = cur[caseId] && typeof cur[caseId] === "object" ? cur[caseId] : {};
+        cur[caseId][field] = value;
+        PyBook.storage?.set(pfKey, cur);
+      };
+      const pfCases = Array.isArray(pf.cases) ? pf.cases : [];
+      const countDelivered = (stObj) => pfCases.filter((c) => {
+        const rec = stObj[c.id];
+        return rec && ["symptom", "hypothesis", "evidence", "closure"].every((k) => String(rec[k] || "").trim().length > 0);
+      }).length;
       const { html } = ctx;
       const body = html`
         <header class="redes-hero">
           <p class="redes-eyebrow"><a href="#${WELCOME_ID}">Redes</a> · Módulo opcional final</p>
           <h1>${pf.title}</h1>
           <p class="redes-lead">${pf.note}</p>
+          <p><strong>Estado de entregas:</strong> <span id="redes-pf-progress">${countDelivered(pfState)}/${pfCases.length} fichas con entrega completa</span> (pendiente de revisión humana; se guarda localmente).</p>
           ${Array.isArray(pf.references) && pf.references.length ? html`
             <p><strong>Fuentes de contraste:</strong> ${pf.references.map((ref, idx) => html`${idx ? " · " : ""}<a href="${ref.url}" target="_blank" rel="noopener noreferrer">${ref.label}</a>`)}</p>
           ` : ""}
         </header>
         <section class="redes-block" aria-label="Índice de 12 fichas">
           <h2>Índice de fichas (casa y negocios)</h2>
-          <ol>${(pf.cases || []).map((c) => html`<li><a href="#${c.id}">${c.num ? `${c.num}. ` : ""}${c.title}</a> <em>(${c.level})</em></li>`)}</ol>
+          <ol>${pfCases.map((c) => html`<li><a href="#${c.id}">${c.num ? `${c.num}. ` : ""}${c.title}</a> <em>(${c.level})</em></li>`)}</ol>
         </section>
-        ${(pf.cases || []).map((c) => html`
-          <section class="redes-block" id="${c.id}">
+        ${pfCases.map((c) => {
+          const rec = pfState[c.id] || {};
+          const done = ["symptom", "hypothesis", "evidence", "closure"].every((k) => String(rec[k] || "").trim().length > 0);
+          return html`
+          <section class="redes-block" id="${c.id}" data-redes-pf-case="${c.id}">
             <h2>${c.num ? `${c.num}. ` : ""}${c.title} · <em>${c.level}</em></h2>
+            <p><strong data-redes-pf-status="${c.id}">${done ? "Entrega guardada (pendiente de revisión humana)" : "Entrega pendiente"}</strong></p>
             ${c.problem ? html`<p><strong>Problema del cliente:</strong> ${c.problem}</p>` : ""}
             ${c.assumptions ? html`<p><strong>Supuestos:</strong> ${c.assumptions}</p>` : ""}
             <figure class="redes-fig"><img src="${c.figure}" alt="Esquema: ${c.title}" loading="lazy" /></figure>
@@ -1070,6 +1092,25 @@
               <h3>Decisiones antes de ver la solución</h3>
               <ol>${c.studentDecisions.map((d) => html`<li>${d}</li>`)}</ol>
             ` : ""}
+            <div class="redes-pf-delivery" style="display:grid;gap:0.6rem;margin:0.85rem 0;padding:0.8rem;border:1px solid var(--border);border-radius:8px;background:var(--callout-bg);">
+              <h3 style="margin:0;">Tu entrega de diagnóstico (antes de revelar la solución)</h3>
+              <label style="display:flex;flex-direction:column;gap:0.25rem;font-weight:600;font-size:0.88rem;">
+                Síntoma observado
+                <textarea rows="2" data-redes-pf-field="${c.id}:symptom" style="width:100%;box-sizing:border-box;padding:0.45rem 0.6rem;border:1px solid var(--control-border);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;" placeholder="Qué falla o qué servicio queda afectado...">${String(rec.symptom || "")}</textarea>
+              </label>
+              <label style="display:flex;flex-direction:column;gap:0.25rem;font-weight:600;font-size:0.88rem;">
+                Hipótesis inicial
+                <textarea rows="2" data-redes-pf-field="${c.id}:hypothesis" style="width:100%;box-sizing:border-box;padding:0.45rem 0.6rem;border:1px solid var(--control-border);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;" placeholder="Qué causa probable y qué prueba discrimina...">${String(rec.hypothesis || "")}</textarea>
+              </label>
+              <label style="display:flex;flex-direction:column;gap:0.25rem;font-weight:600;font-size:0.88rem;">
+                Lectura de evidencia y diseño/ajuste
+                <textarea rows="2" data-redes-pf-field="${c.id}:evidence" style="width:100%;box-sizing:border-box;padding:0.45rem 0.6rem;border:1px solid var(--control-border);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;" placeholder="Puertos, VLAN, subred, PoE o salida verificada...">${String(rec.evidence || "")}</textarea>
+              </label>
+              <label style="display:flex;flex-direction:column;gap:0.25rem;font-weight:600;font-size:0.88rem;">
+                Criterio de cierre y prueba de recuperación
+                <textarea rows="2" data-redes-pf-field="${c.id}:closure" style="width:100%;box-sizing:border-box;padding:0.45rem 0.6rem;border:1px solid var(--control-border);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;" placeholder="Cómo confirmas que el servicio quedó operativo y recuperable...">${String(rec.closure || "")}</textarea>
+              </label>
+            </div>
             <details class="redes-details">
               <summary>Ver diseño resuelto, verificación, falla inducida y alternativa</summary>
               ${c.design ? html`<p><strong>Diseño y cálculos:</strong> ${c.design}</p>` : ""}
@@ -1079,7 +1120,8 @@
               ${c.alternative ? html`<p><strong>Caso alternativo (cambio de restricción):</strong> ${c.alternative}</p>` : ""}
             </details>
           </section>
-        `)}
+        `;
+        })}
         ${pf.integrativeEval ? html`
           <section class="redes-block" id="redes-practica-integradora">
             <h2>${pf.integrativeEval.title}</h2>
@@ -1091,6 +1133,20 @@
         ` : ""}
       `;
       PyBook.setSafeHtml(els.article, html`<div class="redes-shell">${body}</div>`);
+      const progSpan = els.article.querySelector("#redes-pf-progress");
+      els.article.querySelectorAll("[data-redes-pf-field]").forEach((ta) => {
+        ta.addEventListener("input", () => {
+          const [caseId, field] = (ta.getAttribute("data-redes-pf-field") || "").split(":");
+          if (!caseId || !field) return;
+          savePfField(caseId, field, ta.value);
+          const cur = readPfState();
+          const rec = cur[caseId] || {};
+          const done = ["symptom", "hypothesis", "evidence", "closure"].every((k) => String(rec[k] || "").trim().length > 0);
+          const statusEl = els.article.querySelector(`[data-redes-pf-status="${caseId}"]`);
+          if (statusEl) statusEl.textContent = done ? "Entrega guardada (pendiente de revisión humana)" : "Entrega pendiente";
+          if (progSpan) progSpan.textContent = `${countDelivered(cur)}/${pfCases.length} fichas con entrega completa`;
+        });
+      });
       setPrevNext({ id: GUIAS_INDEX_ID, title: "Guías y casos (19–52)" }, null);
       pageTitle = pf.title || "Redes en la práctica";
     } else if (chapterId === GUIAS_INDEX_ID || /^redes-guia-\d+$/.test(chapterId) || isAdv) {
