@@ -504,8 +504,14 @@
         el("div", { class: "hub-callout", text: "Las alternativas comprueban el criterio base; la práctica con rúbrica requiere comandos y salidas verificables y revisión humana. Responder solo la alternativa no aprueba este examen." }),
       ]);
       const evCard = el("div", { class: "hub-quiz" });
+      if (exam.incidentTitle) {
+        evCard.appendChild(el("p", { style: "margin:0;font-weight:700;", text: exam.incidentTitle }));
+      }
+      if (exam.incidentEvidence) {
+        evCard.appendChild(el("pre", { class: "hub-pre", "data-hub-incident-evidence": id, text: exam.incidentEvidence }));
+      }
       if (exam.practiceTask) {
-        evCard.appendChild(el("p", { style: "margin:0;font-weight:600;", text: "Consigna operativa" }));
+        evCard.appendChild(el("p", { style: "margin:0;font-weight:600;", text: "Consigna operativa (hipótesis · evidencia · ajuste · recuperación)" }));
         evCard.appendChild(el("p", { style: "margin:0;color:var(--fg-muted);", text: exam.practiceTask }));
       }
       const evId = `hub-evidence-${id}`;
@@ -560,7 +566,13 @@
       }
       shell.appendChild(pSec);
     }
-    if (exam.rubricNote) shell.appendChild(el("details", { class: "hub-card hub-details" }, [el("summary", { text: "Pauta y justificación esperada" }), el("p", { style: "margin:0.35rem 0 0;", text: exam.rubricNote })]));
+    const pautaBox = exam.rubricNote
+      ? el("details", { class: "hub-card hub-details", "data-hub-pauta": id, hidden: true, style: "display:none;" }, [
+          el("summary", { text: "Pauta y justificación esperada (revelada tras entregar)" }),
+          el("p", { style: "margin:0.35rem 0 0;", text: exam.rubricNote }),
+        ])
+      : null;
+    if (pautaBox) shell.appendChild(pautaBox);
     const submitNote = el("div", { class: "hub-fb", id: "hub-exam-submit-msg", role: "status", "aria-live": "polite", hidden: true });
     const historySec = el("section", { class: "hub-sec", "data-hub-exam-history": id });
     const getHist = (stObj) => (Array.isArray(stObj.examHistory?.[id]) ? stObj.examHistory[id] : []);
@@ -569,12 +581,29 @@
       const tokens = clean.toLowerCase().match(/[a-záéíóúüñ0-9_]+/gi) || [];
       return clean.length >= 15 && new Set(tokens).size >= 3;
     };
+    const checkCaseSpecificity = (txt) => {
+      const low = String(txt || "").toLowerCase();
+      const banned = (exam.classEvidenceBlacklist || []).filter((t) => low.includes(String(t).toLowerCase()));
+      const required = Array.isArray(exam.requiredCaseTokens) ? exam.requiredCaseTokens : [];
+      const missingReq = required.filter((t) => !low.includes(String(t).toLowerCase()));
+      if (banned.length && missingReq.length === required.length) {
+        return { ok: false, reason: `Evidencia copiada de la práctica guiada (${banned.join(", ")}). Cita los datos del incidente nuevo: ${required.join(", ")}.` };
+      }
+      if (required.length && missingReq.length > 0) {
+        return { ok: false, reason: `Falta citar evidencia identificable de este incidente: ${missingReq.join(", ")}.` };
+      }
+      return { ok: true };
+    };
 
     let lastRevMsg = "";
     const renderHistory = () => {
       historySec.textContent = "";
       const curSt = getState(course);
       const hist = getHist(curSt);
+      if (pautaBox) {
+        pautaBox.hidden = hist.length === 0;
+        pautaBox.style.display = hist.length === 0 ? "none" : "";
+      }
       if (!hist.length) return;
       historySec.appendChild(el("h2", { text: `Historial de intentos y devoluciones (${hist.length})` }));
       const latest = hist[hist.length - 1];
@@ -593,11 +622,17 @@
           el("p", { style: "margin:0;font-size:0.82rem;color:var(--fg-muted);", text: `Auto: alt. ${att.mcHits}/${att.mcTotal} · Enviado: ${att.submittedAt}` }),
         ]);
         if (rev) {
-          card.appendChild(el("div", { class: "hub-callout", "data-hub-attempt-review": att.attemptId }, [
+          const revChildren = [
             el("p", { style: "margin:0 0 0.2rem;font-weight:700;", text: `Devolución vinculada a ${att.examId} / ${att.attemptId} · Revisor declarado: ${rev.reviewer}` }),
             el("p", { style: "margin:0 0 0.2rem;font-size:0.78rem;color:var(--fg-muted);", text: rev.identityNote }),
             el("p", { style: "margin:0;font-size:0.86rem;", text: `${rev.notes} (Puntaje: ${rev.score}/100)` }),
-          ]));
+          ];
+          if (Array.isArray(rev.criteria) && rev.criteria.length) {
+            const ul = el("ul", { style: "margin:0.35rem 0 0;padding-left:1.2rem;font-size:0.84rem;" });
+            rev.criteria.forEach((c) => ul.appendChild(el("li", { text: `${c.id} (${c.points} pts): ${c.comment}` })));
+            revChildren.push(ul);
+          }
+          card.appendChild(el("div", { class: "hub-callout", "data-hub-attempt-review": att.attemptId }, revChildren));
         }
         const expOut = el("textarea", { class: "hub-textarea", rows: 2, readonly: true, hidden: true, "data-hub-export": att.attemptId });
         card.appendChild(el("div", { class: "hub-row" }, [
@@ -614,6 +649,12 @@
                 examId: id,
                 attemptId: att.attemptId,
                 attemptNumber: att.attemptNumber,
+                prompt: {
+                  title: exam.incidentTitle || exam.title,
+                  evidence: exam.incidentEvidence || "",
+                  task: exam.practiceTask || "",
+                },
+                rubric: exam.rubric || [],
                 mcHits: att.mcHits,
                 mcTotal: att.mcTotal,
                 evidence: att.evidence,
@@ -678,6 +719,21 @@
             revMsg.textContent = "✗ Devolución rechazada: requiere reviewer, notes, passed (boolean) y score (0–100).";
             return;
           }
+          let criteria = null;
+          if (p.criteria !== undefined) {
+            if (!Array.isArray(p.criteria) || !p.criteria.length || p.criteria.some((c) => !c?.id || typeof c.points !== "number" || !Number.isFinite(c.points) || c.points < 0 || !String(c.comment || "").trim())) {
+              revMsg.hidden = false;
+              revMsg.textContent = "✗ Devolución rechazada: criteria debe listar {id, points, comment} válidos por criterio.";
+              return;
+            }
+            const sumCrit = p.criteria.reduce((s, c) => s + Number(c.points), 0);
+            if (Math.abs(sumCrit - score) > 0.01) {
+              revMsg.hidden = false;
+              revMsg.textContent = `✗ Devolución rechazada: la suma por criterios (${sumCrit}) no coincide con score (${score}).`;
+              return;
+            }
+            criteria = p.criteria.map((c) => ({ id: String(c.id), points: Number(c.points), comment: String(c.comment).trim() }));
+          }
           const revObj = {
             schema: "pybook_linux_exam_review_v1",
             examId: id,
@@ -687,6 +743,7 @@
             passed: p.passed,
             score,
             notes,
+            ...(criteria ? { criteria } : {}),
             reviewedAt: new Date().toISOString(),
           };
           target.review = revObj;
@@ -736,7 +793,8 @@
         const evidenceComplete = hasUsefulEvidence(draft.evidence);
         const cur = getState(course);
         cur.exams = cur.exams || {};
-        if (hasPractice && !evidenceComplete) {
+        const caseSpec = hasPractice ? checkCaseSpecificity(draft.evidence) : { ok: true };
+        if (hasPractice && (!evidenceComplete || !caseSpec.ok)) {
           const rec = {
             passed: false,
             status: "incomplete",
@@ -758,7 +816,9 @@
           mcPill.textContent = getMcText(rec) || "";
           mcPill.hidden = !mcPill.textContent;
           submitNote.hidden = false;
-          submitNote.textContent = `Alternativas verificadas: ${hits}/${mcTotal}. Entrega incompleta: pega comandos, salidas y justificación verificables (mín. 15 caracteres / 3 términos). Responder solo la alternativa no aprueba este certamen.`;
+          submitNote.textContent = !evidenceComplete
+            ? `Alternativas verificadas: ${hits}/${mcTotal}. Entrega incompleta: pega comandos, salidas y justificación verificables (mín. 15 caracteres / 3 términos). Responder solo la alternativa no aprueba este certamen.`
+            : `Alternativas verificadas: ${hits}/${mcTotal}. Entrega incompleta: ${caseSpec.reason}`;
           PyBook.nav?.renderSidebar?.();
           return;
         }

@@ -30,7 +30,7 @@
         }
       ],
       "format": "practica-con-rubrica",
-      "practiceTask": "En un directorio temporal (/tmp/nexo-p1), crea .env.example con modo 640 y demuestra por qué una ruta absoluta funciona desde cualquier cwd.",
+      "practiceTask": "Incidente distinto a /tmp/nexo-p1. Redacta: (1) hipótesis de causa raíz, (2) evidencia identificable del caso (línea de cron y permisos de /opt/cobros/tarifas.conf), (3) ajuste mínimo de ruta y permisos (sin 777/666), y (4) verificación de recuperación desde cwd=/tmp.",
       "rubric": [
         {
           "id": "r1",
@@ -47,7 +47,18 @@
           "points": 25,
           "criterion": "Evidencia verificable (ls -l y test -r)."
         }
-      ]
+      ],
+      "incidentTitle": "Incidente inédito · Tarea cron de facturación en /opt/cobros",
+      "incidentEvidence": "cron[412]: /usr/local/bin/cerrar-lote.sh: line 9: ./tarifas.conf: No such file or directory\n$ ls -la /opt/cobros\n-rwxr-xr-x 1 root  root   842 Jan 12 03:00 cerrar-lote.sh\n-rw-rw-rw- 1 root  root   196 Jan 12 02:55 tarifas.conf\nServicio: cobros (usuario: cobros-svc, grupo: cobros)",
+      "requiredCaseTokens": [
+        "tarifas.conf",
+        "/opt/cobros"
+      ],
+      "classEvidenceBlacklist": [
+        "/tmp/nexo-p1/.env.example",
+        "nexo-p1"
+      ],
+      "rubricNote": "Pauta M01: (1) cron ejecuta desde otro cwd y ./tarifas.conf falla; además tarifas.conf está 666 (exposición innecesaria). (2) Citar /opt/cobros/tarifas.conf y -rw-rw-rw-. (3) Usar ruta absoluta /opt/cobros/tarifas.conf + chgrp cobros && chmod 640. (4) Ejecutar desde /tmp y comprobar exit code 0 y lectura denegada para nobody."
     },
     {
       "id": "linux-m02-examen",
@@ -78,7 +89,7 @@
         }
       ],
       "format": "practica-con-rubrica",
-      "practiceTask": "Analiza un log de arranque en crash-loop, extrae la primera línea útil previa al exit status y documenta los comandos de lectura y reinicio.",
+      "practiceTask": "Incidente distinto al crash-loop de la práctica guiada. Indica: (1) hipótesis, (2) primera línea útil del log y proceso que ocupa el puerto, (3) ajuste mínimo ordenado (sin borrar logs ni matar procesos al azar), y (4) verificación de servicio activo y puerto.",
       "rubric": [
         {
           "id": "r1",
@@ -95,7 +106,18 @@
           "points": 25,
           "criterion": "Separa comandos de usuario normal vs. sudo."
         }
-      ]
+      ],
+      "incidentTitle": "Incidente inédito · Reinicio cíclico de api-turnos (systemd)",
+      "incidentEvidence": "Jan 18 09:14:02 host-b api-turnos[2811]: Starting worker pool on 127.0.0.1:9091\nJan 18 09:14:02 host-b api-turnos[2811]: OSError: [Errno 98] Address already in use (127.0.0.1:9091)\nJan 18 09:14:02 host-b systemd[1]: api-turnos.service: Main process exited, code=exited, status=1/FAILURE\n$ ss -ltnp | grep 9091\nLISTEN 0 128 127.0.0.1:9091 0.0.0.0:* users:((\"turnos-legacy\",pid=1490,fd=3))",
+      "requiredCaseTokens": [
+        "9091",
+        "turnos-legacy"
+      ],
+      "classEvidenceBlacklist": [
+        "nexo-api.service",
+        "PermissionError: [Errno 13]"
+      ],
+      "rubricNote": "Pauta M02: (1) Conflicto de puerto 9091 ocupado por turnos-legacy (PID 1490). (2) Citar 'Errno 98 Address already in use (127.0.0.1:9091)' y PID 1490. (3) Detener turnos-legacy de forma controlada o reasignar puerto en api-turnos. (4) Confirmar systemctl is-active api-turnos y ss -ltnp."
     },
     {
       "id": "linux-m03-examen",
@@ -126,7 +148,7 @@
         }
       ],
       "format": "practica-con-rubrica",
-      "practiceTask": "Ejecuta generar-informe-logs.sh sobre una carpeta con un archivo con espacios, uno vacío y una ruta ausente; adjunta códigos de salida.",
+      "practiceTask": "Incidente distinto a la práctica de logs. Entrega: (1) hipótesis sobre la expansión sin comillas, (2) evidencia identificable del fallo con «cierre marzo» y exit_code=2, (3) ajuste mínimo seguro en Bash (comillas, validación de ruta ausente y destino temporal), y (4) verificación con carpeta con espacios y reintento.",
       "rubric": [
         {
           "id": "r1",
@@ -143,7 +165,18 @@
           "points": 25,
           "criterion": "Reejecución idempotente byte a byte."
         }
-      ]
+      ],
+      "incidentTitle": "Incidente inédito · Respaldo de carpeta «cierre marzo» aborta",
+      "incidentEvidence": "$ bash /opt/tools/archivar.sh \"/var/datos/cierre marzo\"\ntar: /var/datos/cierre: Cannot stat: No such file or directory\ntar: marzo: Cannot stat: No such file or directory\ntar: Exiting with failure status due to previous errors\nexit_code=2 (script usa: tar -czf /backup/out.tgz $1)",
+      "requiredCaseTokens": [
+        "cierre marzo",
+        "archivar.sh"
+      ],
+      "classEvidenceBlacklist": [
+        "generar-informe-logs.sh",
+        "ejemplo con espacios.log"
+      ],
+      "rubricNote": "Pauta M03: (1) Word splitting en $1 sin comillas divide la ruta en dos argumentos. (2) Citar 'cierre marzo' y 'tar: /var/datos/cierre: Cannot stat'. (3) Usar set -euo pipefail, validar [ -d \"$src\" ] y entrecomillar \"$src\". (4) Probar ruta con espacios (exit 0), ruta ausente (stderr + exit != 0) y segunda corrida idempotente."
     },
     {
       "id": "linux-m04-examen",
@@ -174,7 +207,7 @@
         }
       ],
       "format": "practica-con-rubrica",
-      "practiceTask": "Diagnostica los 3 casos de red (loopback-only, DNS sin resolver y puerto no publicado en contenedor) indicando comando de observación y fix.",
+      "practiceTask": "Incidente distinto a la guía de loopback/contenedor. Entrega: (1) hipótesis de la capa afectada, (2) evidencia identificable de que IP/puerto responden pero DNS no, (3) ajuste mínimo (validar servidor DNS 10.44.0.2 o registro interno), y (4) verificación con getent y curl por nombre.",
       "rubric": [
         {
           "id": "r1",
@@ -191,7 +224,18 @@
           "points": 30,
           "criterion": "Corrección mínima y verificación posterior."
         }
-      ]
+      ],
+      "incidentTitle": "Incidente inédito · API responde local pero falla por nombre desde host-app",
+      "incidentEvidence": "host-app$ curl -sS --max-time 3 http://10.44.0.12:8085/health -> {\"ok\":true}\nhost-app$ curl -sS --max-time 3 http://pagos.interna:8085/health -> curl: (6) Could not resolve host: pagos.interna\nhost-app$ cat /etc/resolv.conf\nnameserver 10.44.0.254  (sin respuesta en UDP/53)\nhost-app$ getent hosts pagos.interna -> (vacío, exit 2)",
+      "requiredCaseTokens": [
+        "pagos.interna",
+        "10.44.0.254"
+      ],
+      "classEvidenceBlacklist": [
+        "127.0.0.1:8080",
+        "nexo.local"
+      ],
+      "rubricNote": "Pauta M04: (1) El enlace, ruta y servicio TCP/8085 funcionan (curl por IP devuelve ok:true); falla DNS. (2) Citar 'Could not resolve host: pagos.interna' y nameserver 10.44.0.254. (3) Corregir nameserver/registro sin tocar el firewall ni la API. (4) Comprobar getent hosts pagos.interna y curl http://pagos.interna:8085/health."
     },
     {
       "id": "linux-m05-examen",
@@ -222,7 +266,7 @@
         }
       ],
       "format": "practica-con-rubrica",
-      "practiceTask": "Redacta el comando de contenedor con volumen persistente y publicación de puerto a 127.0.0.1:8080:8080, más la prueba de sobrevivencia tras recrear.",
+      "practiceTask": "Incidente distinto al laboratorio de NexoAPI. Entrega: (1) hipótesis de pérdida de datos y exposición de red, (2) evidencia de .Mounts vacío y 0.0.0.0:7070, (3) ajuste mínimo con volumen persistente y enlace a 127.0.0.1:7070:7070, y (4) verificación recreando el contenedor sin perder registros.",
       "rubric": [
         {
           "id": "r1",
@@ -239,7 +283,18 @@
           "points": 30,
           "criterion": "Prueba de datos intactos tras rm/run."
         }
-      ]
+      ],
+      "incidentTitle": "Incidente inédito · Contenedor ledger pierde asientos al actualizar imagen",
+      "incidentEvidence": "$ docker inspect ledger --format '{{json .Mounts}}'\n[]\n$ docker inspect ledger --format '{{json .NetworkSettings.Ports}}'\n{\"7070/tcp\":[{\"HostIp\":\"0.0.0.0\",\"HostPort\":\"7070\"}]}\nTras docker rm -f ledger && docker run ledger:2.1, /data/ledger.db aparece vacío (0 filas).",
+      "requiredCaseTokens": [
+        "ledger",
+        "7070"
+      ],
+      "classEvidenceBlacklist": [
+        "nexo-db",
+        "127.0.0.1:8080:8080"
+      ],
+      "rubricNote": "Pauta M05: (1) Sin volumen montado en /data, la capa escribible se destruye al recrear; además 0.0.0.0:7070 expone el puerto innecesariamente. (2) Citar '.Mounts: []' y '0.0.0.0:7070'. (3) Montar -v ledger-data:/data y publicar -p 127.0.0.1:7070:7070. (4) Recrear contenedor y consultar filas previas intactas."
     },
     {
       "id": "linux-m06-examen",
@@ -270,7 +325,7 @@
         }
       ],
       "format": "practica-con-rubrica",
-      "practiceTask": "Ejecuta un respaldo y restauración en /tmp comparando SHA-256 antes y después, y justifica cuándo hacer rollback vs. restaurar copia.",
+      "practiceTask": "Incidente distinto al ejercicio de /tmp. Entrega: (1) hipótesis (por qué solo rollback del código NO basta), (2) evidencia identificable del incidente (DROP TABLE turnos, respaldo 16:00 y RPO), (3) ajuste mínimo ordenado (restaurar respaldo + fijar versión compatible), y (4) verificación SHA-256/integrity_check y smoke test.",
       "rubric": [
         {
           "id": "r1",
@@ -287,7 +342,18 @@
           "points": 25,
           "criterion": "Estima RPO y evidencia de recuperación."
         }
-      ]
+      ],
+      "incidentTitle": "Incidente inédito · Borrado accidental de tabla turnos en /srv/clinica/db.sqlite",
+      "incidentEvidence": "2026-11-04 16:22 UTC: deploy 4.2 ejecutó DROP TABLE turnos (código anterior 4.1 sigue en /srv/clinica/releases/4.1).\nÚltimo respaldo verificado: /backups/clinica-20261104-1600.sqlite (SHA-256: 9f1c...a34e).\n$ sqlite3 /srv/clinica/db.sqlite \"PRAGMA integrity_check;\" -> ok (pero falta tabla turnos).",
+      "requiredCaseTokens": [
+        "turnos",
+        "clinica-20261104-1600.sqlite"
+      ],
+      "classEvidenceBlacklist": [
+        "/tmp/nexo-bk",
+        "nexo-backup"
+      ],
+      "rubricNote": "Pauta M06: (1) Aunque integrity_check devuelve ok, hubo pérdida de datos (DROP TABLE turnos), así que revertir solo el binario deja la base vacía. (2) Citar clinica-20261104-1600.sqlite y RPO ~22 min (16:00→16:22). (3) Restaurar en copia paralela, verificar SHA-256/filas y hacer switch controlado junto con release 4.1. (4) Validar consulta de turnos y nuevo respaldo."
     },
     {
       "id": "linux-examen-final",
@@ -295,7 +361,7 @@
       "moduleCode": "FINAL",
       "title": "Certamen operativo · Incidente en NexoAPI",
       "description": "Síntoma: tras actualizar NexoAPI a 1.3, falla al arrancar con PermissionError en /etc/nexo/nexo.env (actualmente 600 root:root) y el servicio escuchaba solo en 127.0.0.1:8080.",
-      "rubricNote": "Informe esperado: (1) primera línea útil (PermissionError), (2) permiso mínimo 640 root:nexo en lugar de 777, (3) verificación de volumen persistente antes de recrear, (4) prueba posterior con curl/ss y rollback preparado.",
+      "rubricNote": "Pauta Final: (1) PermissionError en /etc/portal/secrets.env (600 root:root), escucha solo en 127.0.0.1:9443 y DNS 10.20.0.253 sin respuesta. (2) Citar las líneas exactas de ls -la, ss -ltn y resolv.conf. (3) chgrp portal && chmod 640 /etc/portal/secrets.env; ajustar bind/proxy y DNS sin 777. (4) Comprobar systemctl active, curl /health, resolución DNS y respaldo SHA-256 intacto.",
       "questions": [
         {
           "prompt": "¿Cuál es el cambio mínimo seguro para corregir el arranque?",
@@ -341,7 +407,7 @@
         }
       ],
       "format": "practica-con-rubrica",
-      "practiceTask": "Completa la práctica integradora de NexoAPI (Forma A, B o C en linux/data/practica-integradora.json) entregando runbook, diagnóstico, corrección mínima y evidencia de respaldo/restauración.",
+      "practiceTask": "Certamen final independiente de las prácticas de NexoAPI. Entrega: (1) hipótesis priorizada de los tres síntomas, (2) evidencia identificable de secrets.env, puerto 9443 y DNS 10.20.0.253, (3) ajuste mínimo seguro (sin chmod 777 ni pérdida de datos), y (4) verificación de recuperación completa y criterio de rollback/restauración.",
       "rubric": [
         {
           "id": "r1",
@@ -363,6 +429,17 @@
           "points": 25,
           "criterion": "Respaldo, restauración y smoke check verificados."
         }
+      ],
+      "incidentTitle": "Incidente inédito final · Corte de portal-reservas tras despliegue v3.8",
+      "incidentEvidence": "portal-reservas[5201]: FATAL cannot open /etc/portal/secrets.env (PermissionError)\n$ ls -la /etc/portal/secrets.env -> -rw------- 1 root root 248 (servicio corre como portal:portal)\n$ ss -ltn -> 127.0.0.1:9443 (sin publicar hacia proxy 10.20.0.1)\n$ cat /etc/resolv.conf -> nameserver 10.20.0.253 (timeout UDP/53)\n$ ls -lh /backups/portal-20261108-0200.tgz (SHA-256: 4b7e...d901)",
+      "requiredCaseTokens": [
+        "secrets.env",
+        "9443",
+        "10.20.0.253"
+      ],
+      "classEvidenceBlacklist": [
+        "/etc/nexo/nexo.env",
+        "nexo-api.service"
       ]
     }
   ]

@@ -133,11 +133,24 @@ try {
   assert.match(await page.textContent("#hub-exam-submit-msg"), /Entrega incompleta/i);
   assert.equal(await page.locator("[data-hub-attempt]").count(), 0);
 
-  // Intento #1 completo -> en revisión
+  // Pauta oculta antes de entregar
+  assert.equal(await page.locator('[data-hub-pauta="linux-m01-examen"]').isHidden(), true, "La pauta debe estar oculta antes de entregar");
+
+  // Copiar evidencia de la práctica guiada (/tmp/nexo-p1/.env.example) NO satisface el incidente inédito
   await page.fill('[data-hub-evidence="linux-m01-examen"]', "ls -l /tmp/nexo-p1/.env.example -> -rw-r----- root nexo; test -r OK desde /tmp");
   await page.getByRole("button", { name: "Registrar resultado" }).click();
+  assert.match(await page.textContent("#hub-exam-submit-msg"), /práctica guiada/i);
+  assert.equal(await page.locator("[data-hub-attempt]").count(), 0);
+
+  // Intento #1 completo con evidencia del incidente nuevo (/opt/cobros/tarifas.conf) -> en revisión + pauta visible + export
+  await page.fill('[data-hub-evidence="linux-m01-examen"]', "Hipótesis: cron falla por ruta relativa. Evidencia: /opt/cobros/tarifas.conf -rw-rw-rw-. Ajuste: ruta absoluta y chmod 640 root:cobros. Verificación desde /tmp OK.");
+  await page.getByRole("button", { name: "Registrar resultado" }).click();
   await page.waitForSelector("[data-hub-attempt]");
+  assert.equal(await page.locator('[data-hub-pauta="linux-m01-examen"]').isHidden(), false, "La pauta debe revelarse tras entregar");
   const lxAtt1 = await page.locator("[data-hub-attempt]").first().getAttribute("data-hub-attempt");
+  await page.click(`[data-hub-export-btn="${lxAtt1}"]`);
+  const lxExp = JSON.parse(await page.inputValue(`[data-hub-export="${lxAtt1}"]`));
+  assert.ok(lxExp.prompt?.evidence?.includes("tarifas.conf") && Array.isArray(lxExp.rubric) && lxExp.rubric.length === 3);
 
   // Rechaza devolución de práctica (schema pybook_linux_review_v1)
   await page.fill('[data-hub-exam-review-input="linux-m01-examen"]', JSON.stringify({
@@ -183,7 +196,7 @@ try {
   // Segundo intento #2
   await page.getByRole("button", { name: /Nuevo intento/ }).click();
   await page.locator('[data-hub-q] button[data-opt-id="a"]').click();
-  await page.fill('[data-hub-evidence="linux-m01-examen"]', "chmod 640 /tmp/nexo-p1/.env.example; sudo -u nexo test -r OK; sudo -u nobody test -r FAIL; ruta absoluta verificada.");
+  await page.fill('[data-hub-evidence="linux-m01-examen"]', "Hipótesis: cwd de cron distinto. Evidencia: /opt/cobros/tarifas.conf 666. Ajuste: chgrp cobros; chmod 640; ruta absoluta. Verificación: sudo -u cobros-svc test -r OK, nobody FAIL.");
   await page.getByRole("button", { name: "Registrar resultado" }).click();
   assert.equal(await page.locator("[data-hub-attempt]").count(), 2);
   const lxAtt2 = await page.locator("[data-hub-attempt]").first().getAttribute("data-hub-attempt");
@@ -204,7 +217,21 @@ try {
   assert.match(await page.textContent("#hub-exam-status"), /En revisión/i);
   assert.doesNotMatch(await page.textContent("#hub-exam-status"), /Aprobado/i);
 
-  // Devolución aprobada dirigida al intento #2 + identidad declarada + recarga
+  // Rechaza suma incoherente por criterio
+  await page.fill('[data-hub-exam-review-input="linux-m01-examen"]', JSON.stringify({
+    schema: "pybook_linux_exam_review_v1",
+    examId: "linux-m01-examen",
+    attemptId: lxAtt2,
+    reviewer: "Docente Linux (declarado)",
+    passed: true,
+    score: 92,
+    notes: "Suma incoherente.",
+    criteria: [{ id: "r1", points: 30, comment: "Ruta OK" }],
+  }));
+  await page.click('[data-hub-exam-apply-review="linux-m01-examen"]');
+  assert.match(await page.textContent('[data-hub-exam-review-msg="linux-m01-examen"]'), /no coincide/i);
+
+  // Devolución aprobada por criterio dirigida al intento #2 + identidad declarada + recarga
   await page.fill('[data-hub-exam-review-input="linux-m01-examen"]', JSON.stringify({
     schema: "pybook_linux_exam_review_v1",
     examId: "linux-m01-examen",
@@ -213,10 +240,16 @@ try {
     passed: true,
     score: 92,
     notes: "Evidencia completa y permiso mínimo correcto.",
+    criteria: [
+      { id: "r1", points: 40, comment: "Ruta absoluta correcta." },
+      { id: "r2", points: 32, comment: "Permiso 640 seguro." },
+      { id: "r3", points: 20, comment: "Falta exit code literal de cron." },
+    ],
   }));
   await page.click('[data-hub-exam-apply-review="linux-m01-examen"]');
   assert.match(await page.textContent("#hub-exam-status"), /Revisado · Aprobado/i);
   assert.match(await page.textContent(`[data-hub-attempt-review="${lxAtt2}"]`), /Identidad declarada/i);
+  assert.match(await page.textContent(`[data-hub-attempt-review="${lxAtt2}"]`), /Permiso 640 seguro/i);
   await page.reload({ waitUntil: "domcontentloaded" });
   await page.waitForSelector("#hub-exam-status");
   assert.match(await page.textContent("#hub-exam-status"), /Revisado · Aprobado/i);
