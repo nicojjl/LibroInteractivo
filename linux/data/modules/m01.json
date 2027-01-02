@@ -13,6 +13,15 @@
             "El script de respaldo funciona cuando lo ejecutas desde /srv/nexo, pero falla desde cron porque usa ./datos/nexo.db en lugar de la ruta absoluta /srv/nexo/datos/nexo.db."
           ],
           "code": "$ pwd\n/root\n$ ls ./datos/nexo.db\nls: cannot access './datos/nexo.db': No such file or directory\n$ ls /srv/nexo/datos/nexo.db\n/srv/nexo/datos/nexo.db"
+        },
+        {
+          "heading": "Estado inicial reproducible y variante segura",
+          "paragraphs": [
+            "Entorno local desechable: docker run --rm -it --name nexo-lab ubuntu:24.04 bash (o carpeta /tmp/nexo-practica en WSL/Bash). Nunca practiques cambios de rutas sobre archivos del sistema real.",
+            "Predicción antes de ejecutar: si lanzas ./script.sh desde /root usando una ruta relativa ./app.db dentro del script, ¿qué ruta intentará abrir el sistema? Usa pwd y rutas absolutas (/srv/nexo/datos/app.db)."
+          ],
+          "code": "mkdir -p /tmp/nexo-practica/datos && echo ok > /tmp/nexo-practica/datos/app.db\n(cd /tmp && test -f /tmp/nexo-practica/datos/app.db && echo 'OK absoluta')",
+          "callout": "Privilegio requerido: usuario normal (no requiere root). Criterio de éxito: la comprobación test -f devuelve OK desde cualquier cwd distinto."
         }
       ],
       "quiz": [
@@ -52,6 +61,15 @@
             "Conceder 777 permite que cualquier usuario local lea secretos o modifique el servicio. Para un archivo .env con propietario root y grupo nexo, basta 640 (root lee/escribe, grupo nexo solo lee, otros nada)."
           ],
           "code": "$ ls -l /etc/nexo/nexo.env\n-rw-r----- 1 root nexo 184 oct 12 09:10 /etc/nexo/nexo.env"
+        },
+        {
+          "heading": "Permisos mínimos: usuario normal vs root",
+          "paragraphs": [
+            "Predicción: antes de aplicar chmod 640 a .env.example, indica qué pueden hacer dueño (u), grupo (g) y otros (o). El permiso 777 expone secretos a cualquier cuenta local y jamás es una corrección válida.",
+            "Evidencia esperada con ls -l: -rw-r----- (640). Solo requiere root (sudo chown) cuando cambias el propietario a otro usuario de sistema como nexo; en tu carpeta /tmp puedes probar chmod 640 sin privilegios."
+          ],
+          "code": "echo 'NEXO_PORT=8080' > /tmp/nexo-practica/.env.example\nchmod 640 /tmp/nexo-practica/.env.example && ls -l /tmp/nexo-practica/.env.example",
+          "callout": "Criterio de éxito: modo exacto -rw-r----- y test -r satisfactorio para dueño y grupo, denegado para terceros."
         }
       ],
       "quiz": [

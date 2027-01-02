@@ -13,6 +13,15 @@
             "Antes de tocar ningún servicio, resume la evidencia usando tuberías (|)."
           ],
           "code": "$ grep 'status=500' /var/log/nexo/access.log | awk '{print $4}' | sort | uniq -c | sort -nr | head -n 5"
+        },
+        {
+          "heading": "Filtros y tuberías reproducibles sin modificar datos fuente",
+          "paragraphs": [
+            "Antes de sobrescribir archivos, dirige la salida de grep/awk/sort a un archivo temporal distinto o muestra primero en stdout. Esto permite verificar el conteo exacto sin destruir el insumo original.",
+            "Predicción: al filtrar líneas con ERROR en un log con nombres que contienen espacios, indica qué argumento se parte si omites comillas dobles en \"$archivo\"."
+          ],
+          "code": "mkdir -p /tmp/nexo-logs\nprintf 'INFO ok\\nERROR falla 1\\n' > '/tmp/nexo-logs/app dia 1.log'\ngrep -c 'ERROR' '/tmp/nexo-logs/app dia 1.log'",
+          "callout": "Privilegio: usuario normal. Criterio de éxito: conteo 1 sin error de 'No such file or directory' por el espacio."
         }
       ],
       "quiz": [
@@ -52,6 +61,15 @@
             "Sin comillas, \"$archivo\" se parte en palabras si tiene espacios (\"reporte octubre.csv\"). Con set -euo pipefail, el script se detiene ante entrada ausente o error en una tubería."
           ],
           "code": "#!/usr/bin/env bash\nset -euo pipefail\nsrc=\"$1\"\ndst=\"$2\"\ntest -f \"$src\"\ntest -d \"$(dirname \"$dst\")\"\ncp -- \"$src\" \"$dst\""
+        },
+        {
+          "heading": "Scripts seguros: set -euo pipefail y rutas ausentes",
+          "paragraphs": [
+            "Un script operativo debe activar set -euo pipefail, entrecomillar todas las expansiones (\"$var\"), validar existencia con test -f y emitir errores a stderr devolviendo código != 0.",
+            "Reintento idempotente: ejecutar el mismo script dos veces seguidas sobre el mismo insumo debe producir exactamente la misma salida byte a byte sin duplicar líneas."
+          ],
+          "code": "set -euo pipefail\ntest -f \"$1\" || { echo \"Falta archivo: $1\" >&2; exit 2; }",
+          "callout": "Criterio de éxito: exit 0 con archivo válido/vacío y con espacios; exit != 0 y mensaje claro en stderr ante ruta ausente."
         }
       ],
       "quiz": [

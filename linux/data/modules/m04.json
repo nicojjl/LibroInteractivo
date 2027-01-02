@@ -13,6 +13,14 @@
             "Si ping 203.0.113.10 funciona pero curl https://api.nexo.example falla, el enlace y la ruta IP sí funcionan; la sospecha se mueve a DNS, puerto/firewall o TLS."
           ],
           "code": "$ ip -br addr\neth0   UP   192.168.10.20/24\n$ ip route\ndefault via 192.168.10.1 dev eth0"
+        },
+        {
+          "heading": "Comprobaciones de red desde el sistema operativo",
+          "paragraphs": [
+            "Aísla la capa de forma secuencial: (1) interfaz y dirección (ip addr), (2) tabla de rutas y default gateway (ip route), (3) resolución DNS (getent hosts api.nexo.example), (4) puerto en escucha (ss -tlnp).",
+            "Predicción: si ping por IP funciona pero curl al dominio falla con 'Could not resolve host', ¿qué capa descartas y qué archivo/servicio revisas? (Descartas L1–L3; revisas DNS /etc/resolv.conf)."
+          ],
+          "callout": "Privilegio: las 4 comprobaciones son de solo lectura y no requieren root. Criterio de éxito: citar la línea exacta de salida que descarta o confirma la hipótesis."
         }
       ],
       "quiz": [
@@ -52,6 +60,14 @@
             "(1) Interfaz y link UP, (2) puerta de enlace local, (3) destino por IP remota, (4) resolución DNS, (5) puerto TCP y respuesta HTTP."
           ],
           "callout": "Cada prueba debe descartar una hipótesis antes de cambiar archivos de configuración."
+        },
+        {
+          "heading": "Diagnóstico de loopback y puertos publicados",
+          "paragraphs": [
+            "Un servicio enlazado a 127.0.0.1:8080 responde localmente pero rechaza conexiones desde otro host. Además, dentro de un contenedor, escuchar en 127.0.0.1 impide que incluso el mapeo -p del host alcance el socket.",
+            "Antes de exponer nada a Internet, publica con alcance acotado (-p 127.0.0.1:8080:8080) detrás de proxy o firewall."
+          ],
+          "callout": "Variante segura: verifica en tu equipo que curl -sf http://127.0.0.1:8080/health devuelve HTTP 200 antes y después del ajuste de HOST."
         }
       ],
       "quiz": [

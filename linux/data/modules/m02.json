@@ -13,6 +13,15 @@
             "Un proceso es un programa en ejecución con PID. Un servicio (systemd) gestiona cómo arranca, se reinicia y registra logs. Un puerto (ej. 8080) es el punto de escucha en red."
           ],
           "code": "$ ss -tlnp | grep 8080\nLISTEN 0 128 127.0.0.1:8080 0.0.0.0:* users:((\"nexoapi\",pid=1420,fd=6))"
+        },
+        {
+          "heading": "Distinguir proceso, servicio y puerto en práctica",
+          "paragraphs": [
+            "Un proceso es una instancia viva con PID; un servicio es la unidad gestionada por systemd (arranque, reinicio, límites); un puerto es el socket TCP/UDP donde escucha.",
+            "Variante segura sin systemd: arranca un servidor HTTP local en /tmp con python3 -m http.server 8089 --bind 127.0.0.1 y obsérvalo con ps aux y ss -tlnp (solo lectura, sin root)."
+          ],
+          "code": "python3 -m http.server 8089 --bind 127.0.0.1 &\nPID=$!; sleep 0.3; ps -p $PID -o pid,cmd; kill $PID",
+          "callout": "Criterio de éxito: identificar el PID activo, confirmar que escucha en 127.0.0.1:8089 y detenerlo limpiamente."
         }
       ],
       "quiz": [
@@ -52,6 +61,14 @@
             "En journalctl, el último mensaje suele ser una consecuencia genérica. Busca la primera causa concreta en la secuencia de arranque."
           ],
           "code": "Oct 12 10:02:01 host nexoapi[2103]: FATAL: PermissionError: '/etc/nexo/nexo.env'\nOct 12 10:02:01 host systemd[1]: nexoapi.service: Main process exited, code=exited, status=1\nOct 12 10:02:01 host systemd[1]: Failed to start NexoAPI."
+        },
+        {
+          "heading": "Lectura ordenada de registros y primera línea útil",
+          "paragraphs": [
+            "Predicción: en un crash-loop, la última línea suele ser un exit status genérico (code=exited, status=1). La evidencia útil es la primera excepción previa que explica por qué murió el proceso.",
+            "En Linux con systemd, journalctl -u nexoapi.service -n 50 --no-pager no requiere root si tu usuario pertenece al grupo adm/systemd-journal. Reiniciar el servicio (systemctl restart) sí requiere administrador."
+          ],
+          "callout": "Variante segura: practica la extracción sobre un archivo de log sintético en /tmp usando grep -n -E 'Error|EACCES|ENOENT' | head -n 1 antes de tocar cualquier servicio real."
         }
       ],
       "quiz": [

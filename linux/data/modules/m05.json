@@ -13,6 +13,15 @@
             "Una imagen es la plantilla inmutable. El contenedor es un proceso aislado ejecutándose desde esa imagen. -p 127.0.0.1:8080:8080 publica el puerto del contenedor en loopback local del host."
           ],
           "code": "$ docker run -d --name nexo \\\n  -p 127.0.0.1:8080:8080 \\\n  -v nexo_datos:/app/datos \\\n  nexoapi:1.2"
+        },
+        {
+          "heading": "Estado inicial y persistencia en contenedores",
+          "paragraphs": [
+            "El sistema de archivos interno de un contenedor es efímero: al borrar y recrear el contenedor se pierden los datos escritos fuera de un volumen o bind mount.",
+            "Predicción: si una base SQLite vive en /app/data/nexo.db sin volumen montado y ejecutas docker rm/run para actualizar a v1.3, ¿qué ocurre con los registros previos? (Se pierden)."
+          ],
+          "code": "docker run -d --name nexoapi -p 127.0.0.1:8080:8080 -v nexo-data:/var/lib/nexo nexoapi:1.3",
+          "callout": "Criterio de éxito: crear un registro de prueba, recrear el contenedor montando el mismo volumen nexo-data y comprobar que el registro sigue intacto."
         }
       ],
       "quiz": [
@@ -52,6 +61,14 @@
             "Si la base SQLite se guardó en la capa efímera del contenedor sin volumen (-v nexo_datos:/app/datos), recrear el contenedor con la versión 1.3 borra los datos anteriores."
           ],
           "callout": "Prueba obligatoria: crear un registro, reiniciar/recrear el contenedor y comprobar que el registro sigue ahí."
+        },
+        {
+          "heading": "Variables de entorno y usuario no privilegiado",
+          "paragraphs": [
+            "No copies secretos ni archivos .env dentro de la imagen; inyéctalos en tiempo de ejecución y ejecuta el proceso como usuario no-root (USER node / User=nexo).",
+            "Criterio de verificación: docker exec nexoapi id debe mostrar un uid distinto de 0."
+          ],
+          "callout": "Variante segura sin Docker: comprueba permisos en /tmp/nexo-config.env con 640 y valida que un usuario distinto no pueda leer valores ficticios."
         }
       ],
       "quiz": [

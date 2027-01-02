@@ -31,6 +31,15 @@
               ]
             ]
           }
+        },
+        {
+          "heading": "Respaldo reproducible y comprobación SHA-256",
+          "paragraphs": [
+            "Un respaldo sin prueba de restauración no es una garantía operativa. Calcula el hash SHA-256 del archivo original, genera la copia en un directorio separado, restaura en una ruta temporal distinta y compara hashes.",
+            "Privilegio: usuario normal sobre archivos de práctica en /tmp."
+          ],
+          "code": "sha256sum /tmp/nexo-practica/datos/app.db > /tmp/nexo-practica/orig.sha256\ncp /tmp/nexo-practica/datos/app.db /tmp/nexo-practica/app.bak\nsha256sum /tmp/nexo-practica/app.bak",
+          "callout": "Criterio de éxito: hash idéntico byte a byte entre el archivo restaurado y orig.sha256."
         }
       ],
       "quiz": [
@@ -69,6 +78,14 @@
           "paragraphs": [
             "Si respaldas una vez cada 24 h a las 03:00 y ocurre un incidente a las 15:00, el RPO real es 12 h de datos potencialmente perdidos. Verifica periodicamente que la copia se restaura en un entorno limpio."
           ]
+        },
+        {
+          "heading": "Rollback de código vs restauración de datos",
+          "paragraphs": [
+            "Si una actualización rompe una vista o devuelve 500 sin alterar la base de datos, aplica rollback de versión (volver al SHA o imagen anterior) preservando los datos actuales.",
+            "Solo restaura un backup cuando hubo corrupción o borrado de datos, asumiendo explícitamente el RPO (ventana de datos entre el último respaldo válido y el incidente)."
+          ],
+          "callout": "Variante inédita: redacta en 5 líneas tu plan de reversión si v1.3 falla con PermissionError en /etc/nexo/nexo.env pero la base SQLite pasó integrity_check."
         }
       ],
       "quiz": [
