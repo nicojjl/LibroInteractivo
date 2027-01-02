@@ -324,7 +324,7 @@
         el("span", { class: "proy-pill", text: "Solo biblioteca estándar" }),
       ]),
       el("div", { class: "proy-links" }, [
-        el("a", { class: "proy-btn", href: "assets/proyectos/reservas-sqlite.zip", download: "reservas-sqlite.zip", text: "Descargar proyecto (.zip, 5.6 KB)" }),
+        el("a", { class: "proy-btn", href: "assets/proyectos/reservas-sqlite.zip", download: "reservas-sqlite.zip", text: "Descargar proyecto (.zip, 7.0 KB)" }),
         el("a", { class: "proy-btn", href: "#db-m02-l1", text: "Prerrequisito SQL: Esquema y restricciones" }),
         el("a", { class: "proy-btn", href: "#db-m03-l1", text: "SQL: Consultas SELECT" }),
         el("a", { class: "proy-btn", href: "#proy-cierre-caja", text: "Guía Python / VS Code (Proyecto 1)" }),

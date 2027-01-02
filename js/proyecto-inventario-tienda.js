@@ -377,7 +377,7 @@
         el("span", { class: "proy-pill", text: "Solo biblioteca estándar" }),
       ]),
       el("div", { class: "proy-links" }, [
-        el("a", { class: "proy-btn", href: "assets/proyectos/inventario-tienda.zip", download: "inventario-tienda.zip", text: "Descargar proyecto (.zip, 4.8 KB)" }),
+        el("a", { class: "proy-btn", href: "assets/proyectos/inventario-tienda.zip", download: "inventario-tienda.zip", text: "Descargar proyecto (.zip, 6.0 KB)" }),
         el("a", { class: "proy-btn", href: "#proy-cierre-caja", text: "Guía Python / VS Code (Proyecto 1)" }),
         el("a", { class: "proy-btn", href: "#m2-leccion-1", text: "Repaso M2 (listas)" }),
         el("a", { class: "proy-btn", href: "#m3-leccion-1", text: "Repaso M3 (bucles)" }),

@@ -370,7 +370,7 @@
         el("span", { class: "proy-pill", text: "Solo biblioteca estándar" }),
       ]),
       el("div", { class: "proy-links" }, [
-        el("a", { class: "proy-btn", href: "assets/proyectos/conciliacion-pagos.zip", download: "conciliacion-pagos.zip", text: "Descargar proyecto (.zip, 6.7 KB)" }),
+        el("a", { class: "proy-btn", href: "assets/proyectos/conciliacion-pagos.zip", download: "conciliacion-pagos.zip", text: "Descargar proyecto (.zip, 7.9 KB)" }),
         el("a", { class: "proy-btn", href: "#proy-cierre-caja", text: "Guía Python / VS Code (Proyecto 1)" }),
         el("a", { class: "proy-btn", href: "#m9-leccion-1", text: "M9 (archivos)" }),
         el("a", { class: "proy-btn", href: "#m10-leccion-1", text: "M10 (excepciones)" }),

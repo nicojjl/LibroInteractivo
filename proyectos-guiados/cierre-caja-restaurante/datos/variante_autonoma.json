@@ -1,0 +1,13 @@
+{
+  "descripcion": "Datos sintéticos para la variante autónoma de Cierre de caja (pesos enteros >= 0).",
+  "ventas": [10000, 12000, 8000],
+  "incluir_propina": true,
+  "salida_esperada": {
+    "cantidad": 3,
+    "total_bruto": 30000,
+    "descuento": 3000,
+    "total_neto": 27000,
+    "promedio": 10000.0,
+    "propina": 2700
+  }
+}

@@ -16,6 +16,9 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
+import os from "node:os";
+import { PYTHON_BIN } from "./python-bin.mjs";
 import { chromium } from "@playwright/test";
 
 const ROOT = path.resolve(process.cwd());
@@ -82,9 +85,25 @@ try {
   }
   await page.evaluate(() => document.documentElement.setAttribute("data-theme", "paper"));
 
-  // 2. Descargable ZIP existe y responde 200
+  // 2. Descargable ZIP existe, responde 200, incluye variante_autonoma y pasa unittest al extraerlo
   const zipResp = await page.request.get(`http://127.0.0.1:${server.address().port}/assets/proyectos/cierre-caja-restaurante.zip`);
   assert.equal(zipResp.status(), 200);
+  const zipBuf = await zipResp.body();
+  const tmpExtract = fs.mkdtempSync(path.join(os.tmpdir(), "libro-py-zip-"));
+  try {
+    const zipFile = path.join(tmpExtract, "cierre-caja-restaurante.zip");
+    fs.writeFileSync(zipFile, zipBuf);
+    const unz = spawnSync(PYTHON_BIN, ["-c", "import sys, zipfile; z=zipfile.ZipFile(sys.argv[1]); z.extractall(sys.argv[2]); print('\\n'.join(z.namelist()))", zipFile, tmpExtract], { encoding: "utf8" });
+    assert.equal(unz.status, 0, unz.stderr);
+    assert.match(unz.stdout, /variante_autonoma\.py/);
+    assert.match(unz.stdout, /test_variante_autonoma\.py/);
+    assert.match(unz.stdout, /datos\/variante_autonoma\.json/);
+    const ut = spawnSync(PYTHON_BIN, ["-m", "unittest", "discover", "-s", "tests", "-v"], { cwd: path.join(tmpExtract, "cierre-caja-restaurante"), encoding: "utf8" });
+    assert.equal(ut.status, 0, `${ut.stdout}\n${ut.stderr}`);
+  } finally {
+    fs.rmSync(tmpExtract, { recursive: true, force: true });
+  }
+  assert.match(await page.textContent(".proy-shell"), /cierre_turno_autonomo/);
 
   // 3. Ver pista y Ver respuesta en Paso 3 (incluye prompt IA de dos iteraciones)
   await page.locator("#det-paso-3 summary").click();
