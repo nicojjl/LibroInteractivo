@@ -140,6 +140,13 @@ try {
   assert.doesNotMatch(await page.textContent("#ia-exam-status"), /Aprobado/i);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false, "Overflow en #ia-m01-examen a 390px");
 
+  // Laboratorio NotaClave reproducible (#ia-notaclave) con ejecutor de regresión local
+  await page.goto(`${baseUrl}#ia-notaclave`, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector('[data-ia-notaclave="1"]');
+  await page.locator('[data-ia-reg-runner="1"] button.ia-btn-primary').click();
+  assert.match(await page.textContent('[data-ia-reg-runner="1"] .ia-status'), /inicial: 2\/3 OK.*incorrecto: 1\/3 OK.*corregido: 3\/3 OK/);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false, "Overflow en #ia-notaclave a 390px");
+
   if (process.env.SAVE_IA_SHOTS) {
     fs.mkdirSync(process.env.SAVE_IA_SHOTS, { recursive: true });
     await page.goto(`${baseUrl}#ia-m05-l1`, { waitUntil: "domcontentloaded" });

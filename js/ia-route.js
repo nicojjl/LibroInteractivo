@@ -9,9 +9,12 @@
   const PROGRESS_KEY = "pybook_ia_progress_v1";
   const STATE_KEY = "pybook_ia_state_v1";
   const WELCOME_ID = "ia-bienvenida";
+  const LABS_ID = "ia-notaclave";
+  const EVALS_ID = "ia-evals";
   const FINAL_PROJECT_ID = "ia-proyecto-final";
   const moduleCache = new Map();
   let examsCache = null;
+  let iaLabsCache = null;
 
   function getDoneSet() {
     const raw = PyBook.storage?.get(PROGRESS_KEY, []);
@@ -103,6 +106,24 @@
     if (!res.ok) throw new Error(`HTTP ${res.status} al cargar ia/data/exams.json`);
     examsCache = await res.json();
     return examsCache;
+  }
+
+  async function ensureIaLabs() {
+    if (iaLabsCache) return iaLabsCache;
+    const pairs = [
+      ["w2", "ia/data/laboratorios/w2-ticket-regresion.json"],
+      ["w3", "ia/data/laboratorios/w3-rag-versiones-evidencia.json"],
+      ["w4", "ia/data/laboratorios/w4-roles-herramientas.json"],
+      ["w5", "ia/data/laboratorios/w5-evals-caso-final.json"],
+    ];
+    const out = {};
+    await Promise.all(pairs.map(async ([k, f]) => {
+      const r = await fetch(f);
+      if (!r.ok) throw new Error(`HTTP ${r.status} al cargar ${f}`);
+      out[k] = await r.json();
+    }));
+    iaLabsCache = out;
+    return iaLabsCache;
   }
 
   function el(tag, attrs = {}, children = []) {
@@ -328,7 +349,8 @@
       return html`<li class="nav-group is-expanded" data-node-id="ia-group-${mod.id}"><div class="nav-row is-module"><span class="nav-label"><strong>${mod.code} · ${mod.title}</strong></span></div><ul class="nav-list nav-children">${lessons}${examRow}</ul></li>`;
     });
     const finalRow = html`<li class="nav-chapter-row ${cur === FINAL_PROJECT_ID ? "active" : ""}"><div class="nav-row"><a href="#${FINAL_PROJECT_ID}" class="nav-label" data-id="${FINAL_PROJECT_ID}">Proyecto final con rúbrica</a></div></li>`;
-    return html`${welcomeRow}${mods}${finalRow}`;
+    const labsRow = html`<li class="nav-chapter-row ${cur === LABS_ID ? "active" : ""}"><div class="nav-row"><a href="#${LABS_ID}" class="nav-label" data-id="${LABS_ID}">Laboratorio NotaClave</a></div></li>`;
+    return html`${welcomeRow}${labsRow}${mods}${finalRow}`;
   }
 
   function renderWelcome(article, catalog) {
@@ -344,6 +366,7 @@
       el("p", { text: "Diseña, especifica, evalúa, protege y despliega software asistido por modelos de lenguaje con evidencia verificable. Proyecto evolutivo: Buscador de Notas y Catálogo «NotaClave»." }),
       el("div", { class: "ia-hero-actions" }, [
         el("a", { href: `#${catalog.modules[0].lessons[0].id}`, class: "ia-btn ia-btn-primary", text: "Empezar M01 · C1" }),
+        el("a", { href: `#${LABS_ID}`, class: "ia-btn", text: "Laboratorio NotaClave" }),
         el("a", { href: `#${FINAL_PROJECT_ID}`, class: "ia-btn", text: "Proyecto final y rúbrica" }),
       ]),
       el("div", { class: "ia-meta-row" }, [
@@ -796,6 +819,105 @@
     article.appendChild(shell);
   }
 
+  async function renderNotaClaveLab(article) {
+    const labs = await ensureIaLabs();
+    const { w2, w3, w4 } = labs;
+    const shell = el("div", { class: "ia-course-shell" });
+    shell.appendChild(el("section", { class: "ia-hero", "data-ia-notaclave": "1" }, [
+      el("p", { class: "ia-hero-kicker", text: "Repositorio reproducible local · salidas simuladas" }),
+      el("h1", { text: "NotaClave reproducible · Corpus, regresión y roles" }),
+      el("p", { text: "Ejecuta en el navegador los fixtures versionados de NotaClave sin necesidad de API externa ni cuentas. Los límites de tokens y comportamiento de modelos varían por proveedor y versión; esta simulación local verifica contratos deterministas." }),
+      el("div", { class: "ia-meta-row" }, [
+        el("span", { class: "ia-pill", text: "Modo: simulación local (sin LLM externo)" }),
+        el("span", { class: "ia-pill", text: `Corpus: ${(w3.corpus || []).length} versiones` }),
+      ]),
+    ]));
+
+    // W2: 3 estados ejecutables de buscarNotas
+    const regCard = el("section", { class: "ia-card", "data-ia-reg-runner": "1" }, [
+      el("h2", { style: "margin:0;", text: w2.title }),
+      el("p", { style: "margin:0;", text: `Ticket ambiguo: ${w2.ticketAmbiguo}` }),
+    ]);
+    const impls = {
+      inicial: (notas, q) => {
+        const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+        const nq = norm(q);
+        return nq ? notas.filter((n) => norm(n.titulo).includes(nq)) : [...notas];
+      },
+      incorrecto: (notas, q) => {
+        const nq = String(q || "").toLowerCase().trim();
+        return nq ? notas.filter((n) => String(n.titulo || "").toLowerCase().includes(nq)) : [];
+      },
+      corregido: (notas, q) => {
+        const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9\s-]/g, " ").replace(/\s+/g, " ").trim();
+        const nq = norm(q);
+        return nq ? notas.filter((n) => norm(n.titulo).includes(nq)) : [...notas];
+      },
+    };
+    const fixtureNotes = [
+      { id: "N-01", titulo: "Café molido y respaldo", tags: ["doc"] },
+      { id: "N-02", titulo: "Incidencia ERR-42 en caché" },
+      { id: "N-03", titulo: "Borrador ERR 42 sin guion" },
+    ];
+    const testCases = [
+      { label: "Código ERR-42 exacto", q: "ERR-42", expectedIds: ["N-02"] },
+      { label: "Sin tildes (cafe)", q: "cafe", expectedIds: ["N-01"] },
+      { label: "Consulta vacía ''", q: "", expectedIds: ["N-01", "N-02", "N-03"] },
+    ];
+    const regOut = el("div", { class: "ia-status", role: "status", "aria-live": "polite", hidden: true });
+    const runBtn = el("button", {
+      type: "button",
+      class: "ia-btn ia-btn-primary",
+      text: "Ejecutar fixtures locales (inicial / incorrecto / corregido)",
+      onclick: () => {
+        const summary = Object.entries(impls).map(([name, fn]) => {
+          const passed = testCases.filter((tc) => {
+            const got = fn(fixtureNotes, tc.q).map((x) => x.id);
+            return JSON.stringify(got) === JSON.stringify(tc.expectedIds);
+          });
+          return `${name}: ${passed.length}/${testCases.length} OK`;
+        });
+        regOut.hidden = false;
+        regOut.textContent = `Resultado determinista local → ${summary.join(" · ")}`;
+      },
+    });
+    regCard.append(el("div", { class: "ia-btn-row" }, [runBtn]), regOut);
+    Object.values(w2.states || {}).forEach((stItem) => {
+      regCard.appendChild(el("details", { class: "ia-details" }, [
+        el("summary", { text: stItem.label }),
+        el("p", { style: "margin:0.35rem 0;", text: stItem.note }),
+        el("pre", { class: "ia-code-block", text: stItem.code }),
+      ]));
+    });
+    shell.appendChild(regCard);
+
+    // W3: Corpus versionado y presupuesto RAG vs full docs
+    const savedTok = Math.round((1 - w3.comparison.targetedRag.tokens / w3.comparison.fullDocs.tokens) * 100);
+    const ragCard = el("section", { class: "ia-card", "data-ia-corpus": "w3" }, [
+      el("h2", { style: "margin:0;", text: w3.title }),
+      el("p", { style: "margin:0;", text: `Supuesto ilustrativo de presupuesto: documentación completa = ${w3.comparison.fullDocs.tokens} tok vs RAG dirigido = ${w3.comparison.targetedRag.tokens} tok (ahorro ~${savedTok} % en este corpus; varía según el tokenizador y modelo).` }),
+    ]);
+    const w3Wrap = el("div", { class: "ia-table-wrap" }), w3Tbl = el("table", { class: "ia-table" });
+    w3Tbl.appendChild(el("thead", {}, [el("tr", {}, ["docId", "Versión", "Fecha", "Estado", "Fragmento"].map((h) => el("th", { text: h })))]));
+    const w3Body = el("tbody");
+    (w3.corpus || []).forEach((doc) => w3Body.appendChild(el("tr", {}, [doc.docId, doc.version, doc.updatedAt, doc.status, doc.snippet].map((v) => el("td", { text: v })))));
+    w3Tbl.appendChild(w3Body); w3Wrap.appendChild(w3Tbl); ragCard.appendChild(w3Wrap);
+    ragCard.appendChild(el("div", { class: "ia-callout", text: `Fallo por versión obsoleta: ${w3.versionFailureCase.whyItFails}` }));
+    shell.appendChild(ragCard);
+
+    // W4: Roles escritor vs revisor
+    const roleCard = el("section", { class: "ia-card", "data-ia-roles": "w4" }, [
+      el("h2", { style: "margin:0;", text: w4.title }),
+      el("p", { style: "margin:0;", text: `${w4.proposalVsExecution.modelDoes} ${w4.proposalVsExecution.runtimeDoes}` }),
+      el("div", { class: "ia-callout", text: w4.proposalVsExecution.exampleDenied }),
+      el("p", { style: "margin:0;font-size:0.86rem;color:var(--fg-muted);", text: w4.noSecretsPolicy }),
+    ]);
+    shell.appendChild(roleCard);
+
+    article.textContent = "";
+    article.appendChild(shell);
+  }
+
   async function renderIaRoute(id, token) {
     await loadCss("css/ia.css");
     const catalog = await ensureIaCatalog();
@@ -811,6 +933,10 @@
       setTopbar("Ingeniería de software con IA");
       setPrevNext(null, routes[0]);
       renderWelcome(article, catalog);
+    } else if (id === LABS_ID) {
+      setTopbar("Laboratorio NotaClave · IA");
+      setPrevNext(null, routes[0]);
+      await renderNotaClaveLab(article);
     } else if (id === FINAL_PROJECT_ID || /^ia-m\d+-examen$/.test(id)) {
       const idx = routes.findIndex((r) => r.id === id);
       setTopbar(id === FINAL_PROJECT_ID ? "Proyecto final · NotaClave" : `Examen ${id.match(/m\d+/)[0].toUpperCase()} · IA`);
