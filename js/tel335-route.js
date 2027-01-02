@@ -1676,9 +1676,82 @@
             <h2 id="tel335-hitos-heading" style="margin:0.5rem 0;">Recorrido de 6 hitos (M01–M14)</h2>
             <div class="opt-syllabus-grid">${hitoCards}</div>
           </section>
+
+          <section class="opt-module-card" style="padding:0.95rem 1.05rem;" id="tel335-sandbox" data-tel335-sandbox="reservasala" aria-labelledby="tel335-sb-heading">
+            <h2 id="tel335-sb-heading" style="margin:0 0 0.4rem;font-size:1.15rem;">Simulador de errores funcionales y accesibilidad (ReservaSala)</h2>
+            <p style="margin:0 0 0.65rem;font-size:0.88rem;color:var(--fg-muted);">Prueba en local los estados obligatorios: alta válida (201), choque de horario (409), estado vacío ([]), error del servidor (500 con reintento sin perder el borrador) y anuncios accesibles.</p>
+            <form id="rs-form" style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:flex-end;">
+              <label style="display:flex;flex-direction:column;gap:0.2rem;font-size:0.85rem;font-weight:600;">
+                Sala
+                <select id="rs-room" style="padding:0.4rem 0.55rem;border:1px solid var(--control-border);border-radius:6px;background:var(--bg);color:var(--fg);">
+                  <option value="sala-a">sala-a (Pizarra)</option>
+                  <option value="sala-b">sala-b (Proyector)</option>
+                </select>
+              </label>
+              <label style="display:flex;flex-direction:column;gap:0.2rem;font-size:0.85rem;font-weight:600;">
+                Bloque
+                <select id="rs-slot" style="padding:0.4rem 0.55rem;border:1px solid var(--control-border);border-radius:6px;background:var(--bg);color:var(--fg);">
+                  <option value="10:00-11:00">10:00-11:00</option>
+                  <option value="11:00-12:00">11:00-12:00</option>
+                  <option value="14:00-15:00">14:00-15:00</option>
+                </select>
+              </label>
+              <label style="display:flex;align-items:center;gap:0.35rem;font-size:0.85rem;padding:0.4rem 0;">
+                <input type="checkbox" id="rs-fail-500" />
+                Simular error 500
+              </label>
+              <button type="submit" class="code-btn opt-primary-btn" id="rs-submit">Confirmar reserva</button>
+              <button type="button" class="code-btn" id="rs-clear">Vaciar lista</button>
+            </form>
+            <p id="rs-status" role="status" aria-live="polite" style="margin:0.65rem 0 0.4rem;font-weight:600;font-size:0.88rem;">Estado inicial cargado: 1 reserva confirmada (sala-a · 10:00-11:00).</p>
+            <ul id="rs-list" style="margin:0;padding-left:1.25rem;font-size:0.88rem;"></ul>
+          </section>
         </section>
       `
     );
+
+    // Simulador interactivo de estados (201 / 409 / 500 / vacío)
+    const rsItems = [{ roomId: "sala-a", slot: "10:00-11:00", status: "CONFIRMED" }];
+    const rsList = els.article.querySelector("#rs-list");
+    const rsStatus = els.article.querySelector("#rs-status");
+    const renderRsList = () => {
+      if (!rsList) return;
+      rsList.textContent = "";
+      if (!rsItems.length) {
+        const li = document.createElement("li");
+        li.textContent = "Sin reservas activas. Usa el formulario superior para crear la primera.";
+        rsList.appendChild(li);
+        return;
+      }
+      rsItems.forEach((it) => {
+        const li = document.createElement("li");
+        li.textContent = `${it.roomId} · ${it.slot} — ${it.status === "CONFIRMED" ? "Confirmada" : "Cancelada"}`;
+        rsList.appendChild(li);
+      });
+    };
+    renderRsList();
+    els.article.querySelector("#rs-form")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const roomId = els.article.querySelector("#rs-room")?.value || "sala-a";
+      const slot = els.article.querySelector("#rs-slot")?.value || "10:00-11:00";
+      const fail500 = Boolean(els.article.querySelector("#rs-fail-500")?.checked);
+      if (fail500) {
+        if (rsStatus) rsStatus.textContent = "Error 500 del servidor: no se guardó la reserva. Tu selección se conserva para reintentar.";
+        return;
+      }
+      if (rsItems.some((it) => it.roomId === roomId && it.slot === slot && it.status === "CONFIRMED")) {
+        if (rsStatus) rsStatus.textContent = `Error 409 Conflict: ${roomId} · ${slot} ya está confirmada. Elige otra sala o bloque.`;
+        return;
+      }
+      rsItems.push({ roomId, slot, status: "CONFIRMED" });
+      renderRsList();
+      if (rsStatus) rsStatus.textContent = `201 Created: reserva confirmada en ${roomId} · ${slot}.`;
+    });
+    els.article.querySelector("#rs-clear")?.addEventListener("click", () => {
+      rsItems.length = 0;
+      renderRsList();
+      if (rsStatus) rsStatus.textContent = "Lista vaciada (200 OK · []). Estado vacío mostrado.";
+    });
 
     const progEl = els.article.querySelector("#tel335-project-progress");
     els.article.querySelectorAll("[data-hito-check]").forEach((cb) => {
