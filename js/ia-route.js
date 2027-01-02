@@ -317,8 +317,14 @@
     const welcomeRow = html`<li class="nav-chapter-row ${cur === WELCOME_ID ? "active" : ""}"><div class="nav-row"><a href="#${WELCOME_ID}" class="nav-label" data-id="${WELCOME_ID}">Inicio y proyecto NotaClave</a></div></li>`;
     const mods = catalog.modules.map((mod) => {
       const lessons = (mod.lessons || []).map((l) => html`<li class="nav-chapter-row ${cur === l.id ? "active" : ""} ${done.has(l.id) ? "done" : ""}"><div class="nav-row"><a href="#${l.id}" class="nav-label" data-id="${l.id}">${l.code} · ${l.title}</a></div></li>`);
-      const passed = st.exams[mod.examId]?.passed;
-      const examRow = html`<li class="nav-chapter-row ${cur === mod.examId ? "active" : ""} ${passed ? "done" : ""}"><div class="nav-row"><a href="#${mod.examId}" class="nav-label" data-id="${mod.examId}">Examen ${mod.code}${passed ? " ✓" : ""}</a></div></li>`;
+      const exRec = st.exams[mod.examId];
+      const passed = exRec?.passed === true && exRec?.status === "passed";
+      const exLabel = passed
+        ? `Examen ${mod.code} ✓`
+        : exRec?.status === "pending_review"
+          ? `Examen ${mod.code} (en revisión)`
+          : `Examen ${mod.code}`;
+      const examRow = html`<li class="nav-chapter-row ${cur === mod.examId ? "active" : ""} ${passed ? "done" : ""}"><div class="nav-row"><a href="#${mod.examId}" class="nav-label" data-id="${mod.examId}">${exLabel}</a></div></li>`;
       return html`<li class="nav-group is-expanded" data-node-id="ia-group-${mod.id}"><div class="nav-row is-module"><span class="nav-label"><strong>${mod.code} · ${mod.title}</strong></span></div><ul class="nav-list nav-children">${lessons}${examRow}</ul></li>`;
     });
     const finalRow = html`<li class="nav-chapter-row ${cur === FINAL_PROJECT_ID ? "active" : ""}"><div class="nav-row"><a href="#${FINAL_PROJECT_ID}" class="nav-label" data-id="${FINAL_PROJECT_ID}">Proyecto final con rúbrica</a></div></li>`;
@@ -330,7 +336,7 @@
     const st = getState();
     const lessons = (catalog.modules || []).flatMap((m) => m.lessons || []);
     const count = lessons.filter((l) => done.has(l.id)).length;
-    const examsPassed = (catalog.modules || []).filter((m) => st.exams[m.examId]?.passed).length;
+    const examsPassed = (catalog.modules || []).filter((m) => st.exams[m.examId]?.passed === true && st.exams[m.examId]?.status === "passed").length;
     const shell = el("div", { class: "ia-course-shell" });
     shell.appendChild(el("section", { class: "ia-hero" }, [
       el("p", { class: "ia-hero-kicker", text: "Curso práctico · Proyecto NotaClave" }),
@@ -353,7 +359,9 @@
         el("p", { text: mod.summary }),
         el("div", { class: "ia-meta-row" }, [
           el("span", { class: "ia-pill", text: `${mDone}/${mod.lessons.length} clases` }),
-          st.exams[mod.examId]?.passed ? el("span", { class: "ia-pill", text: "Examen ✓" }) : null,
+          st.exams[mod.examId]?.status === "pending_review"
+            ? el("span", { class: "ia-pill", text: "En revisión" })
+            : (st.exams[mod.examId]?.passed === true && st.exams[mod.examId]?.status === "passed" ? el("span", { class: "ia-pill", text: "Examen ✓" }) : null),
         ]),
         el("div", { class: "ia-module-links" }, [
           ...mod.lessons.map((l) => el("a", { href: `#${l.id}`, text: l.code })),
@@ -557,23 +565,51 @@
       article.textContent = "No se encontró este examen.";
       return;
     }
-    const prevExam = st.exams[id] || { passed: false };
+    const prevExam = st.exams[id] || {};
+    const hasCase = Boolean(exam.appliedCase);
+    const ac = exam.appliedCase || null;
+    const caseWeight = hasCase ? Number(ac.points || 70) : 0;
+    const mcWeight = hasCase ? Math.max(0, 100 - caseWeight) : 100;
+    const mcTotal = exam.questions.length;
     const attemptSeed = typeof prevExam.orderSeed === "number"
       ? prevExam.orderSeed
       : getOrCreateSeed(st, `exam:${id}`);
     const savedChoices = prevExam.chosenById && typeof prevExam.chosenById === "object"
       ? { ...prevExam.chosenById }
       : {};
-    const statusLabel = prevExam.passed
-      ? `Aprobado ✓${typeof prevExam.hits === "number" ? ` (${prevExam.hits}/${prevExam.total})` : ""}`
-      : (typeof prevExam.hits === "number" ? `Intento anterior: ${prevExam.hits}/${prevExam.total}` : "Pendiente");
+    const getStatusLabel = (rec) => {
+      if (!rec || (rec.status === undefined && typeof rec.hits !== "number")) return "Pendiente";
+      if (hasCase) {
+        if (rec.status === "pending_review") return "En revisión · pendiente de revisión humana";
+        if (rec.status === "incomplete") return "Caso aplicado pendiente";
+        return "Caso aplicado pendiente (intento previo solo alternativa)";
+      }
+      return rec.passed
+        ? `Aprobado ✓${typeof rec.hits === "number" ? ` (${rec.hits}/${rec.total})` : ""}`
+        : (typeof rec.hits === "number" ? `Resultado: ${rec.hits}/${rec.total} (requiere 100%)` : "Pendiente");
+    };
+    const getMcLabel = (rec) => {
+      const h = typeof rec?.mcHits === "number" ? rec.mcHits : rec?.hits;
+      const t = typeof rec?.mcTotal === "number" ? rec.mcTotal : rec?.total;
+      if (typeof h !== "number" || typeof t !== "number") return null;
+      if (hasCase) {
+        const pts = t > 0 ? Math.round((h / t) * mcWeight) : 0;
+        return `Alternativas: ${h}/${t} (${pts}/${mcWeight} pts)`;
+      }
+      return `Alternativas: ${h}/${t}`;
+    };
+    const mcInitial = getMcLabel(prevExam);
     shell.appendChild(el("section", { class: "ia-hero" }, [
       el("p", { class: "ia-hero-kicker", text: `Examen de módulo · ${exam.moduleCode}` }),
       el("h1", { text: exam.title }),
       el("p", { text: exam.description }),
-      el("div", { class: "ia-meta-row" }, [el("span", { class: "ia-pill", id: "ia-exam-status", text: statusLabel })]),
+      el("div", { class: "ia-meta-row" }, [
+        el("span", { class: "ia-pill", id: "ia-exam-status", text: getStatusLabel(prevExam) }),
+        el("span", { class: "ia-pill", id: "ia-exam-mc-status", text: mcInitial || "", hidden: !mcInitial }),
+      ]),
     ]));
     const statusPill = shell.querySelector("#ia-exam-status");
+    const mcPill = shell.querySelector("#ia-exam-mc-status");
     const chosen = { ...savedChoices };
     for (const [qi, q] of exam.questions.entries()) {
       const qId = String(q.id || qi);
@@ -583,8 +619,14 @@
       card.appendChild(el("p", { style: "margin:0;font-weight:600;", text: `${qi + 1}. ${q.prompt}` }));
       const opts = el("div", { class: "ia-quiz-options" });
       const fb = el("div", { class: "ia-feedback", hidden: true, role: "status", "aria-live": "polite" });
-      const applyExamChoice = (optId) => {
+      const applyExamChoice = (optId, persistDraft = false) => {
         chosen[qId] = String(optId);
+        if (persistDraft) {
+          const curSt = getState();
+          const prev = curSt.exams[id] || {};
+          curSt.exams[id] = { ...prev, orderSeed: attemptSeed, chosenById: { ...chosen } };
+          saveState(curSt);
+        }
         const res = gradeOption(q, optId);
         opts.querySelectorAll(".ia-quiz-opt").forEach((b) => {
           const isThis = b.dataset.optId === String(optId);
@@ -603,32 +645,61 @@
           "data-opt-id": String(opt.id),
           "aria-pressed": "false",
           text: `${letter}. ${opt.text}`,
-          onclick: () => applyExamChoice(opt.id),
+          onclick: () => applyExamChoice(opt.id, true),
         });
         opts.appendChild(btn);
       }
       card.append(opts, fb);
-      if (savedChoices[qId] !== undefined) applyExamChoice(savedChoices[qId]);
+      if (savedChoices[qId] !== undefined) applyExamChoice(savedChoices[qId], false);
       shell.appendChild(card);
     }
+    const submitNote = el("div", { class: "ia-feedback", id: "ia-exam-submit-msg", role: "status", "aria-live": "polite", hidden: true });
     const submitBtn = el("button", {
       type: "button",
       class: "ia-btn ia-btn-primary",
       text: "Registrar resultado del examen",
       onclick: () => {
         const hits = exam.questions.filter((q, qi) => gradeOption(q, chosen[String(q.id || qi)]).ok).length;
-        const passed = hits === exam.questions.length;
+        const mcPassed = hits === mcTotal;
+        const mcPts = mcTotal > 0 ? Math.round((hits / mcTotal) * mcWeight) : 0;
         const curSt = getState();
-        curSt.exams[id] = {
+        const caseText = hasCase ? String(curSt.notes[`exam:${id}`] || "").trim() : "";
+        const caseComplete = Boolean(caseText);
+        const casePts = hasCase ? (ac.rubric || []).reduce((s, r) => s + Number(curSt.rubric[`${id}:${r.id}`] || 0), 0) : 0;
+        const caseMax = hasCase ? (ac.rubric || []).reduce((s, r) => s + Number(r.max || 20), 0) : 0;
+        const passed = !hasCase && mcPassed;
+        const status = hasCase ? (caseComplete ? "pending_review" : "incomplete") : (passed ? "passed" : "incomplete");
+        const rec = {
           passed,
+          status,
           hits,
-          total: exam.questions.length,
+          total: mcTotal,
+          mcHits: hits,
+          mcTotal,
+          mcPts,
+          mcWeight,
+          mcPassed,
+          caseComplete,
+          casePts,
+          caseMax,
           orderSeed: attemptSeed,
           chosenById: { ...chosen },
           updatedAt: new Date().toISOString(),
         };
+        curSt.exams[id] = rec;
         saveState(curSt);
-        statusPill.textContent = passed ? `Aprobado ✓ (${hits}/${exam.questions.length})` : `Resultado: ${hits}/${exam.questions.length} (requiere 100%)`;
+        statusPill.textContent = getStatusLabel(rec);
+        const mcTxt = getMcLabel(rec);
+        mcPill.textContent = mcTxt || "";
+        mcPill.hidden = !mcTxt;
+        submitNote.hidden = false;
+        if (hasCase) {
+          submitNote.textContent = caseComplete
+            ? `Alternativas verificadas: ${hits}/${mcTotal} (${mcPts}/${mcWeight} pts). Caso aplicado guardado (${caseWeight} pts); estado pendiente de revisión humana (aún no aprobado).`
+            : `Alternativas verificadas: ${hits}/${mcTotal} (${mcPts}/${mcWeight} pts). Falta redactar el caso aplicado (${caseWeight} pts). Responder solo la alternativa no aprueba este examen.`;
+        } else {
+          submitNote.textContent = passed ? `Aprobado (${hits}/${mcTotal}).` : `Resultado: ${hits}/${mcTotal} (requiere 100%).`;
+        }
         PyBook.nav?.renderSidebar?.();
       },
     });
@@ -640,22 +711,28 @@
         const curSt = getState();
         const nextSeed = PyBook.hashSeed ? PyBook.hashSeed(`exam:${id}:${Date.now()}:${Math.random()}`) : Date.now();
         curSt.quizSeeds[`exam:${id}`] = nextSeed;
-        curSt.exams[id] = { passed: prevExam.passed, hits: prevExam.hits, total: prevExam.total, orderSeed: nextSeed, chosenById: {}, updatedAt: prevExam.updatedAt || null };
+        const prev = curSt.exams[id] || {};
+        curSt.exams[id] = { ...prev, orderSeed: nextSeed, chosenById: {} };
         saveState(curSt);
         renderExamOrProject(article, id);
       },
     });
     shell.appendChild(el("div", { class: "ia-btn-row" }, [submitBtn, retryBtn]));
+    shell.appendChild(submitNote);
 
     // Caso práctico / rúbrica abierta (mayoría del puntaje en certámenes reconstruidos)
-    if (exam.appliedCase) {
-      const ac = exam.appliedCase;
+    if (ac) {
+      const caseStatePill = el("span", { class: "ia-pill", id: "ia-exam-case-state" });
+      const updateCaseState = (val) => {
+        caseStatePill.textContent = String(val || "").trim() ? "Borrador guardado (revisión humana)" : "Pendiente de redacción";
+      };
       const acCard = el("section", { class: "ia-card", "data-ia-exam-case": exam.id }, [
         el("h2", { style: "margin:0;", text: ac.title || "Caso práctico evaluado (autoevaluación con rúbrica)" }),
         el("div", { class: "ia-meta-row", style: "margin:0;" }, [
-          el("span", { class: "ia-pill", text: `Peso: ${ac.points || 60}/100 pts` }),
-          el("span", { class: "ia-pill", text: "Autoevaluación separada de las alternativas" }),
+          el("span", { class: "ia-pill", text: `Peso: ${caseWeight}/100 pts` }),
+          caseStatePill,
         ]),
+        el("div", { class: "ia-callout", text: `Las alternativas valen ${mcWeight}/100 pts y este caso aplicado vale ${caseWeight}/100 pts. La aprobación del examen requiere completar el caso y revisión humana.` }),
         el("p", { style: "margin:0;font-size:0.9rem;", text: ac.prompt || "" }),
       ]);
       if (ac.context) acCard.appendChild(el("pre", { class: "ia-code-block", text: ac.context }));
@@ -665,10 +742,12 @@
         "aria-label": ac.title || "Respuesta del caso práctico",
       });
       ansTa.value = String(st.notes[`exam:${exam.id}`] || "");
+      updateCaseState(ansTa.value);
       ansTa.addEventListener("input", () => {
         const curSt = getState();
         curSt.notes[`exam:${exam.id}`] = ansTa.value;
         saveState(curSt);
+        updateCaseState(ansTa.value);
       });
       acCard.appendChild(ansTa);
 
@@ -677,7 +756,7 @@
         const curSt = getState();
         const pts = (ac.rubric || []).reduce((s, r) => s + Number(curSt.rubric[`${exam.id}:${r.id}`] || 0), 0);
         const max = (ac.rubric || []).reduce((s, r) => s + Number(r.max || 20), 0);
-        caseTotal.textContent = `Rúbrica caso práctico: ${pts}/${max} pts`;
+        caseTotal.textContent = `Rúbrica caso práctico: ${pts}/${max} pts (autoevaluación)`;
       }
       for (const r of ac.rubric || []) {
         const max = Number(r.max || 20);

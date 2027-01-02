@@ -122,6 +122,24 @@ try {
   await page.waitForFunction(() => JSON.parse(localStorage.getItem("pybook_ia_state_v1") || "{}").rubric?.m01_ctx === 10);
   assert.match(await page.textContent("#ia-rubric-total"), /10\/50/);
 
+  // Examen M01 IA: alternativa (30 pts) por sí sola no aprueba; exige caso aplicado (70 pts) y revisión humana
+  await page.goto(`${baseUrl}#ia-m01-examen`, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector('[data-ia-exam-case="ia-m01-examen"]');
+  await page.locator('[data-ia-exam-q="m01-ex-q1"] button[data-opt-id="a"]').click();
+  await page.getByRole("button", { name: "Registrar resultado del examen" }).click();
+  assert.doesNotMatch(await page.textContent("#ia-exam-status"), /Aprobado/i, "No debe marcar Aprobado solo por alternativa en IA");
+  assert.match(await page.textContent("#ia-exam-mc-status"), /Alternativas: 1\/1 \(30\/30 pts\)/);
+  assert.match(await page.textContent("#ia-exam-case-state"), /Pendiente de redacción/i);
+  await page.fill('[data-ia-exam-case="ia-m01-examen"] textarea', "Frase 1 corregir (limpiarCache), Frase 2 corregir (manual), Frase 3 pendiente. Presupuesto 6600/16000.");
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.waitForSelector('[data-ia-exam-case="ia-m01-examen"]');
+  assert.equal(await page.locator('[data-ia-exam-q="m01-ex-q1"] button[data-opt-id="a"]').getAttribute("aria-pressed"), "true", "Opción elegida debe persistir tras recargar");
+  assert.match(await page.textContent("#ia-exam-case-state"), /Borrador guardado/i);
+  await page.getByRole("button", { name: "Registrar resultado del examen" }).click();
+  assert.match(await page.textContent("#ia-exam-status"), /pendiente de revisión humana/i);
+  assert.doesNotMatch(await page.textContent("#ia-exam-status"), /Aprobado/i);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false, "Overflow en #ia-m01-examen a 390px");
+
   if (process.env.SAVE_IA_SHOTS) {
     fs.mkdirSync(process.env.SAVE_IA_SHOTS, { recursive: true });
     await page.goto(`${baseUrl}#ia-m05-l1`, { waitUntil: "domcontentloaded" });
