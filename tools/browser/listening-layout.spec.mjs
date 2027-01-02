@@ -5,9 +5,16 @@ test("La bienvenida organiza los cursos y los pasos sin listar módulos", async 
   await page.goto("/#portada");
   const welcome = page.locator(".welcome-page");
   await expect(welcome.getByRole("heading", { name: "LibroInteractivo" })).toBeVisible();
-  await expect(welcome.getByRole("link", { name: /Aprende a programar/ })).toHaveAttribute("href", "#m0-leccion-1");
-  await expect(welcome.getByRole("link", { name: /Practica inglés/ })).toHaveAttribute("href", "#ingles-diagnostico");
-  await expect(welcome.getByRole("link", { name: /Aprende a optimizar/ })).toHaveAttribute("href", "#optimizacion-bienvenida");
+  const exploreCta = welcome.locator("#portada-primary-cta");
+  await expect(exploreCta).toHaveText("Explorar cursos");
+  await expect(exploreCta).toHaveAttribute("href", "#portada-cursos");
+  await exploreCta.focus();
+  await page.keyboard.press("Enter");
+  await expect(welcome.locator("#portada-cursos-heading")).toBeFocused();
+  await expect(page).toHaveURL(/#portada$/);
+  await expect(welcome.locator('.welcome-course[data-course-key="python"]')).toHaveAttribute("href", "#m0-leccion-1");
+  await expect(welcome.locator('.welcome-course[data-course-key="ingles"]')).toHaveAttribute("href", "#ingles-diagnostico");
+  await expect(welcome.locator('.welcome-course[data-course-key="optimizacion"]')).toHaveAttribute("href", "#optimizacion-bienvenida");
   await expect(welcome.locator(".welcome-course")).toHaveCount(9);
   for (const route of ["#tel335-bienvenida", "#redes-bienvenida", "#db-bienvenida", "#ia-bienvenida", "#aed-bienvenida", "#linux-bienvenida"]) {
     await expect(welcome.locator(`.welcome-course[href="${route}"]`)).toBeVisible();
