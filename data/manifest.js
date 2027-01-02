@@ -8340,7 +8340,7 @@ window.BOOK_MANIFEST = {
     "data/exercises/mod-9.js": "305c02c7",
     "data/exercises/mportafolio.js": "f8cdd7e7",
     "data/exercises/mweb.js": "ee6193d6",
-    "data/intro.js": "ea34d592",
+    "data/intro.js": "4361c923",
     "data/mod0.js": "96182f60",
     "data/mod10_part1.js": "74560d2b",
     "data/mod10_part2.js": "6919d99f",
