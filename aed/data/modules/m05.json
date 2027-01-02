@@ -13,6 +13,14 @@
             "BFS usa una cola (FIFO) y explora capa por capa: garantiza el menor número de saltos en grafos sin peso. DFS usa una pila (LIFO / recursión) y baja por una rama antes de retroceder: útil para ciclos y conectividad."
           ],
           "widget": "graph-bfs-dfs"
+        },
+        {
+          "heading": "Ejemplo trazado: frontera BFS vs DFS y desconexión",
+          "paragraphs": [
+            "En BFS la frontera es una cola FIFO (visita por capas de menor cantidad de saltos). En DFS la frontera es una pila LIFO o recursión (profundiza antes de retroceder).",
+            "Si el grafo tiene una componente desconectada {D, E}, iniciar solo desde A jamás visita D ni E; un recorrido completo debe iterar sobre todos los nodos no visitados."
+          ],
+          "callout": "Variante inédita: sobre R1-R2, R1-R3, R2-R4, R3-R4 y una isla R5-R6, entrega la ordenación de visita BFS y DFS desde R1 indicando la frontera antes de cada extracción."
         }
       ],
       "quiz": [
@@ -51,6 +59,14 @@
             "Como en OSPF (costo de enlace), Dijkstra usa una cola de prioridad (heapq) para fijar el nodo con menor costo acumulado. Ese compromiso es seguro solo si todos los pesos son >= 0; una arista negativa podría abaratar después un nodo ya cerrado."
           ],
           "code": "import heapq\ndef dijkstra(grafo, inicio):\n    dist = {inicio: 0}\n    pq = [(0, inicio)]\n    while pq:\n        d, u = heapq.heappop(pq)\n        if d > dist.get(u, float('inf')):\n            continue\n        for v, w in grafo.get(u, []):\n            nd = d + w\n            if nd < dist.get(v, float('inf')):\n                dist[v] = nd\n                heapq.heappush(pq, (nd, v))\n    return dist"
+        },
+        {
+          "heading": "Ejemplo trazado: Dijkstra frente a MST (Kruskal)",
+          "paragraphs": [
+            "Dijkstra minimiza la distancia acumulada desde un origen s (requiere pesos no negativos). Kruskal minimiza la suma total de aristas que conectan todo el grafo sin ciclos (árbol de expansión mínima).",
+            "En el triángulo A-B(3), B-C(3), A-C(5): MST elige A-B y B-C (total 6; camino A→C=6), mientras Dijkstra elige directamente A-C (costo 5)."
+          ],
+          "callout": "Variante inédita: añade una arista de peso -2 entre B y C y explica por qué Dijkstra puede congelar una distancia subóptima una vez que extrae el nodo de la cola de prioridad."
         }
       ],
       "quiz": [

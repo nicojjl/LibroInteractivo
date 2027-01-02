@@ -13,6 +13,48 @@
             "x in lista recorre O(n); x in conjunto (set) promedia O(1) por tabla hash, pero descarta duplicados. Un dict asocia clave única → valor (ideal para conteos e índices en memoria). Cuando el input está vacío, recuerda validar si devuelves {} o None explícitamente."
           ],
           "code": "def contar_etiquetas(tags):\n    conteo = {}\n    for t in tags:\n        conteo[t] = conteo.get(t, 0) + 1\n    return conteo"
+        },
+        {
+          "heading": "Ejemplo trazado: colisiones y factor de carga",
+          "paragraphs": [
+            "Prerrequisito de Python: diccionarios y conjuntos (M9). Una tabla hash con encadenamiento ubica cada clave k en hash(k) % cap. Si las claves colisionan en la misma cubeta, la búsqueda degenera a recorrer esa lista en O(k).",
+            "Cuando elementos / cap supera 0.75, duplicar capacidad y reinsertar (resize) redistribuye las cubetas y preserva O(1) promedio."
+          ],
+          "table": {
+            "headers": [
+              "Inserción",
+              "Cubeta (h mod 4)",
+              "Estado cubeta 0",
+              "Factor carga"
+            ],
+            "rows": [
+              [
+                "'A'",
+                "0",
+                "['A']",
+                "0.25"
+              ],
+              [
+                "'E'",
+                "0",
+                "['A','E']",
+                "0.50"
+              ],
+              [
+                "'I'",
+                "0",
+                "['A','E','I']",
+                "0.75"
+              ],
+              [
+                "'M'",
+                "0 → resize cap=8",
+                "reubicadas",
+                "0.50"
+              ]
+            ]
+          },
+          "callout": "Variante inédita: calcula la cubeta para las claves 'B', 'F', 'J', 'N' con cap=4 y explica qué ocurre si sobrescribes 'F' con un nuevo valor sin incrementar el contador de elementos."
         }
       ],
       "quiz": [
@@ -50,6 +92,14 @@
           "paragraphs": [
             "Un dict es excelente para búsquedas exactas por clave (=), pero ineficiente para consultar «todos los valores entre 100 y 500 en orden». Los árboles de búsqueda balanceados (como los B-tree de SQLite) mantienen invariante ordenado y resuelven rangos en O(log n + k)."
           ]
+        },
+        {
+          "heading": "Ejemplo trazado: degradación de BST y rotación AVL",
+          "paragraphs": [
+            "Prerrequisito de Python: recursión y clases (M7, M13). Un BST balanceado tiene altura Θ(log n), pero insertar claves ordenadas [10, 20, 30] lo convierte en lista enlazada de altura n-1.",
+            "Un árbol AVL controla |altura(izq) - altura(der)| <= 1 aplicando rotaciones simples (LL, RR) o dobles (LR, RL) en O(1) tras cada inserción."
+          ],
+          "callout": "Variante inédita: inserta [50, 20, 30] en un AVL vacío. Indica qué nodo queda desbalanceado, su factor de equilibrio y qué dos rotaciones devuelven el balance."
         }
       ],
       "quiz": [

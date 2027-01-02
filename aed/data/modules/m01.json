@@ -13,6 +13,43 @@
             "Antes de memorizar O(n) o O(n²), cuenta cuántas comparaciones ejecuta tu código cuando n = 10 y cuando n = 100. Si un bucle recorre todos los pares (i, j) para detectar SKUs repetidos, n = 100 hace ~4 950 comparaciones; n = 10 000 hace ~50 millones."
           ],
           "code": "def hay_duplicado_lento(items):\n    pasos = 0\n    for i in range(len(items)):\n        for j in range(i + 1, len(items)):\n            pasos += 1\n            if items[i] == items[j]:\n                return True, pasos\n    return False, pasos"
+        },
+        {
+          "heading": "Ejemplo trazado y porqué importa el conteo",
+          "paragraphs": [
+            "Prerrequisitos de Python: bucles anidados (M5) y funciones (M7). Para pares únicos (0 <= i < j < n), el bucle interno recorre n-1, n-2, ..., 1 pasos: en total n(n-1)/2 comparaciones.",
+            "¿Por qué no basta un cronómetro en n pequeño? Para n=20 solo hay 190 comparaciones y el costo de intérprete o caché domina; al pasar a n=400 vs n=200 la razón de trabajo real se acerca exactamente a 4."
+          ],
+          "table": {
+            "headers": [
+              "n",
+              "Comparaciones n(n-1)/2",
+              "Razón al duplicar n"
+            ],
+            "rows": [
+              [
+                "4",
+                "6",
+                "—"
+              ],
+              [
+                "8",
+                "28",
+                "4.67×"
+              ],
+              [
+                "200",
+                "19 900",
+                "—"
+              ],
+              [
+                "400",
+                "79 800",
+                "4.01×"
+              ]
+            ]
+          },
+          "callout": "Variante inédita (sin solución visible): cuenta cuántas iteraciones ejecuta un doble bucle donde j empieza en 0 y avanza de 2 en 2 (j += 2). Determina su razón al duplicar n y explica si sigue siendo Θ(n²)."
         }
       ],
       "quiz": [
@@ -99,6 +136,14 @@
               ]
             ]
           }
+        },
+        {
+          "heading": "Ejemplo trazado: invariante y peor caso",
+          "paragraphs": [
+            "Prerrequisito de Python: condicionales y retorno temprano (M4, M7). En una búsqueda lineal de x en una lista, el mejor caso es 1 comparación (índice 0) y el peor caso es n (ausente o al final).",
+            "El invariante 'x no está en arr[0:i]' es verdadero antes de entrar al ciclo (arr[0:0] vacío), se mantiene si arr[i] != x y prueba que al terminar sin encontrar x el elemento realmente no existe."
+          ],
+          "callout": "Variante inédita: diseña una lista de tamaño 8 que fuerce el peor caso de búsqueda de máximo con conteo de actualizaciones (no solo comparaciones). Entrega tu traza i, arr[i], actual y número de reasignaciones."
         }
       ],
       "quiz": [

@@ -13,6 +13,14 @@
             "La búsqueda binaria descarta la mitad del arreglo en cada paso: O(log n). Si buscas una sola vez en una lista desordenada de tamaño n, ordenar primero cuesta O(n log n) y sale más caro que un recorrido lineal O(n). Solo compensa si buscas repetidamente."
           ],
           "code": "from bisect import bisect_left\nxs = [10, 20, 35, 50, 90]\ni = bisect_left(xs, 35)\nencontrado = (i < len(xs) and xs[i] == 35)  # True"
+        },
+        {
+          "heading": "Ejemplo trazado: búsqueda binaria con borde y ausencia",
+          "paragraphs": [
+            "Prerrequisito de Python: listas ordenadas y módulo bisect (M8). La búsqueda binaria exige invariante de orden; cada iteración descarta la mitad del intervalo [lo, hi] manteniendo el candidato dentro si existe.",
+            "Al buscar 13 en [2, 5, 8, 13, 21]: mid=2 (val=8 < 13 → lo=3), mid=3 (val=13 → encontrado). Al buscar 14, lo supera a hi y devuelve -1 sin acceso fuera de rango."
+          ],
+          "callout": "Variante inédita: realiza una búsqueda binaria de 2 y de 1 sobre [2, 5, 8, 13, 21]. Anota [lo, mid, hi] en cada paso y justifica cuántas iteraciones cuesta como máximo para n=1 024."
         }
       ],
       "quiz": [
@@ -50,6 +58,14 @@
           "paragraphs": [
             "Un ordenamiento es estable si dos registros con igual clave conservan su orden relativo original. sorted() y list.sort() en Python usan Timsort (estable), por lo que puedes ordenar primero por criterio secundario (nombre) y luego por criterio primario (prioridad)."
           ]
+        },
+        {
+          "heading": "Ejemplo trazado: estabilidad con empates",
+          "paragraphs": [
+            "Un algoritmo estable preserva el orden relativo original de elementos con igual clave. Si ordenas tickets primero por fecha y luego de forma estable por prioridad, los de igual prioridad siguen ordenados por fecha.",
+            "Python usa Timsort (estable, O(n log n) peor caso y O(n) en datos casi ordenados)."
+          ],
+          "callout": "Variante inédita: dada la lista [('Ana',2),('Luz',1),('Ben',2),('Eva',1)], muestra el resultado de un ordenamiento estable frente a uno inestable al ordenar por puntaje y explica por qué afecta paginación."
         }
       ],
       "quiz": [

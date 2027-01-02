@@ -12,6 +12,14 @@
           "paragraphs": [
             "En problemas como subir escaleras (1 o 2 peldaños) o monedas mínimas, formas(n) = formas(n-1) + formas(n-2) recalcula formas(n-2), formas(n-3), etc. miles de veces sin caché, saltando a O(2^n)."
           ]
+        },
+        {
+          "heading": "Ejemplo trazado: subproblemas repetidos y recursión a tabla",
+          "paragraphs": [
+            "Prerrequisito de Python: recursión y diccionarios (M7, M9). Sin caché, fib(n) recalcula los mismos valores exponencialmente (Θ(φⁿ)). Con memoización baja a O(n), pero n=2 000 puede chocar con el límite de pila (RecursionError).",
+            "Convertir la recurrencia a tabla iterativa bottom-up mantiene O(n) tiempo y elimina la profundidad recursiva."
+          ],
+          "callout": "Variante inédita: dibuja los subproblemas repetidos de escaleras(5) con pasos de 1 o 2 y luego reescribe el cálculo iterativo usando solo dos variables (O(1) memoria)."
         }
       ],
       "quiz": [
@@ -50,6 +58,14 @@
             "Memoización (top-down, ej. lru_cache) resuelve solo los estados realmente visitados. Tabla bottom-up llena un arreglo en orden de dependencia y evita el límite de recursión de Python (1000 marcos)."
           ],
           "code": "def formas_dp(n):\n    if n <= 1:\n        return 1\n    a, b = 1, 1\n    for _ in range(2, n + 1):\n        a, b = b, a + b\n    return b"
+        },
+        {
+          "heading": "Ejemplo trazado: cuándo falla el enfoque voraz",
+          "paragraphs": [
+            "En monedas [1, 5, 10, 25] y objetivo 30, elegir la mayor moneda (25+5) es óptimo. En [1, 3, 4] y objetivo 6, el voraz toma 4+1+1 (3 monedas) mientras la DP bottom-up halla 3+3 (2 monedas).",
+            "Guardar choice[x] junto a dp[x] permite reconstruir exactamente la lista de monedas retrocediendo x ← x - choice[x]."
+          ],
+          "callout": "Variante inédita: construye dp[0..9] y choice[0..9] para monedas [1, 4, 6] y objetivo 8. Compara la solución voraz contra la óptima y verifica la suma reconstruida."
         }
       ],
       "quiz": [

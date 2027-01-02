@@ -13,6 +13,42 @@
             "Una pila (LIFO: último en entrar, primero en salir) modela deshacer/historial y llamadas a funciones. Una cola (FIFO: primero en entrar, primero en salir) modela turnos, trabajos pendientes y BFS."
           ],
           "widget": "stack-queue"
+        },
+        {
+          "heading": "Ejemplo trazado: deque frente a list.pop(0)",
+          "paragraphs": [
+            "Prerrequisito de Python: listas y referencias (M8). En una lista dinámica, pop(0) desplaza los n-1 elementos restantes en memoria; ejecutarlo n veces sobre una cola FIFO cuesta Θ(n²).",
+            "collections.deque mantiene enlaces por bloques y ejecuta append() y popleft() en O(1). Una pila LIFO con list.append()/list.pop() también opera en el extremo derecho y conserva O(1) amortizado."
+          ],
+          "table": {
+            "headers": [
+              "Operación",
+              "list",
+              "collections.deque",
+              "Motivo"
+            ],
+            "rows": [
+              [
+                "Agregar al final",
+                "O(1) amort.",
+                "O(1)",
+                "No desplaza prefijo"
+              ],
+              [
+                "Extraer inicio",
+                "O(n)",
+                "O(1)",
+                "list corre n-1 punteros"
+              ],
+              [
+                "Extraer final",
+                "O(1)",
+                "O(1)",
+                "Tope contiguo"
+              ]
+            ]
+          },
+          "callout": "Variante inédita: traza una secuencia de 6 operaciones sobre una cola FIFO vacía con un elemento repetido y explica por qué el deshacer (Ctrl+Z) falla si usas cola en lugar de pila."
         }
       ],
       "quiz": [
@@ -51,6 +87,14 @@
             "En Python, list es un arreglo dinámico contiguo: pop(0) debe desplazar todos los elementos restantes una posición a la izquierda (O(n)). collections.deque ofrece append() y popleft() en O(1)."
           ],
           "code": "from collections import deque\ncola = deque(['T1', 'T2'])\ncola.append('T3')\nprimera = cola.popleft()  # O(1) -> 'T1'"
+        },
+        {
+          "heading": "Ejemplo trazado: cola circular y prioridad con desempate",
+          "paragraphs": [
+            "En una cola circular de capacidad 4, avanzar índices módulo 4 evita mover datos: idx = (idx + 1) % cap. El campo count distingue cola llena (count == cap) de cola vacía (count == 0).",
+            "En un MinHeap (heapq), guardar (prioridad, secuencia, tarea) garantiza que dos tareas con igual urgencia respeten estricto orden de llegada (FIFO dentro de la misma prioridad)."
+          ],
+          "callout": "Variante inédita: sobre un buffer circular de capacidad 3, traza enqueue(A), enqueue(B), dequeue(), enqueue(C), enqueue(D), indicando head, tail y count antes y después de redimensionar si entra E."
         }
       ],
       "quiz": [
