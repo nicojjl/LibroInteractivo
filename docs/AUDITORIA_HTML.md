@@ -204,6 +204,6 @@ Alcance: `app.js` y todos los JavaScript bajo `js/`, incluidos `js/widgets/`. Se
 
 
 
-| `js/ingles-route.js:101` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:989f7adf5544959d155a --> |
+| `js/ingles-route.js:103` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:f6ffc125adac95c3775f --> |
 | `js/app/render.js:754` | A | HTML propio compilado desde las lecciones. La ruta de práctica de Inglés y el enlace al certamen usan nodos DOM. <!-- revisión:69e87f07b8369fbbeec8 --> |
 | `js/mexam.js:142` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:23eff8077f0634e785a9 --> |
