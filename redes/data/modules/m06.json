@@ -25,7 +25,7 @@
         "lookFor": "Observa el origen entre paréntesis: (dhcp) acredita concesión automática; (static) indica IP escrita manualmente."
       },
       "guided": [
-        "Abre el escenario de biblioteca y ejecuta ipconfig en Bib-1 y Bib-2.",
+        "Revisa las salidas ipconfig de Bib-1 y Bib-2 incluidas abajo.",
         "Compara el campo origen (dhcp) frente a (static).",
         "Verifica la configuración del ámbito DHCP en SRV-Bib."
       ],
@@ -35,7 +35,8 @@
         "predict": "¿Por qué SRV-Bib debe tener IP estática (.5) mientras Bib-2 pide IP por DHCP?",
         "execute": "Ejecuta ipconfig en Bib-1 y Bib-2; luego pulsa Solicitar DHCP en Bib-2.",
         "observe": "Anota qué IP, gateway y DNS recibió Bib-2 y qué indica entre paréntesis.",
-        "explain": "Explica qué ocurriría si todos los servidores cambiaran de IP en cada reinicio."
+        "explain": "Explica qué ocurriría si todos los servidores cambiaran de IP en cada reinicio.",
+        "evidence": "Bib-1> ipconfig → IPv4 192.168.50.101/24 · GW 192.168.50.1 · DNS 192.168.50.5 (DHCP)\nBib-2> ipconfig → IPv4 192.168.50.102/24 · GW 192.168.50.1 · DNS 192.168.50.5 (DHCP)"
       },
       "challenge": {
         "prompt": "Si escribes una IP válida a mano en PC-C1 sin activar el servidor DHCP, ¿por qué falla la evaluación del módulo?",
@@ -124,16 +125,17 @@
       },
       "guided": [
         "En la biblioteca, solicita DHCP para Bib-2.",
-        "Abre la pestaña Eventos para ver la secuencia DISCOVER → OFFER → REQUEST → ACK.",
+        "Revisa la traza DORA (DISCOVER → OFFER → REQUEST → ACK) incluida abajo.",
         "Confirma que Bib-2 no recibió la misma IP que Bib-1."
       ],
       "practice": {
         "scenarioId": "prac-m06-biblioteca",
         "title": "Biblioteca DHCP/DNS (192.168.60.0/24)",
         "predict": "¿Qué IP esperas que reciba Bib-2 sabiendo que Bib-1 ya tiene .101 y el ámbito inicia en .100?",
-        "execute": "En Bib-2 ejecuta dhcp renew desde la Consola y revisa la pestaña Eventos.",
+        "execute": "Inspecciona la traza DHCP de renovación de Bib-2 preparada abajo.",
         "observe": "Anota los cuatro pasos DORA y la IP asignada.",
-        "explain": "Justifica por qué DHCP evita asignar direcciones duplicadas dentro del mismo ámbito."
+        "explain": "Justifica por qué DHCP evita asignar direcciones duplicadas dentro del mismo ámbito.",
+        "evidence": "1. [DISCOVER] Bib-2 (0.0.0.0 → 255.255.255.255 UDP/67) busca servidor DHCP\n2. [OFFER]    SRV-DHCP (.5) ofrece 192.168.50.102/24, GW .1, DNS .5\n3. [REQUEST]  Bib-2 acepta 192.168.50.102 desde SRV-DHCP (.5)\n4. [ACK]      SRV-DHCP confirma concesión (lease 8 h)"
       },
       "challenge": {
         "prompt": "Si el servidor DHCP está apagado, ¿qué evento aparece al ejecutar dhcp renew en un cliente?",

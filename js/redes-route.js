@@ -519,6 +519,7 @@
                     <li><strong>Observar:</strong> ${lesson.practice.observe}</li>
                     <li><strong>Explicar:</strong> ${lesson.practice.explain}</li>
                   </ol>
+                  ${lesson.practice.evidence ? html`<pre class="redes-pre" data-redes-evidence="${lesson.id}" aria-label="Evidencia preparada para el caso"><code>${lesson.practice.evidence}</code></pre>` : ""}
                 `
               : html`<ol>${(lesson.guided || []).map((s) => html`<li>${s}</li>`)}</ol>`}
             <p class="redes-practice-note">Practica sin simulador en <a href="#redes-casos-mesa">Casos de mesa (45)</a>, <a href="#redes-ayuda-graduada">Ayuda graduada (46)</a> y el <a href="#redes-integrador-${mod.code.toLowerCase()}">Caso integrador · ${mod.code}</a>.</p>
@@ -939,7 +940,7 @@
   }
 
   function renderAdvSection(chapterId, adv) {
-    const { els, html } = PyBook._ctx;
+    const { els, html, raw } = PyBook._ctx;
     let title = "Redes · Práctica y evaluación";
     let body = "";
     if (chapterId === "redes-casos-mesa") {
@@ -1031,6 +1032,11 @@
     } else if (chapterId === "redes-certamen-diagnostico") {
       title = "Redes · Certamen final de diagnóstico (51)";
       const cf = adv.certamenFinal || { variants: [], rubric: "" };
+      const abKey = "pybook_redes_certamen_ab_v1";
+      const abState = (() => {
+        const r = PyBook.storage?.get(abKey, null);
+        return r && typeof r === "object" && !Array.isArray(r) ? r : {};
+      })();
       body = html`
         <header class="redes-hero">
           <p class="redes-eyebrow"><a href="#${GUIAS_INDEX_ID}">Guías y casos</a> · Evaluación final A/B</p>
@@ -1038,22 +1044,211 @@
           <p class="redes-lead">Dos variantes equivalentes con plano, inventario sin pistas de la respuesta y salidas reales. Incluye cuatro fallos independientes: direccionamiento, VLAN, enrutamiento y DNS.</p>
           <p><strong>Rúbrica:</strong> ${cf.rubric}</p>
         </header>
-        ${(cf.variants || []).map((v) => html`
-          <section class="redes-block">
+        ${(cf.variants || []).map((v) => {
+          const rec = abState[v.id] || {};
+          return html`
+          <section class="redes-block" data-redes-certamen-variant="${v.id}">
             <h2>${v.title}</h2>
             ${v.plano ? html`<pre class="redes-pre" aria-label="Plano de red"><code>${v.plano}</code></pre>` : ""}
             <pre class="redes-pre"><code>${v.inventory}</code></pre>
             ${v.outputs ? html`<pre class="redes-pre" aria-label="Salidas de diagnóstico"><code>${v.outputs}</code></pre>` : ""}
             ${v.task ? html`<p><strong>Consigna:</strong> ${v.task}</p>` : ""}
+            <div class="redes-ab-form" data-redes-ab-form="${v.id}" style="display:grid;gap:0.6rem;margin:0.85rem 0;padding:0.85rem;border:1px solid var(--border);border-radius:8px;background:var(--callout-bg);">
+              <h3 style="margin:0;">Tu entrega de diagnóstico (${v.id})</h3>
+              <label style="display:flex;flex-direction:column;gap:0.25rem;font-size:0.88rem;font-weight:600;">
+                Síntoma observado
+                <textarea rows="2" data-redes-ab-field="${v.id}:symptom" style="width:100%;box-sizing:border-box;padding:0.45rem 0.6rem;border:1px solid var(--control-border);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;" placeholder="Describe qué host o servicio falla y en qué dirección...">${String(rec.symptom || "")}</textarea>
+              </label>
+              <label style="display:flex;flex-direction:column;gap:0.25rem;font-size:0.88rem;font-weight:600;">
+                Capa o equipo principal del fallo que analizas
+                <select data-redes-ab-field="${v.id}:layer" style="width:100%;box-sizing:border-box;padding:0.45rem 0.6rem;border:1px solid var(--control-border);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;">
+                  <option value="">Selecciona capa o equipo…</option>
+                  <option value="L1"${raw(rec.layer === "L1" ? " selected" : "")}>L1 / Cableado o enlace físico</option>
+                  <option value="L2"${raw(rec.layer === "L2" ? " selected" : "")}>L2 / VLAN o troncal</option>
+                  <option value="L3-GW"${raw(rec.layer === "L3-GW" ? " selected" : "")}>L3 / Direccionamiento (gateway del host)</option>
+                  <option value="L3-ROUTE"${raw(rec.layer === "L3-ROUTE" ? " selected" : "")}>L3 / Enrutamiento (ruta de retorno)</option>
+                  <option value="L7-DNS"${raw(rec.layer === "L7-DNS" ? " selected" : "")}>L7 / DNS o resolución de nombres</option>
+                </select>
+              </label>
+              <label style="display:flex;flex-direction:column;gap:0.25rem;font-size:0.88rem;font-weight:600;">
+                Evidencia literal citada de las salidas
+                <textarea rows="2" data-redes-ab-field="${v.id}:evidence" style="width:100%;box-sizing:border-box;padding:0.45rem 0.6rem;border:1px solid var(--control-border);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;" placeholder="Copia la línea exacta de show interfaces trunk, ipconfig, show ip route o dig...">${String(rec.evidence || "")}</textarea>
+              </label>
+              <label style="display:flex;flex-direction:column;gap:0.25rem;font-size:0.88rem;font-weight:600;">
+                Corrección mínima y pruebas de cierre
+                <textarea rows="2" data-redes-ab-field="${v.id}:fix" style="width:100%;box-sizing:border-box;padding:0.45rem 0.6rem;border:1px solid var(--control-border);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;" placeholder="Indica comando exacto y pruebas positivas y de aislamiento...">${String(rec.fix || "")}</textarea>
+              </label>
+              <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+                <button type="button" class="code-btn opt-primary-btn" data-redes-ab-eval="${v.id}">Evaluar diagnóstico por criterio</button>
+                <button type="button" class="code-btn" data-redes-ab-export="${v.id}">Exportar entrega (JSON)</button>
+              </div>
+              <div role="status" aria-live="polite" data-redes-ab-feedback="${v.id}" style="font-size:0.86rem;"></div>
+              <textarea rows="3" readonly hidden data-redes-ab-export-out="${v.id}" style="width:100%;box-sizing:border-box;padding:0.45rem 0.6rem;border:1px solid var(--control-border);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;"></textarea>
+              <details class="redes-details">
+                <summary>Cargar devolución revisada (JSON · identidad declarada)</summary>
+                <textarea rows="3" data-redes-ab-rev-in="${v.id}" style="width:100%;box-sizing:border-box;margin-top:0.4rem;padding:0.45rem 0.6rem;border:1px solid var(--control-border);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;" placeholder='{"schema":"pybook_redes_certamen_review_v1","variantId":"${v.id}","reviewer":"Nombre","passed":true,"notes":"Observaciones por criterio"}'></textarea>
+                <button type="button" class="code-btn" data-redes-ab-rev-apply="${v.id}" style="margin-top:0.4rem;">Aplicar devolución revisada</button>
+                <div role="status" aria-live="polite" data-redes-ab-rev-out="${v.id}" style="margin-top:0.35rem;font-size:0.85rem;"></div>
+              </details>
+            </div>
             <details class="redes-details">
               <summary>Ver pauta de los 4 fallos (${v.id})</summary>
               <ul>${v.faults.map((f) => html`<li>${f}</li>`)}</ul>
             </details>
           </section>
-        `)}
+        `;
+        })}
       `;
     }
     PyBook.setSafeHtml(els.article, html`<div class="redes-shell">${body}</div>`);
+    if (chapterId === "redes-certamen-diagnostico") {
+      const abKey = "pybook_redes_certamen_ab_v1";
+      const readAb = () => {
+        const r = PyBook.storage?.get(abKey, null);
+        return r && typeof r === "object" && !Array.isArray(r) ? r : {};
+      };
+      const saveAb = (vid, patch) => {
+        const cur = readAb();
+        cur[vid] = { ...(cur[vid] || {}), ...patch, updatedAt: new Date().toISOString() };
+        PyBook.storage?.set(abKey, cur);
+        return cur[vid];
+      };
+      const LAYER_SIGNATURES = {
+        A: {
+          L2: { terms: ["allowed=10", "sw2", "gi0/1", "vlan 20"], fixTerms: ["allowed=10,20", "vlan 20"], okMsg: "Coincide con SW2 Gi0/1 (allowed=10, falta VLAN 20)." },
+          "L3-GW": { terms: ["10.10.20.250", "pc-sup", "gw", "10.10.20.1"], fixTerms: ["10.10.20.1"], okMsg: "Coincide con PC-Sup (GW 10.10.20.250 ≠ R1 Gi0/0.20 10.10.20.1)." },
+          "L3-ROUTE": { terms: ["r-borde", "10.10.20.0", "retorno", "172.16.0.1"], fixTerms: ["ip route", "10.10.20.0", "172.16.0.1"], okMsg: "Coincide con R-Borde (falta ruta de retorno a 10.10.20.0/24)." },
+          "L7-DNS": { terms: ["203.0.113.40", "portal.norte.example", "203.0.113.80", "dig"], fixTerms: ["203.0.113.80", "registro a"], okMsg: "Coincide con dig portal.norte.example → 203.0.113.40 (SRV-Portal es 203.0.113.80)." },
+          contradictL1: "La hipótesis de fallo físico L1 queda contradicha por la salida: `PC-Fin> ping 203.0.113.80 → 0% loss (2 ms, TTL=62)`, que confirma enlace físico y conectividad IP entre extremos.",
+          contradictL2ForDns: "Si diagnosticas L2 pero citas DNS/portal, observa que `PC-Fin> ping 203.0.113.80 → 0% loss (2 ms, TTL=62)` demuestra que L2/L3 de PC-Fin funcionan; el fallo del nombre es `dig → 203.0.113.40`.",
+          contradictDnsForTrunk: "Si diagnosticas L7/DNS pero citas VLAN/troncal/gateway, recuerda que `SW2> show interfaces trunk → allowed=10` y `PC-Sup GW: 10.10.20.250` impiden conectividad antes de cualquier consulta DNS.",
+        },
+        B: {
+          L2: { terms: ["allowed=30", "sw-b", "gi0/1", "vlan 40"], fixTerms: ["allowed=30,40", "vlan 40"], okMsg: "Coincide con SW-B Gi0/1 (allowed=30, falta VLAN 40)." },
+          "L3-GW": { terms: ["10.30.40.1", "10.30.40.65", "pc-ops", "/26"], fixTerms: ["10.30.40.65"], okMsg: "Coincide con PC-Ops (10.30.40.70/26 usa GW 10.30.40.1 fuera de .64/26; debe ser 10.30.40.65)." },
+          "L3-ROUTE": { terms: ["r-edge", "10.30.40.64", "retorno", "172.30.0.1"], fixTerms: ["ip route", "10.30.40.64", "172.30.0.1"], okMsg: "Coincide con R-Edge (falta ruta de retorno a 10.30.40.64/26)." },
+          "L7-DNS": { terms: ["nxdomain", "app.sur.example", "198.51.100.80", "dig"], fixTerms: ["198.51.100.80", "registro a"], okMsg: "Coincide con dig app.sur.example → NXDOMAIN (SRV-App está en 198.51.100.80)." },
+          contradictL1: "La hipótesis de fallo físico L1 queda contradicha por la salida: `PC-Adm> ping 198.51.100.80 → 0% loss (2 ms, TTL=62)`, que demuestra enlace físico operativo de extremo a extremo.",
+          contradictL2ForDns: "Si diagnosticas L2 pero citas DNS/app, observa que `PC-Adm> ping 198.51.100.80 → 0% loss (2 ms, TTL=62)` demuestra que L2/L3 funcionan; el error real es `NXDOMAIN` en DNS.",
+          contradictDnsForTrunk: "Si diagnosticas L7/DNS pero citas VLAN/troncal/gateway, recuerda que `SW-B> show interfaces trunk → allowed=30` y `PC-Ops GW: 10.30.40.1` cortan la comunicación por debajo de DNS.",
+        },
+      };
+      const evalAb = (vid, rec) => {
+        const sigs = LAYER_SIGNATURES[vid];
+        if (!sigs) return [];
+        const sym = String(rec.symptom || "").trim();
+        const layer = String(rec.layer || "").trim();
+        const ev = String(rec.evidence || "").trim();
+        const evLow = ev.toLowerCase();
+        const fix = String(rec.fix || "").trim();
+        const fixLow = fix.toLowerCase();
+        const out = [];
+        out.push(sym.length >= 12
+          ? "✓ Síntoma (20/20): describes qué falla y qué tráfico queda afectado."
+          : "✗ Síntoma (0/20): especifica qué equipo o servicio falla y en qué sentido.");
+        if (!layer) {
+          out.push("✗ Capa/equipo (0/25): selecciona una capa o equipo principal.");
+        } else if (layer === "L1") {
+          out.push(`✗ Capa/equipo (0/25 · contradicción detectada): ${sigs.contradictL1}`);
+        } else {
+          const spec = sigs[layer];
+          const mentionsDns = /nxdomain|dig|portal\.|app\.|203\.0\.113\.40|198\.51\.100\.80/.test(evLow);
+          const mentionsL2OrGw = /allowed=|trunk|vlan|gw|10\.10\.20\.250|10\.30\.40\.1/.test(evLow);
+          if (layer === "L2" && mentionsDns && !mentionsL2OrGw) {
+            out.push(`✗ Capa/equipo (0/25 · contradicción detectada): ${sigs.contradictL2ForDns}`);
+          } else if (layer === "L7-DNS" && mentionsL2OrGw && !mentionsDns) {
+            out.push(`✗ Capa/equipo (0/25 · contradicción detectada): ${sigs.contradictDnsForTrunk}`);
+          } else if (spec) {
+            out.push(`✓ Capa/equipo (25/25): ${spec.okMsg}`);
+          }
+        }
+        const evHits = layer && sigs[layer] ? sigs[layer].terms.filter((t) => evLow.includes(t)).length : 0;
+        out.push(ev.length >= 10 && evHits >= 1
+          ? `✓ Evidencia (30/30): citas datos literales verificables (${evHits} coincidencia(s) con la capa ${layer}).`
+          : "✗ Evidencia (0/30): copia la línea exacta de las salidas que respalda la capa elegida (por ejemplo `allowed=10`, `GW 10.10.20.250`, `S 10.10.10.0/25` o `NXDOMAIN`).");
+        const fixHits = layer && sigs[layer] ? sigs[layer].fixTerms.filter((t) => fixLow.includes(t)).length : 0;
+        out.push(fix.length >= 12 && fixHits >= 1
+          ? "✓ Corrección y verificación (25/25): propones el ajuste mínimo alineado con el fallo detectado."
+          : "✗ Corrección y verificación (0/25): indica el cambio exacto (comando/valor) y cómo probar que no rompiste las demás VLAN o rutas.");
+        return out;
+      };
+      const renderFb = (vid, lines) => {
+        const box = els.article.querySelector(`[data-redes-ab-feedback="${vid}"]`);
+        if (!box) return;
+        box.textContent = "";
+        const ul = document.createElement("ul");
+        ul.style.cssText = "margin:0.25rem 0 0;padding-left:1.2rem;";
+        lines.forEach((l) => {
+          const li = document.createElement("li");
+          li.textContent = l;
+          ul.appendChild(li);
+        });
+        box.appendChild(ul);
+      };
+      const renderRev = (vid, rev) => {
+        const box = els.article.querySelector(`[data-redes-ab-rev-out="${vid}"]`);
+        if (!box) return;
+        box.textContent = rev
+          ? `✓ Devolución vinculada a Variante ${vid} · Revisor declarado: ${rev.reviewer} · ${rev.passed ? "Aprobado" : "Requiere ajustes"} — ${rev.notes}`
+          : "";
+      };
+      const initState = readAb();
+      (adv.certamenFinal?.variants || []).forEach((v) => {
+        const r = initState[v.id];
+        if (r?.lastFeedback?.length) renderFb(v.id, r.lastFeedback);
+        if (r?.review) renderRev(v.id, r.review);
+      });
+      els.article.querySelectorAll("[data-redes-ab-field]").forEach((elField) => {
+        const evName = elField.tagName === "SELECT" ? "change" : "input";
+        elField.addEventListener(evName, () => {
+          const [vid, field] = (elField.getAttribute("data-redes-ab-field") || "").split(":");
+          if (vid && field) saveAb(vid, { [field]: elField.value });
+        });
+      });
+      els.article.querySelectorAll("[data-redes-ab-eval]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const vid = btn.getAttribute("data-redes-ab-eval");
+          if (!vid) return;
+          const rec = readAb()[vid] || {};
+          const lines = evalAb(vid, rec);
+          saveAb(vid, { lastFeedback: lines });
+          renderFb(vid, lines);
+        });
+      });
+      els.article.querySelectorAll("[data-redes-ab-export]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const vid = btn.getAttribute("data-redes-ab-export");
+          const out = els.article.querySelector(`[data-redes-ab-export-out="${vid}"]`);
+          const v = (adv.certamenFinal?.variants || []).find((x) => x.id === vid);
+          if (!vid || !out) return;
+          out.hidden = false;
+          out.value = JSON.stringify({
+            schema: "pybook_redes_certamen_submission_v1",
+            variantId: vid,
+            task: v?.task || "",
+            rubric: adv.certamenFinal?.rubric || "",
+            submission: readAb()[vid] || {},
+          }, null, 2);
+        });
+      });
+      els.article.querySelectorAll("[data-redes-ab-rev-apply]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const vid = btn.getAttribute("data-redes-ab-rev-apply");
+          const inp = els.article.querySelector(`[data-redes-ab-rev-in="${vid}"]`);
+          const out = els.article.querySelector(`[data-redes-ab-rev-out="${vid}"]`);
+          if (!vid || !inp || !out) return;
+          let p;
+          try { p = JSON.parse(inp.value); } catch { out.textContent = "✗ JSON inválido."; return; }
+          if (!p || p.schema !== "pybook_redes_certamen_review_v1" || p.variantId !== vid || !String(p.reviewer || "").trim() || !String(p.notes || "").trim() || typeof p.passed !== "boolean") {
+            out.textContent = `✗ Devolución rechazada: requiere schema=pybook_redes_certamen_review_v1, variantId="${vid}", reviewer, notes y passed (boolean).`;
+            return;
+          }
+          const rev = { reviewer: String(p.reviewer).trim(), notes: String(p.notes).trim(), passed: p.passed, reviewedAt: new Date().toISOString() };
+          saveAb(vid, { review: rev });
+          renderRev(vid, rev);
+        });
+      });
+    }
     setPrevNext({ id: GUIAS_INDEX_ID, title: "Guías y casos (19–52)" }, null);
     return title;
   }
@@ -1187,6 +1382,12 @@
                 <input type="checkbox" data-redes-pf-selfeval="${c.id}"${raw(rec.selfEvaluated ? " checked" : "")} />
                 Autoevaluación realizada con la pauta publicada (NO equivale a revisión humana)
               </label>
+              <details class="redes-details">
+                <summary>Cargar devolución revisada de esta ficha (JSON · identidad declarada)</summary>
+                <textarea rows="2" data-redes-pf-rev-in="${c.id}" style="width:100%;box-sizing:border-box;margin-top:0.4rem;padding:0.4rem 0.6rem;border:1px solid var(--control-border);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;" placeholder='{"schema":"pybook_redes_pf_review_v1","caseId":"${c.id}","reviewer":"Nombre","passed":true,"notes":"Observaciones"}'></textarea>
+                <button type="button" class="code-btn" data-redes-pf-rev-apply="${c.id}" style="margin-top:0.35rem;">Aplicar devolución revisada</button>
+                <div role="status" aria-live="polite" data-redes-pf-rev-out="${c.id}" style="margin-top:0.3rem;font-size:0.84rem;">${rec.review ? `✓ Devolución vinculada a ${c.id} · Revisor declarado: ${rec.review.reviewer} · ${rec.review.passed ? "Aprobado" : "Requiere ajustes"} — ${rec.review.notes}` : ""}</div>
+              </details>
             </div>
             <details class="redes-details">
               <summary>Ver diseño resuelto, verificación, falla inducida y alternativa</summary>
@@ -1238,6 +1439,23 @@
           if (!caseId) return;
           savePfField(caseId, "selfEvaluated", Boolean(cb.checked));
           refreshStatus(caseId);
+        });
+      });
+      els.article.querySelectorAll("[data-redes-pf-rev-apply]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const caseId = btn.getAttribute("data-redes-pf-rev-apply");
+          const inp = els.article.querySelector(`[data-redes-pf-rev-in="${caseId}"]`);
+          const out = els.article.querySelector(`[data-redes-pf-rev-out="${caseId}"]`);
+          if (!caseId || !inp || !out) return;
+          let p;
+          try { p = JSON.parse(inp.value); } catch { out.textContent = "✗ JSON inválido."; return; }
+          if (!p || p.schema !== "pybook_redes_pf_review_v1" || p.caseId !== caseId || !String(p.reviewer || "").trim() || !String(p.notes || "").trim() || typeof p.passed !== "boolean") {
+            out.textContent = `✗ Devolución rechazada: requiere schema=pybook_redes_pf_review_v1, caseId="${caseId}", reviewer, notes y passed (boolean).`;
+            return;
+          }
+          const rev = { reviewer: String(p.reviewer).trim(), notes: String(p.notes).trim(), passed: p.passed, reviewedAt: new Date().toISOString() };
+          savePfField(caseId, "review", rev);
+          out.textContent = `✓ Devolución vinculada a ${caseId} · Revisor declarado: ${rev.reviewer} · ${rev.passed ? "Aprobado" : "Requiere ajustes"} — ${rev.notes}`;
         });
       });
       els.article.querySelectorAll("[data-redes-pf-opt]").forEach((btn) => {

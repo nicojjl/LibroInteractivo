@@ -25,17 +25,18 @@
         "lookFor": "Comprueba que la IP del gateway (172.16.1.1) pertenezca a la misma subred que el host."
       },
       "guided": [
-        "Abre el escenario entre edificios y selecciona PC-EdA.",
-        "Confirma que su gateway sea 172.16.1.1.",
-        "Ejecuta show ip interface brief en la consola de R-EdA."
+        "Lee la ficha de red entre edificios y ubica PC-EdA (172.16.1.10/24) y PC-EdB (172.16.2.10/24).",
+        "Confirma en la salida de ipconfig que el gateway de PC-EdA sea 172.16.1.1.",
+        "Contrasta la salida de show ip interface brief de R-EdA preparada abajo."
       ],
       "practice": {
         "scenarioId": "prac-m04-campus",
         "title": "Enlace entre dos edificios (172.16.x.0/24)",
         "predict": "¿Usará PC-EdA ARP directo para 172.16.2.10 o enviará la trama a su gateway 172.16.1.1?",
-        "execute": "Envía ping PC-EdA → PC-EdB y abre la pestaña Eventos.",
-        "observe": "Lee a qué IP entrega PC-EdA el primer salto.",
-        "explain": "Justifica por qué el gateway debe pertenecer obligatoriamente a 172.16.1.0/24."
+        "execute": "Inspecciona la traza ARP y la tabla de interfaces preparadas abajo para el envío PC-EdA → PC-EdB.",
+        "observe": "Identifica a qué IP resuelve PC-EdA la MAC destino del primer salto y qué IP destino conserva el paquete.",
+        "explain": "Justifica por qué el gateway debe pertenecer obligatoriamente a 172.16.1.0/24.",
+        "evidence": "PC-EdA> ipconfig\nIPv4: 172.16.1.10/24 · GW: 172.16.1.1\n\nR-EdA> show ip interface brief\nGi0/0  172.16.1.1   YES up/up   (LAN Edificio A)\nGi0/1  10.10.10.1   YES up/up   (Tránsito /30)\n\n[TRAZA PC-EdA → 172.16.2.10]\n1. Comparación /24: 172.16.2.10 ∉ 172.16.1.0/24 → destino REMOTO\n2. ARP Request: ¿Quién tiene 172.16.1.1? (gateway, NO 172.16.2.10)\n3. Trama Ethernet: dst-MAC = R-EdA Gi0/0 · Paquete IP: dst-IP = 172.16.2.10"
       },
       "challenge": {
         "prompt": "¿Por qué no sirve configurar como gateway la IP 192.168.2.1 en PC-Norte (192.168.1.10/24)?",
@@ -241,17 +242,18 @@
         "lookFor": "La letra C indica subred conectada directamente; la letra S indica una ruta estática configurada."
       },
       "guided": [
-        "Abre el escenario de campus y consulta show ip route en R-EdA y R-EdB.",
-        "Envía ping PC-EdA → PC-EdB antes de tocar R-EdB.",
-        "Añade en R-EdB la ruta estática 172.16.1.0/24 vía 10.10.10.1 y repite el ping."
+        "Lee las tablas show ip route de R-EdA y R-EdB preparadas abajo.",
+        "Analiza por qué falla el ping antes de agregar la ruta de retorno en R-EdB.",
+        "Contrasta la segunda tabla de R-EdB tras agregar S 172.16.1.0/24 vía 10.10.10.1."
       ],
       "practice": {
         "scenarioId": "prac-m04-campus",
         "title": "Enlace entre dos edificios (172.16.x.0/24)",
         "predict": "¿Llegará la solicitud ICMP hasta PC-EdB antes de configurar R-EdB?",
-        "execute": "Envía ping PC-EdA → PC-EdB sin editar; luego añade 172.16.1.0/24 vía 10.10.10.1 en R-EdB y repite.",
-        "observe": "Revisa en Eventos el momento exacto en que aparece Retorno: Sin ruta.",
-        "explain": "Justifica por qué el next-hop de R-EdB es 10.10.10.1 y no 172.16.1.10."
+        "execute": "Compara la traza del intento sin ruta de retorno en R-EdB con la traza tras añadir 172.16.1.0/24 vía 10.10.10.1.",
+        "observe": "Localiza la línea exacta donde se descarta el paquete de vuelta: Retorno: Sin ruta.",
+        "explain": "Justifica por qué el next-hop de R-EdB es 10.10.10.1 y no 172.16.1.10.",
+        "evidence": "[ANTES] R-EdB> show ip route\n  C  172.16.2.0/24 Gi0/0 · C  10.10.10.0/30 Gi0/1\nPC-EdA → PC-EdB: Echo Request llega a PC-EdB\nPC-EdB → PC-EdA: [ERROR] Retorno: Sin ruta en R-EdB hacia 172.16.1.10\n\n[DESPUÉS] R-EdB agrega: ip route 172.16.1.0 255.255.255.0 10.10.10.1\nPC-EdA> ping 172.16.2.10 → 64 bytes TTL=62 (0% loss)"
       },
       "challenge": {
         "prompt": "¿Por qué falla el ping si configuras la ruta estática en R-Norte pero la olvidas en R-Sur?",
@@ -312,8 +314,8 @@
       "code": "M04 · C4",
       "rawTitle": "Diagnóstico de la ruta de retorno",
       "plannedMinutes": 28,
-      "summary": "Usa el registro de eventos y show ip route para confirmar dónde cae el paquete: ida o retorno.",
-      "situation": "Un colega afirma que 'la ida está rota porque ping no responde', pero los eventos muestran que la solicitud llegó al destino y solo cayó al regresar.",
+      "summary": "Usa las trazas y show ip route para confirmar dónde cae el paquete: ida o retorno.",
+      "situation": "Un colega afirma que 'la ida está rota porque ping no responde', pero la traza muestra que la solicitud llegó al destino y solo cayó al regresar.",
       "visual": {
         "title": "Asimetría de ida y vuelta",
         "nodes": [
@@ -330,17 +332,18 @@
         "lookFor": "La palabra 'Retorno:' en el evento indica que toda la configuración de ida ya funciona; corrige solo el router de vuelta."
       },
       "guided": [
-        "Añade la ruta de retorno en R-EdB y verifica ping en ambos sentidos.",
-        "Revisa el valor TTL en la pestaña Eventos.",
-        "Confirma que tanto PC-EdA → PC-EdB como PC-EdB → PC-EdA respondan."
+        "Compara las salidas show ip route de R-EdA y R-EdB con la traza de retorno.",
+        "Revisa el valor TTL en la traza preparada abajo (64 local vs. 62 tras dos routers).",
+        "Verifica que la comprobación de cierre cubra ambos sentidos: PC-EdA → PC-EdB y PC-EdB → PC-EdA."
       ],
       "practice": {
         "scenarioId": "prac-m04-campus",
         "title": "Enlace entre dos edificios (172.16.x.0/24)",
         "predict": "¿Cuántos routers saltará el paquete entre PC-EdA y PC-EdB y qué TTL esperas ver?",
-        "execute": "Con ambas rutas configuradas, ejecuta ping PC-EdA → PC-EdB y también PC-EdB → PC-EdA.",
+        "execute": "Compara la traza de ida/vuelta y el valor de TTL en las salidas preparadas abajo.",
         "observe": "Anota el TTL en el salto final y compáralo con el TTL=64 de una LAN local.",
-        "explain": "Explica qué indica la etiqueta 'Retorno:' al depurar un ping fallido."
+        "explain": "Explica qué indica la etiqueta 'Retorno:' al depurar un ping fallido.",
+        "evidence": "PC-EdA> ping 172.16.2.10\n  [IDA]    PC-EdA (TTL=64) → R-EdA (TTL=63) → R-EdB (TTL=62) → PC-EdB\n  [VUELTA] PC-EdB (TTL=64) → R-EdB (TTL=63) → R-EdA (TTL=62) → PC-EdA\n  Reply from 172.16.2.10: bytes=32 time=2ms TTL=62\n\nPC-EdB> ping 172.16.1.10\n  Reply from 172.16.1.10: bytes=32 time=2ms TTL=62"
       },
       "challenge": {
         "prompt": "Si el TTL de un ICMP Echo Reply recibido en PC-Norte es 63 (y no 64), ¿qué evidencia aporta?",

@@ -25,9 +25,9 @@
         "lookFor": "Nunca uses :: dos veces en una misma dirección, porque resultaría ambigua al expandirse."
       },
       "guided": [
-        "Abre el escenario de doble pila y ejecuta ipconfig en Nodo-2.",
-        "Observa cómo el simulador comprime la dirección larga de Nodo-2.",
-        "Ejecuta ping6 2001:db8:40::20 desde Nodo-1."
+        "Revisa la salida ipconfig de Nodo-2 en doble pila incluida abajo.",
+        "Compara la dirección IPv6 expandida con su forma comprimida según RFC 5952.",
+        "Verifica que el prefijo /64 coincida con el de Nodo-1."
       ],
       "practice": {
         "scenarioId": "prac-m07-labv6",
@@ -35,7 +35,8 @@
         "predict": "¿Aceptará ping6 desde Nodo-1 la forma comprimida 2001:db8:40::20 aunque Nodo-2 esté escrito expandido?",
         "execute": "En la Consola de Nodo-1 ejecuta ipconfig y luego ping6 2001:db8:40::20.",
         "observe": "Confirma que ambos formatos resuelven al mismo equipo Nodo-2.",
-        "explain": "Explica por qué solo se permite una ocurrencia de :: en una dirección IPv6."
+        "explain": "Explica por qué solo se permite una ocurrencia de :: en una dirección IPv6.",
+        "evidence": "Nodo-2> ipconfig\nIPv4: 192.168.40.20/24 · GW: 192.168.40.1\nIPv6: 2001:0db8:0040:0000:0000:0000:0000:0020/64\nForma comprimida: 2001:db8:40::20/64 · Link-local: fe80::20"
       },
       "challenge": {
         "prompt": "¿Por qué es inválida la dirección 2001::db8::10?",
@@ -121,7 +122,7 @@
         "lookFor": "Ambos nodos deben compartir los primeros 4 grupos (2001:0db8:0040:0000) para comunicarse directo en /64."
       },
       "guided": [
-        "En el escenario de práctica, confirma que Nodo-1 y Nodo-2 comparten 2001:db8:40::/64.",
+        "Compara las direcciones IPv6 de Nodo-1 y Nodo-2 para confirmar si comparten 2001:db8:40::/64.",
         "Prueba cambiar temporalmente Nodo-2 a 2001:db8:99::20 y ejecuta ping6.",
         "Restaura 2001:db8:40::20 y confirma la respuesta."
       ],
@@ -129,9 +130,10 @@
         "scenarioId": "prac-m07-labv6",
         "title": "Doble pila de práctica (2001:db8:40::/64)",
         "predict": "¿Qué error devolverá ping6 si Nodo-2 cambia su prefijo a 2001:db8:99::20?",
-        "execute": "Edita Nodo-2 a 2001:db8:99::20, pulsa Enviar ping6 y luego restáuralo a 2001:db8:40::20.",
+        "execute": "Compara el resultado con Nodo-2 en 2001:db8:99::20/64 frente a 2001:db8:40::20/64.",
         "observe": "Lee el evento [ERROR] Prefijo /64 distinto.",
-        "explain": "Identifica cuáles de los 8 grupos hexadecimales deben coincidir en una LAN /64."
+        "explain": "Identifica cuáles de los 8 grupos hexadecimales deben coincidir en una LAN /64.",
+        "evidence": "[CON ERROR] Nodo-1 (2001:db8:40::10/64) → Nodo-2 (2001:db8:99::20/64)\n  Prefijos distintos → sin router IPv6, Network unreachable\n\n[CORREGIDO] Nodo-2 = 2001:db8:40::20/64 → mismo prefijo /64 → Echo Reply6 OK"
       },
       "challenge": {
         "prompt": "¿Por qué se usa 2001:db8::/32 en ejemplos y laboratorios de clase?",
@@ -220,21 +222,22 @@
         "lookFor": "Incluso si un equipo usa la forma expandida y el otro la comprimida, DAD compara los 128 bits canónicos."
       },
       "guided": [
-        "Ejecuta Enviar ping6 entre Nodo-1 y Nodo-2 y observa NS/NA en Eventos.",
+        "Inspecciona la secuencia NDP (NS/NA) previa al primer ICMPv6 Echo Request incluida abajo.",
         "Ejecuta ipv6 neighbors en la consola de Nodo-1.",
         "Prueba asignar temporalmente 2001:db8:40::10 a Nodo-2 para ver DAD."
       ],
       "practice": {
         "scenarioId": "prac-m07-labv6",
         "title": "Doble pila de práctica (2001:db8:40::/64)",
-        "predict": "¿Qué protocolo aparecerá antes de ICMPv6 en la pestaña Eventos?",
-        "execute": "Pulsa Enviar ping6, revisa Eventos y luego consulta ipv6 neighbors en Consola.",
+        "predict": "¿Qué protocolo aparecerá antes de ICMPv6 Echo Request en la traza preparada?",
+        "execute": "Lee la traza NDP y la tabla ipv6 neighbors resultante de Nodo-1.",
         "observe": "Anota el par de mensajes NS y NA y la MAC aprendida.",
-        "explain": "Explica qué papel cumple DAD al comparar direcciones en formatos distintos."
+        "explain": "Explica qué papel cumple DAD al comparar direcciones en formatos distintos.",
+        "evidence": "1. [NDP NS] src=2001:db8:40::10 dst=ff02::1:ff00:20  ¿Quién tiene ::20?\n2. [NDP NA] src=2001:db8:40::20 dst=2001:db8:40::10   MAC=CC:33\n3. [ICMPv6] Echo Request ::10 → ::20 (unicast)\n4. [ICMPv6] Echo Reply   ::20 → ::10\n\nNodo-1> ipv6 neighbors\n2001:db8:40::20   CC:33:33:33:33:33   REACHABLE"
       },
       "challenge": {
         "prompt": "¿Qué protocolo cumple en IPv6 la función que ARP cumplía en IPv4?",
-        "hint": "Observa las etiquetas [NDP] en el simulador.",
+        "hint": "Observa las etiquetas [NDP] de la traza preparada.",
         "solution": "NDP (Neighbor Discovery Protocol) mediante mensajes ICMPv6 Neighbor Solicitation (NS) y Neighbor Advertisement (NA)."
       },
       "closing": {
@@ -316,7 +319,7 @@
         "lookFor": "Prueba siempre AMBOS protocolos por separado antes de dar por concluida una activación dual-stack."
       },
       "guided": [
-        "En el escenario de práctica ejecuta Enviar ping6 y Enviar ping.",
+        "Compara por separado las salidas de ping (IPv4) y ping6 (IPv6) preparadas abajo.",
         "Revisa ambas tablas en Consola: arp -a e ipv6 neighbors.",
         "Confirma que ambos planos operen independientemente."
       ],
@@ -326,7 +329,8 @@
         "predict": "¿Probar únicamente ping6 garantiza que IPv4 sigue intacto en Nodo-1 y Nodo-2?",
         "execute": "Ejecuta ping6 2001:db8:40::20, ping 192.168.70.20, arp -a e ipv6 neighbors.",
         "observe": "Verifica que cada protocolo mantenga su propia tabla de vecinos.",
-        "explain": "Describe por qué una migración dual-stack exige evidencia de ambos planos."
+        "explain": "Describe por qué una migración dual-stack exige evidencia de ambos planos.",
+        "evidence": "Nodo-1> ping 192.168.40.20 → 0% loss (IPv4 OK)\nNodo-1> ping6 2001:db8:40::20 → Destination unreachable (IPv6 rota: falta prefijo /64 en Nodo-2)"
       },
       "challenge": {
         "prompt": "Si ping6 funciona pero alguien borró por accidente la IPv4 de PC-2, ¿por qué no aprueba el certamen?",

@@ -54,17 +54,18 @@
         "lookFor": "Observa qué puertos están ocupados (Fa0/1 y Fa0/2) y cuáles quedan libres para conectar nuevos equipos."
       },
       "guided": [
-        "Abre el escenario guiado del estudio y selecciona Est-A.",
-        "Identifica el puerto conectado en la fila de enlaces del inspector.",
-        "Ejecuta show vlan brief en la consola de SW-Ofi."
+        "Lee la ficha de la topología del estudio y localiza Est-A y SW-Ofi.",
+        "Comprueba en la tabla de estado que el puerto Fa0/1 de SW-Ofi está en estado up/up y en VLAN 1.",
+        "Contrasta la salida de show vlan brief preparada abajo con el plano de conexión."
       ],
       "practice": {
         "scenarioId": "prac-m01-oficina",
         "title": "Estudio pequeño (192.168.40.0/24)",
         "predict": "¿Cuántos puertos deberían aparecer ocupados en SW-Ofi antes de conectar Est-C?",
-        "execute": "Abre el escenario guiado, selecciona SW-Ofi y ejecuta show vlan brief en la pestaña Consola.",
+        "execute": "Inspecciona la salida de show vlan brief de SW-Ofi y la configuración IP de Est-A incluidas abajo.",
         "observe": "Revisa qué equipos figuran en Fa0/1 y Fa0/2 y comprueba que Est-C no aparece aún.",
-        "explain": "Distingue qué equipo origina las pruebas ICMP y cuál conmuta las tramas entre puertos."
+        "explain": "Distingue qué equipo origina las pruebas ICMP y cuál conmuta las tramas entre puertos.",
+        "evidence": "SW-Ofi> show vlan brief\nVLAN  Name     Status  Ports\n1     default  active  Fa0/1 (Est-A), Fa0/2 (Est-B)\n\nEst-A> ipconfig\nIPv4: 192.168.40.10/24 · Link: up (1000 Mbps full)"
       },
       "challenge": {
         "prompt": "Si la sala tiene 18 computadores y un Switch de 24 puertos, ¿cuántos puertos quedan libres para impresoras o futuros equipos?",
@@ -158,15 +159,16 @@
       "guided": [
         "Usa la herramienta Cable (o clic derecho → Conectar) para unir Est-C con SW-Ofi.",
         "Comprueba que el cable aparezca con triángulos verdes en el lienzo.",
-        "Pulsa Reiniciar ejecución y verifica que tu cable nuevo se conserva."
+        "Compara la tabla de puertos antes y después de conectar el cable de Est-C a Fa0/3 en SW-Ofi."
       ],
       "practice": {
         "scenarioId": "prac-m01-oficina",
         "title": "Estudio pequeño (192.168.40.0/24)",
         "predict": "¿Qué mensaje aparecerá si intentas hacer ping desde Est-C hacia Est-A antes de conectar el cable?",
-        "execute": "Primero envía ping Est-C → Est-A sin cable; luego conecta Est-C con SW-Ofi y repite el ping.",
+        "execute": "Compara los dos registros de estado de enlace incluidos abajo: antes y después de conectar Est-C al puerto Fa0/3.",
         "observe": "Compara el evento inicial [ERROR] frente a los eventos ARP e ICMP tras cablear.",
-        "explain": "Explica qué confirma únicamente la presencia del enlace físico y qué capas faltan por comprobar."
+        "explain": "Explica qué confirma únicamente la presencia del enlace físico y qué capas faltan por comprobar.",
+        "evidence": "[ANTES] SW-Ofi Fa0/3: down/down (no cable)\nEst-C> ping 192.168.40.10 → Link down (sin medio físico)\n\n[DESPUÉS] SW-Ofi Fa0/3: up/up (1000 Mbps full)\nEst-C> ping 192.168.40.10 → 64 bytes TTL=64 time=0.8 ms"
       },
       "challenge": {
         "prompt": "Dos PCs tienen luz verde en sus cables hacia Switch-0, pero no se responden ping. ¿Qué puedes descartar y qué debes revisar ahora?",
@@ -243,9 +245,10 @@
         "scenarioId": "prac-m01-oficina",
         "title": "Estudio pequeño (192.168.40.0/24)",
         "predict": "¿Qué sucederá con el ping Est-A → Est-B si cambias la IP de Est-B a 192.168.90.20/24?",
-        "execute": "Edita Est-B a 192.168.90.20, pulsa Aplicar, envía ping desde Est-A y luego restaura 192.168.40.20.",
-        "observe": "Lee el error que muestra la pestaña Eventos cuando ambos están en subredes distintas sin gateway.",
-        "explain": "Explica por qué el cable verde no bastó para entregar el paquete."
+        "execute": "Contrasta la traza de salida preparada abajo cuando Est-B cambia temporalmente de 192.168.40.20 a 192.168.90.20 sin gateway.",
+        "observe": "Lee el motivo exacto del descarte en la traza preparada cuando ambos equipos quedan en subredes distintas sin gateway.",
+        "explain": "Explica por qué el cable verde no bastó para entregar el paquete.",
+        "evidence": "Est-A (192.168.40.10/24, GW: vacío) → Est-B (192.168.90.20/24)\n[HOST] 192.168.90.20 no pertenece a 192.168.40.0/24\n[ERROR] No default gateway configured — paquete descartado en Est-A\n\n[RESTAURADO] Est-B = 192.168.40.20/24 → ARP local OK → ICMP Echo Reply (TTL=64)"
       },
       "challenge": {
         "prompt": "¿Por qué no puedes asignar la misma IP 192.168.40.10/24 tanto a Est-A como a Est-B?",
@@ -357,9 +360,9 @@
         "lookFor": "Busca la línea 'Respuesta desde ...' y el TTL=64 (sin saltos de router en una LAN local)."
       },
       "guided": [
-        "Abre el escenario guiado y ve a la pestaña Consola de Est-A.",
-        "Ejecuta ipconfig y luego ping 192.168.40.20.",
-        "Revisa el registro expandido en Eventos."
+        "Revisa la salida de ipconfig de Est-A y confirma su dirección y máscara.",
+        "Lee la traza de diagnóstico preparada abajo para distinguir fallo de cable, IP y gateway.",
+        "Contrasta el resultado final con el TTL reportado."
       ],
       "practice": {
         "scenarioId": "prac-m01-oficina",
@@ -367,7 +370,8 @@
         "predict": "¿Probar Est-A → Est-B demuestra que Est-C ya está operativo?",
         "execute": "Ejecuta ping 192.168.40.20 desde Est-A y luego intenta ping 192.168.40.30 sin conectar aún Est-C.",
         "observe": "Anota el TTL de la respuesta válida y el error devuelto para Est-C.",
-        "explain": "Define qué prueba exacta acredita la conectividad de un equipo frente a toda la sala."
+        "explain": "Define qué prueba exacta acredita la conectividad de un equipo frente a toda la sala.",
+        "evidence": "Est-A> ipconfig\nIPv4: 192.168.40.10/24 · GW: 192.168.40.1\n\nEst-A> ping 192.168.40.20\n64 bytes from 192.168.40.20: icmp_seq=1 ttl=64 time=0.9 ms (0% loss)"
       },
       "challenge": {
         "prompt": "Un ping desde Est-A hacia Est-B devuelve Echo Reply. ¿Qué prueba eso y qué todavía NO prueba?",

@@ -49,15 +49,16 @@
       "guided": [
         "Abre la mesa de pruebas ARP/ICMP y selecciona Host-X.",
         "Ejecuta ipconfig en consola para verificar la IP de ambos extremos.",
-        "Identifica qué trama sale primero al pulsar Enviar ping."
+        "Identifica qué trama aparece primero en la traza ARP/ICMP de la práctica."
       ],
       "practice": {
         "scenarioId": "prac-m02-mesa",
         "title": "Mesa de pruebas ARP/ICMP (192.168.55.0/24)",
         "predict": "¿Saldrá primero una trama ICMP o una trama ARP cuando Host-X nunca antes habló con Host-Y?",
-        "execute": "Abre la pestaña Eventos, pulsa Paso a paso una sola vez desde Host-X hacia Host-Y.",
+        "execute": "Inspecciona la traza cronológica de tramas entre Host-X (10.1.0.10, MAC AA:11) y Host-Y (10.1.0.20, MAC BB:22) incluida abajo.",
         "observe": "Lee el protocolo del evento 1 y la dirección destino difundida.",
-        "explain": "Explica qué dato de capa 2 falta para construir la trama ICMP inicial."
+        "explain": "Explica qué dato de capa 2 falta para construir la trama ICMP inicial.",
+        "evidence": "t=0.0 ms  [ARP Request]  src=AA:11  dst=FF:FF:FF:FF:FF:FF  ¿Quién tiene 10.1.0.20?\nt=0.4 ms  [ARP Reply]    src=BB:22  dst=AA:11              10.1.0.20 está en BB:22\nt=0.5 ms  [ICMP Request] src=AA:11  dst=BB:22              10.1.0.10 → 10.1.0.20\nt=0.9 ms  [ICMP Reply]   src=BB:22  dst=AA:11              10.1.0.20 → 10.1.0.10"
       },
       "challenge": {
         "prompt": "Si conoces la IP 192.168.55.22 pero no su MAC, ¿qué dirección MAC destino usará la solicitud ARP inicial?",
@@ -125,16 +126,17 @@
       },
       "guided": [
         "En la mesa de pruebas, consulta show mac address-table antes de enviar tráfico.",
-        "Envía ping Host-X → Host-Y.",
+        "Revisa la tabla MAC del switch antes y después del primer intercambio Host-X → Host-Y.",
         "Vuelve a ejecutar show mac address-table y verifica qué dos MAC se aprendieron."
       ],
       "practice": {
         "scenarioId": "prac-m02-mesa",
         "title": "Mesa de pruebas ARP/ICMP (192.168.55.0/24)",
         "predict": "¿Estará poblada la tabla MAC de SW-Mesa antes del primer ping?",
-        "execute": "En Consola ejecuta show mac address-table, luego pulsa Enviar ping y repite el comando.",
+        "execute": "Compara las dos capturas de show mac address-table incluidas abajo: antes y después de la primera trama desde Host-X.",
         "observe": "Anota el puerto exacto asociado a cada dirección MAC aprendida.",
-        "explain": "Justifica por qué el switch aprende usando la MAC de origen y no la de destino."
+        "explain": "Justifica por qué el switch aprende usando la MAC de origen y no la de destino.",
+        "evidence": "[ANTES]  SW1> show mac address-table\n  (tabla vacía — el switch inunda toda trama desconocida en la VLAN)\n\n[TRAS ARP] SW1> show mac address-table\n  VLAN 1   AA:11:11:11:11:11   DYNAMIC   Fa0/1 (Host-X)\n  VLAN 1   BB:22:22:22:22:22   DYNAMIC   Fa0/2 (Host-Y)"
       },
       "challenge": {
         "prompt": "¿Aprende un switch la MAC de origen o la MAC de destino de una trama entrante?",
@@ -223,17 +225,18 @@
         "lookFor": "Si esta tabla contiene la IP destino, el siguiente ping salta directo a ICMP Echo Request."
       },
       "guided": [
-        "Con caché vacía, envía ping Host-X → Host-Y y cuenta los 8 eventos.",
-        "Sin pulsar Reiniciar ejecución, vuelve a pulsar Enviar ping y observa solo 4 eventos ICMP.",
-        "Ejecuta arp -a en la consola de Host-X."
+        "Con caché ARP vacía, cuenta en la traza del primer intento los eventos ARP + ICMP.",
+        "Compara con la traza del segundo intento inmediato (caché caliente): solo aparecen tramas ICMP.",
+        "Verifica las entradas cacheadas en arp -a."
       ],
       "practice": {
         "scenarioId": "prac-m02-mesa",
         "title": "Mesa de pruebas ARP/ICMP (192.168.55.0/24)",
-        "predict": "¿Cuántos eventos tendrá el segundo ping inmediato frente al primero (8 eventos)?",
-        "execute": "Pulsa Enviar ping, luego sin reiniciar pulsa Enviar ping una segunda vez y revisa Eventos y arp -a.",
+        "predict": "¿Cuántos eventos tendrá el primer ping (caché fría) frente al segundo (caché caliente)?",
+        "execute": "Compara las dos trazas incluidas abajo y la tabla arp -a resultante de Host-X.",
         "observe": "Compara el número de tramas [ARP] del primer ping frente al segundo.",
-        "explain": "Explica qué entrada guardada en caché evitó difundir nuevamente ARP Request."
+        "explain": "Explica qué entrada guardada en caché evitó difundir nuevamente ARP Request.",
+        "evidence": "[INTENTO 1 · caché vacía]\n1. ARP Request (broadcast)  2. Switch aprende AA:11 e inunda\n3. Host-Y responde ARP Reply  4. Switch aprende BB:22\n5. ICMP Echo Request  6. Switch reenvía unicast a Fa0/2\n7. ICMP Echo Reply    8. Switch reenvía unicast a Fa0/1\n\n[INTENTO 2 · caché caliente]\n1. ICMP Echo Request  2. Switch Fa0/2  3. ICMP Echo Reply  4. Switch Fa0/1\n\nHost-X> arp -a\n10.1.0.20   BB:22:22:22:22:22   dinámica"
       },
       "challenge": {
         "prompt": "¿Por qué el segundo ping consecutivo entre Host-X y Host-Y omitió el intercambio ARP?",
@@ -320,7 +323,7 @@
         "lookFor": "Lee la etiqueta del protocolo: [ARP] indica resolución de capa 2; [ICMP] indica la prueba real de ida y vuelta."
       },
       "guided": [
-        "Abre el registro expandido en la pestaña Eventos de la mesa de pruebas.",
+        "Revisa el registro expandido de tramas preparado abajo.",
         "Localiza el paso exacto donde cambia la etiqueta de [ARP] a [ICMP].",
         "Confirma que el Echo Reply recorre los saltos en sentido inverso."
       ],
@@ -328,9 +331,10 @@
         "scenarioId": "prac-m02-mesa",
         "title": "Mesa de pruebas ARP/ICMP (192.168.55.0/24)",
         "predict": "Si quitas el cable entre SW-Mesa y Host-Y, ¿verás algún evento [ICMP]?",
-        "execute": "En Topología envía ping con cable conectado y luego desconecta Host-Y para repetir el ping.",
-        "observe": "Revisa en Eventos en qué protocolo se detiene la ejecución fallida.",
-        "explain": "Diferencia un fallo en la resolución de capa 2 frente a un fallo de capa 3."
+        "execute": "Compara la traza con Host-Y conectado frente a la traza con Host-Y desconectado del switch.",
+        "observe": "Identifica en qué protocolo se detiene la traza cuando Host-Y está desconectado.",
+        "explain": "Diferencia un fallo en la resolución de capa 2 frente a un fallo de capa 3.",
+        "evidence": "[CABLE OK]  ARP Request → ARP Reply → ICMP Request → ICMP Reply (0% loss)\n[SIN CABLE] Host-X> ping 10.1.0.20\n  [ARP] Who has 10.1.0.20? Tell 10.1.0.10 (intento 1..3)\n  [ERROR] ARP unresolved — Host-Y unreachable (nunca se envía ICMP)"
       },
       "challenge": {
         "prompt": "Si el evento se detiene con [ARP] sin respuesta, ¿es un fallo de aplicación o de capa 2/enlace?",

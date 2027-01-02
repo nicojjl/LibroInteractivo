@@ -25,7 +25,7 @@
         "lookFor": "Observa el modo de cada puerto: ACCESS pertenece a una sola VLAN; TRUNK transporta varias VLAN."
       },
       "guided": [
-        "Abre el escenario guiado de la clínica y selecciona Rec-A.",
+        "Revisa la ficha de la clínica y ubica el puerto de acceso de Rec-A en SW-Ala1.",
         "Pulsa Ver alcance de broadcast y observa qué equipos se iluminan.",
         "Repite sobre Lab-A y compara ambos dominios."
       ],
@@ -35,7 +35,8 @@
         "predict": "¿Alcanzará un broadcast emitido por Lab-A a Lab-B mientras el troncal solo permita VLAN 30?",
         "execute": "Selecciona Rec-A y pulsa Ver alcance de broadcast; luego haz lo mismo con Lab-A.",
         "observe": "Compara qué enlaces y nodos quedan iluminados en cada VLAN.",
-        "explain": "Justifica por qué una VLAN delimita el dominio de broadcast en capa 2."
+        "explain": "Justifica por qué una VLAN delimita el dominio de broadcast en capa 2.",
+        "evidence": "SW-Ala1> show vlan brief\nVLAN 10  Recepcion  active  Fa0/1 (Rec-A)\nVLAN 20  Lab        active  Fa0/2 (Lab-A)"
       },
       "challenge": {
         "prompt": "Si Finanzas y Soporte comparten el mismo switch sin VLAN, ¿quién recibe un ARP Request de Finanzas?",
@@ -122,7 +123,7 @@
         "lookFor": "Compara el número de VLAN de cada equipo final con el departamento al que debe pertenecer."
       },
       "guided": [
-        "Abre el escenario de la clínica y consulta show vlan brief en SW-Ala2.",
+        "Consulta la salida show vlan brief de SW-Ala2 preparada abajo.",
         "Prueba mover temporalmente Rec-B a VLAN 1 y verifica el fallo con Rec-A.",
         "Devuélvelo a VLAN 30 y comprueba la recuperación."
       ],
@@ -130,9 +131,10 @@
         "scenarioId": "prac-m05-clinica",
         "title": "Clínica con VLAN 30 y 40 (192.168.80.0/24)",
         "predict": "¿Qué sucederá entre Rec-A y Rec-B si cambias el acceso de Rec-B a VLAN 1?",
-        "execute": "En Rec-B cambia su acceso de VLAN 30 a VLAN 1, envía ping desde Rec-A y luego restáuralo a VLAN 30.",
+        "execute": "Compara los dos estados de puerto de Rec-B incluidos abajo: en VLAN 1 (error) y en VLAN 30 (correcto).",
         "observe": "Revisa el evento de error L2/VLAN y la recuperación posterior.",
-        "explain": "Explica por qué aislar equipos quitando cables no resuelve el requisito de VLAN."
+        "explain": "Explica por qué aislar equipos quitando cables no resuelve el requisito de VLAN.",
+        "evidence": "[CON ERROR] SW-Ala2 Fa0/2 (Rec-B) en VLAN 1\n  Rec-A (VLAN 30) → Rec-B (VLAN 1): Request timed out (dominios broadcast separados)\n\n[CORREGIDO] SW-Ala2 Fa0/2 (Rec-B) en VLAN 30\n  Rec-A (VLAN 30) → Rec-B (VLAN 30): Reply TTL=64 (0% loss)"
       },
       "challenge": {
         "prompt": "Si alguien intenta 'aislar' VLAN 20 desconectando el cable de PC-V20-B, ¿por qué falla la evaluación?",
@@ -226,7 +228,7 @@
         "lookFor": "La lista allowed= debe incluir TODAS las VLAN que necesitan cruzar entre ambos switches (30,40)."
       },
       "guided": [
-        "Envía ping Rec-A → Rec-B (OK) y Lab-A → Lab-B (falla).",
+        "Compara las pruebas de conectividad registradas: Rec-A → Rec-B (OK) y Lab-A → Lab-B (falla).",
         "Selecciona SW-Ala1 y edita el troncal hacia SW-Ala2 a 30,40.",
         "Repite el ping Lab-A → Lab-B."
       ],
@@ -236,7 +238,8 @@
         "predict": "¿Afectará la omisión de VLAN 40 en el troncal al tráfico de Recepción (VLAN 30)?",
         "execute": "Prueba ping Rec-A → Rec-B y Lab-A → Lab-B; luego añade 40 al troncal (30,40) y repite ambos pings.",
         "observe": "Confirma que Rec-A ↔ Rec-B siempre funcionó y que solo Lab-A ↔ Lab-B estaba bloqueado.",
-        "explain": "Explica cómo actúa el filtrado allowedVlans sobre las tramas etiquetadas."
+        "explain": "Explica cómo actúa el filtrado allowedVlans sobre las tramas etiquetadas.",
+        "evidence": "SW-Ala1> show interfaces trunk → Gi0/1 allowed=10,20,30\nSW-Ala2> show interfaces trunk → Gi0/1 allowed=10,30\nRec-A (V30) → Rec-B (V30): OK · Lab-A (V20) → Lab-B (V20): timeout"
       },
       "challenge": {
         "prompt": "Si quitas la VLAN 20 de allowedVlans en el troncal, ¿sigue funcionando VLAN 10 entre ambos switches?",

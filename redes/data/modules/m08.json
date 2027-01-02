@@ -25,7 +25,7 @@
         "lookFor": "Anota siempre qué equipos, VLAN y servicios encontraste realmente antes de tocar un solo parámetro."
       },
       "guided": [
-        "Abre el escenario guiado del taller externo y ejecuta show vlan brief en SW-Taller.",
+        "Revisa la salida show vlan brief de SW-Taller e ipconfig de Caja-1 y Caja-2 incluidas abajo.",
         "Ejecuta ipconfig en Caja-1 y Caja-2 para anotar su origen (static/dhcp), gateway y DNS.",
         "Contrasta el inventario observado con los requisitos antes de modificar parámetros."
       ],
@@ -33,9 +33,10 @@
         "scenarioId": "prac-m08-taller",
         "title": "Taller externo (172.16.10.0/24 · VLAN 15/25)",
         "predict": "Sin editar nada aún, ¿qué comandos te permiten confirmar la VLAN real del troncal y si Caja-2 tiene IP válida?",
-        "execute": "Abre la pestaña Consola y ejecuta show vlan brief en SW-Taller e ipconfig en Caja-1 y Caja-2.",
+        "execute": "Inspecciona las salidas preparadas abajo: show vlan brief en SW-Taller e ipconfig en Caja-1 y Caja-2.",
         "observe": "Anota qué VLANs están permitidas en el troncal hacia SW-Bodega y si SRV-Taller responde DHCP.",
-        "explain": "Resume al menos dos diferencias entre lo esperado y el inventario real que acabas de observar."
+        "explain": "Resume al menos dos diferencias entre lo esperado y el inventario real que acabas de observar.",
+        "evidence": "SW-Taller> show interfaces trunk → Gi0/1 allowed=15 (falta VLAN 25)\nCaja-1> ipconfig → IPv4 10.15.0.10/24 · GW 10.15.0.1 · DNS 10.15.0.5\nCaja-2> ipconfig → IPv4 169.254.12.8/16 (APIPA — DHCP no respondió)"
       },
       "challenge": {
         "prompt": "¿Por qué conviene hacer inventario antes de reiniciar servicios o cambiar cables?",
@@ -142,9 +143,10 @@
         "scenarioId": "prac-m08-taller",
         "title": "Taller externo (172.16.10.0/24 · VLAN 15/25)",
         "predict": "Si el troncal solo permite VLAN 25, ¿qué esperas que ocurra al hacer ping de Caja-1 a Caja-2 y de Caja-1 a Inv-1?",
-        "execute": "En Topología, envía ping Caja-1 → Caja-2 y también ejecuta nslookup intranet.taller.example desde Caja-1.",
-        "observe": "Revisa el protocolo y el motivo del error en la pestaña Eventos para cada prueba.",
-        "explain": "Justifica por qué cada salida confirma o descarta tu hipótesis inicial."
+        "execute": "Compara las salidas preparadas abajo: ping Caja-1 → Caja-2 y nslookup intranet.taller.example desde Caja-1.",
+        "observe": "Revisa el protocolo y el motivo del error en la traza preparada para cada prueba.",
+        "explain": "Justifica por qué cada salida confirma o descarta tu hipótesis inicial.",
+        "evidence": "Caja-1> ping 10.15.0.20 (Caja-2)\n  [ERROR] ARP sin respuesta — Caja-2 tiene APIPA 169.254.12.8/16\n\nCaja-1> nslookup intranet.taller.example\n  Server: 10.15.0.5 → ** NXDOMAIN (falta registro A en zona taller.example)"
       },
       "challenge": {
         "prompt": "Dos equipos tienen IP en 192.168.10.0/24 pero uno no ve al otro entre dos switches. Enumera dos hipótesis plausibles de capa 2.",
@@ -245,9 +247,10 @@
         "scenarioId": "prac-m08-taller",
         "title": "Taller externo (172.16.10.0/24 · VLAN 15/25)",
         "predict": "¿Qué pasaría si agregas el registro DNS antes de permitir la VLAN 15 en el troncal?",
-        "execute": "Corrige el troncal (15,25), activa DHCP en SRV-Taller, pide DHCP en Caja-2 y añade el registro A paso a paso.",
+        "execute": "Contrasta el orden de reparación y las 3 pruebas de cierre preparadas abajo: troncal (15,25), ámbito DHCP en SRV-Taller y registro A.",
         "observe": "Tras cada cambio, repite la prueba correspondiente (ping, dhcp renew, nslookup).",
-        "explain": "Explica cómo validar una capa a la vez evitó falsos negativos."
+        "explain": "Explica cómo validar una capa a la vez evitó falsos negativos.",
+        "evidence": "1. SW-Taller trunk allowed=15,25 → Caja-2 en VLAN 25 alcanza SRV-Taller\n2. SRV-Taller DHCP activo → Caja-2 recibe 10.15.0.105/24, GW .1, DNS .5\n3. Zona taller.example: intranet A 10.15.0.50 → nslookup OK + ping OK"
       },
       "challenge": {
         "prompt": "¿Por qué no debes olvidar verificar el aislamiento de Invitados (VLAN 25) después de reparar Taller (VLAN 15)?",

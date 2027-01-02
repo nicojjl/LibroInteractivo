@@ -228,7 +228,7 @@
         "lookFor": "No basta que ambos usen /26: deben caer dentro del mismo rango de red."
       },
       "guided": [
-        "Abre el escenario guiado y predice si Dep-A1 (.10/26) alcanza a Dep-A2 (.70/26).",
+        "Predice con cálculo binario si Dep-A1 (172.20.4.10/26) alcanza localmente a Dep-A2 (172.20.4.70/26).",
         "Ejecuta ping Dep-A1 → Dep-A2 para comprobar el fallo.",
         "Cambia Dep-A2 a 172.20.4.20/26 y repite la prueba."
       ],
@@ -236,9 +236,10 @@
         "scenarioId": "prac-m03-sucursal",
         "title": "Subredes de sucursal (172.20.4.0/24)",
         "predict": "¿Fallará o responderá el ping inicial entre Dep-A1 (.10/26) y Dep-A2 (.70/26)?",
-        "execute": "Envía ping Dep-A1 → Dep-A2 sin editar; después cambia Dep-A2 a 172.20.4.20 y vuelve a probar.",
+        "execute": "Compara las dos salidas incluidas abajo: con Dep-A2 en .70/26 y tras reubicarlo en .20/26 dentro del primer bloque /26.",
         "observe": "Lee el motivo del fallo inicial y el cambio a Echo Reply tras corregir el octeto.",
-        "explain": "Explica qué frontera numérica separa 172.20.4.0/26 de 172.20.4.64/26."
+        "explain": "Explica qué frontera numérica separa 172.20.4.0/26 de 172.20.4.64/26.",
+        "evidence": "Bloque 1 (/26): 172.20.4.0 – 172.20.4.63 (útiles .1–.62)\nBloque 2 (/26): 172.20.4.64 – 172.20.4.127 (útiles .65–.126)\n\n[ANTES] Dep-A1 (.10/26) → Dep-A2 (.70/26): subredes distintas → requiere router\n[DESPUÉS] Dep-A1 (.10/26) → Dep-A2 (.20/26): misma subred .0/26 → ARP directo OK (TTL=64)"
       },
       "challenge": {
         "prompt": "Un alumno propone usar 10.20.0.10/26 para Lab A y 10.20.0.50/26 para Lab B porque ambos tienen ping interno OK. ¿Cuál es el fallo?",
