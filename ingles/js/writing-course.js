@@ -128,12 +128,12 @@
 
     let activeLevel = "A1";
     let activeTaskId = tasks[0]?.id || "";
-    let activeStage = "model";
+    let activeStage = "v1";
 
     const stages = [
-      ["model", "1. Modelo comentado"],
-      ["plan", "2. Plan"],
-      ["v1", "3. Borrador v1"],
+      ["plan", "1. Plan"],
+      ["v1", "2. Borrador v1"],
+      ["model", "3. Modelo comentado"],
       ["rubric", "4. Rúbrica 0–5"],
       ["v2", "5. Reescritura v2"],
       ["compare", "6. Comparar versiones"],
@@ -144,11 +144,24 @@
       store.tasks[id] = store.tasks[id] || {
         plan: {},
         v1: "",
+        v1Saved: false,
+        revisionId: "",
         v2: "",
+        review: null,
         scores: { Contenido: 3, "Logro comunicativo": 3, Organización: 3, Lenguaje: 3 },
         aiFeedback: ""
       };
       return store.tasks[id];
+    };
+
+    const makeRevisionId = (taskId, text) => {
+      const s = String(text || "");
+      let h = 2166136261;
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return `${taskId}-rev-${(h >>> 0).toString(16)}`;
     };
 
     const render = () => {
@@ -239,15 +252,29 @@
       const panel = el("section", "", "wc-card");
       if (activeStage === "model") {
         panel.append(el("h3", "Modelo comentado"));
-        const list = el("ul", "", "wc-model-list");
-        for (const seg of task.annotatedModel) {
-          const li = el("li", "", "wc-model-item");
-          const pEn = el("p", seg.text, "wc-model-en");
-          pEn.lang = "en";
-          li.append(pEn, el("p", seg.comment, "wc-model-comment"));
-          list.append(li);
+        const unlocked = Boolean(tState.v1Saved && String(tState.v1 || "").trim().length > 0);
+        if (!unlocked) {
+          const lockNotice = el("p", "El modelo comentado permanece oculto hasta que guardes tu primer borrador (v1). Así evitas copiar antes de producir.", "wc-notice");
+          lockNotice.dataset.wcModelLocked = "1";
+          const goV1 = el("button", "Ir a Borrador v1", "wc-btn");
+          goV1.type = "button";
+          goV1.addEventListener("click", () => {
+            activeStage = "v1";
+            render();
+          });
+          panel.append(lockNotice, goV1);
+        } else {
+          const list = el("ul", "", "wc-model-list");
+          list.dataset.wcModelUnlocked = "1";
+          for (const seg of task.annotatedModel) {
+            const li = el("li", "", "wc-model-item");
+            const pEn = el("p", seg.text, "wc-model-en");
+            pEn.lang = "en";
+            li.append(pEn, el("p", seg.comment, "wc-model-comment"));
+            list.append(li);
+          }
+          panel.append(list);
         }
-        panel.append(list);
       } else if (activeStage === "plan") {
         panel.append(el("h3", "Planificación antes de escribir"));
         for (const fieldName of task.planFields) {
@@ -267,10 +294,18 @@
       } else if (activeStage === "v1" || activeStage === "v2") {
         const isV2 = activeStage === "v2";
         panel.append(el("h3", isV2 ? "Reescritura (v2)" : "Primer borrador (v1)"));
+        const layout = el("div", "", "wc-v2-layout");
+        layout.style.display = isV2 && tState.review ? "grid" : "block";
+        if (isV2 && tState.review) {
+          layout.style.gridTemplateColumns = "repeat(auto-fit, minmax(260px, 1fr))";
+          layout.style.gap = "16px";
+        }
+        const editorCol = el("div", "");
         const ta = el("textarea", "", "wc-textarea");
+        ta.id = isV2 ? "wc-v2-input" : "wc-v1-input";
         ta.lang = "en";
         ta.value = isV2 ? tState.v2 : tState.v1;
-        ta.placeholder = isV2 ? "Mejora tu borrador v1 aplicando la rúbrica..." : "Escribe tu borrador en inglés aquí...";
+        ta.placeholder = isV2 ? "Mejora tu borrador v1 aplicando la rúbrica y los comentarios..." : "Escribe tu borrador en inglés aquí...";
         const counter = el("p", "", "wc-counter");
         const updateCounter = () => {
           const n = countWords(ta.value);
@@ -285,7 +320,124 @@
           saveStore(store);
           updateCounter();
         });
-        panel.append(ta, counter);
+        editorCol.append(ta, counter);
+
+        if (!isV2) {
+          const revStatus = el("p", tState.v1Saved && tState.revisionId ? `Borrador guardado · ID de revisión: ${tState.revisionId}` : "Guarda tu primer borrador para desbloquear el modelo comentado y generar el ID de revisión.", "wc-counter");
+          revStatus.id = "wc-v1-status";
+          const saveBtn = el("button", "Guardar borrador v1", "wc-btn");
+          saveBtn.type = "button";
+          saveBtn.id = "wc-save-v1";
+          const exportBtn = el("button", "Exportar borrador y rúbrica (JSON)", "wc-btn wc-btn-sec");
+          exportBtn.type = "button";
+          exportBtn.id = "wc-export-v1";
+          const exportOut = el("textarea", "", "wc-textarea");
+          exportOut.id = "wc-export-out";
+          exportOut.readOnly = true;
+          exportOut.hidden = true;
+          const revIn = el("textarea", "", "wc-textarea");
+          revIn.id = "wc-review-input";
+          revIn.placeholder = `{"schema":"pybook_ingles_writing_review_v1","taskId":"${task.id}","revisionId":"${tState.revisionId || "id-del-borrador"}","reviewer":"Docente","criteria":[{"name":"Contenido","score":4,"comment":"Cumple consigna"}]}`;
+          const applyRev = el("button", "Importar devolución por criterio", "wc-btn wc-btn-sec");
+          applyRev.type = "button";
+          applyRev.id = "wc-apply-review";
+          const revMsg = el("p", "", "wc-counter");
+          revMsg.id = "wc-review-msg";
+          revMsg.setAttribute("role", "status");
+          revMsg.setAttribute("aria-live", "polite");
+
+          saveBtn.addEventListener("click", () => {
+            if (!String(tState.v1 || "").trim()) {
+              revStatus.textContent = "Escribe al menos una frase antes de guardar el borrador v1.";
+              return;
+            }
+            const nextRev = makeRevisionId(task.id, tState.v1);
+            if (tState.revisionId && tState.revisionId !== nextRev) {
+              tState.review = null;
+            }
+            tState.v1Saved = true;
+            tState.revisionId = nextRev;
+            saveStore(store);
+            render();
+          });
+          exportBtn.addEventListener("click", () => {
+            if (!tState.v1Saved || !tState.revisionId) {
+              revStatus.textContent = "Guarda primero tu borrador v1 para generar el identificador de revisión.";
+              return;
+            }
+            exportOut.hidden = false;
+            exportOut.value = JSON.stringify({
+              schema: "pybook_ingles_writing_submission_v1",
+              taskId: task.id,
+              level: task.level,
+              prompt: task.prompt,
+              promptEs: task.promptEs,
+              rubric: rubricsByLevel[task.level]?.criteria || {},
+              draft: tState.v1,
+              revisionId: tState.revisionId,
+            }, null, 2);
+          });
+          applyRev.addEventListener("click", () => {
+            let p;
+            try { p = JSON.parse(revIn.value); } catch {
+              revMsg.textContent = "✗ JSON inválido.";
+              return;
+            }
+            if (!p || p.schema !== "pybook_ingles_writing_review_v1" || p.taskId !== task.id || !tState.revisionId || p.revisionId !== tState.revisionId) {
+              revMsg.textContent = `✗ Devolución rechazada: corresponde a otra tarea o borrador (se espera taskId="${task.id}" y revisionId="${tState.revisionId || "sin-guardar"}").`;
+              return;
+            }
+            const reviewer = String(p.reviewer || "").trim();
+            const criteria = Array.isArray(p.criteria) ? p.criteria : [];
+            if (!reviewer || !criteria.length || criteria.some((c) => !c?.name || typeof c.score !== "number" || c.score < 0 || c.score > 5 || !String(c.comment || "").trim())) {
+              revMsg.textContent = "✗ Devolución rechazada: requiere reviewer y criteria con name, score (0–5) y comment.";
+              return;
+            }
+            tState.review = {
+              schema: "pybook_ingles_writing_review_v1",
+              taskId: task.id,
+              revisionId: tState.revisionId,
+              reviewer,
+              criteria: criteria.map((c) => ({ name: String(c.name), score: Number(c.score), comment: String(c.comment).trim() })),
+              reviewedAt: new Date().toISOString(),
+            };
+            saveStore(store);
+            revMsg.textContent = `✓ Devolución importada para ${tState.revisionId} (revisor declarado: ${reviewer}). Ábrela junto a tu reescritura en «5. Reescritura v2».`;
+          });
+          const btnRow = el("div", "", "wc-btn-row");
+          btnRow.append(saveBtn, exportBtn);
+          editorCol.append(btnRow, revStatus, exportOut);
+          const revDetails = el("details", "");
+          revDetails.style.marginTop = "12px";
+          revDetails.append(el("summary", "Importar devolución revisada por criterio (JSON · identidad declarada)"), revIn, applyRev, revMsg);
+          editorCol.append(revDetails);
+        }
+
+        layout.append(editorCol);
+        if (isV2 && tState.review) {
+          const side = el("aside", "", "wc-review-side");
+          side.id = "wc-v2-review-panel";
+          side.style.padding = "12px";
+          side.style.border = "1px solid var(--border)";
+          side.style.borderRadius = "8px";
+          side.style.background = "var(--callout-bg, var(--card))";
+          side.append(
+            el("h4", `Comentarios del borrador (${tState.review.revisionId})`),
+            el("p", `Revisor declarado: ${tState.review.reviewer} (identidad declarada, sin verificación externa).`, "wc-model-comment")
+          );
+          const ul = el("ul", "", "wc-model-list");
+          for (const c of tState.review.criteria) {
+            const li = el("li", "", "wc-model-item");
+            li.append(el("strong", `${c.name} (${c.score}/5)`), el("p", c.comment, "wc-model-comment"));
+            ul.append(li);
+          }
+          side.append(ul);
+          layout.append(side);
+        } else if (isV2) {
+          const hint = el("p", "Importa una devolución en «2. Borrador v1» para ver los comentarios por criterio al lado de tu reescritura.", "wc-counter");
+          panel.append(hint);
+        }
+        panel.append(layout);
       } else if (activeStage === "rubric") {
         panel.append(el("h3", "Autoevaluación con rúbrica (0–5 por criterio)"));
         const lvlRubric = rubricsByLevel[task.level]?.criteria || {};
@@ -401,6 +553,37 @@
         panel.append(versionSel, promptBox, btnRow, pasteLabel, pasteBox, saveFeedbackBtn, savedNote);
       }
       app.append(panel);
+
+      // Taller de revisión graduada conectado a ingles/data/writing-revision-graduada.json
+      const wrBox = el("details", "", "wc-card");
+      wrBox.id = "wc-graduated-workshop";
+      wrBox.append(el("summary", "Taller de revisión graduada A1–C2 (ejemplo parcial y criterios)"));
+      const wrBody = el("div", "");
+      wrBody.style.marginTop = "12px";
+      wrBody.append(el("p", "Cargando tareas graduadas...", "wc-counter"));
+      wrBox.append(wrBody);
+      wrBox.addEventListener("toggle", async () => {
+        if (!wrBox.open || wrBody.dataset.loaded === "1") return;
+        wrBody.dataset.loaded = "1";
+        try {
+          const res = await fetch("../data/writing-revision-graduada.json");
+          const data = await res.json();
+          wrBody.replaceChildren();
+          for (const wt of data.tasks || []) {
+            const art = el("div", "", "wc-model-item");
+            art.append(
+              el("strong", `${wt.level} · ${wt.purpose}`),
+              el("p", `Destinatario: ${wt.recipient} · Rango: ${wt.wordRange[0]}–${wt.wordRange[1]} palabras`, "wc-model-comment"),
+              el("p", `Ejemplo parcial: "${wt.partialExample.text}"`, "wc-model-en"),
+              el("p", `Mejoras clave: ${wt.partialExample.comments.join(" · ")}`, "wc-model-comment")
+            );
+            wrBody.append(art);
+          }
+        } catch {
+          wrBody.replaceChildren(el("p", "No se pudo cargar writing-revision-graduada.json.", "wc-counter"));
+        }
+      });
+      app.append(wrBox);
     };
 
     render();

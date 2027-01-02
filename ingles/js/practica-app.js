@@ -41,8 +41,23 @@
       ["traps", "3. Trampas de hispanohablantes"],
       ["strategy", "4. Estrategia de examen"],
       ["readiness", "5. Semáforo de preparación"],
-      ["pilot", "6. Piloto real (anónimo)"]
+      ["pilot", "6. Piloto real (anónimo)"],
+      ["productive-grammar", "7. Gramática productiva"],
+      ["speaking-unscripted", "8. Speaking sin guion"],
+      ["listening-tts", "9. Listening (TTS · interrupciones)"]
     ];
+
+    let gpData = null;
+    let spkData = null;
+    let lisData = null;
+    async function loadExtra(url) {
+      try {
+        const res = await fetch(url);
+        return res.ok ? await res.json() : null;
+      } catch {
+        return null;
+      }
+    }
 
     const render = () => {
       app.replaceChildren();
@@ -324,6 +339,131 @@
           grid.append(box);
         }
         card.append(grid);
+        app.append(card);
+      } else if (activeTab === "productive-grammar") {
+        const card = el("section", "", "pr-card");
+        card.id = "pr-productive-grammar";
+        card.append(el("h2", "Gramática productiva en contexto"));
+        if (!gpData) {
+          card.append(el("p", "Cargando ejercicios...", "pr-muted"));
+          loadExtra("../data/gramatica-productiva.json").then((d) => { gpData = d || { items: [] }; render(); });
+        } else {
+          for (const it of gpData.items || []) {
+            const box = el("article", "", "pr-item");
+            box.style.padding = "12px 0";
+            box.style.borderTop = "1px solid var(--border)";
+            const pEn = el("p", it.prompt);
+            pEn.lang = "en";
+            const inp = el("input");
+            inp.type = "text";
+            inp.className = "pr-input";
+            inp.placeholder = "Escribe tu respuesta en inglés...";
+            inp.setAttribute("aria-label", it.prompt);
+            const btn = el("button", "Comprobar", "pr-btn");
+            btn.type = "button";
+            const fb = el("p", "", "pr-muted");
+            fb.setAttribute("role", "status");
+            fb.setAttribute("aria-live", "polite");
+            btn.addEventListener("click", () => {
+              const raw = inp.value.trim();
+              const norm = (s) => it.checkCase ? s.trim() : s.trim().toLowerCase();
+              const hit = (it.accepted || []).find((a) => norm(a.text) === norm(raw));
+              if (hit) {
+                fb.textContent = `✓ Aceptado (${hit.variant}): ${hit.text}`;
+              } else {
+                const diag = (it.errorDiagnostics || []).find((d) => raw.toLowerCase().includes(d.pattern.toLowerCase()));
+                fb.textContent = diag ? `✗ [${diag.dimension}] ${diag.feedback}` : `✗ No coincide aún. Ejemplo aceptado: ${(it.accepted || [])[0]?.text || ""}`;
+              }
+            });
+            box.append(el("strong", `${it.level} · ${it.type}`), el("p", it.context, "pr-muted"), pEn, inp, btn, fb);
+            card.append(box);
+          }
+        }
+        app.append(card);
+      } else if (activeTab === "speaking-unscripted") {
+        const card = el("section", "", "pr-card");
+        card.id = "pr-speaking-unscripted";
+        card.append(el("h2", "Speaking sin guion (roles asimétricos y rúbrica)"));
+        if (!spkData) {
+          card.append(el("p", "Cargando escenarios...", "pr-muted"));
+          loadExtra("../data/speaking-sin-guion.json").then((d) => { spkData = d || { scenarios: [] }; render(); });
+        } else {
+          card.append(el("p", spkData.assessmentPolicy?.policyText || "", "pr-muted"));
+          for (const sc of spkData.scenarios || []) {
+            const box = el("article", "", "pr-item");
+            box.style.padding = "12px 0";
+            box.style.borderTop = "1px solid var(--border)";
+            const note = el("textarea");
+            note.rows = 2;
+            note.placeholder = "Anota tu respuesta o registro del intercambio antes de ver el modelo...";
+            const revBtn = el("button", "Guardar intento y ver modelo", "pr-btn pr-btn-sec");
+            revBtn.type = "button";
+            const modelP = el("p", `Modelo posterior: ${sc.posteriorModel || ""}`, "pr-muted");
+            modelP.hidden = true;
+            revBtn.addEventListener("click", () => {
+              if (!note.value.trim()) { modelP.hidden = false; modelP.textContent = "Anota primero tu intento breve antes de revelar el modelo."; return; }
+              modelP.hidden = false;
+              modelP.textContent = `Modelo posterior: ${sc.posteriorModel || ""}`;
+            });
+            box.append(
+              el("strong", `${sc.level} · ${sc.goal}`),
+              el("p", `A (${sc.participantA?.role}): ${sc.participantA?.constraint} | B (${sc.participantB?.role}): ${sc.participantB?.constraint}`, "pr-muted"),
+              el("p", sc.followUpQuestion || ""),
+              note,
+              revBtn,
+              modelP
+            );
+            card.append(box);
+          }
+        }
+        app.append(card);
+      } else if (activeTab === "listening-tts") {
+        const card = el("section", "", "pr-card");
+        card.id = "pr-listening-tts";
+        card.append(
+          el("h2", "Listening · Diálogo, anuncio e interrupción controlada"),
+          el("p", "Aviso de origen: todas las pistas están rotuladas como síntesis TTS (no son grabaciones humanas). Grabaciones humanas: pendientes hasta contar con archivos y permisos.", "pr-muted")
+        );
+        if (!lisData) {
+          card.append(el("p", "Cargando ejercicios de Listening...", "pr-muted"));
+          loadExtra("../data/listening-interrupciones-b1.json").then((d) => { lisData = d || { items: [] }; render(); });
+        } else {
+          for (const it of lisData.items || []) {
+            const box = el("article", "", "pr-item");
+            box.style.padding = "12px 0";
+            box.style.borderTop = "1px solid var(--border)";
+            const playBtn = el("button", "Reproducir audio (TTS)", "pr-btn pr-btn-sec");
+            playBtn.type = "button";
+            playBtn.addEventListener("click", () => {
+              if (window.speechSynthesis) {
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(it.transcript);
+                u.lang = it.accentVariants?.[0] || "en-GB";
+                window.speechSynthesis.speak(u);
+              }
+            });
+            const ans = el("input");
+            ans.type = "text";
+            ans.className = "pr-input";
+            ans.placeholder = "Responde antes de revelar transcripción...";
+            const checkBtn = el("button", "Responder y revelar transcripción", "pr-btn");
+            checkBtn.type = "button";
+            const out = el("div", "");
+            out.hidden = true;
+            out.setAttribute("role", "status");
+            out.setAttribute("aria-live", "polite");
+            checkBtn.addEventListener("click", () => {
+              out.hidden = false;
+              out.replaceChildren(
+                el("p", `Respuesta esperada: ${it.answer}`),
+                el("p", `Transcripción (revelada tras responder): ${it.transcript}`, "pr-muted"),
+                el("p", `Evidencia: "${it.comprehensionChecks?.evidenceQuote || ""}"`, "pr-muted")
+              );
+            });
+            box.append(el("strong", `${it.level} · ${it.kind} · [TTS]`), el("p", it.question), playBtn, ans, checkBtn, out);
+            card.append(box);
+          }
+        }
         app.append(card);
       } else if (activeTab === "pilot") {
         const pilot = window.ReadBookPilot;
