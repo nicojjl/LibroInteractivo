@@ -505,6 +505,7 @@
             topicLinks.length
               ? el(doc, "div", {}, [el(doc, "strong", { textContent: "Temas recomendados en Anki B1:" }), el(doc, "ul", {}, topicLinks)])
               : null,
+            el(doc, "p", { className: "b1p-note", "data-b1p-anki-separation": "1", textContent: "El historial FSRS de Anki se almacena por separado de los resultados de simulacro B1. Sin revisor humano, las puntuaciones de Writing y Speaking permanecen orientativas / pendientes." }),
             el(doc, "p", { className: "b1p-note", textContent: data.disclaimer }),
           ])
         );
@@ -739,6 +740,7 @@
               el(doc, "div", { className: "b1p-kpi" }, [el(doc, "strong", { textContent: att.humanReviews.writingScore || "Pendiente" }), "Writing (revisión humana)"]),
               el(doc, "div", { className: "b1p-kpi" }, [el(doc, "strong", { textContent: att.humanReviews.speakingScore || "Pendiente" }), "Speaking (revisión humana)"]),
             ]),
+            el(doc, "p", { className: "b1p-note", "data-b1p-anki-separation": "1", textContent: "El historial FSRS de Anki se almacena por separado de los resultados de simulacro B1. Sin revisor humano, las puntuaciones de Writing y Speaking permanecen orientativas / pendientes." }),
             el(doc, "p", { className: "b1p-note", textContent: data.disclaimer }),
           ])
         );
