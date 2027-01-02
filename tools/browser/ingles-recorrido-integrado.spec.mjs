@@ -62,10 +62,10 @@ test("Recorrido integrado: diagnóstico → plan semanal → práctica, Writing 
   await expect(page).toHaveURL(/\/ingles\/writing\/index\.html$/);
   await expect(page.locator("#wc-app h1")).toContainText("Curso de Writing");
   await page.locator("#wc-level-select").selectOption("B1");
-  await page.getByRole("tab", { name: /3\. Borrador v1/ }).click();
-  const draftBox = page.locator("#wc-app textarea.wc-textarea");
+  await page.getByRole("tab", { name: /2\. Borrador v1/ }).click();
+  const draftBox = page.locator("#wc-v1-input");
   await draftBox.fill("Hi Sam, thanks for your email about the weekend plan in the park.");
-  await expect(page.locator("#wc-app .wc-counter")).toContainText("13 palabras");
+  await expect(page.locator("#wc-app .wc-counter").first()).toContainText("13 palabras");
   await page.getByRole("tab", { name: /4\. Rúbrica 0–5/ }).click();
   await expect(page.locator("#wc-app")).toContainText("Puntaje orientativo actual:");
 
