@@ -8413,7 +8413,7 @@ window.BOOK_MANIFEST = {
     "js/glossary.js": "70344122",
     "js/highlighter.js": "2a7ae9d8",
     "js/hints-logic.js": "94784687",
-    "js/ingles-route.js": "c6a6f638",
+    "js/ingles-route.js": "b48e86ba",
     "js/judge.js": "f838f20d",
     "js/pomodoro/logic.js": "e36e9af0",
     "js/pomodoro/ui.js": "ff775002",

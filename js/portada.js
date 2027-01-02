@@ -364,5 +364,7 @@
     document.addEventListener("DOMContentLoaded", () => {
       if (document.querySelector(".welcome-page")) enhancePortada();
     });
+  } else if (document.querySelector(".welcome-page")) {
+    enhancePortada();
   }
 })();

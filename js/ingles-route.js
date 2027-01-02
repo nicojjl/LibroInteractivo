@@ -28,6 +28,7 @@
     const lessons = Array.isArray(lessonsArg) ? lessonsArg : ctx.inglesLessons || [];
     const idx = Array.isArray(lessonsArg) ? idxArg : lessonsArg;
     const myToken = Array.isArray(lessonsArg) ? tokenArg : idxArg;
+    if (myToken !== undefined && myToken !== ctx.activeRenderToken) return;
     const track = meta.track || "texto";
 
     ctx.currentChapterId = meta.id;
@@ -68,6 +69,7 @@
 
     try {
       await ensureInglesAssets();
+      if (myToken !== undefined && myToken !== ctx.activeRenderToken) return;
       if (track === "listening") {
         if (!document.getElementById("ingles-listening-css")) {
           const link = document.createElement("link");

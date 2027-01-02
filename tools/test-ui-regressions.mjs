@@ -135,30 +135,38 @@ try {
   const cPage = await cCtx.newPage();
   cPage.on("pageerror", (e) => errs.push(`[continuar pageerror] ${e.message}`));
   const steps = [
-    { hash: "#m0-leccion-1", course: "python", ready: "#mark-complete-btn" },
-    { hash: "#tel335-m01-l1", course: "tel335", ready: ".tel335-lesson h1" },
-    { hash: "#ingles-a1-u1-l1", course: "ingles", ready: "h1" },
+    { hash: "#m0-leccion-1", course: "python", ready: () => Boolean(document.getElementById("mark-complete-btn")) },
+    { hash: "#tel335-m01-l1", course: "tel335", ready: () => Boolean(document.querySelector(".tel335-lesson h1")) },
+    { hash: "#ingles-a1-u1-l1", course: "ingles", ready: () => document.body.dataset.level === "A1" && /U1-L1|Primer contacto|Hello/i.test(document.title + " " + (document.querySelector("#chapter-content h1, article h1")?.textContent || "")) },
   ];
   let prevTitle = "";
   for (const s of steps) {
     await cPage.goto(`${base}/${s.hash}`, { waitUntil: "domcontentloaded" });
-    await cPage.waitForSelector(s.ready);
+    await cPage.waitForFunction(s.ready);
     await cPage.waitForFunction((h) => {
       try { return JSON.parse(localStorage.getItem("pybook_last_chapter_v1") || '""') === h.slice(1); }
       catch { return false; }
     }, s.hash);
     await cPage.goto(`${base}/#portada`, { waitUntil: "domcontentloaded" });
-    await cPage.waitForFunction(
-      ({ h, c }) => {
+    const title = await cPage.waitForFunction(
+      ({ h, c, prev }) => {
         const cta = document.getElementById("portada-primary-cta");
+        const titleEl = cta?.querySelector(".welcome-cta-title");
+        const recentCards = document.querySelectorAll('.welcome-course[data-recent="true"]');
         const card = document.querySelector(`.welcome-course[data-course-key="${c}"]`);
-        return cta?.classList.contains("has-recent")
+        const t = (titleEl?.innerText || "").trim();
+        if (
+          cta?.classList.contains("has-recent")
           && cta.getAttribute("href") === h
-          && card?.getAttribute("data-recent") === "true";
+          && recentCards.length === 1
+          && card?.getAttribute("data-recent") === "true"
+          && t.length > 0
+          && t !== prev
+        ) return t;
+        return false;
       },
-      { h: s.hash, c: s.course }
-    );
-    const title = (await cPage.locator(".welcome-cta-title").innerText()).trim();
+      { h: s.hash, c: s.course, prev: prevTitle }
+    ).then((handle) => handle.jsonValue());
     assert.ok(title.length > 0 && title !== prevTitle, `El título de Continuar debe cambiar en ${s.course}: '${title}'`);
     assert.equal(await cPage.locator('.welcome-course[data-recent="true"]').count(), 1, `Solo una tarjeta reciente (${s.course})`);
     assert.match(await cPage.locator(`.welcome-course[data-course-key="${s.course}"] .welcome-recent-tag`).innerText(), /Reciente/i);

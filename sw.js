@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "ae2e9fa6b8";
+const CACHE_VERSION = "1adc5cb49c";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -35,7 +35,7 @@ const PRECACHE_SHELL = [
   "css/pasos-idea.css?v=199046c3",
   "css/ui-shell.css?v=0d2752fd",
   "data/glossary.json",
-  "data/manifest.js?v=2a1865bf",
+  "data/manifest.js?v=09268bc5",
   "index.html",
   "js/app/certamen.js?v=6f159c1d",
   "js/app/html.js?v=0f1fdb13",
@@ -48,7 +48,7 @@ const PRECACHE_SHELL = [
   "js/lenguajes.js?v=2cc33c56",
   "js/loader.js?v=a8bf130f",
   "js/m2-l1-pilot.js?v=af3449aa",
-  "js/portada.js?v=d43374e9",
+  "js/portada.js?v=94664a80",
   "js/seo-redirect.js",
   "js/storage.js?v=43b3a06a",
   "js/ui-shell.js?v=bae6582c",
@@ -670,7 +670,7 @@ const OFFLINE_DATA_ASSETS = [
   "js/glossary.js?v=70344122",
   "js/highlighter.js?v=2a7ae9d8",
   "js/hints-logic.js?v=94784687",
-  "js/ingles-route.js?v=c6a6f638",
+  "js/ingles-route.js?v=b48e86ba",
   "js/judge.js?v=f838f20d",
   "js/pomodoro/logic.js?v=e36e9af0",
   "js/pomodoro/ui.js?v=ff775002",
