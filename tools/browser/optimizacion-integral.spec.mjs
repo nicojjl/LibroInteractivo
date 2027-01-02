@@ -385,9 +385,10 @@ test("El control de desarrollo combina formulación, tolerancia y alternativas",
   });
   await numeric.getByRole("textbox", { name: "Respuesta numérica" }).fill(String(numericCase.answer) + ",0000001");
   await page.locator("#opt-ctrl-grade-btn").click();
-  await expect(written.locator("[data-ctrl-q-fb]")).toContainText("10/30 pts");
-  await expect(numeric.locator("[data-ctrl-q-fb]")).toContainText("25/25 pts");
-  await expect(page.locator("#opt-ctrl-summary")).toContainText("35/100");
+  await expect(written.locator("[data-ctrl-q-fb]")).toContainText("13/40 pts");
+  await expect(numeric.locator("[data-ctrl-q-fb]")).toContainText("32/32 pts");
+  await expect(page.locator("#opt-ctrl-summary")).toContainText("45/100");
+  await expect(page.locator("#opt-ctrl-summary")).toContainText("Bajo el mínimo de 50");
   await page.getByRole("button", { name: "Nuevo intento" }).click();
   await expect(numeric.locator(".opt-prep-statement")).not.toHaveText(numericCase.prompt);
 });
