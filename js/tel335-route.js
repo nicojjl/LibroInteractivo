@@ -1680,8 +1680,14 @@
             <div class="opt-syllabus-grid">${hitoCards}</div>
           </section>
 
+          <section class="opt-module-card" style="padding:0.95rem 1.05rem;" aria-label="Proyecto ejecutable con backend local">
+            <h2 style="margin:0 0 0.4rem;font-size:1.1rem;">Proyecto ejecutable con API y persistencia (H1–H6)</h2>
+            <p style="margin:0 0 0.45rem;font-size:0.88rem;color:var(--fg-muted);">Código fuente en <code>tel335/reservasala-app/</code> (interfaz, API REST y persistencia atómica en disco, cero dependencias externas). Entrega inédita de conflicto disponible en <code>tel335/reservasala-app/entrega-inedita.json</code>.</p>
+            <pre style="margin:0;padding:0.65rem 0.8rem;border:1px solid var(--border);border-radius:8px;background:var(--bg);overflow-x:auto;font-size:0.8rem;">node tel335/reservasala-app/server.mjs --port 4175 --data /tmp/reservasala.json --allow-fault-fixture</pre>
+          </section>
+
           <section class="opt-module-card" style="padding:0.95rem 1.05rem;" id="tel335-sandbox" data-tel335-sandbox="reservasala" aria-labelledby="tel335-sb-heading">
-            <h2 id="tel335-sb-heading" style="margin:0 0 0.4rem;font-size:1.15rem;">Simulador de errores funcionales y accesibilidad (ReservaSala)</h2>
+            <h2 id="tel335-sb-heading" style="margin:0 0 0.4rem;font-size:1.15rem;">Simulador local en navegador (sin backend) · errores y accesibilidad</h2>
             <p style="margin:0 0 0.65rem;font-size:0.88rem;color:var(--fg-muted);">Prueba en local los estados obligatorios: alta válida (201), choque de horario (409), estado vacío ([]), error del servidor (500 con reintento sin perder el borrador) y anuncios accesibles.</p>
             <form id="rs-form" style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:flex-end;">
               <label style="display:flex;flex-direction:column;gap:0.2rem;font-size:0.85rem;font-weight:600;">

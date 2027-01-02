@@ -1,0 +1,15 @@
+{
+  "name": "reservasala-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Proyecto ejecutable de ReservaSala (interfaz, API REST y persistencia atómica local) con datos sintéticos y cero dependencias externas.",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node ../../tools/test-tel335-reservasala-e2e.mjs"
+  },
+  "dependencies": {}
+}

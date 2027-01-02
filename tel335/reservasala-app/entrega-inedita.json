@@ -1,0 +1,11 @@
+{
+  "id": "tel335-entrega-inedita-conflicto",
+  "title": "Entrega inédita · Resolución de conflicto y recuperación en ReservaSala",
+  "prompt": "Dos usuarios intentan reservar simultáneamente sala-b el 2026-11-10 de 14:00-15:00 mientras una caída transitoria devuelve HTTP 500 al primero. Implementa y demuestra: (1) solo una reserva queda CONFIRMED y la otra recibe HTTP 409 sin duplicados; (2) el error 500 preserva el borrador en pantalla sin mostrar guardado falso; (3) tras reiniciar server.mjs el registro ganador sigue en disco; (4) el usuario que recibió 409 puede elegir 15:00-16:00 y confirmar 201.",
+  "rubric": [
+    { "id": "conflict", "points": 30, "criterion": "Reproduce HTTP 409 sin duplicar registros en memoria ni en reservas.json." },
+    { "id": "fault500", "points": 25, "criterion": "Maneja HTTP 500 con mensaje claro, borrador intacto y reintento funcional." },
+    { "id": "restart", "points": 25, "criterion": "Verifica persistencia real tras detener y reiniciar el proceso del servidor." },
+    { "id": "a11y", "points": 20, "criterion": "Anuncia estados en role=status/aria-live y funciona a 390 px sin scroll horizontal." }
+  ]
+}
