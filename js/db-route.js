@@ -1227,6 +1227,29 @@
       shell.appendChild(card);
     }
 
+    const eqNote = exam.equivalentsAccepted
+      ? (Array.isArray(exam.equivalentsAccepted) ? exam.equivalentsAccepted.join(" · ") : String(exam.equivalentsAccepted))
+      : "Se aceptan consultas SQL equivalentes verificadas por multiconjunto en ambos datasets (salvo que se pida ORDER BY explícito).";
+    const jKey = `${examId}:justif`;
+    const jCard = el("section", { class: "db-module-card", "data-db-exam-justif": examId }, [
+      el("h2", { style: "margin:0;font-size:1.05rem;", text: "Justificación de modelado y diagnóstico (revisión humana)" }),
+      el("p", { style: "margin:0;font-size:0.86rem;color:var(--fg-muted);", text: `Equivalencias aceptadas: ${eqNote}` }),
+    ]);
+    const jInput = el("textarea", {
+      class: "db-editor",
+      rows: 3,
+      "data-db-justif-input": examId,
+      placeholder: "Explica por qué tu consulta/transacción preserva integridad, maneja NULL/duplicados y qué plan EXPLAIN esperarías en SQLite...",
+    });
+    jInput.value = String(st.examDrafts[jKey] || "");
+    jInput.addEventListener("input", () => {
+      const curSt = getLabState();
+      curSt.examDrafts[jKey] = jInput.value;
+      saveLabState(curSt);
+    });
+    jCard.append(el("label", { style: "font-weight:700;font-size:0.85rem;", text: "Tu explicación (complementa la verificación SQL automática)" }), jInput);
+    shell.appendChild(jCard);
+
     article.textContent = "";
     article.appendChild(shell);
   }
