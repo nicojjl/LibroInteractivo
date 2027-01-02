@@ -1,30 +1,20 @@
 {
-  "version": 1,
+  "version": 2,
   "exams": [
     {
       "id": "aed-m01-examen",
       "moduleCode": "M01",
       "title": "Examen M01 · Costo y complejidad",
-      "description": "Comprueba tu lectura de crecimiento y peor caso.",
+      "description": "Comprueba tu lectura de crecimiento, peor caso, conteo exacto y verificación empírica.",
+      "minPass": 60,
       "questions": [
         {
+          "id": "m01-q1",
           "prompt": "Si un bucle O(n²) tarda 10 ms con n=1 000, ¿cuánto tardará aprox. con n=4 000?",
           "options": [
-            {
-              "id": "a",
-              "text": "~160 ms (factor 16).",
-              "feedback": "4² = 16."
-            },
-            {
-              "id": "b",
-              "text": "~40 ms (factor 4).",
-              "feedback": "Eso correspondería a un costo lineal."
-            },
-            {
-              "id": "c",
-              "text": "~20 ms (factor 2).",
-              "feedback": "Subestima el crecimiento cuadrático."
-            }
+            { "id": "a", "text": "~160 ms (factor 16).", "feedback": "4² = 16." },
+            { "id": "b", "text": "~40 ms (factor 4).", "feedback": "Eso correspondería a un costo lineal." },
+            { "id": "c", "text": "~20 ms (factor 2).", "feedback": "Subestima el crecimiento cuadrático." }
           ],
           "answer": "a"
         }
@@ -32,32 +22,48 @@
       "format": "mixto-traza-justificacion-implementacion",
       "traceTask": "Cuenta exactamente cuántas comparaciones realiza un doble bucle (0 <= i < j < n) para n=1, n=4 y n=8.",
       "justificationTask": "Demuestra c1, c2 y n0 para 3n²+5n+2 ∈ Θ(n²) y explica por qué un cronómetro en n=20 puede engañar.",
-      "implementationTask": "Escribe count_pairs(n) y comprueba la razón count_pairs(400)/count_pairs(200) ≈ 4."
+      "implementationTask": "Escribe count_pairs(n) para devolver n(n-1)//2 (0 si n <= 1) y comprueba la razón count_pairs(400)/count_pairs(200) ≈ 4.",
+      "transferCase": {
+        "id": "m01-transfer-skus",
+        "title": "Transferencia · Auditoría de SKUs duplicados",
+        "prompt": "Un catálogo pasa de n = 500 a n = 50 000 SKUs (con posibles códigos repetidos y catálogos vacíos). El equipo actual usa doble bucle. Elige una estructura o algoritmo mejor, indica su complejidad temporal y espacial en peor caso, y explica qué escenario rompería tu estimación si solo midieras tiempo en n = 20."
+      },
+      "rubricCriteria": [
+        { "id": "mc", "label": "Alternativa conceptual (automática)", "maxPoints": 15, "type": "auto" },
+        { "id": "contract", "label": "Pruebas de contrato count_pairs (automática)", "maxPoints": 35, "type": "auto" },
+        { "id": "trace", "label": "Traza manual (revisión humana)", "maxPoints": 20, "type": "human" },
+        { "id": "justification", "label": "Cotas c1, c2, n0 y justificación (revisión humana)", "maxPoints": 15, "type": "human" },
+        { "id": "transfer", "label": "Transferencia SKUs y complejidad (revisión humana)", "maxPoints": 15, "type": "human" }
+      ],
+      "codeContract": {
+        "lang": "python",
+        "entry": "count_pairs",
+        "signature": "def count_pairs(n: int) -> int:",
+        "description": "Devuelve la cantidad exacta de pares (i, j) con 0 <= i < j < n; para n <= 1 devuelve 0.",
+        "starter": "def count_pairs(n):\n    # Implementa el conteo exacto de pares (0 <= i < j < n)\n    pass\n",
+        "cases": [
+          { "id": "empty-0", "kind": "empty", "label": "Vacío (n = 0)", "check": "assert count_pairs(0) == 0, f'esperado 0, obtuvo {count_pairs(0)}'" },
+          { "id": "empty-1", "kind": "boundary", "label": "Un elemento (n = 1)", "check": "assert count_pairs(1) == 0, f'esperado 0, obtuvo {count_pairs(1)}'" },
+          { "id": "nominal-4", "kind": "nominal", "label": "Nominal (n = 4 → 6)", "check": "assert count_pairs(4) == 6, f'esperado 6, obtuvo {count_pairs(4)}'" },
+          { "id": "nominal-8", "kind": "nominal", "label": "Nominal (n = 8 → 28)", "check": "assert count_pairs(8) == 28, f'esperado 28, obtuvo {count_pairs(8)}'" },
+          { "id": "scale-ratio", "kind": "boundary", "label": "Razón al duplicar (400 vs 200 ≈ 4)", "check": "r = count_pairs(400) / count_pairs(200)\nassert 3.95 <= r <= 4.05, f'razon fuera de rango: {r}'" }
+        ]
+      }
     },
     {
       "id": "aed-m02-examen",
       "moduleCode": "M02",
       "title": "Examen M02 · Pilas y colas",
-      "description": "Elige la estructura óptima según el extremo que extraes.",
+      "description": "Elige la estructura óptima según el extremo que extraes y verifica invariantes FIFO.",
+      "minPass": 60,
       "questions": [
         {
+          "id": "m02-q1",
           "prompt": "Para procesar 50 000 eventos en orden estricto de llegada, ¿qué usas?",
           "options": [
-            {
-              "id": "a",
-              "text": "list.pop(0) asumiendo tiempo constante en lista.",
-              "feedback": "Desplaza toda la lista en O(n) por evento."
-            },
-            {
-              "id": "b",
-              "text": "collections.deque con append() y popleft().",
-              "feedback": "Ambas operaciones son O(1)."
-            },
-            {
-              "id": "c",
-              "text": "set.pop() por ser O(1) aunque pierda el orden.",
-              "feedback": "No respeta orden de llegada FIFO."
-            }
+            { "id": "a", "text": "list.pop(0) asumiendo tiempo constante en lista.", "feedback": "Desplaza toda la lista en O(n) por evento." },
+            { "id": "b", "text": "collections.deque con append() y popleft().", "feedback": "Ambas operaciones son O(1)." },
+            { "id": "c", "text": "set.pop() por ser O(1) aunque pierda el orden.", "feedback": "No respeta orden de llegada FIFO." }
           ],
           "answer": "b"
         }
@@ -65,32 +71,46 @@
       "format": "mixto-traza-justificacion-implementacion",
       "traceTask": "Traza paso a paso una ColaCircular(cap=2): enqueue(T1), enqueue(T2), dequeue(), enqueue(T3), enqueue(T4).",
       "justificationTask": "Justifica por qué deque/cola circular gana a list.pop(0) para FIFO y por qué MinHeap con secuencia resuelve desempates.",
-      "implementationTask": "Implementa ColaCircular con crecimiento automático y manejo de cola vacía (IndexError)."
+      "implementationTask": "Implementa ColaCircular con crecimiento automático, __len__(), y manejo de cola vacía (IndexError).",
+      "transferCase": {
+        "id": "m02-transfer-retry",
+        "title": "Transferencia · Buffer de reintentos con duplicados",
+        "prompt": "Un gateway recibe 20 000 webhooks/min con ráfagas breves y eventos repetidos (mismo event_id en la cola). Debe atender por llegada (FIFO), pero descartar duplicados ya encolados en O(1) promedio. Elige la combinación de estructuras y justifica el costo por operación."
+      },
+      "rubricCriteria": [
+        { "id": "mc", "label": "Alternativa conceptual (automática)", "maxPoints": 15, "type": "auto" },
+        { "id": "contract", "label": "Pruebas de contrato ColaCircular (automática)", "maxPoints": 35, "type": "auto" },
+        { "id": "trace", "label": "Traza head/tail/count (revisión humana)", "maxPoints": 20, "type": "human" },
+        { "id": "justification", "label": "Justificación FIFO y desempates (revisión humana)", "maxPoints": 15, "type": "human" },
+        { "id": "transfer", "label": "Transferencia gateway y costos (revisión humana)", "maxPoints": 15, "type": "human" }
+      ],
+      "codeContract": {
+        "lang": "python",
+        "entry": "ColaCircular",
+        "signature": "class ColaCircular:\n    def __init__(self, cap=2): ...\n    def enqueue(self, item): ...\n    def dequeue(self): ...\n    def __len__(self): ...",
+        "description": "Cola FIFO circular con crecimiento dinámico al llenarse; dequeue() en cola vacía lanza IndexError.",
+        "starter": "class ColaCircular:\n    def __init__(self, cap=2):\n        pass\n    def enqueue(self, item):\n        pass\n    def dequeue(self):\n        pass\n    def __len__(self):\n        pass\n",
+        "cases": [
+          { "id": "empty-dequeue", "kind": "empty", "label": "Vacía lanza IndexError", "check": "q = ColaCircular(2)\nassert len(q) == 0\ntry:\n    q.dequeue()\n    raise AssertionError('debio lanzar IndexError')\nexcept IndexError:\n    pass" },
+          { "id": "nominal-wrap", "kind": "nominal", "label": "Wrap-around + resize (T1..T4)", "check": "q = ColaCircular(2)\nq.enqueue('T1'); q.enqueue('T2')\nassert q.dequeue() == 'T1'\nq.enqueue('T3'); q.enqueue('T4')\nassert [q.dequeue(), q.dequeue(), q.dequeue()] == ['T2', 'T3', 'T4']\nassert len(q) == 0" },
+          { "id": "duplicates", "kind": "duplicate", "label": "Conserva repetidos en orden FIFO", "check": "q = ColaCircular(2)\nq.enqueue('X'); q.enqueue('X'); q.enqueue('Y')\nassert [q.dequeue(), q.dequeue(), q.dequeue()] == ['X', 'X', 'Y']" }
+        ]
+      }
     },
     {
       "id": "aed-m03-examen",
       "moduleCode": "M03",
       "title": "Examen M03 · Mapas, conjuntos y árboles",
-      "description": "Distingue hash de estructura ordenada.",
+      "description": "Distingue hash de estructura ordenada y verifica manejo de colisiones y duplicados.",
+      "minPass": 60,
       "questions": [
         {
+          "id": "m03-q1",
           "prompt": "¿Qué estructura conviene para contar frecuencias de 100 000 etiquetas en O(n)?",
           "options": [
-            {
-              "id": "a",
-              "text": "Una lista ordenada buscando con pop(0).",
-              "feedback": "Demasiado costosa."
-            },
-            {
-              "id": "b",
-              "text": "Un set solo, guardando únicamente nombres.",
-              "feedback": "Pierde los conteos."
-            },
-            {
-              "id": "c",
-              "text": "Un dict {etiqueta: conteo} o Counter.",
-              "feedback": "O(1) promedio por actualización."
-            }
+            { "id": "a", "text": "Una lista ordenada buscando con pop(0).", "feedback": "Demasiado costosa." },
+            { "id": "b", "text": "Un set solo, guardando únicamente nombres.", "feedback": "Pierde los conteos." },
+            { "id": "c", "text": "Un dict {etiqueta: conteo} o Counter.", "feedback": "O(1) promedio por actualización." }
           ],
           "answer": "c"
         }
@@ -98,32 +118,46 @@
       "format": "mixto-traza-justificacion-implementacion",
       "traceTask": "Traza cubetas de TablaHash(cap=4) al insertar 'A', 'E', 'I' con h(k)=ord(k[0])%4 y luego 'M' (resize).",
       "justificationTask": "Explica cómo el factor de carga > 0.75 y la calidad del hash evitan degradación a O(n).",
-      "implementationTask": "Implementa TablaHash con encadenamiento, sobrescritura de duplicados y _resize() al duplicar."
+      "implementationTask": "Implementa TablaHash con encadenamiento, set(k, v), get(k, default=None), __len__(), sobrescritura de duplicados y resize.",
+      "transferCase": {
+        "id": "m03-transfer-range",
+        "title": "Transferencia · Logs con clave exacta y consultas por rango",
+        "prompt": "Un servicio necesita (1) verificar si una session_id ya existe en O(1) promedio y (2) listar todas las alertas emitidas entre dos timestamps [t1, t2]. Justifica qué estructura asignas a cada consulta y por qué un único dict sin ordenar no cubre bien ambas."
+      },
+      "rubricCriteria": [
+        { "id": "mc", "label": "Alternativa conceptual (automática)", "maxPoints": 15, "type": "auto" },
+        { "id": "contract", "label": "Pruebas de contrato TablaHash (automática)", "maxPoints": 35, "type": "auto" },
+        { "id": "trace", "label": "Traza cubetas y resize (revisión humana)", "maxPoints": 20, "type": "human" },
+        { "id": "justification", "label": "Factor de carga y colisiones (revisión humana)", "maxPoints": 15, "type": "human" },
+        { "id": "transfer", "label": "Transferencia exacta vs rango (revisión humana)", "maxPoints": 15, "type": "human" }
+      ],
+      "codeContract": {
+        "lang": "python",
+        "entry": "TablaHash",
+        "signature": "class TablaHash:\n    def __init__(self, cap=4): ...\n    def set(self, k, v): ...\n    def get(self, k, default=None): ...\n    def __len__(self): ...",
+        "description": "Tabla hash con encadenamiento que sobrescribe claves repetidas y redimensiona al superar carga 0.75.",
+        "starter": "class TablaHash:\n    def __init__(self, cap=4):\n        pass\n    def set(self, k, v):\n        pass\n    def get(self, k, default=None):\n        pass\n    def __len__(self):\n        pass\n",
+        "cases": [
+          { "id": "empty-get", "kind": "empty", "label": "Tabla vacía y clave ausente", "check": "t = TablaHash(4)\nassert len(t) == 0\nassert t.get('Z') is None\nassert t.get('Z', -1) == -1" },
+          { "id": "collision-resize", "kind": "nominal", "label": "Colisiones A/E/I/M y resize", "check": "t = TablaHash(4)\nfor idx, k in enumerate(['A', 'E', 'I', 'M']):\n    t.set(k, idx)\nassert len(t) == 4\nassert [t.get(k) for k in ['A', 'E', 'I', 'M']] == [0, 1, 2, 3]" },
+          { "id": "duplicate-overwrite", "kind": "duplicate", "label": "Sobrescribe clave repetida sin duplicar tamaño", "check": "t = TablaHash(4)\nt.set('A', 1); t.set('E', 2); t.set('A', 99)\nassert len(t) == 2\nassert t.get('A') == 99 and t.get('E') == 2" }
+        ]
+      }
     },
     {
       "id": "aed-m04-examen",
       "moduleCode": "M04",
       "title": "Examen M04 · Búsqueda y estabilidad",
-      "description": "Verifica requisitos previos y empates.",
+      "description": "Verifica requisitos previos, bordes y manejo de empates.",
+      "minPass": 60,
       "questions": [
         {
+          "id": "m04-q1",
           "prompt": "¿Cuándo se justifica ordenar una lista de tamaño n para usar bisect?",
           "options": [
-            {
-              "id": "a",
-              "text": "Cuando harás muchas búsquedas sobre la misma lista.",
-              "feedback": "Amortiza el O(n log n) inicial."
-            },
-            {
-              "id": "b",
-              "text": "Cuando solo buscarás una vez y descartarás la lista.",
-              "feedback": "Una búsqueda lineal O(n) gana."
-            },
-            {
-              "id": "c",
-              "text": "Cuando la lista tiene únicamente 2 elementos.",
-              "feedback": "Innecesario."
-            }
+            { "id": "a", "text": "Cuando harás muchas búsquedas sobre la misma lista.", "feedback": "Amortiza el O(n log n) inicial." },
+            { "id": "b", "text": "Cuando solo buscarás una vez y descartarás la lista.", "feedback": "Una búsqueda lineal O(n) gana." },
+            { "id": "c", "text": "Cuando la lista tiene únicamente 2 elementos.", "feedback": "Innecesario." }
           ],
           "answer": "a"
         }
@@ -131,32 +165,48 @@
       "format": "mixto-traza-justificacion-implementacion",
       "traceTask": "Traza búsqueda binaria [lo, mid, hi] buscando 13 en [2, 5, 8, 13, 21] y buscando 14 (ausente).",
       "justificationTask": "Compara cuándo ordenar para bisect frente a búsqueda lineal única y por qué importa estabilidad con empates.",
-      "implementationTask": "Implementa búsqueda binaria iterativa devolviendo índice o -1 sin desbordar índices."
+      "implementationTask": "Implementa busqueda_binaria(arr, target) iterativa devolviendo índice válido o -1.",
+      "transferCase": {
+        "id": "m04-transfer-ties",
+        "title": "Transferencia · Auditoría con empates de prioridad",
+        "prompt": "Recibes 100 000 tickets ya ordenados por fecha de creación. Debes ordenarlos por severidad conservando el orden cronológico ante empates, y luego responder 5 000 consultas por umbral de fecha. Elige estrategia de ordenamiento y búsqueda justificando estabilidad y costo total."
+      },
+      "rubricCriteria": [
+        { "id": "mc", "label": "Alternativa conceptual (automática)", "maxPoints": 15, "type": "auto" },
+        { "id": "contract", "label": "Pruebas de contrato busqueda_binaria (automática)", "maxPoints": 35, "type": "auto" },
+        { "id": "trace", "label": "Traza [lo, mid, hi] (revisión humana)", "maxPoints": 20, "type": "human" },
+        { "id": "justification", "label": "Amortización y estabilidad (revisión humana)", "maxPoints": 15, "type": "human" },
+        { "id": "transfer", "label": "Transferencia tickets y empates (revisión humana)", "maxPoints": 15, "type": "human" }
+      ],
+      "codeContract": {
+        "lang": "python",
+        "entry": "busqueda_binaria",
+        "signature": "def busqueda_binaria(arr: list, target) -> int:",
+        "description": "Búsqueda binaria iterativa en arreglo ordenado; devuelve un índice con arr[i] == target o -1 si no existe.",
+        "starter": "def busqueda_binaria(arr, target):\n    pass\n",
+        "cases": [
+          { "id": "empty", "kind": "empty", "label": "Lista vacía → -1", "check": "assert busqueda_binaria([], 5) == -1" },
+          { "id": "nominal-hit", "kind": "nominal", "label": "Presente (13 en [2,5,8,13,21] → 3)", "check": "assert busqueda_binaria([2, 5, 8, 13, 21], 13) == 3" },
+          { "id": "nominal-miss", "kind": "nominal", "label": "Ausente (14 → -1)", "check": "assert busqueda_binaria([2, 5, 8, 13, 21], 14) == -1" },
+          { "id": "boundary-ends", "kind": "boundary", "label": "Extremos y un elemento", "check": "assert busqueda_binaria([2, 5, 8], 2) == 0\nassert busqueda_binaria([2, 5, 8], 8) == 2\nassert busqueda_binaria([7], 7) == 0\nassert busqueda_binaria([7], 3) == -1" },
+          { "id": "duplicates", "kind": "duplicate", "label": "Datos repetidos [2,2,2,5]", "check": "arr = [2, 2, 2, 5]\ni = busqueda_binaria(arr, 2)\nassert 0 <= i < len(arr) and arr[i] == 2" }
+        ]
+      }
     },
     {
       "id": "aed-m05-examen",
       "moduleCode": "M05",
       "title": "Examen M05 · Grafos de Telemática",
-      "description": "BFS vs Dijkstra con pesos.",
+      "description": "BFS vs Dijkstra con pesos, ciclos y componentes desconectadas.",
+      "minPass": 60,
       "questions": [
         {
+          "id": "m05-q1",
           "prompt": "Necesitas la ruta de menor latencia en una red con latencias positivas distintas (2 ms, 15 ms, 4 ms). ¿Qué eliges?",
           "options": [
-            {
-              "id": "a",
-              "text": "DFS recursivo tomando el primer camino.",
-              "feedback": "No garantiza mínimo peso."
-            },
-            {
-              "id": "b",
-              "text": "Dijkstra con heapq.",
-              "feedback": "Óptimo para pesos no negativos."
-            },
-            {
-              "id": "c",
-              "text": "BFS simple ignorando los pesos de enlace.",
-              "feedback": "Minimiza saltos, no latencia total."
-            }
+            { "id": "a", "text": "DFS recursivo tomando el primer camino.", "feedback": "No garantiza mínimo peso." },
+            { "id": "b", "text": "Dijkstra con heapq.", "feedback": "Óptimo para pesos no negativos." },
+            { "id": "c", "text": "BFS simple ignorando los pesos de enlace.", "feedback": "Minimiza saltos, no latencia total." }
           ],
           "answer": "b"
         }
@@ -164,32 +214,47 @@
       "format": "mixto-traza-justificacion-implementacion",
       "traceTask": "Traza BFS/DFS desde A en A-B(3), B-C(3), A-C(5), D-E(2) y señala qué nodos quedan inalcanzables.",
       "justificationTask": "Explica por qué Kruskal MST (A→C cuesta 6) diverge de Dijkstra (A→C cuesta 5) en el mismo grafo.",
-      "implementationTask": "Implementa Kruskal o Dijkstra con heapq/desempate determinista y prueba con componente desconectada."
+      "implementationTask": "Implementa distancias_dijkstra(grafo, origen) con heapq, manejando ciclos, lazos, aristas paralelas y nodos aislados.",
+      "transferCase": {
+        "id": "m05-transfer-cycle",
+        "title": "Transferencia · Topología redundante con ciclo y pesos mixtos",
+        "prompt": "Una red de campus tiene anillos redundantes (ciclos) y un enlace de monitoreo experimental que devuelve -2 ms por reloj desincronizado. Indica si puedes ejecutar Dijkstra tal cual, qué precondición falla, y qué algoritmo o saneamiento corresponde junto con su complejidad."
+      },
+      "rubricCriteria": [
+        { "id": "mc", "label": "Alternativa conceptual (automática)", "maxPoints": 15, "type": "auto" },
+        { "id": "contract", "label": "Pruebas de contrato Dijkstra con ciclos (automática)", "maxPoints": 35, "type": "auto" },
+        { "id": "trace", "label": "Traza BFS/DFS e isla inalcanzable (revisión humana)", "maxPoints": 20, "type": "human" },
+        { "id": "justification", "label": "MST vs Dijkstra (revisión humana)", "maxPoints": 15, "type": "human" },
+        { "id": "transfer", "label": "Transferencia ciclo y peso negativo (revisión humana)", "maxPoints": 15, "type": "human" }
+      ],
+      "codeContract": {
+        "lang": "python",
+        "entry": "distancias_dijkstra",
+        "signature": "def distancias_dijkstra(grafo: dict, origen: str) -> dict:",
+        "description": "Recibe {nodo: [(vecino, peso), ...]} con pesos >= 0 y devuelve {nodo: distancia_minima} para los alcanzables desde origen.",
+        "starter": "import heapq\n\ndef distancias_dijkstra(grafo, origen):\n    pass\n",
+        "cases": [
+          { "id": "empty", "kind": "empty", "label": "Grafo vacío", "check": "d = distancias_dijkstra({}, 'A')\nassert d == {'A': 0}, f'obtuvo {d}'" },
+          { "id": "nominal-disconnected", "kind": "nominal", "label": "Nominal e isla desconectada D-E", "check": "g = {'A':[('B',3),('C',5)], 'B':[('A',3),('C',3)], 'C':[('A',5),('B',3)], 'D':[('E',2)], 'E':[('D',2)]}\nd = distancias_dijkstra(g, 'A')\nassert d == {'A': 0, 'B': 3, 'C': 5}, f'obtuvo {d}'" },
+          { "id": "cycle", "kind": "cycle", "label": "Grafo con ciclo y auto-lazo", "check": "g = {'A':[('A',0),('B',2),('C',9)], 'B':[('C',2),('A',1)], 'C':[('A',1)]}\nd = distancias_dijkstra(g, 'A')\nassert d == {'A': 0, 'B': 2, 'C': 4}, f'obtuvo {d}'" },
+          { "id": "parallel-dup", "kind": "duplicate", "label": "Aristas paralelas (duplicadas con distinto peso)", "check": "g = {'A':[('B',10),('B',3)], 'B':[('C',4)]}\nd = distancias_dijkstra(g, 'A')\nassert d == {'A': 0, 'B': 3, 'C': 7}, f'obtuvo {d}'" }
+        ]
+      }
     },
     {
       "id": "aed-m06-examen",
       "moduleCode": "M06",
       "title": "Examen M06 · Recursión y DP",
-      "description": "Memoización y tabla iterativa.",
+      "description": "Memoización, tabla iterativa bottom-up y reconstrucción exacta.",
+      "minPass": 60,
       "questions": [
         {
+          "id": "m06-q1",
           "prompt": "Una función recursiva de escaleras falla por RecursionError con n=2 000. ¿Cómo lo resuelves?",
           "options": [
-            {
-              "id": "a",
-              "text": "Duplicar las guardas del caso base en cada llamada.",
-              "feedback": "No reduce la profundidad de pila."
-            },
-            {
-              "id": "b",
-              "text": "Quitar la caché y recalcular subproblemas repetidos.",
-              "feedback": "Lo vuelve exponencial y más lento."
-            },
-            {
-              "id": "c",
-              "text": "Reescribir con una tabla iterativa bottom-up.",
-              "feedback": "Mantiene O(n) tiempo y evita pila profunda."
-            }
+            { "id": "a", "text": "Duplicar las guardas del caso base en cada llamada.", "feedback": "No reduce la profundidad de pila." },
+            { "id": "b", "text": "Quitar la caché y recalcular subproblemas repetidos.", "feedback": "Lo vuelve exponencial y más lento." },
+            { "id": "c", "text": "Reescribir con una tabla iterativa bottom-up.", "feedback": "Mantiene O(n) tiempo y evita pila profunda." }
           ],
           "answer": "c"
         }
@@ -197,63 +262,97 @@
       "format": "mixto-traza-justificacion-implementacion",
       "traceTask": "Construye la tabla dp[0..6] y choice[0..6] para monedas [1, 3, 4] y target=6; reconstruye la lista exacta.",
       "justificationTask": "Contrasta voraz en [1,5,10,25] target=30 (óptimo) vs [1,3,4] target=6 (falla: 3 vs 2).",
-      "implementationTask": "Implementa cambio_dp(coins, target) validando 0..18 contra oráculo BFS y target=5000 en <200 ms."
+      "implementationTask": "Implementa cambio_dp(coins, target) devolviendo la lista óptima de monedas o None si es imposible.",
+      "transferCase": {
+        "id": "m06-transfer-dp",
+        "title": "Transferencia · Asignación de bloques de respaldo",
+        "prompt": "Debes cubrir exactamente target GB usando paquetes de tamaños fijos repetibles (p. ej. [4, 7, 10]) minimizando la cantidad de paquetes. Explica por qué voraz falla para target=14, define estado, transición, caso base e inalcanzable, y da complejidad."
+      },
+      "rubricCriteria": [
+        { "id": "mc", "label": "Alternativa conceptual (automática)", "maxPoints": 15, "type": "auto" },
+        { "id": "contract", "label": "Pruebas de contrato cambio_dp (automática)", "maxPoints": 35, "type": "auto" },
+        { "id": "trace", "label": "Tabla dp[0..6] y choice[0..6] (revisión humana)", "maxPoints": 20, "type": "human" },
+        { "id": "justification", "label": "Voraz vs DP (revisión humana)", "maxPoints": 15, "type": "human" },
+        { "id": "transfer", "label": "Transferencia paquetes GB y estado DP (revisión humana)", "maxPoints": 15, "type": "human" }
+      ],
+      "codeContract": {
+        "lang": "python",
+        "entry": "cambio_dp",
+        "signature": "def cambio_dp(coins: list[int], target: int) -> list[int] | None:",
+        "description": "Devuelve la lista mínima de monedas positivas que suman target, [] si target==0, o None si no hay solución.",
+        "starter": "def cambio_dp(coins, target):\n    pass\n",
+        "cases": [
+          { "id": "empty-zero", "kind": "empty", "label": "Objetivo cero → []", "check": "assert cambio_dp([1, 3, 4], 0) == []" },
+          { "id": "empty-coins", "kind": "empty", "label": "Sin monedas con target>0 → None", "check": "assert cambio_dp([], 5) is None" },
+          { "id": "nominal-6", "kind": "nominal", "label": "Nominal [1,3,4], target=6 (2 monedas)", "check": "res = cambio_dp([1, 3, 4], 6)\nassert res is not None and sum(res) == 6 and len(res) == 2, f'obtuvo {res}'" },
+          { "id": "duplicate-coins", "kind": "duplicate", "label": "Denominaciones repetidas [1,3,3,4]", "check": "res = cambio_dp([1, 3, 3, 4], 6)\nassert res is not None and sum(res) == 6 and len(res) == 2, f'obtuvo {res}'" },
+          { "id": "impossible", "kind": "boundary", "label": "Imposible [2,4], target=3 → None", "check": "assert cambio_dp([2, 4], 3) is None" },
+          { "id": "scale-5000", "kind": "boundary", "label": "Escala target=5000 sin RecursionError", "check": "res = cambio_dp([1, 5, 10, 25], 5000)\nassert res is not None and sum(res) == 5000 and len(res) == 200" }
+        ]
+      }
     },
     {
       "id": "aed-examen-final",
       "isFinal": true,
       "moduleCode": "FINAL",
       "title": "Certamen final · Elección y justificación de algoritmos",
-      "description": "Problemas donde dos enfoques pueden devolver lo mismo con costos muy distintos al escalar.",
-      "tradeoffNote": "Una solución O(n²) pasa entradas pequeñas (n <= 50), pero colapsa con n = 10 000. Evalúa siempre tiempo, memoria, orden requerido y estabilidad antes de elegir estructura.",
+      "description": "Problemas integradores donde dos enfoques pueden devolver lo mismo con costos muy distintos al escalar.",
+      "minPass": 60,
+      "tradeoffNote": "Una solución O(n²) pasa entradas pequeñas (n <= 50), pero colapsa con n = 10 000. Evalúa siempre tiempo, memoria, orden requerido, ciclos y estabilidad antes de elegir estructura.",
       "questions": [
         {
+          "id": "final-q1",
           "prompt": "Detectar el primer par de números que suman T en una lista de 50 000 elementos:",
           "options": [
-            {
-              "id": "a",
-              "text": "Doble bucle O(n²) con índices i, j.",
-              "feedback": "Escala mal: hasta 1.25×10⁹ iteraciones."
-            },
-            {
-              "id": "b",
-              "text": "Un set de vistos en una pasada O(n).",
-              "feedback": "Consulta el complemento (T - x) en O(1) promedio."
-            },
-            {
-              "id": "c",
-              "text": "Llamar list.count(T - x) en cada paso.",
-              "feedback": "list.count() recorre toda la lista en O(n), resultando O(n²)."
-            }
+            { "id": "a", "text": "Doble bucle O(n²) con índices i, j.", "feedback": "Escala mal: hasta 1.25×10⁹ iteraciones." },
+            { "id": "b", "text": "Un set de vistos en una pasada O(n).", "feedback": "Consulta el complemento (T - x) en O(1) promedio." },
+            { "id": "c", "text": "Llamar list.count(T - x) en cada paso.", "feedback": "list.count() recorre toda la lista en O(n), resultando O(n²)." }
           ],
           "answer": "b"
         },
         {
+          "id": "final-q2",
           "prompt": "Enrutar paquetes eligiendo menor suma de costos positivos entre R1 y R6:",
           "options": [
-            {
-              "id": "a",
-              "text": "Dijkstra con cola de prioridad (heapq).",
-              "feedback": "Garantiza camino mínimo con pesos >= 0."
-            },
-            {
-              "id": "b",
-              "text": "BFS sobre saltos ignorando los costos.",
-              "feedback": "Puede elegir 2 saltos caros (100) sobre 3 baratos (6)."
-            },
-            {
-              "id": "c",
-              "text": "DFS tomando siempre el primer vecino.",
-              "feedback": "No optimiza ni saltos ni costo."
-            }
+            { "id": "a", "text": "Dijkstra con cola de prioridad (heapq).", "feedback": "Garantiza camino mínimo con pesos >= 0." },
+            { "id": "b", "text": "BFS sobre saltos ignorando los costos.", "feedback": "Puede elegir 2 saltos caros (100) sobre 3 baratos (6)." },
+            { "id": "c", "text": "DFS tomando siempre el primer vecino.", "feedback": "No optimiza ni saltos ni costo." }
           ],
           "answer": "a"
         }
       ],
       "format": "mixto-traza-justificacion-implementacion",
       "traceTask": "Traza la divergencia MST vs Dijkstra y la tabla DP [1,3,4] target=6 mostrando estado y reconstrucción.",
-      "justificationTask": "Justifica elección de estructura y técnica algorítmica considerando escala, estabilidad y desempates.",
-      "implementationTask": "Entrega función verificable con casos pequeños (oráculo), caso borde vacío/imposible y caso grande acotado."
+      "justificationTask": "Justifica elección de estructura y técnica algorítmica considerando escala, ciclos, estabilidad y desempates.",
+      "implementationTask": "Implementa primer_par_suma(nums, target) en O(n) y tiene_ciclo(grafo) para grafos dirigidos.",
+      "transferCase": {
+        "id": "final-transfer-pipeline",
+        "title": "Transferencia integradora · Planificador con dependencias y detección de ciclo",
+        "prompt": "Una plataforma ejecuta tareas con dependencias (posible ciclo), prioridades empatadas y búsqueda de pares de recursos que suman un presupuesto exacto T. Propón la arquitectura algorítmica completa, indicando cómo detectas un ciclo antes de ejecutar, qué estructura preserva empates y qué costo total logras."
+      },
+      "rubricCriteria": [
+        { "id": "mc", "label": "Alternativas conceptuales (automática)", "maxPoints": 15, "type": "auto" },
+        { "id": "contract", "label": "Contratos primer_par_suma y tiene_ciclo (automática)", "maxPoints": 35, "type": "auto" },
+        { "id": "trace", "label": "Traza MST vs Dijkstra y DP (revisión humana)", "maxPoints": 20, "type": "human" },
+        { "id": "justification", "label": "Justificación de escala y desempates (revisión humana)", "maxPoints": 15, "type": "human" },
+        { "id": "transfer", "label": "Transferencia integradora (revisión humana)", "maxPoints": 15, "type": "human" }
+      ],
+      "codeContract": {
+        "lang": "python",
+        "entry": "primer_par_suma",
+        "signature": "def primer_par_suma(nums: list[int], target: int) -> tuple[int, int] | None:\ndef tiene_ciclo(grafo: dict) -> bool:",
+        "description": "primer_par_suma busca en O(n) un par (a, b) que sume target; tiene_ciclo detecta ciclos en grafo dirigido (puede tener componentes desconectadas).",
+        "starter": "def primer_par_suma(nums, target):\n    pass\n\ndef tiene_ciclo(grafo):\n    pass\n",
+        "cases": [
+          { "id": "empty-pair", "kind": "empty", "label": "Lista vacía en primer_par_suma → None", "check": "assert primer_par_suma([], 10) is None" },
+          { "id": "dup-pair", "kind": "duplicate", "label": "Valores repetidos [3,3], target=6 → (3,3)", "check": "assert primer_par_suma([3, 3], 6) == (3, 3)" },
+          { "id": "miss-pair", "kind": "boundary", "label": "Sin solución [1,2,4], target=9 → None", "check": "assert primer_par_suma([1, 2, 4], 9) is None" },
+          { "id": "scale-pair", "kind": "boundary", "label": "Escala n=20 000 en O(n)", "check": "assert primer_par_suma(list(range(20000)), 39997) == (19998, 19999)" },
+          { "id": "empty-graph", "kind": "empty", "label": "Grafo vacío sin ciclo", "check": "assert tiene_ciclo({}) is False" },
+          { "id": "dag-graph", "kind": "nominal", "label": "DAG con diamante sin ciclo", "check": "assert tiene_ciclo({'A':['B','C'], 'B':['D'], 'C':['D'], 'D':[]}) is False" },
+          { "id": "cycle-graph", "kind": "cycle", "label": "Grafo con ciclo en componente secundaria", "check": "assert tiene_ciclo({'A':['B'], 'B':[], 'X':['Y'], 'Y':['Z'], 'Z':['X']}) is True" }
+        ]
+      }
     }
   ]
 }

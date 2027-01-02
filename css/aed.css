@@ -43,6 +43,10 @@
 .aed-textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .aed-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.65rem; padding-top: 0.75rem; border-top: 1px solid var(--border); font-size: 0.9rem; }
 .aed-details summary { cursor: pointer; font-weight: 600; font-size: 0.88rem; color: var(--accent-link); }
+.aed-contract-results { display: flex; flex-direction: column; gap: 0.45rem; }
+.aed-inline-status { font-size: 0.84rem; color: var(--fg-muted); }
+.aed-cell-ok { color: var(--viz-add); font-weight: 700; white-space: nowrap; }
+.aed-cell-fail { color: var(--viz-del); font-weight: 700; white-space: nowrap; }
 @media (max-width: 480px) {
   .aed-hero, .aed-card, .aed-widget, .aed-quiz-card { padding: 0.8rem; }
   .aed-btn { width: 100%; }

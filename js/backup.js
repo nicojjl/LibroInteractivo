@@ -285,6 +285,17 @@
         };
         jsonStr = JSON.stringify(payload, null, 2);
       }
+
+      const aedProgress = storage.get("pybook_aed_progress_v1", null);
+      const aedState = storage.get("pybook_aed_state_v1", null);
+      if ((Array.isArray(aedProgress) && aedProgress.length) || (aedState && typeof aedState === "object" && !Array.isArray(aedState))) {
+        const payload = JSON.parse(jsonStr);
+        payload.algoritmos = {
+          progress: Array.isArray(aedProgress) ? aedProgress : [],
+          state: aedState || null,
+        };
+        jsonStr = JSON.stringify(payload, null, 2);
+      }
       const dateTag = new Date().toISOString().slice(0, 10);
       downloadBlob(`python-book-respaldo-${dateTag}.json`, jsonStr, "application/json;charset=utf-8");
 
@@ -391,6 +402,19 @@
           return { ok: false, error: "El progreso de Aplicación web del respaldo es inválido." };
         }
       }
+      const hasAed = data?.schema === "pybook_progress_export_v1" &&
+        data.version === 1 && Object.hasOwn(data, "algoritmos");
+      if (hasAed) {
+        const aed = data.algoritmos;
+        const isPlainObj = (v) => Boolean(v) && typeof v === "object" && !Array.isArray(v);
+        const validAed = isPlainObj(aed) &&
+          Array.isArray(aed.progress) &&
+          aed.progress.every((id) => typeof id === "string" && id.startsWith("aed-")) &&
+          (aed.state == null || isPlainObj(aed.state));
+        if (!validAed) {
+          return { ok: false, error: "El progreso de Algoritmos del respaldo es inválido." };
+        }
+      }
       const res = evalMod.importProgressSnapshot(rawJson, buildStorageAdapterForEval());
       if (res.ok && hasCertamenes && !storage.set(certamenKey, data.certamenes)) {
         return { ok: false, error: "No se pudo guardar el historial de certámenes." };
@@ -414,6 +438,13 @@
             (aw.certamenes != null && !storage.set(storage.KEYS.TEL335_CERTAMEN.key, aw.certamenes)) ||
             (aw.selfReview != null && !storage.set(storage.KEYS.TEL335_SELF_REVIEW.key, aw.selfReview))) {
           return { ok: false, error: "No se pudo guardar el historial de Aplicación web." };
+        }
+      }
+      if (res.ok && hasAed) {
+        const aed = data.algoritmos;
+        if (!storage.set("pybook_aed_progress_v1", [...new Set(aed.progress)]) ||
+            (aed.state != null && !storage.set("pybook_aed_state_v1", aed.state))) {
+          return { ok: false, error: "No se pudo guardar el historial de Algoritmos." };
         }
       }
       if (res.ok && englishWrites.size) {

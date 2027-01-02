@@ -47,12 +47,13 @@
         seed: cur.seed,
         answers: cur.answers && typeof cur.answers === "object" ? { ...cur.answers } : {},
         written: cur.written && typeof cur.written === "object" ? { ...cur.written } : {},
+        codeResults: Array.isArray(cur.codeResults) ? cur.codeResults : null,
       };
     }
-    const fresh = { seed: makeQuizSeed(), answers: {}, written: {} };
+    const fresh = { seed: makeQuizSeed(), answers: {}, written: {}, codeResults: null };
     st.examDrafts[examId] = fresh;
     saveState(st);
-    return { seed: fresh.seed, answers: {}, written: {} };
+    return { seed: fresh.seed, answers: {}, written: {}, codeResults: null };
   }
   function saveExamDraft(examId, draft) {
     const st = getState();
@@ -61,6 +62,7 @@
       seed: draft.seed,
       answers: { ...(draft.answers || {}) },
       written: { ...(draft.written || {}) },
+      codeResults: Array.isArray(draft.codeResults) ? draft.codeResults : null,
     };
     saveState(st);
   }
@@ -243,12 +245,14 @@
     const mods = catalog.modules.map((m) => {
       const ls = m.lessons.map((l) => html`<li class="nav-chapter-row ${cur === l.id ? "active" : ""} ${done.has(l.id) ? "done" : ""}"><div class="nav-row"><a href="#${l.id}" class="nav-label" data-id="${l.id}">${l.code} · ${l.title}</a></div></li>`);
       const exRec = st.exams?.[m.examId];
-      const passed = exRec?.passed === true && exRec?.status === "passed";
+      const passed = exRec?.passed === true && (exRec?.status === "reviewed_passed" || exRec?.status === "passed");
       const exLabel = passed
         ? `Examen ${m.code} ✓`
         : exRec?.status === "pending_review"
           ? `Examen ${m.code} (en revisión)`
-          : `Examen ${m.code}`;
+          : exRec?.status === "reviewed_failed"
+            ? `Examen ${m.code} (reentrega)`
+            : `Examen ${m.code}`;
       const ex = html`<li class="nav-chapter-row ${cur === m.examId ? "active" : ""} ${passed ? "done" : ""}"><div class="nav-row"><a href="#${m.examId}" class="nav-label" data-id="${m.examId}">${exLabel}</a></div></li>`;
       return html`<li class="nav-group is-expanded" data-node-id="aed-group-${m.id}"><div class="nav-row is-module"><span class="nav-label"><strong>${m.code} · ${m.title}</strong></span></div><ul class="nav-list nav-children">${ls}${ex}</ul></li>`;
     });
@@ -283,9 +287,11 @@
         el("div", { class: "aed-meta" }, [
           st.exams?.[m.examId]?.status === "pending_review"
             ? el("span", { class: "aed-pill", text: "En revisión" })
-            : (st.exams?.[m.examId]?.passed === true && st.exams?.[m.examId]?.status === "passed"
-              ? el("span", { class: "aed-pill", text: "Examen ✓" })
-              : el("span", { class: "aed-pill", text: `${m.lessons.filter((l) => done.has(l.id)).length}/${m.lessons.length} clases` })),
+            : st.exams?.[m.examId]?.status === "reviewed_failed"
+              ? el("span", { class: "aed-pill", text: "Requiere reentrega" })
+              : (st.exams?.[m.examId]?.passed === true && (st.exams?.[m.examId]?.status === "reviewed_passed" || st.exams?.[m.examId]?.status === "passed")
+                ? el("span", { class: "aed-pill", text: "Revisado ✓" })
+                : el("span", { class: "aed-pill", text: `${m.lessons.filter((l) => done.has(l.id)).length}/${m.lessons.length} clases` })),
         ]),
         el("div", { class: "aed-links" }, [...m.lessons.map((l) => el("a", { href: `#${l.id}`, text: l.code })), el("a", { href: `#${m.examId}`, text: "Examen" })]),
       ]));
@@ -449,25 +455,203 @@
     else shell.appendChild(sec);
   }
 
+  function hasMinimalEvidence(text, isCode = false) {
+    const raw = String(text || "").trim();
+    if (!raw) return { ok: false, reason: "vacía" };
+    if (raw.length < 15) return { ok: false, reason: "evidencia insuficiente (mín. 15 caracteres)" };
+    const tokens = raw.toLowerCase().match(/[a-záéíóúüñ0-9_]+/gi) || [];
+    const uniqueTokens = new Set(tokens.filter((t) => t.length >= 1));
+    if (isCode) {
+      const hasStructure = /\b(def|class|return|for|while|if)\b/.test(raw);
+      if (!hasStructure || uniqueTokens.size < 3) {
+        return { ok: false, reason: "pega código ejecutable con def/class y lógica real" };
+      }
+      return { ok: true, reason: "" };
+    }
+    if (uniqueTokens.size < 3) {
+      return { ok: false, reason: "evidencia insuficiente (mín. 3 términos distintos)" };
+    }
+    const trivial = new Set(["ok", "okay", "listo", "hecho", "nada", "nose", "no", "si", "sí", "se", "sé", "bien", "todo", "test", "prueba", "asdf", "xxx"]);
+    const substantive = [...uniqueTokens].filter((t) => !trivial.has(t));
+    if (substantive.length < 2) {
+      return { ok: false, reason: "texto sin evidencia verificable (explica pasos, datos o complejidad)" };
+    }
+    return { ok: true, reason: "" };
+  }
+
+  function buildContractHarness(contract, studentCode) {
+    const casesJson = JSON.stringify(contract.cases.map((c) => ({ id: c.id, label: c.label, kind: c.kind, check: c.check })));
+    return [
+      "import json, traceback",
+      `__student_code = ${JSON.stringify(String(studentCode || ""))}`,
+      `__cases = json.loads(${JSON.stringify(casesJson)})`,
+      "__ns = {}",
+      "__results = []",
+      "try:",
+      "    exec(__student_code, __ns)",
+      "except Exception as exc:",
+      "    for c in __cases:",
+      "        __results.append({'id': c['id'], 'label': c['label'], 'kind': c['kind'], 'ok': False, 'error': f'{type(exc).__name__}: {exc}'})",
+      "    print('AED_CONTRACT_JSON:' + json.dumps(__results, ensure_ascii=False))",
+      "else:",
+      "    for c in __cases:",
+      "        try:",
+      "            exec(c['check'], __ns)",
+      "            __results.append({'id': c['id'], 'label': c['label'], 'kind': c['kind'], 'ok': True, 'error': ''})",
+      "        except Exception as exc:",
+      "            __results.append({'id': c['id'], 'label': c['label'], 'kind': c['kind'], 'ok': False, 'error': f'{type(exc).__name__}: {exc}'})",
+      "    print('AED_CONTRACT_JSON:' + json.dumps(__results, ensure_ascii=False))",
+    ].join("\n");
+  }
+
+  function parseContractOutput(stdout, cases) {
+    const marker = "AED_CONTRACT_JSON:";
+    const line = String(stdout || "").split(/\r?\n/).find((l) => l.startsWith(marker));
+    if (!line) return null;
+    try {
+      const parsed = JSON.parse(line.slice(marker.length));
+      if (!Array.isArray(parsed)) return null;
+      return parsed.map((r, i) => ({
+        id: String(r.id || cases[i]?.id || i),
+        label: String(r.label || cases[i]?.label || `Caso ${i + 1}`),
+        kind: String(r.kind || cases[i]?.kind || "nominal"),
+        ok: Boolean(r.ok),
+        error: String(r.error || ""),
+      }));
+    } catch {
+      return null;
+    }
+  }
+
+  function computeAutoScores(exam, mcHits, codeResults) {
+    const criteria = Array.isArray(exam.rubricCriteria) ? exam.rubricCriteria : [];
+    const mcCrit = criteria.find((c) => c.id === "mc");
+    const ctCrit = criteria.find((c) => c.id === "contract");
+    const mcTotal = Math.max(1, (exam.questions || []).length);
+    const mcMax = mcCrit ? mcCrit.maxPoints : 15;
+    const ctMax = ctCrit ? ctCrit.maxPoints : 35;
+    const mcScore = Math.round((mcHits / mcTotal) * mcMax * 100) / 100;
+    const totalCases = exam.codeContract?.cases?.length || 0;
+    const passedCases = Array.isArray(codeResults) ? codeResults.filter((r) => r.ok).length : 0;
+    const contractScore = totalCases > 0 ? Math.round((passedCases / totalCases) * ctMax * 100) / 100 : 0;
+    const allCasesPassed = totalCases > 0 && passedCases === totalCases && Array.isArray(codeResults) && codeResults.length === totalCases;
+    return { mcScore, mcMax, contractScore, ctMax, passedCases, totalCases, allCasesPassed };
+  }
+
+  function downloadJsonFile(filename, payload) {
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function getExamHistory(st, examId) {
+    const raw = st.examHistory?.[examId];
+    return Array.isArray(raw) ? raw : [];
+  }
+
+  function saveExamHistory(examId, list) {
+    const st = getState();
+    st.examHistory = st.examHistory && typeof st.examHistory === "object" ? st.examHistory : {};
+    st.examHistory[examId] = list;
+    saveState(st);
+  }
+
+  function validateAndApplyReview(exam, attempt, rawText) {
+    let payload;
+    try {
+      payload = JSON.parse(rawText);
+    } catch {
+      return { ok: false, error: "JSON de rúbrica inválido: revisa la sintaxis." };
+    }
+    if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+      return { ok: false, error: "La rúbrica revisada debe ser un objeto JSON." };
+    }
+    if (payload.schema !== "pybook_aed_review_v1") {
+      return { ok: false, error: "Schema inválido: se espera \"pybook_aed_review_v1\"." };
+    }
+    if (payload.examId !== exam.id) {
+      return { ok: false, error: `examId no coincide (esperado ${exam.id}, recibido ${payload.examId || "vacío"}).` };
+    }
+    if (payload.attemptId !== attempt.attemptId) {
+      return { ok: false, error: `attemptId no coincide (esperado ${attempt.attemptId}, recibido ${payload.attemptId || "vacío"}).` };
+    }
+    const reviewer = String(payload.reviewer || "").trim();
+    if (!reviewer) {
+      return { ok: false, error: "Indica el campo reviewer (identidad declarada del revisor)." };
+    }
+    const notes = String(payload.notes || "").trim();
+    if (!notes) {
+      return { ok: false, error: "Incluye observaciones en notes para justificar la devolución." };
+    }
+    if (!payload.scores || typeof payload.scores !== "object" || Array.isArray(payload.scores)) {
+      return { ok: false, error: "Falta el objeto scores con el puntaje por criterio humano." };
+    }
+    const humanCriteria = (exam.rubricCriteria || []).filter((c) => c.type === "human");
+    const humanScores = {};
+    let humanTotal = 0;
+    let humanMax = 0;
+    for (const c of humanCriteria) {
+      const val = payload.scores[c.id];
+      if (typeof val !== "number" || !Number.isFinite(val) || val < 0 || val > c.maxPoints) {
+        return { ok: false, error: `Puntaje inválido para "${c.id}": debe estar entre 0 y ${c.maxPoints}.` };
+      }
+      humanScores[c.id] = val;
+      humanTotal += val;
+      humanMax += c.maxPoints;
+    }
+    const auto = computeAutoScores(exam, attempt.mcHits, attempt.codeResults);
+    const totalScore = Math.round((auto.mcScore + auto.contractScore + humanTotal) * 100) / 100;
+    const maxTotal = auto.mcMax + auto.ctMax + humanMax;
+    const minPass = typeof exam.minPass === "number" ? exam.minPass : 60;
+    const passed = totalScore >= minPass && auto.allCasesPassed;
+    const review = {
+      schema: "pybook_aed_review_v1",
+      reviewer,
+      identityNote: "Identidad declarada por el revisor; sin verificación criptográfica externa.",
+      reviewedAt: String(payload.reviewedAt || new Date().toISOString()),
+      notes,
+      humanScores,
+      autoScores: { mc: auto.mcScore, contract: auto.contractScore },
+      autoCasesPassed: auto.passedCases,
+      autoCasesTotal: auto.totalCases,
+      totalScore,
+      maxTotal,
+      minPass,
+      passed,
+    };
+    return { ok: true, review };
+  }
+
   async function renderExam(article, id) {
     const data = await ensureExams();
     const exam = data.exams.find((e) => e.id === id);
     if (!exam) { article.textContent = "Examen no encontrado."; return; }
     const st = getState();
     const openTasks = [
-      exam.traceTask ? { key: "trace", label: "Traza manual", prompt: exam.traceTask, mono: false } : null,
-      exam.justificationTask ? { key: "justification", label: "Justificación", prompt: exam.justificationTask, mono: false } : null,
-      exam.implementationTask ? { key: "implementation", label: "Implementación", prompt: exam.implementationTask, mono: true } : null,
+      exam.traceTask ? { key: "trace", label: "Traza manual", prompt: exam.traceTask, mono: false, isCode: false } : null,
+      exam.justificationTask ? { key: "justification", label: "Justificación", prompt: exam.justificationTask, mono: false, isCode: false } : null,
+      exam.implementationTask ? { key: "implementation", label: "Implementación (Python)", prompt: exam.implementationTask, mono: true, isCode: true } : null,
+      exam.transferCase ? { key: "transfer", label: exam.transferCase.title || "Caso de transferencia", prompt: exam.transferCase.prompt, mono: false, isCode: false } : null,
     ].filter(Boolean);
     const hasOpenTasks = openTasks.length > 0;
+    const history = getExamHistory(st, id);
     const prevRec = st.exams?.[id] || null;
     const mcTotal = exam.questions.length;
+    const contract = exam.codeContract || null;
 
     const getStatusText = (rec) => {
       if (!rec) return "Pendiente";
       if (hasOpenTasks) {
+        if (rec.status === "reviewed_passed") return `Revisado · Aprobado ✓ (${rec.review?.totalScore ?? 0}/${rec.review?.maxTotal ?? 100} pts)`;
+        if (rec.status === "reviewed_failed") return `Revisado · Requiere nueva entrega (${rec.review?.totalScore ?? 0}/${rec.review?.maxTotal ?? 100} pts)`;
         if (rec.status === "pending_review") return "En revisión · pendiente de revisión humana";
-        if (rec.status === "incomplete") return "Desarrollo pendiente";
+        if (rec.status === "incomplete") return "Desarrollo pendiente (incompleto)";
         return "Desarrollo pendiente (intento previo solo alternativa)";
       }
       return rec.passed ? `Aprobado ✓ (${rec.hits}/${rec.total})` : `${rec.hits}/${rec.total}`;
@@ -478,21 +662,34 @@
       const h = typeof rec.mcHits === "number" ? rec.mcHits : rec.hits;
       const t = typeof rec.mcTotal === "number" ? rec.mcTotal : rec.total;
       if (typeof h !== "number" || typeof t !== "number") return null;
-      return `Alternativas: ${h}/${t}`;
+      return `Alternativas (auto): ${h}/${t}`;
     };
 
     const shell = el("div", { class: "aed-shell" });
     const pill = el("span", { class: "aed-pill", id: "aed-exam-status", text: getStatusText(prevRec) });
     const mcPill = el("span", { class: "aed-pill", id: "aed-exam-mc-status", text: getMcText(prevRec) || "", hidden: !getMcText(prevRec) });
+    const contractPill = el("span", { class: "aed-pill", id: "aed-exam-contract-status", text: "", hidden: true });
     shell.appendChild(el("section", { class: "aed-hero" }, [
-      el("p", { class: "aed-kicker", text: exam.isFinal ? "Certamen de elección y justificación" : `Examen ${exam.moduleCode}` }),
+      el("p", { class: "aed-kicker", text: exam.isFinal ? "Certamen integrador de elección y desarrollo" : `Examen ${exam.moduleCode}` }),
       el("h1", { text: exam.title }),
       el("p", { text: exam.description }),
-      el("div", { class: "aed-meta" }, [pill, mcPill]),
+      el("div", { class: "aed-meta" }, [pill, mcPill, contractPill]),
     ]));
     const draft = ensureExamDraft(id);
     const chosen = draft.answers;
     const written = draft.written || {};
+    let draftCodeResults = Array.isArray(draft.codeResults)
+      ? draft.codeResults
+      : (Array.isArray(prevRec?.codeResults) && prevRec.seed === draft.seed ? prevRec.codeResults : null);
+
+    const refreshContractPill = (resList) => {
+      if (!contract || !Array.isArray(resList)) { contractPill.hidden = true; return; }
+      const okCount = resList.filter((r) => r.ok).length;
+      contractPill.textContent = `Contrato Python (auto): ${okCount}/${resList.length}`;
+      contractPill.hidden = false;
+    };
+    refreshContractPill(draftCodeResults);
+
     exam.questions.forEach((q, qi) => {
       const qKey = q.id || String(qi);
       const card = el("div", { class: "aed-quiz-card", "data-aed-q": qKey });
@@ -517,91 +714,396 @@
             const ok = opt.id === q.answer;
             btn.classList.add(ok ? "is-correct" : "is-wrong");
             btn.setAttribute("aria-pressed", "true");
-            fb.hidden = false; fb.textContent = `${ok ? "✓ Correcto. " : "✗ Revisa esto. "}${opt.feedback || ""}`;
+            fb.hidden = false; fb.textContent = `${ok ? "✓ Correcto (auto). " : "✗ Revisa esto (auto). "}${opt.feedback || ""}`;
           }
         });
         if (isPicked) {
           fb.hidden = false;
-          fb.textContent = `${okInit ? "✓ Correcto. " : "✗ Revisa esto. "}${opt.feedback || ""}`;
+          fb.textContent = `${okInit ? "✓ Correcto (auto). " : "✗ Revisa esto (auto). "}${opt.feedback || ""}`;
         }
         opts.appendChild(btn);
       });
       card.append(opts, fb); shell.appendChild(card);
     });
+
+    const contractBox = el("div", { class: "aed-contract-results", "data-aed-contract-results": id, hidden: true });
+    const renderContractResults = (results) => {
+      contractBox.textContent = "";
+      if (!Array.isArray(results) || !results.length) { contractBox.hidden = true; return; }
+      contractBox.hidden = false;
+      const okCount = results.filter((r) => r.ok).length;
+      contractBox.appendChild(el("p", { style: "margin:0;font-weight:600;", text: `Feedback automático del contrato: ${okCount}/${results.length} casos superados.` }));
+      const w = el("div", { class: "aed-table-wrap" });
+      const t = el("table", { class: "aed-table" });
+      t.appendChild(el("thead", {}, [el("tr", {}, ["Caso", "Tipo", "Resultado", "Detalle"].map((h) => el("th", { text: h })))]));
+      const tb = el("tbody");
+      results.forEach((r) => {
+        tb.appendChild(el("tr", {}, [
+          el("td", { text: r.label }),
+          el("td", { text: r.kind }),
+          el("td", { class: r.ok ? "aed-cell-ok" : "aed-cell-fail", text: r.ok ? "✓ OK" : "✗ Fallo" }),
+          el("td", { text: r.ok ? "Cumple contrato" : r.error }),
+        ]));
+      });
+      t.appendChild(tb); w.appendChild(t); contractBox.appendChild(w);
+    };
+    if (draftCodeResults) renderContractResults(draftCodeResults);
+
     if (hasOpenTasks) {
       const devSec = el("section", { class: "aed-section", "data-aed-dev-section": id }, [
-        el("h2", { text: "Parte de desarrollo (revisión humana)" }),
-        el("div", { class: "aed-callout", text: "Las alternativas se verifican automáticamente; la traza, la justificación y la implementación requieren respuesta escrita y revisión humana. Responder solo la alternativa no aprueba este examen." }),
+        el("h2", { text: "Parte de desarrollo, contrato y transferencia" }),
+        el("div", { class: "aed-callout", text: "Distinción de evaluación: alternativas y pruebas de contrato Python producen feedback automático. Traza, justificación y transferencia se envían a revisión humana con rúbrica explícita. Acertar alternativas, pegar texto sin evidencia o dejar una tarea incompleta nunca aprueba el examen." }),
       ]);
       openTasks.forEach((task) => {
         const taId = `aed-task-${id}-${task.key}`;
         const ta = el("textarea", {
           id: taId,
           class: `aed-textarea${task.mono ? " is-mono" : ""}`,
-          rows: task.mono ? 6 : 4,
+          rows: task.mono ? 7 : 4,
           "data-aed-task": task.key,
-          placeholder: task.mono ? "Escribe tu implementación o pseudocódigo y los casos de prueba..." : "Escribe tu respuesta paso a paso...",
+          placeholder: task.mono ? (contract?.starter || "Escribe tu implementación Python...") : "Escribe tu respuesta paso a paso con evidencia...",
         });
         ta.value = String(written[task.key] || "");
         ta.addEventListener("input", () => {
           written[task.key] = ta.value;
           draft.written = written;
+          if (task.key === "implementation") {
+            draftCodeResults = null;
+            draft.codeResults = null;
+            refreshContractPill(null);
+            renderContractResults(null);
+          }
           saveExamDraft(id, draft);
         });
-        devSec.appendChild(el("div", { class: "aed-quiz-card", "data-aed-task-card": task.key }, [
+        const cardChildren = [
           el("label", { for: taId, style: "font-weight:700;", text: task.label }),
           el("p", { style: "margin:0;color:var(--fg-muted);", text: task.prompt }),
-          ta,
-        ]));
+        ];
+        if (task.key === "implementation" && contract) {
+          cardChildren.push(el("pre", { class: "aed-code", text: contract.signature }));
+          cardChildren.push(el("p", { style: "margin:0;font-size:0.84rem;color:var(--fg-muted);", text: `Contrato: ${contract.description} (${contract.cases.length} casos nominales y de borde).` }));
+        }
+        cardChildren.push(ta);
+        if (task.key === "implementation" && contract) {
+          const runMsg = el("span", { class: "aed-inline-status", role: "status", "aria-live": "polite", text: "" });
+          const runBtn = el("button", {
+            type: "button",
+            class: "aed-btn",
+            "data-aed-run-contract": id,
+            text: "Ejecutar pruebas del contrato (Python)",
+            onclick: async () => {
+              const codeText = String(ta.value || "").trim();
+              if (!codeText) {
+                draftCodeResults = contract.cases.map((c) => ({ id: c.id, label: c.label, kind: c.kind, ok: false, error: "Implementación vacía" }));
+                renderContractResults(draftCodeResults);
+                refreshContractPill(draftCodeResults);
+                runMsg.textContent = "Entrega vacía: 0 pruebas superadas.";
+                return;
+              }
+              runBtn.disabled = true;
+              runMsg.textContent = "Ejecutando pruebas en Python local (Pyodide)...";
+              try {
+                await PyBook.ensurePyodideRuntime?.();
+                const init = await PyBook.ensurePyodide?.();
+                if (!init?.ok) throw new Error(init?.error || "Pyodide no disponible");
+                const harness = buildContractHarness(contract, codeText);
+                const res = await PyBook.runPythonCode(harness, [], { timeoutMs: 6000 });
+                const parsed = parseContractOutput(res?.rawOutput || res?.output || res?.stdout, contract.cases);
+                if (!parsed) {
+                  throw new Error(res?.output || res?.stderr || res?.error || "No se pudo leer la salida del contrato");
+                }
+                draftCodeResults = parsed;
+                draft.codeResults = parsed;
+                saveExamDraft(id, draft);
+                renderContractResults(draftCodeResults);
+                refreshContractPill(draftCodeResults);
+                const okCount = parsed.filter((r) => r.ok).length;
+                runMsg.textContent = `Listo: ${okCount}/${parsed.length} casos superados.`;
+              } catch (err) {
+                runMsg.textContent = `No se pudo ejecutar Pyodide: ${err.message || err}`;
+              } finally {
+                runBtn.disabled = false;
+              }
+            },
+          });
+          cardChildren.push(el("div", { class: "aed-btn-row" }, [runBtn, runMsg]), contractBox);
+        }
+        devSec.appendChild(el("div", { class: "aed-quiz-card", "data-aed-task-card": task.key }, cardChildren));
       });
       shell.appendChild(devSec);
+    }
+
+    if (Array.isArray(exam.rubricCriteria) && exam.rubricCriteria.length) {
+      const rw = el("div", { class: "aed-table-wrap" });
+      const rt = el("table", { class: "aed-table" });
+      rt.appendChild(el("thead", {}, [el("tr", {}, ["Criterio", "Tipo", "Puntaje máx."].map((h) => el("th", { text: h })))]));
+      const tb = el("tbody");
+      exam.rubricCriteria.forEach((c) => {
+        tb.appendChild(el("tr", {}, [
+          el("td", { text: c.label }),
+          el("td", { text: c.type === "auto" ? "Automático" : "Revisión humana" }),
+          el("td", { text: `${c.maxPoints} pts` }),
+        ]));
+      });
+      rt.appendChild(tb); rw.appendChild(rt);
+      shell.appendChild(el("details", { class: "aed-card aed-details" }, [
+        el("summary", { text: `Rúbrica explícita (mín. aprobación: ${exam.minPass ?? 60}/100 pts + contrato completo)` }),
+        rw,
+      ]));
     }
     if (exam.tradeoffNote) {
       shell.appendChild(el("details", { class: "aed-card aed-details" }, [el("summary", { text: "Soluciones alternativas y justificación de costos" }), el("p", { style: "margin:0.4rem 0 0;", text: exam.tradeoffNote })]));
     }
+
     const submitNote = el("div", { class: "aed-feedback", id: "aed-exam-submit-msg", role: "status", "aria-live": "polite", hidden: true });
+    const historySec = el("section", { class: "aed-section", "data-aed-history": id });
+    const exportPreview = el("textarea", {
+      class: "aed-textarea is-mono",
+      rows: 5,
+      readonly: true,
+      "data-aed-export-json": id,
+      "aria-label": "Paquete JSON de la entrega exportada",
+      hidden: true,
+    });
+
+    const buildSubmissionPacket = (attempt) => ({
+      schema: "pybook_aed_submission_v1",
+      examId: id,
+      moduleCode: exam.moduleCode,
+      attemptId: attempt.attemptId,
+      attemptNumber: attempt.attemptNumber,
+      exportedAt: new Date().toISOString(),
+      seed: attempt.seed,
+      mcHits: attempt.mcHits,
+      mcTotal: attempt.mcTotal,
+      answers: attempt.answers,
+      codeResults: attempt.codeResults,
+      written: attempt.written,
+      rubricCriteria: exam.rubricCriteria || [],
+    });
+
+    const renderHistory = () => {
+      historySec.textContent = "";
+      const curSt = getState();
+      const hist = getExamHistory(curSt, id);
+      if (!hist.length) return;
+      historySec.appendChild(el("h2", { text: `Historial de entregas (${hist.length})` }));
+      const latestAttempt = hist[hist.length - 1];
+      [...hist].reverse().forEach((att) => {
+        const rev = att.review;
+        const badgeText = att.status === "reviewed_passed"
+          ? `Revisado · Aprobado ✓ (${rev.totalScore}/${rev.maxTotal} pts)`
+          : att.status === "reviewed_failed"
+            ? `Revisado · Requiere nueva entrega (${rev.totalScore}/${rev.maxTotal} pts)`
+            : "En revisión (pendiente de rúbrica humana)";
+        const card = el("div", { class: "aed-card", "data-aed-attempt": att.attemptId }, [
+          el("div", { class: "aed-meta", style: "margin:0;" }, [
+            el("strong", { text: `Entrega #${att.attemptNumber}` }),
+            el("span", { class: "aed-pill", text: badgeText }),
+            el("span", { class: "aed-pill", text: `Auto: alt. ${att.mcHits}/${att.mcTotal}${att.codeResults ? ` · contrato ${att.codeResults.filter((r) => r.ok).length}/${att.codeResults.length}` : " · contrato no ejecutado"}` }),
+          ]),
+          el("p", { style: "margin:0;font-size:0.82rem;color:var(--fg-muted);", text: `ID intento: ${att.attemptId} · Enviado: ${att.submittedAt}` }),
+        ]);
+        if (rev) {
+          card.appendChild(el("div", { class: "aed-callout" }, [
+            el("p", { style: "margin:0 0 0.25rem;font-weight:700;", text: `Devolución revisada · Revisor declarado: ${rev.reviewer}` }),
+            el("p", { style: "margin:0 0 0.25rem;font-size:0.8rem;color:var(--fg-muted);", text: rev.identityNote }),
+            el("p", { style: "margin:0 0 0.25rem;", text: rev.notes }),
+            el("p", { style: "margin:0;font-size:0.84rem;", text: `Auto: alt. ${rev.autoScores.mc} pts + contrato ${rev.autoScores.contract} pts (${rev.autoCasesPassed}/${rev.autoCasesTotal} casos) · Humano: ${Object.entries(rev.humanScores).map(([k, v]) => `${k}=${v}`).join(", ")} · Total: ${rev.totalScore}/${rev.maxTotal} (mín. ${rev.minPass}).` }),
+          ]));
+        }
+        card.appendChild(el("div", { class: "aed-btn-row" }, [
+          el("button", {
+            type: "button",
+            class: "aed-btn",
+            "data-aed-export-btn": att.attemptId,
+            text: "Exportar entrega (JSON)",
+            onclick: () => {
+              const pkt = buildSubmissionPacket(att);
+              exportPreview.value = JSON.stringify(pkt, null, 2);
+              exportPreview.hidden = false;
+              downloadJsonFile(`aed-${id}-intento-${att.attemptNumber}.json`, pkt);
+            },
+          }),
+        ]));
+        historySec.appendChild(card);
+      });
+
+      historySec.appendChild(exportPreview);
+
+      const reviewArea = el("textarea", {
+        class: "aed-textarea is-mono",
+        rows: 5,
+        "data-aed-review-input": id,
+        placeholder: `{"schema":"pybook_aed_review_v1","examId":"${id}","attemptId":"${latestAttempt.attemptId}","reviewer":"Nombre declarado","notes":"Observaciones...","scores":{"trace":16,"justification":12,"transfer":12}}`,
+      });
+      const reviewMsg = el("div", { class: "aed-feedback", "data-aed-review-msg": id, role: "status", "aria-live": "polite", hidden: true });
+      const fileInput = el("input", {
+        type: "file",
+        accept: "application/json,.json",
+        "aria-label": "Cargar archivo JSON de rúbrica revisada",
+        onchange: async (ev) => {
+          const f = ev.target.files?.[0];
+          if (!f) return;
+          reviewArea.value = await f.text();
+        },
+      });
+      const applyBtn = el("button", {
+        type: "button",
+        class: "aed-btn aed-btn-primary",
+        "data-aed-apply-review": id,
+        text: "Cargar rúbrica revisada",
+        onclick: () => {
+          const curSt2 = getState();
+          const hist2 = getExamHistory(curSt2, id);
+          let parsedId = null;
+          try { parsedId = JSON.parse(reviewArea.value)?.attemptId || null; } catch { parsedId = null; }
+          const target = hist2.find((a) => a.attemptId === parsedId) || hist2[hist2.length - 1];
+          if (!target) { reviewMsg.hidden = false; reviewMsg.textContent = "No hay entrega registrada para revisar."; return; }
+          const res = validateAndApplyReview(exam, target, reviewArea.value);
+          reviewMsg.hidden = false;
+          if (!res.ok) {
+            reviewMsg.textContent = `✗ Rúbrica rechazada: ${res.error}`;
+            return;
+          }
+          target.review = res.review;
+          target.status = res.review.passed ? "reviewed_passed" : "reviewed_failed";
+          curSt2.examHistory = curSt2.examHistory && typeof curSt2.examHistory === "object" ? curSt2.examHistory : {};
+          curSt2.examHistory[id] = hist2;
+          curSt2.exams = curSt2.exams || {};
+          curSt2.exams[id] = {
+            ...(curSt2.exams[id] || {}),
+            attemptId: target.attemptId,
+            attemptNumber: target.attemptNumber,
+            passed: res.review.passed,
+            status: target.status,
+            review: res.review,
+            mcHits: target.mcHits,
+            mcTotal: target.mcTotal,
+            codeResults: target.codeResults,
+            updatedAt: new Date().toISOString(),
+          };
+          saveState(curSt2);
+          pill.textContent = getStatusText(curSt2.exams[id]);
+          reviewMsg.textContent = res.review.passed
+            ? `✓ Devolución aplicada por ${res.review.reviewer} (identidad declarada): Aprobado (${res.review.totalScore}/${res.review.maxTotal} pts).`
+            : `! Devolución aplicada por ${res.review.reviewer} (identidad declarada): Requiere nueva entrega (${res.review.totalScore}/${res.review.maxTotal} pts${res.review.autoCasesPassed < res.review.autoCasesTotal ? `; contrato ${res.review.autoCasesPassed}/${res.review.autoCasesTotal}` : ""}).`;
+          renderHistory();
+          PyBook.nav?.renderSidebar?.();
+        },
+      });
+      historySec.appendChild(el("div", { class: "aed-card", "data-aed-review-loader": id }, [
+        el("h3", { text: "Cargar rúbrica revisada (JSON)" }),
+        el("p", { style: "margin:0;font-size:0.82rem;color:var(--fg-muted);", text: "La identidad del revisor es un dato declarado dentro del archivo. Los puntajes automáticos se recalculan desde la verificación del intento." }),
+        fileInput,
+        reviewArea,
+        el("div", { class: "aed-btn-row" }, [applyBtn]),
+        reviewMsg,
+      ]));
+    };
+
     shell.appendChild(el("div", { class: "aed-btn-row" }, [
-      el("button", { type: "button", class: "aed-btn aed-btn-primary", text: "Registrar resultado", onclick: () => {
+      el("button", { type: "button", class: "aed-btn aed-btn-primary", text: "Registrar entrega", onclick: () => {
         const hits = exam.questions.filter((q, qi) => chosen[q.id || String(qi)] === q.answer).length;
         const mcPassed = hits === mcTotal;
-        const missingTasks = openTasks.filter((t) => !String(written[t.key] || "").trim());
-        const writtenComplete = missingTasks.length === 0;
-        const passed = !hasOpenTasks && mcPassed;
-        const status = hasOpenTasks ? (writtenComplete ? "pending_review" : "incomplete") : (passed ? "passed" : "incomplete");
+        const evidenceIssues = [];
+        for (const t of openTasks) {
+          const check = hasMinimalEvidence(written[t.key], t.isCode);
+          if (!check.ok) evidenceIssues.push(`${t.label}: ${check.reason}`);
+        }
+        const writtenComplete = evidenceIssues.length === 0;
+        const cur = getState();
+        const hist = getExamHistory(cur, id);
+        if (hasOpenTasks && !writtenComplete) {
+          const rec = {
+            passed: false,
+            status: "incomplete",
+            hits,
+            total: mcTotal,
+            mcHits: hits,
+            mcTotal,
+            mcPassed,
+            writtenComplete: false,
+            codeResults: draftCodeResults,
+            seed: draft.seed,
+            answers: { ...chosen },
+            written: { ...written },
+            updatedAt: new Date().toISOString(),
+          };
+          cur.exams = cur.exams || {};
+          cur.exams[id] = rec;
+          saveState(cur);
+          pill.textContent = getStatusText(rec);
+          mcPill.textContent = getMcText(rec) || "";
+          mcPill.hidden = !mcPill.textContent;
+          submitNote.hidden = false;
+          submitNote.textContent = `Alternativas (auto): ${hits}/${mcTotal}. Entrega no enviada — falta evidencia verificable en: ${evidenceIssues.join("; ")}. Este examen nunca se aprueba solo con alternativas o texto trivial.`;
+          PyBook.nav?.renderSidebar?.();
+          return;
+        }
+        const attemptNumber = hist.length + 1;
+        const attemptId = `${id}-int${attemptNumber}-${Date.now().toString(36)}`;
+        const attempt = {
+          attemptId,
+          attemptNumber,
+          submittedAt: new Date().toISOString(),
+          seed: draft.seed,
+          answers: { ...chosen },
+          mcHits: hits,
+          mcTotal,
+          codeResults: draftCodeResults ? draftCodeResults.map((r) => ({ ...r })) : null,
+          written: { ...written },
+          status: hasOpenTasks ? "pending_review" : (mcPassed ? "passed" : "incomplete"),
+          review: null,
+        };
+        if (hasOpenTasks) {
+          hist.push(attempt);
+          cur.examHistory = cur.examHistory && typeof cur.examHistory === "object" ? cur.examHistory : {};
+          cur.examHistory[id] = hist;
+        }
         const rec = {
-          passed,
-          status,
+          passed: !hasOpenTasks && mcPassed,
+          status: attempt.status,
+          attemptId,
+          attemptNumber,
           hits,
           total: mcTotal,
           mcHits: hits,
           mcTotal,
           mcPassed,
           writtenComplete,
+          codeResults: attempt.codeResults,
           seed: draft.seed,
           answers: { ...chosen },
           written: { ...written },
-          updatedAt: new Date().toISOString(),
+          updatedAt: attempt.submittedAt,
         };
-        const cur = getState(); cur.exams = cur.exams || {}; cur.exams[id] = rec; saveState(cur);
+        cur.exams = cur.exams || {};
+        cur.exams[id] = rec;
+        saveState(cur);
         pill.textContent = getStatusText(rec);
         mcPill.textContent = getMcText(rec) || "";
         mcPill.hidden = !mcPill.textContent;
         submitNote.hidden = false;
         if (hasOpenTasks) {
-          submitNote.textContent = writtenComplete
-            ? `Intento guardado: alternativas ${hits}/${mcTotal}. Desarrollo enviado; estado pendiente de revisión humana (aún no aprobado).`
-            : `Alternativas verificadas: ${hits}/${mcTotal}. Falta completar: ${missingTasks.map((t) => t.label).join(", ")}. Este examen no se aprueba solo con la alternativa.`;
+          const ctMsg = draftCodeResults
+            ? `contrato Python (auto) ${draftCodeResults.filter((r) => r.ok).length}/${draftCodeResults.length}`
+            : "contrato Python pendiente de ejecutar";
+          submitNote.textContent = `Entrega #${attemptNumber} (${attemptId}) registrada. Feedback automático: alternativas ${hits}/${mcTotal}, ${ctMsg}. Estado: pendiente de revisión humana (aún no aprobado). Exporta la entrega JSON abajo para revisarla.`;
         } else {
-          submitNote.textContent = passed ? `Aprobado (${hits}/${mcTotal}).` : `Resultado: ${hits}/${mcTotal}.`;
+          submitNote.textContent = rec.passed ? `Aprobado (${hits}/${mcTotal}).` : `Resultado: ${hits}/${mcTotal}.`;
         }
+        renderHistory();
         PyBook.nav?.renderSidebar?.();
       }}),
-      el("button", { type: "button", class: "aed-btn", text: "Nuevo intento (mezclar opciones)", onclick: () => {
+      el("button", { type: "button", class: "aed-btn", text: "Nueva entrega (mezclar opciones)", onclick: () => {
         saveExamDraft(id, { seed: makeQuizSeed(), answers: {}, written: {} });
         renderExam(article, id);
       }}),
     ]));
     shell.appendChild(submitNote);
+    renderHistory();
+    shell.appendChild(historySec);
     article.textContent = ""; article.appendChild(shell);
   }
 
