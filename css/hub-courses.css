@@ -44,6 +44,9 @@
 .hub-rubric-row { display: flex; align-items: flex-start; gap: 0.55rem; padding: 0.5rem 0.65rem; border: 1px solid var(--border); border-radius: 7px; background: var(--bg); font-size: 0.88rem; cursor: pointer; }
 .hub-rubric-row input[type="checkbox"] { margin-top: 0.2rem; accent-color: var(--accent); flex-shrink: 0; }
 .hub-details summary { cursor: pointer; font-weight: 600; font-size: 0.86rem; color: var(--accent-link); }
+.hub-eval-box { padding: 0.65rem 0.85rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); }
+.hub-cell-ok { color: var(--viz-add); }
+.hub-cell-fail { color: var(--viz-del); }
 .hub-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.65rem; padding-top: 0.75rem; border-top: 1px solid var(--border); font-size: 0.9rem; }
 @media (max-width: 480px) {
   .hub-hero, .hub-card, .hub-widget, .hub-quiz { padding: 0.8rem; }

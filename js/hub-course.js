@@ -628,38 +628,239 @@
       cur.labNotes[key] = val;
       saveState("linux", cur);
     };
+    const getIncMap = () => {
+      const cur = getState("linux");
+      return cur.incidentSubmissions && typeof cur.incidentSubmissions === "object" ? cur.incidentSubmissions : {};
+    };
+    const saveInc = (formId, entry) => {
+      const cur = getState("linux");
+      cur.incidentSubmissions = cur.incidentSubmissions && typeof cur.incidentSubmissions === "object" ? cur.incidentSubmissions : {};
+      cur.incidentSubmissions[formId] = entry;
+      saveState("linux", cur);
+    };
+    const evalIncident = (form, sub) => {
+      const hyp = String(sub.hypothesis || "").trim();
+      const cmd = String(sub.commands || "").trim();
+      const out = String(sub.output || "").trim();
+      const rec = String(sub.recovery || "").trim();
+      const vc = form.verifiableChecks || {};
+      const allEmpty = !hyp && !cmd && !out && !rec;
+      const incomplete = hyp.length < 10 || cmd.length < 8 || out.length < 8 || rec.length < 8;
+      const reRoot = vc.rootCausePattern ? new RegExp(vc.rootCausePattern, "i") : null;
+      const reFix = vc.fixPattern ? new RegExp(vc.fixPattern, "i") : null;
+      const reBad = vc.forbiddenPattern ? new RegExp(vc.forbiddenPattern, "i") : null;
+      const reOk = vc.recoveryOkPattern ? new RegExp(vc.recoveryOkPattern, "i") : null;
+      const reFail = vc.stillFailingPattern ? new RegExp(vc.stillFailingPattern, "i") : null;
+
+      const checks = [
+        {
+          id: "evidence-complete",
+          label: "Evidencia completa (hipótesis, comandos, salida y recuperación)",
+          ok: !allEmpty && !incomplete,
+          detail: allEmpty ? "Entrega vacía." : incomplete ? "Completa los 4 campos con evidencia observable (mín. 8–10 caracteres cada uno)." : "Los 4 campos tienen contenido verificable.",
+        },
+        {
+          id: "diagnosis-cited",
+          label: "Diagnóstico cita causa raíz verificable en logs",
+          ok: Boolean(reRoot && reRoot.test(`${hyp}\n${out}`)),
+          detail: reRoot && reRoot.test(`${hyp}\n${out}`) ? "Cita una línea o condición coherente con el registro sintético." : "No cita la causa raíz esperada del registro sintético.",
+        },
+        {
+          id: "safe-fix",
+          label: "Corrección mínima segura (sin antipatrones)",
+          ok: Boolean(reFix && reFix.test(cmd) && !(reBad && reBad.test(cmd))),
+          detail: reBad && reBad.test(cmd)
+            ? "Rechazado: usa un antipatrón inseguro (ej. chmod 777, User=root o borrado destructivo)."
+            : (reFix && reFix.test(cmd) ? "Comando compatible con mínimo privilegio / reparación esperada." : "Falta el comando mínimo de corrección esperado."),
+        },
+        {
+          id: "service-recovered",
+          label: "Prueba de recuperación confirma servicio operativo",
+          ok: Boolean(reOk && reOk.test(rec) && !(reFail && reFail.test(rec))),
+          detail: reFail && reFail.test(rec)
+            ? "El servicio sigue fallando según la salida de recuperación pegada."
+            : (reOk && reOk.test(rec) ? "Muestra señal verificable de recuperación (active / 200 / integridad)." : "Falta evidencia verificable de que el servicio quedó operativo."),
+        },
+      ];
+      const passedCount = checks.filter((c) => c.ok).length;
+      const autoPassed = passedCount === checks.length;
+      return {
+        checkedAt: new Date().toISOString(),
+        checks,
+        passedCount,
+        totalChecks: checks.length,
+        autoPassed,
+        status: autoPassed ? "pending_human_review" : "auto_failed",
+      };
+    };
     const shell = el("div", { class: "hub-shell" });
     shell.appendChild(el("section", { class: "hub-hero" }, [
       el("p", { class: "hub-kicker", text: "Operación reproducible · datos sintéticos" }),
       el("h1", { text: labs.practica.title || "Incidentes y laboratorios Linux" }),
-      el("p", { text: "Entornos locales reproducibles (contenedor desechable, WSL o /tmp) con tres incidentes propios: permisos, disco lleno y servicio detenido. Escribe hipótesis, verificación, ajuste y evidencia de recuperación antes de revelar la pauta." }),
+      el("p", { text: labs.practica.environmentNote || "Entornos locales reproducibles en /tmp sin cuentas externas ni root en el anfitrión. Escribe hipótesis, comandos, salida y prueba de recuperación antes de revelar la pauta." }),
       el("div", { class: "hub-row" }, [
-        el("span", { class: "hub-pill", text: "3 formas de incidente + 3 laboratorios" }),
+        el("span", { class: "hub-pill", text: `${(labs.practica.forms || []).length} incidentes NexoAPI + 3 laboratorios` }),
         el("a", { href: "#linux-examen-final", class: "hub-btn", text: "Ir al certamen final" }),
       ]),
     ]));
 
-    // 3 incidentes (practica-integradora.json)
+    // 4 incidentes (practica-integradora.json)
     const incSec = el("section", { class: "hub-sec", "data-linux-incidents": "practica" }, [
-      el("h2", { text: "Tres incidentes operativos (NexoAPI)" }),
+      el("h2", { text: `Incidentes operativos NexoAPI (${(labs.practica.forms || []).length} casos)` }),
+      el("div", { class: "hub-callout", text: "Separación de evaluación: los criterios comprobables (evidencia completa, línea de causa raíz, ausencia de chmod 777/User=root y recuperación real) se validan automáticamente contra los registros sintéticos. Los criterios interpretativos (calidad del runbook, justificación de rollback y claridad operativa) permanecen pendientes hasta recibir revisión humana explícita." }),
     ]);
     for (const f of labs.practica.forms || []) {
+      const saved = getIncMap()[f.id] || {};
+      const sub = {
+        hypothesis: saved.hypothesis ?? String(labNotes[f.id] || ""),
+        commands: saved.commands ?? "",
+        output: saved.output ?? "",
+        recovery: saved.recovery ?? "",
+        lastEval: saved.lastEval || null,
+        review: saved.review || null,
+      };
+      const statusBadge = el("span", { class: "hub-pill", "data-linux-status": f.id });
+      const syncStatus = () => {
+        if (sub.review) {
+          statusBadge.textContent = sub.review.passed
+            ? `Revisado · Aprobado ✓ (${sub.review.reviewer})`
+            : `Revisado · Requiere ajustes (${sub.review.reviewer})`;
+        } else if (sub.lastEval?.autoPassed) {
+          statusBadge.textContent = "Checks auto OK · interpretativos pendientes de revisión";
+        } else if (sub.lastEval) {
+          statusBadge.textContent = `Checks auto: ${sub.lastEval.passedCount}/${sub.lastEval.totalChecks} · ajustar evidencia`;
+        } else {
+          statusBadge.textContent = "Pendiente";
+        }
+      };
+      syncStatus();
+
       const card = el("div", { class: "hub-card", "data-linux-form": f.id });
       card.append(
-        el("h3", { text: `${f.id.toUpperCase()} · ${f.incident}` }),
+        el("div", { class: "hub-row", style: "justify-content:space-between;" }, [
+          el("h3", { text: `${f.id.toUpperCase()} · ${f.incident}` }),
+          statusBadge,
+        ]),
         el("p", { style: "margin:0;", text: `Síntoma: ${f.symptom}` }),
       );
-      const taId = `linux-note-${f.id}`;
-      const ta = el("textarea", {
-        id: taId,
+      if (f.environmentSetup) {
+        card.appendChild(el("pre", { class: "hub-code", text: `# Entorno local reproducible (sin root del anfitrión)\n${f.environmentSetup}` }));
+      }
+      if (f.initialState?.syntheticLog) {
+        card.appendChild(el("pre", { class: "hub-code", text: `# Estado inicial (${f.initialState.serviceState || "fallo"})\n${(f.initialState.files || []).join("\n")}\n\n# Registro sintético\n${f.initialState.syntheticLog}` }));
+      }
+      if (f.expectedOperationResult || f.rollbackMethod) {
+        card.appendChild(el("div", { class: "hub-callout" }, [
+          f.expectedOperationResult ? el("p", { style: "margin:0 0 0.25rem;font-size:0.86rem;", text: `Resultado esperado: ${f.expectedOperationResult}` }) : null,
+          f.rollbackMethod ? el("p", { style: "margin:0;font-size:0.84rem;color:var(--fg-muted);", text: `Método de restauración: ${f.rollbackMethod}` }) : null,
+        ]));
+      }
+
+      const fields = [
+        ["hypothesis", "1. Hipótesis y línea exacta de causa raíz", "Ej: EACCES en /etc/nexo/nexo.env (0600 root:root) o status=203/EXEC por ruta relativa..."],
+        ["commands", "2. Comandos relevantes aplicados", "Ej: chown root:nexo ... && chmod 640 ... && systemctl daemon-reload && systemctl restart nexoapi.service"],
+        ["output", "3. Salida observada (registros sintéticos / pruebas)", "Pega la salida de journalctl, ls -l, df -h o test -r antes y después..."],
+        ["recovery", "4. Prueba de recuperación y rollback", "Ej: systemctl is-active -> active, curl /health -> HTTP 200, backup SHA-256 verificado..."],
+      ];
+      const fieldEls = {};
+      for (const [fk, flabel, fph] of fields) {
+        const fid = `linux-${f.id}-${fk}`;
+        const ta = el("textarea", {
+          id: fid,
+          class: "hub-textarea",
+          rows: 2,
+          "data-linux-field": `${f.id}:${fk}`,
+          placeholder: fph,
+        });
+        ta.value = sub[fk];
+        ta.addEventListener("input", () => {
+          sub[fk] = ta.value;
+          saveInc(f.id, { ...sub });
+        });
+        fieldEls[fk] = ta;
+        card.append(el("label", { for: fid, style: "font-weight:700;font-size:0.84rem;", text: flabel }), ta);
+      }
+
+      const evalBox = el("div", { class: "hub-eval-box", "data-linux-eval": f.id, hidden: !sub.lastEval });
+      const drawEval = () => {
+        evalBox.textContent = "";
+        if (!sub.lastEval) { evalBox.hidden = true; return; }
+        evalBox.hidden = false;
+        evalBox.appendChild(el("p", { style: "margin:0;font-weight:700;font-size:0.86rem;", text: `Verificación automática: ${sub.lastEval.passedCount}/${sub.lastEval.totalChecks} criterios comprobables OK (interpretativos: pendientes de revisión humana)` }));
+        const ul = el("ul", { style: "margin:0.35rem 0 0;padding-left:1.2rem;font-size:0.84rem;" });
+        sub.lastEval.checks.forEach((c) => {
+          ul.appendChild(el("li", { class: c.ok ? "hub-cell-ok" : "hub-cell-fail", text: `${c.ok ? "✓" : "✗"} ${c.label}: ${c.detail}` }));
+        });
+        evalBox.appendChild(ul);
+      };
+      drawEval();
+
+      const revBox = el("div", { class: "hub-callout", "data-linux-review-box": f.id, hidden: !sub.review });
+      const drawRev = () => {
+        revBox.textContent = "";
+        if (!sub.review) { revBox.hidden = true; return; }
+        revBox.hidden = false;
+        revBox.append(
+          el("p", { style: "margin:0 0 0.2rem;font-weight:700;", text: `Revisión explícita (${sub.review.passed ? "Aprobado ✓" : "Requiere ajustes"}) · Revisor declarado: ${sub.review.reviewer}` }),
+          el("p", { style: "margin:0 0 0.2rem;font-size:0.78rem;color:var(--fg-muted);", text: "Identidad declarada en el JSON de revisión; sin firma externa." }),
+          el("p", { style: "margin:0;font-size:0.86rem;", text: sub.review.notes }),
+        );
+      };
+      drawRev();
+
+      const revInput = el("textarea", {
         class: "hub-textarea",
-        rows: 4,
-        "data-linux-note": f.id,
-        placeholder: "Hipótesis, comando de verificación, ajuste mínimo seguro y prueba de recuperación...",
+        rows: 2,
+        "data-linux-review-input": f.id,
+        placeholder: `{"schema":"pybook_linux_review_v1","formId":"${f.id}","reviewer":"Nombre","passed":true,"notes":"Runbook y rollback verificados"}`,
       });
-      ta.value = String(labNotes[f.id] || "");
-      ta.addEventListener("input", () => saveNote(f.id, ta.value));
-      card.append(el("label", { for: taId, style: "font-weight:700;font-size:0.86rem;", text: "Tu diagnóstico y evidencia (pendiente de revisión humana)" }), ta);
+      const revMsg = el("div", { class: "hub-fb", role: "status", "aria-live": "polite", hidden: true });
+
+      card.appendChild(el("div", { class: "hub-row" }, [
+        el("button", {
+          type: "button",
+          class: "hub-btn hub-btn-primary",
+          "data-linux-eval-btn": f.id,
+          text: "Evaluar criterios verificables (auto)",
+          onclick: () => {
+            sub.lastEval = evalIncident(f, sub);
+            saveInc(f.id, { ...sub });
+            drawEval();
+            syncStatus();
+          },
+        }),
+      ]));
+      card.append(evalBox, revBox);
+
+      card.appendChild(el("details", { class: "hub-details" }, [
+        el("summary", { text: "Cargar revisión humana explícita (JSON)" }),
+        revInput,
+        el("div", { class: "hub-row", style: "margin-top:0.35rem;" }, [
+          el("button", {
+            type: "button",
+            class: "hub-btn",
+            "data-linux-apply-review": f.id,
+            text: "Aplicar revisión",
+            onclick: () => {
+              let p;
+              try { p = JSON.parse(revInput.value); } catch { revMsg.hidden = false; revMsg.textContent = "✗ JSON inválido."; return; }
+              if (!p || p.schema !== "pybook_linux_review_v1" || p.formId !== f.id || !String(p.reviewer || "").trim() || !String(p.notes || "").trim() || typeof p.passed !== "boolean") {
+                revMsg.hidden = false;
+                revMsg.textContent = "✗ Esquema inválido: requiere schema=pybook_linux_review_v1, formId, reviewer, notes y passed (boolean).";
+                return;
+              }
+              sub.review = { reviewer: String(p.reviewer).trim(), notes: String(p.notes).trim(), passed: p.passed, reviewedAt: new Date().toISOString() };
+              saveInc(f.id, { ...sub });
+              drawRev();
+              syncStatus();
+              revMsg.hidden = false;
+              revMsg.textContent = "✓ Revisión humana aplicada y guardada.";
+            },
+          }),
+        ]),
+        revMsg,
+      ]));
+
       card.appendChild(el("details", { class: "hub-details" }, [
         el("summary", { text: "Ver diagnóstico esperado, fix seguro y evidencia de recuperación" }),
         el("p", { style: "margin:0.35rem 0;", text: `Diagnóstico: ${f.expectedDiagnosis}` }),

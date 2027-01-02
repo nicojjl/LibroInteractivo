@@ -1,7 +1,8 @@
 {
-  "version": 1,
+  "version": 2,
   "id": "linux-practica-integradora",
   "title": "Práctica laboral integradora · Servicio interno NexoAPI",
+  "environmentNote": "Todos los incidentes usan datos sintéticos y directorios temporales locales (/tmp/nexo-lab-*). No requieren cuentas externas ni privilegios de administrador en la máquina anfitriona.",
   "deliverables": [
     "Archivo de configuración (/etc/nexo/nexo.env) con mínimo privilegio 0640 root:nexo (sin secretos reales).",
     "Usuario de servicio no privilegiado (nexo) ejecutando unidad systemd endurecida.",
@@ -14,31 +15,111 @@
       "id": "forma-a",
       "incident": "Permiso erróneo en archivo de entorno",
       "symptom": "EACCES: permission denied, open '/etc/nexo/nexo.env' (actualmente 0600 root:root).",
+      "environmentSetup": "mkdir -p /tmp/nexo-lab-a/etc/nexo && printf 'NEXO_PORT=8080\\nDB_PASS=demo-redacted\\n' > /tmp/nexo-lab-a/etc/nexo/nexo.env && chmod 600 /tmp/nexo-lab-a/etc/nexo/nexo.env",
+      "initialState": {
+        "serviceState": "inactive (failed)",
+        "files": [
+          "/etc/nexo/nexo.env · 0600 root:root",
+          "nexoapi.service · User=nexo Group=nexo"
+        ],
+        "syntheticLog": "oct 18 10:02:11 host01 nexoapi[2104]: Error: EACCES: permission denied, open '/etc/nexo/nexo.env'\noct 18 10:02:11 host01 systemd[1]: nexoapi.service: Main process exited, code=exited, status=1/FAILURE"
+      },
+      "expectedOperationResult": "El usuario de servicio nexo puede leer /etc/nexo/nexo.env (0640 root:nexo), otros usuarios siguen denegados, el servicio queda active y GET /health responde HTTP 200.",
+      "rollbackMethod": "cp -p /tmp/nexo-lab-a/backup/nexo.env.bak /etc/nexo/nexo.env && systemctl restart nexoapi.service (o restaurar modo/propietario previo documentado antes del cambio).",
       "expectedDiagnosis": "Identificar EACCES en primera línea útil del log y propietario/modo incompatible con User=nexo.",
       "safeFix": "chown root:nexo /etc/nexo/nexo.env && chmod 640 /etc/nexo/nexo.env && systemctl restart nexoapi.service",
-      "recoveryEvidence": "sudo -u nexo test -r OK, sudo -u nobody test -r FAIL, systemctl is-active -> active, curl /health -> 200."
+      "recoveryEvidence": "sudo -u nexo test -r OK, sudo -u nobody test -r FAIL, systemctl is-active -> active, curl /health -> 200.",
+      "verifiableChecks": {
+        "rootCausePattern": "EACCES|permission denied|0600|600",
+        "fixPattern": "(chown|chgrp).*nexo|chmod\\s+0?640",
+        "forbiddenPattern": "chmod\\s+(0?777|a\\+rwx)|chmod\\s+0?644",
+        "recoveryOkPattern": "\\bactive\\b|HTTP\\s*200|curl.*200|READ_OK|OTHERS_DENIED",
+        "stillFailingPattern": "inactive\\s*\\(failed\\)|status=1/FAILURE|status=203/EXEC|permission denied|EACCES\\b"
+      }
     },
     {
       "id": "forma-b",
       "incident": "Disco simulado lleno por logs sin rotación",
       "symptom": "ENOSPC: no space left on device al escribir archivo temporal o respaldo (df -h al 100 % en partición /var/log/nexo).",
+      "environmentSetup": "mkdir -p /tmp/nexo-lab-b/var/log/nexo /tmp/nexo-lab-b/backup && printf 'old log\\n' > /tmp/nexo-lab-b/var/log/nexo/nexo-2026-01.log && touch /tmp/nexo-lab-b/var/log/nexo/app.db.marker",
+      "initialState": {
+        "serviceState": "degraded (writes failing)",
+        "files": [
+          "/var/log/nexo/ · Uso 100 % (logs antiguos sin rotación)",
+          "/srv/nexo/datos/app.db · Datos intactos (NO borrar)"
+        ],
+        "syntheticLog": "oct 18 11:15:40 host01 nexoapi[2290]: Error: ENOSPC: no space left on device, write '/var/log/nexo/access.log'\noct 18 11:15:41 host01 df-check[2295]: /dev/loop1 2.0G 2.0G 0 100% /var/log/nexo"
+      },
+      "expectedOperationResult": "Espacio liberado comprimiendo/archivando logs antiguos respaldados (sin borrar datos de negocio), df -h bajo 80 %, backup exit 0 y restauración con SHA-256 coincidente.",
+      "rollbackMethod": "Restaurar los archivos .log.gz desde /tmp/nexo-lab-b/backup/ antes de eliminar cualquier copia archivada y verificar SHA-256.",
       "expectedDiagnosis": "Localizar el subdirectorio mayor con df -h y du -sh /var/log/nexo/* sin borrar la base de datos.",
       "safeFix": "Archivar/comprimir o truncar logs antiguos ya respaldados y configurar política de rotación (logrotate).",
-      "recoveryEvidence": "df -h muestra espacio liberado, generación de informe/respaldo finaliza con exit 0 y SHA coincide tras restaurar."
+      "recoveryEvidence": "df -h muestra espacio liberado, generación de informe/respaldo finaliza con exit 0 y SHA coincide tras restaurar.",
+      "verifiableChecks": {
+        "rootCausePattern": "ENOSPC|no space|100%|df\\s+-h|du\\s+-sh",
+        "fixPattern": "gzip|tar|logrotate|truncate|rotaci[oó]n",
+        "forbiddenPattern": "rm\\s+-rf\\s+.*(\\.db|datos|/srv|/var/log/?$)",
+        "recoveryOkPattern": "exit\\s*0|SHA|sha256|liberado|\\b[1-7]?\\d%|\\bactive\\b|HTTP\\s*200",
+        "stillFailingPattern": "ENOSPC|no space left|100%|inactive\\s*\\(failed\\)"
+      }
     },
     {
       "id": "forma-c",
       "incident": "Servicio detenido tras actualización con variable ausente",
       "symptom": "nexoapi.service inactive (failed): falta variable obligatoria NEXO_PORT en la config desplegada.",
+      "environmentSetup": "mkdir -p /tmp/nexo-lab-c/etc/nexo /tmp/nexo-lab-c/backup && printf 'NEXO_ENV=lab\\n' > /tmp/nexo-lab-c/etc/nexo/nexo.env && printf 'NEXO_ENV=lab\\nNEXO_PORT=8080\\n' > /tmp/nexo-lab-c/backup/nexo.env.prev",
+      "initialState": {
+        "serviceState": "inactive (failed)",
+        "files": [
+          "/etc/nexo/nexo.env · Falta NEXO_PORT",
+          "/backup/nexo.env.prev · Copia válida previa al despliegue"
+        ],
+        "syntheticLog": "oct 18 12:40:03 host01 nexoapi[3011]: ConfigError: missing required env var NEXO_PORT\noct 18 12:40:03 host01 systemd[1]: nexoapi.service: Main process exited, code=exited, status=1/FAILURE"
+      },
+      "expectedOperationResult": "Variable NEXO_PORT restaurada desde respaldo consistente (o release revertida), servicio active escuchando en el puerto esperado y GET /health responde HTTP 200.",
+      "rollbackMethod": "cp -p /tmp/nexo-lab-c/backup/nexo.env.prev /tmp/nexo-lab-c/etc/nexo/nexo.env (o revertir enlace simbólico /srv/nexo/current al release anterior) y reiniciar.",
       "expectedDiagnosis": "Revisar journalctl -u nexoapi.service -n 30 y comparar config actual contra respaldo previo.",
       "safeFix": "Restaurar variable desde copia consistente (o revertir release con rollback) y reiniciar servicio.",
-      "recoveryEvidence": "systemctl is-active -> active, ss -tlnp muestra puerto esperado, curl /health -> 200 y log registra causa/hora."
+      "recoveryEvidence": "systemctl is-active -> active, ss -tlnp muestra puerto esperado, curl /health -> 200 y log registra causa/hora.",
+      "verifiableChecks": {
+        "rootCausePattern": "NEXO_PORT|ConfigError|missing required|variable ausente",
+        "fixPattern": "NEXO_PORT=|rollback|nexo\\.env\\.prev|cp\\s+.*nexo\\.env|systemctl\\s+restart",
+        "forbiddenPattern": "chmod\\s+0?777|rm\\s+-rf",
+        "recoveryOkPattern": "\\bactive\\b|ss\\s+-tlnp|8080|HTTP\\s*200|curl.*200",
+        "stillFailingPattern": "inactive\\s*\\(failed\\)|ConfigError|status=1/FAILURE|missing required"
+      }
+    },
+    {
+      "id": "forma-d",
+      "incident": "Unidad de servicio falla por ruta relativa o permiso incorrecto en ExecStart",
+      "symptom": "nexoapi.service falla al iniciar con status=203/EXEC / Cannot find module '/root/srv/nexo/server.js' y EACCES en /srv/nexo/server.js (0600 root:root).",
+      "environmentSetup": "mkdir -p /tmp/nexo-lab-d/srv/nexo /tmp/nexo-lab-d/etc/systemd/system && printf 'console.log(\"ok\")\\n' > /tmp/nexo-lab-d/srv/nexo/server.js && chmod 600 /tmp/nexo-lab-d/srv/nexo/server.js && printf '[Service]\\nUser=nexo\\nGroup=nexo\\nExecStart=/usr/bin/node ./srv/nexo/server.js\\n' > /tmp/nexo-lab-d/etc/systemd/system/nexoapi.service",
+      "initialState": {
+        "serviceState": "inactive (failed) · status=203/EXEC",
+        "files": [
+          "/etc/systemd/system/nexoapi.service · ExecStart=./srv/nexo/server.js (sin WorkingDirectory)",
+          "/srv/nexo/server.js · 0600 root:root (ilegible para User=nexo)"
+        ],
+        "syntheticLog": "oct 18 14:05:12 host01 systemd[1]: Starting nexoapi.service...\noct 18 14:05:12 host01 node[4110]: Error: Cannot find module '/root/srv/nexo/server.js'\noct 18 14:05:12 host01 systemd[1]: nexoapi.service: Main process exited, code=exited, status=203/EXEC\noct 18 14:05:13 host01 nexo-check[4115]: EACCES: permission denied, open '/srv/nexo/server.js'"
+      },
+      "expectedOperationResult": "ExecStart usa ruta absoluta /srv/nexo/server.js con WorkingDirectory=/srv/nexo, archivo server.js con 0640 root:nexo (sin 777), daemon-reload ejecutado, servicio active y GET /health devuelve 200.",
+      "rollbackMethod": "Restaurar copia previa de nexoapi.service y permisos de /srv/nexo/server.js desde /tmp/nexo-lab-d/backup/, ejecutar systemctl daemon-reload && systemctl restart nexoapi.service.",
+      "expectedDiagnosis": "Detectar ruta relativa ./srv/nexo/server.js resuelta desde /root (203/EXEC / Cannot find module) junto con permiso 0600 root:root que impide leer server.js al usuario nexo.",
+      "safeFix": "Ajustar WorkingDirectory=/srv/nexo y ExecStart=/usr/bin/node /srv/nexo/server.js; chown root:nexo /srv/nexo/server.js && chmod 640 /srv/nexo/server.js; systemctl daemon-reload && systemctl restart nexoapi.service",
+      "recoveryEvidence": "systemd-analyze verify sin errores, test -r como nexo OK, test -r como nobody FAIL, systemctl is-active -> active, curl /health -> 200.",
+      "verifiableChecks": {
+        "rootCausePattern": "203/EXEC|Cannot find module|ruta relativa|0600|EACCES|/root/srv/nexo",
+        "fixPattern": "(?=.*(daemon-reload|/srv/nexo/server\\.js))(?=.*(0?640|chown|chgrp))",
+        "forbiddenPattern": "chmod\\s+(0?777|a\\+rwx)|User=root",
+        "recoveryOkPattern": "\\bactive\\b|HTTP\\s*200|curl.*200|READ_OK|OTHERS_DENIED",
+        "stillFailingPattern": "inactive\\s*\\(failed\\)|status=203/EXEC|Cannot find module|status=1/FAILURE|EACCES\\b"
+      }
     }
   ],
   "rubric": [
     { "id": "runbook", "points": 25, "criterion": "Runbook claro con pasos reproducibles, comandos de observación, rollback y distinción root vs. usuario normal." },
-    { "id": "diagnosis", "points": 25, "criterion": "Aísla la causa raíz citando la línea exacta de log, permiso, df/du o puerto." },
-    { "id": "safeFix", "points": 25, "criterion": "Aplica el cambio mínimo seguro (sin chmod 777 ni borrar datos de negocio ni desactivar controles)." },
+    { "id": "diagnosis", "points": 25, "criterion": "Aísla la causa raíz citando la línea exacta de log, permiso, df/du o unidad systemd." },
+    { "id": "safeFix", "points": 25, "criterion": "Aplica el cambio mínimo seguro (sin chmod 777 ni User=root ni borrar datos de negocio)." },
     { "id": "backupRecovery", "points": 25, "criterion": "Demuestra respaldo, restauración consistente y verificación posterior del servicio." }
   ]
 }

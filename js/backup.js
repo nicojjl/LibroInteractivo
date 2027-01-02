@@ -296,6 +296,17 @@
         };
         jsonStr = JSON.stringify(payload, null, 2);
       }
+
+      const linuxProgress = storage.get("pybook_linux_progress_v1", null);
+      const linuxState = storage.get("pybook_linux_state_v1", null);
+      if ((Array.isArray(linuxProgress) && linuxProgress.length) || (linuxState && typeof linuxState === "object" && !Array.isArray(linuxState))) {
+        const payload = JSON.parse(jsonStr);
+        payload.linux = {
+          progress: Array.isArray(linuxProgress) ? linuxProgress : [],
+          state: linuxState || null,
+        };
+        jsonStr = JSON.stringify(payload, null, 2);
+      }
       const dateTag = new Date().toISOString().slice(0, 10);
       downloadBlob(`python-book-respaldo-${dateTag}.json`, jsonStr, "application/json;charset=utf-8");
 
@@ -415,6 +426,19 @@
           return { ok: false, error: "El progreso de Algoritmos del respaldo es inválido." };
         }
       }
+      const hasLinux = data?.schema === "pybook_progress_export_v1" &&
+        data.version === 1 && Object.hasOwn(data, "linux");
+      if (hasLinux) {
+        const lx = data.linux;
+        const isPlainObj = (v) => Boolean(v) && typeof v === "object" && !Array.isArray(v);
+        const validLx = isPlainObj(lx) &&
+          Array.isArray(lx.progress) &&
+          lx.progress.every((id) => typeof id === "string" && id.startsWith("linux-")) &&
+          (lx.state == null || isPlainObj(lx.state));
+        if (!validLx) {
+          return { ok: false, error: "El progreso de Linux del respaldo es inválido." };
+        }
+      }
       const res = evalMod.importProgressSnapshot(rawJson, buildStorageAdapterForEval());
       if (res.ok && hasCertamenes && !storage.set(certamenKey, data.certamenes)) {
         return { ok: false, error: "No se pudo guardar el historial de certámenes." };
@@ -445,6 +469,13 @@
         if (!storage.set("pybook_aed_progress_v1", [...new Set(aed.progress)]) ||
             (aed.state != null && !storage.set("pybook_aed_state_v1", aed.state))) {
           return { ok: false, error: "No se pudo guardar el historial de Algoritmos." };
+        }
+      }
+      if (res.ok && hasLinux) {
+        const lx = data.linux;
+        if (!storage.set("pybook_linux_progress_v1", [...new Set(lx.progress)]) ||
+            (lx.state != null && !storage.set("pybook_linux_state_v1", lx.state))) {
+          return { ok: false, error: "No se pudo guardar el historial de Linux." };
         }
       }
       if (res.ok && englishWrites.size) {
