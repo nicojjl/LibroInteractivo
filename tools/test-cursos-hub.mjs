@@ -61,6 +61,25 @@ try {
   assert.match(await page.textContent(".hub-hero h1"), /Electrónica digital fue retirado/i);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false, "Overflow aviso elec");
 
+  // Examen M01 Linux: no debe aprobar solo con alternativa; exige evidencia práctica y muestra rúbrica
+  await page.goto(`${baseUrl}#linux-m01-examen`, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector('[data-hub-practice-section="linux-m01-examen"]');
+  assert.equal(await page.locator("[data-hub-rubric-check]").count(), 3, "Deben existir 3 criterios de rúbrica");
+  await page.locator('.hub-quiz[data-hub-q] button[data-opt-id="a"]').click();
+  await page.getByRole("button", { name: "Registrar resultado" }).click();
+  assert.doesNotMatch(await page.textContent("#hub-exam-status"), /Aprobado/i, "No debe marcar Aprobado solo por alternativa");
+  assert.match(await page.textContent("#hub-exam-mc-status"), /Alternativas: 1\/1/);
+  await page.fill('[data-hub-evidence="linux-m01-examen"]', "chmod 640 /tmp/nexo-p1/.env.example\nls -l /tmp/nexo-p1/.env.example");
+  await page.locator('[data-hub-rubric-check="r1"]').check();
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.waitForSelector('[data-hub-evidence="linux-m01-examen"]');
+  assert.match(await page.inputValue('[data-hub-evidence="linux-m01-examen"]'), /chmod 640/, "Evidencia debe persistir");
+  assert.equal(await page.locator('[data-hub-rubric-check="r1"]').isChecked(), true, "Rúbrica marcada debe persistir");
+  await page.getByRole("button", { name: "Registrar resultado" }).click();
+  assert.match(await page.textContent("#hub-exam-status"), /pendiente de revisión humana/i);
+  assert.doesNotMatch(await page.textContent("#hub-exam-status"), /Aprobado/i);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false, "Overflow linux-m01-examen");
+
   assert.deepEqual(bad404, [], `Respuestas 404 inesperadas: ${bad404.join("\n")}`);
   assert.deepEqual(errors, [], errors.join("\n"));
   console.log("✅ test-cursos-hub.mjs Chromium OK (Linux pista, enlace antiguo #elec-m01-l1 muestra aviso de retiro, 0 404, 390px sin overflow, 0 errores).");

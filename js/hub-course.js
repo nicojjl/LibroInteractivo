@@ -40,17 +40,27 @@
     st.examDrafts = st.examDrafts && typeof st.examDrafts === "object" ? st.examDrafts : {};
     const cur = st.examDrafts[examId];
     if (cur && typeof cur.seed === "string" && cur.seed) {
-      return { seed: cur.seed, answers: cur.answers && typeof cur.answers === "object" ? { ...cur.answers } : {} };
+      return {
+        seed: cur.seed,
+        answers: cur.answers && typeof cur.answers === "object" ? { ...cur.answers } : {},
+        evidence: typeof cur.evidence === "string" ? cur.evidence : "",
+        checkedRubric: cur.checkedRubric && typeof cur.checkedRubric === "object" ? { ...cur.checkedRubric } : {},
+      };
     }
-    const fresh = { seed: makeQuizSeed(), answers: {} };
+    const fresh = { seed: makeQuizSeed(), answers: {}, evidence: "", checkedRubric: {} };
     st.examDrafts[examId] = fresh;
     saveState(c, st);
-    return { seed: fresh.seed, answers: {} };
+    return { seed: fresh.seed, answers: {}, evidence: "", checkedRubric: {} };
   }
   function saveExamDraft(c, examId, draft) {
     const st = getState(c);
     st.examDrafts = st.examDrafts && typeof st.examDrafts === "object" ? st.examDrafts : {};
-    st.examDrafts[examId] = { seed: draft.seed, answers: { ...(draft.answers || {}) } };
+    st.examDrafts[examId] = {
+      seed: draft.seed,
+      answers: { ...(draft.answers || {}) },
+      evidence: typeof draft.evidence === "string" ? draft.evidence : "",
+      checkedRubric: { ...(draft.checkedRubric || {}) },
+    };
     saveState(c, st);
   }
 
@@ -119,11 +129,20 @@
     const w = html`<li class="nav-chapter-row ${cur === wId ? "active" : ""}"><div class="nav-row"><a href="#${wId}" class="nav-label" data-id="${wId}">Inicio · ${catalog.shortTitle || COURSE_NAMES[course]}</a></div></li>`;
     const mods = catalog.modules.map((m) => {
       const ls = m.lessons.map((l) => html`<li class="nav-chapter-row ${cur === l.id ? "active" : ""} ${done.has(l.id) ? "done" : ""}"><div class="nav-row"><a href="#${l.id}" class="nav-label" data-id="${l.id}">${l.code} · ${l.title}</a></div></li>`);
-      const passed = st.exams?.[m.examId]?.passed;
-      const ex = m.examId ? html`<li class="nav-chapter-row ${cur === m.examId ? "active" : ""} ${passed ? "done" : ""}"><div class="nav-row"><a href="#${m.examId}" class="nav-label" data-id="${m.examId}">Examen ${m.code}${passed ? " ✓" : ""}</a></div></li>` : "";
+      const exRec = st.exams?.[m.examId];
+      const passed = exRec?.passed === true && exRec?.status === "passed";
+      const exLabel = passed
+        ? `Examen ${m.code} ✓`
+        : exRec?.status === "pending_review"
+          ? `Examen ${m.code} (en revisión)`
+          : `Examen ${m.code}`;
+      const ex = m.examId ? html`<li class="nav-chapter-row ${cur === m.examId ? "active" : ""} ${passed ? "done" : ""}"><div class="nav-row"><a href="#${m.examId}" class="nav-label" data-id="${m.examId}">${exLabel}</a></div></li>` : "";
       return html`<li class="nav-group is-expanded" data-node-id="${course}-group-${m.id}"><div class="nav-row is-module"><span class="nav-label"><strong>${m.code} · ${m.title}</strong></span></div><ul class="nav-list nav-children">${ls}${ex}</ul></li>`;
     });
-    const fin = fId ? html`<li class="nav-chapter-row ${cur === fId ? "active" : ""} ${st.exams?.[fId]?.passed ? "done" : ""}"><div class="nav-row"><a href="#${fId}" class="nav-label" data-id="${fId}">Certamen final</a></div></li>` : "";
+    const finRec = fId ? st.exams?.[fId] : null;
+    const finPassed = finRec?.passed === true && finRec?.status === "passed";
+    const finLabel = finPassed ? "Certamen final ✓" : finRec?.status === "pending_review" ? "Certamen final (en revisión)" : "Certamen final";
+    const fin = fId ? html`<li class="nav-chapter-row ${cur === fId ? "active" : ""} ${finPassed ? "done" : ""}"><div class="nav-row"><a href="#${fId}" class="nav-label" data-id="${fId}">${finLabel}</a></div></li>` : "";
     return html`${w}${mods}${fin}`;
   }
 
@@ -217,7 +236,13 @@
       grid.appendChild(el("article", { class: "hub-card" }, [
         el("h3", { text: `${m.code} · ${m.title}` }),
         el("p", { text: m.summary }),
-        el("div", { class: "hub-row" }, [el("span", { class: "hub-pill", text: st.exams?.[m.examId]?.passed ? "Examen ✓" : `${m.lessons.filter((l) => done.has(l.id)).length}/${m.lessons.length} clases` })]),
+        el("div", { class: "hub-row" }, [
+          st.exams?.[m.examId]?.status === "pending_review"
+            ? el("span", { class: "hub-pill", text: "En revisión" })
+            : (st.exams?.[m.examId]?.passed === true && st.exams?.[m.examId]?.status === "passed"
+              ? el("span", { class: "hub-pill", text: "Examen ✓" })
+              : el("span", { class: "hub-pill", text: `${m.lessons.filter((l) => done.has(l.id)).length}/${m.lessons.length} clases` })),
+        ]),
         el("div", { class: "hub-links" }, [...m.lessons.map((l) => el("a", { href: `#${l.id}`, text: l.code })), m.examId ? el("a", { href: `#${m.examId}`, text: "Examen" }) : null]),
       ]));
     }
@@ -376,12 +401,37 @@
     const data = await ensureExams(course);
     const exam = data.exams.find((e) => e.id === id);
     if (!exam) { article.textContent = "Examen no encontrado."; return; }
-    const st = getState(course), pill = el("span", { class: "hub-pill", text: st.exams?.[id]?.passed ? "Aprobado ✓" : "Pendiente" });
+    const st = getState(course);
+    const rubric = Array.isArray(exam.rubric) ? exam.rubric : [];
+    const hasPractice = Boolean(exam.practiceTask || rubric.length);
+    const prevRec = st.exams?.[id] || null;
+    const mcTotal = exam.questions.length;
+
+    const getStatusText = (rec) => {
+      if (!rec) return "Pendiente";
+      if (hasPractice) {
+        if (rec.status === "pending_review") return "En revisión · pendiente de revisión humana";
+        if (rec.status === "incomplete") return "Práctica y evidencia pendientes";
+        return "Práctica pendiente (intento previo solo alternativa)";
+      }
+      return rec.passed ? `Aprobado ✓ (${rec.hits}/${rec.total})` : `${rec.hits}/${rec.total}`;
+    };
+
+    const getMcText = (rec) => {
+      if (!rec) return null;
+      const h = typeof rec.mcHits === "number" ? rec.mcHits : rec.hits;
+      const t = typeof rec.mcTotal === "number" ? rec.mcTotal : rec.total;
+      if (typeof h !== "number" || typeof t !== "number") return null;
+      return `Alternativas: ${h}/${t}`;
+    };
+
+    const pill = el("span", { class: "hub-pill", id: "hub-exam-status", text: getStatusText(prevRec) });
+    const mcPill = el("span", { class: "hub-pill", id: "hub-exam-mc-status", text: getMcText(prevRec) || "", hidden: !getMcText(prevRec) });
     const shell = el("div", { class: "hub-shell" });
     shell.appendChild(el("section", { class: "hub-hero" }, [
       el("p", { class: "hub-kicker", text: exam.isFinal ? "Certamen final" : `Examen ${exam.moduleCode}` }),
       el("h1", { text: exam.title }), el("p", { text: exam.description }),
-      el("div", { class: "hub-row" }, [pill]),
+      el("div", { class: "hub-row" }, [pill, mcPill]),
     ]));
     const draft = ensureExamDraft(course, id);
     const chosen = draft.answers;
@@ -420,20 +470,112 @@
       });
       card.append(opts, fb); shell.appendChild(card);
     });
+    if (hasPractice) {
+      const pSec = el("section", { class: "hub-sec", "data-hub-practice-section": id }, [
+        el("h2", { text: "Práctica con rúbrica (revisión humana)" }),
+        el("div", { class: "hub-callout", text: "Las alternativas comprueban el criterio base; la práctica con rúbrica requiere comandos y salidas verificables y revisión humana. Responder solo la alternativa no aprueba este examen." }),
+      ]);
+      const evCard = el("div", { class: "hub-quiz" });
+      if (exam.practiceTask) {
+        evCard.appendChild(el("p", { style: "margin:0;font-weight:600;", text: "Consigna operativa" }));
+        evCard.appendChild(el("p", { style: "margin:0;color:var(--fg-muted);", text: exam.practiceTask }));
+      }
+      const evId = `hub-evidence-${id}`;
+      const evInput = el("textarea", {
+        id: evId,
+        class: "hub-textarea",
+        rows: 5,
+        "data-hub-evidence": id,
+        placeholder: "Pega aquí tus comandos, salidas verificables (ls -l, test -r, journalctl, exit code) y justificación...",
+      });
+      evInput.value = draft.evidence || "";
+      evInput.addEventListener("input", () => {
+        draft.evidence = evInput.value;
+        saveExamDraft(course, id, draft);
+      });
+      evCard.append(el("label", { for: evId, style: "font-weight:700;", text: "Evidencia y respuesta práctica" }), evInput);
+      pSec.appendChild(evCard);
+
+      if (rubric.length) {
+        const totalMax = rubric.reduce((s, r) => s + Number(r.points || 0), 0);
+        const rPill = el("span", { class: "hub-pill", id: "hub-rubric-summary" });
+        const updateRubricSummary = () => {
+          const checkedPts = rubric.reduce((s, r) => s + (draft.checkedRubric?.[r.id] ? Number(r.points || 0) : 0), 0);
+          rPill.textContent = `Autoverificación: ${checkedPts}/${totalMax} pts (no definitiva)`;
+        };
+        const rCard = el("div", { class: "hub-card", "data-hub-rubric": id }, [
+          el("div", { class: "hub-row", style: "justify-content:space-between;" }, [
+            el("h3", { style: "margin:0;", text: "Rúbrica de autoverificación" }),
+            rPill,
+          ]),
+          el("p", { style: "margin:0;font-size:0.84rem;color:var(--fg-muted);", text: "Marca cada criterio que cubriste en tu evidencia. La aprobación final requiere revisión humana." }),
+        ]);
+        const list = el("div", { class: "hub-rubric-list" });
+        rubric.forEach((r) => {
+          const cb = el("input", { type: "checkbox", "data-hub-rubric-check": r.id });
+          cb.checked = Boolean(draft.checkedRubric?.[r.id]);
+          cb.addEventListener("change", () => {
+            draft.checkedRubric = draft.checkedRubric || {};
+            draft.checkedRubric[r.id] = cb.checked;
+            saveExamDraft(course, id, draft);
+            updateRubricSummary();
+          });
+          list.appendChild(el("label", { class: "hub-rubric-row" }, [
+            cb,
+            el("span", { style: "flex:1;", text: r.criterion }),
+            el("span", { class: "hub-pill", text: `${r.points} pts` }),
+          ]));
+        });
+        updateRubricSummary();
+        rCard.appendChild(list);
+        pSec.appendChild(rCard);
+      }
+      shell.appendChild(pSec);
+    }
     if (exam.rubricNote) shell.appendChild(el("details", { class: "hub-card hub-details" }, [el("summary", { text: "Pauta y justificación esperada" }), el("p", { style: "margin:0.35rem 0 0;", text: exam.rubricNote })]));
+    const submitNote = el("div", { class: "hub-fb", id: "hub-exam-submit-msg", role: "status", "aria-live": "polite", hidden: true });
     shell.appendChild(el("div", { class: "hub-row" }, [
       el("button", { type: "button", class: "hub-btn hub-btn-primary", text: "Registrar resultado", onclick: () => {
         const hits = exam.questions.filter((q, qi) => chosen[q.id || String(qi)] === q.answer).length;
-        const passed = hits === exam.questions.length;
-        const cur = getState(course); cur.exams = cur.exams || {}; cur.exams[id] = { passed, hits, total: exam.questions.length, seed: draft.seed, answers: { ...chosen } }; saveState(course, cur);
-        pill.textContent = passed ? `Aprobado ✓ (${hits}/${exam.questions.length})` : `${hits}/${exam.questions.length}`;
+        const mcPassed = hits === mcTotal;
+        const evidenceComplete = Boolean(String(draft.evidence || "").trim());
+        const passed = !hasPractice && mcPassed;
+        const status = hasPractice ? (evidenceComplete ? "pending_review" : "incomplete") : (passed ? "passed" : "incomplete");
+        const rec = {
+          passed,
+          status,
+          hits,
+          total: mcTotal,
+          mcHits: hits,
+          mcTotal,
+          mcPassed,
+          evidenceComplete,
+          seed: draft.seed,
+          answers: { ...chosen },
+          evidence: draft.evidence || "",
+          checkedRubric: { ...(draft.checkedRubric || {}) },
+          updatedAt: new Date().toISOString(),
+        };
+        const cur = getState(course); cur.exams = cur.exams || {}; cur.exams[id] = rec; saveState(course, cur);
+        pill.textContent = getStatusText(rec);
+        mcPill.textContent = getMcText(rec) || "";
+        mcPill.hidden = !mcPill.textContent;
+        submitNote.hidden = false;
+        if (hasPractice) {
+          submitNote.textContent = evidenceComplete
+            ? `Intento guardado: alternativas ${hits}/${mcTotal}. Evidencia registrada; estado pendiente de revisión humana (aún no aprobado).`
+            : `Alternativas verificadas: ${hits}/${mcTotal}. Falta pegar tu evidencia práctica y salidas verificables. Este examen no se aprueba solo con la alternativa.`;
+        } else {
+          submitNote.textContent = passed ? `Aprobado (${hits}/${mcTotal}).` : `Resultado: ${hits}/${mcTotal}.`;
+        }
         PyBook.nav?.renderSidebar?.();
       }}),
       el("button", { type: "button", class: "hub-btn", text: "Nuevo intento (mezclar opciones)", onclick: () => {
-        saveExamDraft(course, id, { seed: makeQuizSeed(), answers: {} });
+        saveExamDraft(course, id, { seed: makeQuizSeed(), answers: {}, evidence: "", checkedRubric: {} });
         renderExam(article, course, id);
       }}),
     ]));
+    shell.appendChild(submitNote);
     article.textContent = ""; article.appendChild(shell);
   }
 

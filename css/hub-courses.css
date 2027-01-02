@@ -38,6 +38,11 @@
 .hub-opt.is-correct { border-color: var(--viz-add); background: var(--viz-add-bg); }
 .hub-opt.is-wrong { border-color: var(--viz-del); background: var(--viz-del-bg); }
 .hub-fb { font-size: 0.88rem; padding: 0.55rem 0.75rem; border-radius: 7px; border: 1px solid var(--border); background: var(--callout-bg); }
+.hub-textarea { width: 100%; box-sizing: border-box; border: 1px solid var(--control-border); border-radius: 8px; padding: 0.55rem 0.7rem; background: var(--bg); color: var(--fg); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.84rem; line-height: 1.45; min-height: 6rem; resize: vertical; }
+.hub-textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hub-rubric-list { display: flex; flex-direction: column; gap: 0.45rem; }
+.hub-rubric-row { display: flex; align-items: flex-start; gap: 0.55rem; padding: 0.5rem 0.65rem; border: 1px solid var(--border); border-radius: 7px; background: var(--bg); font-size: 0.88rem; cursor: pointer; }
+.hub-rubric-row input[type="checkbox"] { margin-top: 0.2rem; accent-color: var(--accent); flex-shrink: 0; }
 .hub-details summary { cursor: pointer; font-weight: 600; font-size: 0.86rem; color: var(--accent-link); }
 .hub-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.65rem; padding-top: 0.75rem; border-top: 1px solid var(--border); font-size: 0.9rem; }
 @media (max-width: 480px) {
