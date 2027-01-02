@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "dfbde129d8";
+const CACHE_VERSION = "b41d99e5f6";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -35,19 +35,20 @@ const PRECACHE_SHELL = [
   "css/pasos-idea.css?v=199046c3",
   "css/ui-shell.css?v=0d2752fd",
   "data/glossary.json",
-  "data/manifest.js?v=bdc3f1cd",
+  "data/manifest.js?v=c27dc880",
   "index.html",
   "js/app/certamen.js?v=6f159c1d",
   "js/app/html.js?v=0f1fdb13",
   "js/app/nav.js?v=13f63c9c",
   "js/app/progress.js?v=57fc7ff4",
-  "js/app/render.js?v=d5cd3f4f",
+  "js/app/render.js?v=ef0b80f7",
   "js/app/search.js?v=48432bcd",
   "js/app/theme.js?v=ce82f99a",
   "js/app/toast.js?v=220d1015",
   "js/lenguajes.js?v=2cc33c56",
   "js/loader.js?v=a8bf130f",
   "js/m2-l1-pilot.js?v=af3449aa",
+  "js/portada.js?v=c510dccc",
   "js/seo-redirect.js",
   "js/storage.js?v=43b3a06a",
   "js/ui-shell.js?v=bae6582c",
@@ -55,7 +56,7 @@ const PRECACHE_SHELL = [
   "optimizacion/data/caso-telematico.json",
   "optimizacion/data/encargos.json",
   "optimizacion/semiplano.svg",
-  "styles.css?v=a7529950"
+  "styles.css?v=e3f4ab5f"
 ];
 
 const OFFLINE_ENGLISH_ASSETS = [
@@ -594,7 +595,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/exercises/mod-9.js?v=305c02c7",
   "data/exercises/mportafolio.js?v=f8cdd7e7",
   "data/exercises/mweb.js?v=ee6193d6",
-  "data/intro.js?v=6c6604d9",
+  "data/intro.js?v=ea34d592",
   "data/mod0.js?v=96182f60",
   "data/mod10_part1.js?v=74560d2b",
   "data/mod10_part2.js?v=6919d99f",
@@ -631,7 +632,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod_portafolio.js?v=4ff98032",
   "data/mod_web.js?v=b01fa03f",
   "data/python-transfer.json",
-  "data/search-index.json?v=420a3652",
+  "data/search-index.json?v=d29f65ad",
   "data/solutions/mauto.js?v=fbfe1094",
   "data/solutions/mdatos.js?v=0f583876",
   "data/solutions/mdb.js?v=db6491f0",

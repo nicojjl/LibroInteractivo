@@ -806,7 +806,7 @@
     if (chapter.id !== "portada") {
       if (PyBook.glossary?.enhanceArticle) PyBook.glossary.enhanceArticle(els.article);
       else PyBook.ensureGlossary?.().then(() => { if (!signal.aborted) PyBook.glossary?.enhanceArticle?.(els.article); }).catch(() => {});
-    }
+    } else PyBook.enhancePortada?.();
     wireProjectReviewKit(els.article);
     PyBook.mexam?.enhanceExam?.(els.article, chapter.id);
     PyBook.progress.updateProgressUI();

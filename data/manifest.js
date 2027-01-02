@@ -1441,11 +1441,11 @@ window.BOOK_MANIFEST = {
       "widgets": [],
       "headings": [
         {
-          "id": "sec-portada-1",
+          "id": "portada-cursos-heading",
           "text": "Cursos disponibles"
         },
         {
-          "id": "sec-portada-2",
+          "id": "portada-ritmo-heading",
           "text": "Cómo estudiar a tu ritmo"
         }
       ]
@@ -8340,7 +8340,7 @@ window.BOOK_MANIFEST = {
     "data/exercises/mod-9.js": "305c02c7",
     "data/exercises/mportafolio.js": "f8cdd7e7",
     "data/exercises/mweb.js": "ee6193d6",
-    "data/intro.js": "6c6604d9",
+    "data/intro.js": "ea34d592",
     "data/mod0.js": "96182f60",
     "data/mod10_part1.js": "74560d2b",
     "data/mod10_part2.js": "6919d99f",
@@ -8376,7 +8376,7 @@ window.BOOK_MANIFEST = {
     "data/mod_evaluacion.js": "c0dc8c1e",
     "data/mod_portafolio.js": "4ff98032",
     "data/mod_web.js": "b01fa03f",
-    "data/search-index.json": "420a3652",
+    "data/search-index.json": "d29f65ad",
     "data/solutions/mauto.js": "fbfe1094",
     "data/solutions/mdatos.js": "0f583876",
     "data/solutions/mdb.js": "db6491f0",
