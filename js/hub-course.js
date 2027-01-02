@@ -11,6 +11,8 @@
   };
   const modCache = new Map();
   const examCache = new Map();
+  let linuxLabsCache = null;
+  const LINUX_LABS_ID = "linux-laboratorios";
 
   const pKey = (c) => `pybook_${c}_progress_v1`;
   const sKey = (c) => `pybook_${c}_state_v1`;
@@ -121,6 +123,24 @@
     return data;
   }
 
+  async function ensureLinuxLabs() {
+    if (linuxLabsCache) return linuxLabsCache;
+    const files = [
+      ["practica", "linux/data/practica-integradora.json"],
+      ["w1", "linux/data/laboratorios/w1-terminal-local.json"],
+      ["w3", "linux/data/laboratorios/w3-usuarios-permisos-systemd.json"],
+      ["w4", "linux/data/laboratorios/w4-redes-contenedores.json"],
+    ];
+    const out = {};
+    await Promise.all(files.map(async ([k, f]) => {
+      const r = await fetch(f);
+      if (!r.ok) throw new Error(`HTTP ${r.status} al cargar ${f}`);
+      out[k] = await r.json();
+    }));
+    linuxLabsCache = out;
+    return linuxLabsCache;
+  }
+
   function renderOutline(course, catalog) {
     const { html, raw } = PyBook;
     if (!catalog?.modules) return raw("");
@@ -143,7 +163,10 @@
     const finPassed = finRec?.passed === true && finRec?.status === "passed";
     const finLabel = finPassed ? "Certamen final ✓" : finRec?.status === "pending_review" ? "Certamen final (en revisión)" : "Certamen final";
     const fin = fId ? html`<li class="nav-chapter-row ${cur === fId ? "active" : ""} ${finPassed ? "done" : ""}"><div class="nav-row"><a href="#${fId}" class="nav-label" data-id="${fId}">${finLabel}</a></div></li>` : "";
-    return html`${w}${mods}${fin}`;
+    const labsRow = course === "linux"
+      ? html`<li class="nav-chapter-row ${cur === LINUX_LABS_ID ? "active" : ""}"><div class="nav-row"><a href="#${LINUX_LABS_ID}" class="nav-label" data-id="${LINUX_LABS_ID}">Incidentes y laboratorios</a></div></li>`
+      : "";
+    return html`${w}${mods}${labsRow}${fin}`;
   }
 
   // --- Widgets específicos verificables ---
@@ -227,6 +250,7 @@
       el("p", { text: catalog.description || "" }),
       el("div", { class: "hub-row" }, [
         el("a", { href: `#${catalog.modules[0].lessons[0].id}`, class: "hub-btn hub-btn-primary", text: "Empezar M01·C1" }),
+        course === "linux" ? el("a", { href: `#${LINUX_LABS_ID}`, class: "hub-btn", text: "Incidentes y laboratorios" }) : null,
         catalog.finalExamId ? el("a", { href: `#${catalog.finalExamId}`, class: "hub-btn", text: "Certamen final" }) : null,
       ]),
       el("div", { class: "hub-row", style: "margin-top:0.75rem;" }, [el("span", { class: "hub-pill", text: `${count}/${lessons.length} clases completadas` })]),
@@ -594,6 +618,130 @@
     article.appendChild(shell);
   }
 
+  async function renderLinuxLabsPage(article) {
+    const labs = await ensureLinuxLabs();
+    const st = getState("linux");
+    const labNotes = st.labNotes && typeof st.labNotes === "object" ? { ...st.labNotes } : {};
+    const saveNote = (key, val) => {
+      const cur = getState("linux");
+      cur.labNotes = cur.labNotes && typeof cur.labNotes === "object" ? cur.labNotes : {};
+      cur.labNotes[key] = val;
+      saveState("linux", cur);
+    };
+    const shell = el("div", { class: "hub-shell" });
+    shell.appendChild(el("section", { class: "hub-hero" }, [
+      el("p", { class: "hub-kicker", text: "Operación reproducible · datos sintéticos" }),
+      el("h1", { text: labs.practica.title || "Incidentes y laboratorios Linux" }),
+      el("p", { text: "Entornos locales reproducibles (contenedor desechable, WSL o /tmp) con tres incidentes propios: permisos, disco lleno y servicio detenido. Escribe hipótesis, verificación, ajuste y evidencia de recuperación antes de revelar la pauta." }),
+      el("div", { class: "hub-row" }, [
+        el("span", { class: "hub-pill", text: "3 formas de incidente + 3 laboratorios" }),
+        el("a", { href: "#linux-examen-final", class: "hub-btn", text: "Ir al certamen final" }),
+      ]),
+    ]));
+
+    // 3 incidentes (practica-integradora.json)
+    const incSec = el("section", { class: "hub-sec", "data-linux-incidents": "practica" }, [
+      el("h2", { text: "Tres incidentes operativos (NexoAPI)" }),
+    ]);
+    for (const f of labs.practica.forms || []) {
+      const card = el("div", { class: "hub-card", "data-linux-form": f.id });
+      card.append(
+        el("h3", { text: `${f.id.toUpperCase()} · ${f.incident}` }),
+        el("p", { style: "margin:0;", text: `Síntoma: ${f.symptom}` }),
+      );
+      const taId = `linux-note-${f.id}`;
+      const ta = el("textarea", {
+        id: taId,
+        class: "hub-textarea",
+        rows: 4,
+        "data-linux-note": f.id,
+        placeholder: "Hipótesis, comando de verificación, ajuste mínimo seguro y prueba de recuperación...",
+      });
+      ta.value = String(labNotes[f.id] || "");
+      ta.addEventListener("input", () => saveNote(f.id, ta.value));
+      card.append(el("label", { for: taId, style: "font-weight:700;font-size:0.86rem;", text: "Tu diagnóstico y evidencia (pendiente de revisión humana)" }), ta);
+      card.appendChild(el("details", { class: "hub-details" }, [
+        el("summary", { text: "Ver diagnóstico esperado, fix seguro y evidencia de recuperación" }),
+        el("p", { style: "margin:0.35rem 0;", text: `Diagnóstico: ${f.expectedDiagnosis}` }),
+        el("pre", { class: "hub-code", text: f.safeFix }),
+        el("p", { style: "margin:0.35rem 0 0;", text: `Verificación: ${f.recoveryEvidence}` }),
+      ]));
+      incSec.appendChild(card);
+    }
+    shell.appendChild(incSec);
+
+    // W1 terminal local
+    const w1 = labs.w1;
+    const w1Sec = el("section", { class: "hub-sec", "data-linux-lab-card": w1.id }, [
+      el("h2", { text: w1.title }),
+      el("div", { class: "hub-callout", text: `${w1.environmentModes?.webReadable || ""} · ${w1.environmentModes?.requiresLocalEnv || ""}` }),
+      el("pre", { class: "hub-code", text: `Contenedor: ${w1.disposableEnvSetup?.containerOption}\nWSL/Bash: ${w1.disposableEnvSetup?.wslOption}\nReinicio limpio: ${w1.disposableEnvSetup?.reset}` }),
+    ]);
+    const w1Wrap = el("div", { class: "hub-table-wrap" }), w1Tbl = el("table", { class: "hub-table" });
+    w1Tbl.appendChild(el("thead", {}, [el("tr", {}, ["Paso", "Modo", "Comandos", "Comprobación"].map((h) => el("th", { text: h })))]));
+    const w1Body = el("tbody");
+    (w1.steps || []).forEach((s) => w1Body.appendChild(el("tr", {}, [
+      el("td", { text: s.task }),
+      el("td", { text: s.mode }),
+      el("td", {}, [el("code", { text: (s.commands || []).join(" ; ") })]),
+      el("td", {}, [el("code", { text: s.verificationCheck || "" })]),
+    ])));
+    w1Tbl.appendChild(w1Body); w1Wrap.appendChild(w1Tbl); w1Sec.appendChild(w1Wrap);
+    shell.appendChild(w1Sec);
+
+    // W3 SGID y systemd (normal vs root)
+    const w3 = labs.w3;
+    const w3Sec = el("section", { class: "hub-sec", "data-linux-lab-card": w3.id }, [
+      el("h2", { text: w3.title }),
+      el("p", { style: "margin:0;", text: w3.environmentNote || "" }),
+      el("div", { class: "hub-callout", text: `${w3.sharedFolder?.path} (${w3.sharedFolder?.mode} ${w3.sharedFolder?.owner}:${w3.sharedFolder?.group}) — ${w3.sharedFolder?.whySgid || ""}` }),
+    ]);
+    const w3Wrap = el("div", { class: "hub-table-wrap" }), w3Tbl = el("table", { class: "hub-table" });
+    w3Tbl.appendChild(el("thead", {}, [el("tr", {}, ["Comando", "Privilegio", "Propósito"].map((h) => el("th", { text: h })))]));
+    const w3Body = el("tbody");
+    (w3.operations || []).forEach((op) => w3Body.appendChild(el("tr", {}, [
+      el("td", {}, [el("code", { text: op.cmd })]),
+      el("td", { text: op.requiresRoot ? "Administrador (root/sudo)" : "Usuario normal" }),
+      el("td", { text: op.purpose }),
+    ])));
+    w3Tbl.appendChild(w3Body); w3Wrap.appendChild(w3Tbl); w3Sec.appendChild(w3Wrap);
+    w3Sec.appendChild(el("details", { class: "hub-card hub-details" }, [
+      el("summary", { text: "Ver unidad systemd endurecida (/etc/systemd/system/nexoapi.service)" }),
+      el("pre", { class: "hub-code", text: w3.systemdUnit?.content || "" }),
+    ]));
+    shell.appendChild(w3Sec);
+
+    // W4 redes y contenedores
+    const w4 = labs.w4;
+    const w4Sec = el("section", { class: "hub-sec", "data-linux-lab-card": w4.id }, [
+      el("h2", { text: w4.title }),
+      el("p", { style: "margin:0;", text: w4.environmentNote || "" }),
+    ]);
+    (w4.cases || []).forEach((c) => {
+      const card = el("div", { class: "hub-card" }, [
+        el("h3", { text: `${c.layer} · ${c.id}` }),
+        el("p", { style: "margin:0;", text: c.symptom }),
+        el("pre", { class: "hub-code", text: `$ ${c.observationCmd}\n${c.sampleOutput}` }),
+      ]);
+      const nId = `linux-net-${c.id}`;
+      const ta = el("textarea", { id: nId, class: "hub-textarea", rows: 3, "data-linux-note": c.id, placeholder: "Identifica la capa, cita la línea clave y propón la corrección mínima..." });
+      ta.value = String(labNotes[c.id] || "");
+      ta.addEventListener("input", () => saveNote(c.id, ta.value));
+      card.append(el("label", { for: nId, style: "font-weight:700;font-size:0.84rem;", text: "Tu diagnóstico" }), ta);
+      card.appendChild(el("details", { class: "hub-details" }, [
+        el("summary", { text: "Ver causa raíz, corrección y verificación" }),
+        el("p", { style: "margin:0.3rem 0;", text: `Causa: ${c.rootCause}` }),
+        el("p", { style: "margin:0.3rem 0;", text: `Fix: ${c.fix}` }),
+        el("pre", { class: "hub-code", text: c.verifyCmd }),
+      ]));
+      w4Sec.appendChild(card);
+    });
+    shell.appendChild(w4Sec);
+
+    article.textContent = "";
+    article.appendChild(shell);
+  }
+
   async function renderHubRoute(id, token) {
     if (/^elec-/.test(id || "")) {
       await loadCss("css/hub-courses.css");
@@ -618,6 +766,8 @@
     const routes = flatRoutes(catalog);
     if (id === catalog.welcomeId) {
       setTopbar(catalog.title); setPrevNext(null, routes[0]); renderWelcome(article, course, catalog);
+    } else if (id === LINUX_LABS_ID && course === "linux") {
+      setTopbar("Incidentes y laboratorios · Linux"); setPrevNext(null, { id: catalog.finalExamId, title: "Certamen final" }); await renderLinuxLabsPage(article);
     } else if (id === catalog.finalExamId || /-m\d+-examen$/.test(id)) {
       const idx = routes.findIndex((r) => r.id === id);
       setTopbar(id === catalog.finalExamId ? `Certamen final · ${COURSE_NAMES[course]}` : `Examen · ${COURSE_NAMES[course]}`);

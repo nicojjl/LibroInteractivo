@@ -80,6 +80,17 @@ try {
   assert.doesNotMatch(await page.textContent("#hub-exam-status"), /Aprobado/i);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false, "Overflow linux-m01-examen");
 
+  // Incidentes y laboratorios Linux (3 incidentes + W1 + W3 + W4) con persistencia
+  await page.goto(`${baseUrl}#linux-laboratorios`, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector('[data-linux-incidents="practica"]');
+  assert.equal(await page.locator("[data-linux-form]").count(), 3, "Deben mostrarse los 3 incidentes NexoAPI");
+  assert.equal(await page.locator("[data-linux-lab-card]").count(), 3, "Deben mostrarse los 3 laboratorios Linux (W1, W3, W4)");
+  await page.fill('[data-linux-note="forma-a"]', "EACCES por 0600 root:root; corregir a 640 root:nexo");
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.waitForSelector('[data-linux-note="forma-a"]');
+  assert.match(await page.inputValue('[data-linux-note="forma-a"]'), /640 root:nexo/, "Nota de incidente debe persistir");
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false, "Overflow linux-laboratorios");
+
   assert.deepEqual(bad404, [], `Respuestas 404 inesperadas: ${bad404.join("\n")}`);
   assert.deepEqual(errors, [], errors.join("\n"));
   console.log("✅ test-cursos-hub.mjs Chromium OK (Linux pista, enlace antiguo #elec-m01-l1 muestra aviso de retiro, 0 404, 390px sin overflow, 0 errores).");
