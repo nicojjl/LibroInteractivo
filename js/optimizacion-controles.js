@@ -260,6 +260,16 @@
                             <label class="opt-prep-option"><input type="checkbox" data-ctrl-self value="${index}"> ${criterion}</label>
                           `)}
                         </fieldset>
+                        ${q.desarrollo.erroresPlausibles?.length ? html`
+                          <div class="opt-prep-feedback is-warn" data-ctrl-diag-errors style="margin-top:0.5rem;">
+                            <strong>Errores plausibles para contrastar (unidades y dominio):</strong>
+                            <ul style="margin:0.35rem 0 0;padding-left:1.25rem;">
+                              ${q.desarrollo.erroresPlausibles.map((ep) => html`
+                                <li><strong>${ep.tipo}:</strong> <code>${ep.modelo}</code> — ${ep.diagnostico}</li>
+                              `)}
+                            </ul>
+                          </div>
+                        ` : ""}
                       </details>
                     ` : html`<fieldset class="opt-prep-fieldset">
                       <legend class="sr-only">Alternativas para ${q.id}</legend>

@@ -122,7 +122,19 @@
                 "Escribo una cota superior por recurso con sus consumos y capacidades. Agrego un piso sobre la expresión del consumo de montaje, igual a la mitad de su capacidad, sin quitar la cota superior."
               ],
               "extension": "Formula además una variante donde el recurso de montaje no pueda bajar de la mitad de su capacidad. Conserva el tope original.",
-              "referenciaExtension": "La variante agrega consumo de montaje ≥ capacidad de montaje/2; no sustituye el máximo."
+              "referenciaExtension": "La variante agrega consumo de montaje ≥ capacidad de montaje/2; no sustituye el máximo.",
+              "erroresPlausibles": [
+                {
+                  "tipo": "unidades",
+                  "modelo": "max Z = 15x_1 + 22x_2; 2x_1 + 3x_2 <= 3600, x_1 + 2x_2 <= 35; x >= 0",
+                  "diagnostico": "Inconsistencia dimensional: 60 h de montaje se convirtieron a 3600 minutos, pero los coeficientes (2 h y 3 h) quedaron en horas. Todas las cantidades de una misma restricción deben compartir unidad."
+                },
+                {
+                  "tipo": "dominio",
+                  "modelo": "max Z = 15x_1 + 22x_2; 2x_1 + 3x_2 <= 60, x_1 + 2x_2 <= 35; x_1, x_2 ∈ ℝ (sin x >= 0)",
+                  "diagnostico": "Error de dominio: omitir la no negatividad x_1, x_2 >= 0 permite fabricar cantidades negativas y distorsiona ficticiamente la región factible."
+                }
+              ]
             }
           },
           {
@@ -517,7 +529,19 @@
                 "Escribo una cota superior por recurso con sus consumos y capacidades. Agrego un piso sobre la expresión del consumo de montaje, igual a la mitad de su capacidad, sin quitar la cota superior."
               ],
               "extension": "Formula además una variante donde el recurso de montaje no pueda bajar de la mitad de su capacidad. Conserva el tope original.",
-              "referenciaExtension": "La variante agrega consumo de montaje ≥ capacidad de montaje/2; no sustituye el máximo."
+              "referenciaExtension": "La variante agrega consumo de montaje ≥ capacidad de montaje/2; no sustituye el máximo.",
+              "erroresPlausibles": [
+                {
+                  "tipo": "unidades",
+                  "modelo": "Se mezclan costos en miles de pesos ($/u) con presupuesto en pesos ($) en la misma cota.",
+                  "diagnostico": "Error de unidades: los coeficientes del lado izquierdo y la cota del lado derecho deben expresarse en la misma escala monetaria."
+                },
+                {
+                  "tipo": "dominio",
+                  "modelo": "Se omite x_i >= 0 o la integridad cuando las unidades físicas son indivisibles.",
+                  "diagnostico": "Error de dominio: un modelo lineal continuo puede aceptar negativos o fracciones imposibles si no declaras explícitamente el dominio."
+                }
+              ]
             }
           },
           {
