@@ -39,17 +39,25 @@
     st.examDrafts = st.examDrafts && typeof st.examDrafts === "object" ? st.examDrafts : {};
     const cur = st.examDrafts[examId];
     if (cur && typeof cur.seed === "string" && cur.seed) {
-      return { seed: cur.seed, answers: cur.answers && typeof cur.answers === "object" ? { ...cur.answers } : {} };
+      return {
+        seed: cur.seed,
+        answers: cur.answers && typeof cur.answers === "object" ? { ...cur.answers } : {},
+        written: cur.written && typeof cur.written === "object" ? { ...cur.written } : {},
+      };
     }
-    const fresh = { seed: makeQuizSeed(), answers: {} };
+    const fresh = { seed: makeQuizSeed(), answers: {}, written: {} };
     st.examDrafts[examId] = fresh;
     saveState(st);
-    return { seed: fresh.seed, answers: {} };
+    return { seed: fresh.seed, answers: {}, written: {} };
   }
   function saveExamDraft(examId, draft) {
     const st = getState();
     st.examDrafts = st.examDrafts && typeof st.examDrafts === "object" ? st.examDrafts : {};
-    st.examDrafts[examId] = { seed: draft.seed, answers: { ...(draft.answers || {}) } };
+    st.examDrafts[examId] = {
+      seed: draft.seed,
+      answers: { ...(draft.answers || {}) },
+      written: { ...(draft.written || {}) },
+    };
     saveState(st);
   }
 
@@ -205,8 +213,14 @@
     const w = html`<li class="nav-chapter-row ${cur === WELCOME_ID ? "active" : ""}"><div class="nav-row"><a href="#${WELCOME_ID}" class="nav-label" data-id="${WELCOME_ID}">Inicio · Algoritmos y datos</a></div></li>`;
     const mods = catalog.modules.map((m) => {
       const ls = m.lessons.map((l) => html`<li class="nav-chapter-row ${cur === l.id ? "active" : ""} ${done.has(l.id) ? "done" : ""}"><div class="nav-row"><a href="#${l.id}" class="nav-label" data-id="${l.id}">${l.code} · ${l.title}</a></div></li>`);
-      const passed = st.exams?.[m.examId]?.passed;
-      const ex = html`<li class="nav-chapter-row ${cur === m.examId ? "active" : ""} ${passed ? "done" : ""}"><div class="nav-row"><a href="#${m.examId}" class="nav-label" data-id="${m.examId}">Examen ${m.code}${passed ? " ✓" : ""}</a></div></li>`;
+      const exRec = st.exams?.[m.examId];
+      const passed = exRec?.passed === true && exRec?.status === "passed";
+      const exLabel = passed
+        ? `Examen ${m.code} ✓`
+        : exRec?.status === "pending_review"
+          ? `Examen ${m.code} (en revisión)`
+          : `Examen ${m.code}`;
+      const ex = html`<li class="nav-chapter-row ${cur === m.examId ? "active" : ""} ${passed ? "done" : ""}"><div class="nav-row"><a href="#${m.examId}" class="nav-label" data-id="${m.examId}">${exLabel}</a></div></li>`;
       return html`<li class="nav-group is-expanded" data-node-id="aed-group-${m.id}"><div class="nav-row is-module"><span class="nav-label"><strong>${m.code} · ${m.title}</strong></span></div><ul class="nav-list nav-children">${ls}${ex}</ul></li>`;
     });
     const fin = html`<li class="nav-chapter-row ${cur === FINAL_EXAM_ID ? "active" : ""}"><div class="nav-row"><a href="#${FINAL_EXAM_ID}" class="nav-label" data-id="${FINAL_EXAM_ID}">Certamen final AED</a></div></li>`;
@@ -233,7 +247,13 @@
       grid.appendChild(el("article", { class: "aed-card" }, [
         el("h3", { text: `${m.code} · ${m.title}` }),
         el("p", { text: m.summary }),
-        el("div", { class: "aed-meta" }, [st.exams?.[m.examId]?.passed ? el("span", { class: "aed-pill", text: "Examen ✓" }) : el("span", { class: "aed-pill", text: `${m.lessons.filter((l) => done.has(l.id)).length}/${m.lessons.length} clases` })]),
+        el("div", { class: "aed-meta" }, [
+          st.exams?.[m.examId]?.status === "pending_review"
+            ? el("span", { class: "aed-pill", text: "En revisión" })
+            : (st.exams?.[m.examId]?.passed === true && st.exams?.[m.examId]?.status === "passed"
+              ? el("span", { class: "aed-pill", text: "Examen ✓" })
+              : el("span", { class: "aed-pill", text: `${m.lessons.filter((l) => done.has(l.id)).length}/${m.lessons.length} clases` })),
+        ]),
         el("div", { class: "aed-links" }, [...m.lessons.map((l) => el("a", { href: `#${l.id}`, text: l.code })), el("a", { href: `#${m.examId}`, text: "Examen" })]),
       ]));
     }
@@ -401,16 +421,45 @@
     const exam = data.exams.find((e) => e.id === id);
     if (!exam) { article.textContent = "Examen no encontrado."; return; }
     const st = getState();
+    const openTasks = [
+      exam.traceTask ? { key: "trace", label: "Traza manual", prompt: exam.traceTask, mono: false } : null,
+      exam.justificationTask ? { key: "justification", label: "Justificación", prompt: exam.justificationTask, mono: false } : null,
+      exam.implementationTask ? { key: "implementation", label: "Implementación", prompt: exam.implementationTask, mono: true } : null,
+    ].filter(Boolean);
+    const hasOpenTasks = openTasks.length > 0;
+    const prevRec = st.exams?.[id] || null;
+    const mcTotal = exam.questions.length;
+
+    const getStatusText = (rec) => {
+      if (!rec) return "Pendiente";
+      if (hasOpenTasks) {
+        if (rec.status === "pending_review") return "En revisión · pendiente de revisión humana";
+        if (rec.status === "incomplete") return "Desarrollo pendiente";
+        return "Desarrollo pendiente (intento previo solo alternativa)";
+      }
+      return rec.passed ? `Aprobado ✓ (${rec.hits}/${rec.total})` : `${rec.hits}/${rec.total}`;
+    };
+
+    const getMcText = (rec) => {
+      if (!rec) return null;
+      const h = typeof rec.mcHits === "number" ? rec.mcHits : rec.hits;
+      const t = typeof rec.mcTotal === "number" ? rec.mcTotal : rec.total;
+      if (typeof h !== "number" || typeof t !== "number") return null;
+      return `Alternativas: ${h}/${t}`;
+    };
+
     const shell = el("div", { class: "aed-shell" });
-    const pill = el("span", { class: "aed-pill", text: st.exams?.[id]?.passed ? "Aprobado ✓" : "Pendiente" });
+    const pill = el("span", { class: "aed-pill", id: "aed-exam-status", text: getStatusText(prevRec) });
+    const mcPill = el("span", { class: "aed-pill", id: "aed-exam-mc-status", text: getMcText(prevRec) || "", hidden: !getMcText(prevRec) });
     shell.appendChild(el("section", { class: "aed-hero" }, [
       el("p", { class: "aed-kicker", text: exam.isFinal ? "Certamen de elección y justificación" : `Examen ${exam.moduleCode}` }),
       el("h1", { text: exam.title }),
       el("p", { text: exam.description }),
-      el("div", { class: "aed-meta" }, [pill]),
+      el("div", { class: "aed-meta" }, [pill, mcPill]),
     ]));
     const draft = ensureExamDraft(id);
     const chosen = draft.answers;
+    const written = draft.written || {};
     exam.questions.forEach((q, qi) => {
       const qKey = q.id || String(qi);
       const card = el("div", { class: "aed-quiz-card", "data-aed-q": qKey });
@@ -446,22 +495,80 @@
       });
       card.append(opts, fb); shell.appendChild(card);
     });
+    if (hasOpenTasks) {
+      const devSec = el("section", { class: "aed-section", "data-aed-dev-section": id }, [
+        el("h2", { text: "Parte de desarrollo (revisión humana)" }),
+        el("div", { class: "aed-callout", text: "Las alternativas se verifican automáticamente; la traza, la justificación y la implementación requieren respuesta escrita y revisión humana. Responder solo la alternativa no aprueba este examen." }),
+      ]);
+      openTasks.forEach((task) => {
+        const taId = `aed-task-${id}-${task.key}`;
+        const ta = el("textarea", {
+          id: taId,
+          class: `aed-textarea${task.mono ? " is-mono" : ""}`,
+          rows: task.mono ? 6 : 4,
+          "data-aed-task": task.key,
+          placeholder: task.mono ? "Escribe tu implementación o pseudocódigo y los casos de prueba..." : "Escribe tu respuesta paso a paso...",
+        });
+        ta.value = String(written[task.key] || "");
+        ta.addEventListener("input", () => {
+          written[task.key] = ta.value;
+          draft.written = written;
+          saveExamDraft(id, draft);
+        });
+        devSec.appendChild(el("div", { class: "aed-quiz-card", "data-aed-task-card": task.key }, [
+          el("label", { for: taId, style: "font-weight:700;", text: task.label }),
+          el("p", { style: "margin:0;color:var(--fg-muted);", text: task.prompt }),
+          ta,
+        ]));
+      });
+      shell.appendChild(devSec);
+    }
     if (exam.tradeoffNote) {
       shell.appendChild(el("details", { class: "aed-card aed-details" }, [el("summary", { text: "Soluciones alternativas y justificación de costos" }), el("p", { style: "margin:0.4rem 0 0;", text: exam.tradeoffNote })]));
     }
+    const submitNote = el("div", { class: "aed-feedback", id: "aed-exam-submit-msg", role: "status", "aria-live": "polite", hidden: true });
     shell.appendChild(el("div", { class: "aed-btn-row" }, [
       el("button", { type: "button", class: "aed-btn aed-btn-primary", text: "Registrar resultado", onclick: () => {
         const hits = exam.questions.filter((q, qi) => chosen[q.id || String(qi)] === q.answer).length;
-        const passed = hits === exam.questions.length;
-        const cur = getState(); cur.exams = cur.exams || {}; cur.exams[id] = { passed, hits, total: exam.questions.length, seed: draft.seed, answers: { ...chosen } }; saveState(cur);
-        pill.textContent = passed ? `Aprobado ✓ (${hits}/${exam.questions.length})` : `${hits}/${exam.questions.length}`;
+        const mcPassed = hits === mcTotal;
+        const missingTasks = openTasks.filter((t) => !String(written[t.key] || "").trim());
+        const writtenComplete = missingTasks.length === 0;
+        const passed = !hasOpenTasks && mcPassed;
+        const status = hasOpenTasks ? (writtenComplete ? "pending_review" : "incomplete") : (passed ? "passed" : "incomplete");
+        const rec = {
+          passed,
+          status,
+          hits,
+          total: mcTotal,
+          mcHits: hits,
+          mcTotal,
+          mcPassed,
+          writtenComplete,
+          seed: draft.seed,
+          answers: { ...chosen },
+          written: { ...written },
+          updatedAt: new Date().toISOString(),
+        };
+        const cur = getState(); cur.exams = cur.exams || {}; cur.exams[id] = rec; saveState(cur);
+        pill.textContent = getStatusText(rec);
+        mcPill.textContent = getMcText(rec) || "";
+        mcPill.hidden = !mcPill.textContent;
+        submitNote.hidden = false;
+        if (hasOpenTasks) {
+          submitNote.textContent = writtenComplete
+            ? `Intento guardado: alternativas ${hits}/${mcTotal}. Desarrollo enviado; estado pendiente de revisión humana (aún no aprobado).`
+            : `Alternativas verificadas: ${hits}/${mcTotal}. Falta completar: ${missingTasks.map((t) => t.label).join(", ")}. Este examen no se aprueba solo con la alternativa.`;
+        } else {
+          submitNote.textContent = passed ? `Aprobado (${hits}/${mcTotal}).` : `Resultado: ${hits}/${mcTotal}.`;
+        }
         PyBook.nav?.renderSidebar?.();
       }}),
       el("button", { type: "button", class: "aed-btn", text: "Nuevo intento (mezclar opciones)", onclick: () => {
-        saveExamDraft(id, { seed: makeQuizSeed(), answers: {} });
+        saveExamDraft(id, { seed: makeQuizSeed(), answers: {}, written: {} });
         renderExam(article, id);
       }}),
     ]));
+    shell.appendChild(submitNote);
     article.textContent = ""; article.appendChild(shell);
   }
 

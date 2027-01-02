@@ -91,6 +91,25 @@ try {
   assert.match(await page.textContent('[data-aed-widget="graph-bfs-dfs"] .aed-status'), /BFS · Paso 2\/6/);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false);
 
+  // Examen M01: no debe aprobar solo con alternativa; exige tareas de desarrollo y persiste borrador
+  await page.goto(`${baseUrl}#aed-m01-examen`, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector('[data-aed-dev-section="aed-m01-examen"]');
+  assert.equal(await page.locator("[data-aed-task]").count(), 3, "Deben existir 3 áreas de desarrollo (traza, justificación, implementación)");
+  await page.locator('.aed-quiz-card[data-aed-q] button[data-opt-id="a"]').click();
+  await page.getByRole("button", { name: "Registrar resultado" }).click();
+  assert.doesNotMatch(await page.textContent("#aed-exam-status"), /Aprobado/i, "No debe marcar Aprobado solo por alternativa");
+  assert.match(await page.textContent("#aed-exam-mc-status"), /Alternativas: 1\/1/);
+  await page.fill('[data-aed-task="trace"]', "n=1:0, n=4:6, n=8:28");
+  await page.fill('[data-aed-task="justification"]', "c1=3, c2=10, n0=1");
+  await page.fill('[data-aed-task="implementation"]', "def count_pairs(n): return n*(n-1)//2");
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.waitForSelector('[data-aed-task="trace"]');
+  assert.equal(await page.inputValue('[data-aed-task="trace"]'), "n=1:0, n=4:6, n=8:28", "Borrador de traza debe persistir");
+  await page.getByRole("button", { name: "Registrar resultado" }).click();
+  assert.match(await page.textContent("#aed-exam-status"), /pendiente de revisión humana/i);
+  assert.doesNotMatch(await page.textContent("#aed-exam-status"), /Aprobado/i);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false, "Overflow en #aed-m01-examen a 390px");
+
   if (process.env.SAVE_AED_SHOTS) {
     fs.mkdirSync(process.env.SAVE_AED_SHOTS, { recursive: true });
     await page.screenshot({ path: path.join(process.env.SAVE_AED_SHOTS, "aed-grafo-390.png"), fullPage: true });

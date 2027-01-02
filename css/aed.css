@@ -38,6 +38,9 @@
 .aed-quiz-opt.is-correct { border-color: var(--viz-add); background: var(--viz-add-bg); }
 .aed-quiz-opt.is-wrong { border-color: var(--viz-del); background: var(--viz-del-bg); }
 .aed-feedback { font-size: 0.88rem; padding: 0.55rem 0.75rem; border-radius: 7px; border: 1px solid var(--border); background: var(--callout-bg); }
+.aed-textarea { width: 100%; box-sizing: border-box; border: 1px solid var(--control-border); border-radius: 8px; padding: 0.55rem 0.7rem; background: var(--bg); color: var(--fg); font-family: inherit; font-size: 0.9rem; line-height: 1.45; min-height: 5.5rem; resize: vertical; }
+.aed-textarea.is-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.84rem; }
+.aed-textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .aed-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.65rem; padding-top: 0.75rem; border-top: 1px solid var(--border); font-size: 0.9rem; }
 .aed-details summary { cursor: pointer; font-weight: 600; font-size: 0.88rem; color: var(--accent-link); }
 @media (max-width: 480px) {
