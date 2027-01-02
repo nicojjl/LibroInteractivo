@@ -193,6 +193,63 @@
         buildCard({ heading: "2 · Depuración", promptText: "Identifica qué falla en este fragmento y cómo corregirlo:", codeText: item.debug.buggy, solutionNode: debugSol }),
         buildCard({ heading: "3 · Implementación con casos borde", promptText: item.implement.prompt, hints: item.implement.hints || [], solutionNode: implSol })
       );
+
+      // Rúbrica separada: comportamiento, trazas y justificación de 2 casos de borde (revisión humana)
+      const justifCard = document.createElement("article");
+      justifCard.dataset.pyJustif = id;
+      justifCard.style.cssText = "margin-top:1rem;padding:1rem;border:1px solid var(--border);border-radius:10px;background:var(--bg);";
+      const jh = document.createElement("h3");
+      jh.style.margin = "0 0 0.4rem";
+      jh.textContent = "4 · Justificación de dos casos de borde y rúbrica (revisión humana)";
+      const jp = document.createElement("p");
+      jp.style.cssText = "margin:0 0 0.5rem;font-size:0.9rem;color:var(--fg-muted);";
+      jp.textContent = "El juez automático verifica comportamiento (salidas); tu traza manual y la justificación de dos casos borde (ej.: entrada vacía, límite inclusivo o aliasing) se evalúan por separado.";
+      const jKey = "pybook_certamen_justif_v1";
+      const readJ = () => {
+        const r = PyBook.storage?.get(jKey, null);
+        return r && typeof r === "object" && !Array.isArray(r) ? r : {};
+      };
+      const jTa = document.createElement("textarea");
+      jTa.rows = 3;
+      jTa.dataset.pyJustifInput = id;
+      jTa.style.cssText = "width:100%;box-sizing:border-box;padding:0.5rem 0.65rem;border:1px solid var(--control-border);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;";
+      jTa.placeholder = "Describe dos casos de borde, la salida esperada de cada uno y por qué una solución ingenua falla...";
+      jTa.value = String(readJ()[id] || "");
+      jTa.addEventListener("input", () => {
+        const cur = readJ();
+        cur[id] = jTa.value;
+        PyBook.storage?.set(jKey, cur);
+      }, { signal });
+      justifCard.append(jh, jp, jTa);
+      host.append(justifCard);
+
+      const pairs = transferCache?.pairsAB || [];
+      if (pairs.length && (id === "m1" || id === "m2" || id === "m3" || id === "m7")) {
+        const pCard = document.createElement("article");
+        pCard.dataset.pyPairsAb = id;
+        pCard.style.cssText = "margin-top:1rem;padding:1rem;border:1px solid var(--border);border-radius:10px;background:var(--bg);";
+        const ph = document.createElement("h3");
+        ph.style.margin = "0 0 0.5rem";
+        ph.textContent = "Pares de transferencia A/B (acumulación vacía, borde y referencias)";
+        pCard.append(ph);
+        pairs.forEach((pair) => {
+          const det = document.createElement("details");
+          det.style.marginTop = "0.45rem";
+          const sum = document.createElement("summary");
+          sum.style.cssText = "cursor:pointer;font-weight:600;color:var(--accent-link);";
+          sum.textContent = `${pair.topic} (Forma A vs Forma B)`;
+          const body = document.createElement("div");
+          body.style.cssText = "margin-top:0.35rem;font-size:0.88rem;";
+          const pa = document.createElement("p"); pa.textContent = `Forma A: ${pair.formA.prompt}`;
+          const pb = document.createElement("p"); pb.textContent = `Forma B: ${pair.formB.prompt}`;
+          const pe = document.createElement("p"); pe.style.color = "var(--fg-muted)"; pe.textContent = `Error frecuente: ${pair.commonError}`;
+          body.append(pa, pb, pe);
+          det.append(sum, body);
+          pCard.append(det);
+        });
+        host.append(pCard);
+      }
+
       syncMode();
       article.append(host);
     });
