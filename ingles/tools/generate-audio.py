@@ -24,25 +24,29 @@ VOICE_META = {
         "file": VOICE_DIR / "en_GB-alba-medium.onnx",
         "accent": "en-GB",
         "license": "CC BY 4.0",
-        "source": "rhasspy/piper-voices (en_GB/alba/medium)",
+        "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alba/medium",
+        "attribution": "rhasspy/piper-voices — en_GB/alba/medium (CC BY 4.0)",
     },
     "en_GB-cori-medium": {
         "file": VOICE_DIR / "en_GB-cori-medium.onnx",
         "accent": "en-GB",
         "license": "CC BY 4.0",
-        "source": "rhasspy/piper-voices (en_GB/cori/medium)",
+        "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/medium",
+        "attribution": "rhasspy/piper-voices — en_GB/cori/medium (CC BY 4.0)",
     },
     "en_US-joe-medium": {
         "file": VOICE_DIR / "en_US-joe-medium.onnx",
         "accent": "en-US",
-        "license": "CC0",
-        "source": "rhasspy/piper-voices (en_US/joe/medium)",
+        "license": "CC0 1.0",
+        "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/joe/medium",
+        "attribution": "rhasspy/piper-voices — en_US/joe/medium (CC0 1.0)",
     },
     "en_US-libritts_r-medium": {
         "file": VOICE_DIR / "en_US-libritts_r-medium.onnx",
         "accent": "en-US",
         "license": "CC BY 4.0",
-        "source": "rhasspy/piper-voices (en_US/libritts_r/medium)",
+        "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/libritts_r/medium",
+        "attribution": "rhasspy/piper-voices — en_US/libritts_r/medium (CC BY 4.0)",
     },
 }
 
@@ -204,16 +208,37 @@ def main():
         if tid.startswith("a2f-") or tid.startswith(("a1-", "b1-", "b2-", "c1-", "c2-")):
             selected.append(t)
 
+    engine = "Piper TTS (MIT) + ffmpeg subtle room ambience"
     manifest = {
-        "schemaVersion": 1,
-        "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
+        "schemaVersion": 2,
+        "engine": engine,
         "tracks": {},
+        "isTts": True,
+        "origin": "piper-tts-local",
+        "license": "MIT (motor Piper TTS); CC BY 4.0 / CC0 1.0 según modelo de voz (detalle por pista)",
+        "humanRecordingsStatus": (
+            "Pendiente: todas las pistas actuales son síntesis TTS local y se rotulan como TTS. "
+            "No se publican grabaciones humanas hasta contar con archivos verificados y permisos documentados."
+        ),
     }
 
     for idx, t in enumerate(selected, 1):
         tid = t["id"]
         out_mp3 = AUDIO_DIR / f"{tid}.mp3"
         meta = synthesize_track(t, loaded_voices, out_mp3)
+        models_meta = [
+            {
+                "model": v,
+                "accent": VOICE_META[v]["accent"],
+                "license": VOICE_META[v]["license"],
+                "source": VOICE_META[v]["source"],
+                "attribution": VOICE_META[v]["attribution"],
+            }
+            for v in meta["voices"]
+        ]
+        model_licenses = sorted({m["license"] for m in models_meta})
+        lic_label = f"MIT (Piper TTS) + {' / '.join(model_licenses)} ({'modelo de voz' if len(models_meta) == 1 else 'modelos de voz'})"
+        attr_parts = [f"{m['model']} [{m['license']}]" for m in models_meta]
         manifest["tracks"][tid] = {
             "id": tid,
             "level": t["level"],
@@ -223,6 +248,14 @@ def main():
             "voices": meta["voices"],
             "durationSec": meta["durationSec"],
             "ambient": "subtle-pink-noise-900hz",
+            "isTts": True,
+            "origin": "piper-tts-local",
+            "engine": engine,
+            "voiceModel": ", ".join(meta["voices"]),
+            "voiceModels": models_meta,
+            "attribution": f"Piper TTS ({', '.join(attr_parts)}) vía rhasspy/piper-voices; ambiente sutil con FFmpeg.",
+            "license": lic_label,
+            "humanRecordingStatus": "pending",
         }
         print(f"[{idx}/{len(selected)}] {tid}.mp3 ({meta['durationSec']}s, {out_mp3.stat().st_size // 1024} KB)")
 

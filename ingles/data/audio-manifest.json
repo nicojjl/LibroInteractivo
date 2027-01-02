@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
   "tracks": {
     "a2f-l1-1": {
@@ -18,7 +18,27 @@
       "ambient": "subtle-pink-noise-900hz",
       "isTts": true,
       "origin": "piper-tts-local",
-      "license": "MIT"
+      "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
+      "voiceModel": "en_GB-alba-medium, en_GB-cori-medium",
+      "voiceModels": [
+        {
+          "model": "en_GB-alba-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alba/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/alba/medium (CC BY 4.0)"
+        },
+        {
+          "model": "en_GB-cori-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/cori/medium (CC BY 4.0)"
+        }
+      ],
+      "attribution": "Piper TTS (en_GB-alba-medium [CC BY 4.0], en_GB-cori-medium [CC BY 4.0]) vía rhasspy/piper-voices; ambiente sutil con FFmpeg.",
+      "license": "MIT (Piper TTS) + CC BY 4.0 (modelos de voz)",
+      "humanRecordingStatus": "pending"
     },
     "a2f-l1-2": {
       "id": "a2f-l1-2",
@@ -36,7 +56,27 @@
       "ambient": "subtle-pink-noise-900hz",
       "isTts": true,
       "origin": "piper-tts-local",
-      "license": "MIT"
+      "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
+      "voiceModel": "en_GB-alba-medium, en_GB-cori-medium",
+      "voiceModels": [
+        {
+          "model": "en_GB-alba-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alba/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/alba/medium (CC BY 4.0)"
+        },
+        {
+          "model": "en_GB-cori-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/cori/medium (CC BY 4.0)"
+        }
+      ],
+      "attribution": "Piper TTS (en_GB-alba-medium [CC BY 4.0], en_GB-cori-medium [CC BY 4.0]) vía rhasspy/piper-voices; ambiente sutil con FFmpeg.",
+      "license": "MIT (Piper TTS) + CC BY 4.0 (modelos de voz)",
+      "humanRecordingStatus": "pending"
     },
     "a2f-l1-3": {
       "id": "a2f-l1-3",
@@ -54,7 +94,27 @@
       "ambient": "subtle-pink-noise-900hz",
       "isTts": true,
       "origin": "piper-tts-local",
-      "license": "MIT"
+      "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
+      "voiceModel": "en_GB-alba-medium, en_GB-cori-medium",
+      "voiceModels": [
+        {
+          "model": "en_GB-alba-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alba/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/alba/medium (CC BY 4.0)"
+        },
+        {
+          "model": "en_GB-cori-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/cori/medium (CC BY 4.0)"
+        }
+      ],
+      "attribution": "Piper TTS (en_GB-alba-medium [CC BY 4.0], en_GB-cori-medium [CC BY 4.0]) vía rhasspy/piper-voices; ambiente sutil con FFmpeg.",
+      "license": "MIT (Piper TTS) + CC BY 4.0 (modelos de voz)",
+      "humanRecordingStatus": "pending"
     },
     "a2f-l1-4": {
       "id": "a2f-l1-4",
@@ -72,7 +132,27 @@
       "ambient": "subtle-pink-noise-900hz",
       "isTts": true,
       "origin": "piper-tts-local",
-      "license": "MIT"
+      "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
+      "voiceModel": "en_GB-alba-medium, en_GB-cori-medium",
+      "voiceModels": [
+        {
+          "model": "en_GB-alba-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alba/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/alba/medium (CC BY 4.0)"
+        },
+        {
+          "model": "en_GB-cori-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/cori/medium (CC BY 4.0)"
+        }
+      ],
+      "attribution": "Piper TTS (en_GB-alba-medium [CC BY 4.0], en_GB-cori-medium [CC BY 4.0]) vía rhasspy/piper-voices; ambiente sutil con FFmpeg.",
+      "license": "MIT (Piper TTS) + CC BY 4.0 (modelos de voz)",
+      "humanRecordingStatus": "pending"
     },
     "a2f-l1-5": {
       "id": "a2f-l1-5",
@@ -90,7 +170,27 @@
       "ambient": "subtle-pink-noise-900hz",
       "isTts": true,
       "origin": "piper-tts-local",
-      "license": "MIT"
+      "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
+      "voiceModel": "en_GB-alba-medium, en_GB-cori-medium",
+      "voiceModels": [
+        {
+          "model": "en_GB-alba-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alba/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/alba/medium (CC BY 4.0)"
+        },
+        {
+          "model": "en_GB-cori-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/cori/medium (CC BY 4.0)"
+        }
+      ],
+      "attribution": "Piper TTS (en_GB-alba-medium [CC BY 4.0], en_GB-cori-medium [CC BY 4.0]) vía rhasspy/piper-voices; ambiente sutil con FFmpeg.",
+      "license": "MIT (Piper TTS) + CC BY 4.0 (modelos de voz)",
+      "humanRecordingStatus": "pending"
     },
     "a2f-l2": {
       "id": "a2f-l2",
@@ -107,7 +207,20 @@
       "ambient": "subtle-pink-noise-900hz",
       "isTts": true,
       "origin": "piper-tts-local",
-      "license": "MIT"
+      "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
+      "voiceModel": "en_GB-alba-medium",
+      "voiceModels": [
+        {
+          "model": "en_GB-alba-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alba/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/alba/medium (CC BY 4.0)"
+        }
+      ],
+      "attribution": "Piper TTS (en_GB-alba-medium [CC BY 4.0]) vía rhasspy/piper-voices; ambiente sutil con FFmpeg.",
+      "license": "MIT (Piper TTS) + CC BY 4.0 (modelo de voz)",
+      "humanRecordingStatus": "pending"
     },
     "a2f-l3": {
       "id": "a2f-l3",
@@ -125,7 +238,27 @@
       "ambient": "subtle-pink-noise-900hz",
       "isTts": true,
       "origin": "piper-tts-local",
-      "license": "MIT"
+      "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
+      "voiceModel": "en_GB-alba-medium, en_GB-cori-medium",
+      "voiceModels": [
+        {
+          "model": "en_GB-alba-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alba/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/alba/medium (CC BY 4.0)"
+        },
+        {
+          "model": "en_GB-cori-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/cori/medium (CC BY 4.0)"
+        }
+      ],
+      "attribution": "Piper TTS (en_GB-alba-medium [CC BY 4.0], en_GB-cori-medium [CC BY 4.0]) vía rhasspy/piper-voices; ambiente sutil con FFmpeg.",
+      "license": "MIT (Piper TTS) + CC BY 4.0 (modelos de voz)",
+      "humanRecordingStatus": "pending"
     },
     "a2f-l4-1": {
       "id": "a2f-l4-1",
@@ -142,7 +275,20 @@
       "ambient": "subtle-pink-noise-900hz",
       "isTts": true,
       "origin": "piper-tts-local",
-      "license": "MIT"
+      "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
+      "voiceModel": "en_GB-alba-medium",
+      "voiceModels": [
+        {
+          "model": "en_GB-alba-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alba/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/alba/medium (CC BY 4.0)"
+        }
+      ],
+      "attribution": "Piper TTS (en_GB-alba-medium [CC BY 4.0]) vía rhasspy/piper-voices; ambiente sutil con FFmpeg.",
+      "license": "MIT (Piper TTS) + CC BY 4.0 (modelo de voz)",
+      "humanRecordingStatus": "pending"
     },
     "a2f-l4-2": {
       "id": "a2f-l4-2",
@@ -159,7 +305,20 @@
       "ambient": "subtle-pink-noise-900hz",
       "isTts": true,
       "origin": "piper-tts-local",
-      "license": "MIT"
+      "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
+      "voiceModel": "en_GB-alba-medium",
+      "voiceModels": [
+        {
+          "model": "en_GB-alba-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alba/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/alba/medium (CC BY 4.0)"
+        }
+      ],
+      "attribution": "Piper TTS (en_GB-alba-medium [CC BY 4.0]) vía rhasspy/piper-voices; ambiente sutil con FFmpeg.",
+      "license": "MIT (Piper TTS) + CC BY 4.0 (modelo de voz)",
+      "humanRecordingStatus": "pending"
     },
     "a2f-l4-3": {
       "id": "a2f-l4-3",
@@ -176,7 +335,20 @@
       "ambient": "subtle-pink-noise-900hz",
       "isTts": true,
       "origin": "piper-tts-local",
-      "license": "MIT"
+      "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
+      "voiceModel": "en_GB-alba-medium",
+      "voiceModels": [
+        {
+          "model": "en_GB-alba-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alba/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/alba/medium (CC BY 4.0)"
+        }
+      ],
+      "attribution": "Piper TTS (en_GB-alba-medium [CC BY 4.0]) vía rhasspy/piper-voices; ambiente sutil con FFmpeg.",
+      "license": "MIT (Piper TTS) + CC BY 4.0 (modelo de voz)",
+      "humanRecordingStatus": "pending"
     },
     "a2f-l4-4": {
       "id": "a2f-l4-4",
@@ -193,7 +365,20 @@
       "ambient": "subtle-pink-noise-900hz",
       "isTts": true,
       "origin": "piper-tts-local",
-      "license": "MIT"
+      "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
+      "voiceModel": "en_GB-alba-medium",
+      "voiceModels": [
+        {
+          "model": "en_GB-alba-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alba/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/alba/medium (CC BY 4.0)"
+        }
+      ],
+      "attribution": "Piper TTS (en_GB-alba-medium [CC BY 4.0]) vía rhasspy/piper-voices; ambiente sutil con FFmpeg.",
+      "license": "MIT (Piper TTS) + CC BY 4.0 (modelo de voz)",
+      "humanRecordingStatus": "pending"
     },
     "a2f-l4-5": {
       "id": "a2f-l4-5",
@@ -210,7 +395,20 @@
       "ambient": "subtle-pink-noise-900hz",
       "isTts": true,
       "origin": "piper-tts-local",
-      "license": "MIT"
+      "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
+      "voiceModel": "en_GB-alba-medium",
+      "voiceModels": [
+        {
+          "model": "en_GB-alba-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alba/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/alba/medium (CC BY 4.0)"
+        }
+      ],
+      "attribution": "Piper TTS (en_GB-alba-medium [CC BY 4.0]) vía rhasspy/piper-voices; ambiente sutil con FFmpeg.",
+      "license": "MIT (Piper TTS) + CC BY 4.0 (modelo de voz)",
+      "humanRecordingStatus": "pending"
     },
     "a2f-l5": {
       "id": "a2f-l5",
@@ -228,7 +426,27 @@
       "ambient": "subtle-pink-noise-900hz",
       "isTts": true,
       "origin": "piper-tts-local",
-      "license": "MIT"
+      "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
+      "voiceModel": "en_GB-alba-medium, en_GB-cori-medium",
+      "voiceModels": [
+        {
+          "model": "en_GB-alba-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alba/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/alba/medium (CC BY 4.0)"
+        },
+        {
+          "model": "en_GB-cori-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/cori/medium (CC BY 4.0)"
+        }
+      ],
+      "attribution": "Piper TTS (en_GB-alba-medium [CC BY 4.0], en_GB-cori-medium [CC BY 4.0]) vía rhasspy/piper-voices; ambiente sutil con FFmpeg.",
+      "license": "MIT (Piper TTS) + CC BY 4.0 (modelos de voz)",
+      "humanRecordingStatus": "pending"
     },
     "a1-p1-0": {
       "id": "a1-p1-0",
@@ -247,7 +465,27 @@
       "ambient": "subtle-pink-noise-900hz",
       "isTts": true,
       "origin": "piper-tts-local",
-      "license": "MIT"
+      "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
+      "voiceModel": "en_GB-alba-medium, en_US-libritts_r-medium",
+      "voiceModels": [
+        {
+          "model": "en_GB-alba-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alba/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/alba/medium (CC BY 4.0)"
+        },
+        {
+          "model": "en_US-libritts_r-medium",
+          "accent": "en-US",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/libritts_r/medium",
+          "attribution": "rhasspy/piper-voices — en_US/libritts_r/medium (CC BY 4.0)"
+        }
+      ],
+      "attribution": "Piper TTS (en_GB-alba-medium [CC BY 4.0], en_US-libritts_r-medium [CC BY 4.0]) vía rhasspy/piper-voices; ambiente sutil con FFmpeg.",
+      "license": "MIT (Piper TTS) + CC BY 4.0 (modelos de voz)",
+      "humanRecordingStatus": "pending"
     },
     "a1-p1-1": {
       "id": "a1-p1-1",
@@ -264,7 +502,20 @@
       "ambient": "subtle-pink-noise-900hz",
       "isTts": true,
       "origin": "piper-tts-local",
-      "license": "MIT"
+      "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
+      "voiceModel": "en_GB-alba-medium",
+      "voiceModels": [
+        {
+          "model": "en_GB-alba-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alba/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/alba/medium (CC BY 4.0)"
+        }
+      ],
+      "attribution": "Piper TTS (en_GB-alba-medium [CC BY 4.0]) vía rhasspy/piper-voices; ambiente sutil con FFmpeg.",
+      "license": "MIT (Piper TTS) + CC BY 4.0 (modelo de voz)",
+      "humanRecordingStatus": "pending"
     },
     "a1-p2": {
       "id": "a1-p2",
@@ -281,7 +532,20 @@
       "ambient": "subtle-pink-noise-900hz",
       "isTts": true,
       "origin": "piper-tts-local",
-      "license": "MIT"
+      "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
+      "voiceModel": "en_GB-alba-medium",
+      "voiceModels": [
+        {
+          "model": "en_GB-alba-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alba/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/alba/medium (CC BY 4.0)"
+        }
+      ],
+      "attribution": "Piper TTS (en_GB-alba-medium [CC BY 4.0]) vía rhasspy/piper-voices; ambiente sutil con FFmpeg.",
+      "license": "MIT (Piper TTS) + CC BY 4.0 (modelo de voz)",
+      "humanRecordingStatus": "pending"
     },
     "a1-p3": {
       "id": "a1-p3",
@@ -301,7 +565,27 @@
       "ambient": "subtle-pink-noise-900hz",
       "isTts": true,
       "origin": "piper-tts-local",
-      "license": "MIT"
+      "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
+      "voiceModel": "en_GB-alba-medium, en_US-libritts_r-medium",
+      "voiceModels": [
+        {
+          "model": "en_GB-alba-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alba/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/alba/medium (CC BY 4.0)"
+        },
+        {
+          "model": "en_US-libritts_r-medium",
+          "accent": "en-US",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/libritts_r/medium",
+          "attribution": "rhasspy/piper-voices — en_US/libritts_r/medium (CC BY 4.0)"
+        }
+      ],
+      "attribution": "Piper TTS (en_GB-alba-medium [CC BY 4.0], en_US-libritts_r-medium [CC BY 4.0]) vía rhasspy/piper-voices; ambiente sutil con FFmpeg.",
+      "license": "MIT (Piper TTS) + CC BY 4.0 (modelos de voz)",
+      "humanRecordingStatus": "pending"
     },
     "a1-p4": {
       "id": "a1-p4",
@@ -320,7 +604,27 @@
       "ambient": "subtle-pink-noise-900hz",
       "isTts": true,
       "origin": "piper-tts-local",
-      "license": "MIT"
+      "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
+      "voiceModel": "en_GB-cori-medium, en_US-joe-medium",
+      "voiceModels": [
+        {
+          "model": "en_GB-cori-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/cori/medium (CC BY 4.0)"
+        },
+        {
+          "model": "en_US-joe-medium",
+          "accent": "en-US",
+          "license": "CC0 1.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/joe/medium",
+          "attribution": "rhasspy/piper-voices — en_US/joe/medium (CC0 1.0)"
+        }
+      ],
+      "attribution": "Piper TTS (en_GB-cori-medium [CC BY 4.0], en_US-joe-medium [CC0 1.0]) vía rhasspy/piper-voices; ambiente sutil con FFmpeg.",
+      "license": "MIT (Piper TTS) + CC BY 4.0 / CC0 1.0 (modelos de voz)",
+      "humanRecordingStatus": "pending"
     },
     "b1-p1-0": {
       "id": "b1-p1-0",
@@ -337,7 +641,20 @@
       "ambient": "subtle-pink-noise-900hz",
       "isTts": true,
       "origin": "piper-tts-local",
-      "license": "MIT"
+      "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
+      "voiceModel": "en_GB-alba-medium",
+      "voiceModels": [
+        {
+          "model": "en_GB-alba-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alba/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/alba/medium (CC BY 4.0)"
+        }
+      ],
+      "attribution": "Piper TTS (en_GB-alba-medium [CC BY 4.0]) vía rhasspy/piper-voices; ambiente sutil con FFmpeg.",
+      "license": "MIT (Piper TTS) + CC BY 4.0 (modelo de voz)",
+      "humanRecordingStatus": "pending"
     },
     "b1-p1-1": {
       "id": "b1-p1-1",
@@ -354,7 +671,20 @@
       "ambient": "subtle-pink-noise-900hz",
       "isTts": true,
       "origin": "piper-tts-local",
-      "license": "MIT"
+      "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
+      "voiceModel": "en_US-joe-medium",
+      "voiceModels": [
+        {
+          "model": "en_US-joe-medium",
+          "accent": "en-US",
+          "license": "CC0 1.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/joe/medium",
+          "attribution": "rhasspy/piper-voices — en_US/joe/medium (CC0 1.0)"
+        }
+      ],
+      "attribution": "Piper TTS (en_US-joe-medium [CC0 1.0]) vía rhasspy/piper-voices; ambiente sutil con FFmpeg.",
+      "license": "MIT (Piper TTS) + CC0 1.0 (modelo de voz)",
+      "humanRecordingStatus": "pending"
     },
     "b1-p2": {
       "id": "b1-p2",
@@ -371,7 +701,20 @@
       "ambient": "subtle-pink-noise-900hz",
       "isTts": true,
       "origin": "piper-tts-local",
-      "license": "MIT"
+      "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
+      "voiceModel": "en_GB-alba-medium",
+      "voiceModels": [
+        {
+          "model": "en_GB-alba-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alba/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/alba/medium (CC BY 4.0)"
+        }
+      ],
+      "attribution": "Piper TTS (en_GB-alba-medium [CC BY 4.0]) vía rhasspy/piper-voices; ambiente sutil con FFmpeg.",
+      "license": "MIT (Piper TTS) + CC BY 4.0 (modelo de voz)",
+      "humanRecordingStatus": "pending"
     },
     "b1-p3": {
       "id": "b1-p3",
@@ -391,7 +734,27 @@
       "ambient": "subtle-pink-noise-900hz",
       "isTts": true,
       "origin": "piper-tts-local",
-      "license": "MIT"
+      "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
+      "voiceModel": "en_GB-alba-medium, en_US-libritts_r-medium",
+      "voiceModels": [
+        {
+          "model": "en_GB-alba-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alba/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/alba/medium (CC BY 4.0)"
+        },
+        {
+          "model": "en_US-libritts_r-medium",
+          "accent": "en-US",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/libritts_r/medium",
+          "attribution": "rhasspy/piper-voices — en_US/libritts_r/medium (CC BY 4.0)"
+        }
+      ],
+      "attribution": "Piper TTS (en_GB-alba-medium [CC BY 4.0], en_US-libritts_r-medium [CC BY 4.0]) vía rhasspy/piper-voices; ambiente sutil con FFmpeg.",
+      "license": "MIT (Piper TTS) + CC BY 4.0 (modelos de voz)",
+      "humanRecordingStatus": "pending"
     },
     "b1-p4": {
       "id": "b1-p4",
@@ -410,7 +773,27 @@
       "ambient": "subtle-pink-noise-900hz",
       "isTts": true,
       "origin": "piper-tts-local",
-      "license": "MIT"
+      "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
+      "voiceModel": "en_GB-cori-medium, en_US-joe-medium",
+      "voiceModels": [
+        {
+          "model": "en_GB-cori-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/cori/medium (CC BY 4.0)"
+        },
+        {
+          "model": "en_US-joe-medium",
+          "accent": "en-US",
+          "license": "CC0 1.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/joe/medium",
+          "attribution": "rhasspy/piper-voices — en_US/joe/medium (CC0 1.0)"
+        }
+      ],
+      "attribution": "Piper TTS (en_GB-cori-medium [CC BY 4.0], en_US-joe-medium [CC0 1.0]) vía rhasspy/piper-voices; ambiente sutil con FFmpeg.",
+      "license": "MIT (Piper TTS) + CC BY 4.0 / CC0 1.0 (modelos de voz)",
+      "humanRecordingStatus": "pending"
     },
     "b2-p1-0": {
       "id": "b2-p1-0",
@@ -427,7 +810,20 @@
       "ambient": "subtle-pink-noise-900hz",
       "isTts": true,
       "origin": "piper-tts-local",
-      "license": "MIT"
+      "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
+      "voiceModel": "en_GB-alba-medium",
+      "voiceModels": [
+        {
+          "model": "en_GB-alba-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alba/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/alba/medium (CC BY 4.0)"
+        }
+      ],
+      "attribution": "Piper TTS (en_GB-alba-medium [CC BY 4.0]) vía rhasspy/piper-voices; ambiente sutil con FFmpeg.",
+      "license": "MIT (Piper TTS) + CC BY 4.0 (modelo de voz)",
+      "humanRecordingStatus": "pending"
     },
     "b2-p1-1": {
       "id": "b2-p1-1",
@@ -444,7 +840,20 @@
       "ambient": "subtle-pink-noise-900hz",
       "isTts": true,
       "origin": "piper-tts-local",
-      "license": "MIT"
+      "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
+      "voiceModel": "en_US-joe-medium",
+      "voiceModels": [
+        {
+          "model": "en_US-joe-medium",
+          "accent": "en-US",
+          "license": "CC0 1.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/joe/medium",
+          "attribution": "rhasspy/piper-voices — en_US/joe/medium (CC0 1.0)"
+        }
+      ],
+      "attribution": "Piper TTS (en_US-joe-medium [CC0 1.0]) vía rhasspy/piper-voices; ambiente sutil con FFmpeg.",
+      "license": "MIT (Piper TTS) + CC0 1.0 (modelo de voz)",
+      "humanRecordingStatus": "pending"
     },
     "b2-p2": {
       "id": "b2-p2",
@@ -461,7 +870,20 @@
       "ambient": "subtle-pink-noise-900hz",
       "isTts": true,
       "origin": "piper-tts-local",
-      "license": "MIT"
+      "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
+      "voiceModel": "en_US-joe-medium",
+      "voiceModels": [
+        {
+          "model": "en_US-joe-medium",
+          "accent": "en-US",
+          "license": "CC0 1.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/joe/medium",
+          "attribution": "rhasspy/piper-voices — en_US/joe/medium (CC0 1.0)"
+        }
+      ],
+      "attribution": "Piper TTS (en_US-joe-medium [CC0 1.0]) vía rhasspy/piper-voices; ambiente sutil con FFmpeg.",
+      "license": "MIT (Piper TTS) + CC0 1.0 (modelo de voz)",
+      "humanRecordingStatus": "pending"
     },
     "b2-p3": {
       "id": "b2-p3",
@@ -481,7 +903,27 @@
       "ambient": "subtle-pink-noise-900hz",
       "isTts": true,
       "origin": "piper-tts-local",
-      "license": "MIT"
+      "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
+      "voiceModel": "en_GB-alba-medium, en_GB-cori-medium",
+      "voiceModels": [
+        {
+          "model": "en_GB-alba-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alba/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/alba/medium (CC BY 4.0)"
+        },
+        {
+          "model": "en_GB-cori-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/cori/medium (CC BY 4.0)"
+        }
+      ],
+      "attribution": "Piper TTS (en_GB-alba-medium [CC BY 4.0], en_GB-cori-medium [CC BY 4.0]) vía rhasspy/piper-voices; ambiente sutil con FFmpeg.",
+      "license": "MIT (Piper TTS) + CC BY 4.0 (modelos de voz)",
+      "humanRecordingStatus": "pending"
     },
     "b2-p4": {
       "id": "b2-p4",
@@ -500,7 +942,27 @@
       "ambient": "subtle-pink-noise-900hz",
       "isTts": true,
       "origin": "piper-tts-local",
-      "license": "MIT"
+      "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
+      "voiceModel": "en_GB-alba-medium, en_US-libritts_r-medium",
+      "voiceModels": [
+        {
+          "model": "en_GB-alba-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alba/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/alba/medium (CC BY 4.0)"
+        },
+        {
+          "model": "en_US-libritts_r-medium",
+          "accent": "en-US",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/libritts_r/medium",
+          "attribution": "rhasspy/piper-voices — en_US/libritts_r/medium (CC BY 4.0)"
+        }
+      ],
+      "attribution": "Piper TTS (en_GB-alba-medium [CC BY 4.0], en_US-libritts_r-medium [CC BY 4.0]) vía rhasspy/piper-voices; ambiente sutil con FFmpeg.",
+      "license": "MIT (Piper TTS) + CC BY 4.0 (modelos de voz)",
+      "humanRecordingStatus": "pending"
     },
     "c1-p1-0": {
       "id": "c1-p1-0",
@@ -517,7 +979,20 @@
       "ambient": "subtle-pink-noise-900hz",
       "isTts": true,
       "origin": "piper-tts-local",
-      "license": "MIT"
+      "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
+      "voiceModel": "en_GB-alba-medium",
+      "voiceModels": [
+        {
+          "model": "en_GB-alba-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alba/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/alba/medium (CC BY 4.0)"
+        }
+      ],
+      "attribution": "Piper TTS (en_GB-alba-medium [CC BY 4.0]) vía rhasspy/piper-voices; ambiente sutil con FFmpeg.",
+      "license": "MIT (Piper TTS) + CC BY 4.0 (modelo de voz)",
+      "humanRecordingStatus": "pending"
     },
     "c1-p1-1": {
       "id": "c1-p1-1",
@@ -534,7 +1009,20 @@
       "ambient": "subtle-pink-noise-900hz",
       "isTts": true,
       "origin": "piper-tts-local",
-      "license": "MIT"
+      "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
+      "voiceModel": "en_US-joe-medium",
+      "voiceModels": [
+        {
+          "model": "en_US-joe-medium",
+          "accent": "en-US",
+          "license": "CC0 1.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/joe/medium",
+          "attribution": "rhasspy/piper-voices — en_US/joe/medium (CC0 1.0)"
+        }
+      ],
+      "attribution": "Piper TTS (en_US-joe-medium [CC0 1.0]) vía rhasspy/piper-voices; ambiente sutil con FFmpeg.",
+      "license": "MIT (Piper TTS) + CC0 1.0 (modelo de voz)",
+      "humanRecordingStatus": "pending"
     },
     "c1-p2": {
       "id": "c1-p2",
@@ -551,7 +1039,20 @@
       "ambient": "subtle-pink-noise-900hz",
       "isTts": true,
       "origin": "piper-tts-local",
-      "license": "MIT"
+      "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
+      "voiceModel": "en_GB-alba-medium",
+      "voiceModels": [
+        {
+          "model": "en_GB-alba-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alba/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/alba/medium (CC BY 4.0)"
+        }
+      ],
+      "attribution": "Piper TTS (en_GB-alba-medium [CC BY 4.0]) vía rhasspy/piper-voices; ambiente sutil con FFmpeg.",
+      "license": "MIT (Piper TTS) + CC BY 4.0 (modelo de voz)",
+      "humanRecordingStatus": "pending"
     },
     "c1-p3": {
       "id": "c1-p3",
@@ -571,7 +1072,27 @@
       "ambient": "subtle-pink-noise-900hz",
       "isTts": true,
       "origin": "piper-tts-local",
-      "license": "MIT"
+      "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
+      "voiceModel": "en_GB-alba-medium, en_US-libritts_r-medium",
+      "voiceModels": [
+        {
+          "model": "en_GB-alba-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alba/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/alba/medium (CC BY 4.0)"
+        },
+        {
+          "model": "en_US-libritts_r-medium",
+          "accent": "en-US",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/libritts_r/medium",
+          "attribution": "rhasspy/piper-voices — en_US/libritts_r/medium (CC BY 4.0)"
+        }
+      ],
+      "attribution": "Piper TTS (en_GB-alba-medium [CC BY 4.0], en_US-libritts_r-medium [CC BY 4.0]) vía rhasspy/piper-voices; ambiente sutil con FFmpeg.",
+      "license": "MIT (Piper TTS) + CC BY 4.0 (modelos de voz)",
+      "humanRecordingStatus": "pending"
     },
     "c1-p4": {
       "id": "c1-p4",
@@ -590,7 +1111,27 @@
       "ambient": "subtle-pink-noise-900hz",
       "isTts": true,
       "origin": "piper-tts-local",
-      "license": "MIT"
+      "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
+      "voiceModel": "en_GB-cori-medium, en_US-joe-medium",
+      "voiceModels": [
+        {
+          "model": "en_GB-cori-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/cori/medium (CC BY 4.0)"
+        },
+        {
+          "model": "en_US-joe-medium",
+          "accent": "en-US",
+          "license": "CC0 1.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/joe/medium",
+          "attribution": "rhasspy/piper-voices — en_US/joe/medium (CC0 1.0)"
+        }
+      ],
+      "attribution": "Piper TTS (en_GB-cori-medium [CC BY 4.0], en_US-joe-medium [CC0 1.0]) vía rhasspy/piper-voices; ambiente sutil con FFmpeg.",
+      "license": "MIT (Piper TTS) + CC BY 4.0 / CC0 1.0 (modelos de voz)",
+      "humanRecordingStatus": "pending"
     },
     "c2-p1-0": {
       "id": "c2-p1-0",
@@ -607,7 +1148,20 @@
       "ambient": "subtle-pink-noise-900hz",
       "isTts": true,
       "origin": "piper-tts-local",
-      "license": "MIT"
+      "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
+      "voiceModel": "en_GB-alba-medium",
+      "voiceModels": [
+        {
+          "model": "en_GB-alba-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alba/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/alba/medium (CC BY 4.0)"
+        }
+      ],
+      "attribution": "Piper TTS (en_GB-alba-medium [CC BY 4.0]) vía rhasspy/piper-voices; ambiente sutil con FFmpeg.",
+      "license": "MIT (Piper TTS) + CC BY 4.0 (modelo de voz)",
+      "humanRecordingStatus": "pending"
     },
     "c2-p1-1": {
       "id": "c2-p1-1",
@@ -624,7 +1178,20 @@
       "ambient": "subtle-pink-noise-900hz",
       "isTts": true,
       "origin": "piper-tts-local",
-      "license": "MIT"
+      "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
+      "voiceModel": "en_US-joe-medium",
+      "voiceModels": [
+        {
+          "model": "en_US-joe-medium",
+          "accent": "en-US",
+          "license": "CC0 1.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/joe/medium",
+          "attribution": "rhasspy/piper-voices — en_US/joe/medium (CC0 1.0)"
+        }
+      ],
+      "attribution": "Piper TTS (en_US-joe-medium [CC0 1.0]) vía rhasspy/piper-voices; ambiente sutil con FFmpeg.",
+      "license": "MIT (Piper TTS) + CC0 1.0 (modelo de voz)",
+      "humanRecordingStatus": "pending"
     },
     "c2-p2": {
       "id": "c2-p2",
@@ -641,7 +1208,20 @@
       "ambient": "subtle-pink-noise-900hz",
       "isTts": true,
       "origin": "piper-tts-local",
-      "license": "MIT"
+      "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
+      "voiceModel": "en_GB-alba-medium",
+      "voiceModels": [
+        {
+          "model": "en_GB-alba-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alba/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/alba/medium (CC BY 4.0)"
+        }
+      ],
+      "attribution": "Piper TTS (en_GB-alba-medium [CC BY 4.0]) vía rhasspy/piper-voices; ambiente sutil con FFmpeg.",
+      "license": "MIT (Piper TTS) + CC BY 4.0 (modelo de voz)",
+      "humanRecordingStatus": "pending"
     },
     "c2-p3": {
       "id": "c2-p3",
@@ -662,7 +1242,34 @@
       "ambient": "subtle-pink-noise-900hz",
       "isTts": true,
       "origin": "piper-tts-local",
-      "license": "MIT"
+      "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
+      "voiceModel": "en_GB-alba-medium, en_US-joe-medium, en_US-libritts_r-medium",
+      "voiceModels": [
+        {
+          "model": "en_GB-alba-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alba/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/alba/medium (CC BY 4.0)"
+        },
+        {
+          "model": "en_US-joe-medium",
+          "accent": "en-US",
+          "license": "CC0 1.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/joe/medium",
+          "attribution": "rhasspy/piper-voices — en_US/joe/medium (CC0 1.0)"
+        },
+        {
+          "model": "en_US-libritts_r-medium",
+          "accent": "en-US",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/libritts_r/medium",
+          "attribution": "rhasspy/piper-voices — en_US/libritts_r/medium (CC BY 4.0)"
+        }
+      ],
+      "attribution": "Piper TTS (en_GB-alba-medium [CC BY 4.0], en_US-joe-medium [CC0 1.0], en_US-libritts_r-medium [CC BY 4.0]) vía rhasspy/piper-voices; ambiente sutil con FFmpeg.",
+      "license": "MIT (Piper TTS) + CC BY 4.0 / CC0 1.0 (modelos de voz)",
+      "humanRecordingStatus": "pending"
     },
     "c2-p4": {
       "id": "c2-p4",
@@ -680,11 +1287,31 @@
       "ambient": "subtle-pink-noise-900hz",
       "isTts": true,
       "origin": "piper-tts-local",
-      "license": "MIT"
+      "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience",
+      "voiceModel": "en_GB-alba-medium, en_GB-cori-medium",
+      "voiceModels": [
+        {
+          "model": "en_GB-alba-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alba/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/alba/medium (CC BY 4.0)"
+        },
+        {
+          "model": "en_GB-cori-medium",
+          "accent": "en-GB",
+          "license": "CC BY 4.0",
+          "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/medium",
+          "attribution": "rhasspy/piper-voices — en_GB/cori/medium (CC BY 4.0)"
+        }
+      ],
+      "attribution": "Piper TTS (en_GB-alba-medium [CC BY 4.0], en_GB-cori-medium [CC BY 4.0]) vía rhasspy/piper-voices; ambiente sutil con FFmpeg.",
+      "license": "MIT (Piper TTS) + CC BY 4.0 (modelos de voz)",
+      "humanRecordingStatus": "pending"
     }
   },
   "isTts": true,
-  "origin": "Síntesis local propia con Piper TTS para LibroInteractivo (sin grabaciones de terceros).",
-  "license": "MIT (motor Piper TTS); pistas generadas localmente para este repositorio.",
-  "humanRecordingsStatus": "Pendiente: todas las pistas actuales están etiquetadas como TTS (no se presentan como voz humana)."
+  "origin": "piper-tts-local",
+  "license": "MIT (motor Piper TTS); CC BY 4.0 / CC0 1.0 según modelo de voz (detalle por pista)",
+  "humanRecordingsStatus": "Pendiente: todas las pistas actuales son síntesis TTS local y se rotulan como TTS. No se publican grabaciones humanas hasta contar con archivos verificados y permisos documentados."
 }

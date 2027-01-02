@@ -6,8 +6,8 @@
     "engine": "Piper TTS (MIT) + ffmpeg subtle room ambience (según ingles/data/audio-manifest.json)",
     "markedAsTts": true,
     "onDemandDownload": "Las pistas MP3/OGG viven fuera del precache inicial y se descargan bajo demanda desde la vista de Listening o el paquete opcional de inglés en sw.js.",
-    "origin": "Síntesis local propia con Piper TTS (no es grabación humana).",
-    "license": "MIT (motor Piper TTS)."
+    "origin": "Síntesis local propia con Piper TTS (no es grabación humana; grabaciones humanas pendientes).",
+    "license": "MIT (motor Piper TTS); CC BY 4.0 / CC0 1.0 según modelo de voz (ver ingles/data/audio-manifest.json)."
   },
   "certificationBoundary": {
     "internalDiagnostic": "Las evaluaciones y simulacros de LibroInteractivo son práctica interna orientativa para detectar brechas por habilidad.",
