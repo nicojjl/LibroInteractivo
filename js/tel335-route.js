@@ -1291,8 +1291,26 @@
       const devEvalList = isReviewed ? devTs.map((t) => calcTaskSelf(t, selfScores)) : [];
       const devPts = devEvalList.reduce((sum, x) => sum + x.pts, 0);
       const anyDevPending = isReviewed && devEvalList.some((x) => !x.graded);
-      const totalPts = autoPts + devPts;
-      const passed = totalPts >= 55;
+      const selfTotalPts = autoPts + devPts;
+      const allHumanReviews = storage.get("pybook_tel335_exam_reviews_v1", {}) || {};
+      const humanRev = shownAttempt ? allHumanReviews[shownAttempt.id] || null : null;
+      const revValid = Boolean(humanRev && humanRev.examId === ev.id && humanRev.attemptId === shownAttempt.id);
+      const revDevPts = revValid ? (humanRev.criteria || []).reduce((s, c) => s + Number(c.points || 0), 0) : 0;
+      const revTotal = revValid ? autoPts + revDevPts : 0;
+      const statusHtml = revValid
+        ? html`<strong class="${humanRev.passed ? "tel335-quiz-feedback is-ok" : "tel335-quiz-feedback is-err"}">${humanRev.passed ? `✓ Revisado · Aprobado (${revTotal}/100 pts)` : `✗ Revisado · Requiere ajustes (${revTotal}/100 pts)`}</strong>`
+        : html`<strong class="tel335-quiz-feedback">Pendiente de revisión humana (autoevaluación orientativa: ${selfTotalPts}/100 pts — NO equivale a aprobado)</strong>`;
+      const revDetailHtml = revValid
+        ? html`
+            <div class="tel335-data-note" data-t35-human-review="${shownAttempt.id}">
+              <p><strong>Devolución vinculada a ${humanRev.examId} / ${humanRev.attemptId} · Revisor declarado: ${humanRev.reviewer}</strong> (identidad declarada, sin verificación criptográfica externa).</p>
+              <ul>
+                ${(humanRev.criteria || []).map((c) => html`<li><strong>${c.id} (${c.points} pts):</strong> ${c.comment}</li>`)}
+              </ul>
+              ${humanRev.notes ? html`<p><strong>Nota general:</strong> ${humanRev.notes}</p>` : ""}
+            </div>
+          `
+        : "";
 
       const returnToDraftBtn = activeAttempt && shownAttempt && shownAttempt.id !== activeAttempt.id
         ? html`<button type="button" class="code-btn opt-primary-btn" data-t35-attempt="${activeAttempt.id}">Volver al borrador en curso</button>`
@@ -1300,14 +1318,25 @@
 
       const summaryHtml = isReviewed
         ? html`
-            <section class="callout" role="status" aria-live="polite">
+            <section class="callout" role="status" aria-live="polite" data-t35-exam-summary="${shownAttempt.id}">
               <div class="callout-title">Resultado del intento · Forma ${effectiveVer}</div>
               <p>
                 <strong>Parte I (auto-corregida):</strong> ${autoPts}/40 pts ·
-                <strong>Parte II (autoevaluación con rúbrica):</strong> ${devPts}/60 pts${anyDevPending ? " (pendiente de completar)" : ""} ·
-                <strong>Total:</strong> ${totalPts}/100 pts →
-                <strong class="${passed ? "tel335-quiz-feedback is-ok" : "tel335-quiz-feedback is-err"}">${passed ? "✓ Alcanza el criterio orientativo (≥ 55 · revisión humana pendiente para Parte II)" : "✗ Por debajo del criterio orientativo (< 55)"}</strong>
+                <strong>Parte II (autoevaluación orientativa):</strong> ${devPts}/60 pts${anyDevPending ? " (pendiente de completar)" : ""} ·
+                <strong>Total orientativo:</strong> ${selfTotalPts}/100 pts →
+                ${statusHtml}
               </p>
+              ${revDetailHtml}
+              <div class="tel335-action-row" style="margin-top:0.5rem;">
+                <button type="button" class="code-btn" data-t35-export-attempt="${shownAttempt.id}">Exportar entrega (JSON)</button>
+              </div>
+              <textarea class="tel335-textarea" rows="3" readonly hidden data-t35-export-out="${shownAttempt.id}"></textarea>
+              <details class="tel335-details" style="margin-top:0.5rem;">
+                <summary>Cargar devolución revisada por criterio (JSON · identidad declarada)</summary>
+                <textarea class="tel335-textarea" rows="3" data-t35-rev-in="${shownAttempt.id}" placeholder='{"schema":"pybook_tel335_exam_review_v1","examId":"${ev.id}","attemptId":"${shownAttempt.id}","reviewer":"Nombre","passed":true,"totalDevPoints":50,"criteria":[{"id":"c1","points":50,"comment":"..."}],"notes":"..."}'></textarea>
+                <button type="button" class="code-btn opt-primary-btn" data-t35-rev-apply="${shownAttempt.id}" style="margin-top:0.35rem;">Aplicar devolución revisada</button>
+                <p role="status" aria-live="polite" data-t35-rev-msg="${shownAttempt.id}" style="margin:0.35rem 0 0;font-size:0.85rem;"></p>
+              </details>
               ${returnToDraftBtn}
             </section>
           `
@@ -1560,6 +1589,57 @@
             storage.set(EXAM_REVIEW_KEY, { ...all, [shownAttempt.id]: cur });
             draw();
           });
+        });
+        els.article.querySelector(`[data-t35-export-attempt="${shownAttempt.id}"]`)?.addEventListener("click", () => {
+          const out = els.article.querySelector(`[data-t35-export-out="${shownAttempt.id}"]`);
+          if (!out) return;
+          out.hidden = false;
+          out.value = JSON.stringify({
+            schema: "pybook_tel335_exam_submission_v1",
+            examId: ev.id,
+            attemptId: shownAttempt.id,
+            version: effectiveVer,
+            autoPts,
+            autoMax: 40,
+            devAnswers: devTs.map((t, dIdx) => ({ id: t.id, title: t.title, text: readDraft(mcQs.length + dIdx).text || "" })),
+            rubric: devTs.map((t) => ({ id: t.id, points: t.points, criteria: t.criteria || [] })),
+          }, null, 2);
+        });
+        els.article.querySelector(`[data-t35-rev-apply="${shownAttempt.id}"]`)?.addEventListener("click", () => {
+          const inp = els.article.querySelector(`[data-t35-rev-in="${shownAttempt.id}"]`);
+          const msg = els.article.querySelector(`[data-t35-rev-msg="${shownAttempt.id}"]`);
+          if (!inp || !msg) return;
+          let p;
+          try { p = JSON.parse(inp.value); } catch { msg.textContent = "✗ JSON inválido."; return; }
+          if (!p || p.schema !== "pybook_tel335_exam_review_v1" || p.examId !== ev.id || p.attemptId !== shownAttempt.id) {
+            msg.textContent = `✗ Devolución rechazada: requiere schema=pybook_tel335_exam_review_v1, examId="${ev.id}" y attemptId="${shownAttempt.id}".`;
+            return;
+          }
+          const reviewer = String(p.reviewer || "").trim();
+          const criteria = Array.isArray(p.criteria) ? p.criteria : [];
+          if (!reviewer || typeof p.passed !== "boolean" || !criteria.length || criteria.some((c) => !c?.id || typeof c.points !== "number" || !Number.isFinite(c.points) || c.points < 0 || !String(c.comment || "").trim())) {
+            msg.textContent = "✗ Devolución rechazada: requiere reviewer, passed (boolean) y criteria con id, points (>=0) y comment por criterio.";
+            return;
+          }
+          const sumDev = criteria.reduce((s, c) => s + Number(c.points), 0);
+          if (sumDev > 60 || (typeof p.totalDevPoints === "number" && Math.abs(p.totalDevPoints - sumDev) > 0.01)) {
+            msg.textContent = `✗ Devolución rechazada: suma de criterios (${sumDev}/60) incoherente con totalDevPoints.`;
+            return;
+          }
+          const allH = storage.get("pybook_tel335_exam_reviews_v1", {}) || {};
+          allH[shownAttempt.id] = {
+            schema: "pybook_tel335_exam_review_v1",
+            examId: ev.id,
+            attemptId: shownAttempt.id,
+            reviewer,
+            passed: p.passed,
+            criteria,
+            notes: String(p.notes || "").trim(),
+            totalDevPoints: sumDev,
+            reviewedAt: new Date().toISOString(),
+          };
+          storage.set("pybook_tel335_exam_reviews_v1", allH);
+          draw();
         });
       }
     }

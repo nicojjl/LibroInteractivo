@@ -1,11 +1,15 @@
 {
   "id": "tel335-entrega-inedita-conflicto",
-  "title": "Entrega inédita · Resolución de conflicto y recuperación en ReservaSala",
-  "prompt": "Dos usuarios intentan reservar simultáneamente sala-b el 2026-11-10 de 14:00-15:00 mientras una caída transitoria devuelve HTTP 500 al primero. Implementa y demuestra: (1) solo una reserva queda CONFIRMED y la otra recibe HTTP 409 sin duplicados; (2) el error 500 preserva el borrador en pantalla sin mostrar guardado falso; (3) tras reiniciar server.mjs el registro ganador sigue en disco; (4) el usuario que recibió 409 puede elegir 15:00-16:00 y confirmar 201.",
+  "title": "Entrega inédita · Conflicto, cuota diaria y recuperación en ReservaSala",
+  "starterServer": "tel335/reservasala-app/server.mjs",
+  "referenceServer": "tel335/reservasala-app/server-referencia.mjs",
+  "verificationScript": "node tools/test-reservasala-cuota.mjs",
+  "prompt": "Dos usuarios intentan reservar simultáneamente sala-b el 2026-11-10 de 14:00-15:00 mientras una caída transitoria devuelve HTTP 500 al primero. Además, el servidor inicial NO implementa la nueva regla de negocio: máximo dos reservas CONFIRMED por usuario y día. Implementa y demuestra: (1) solo una reserva queda CONFIRMED y la otra recibe HTTP 409 sin duplicados; (2) el error 500 preserva el borrador en pantalla sin mostrar guardado falso; (3) tras reiniciar server.mjs el registro ganador sigue en disco; (4) el usuario que recibió 409 puede elegir 15:00-16:00 y confirmar 201; (5) un mismo usuario no puede confirmar más de 2 reservas en la misma fecha (la tercera recibe HTTP 409 con code USER_DAILY_QUOTA_EXCEEDED sin crear registro), mientras que otro usuario y otra fecha conservan su propio cupo y las reservas CANCELLED no consumen cupo.",
   "rubric": [
-    { "id": "conflict", "points": 30, "criterion": "Reproduce HTTP 409 sin duplicar registros en memoria ni en reservas.json." },
-    { "id": "fault500", "points": 25, "criterion": "Maneja HTTP 500 con mensaje claro, borrador intacto y reintento funcional." },
-    { "id": "restart", "points": 25, "criterion": "Verifica persistencia real tras detener y reiniciar el proceso del servidor." },
-    { "id": "a11y", "points": 20, "criterion": "Anuncia estados en role=status/aria-live y funciona a 390 px sin scroll horizontal." }
+    { "id": "conflict", "points": 25, "criterion": "Reproduce HTTP 409 por bloque ocupado sin duplicar registros en memoria ni en reservas.json." },
+    { "id": "dailyQuota", "points": 25, "criterion": "Impide la tercera reserva CONFIRMED del mismo usuario y día (HTTP 409 USER_DAILY_QUOTA_EXCEEDED) sin crear registro; respeta cupo independiente por usuario, fecha y estado CANCELLED." },
+    { "id": "fault500", "points": 20, "criterion": "Maneja HTTP 500 con mensaje claro, borrador intacto y reintento funcional." },
+    { "id": "restart", "points": 15, "criterion": "Verifica persistencia real tras detener y reiniciar el proceso del servidor." },
+    { "id": "a11y", "points": 15, "criterion": "Anuncia estados en role=status/aria-live y funciona a 390 px sin scroll horizontal." }
   ]
 }
