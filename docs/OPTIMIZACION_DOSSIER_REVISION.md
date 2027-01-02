@@ -1477,26 +1477,26 @@ Abrir un enlace de respaldo cuesta ocho. Transfiere tres unidades de una tarifa 
 
 | Objetivo | Nivel cognitivo | Formato | Puntos |
 | --- | --- | --- | --- |
-| Formulación lineal indexada | Crear | formulacion | 30 |
-| Verificación de factibilidad y holgura | Aplicar | numerica | 25 |
-| Consistencia dimensional y balance | Analizar | seleccion | 25 |
-| Distinción CSP vs. COP | Entender | seleccion | 20 |
+| Formulación lineal indexada | Crear | formulacion | 40 |
+| Verificación de factibilidad y holgura | Aplicar | numerica | 32 |
+| Consistencia dimensional y balance | Analizar | seleccion | 16 |
+| Distinción CSP vs. COP | Entender | seleccion | 12 |
 
 ### C1-A-1
 
 Una planta fabrica 2 tipos de placas electrónicas (x_1, x_2 >= 0) con ganancia $15 y $22. Cada placa 1 usa 2h de montaje y 1h de prueba; cada placa 2 usa 3h de montaje y 2h de prueba. Se dispone de 60h de montaje y 35h de prueba. ¿Qué modelo formula correctamente el problema?
 
-- A) max Z=15x_1+22x_2; 2x_1+3x_2<=60, x_1+2x_2<=35; x>=0. **[correcta]** Correcto (30/30): objetivo, coeficientes tecnológicos y cotas <= están exactos.
+- A) max Z=15x_1+22x_2; 2x_1+3x_2<=60, x_1+2x_2<=35; x>=0. **[correcta]** Correcto (40/40): objetivo, coeficientes tecnológicos y cotas <= están exactos.
 - B) max Z=15x_1+22x_2; 2x_1+x_2<=60, 3x_1+2x_2<=35; x>=0. **[crédito parcial 50%]** Evidencia parcial. La función objetivo es correcta. Intercambiaste las filas y las columnas de la matriz tecnológica A.
-- C) min Z=15x_1+22x_2; 2x_1+3x_2>=60, x_1+2x_2>=35; x>=0. **[sin crédito]** 0/30: se maximiza ganancia y los recursos disponibles imponen <=, no >=.
-- D) max Z=22x_1+15x_2; 2x_1+3x_2<=60, x_1+2x_2<=35; x>=0. El producto 1 recibe así el aporte de $22. **[sin crédito]** Se intercambiaron las utilidades de las dos placas.
+- C) min Z=15x_1+22x_2; 2x_1+3x_2>=60, x_1+2x_2>=35; x>=0. **[sin crédito]** 0/40: se maximiza ganancia y los recursos disponibles imponen <=, no >=.
+- D) max Z=22x_1+15x_2; 2x_1+3x_2<=60, x_1+2x_2<=35; x>=0. **[sin crédito]** Se intercambiaron las utilidades de las dos placas: el producto 1 recibe así el aporte de $22 en lugar de $15.
 
 **Solución** · max Z = 15x_1 + 22x_2 sujeto a 2x_1 + 3x_2 <= 60 (montaje), x_1 + 2x_2 <= 35 (prueba), x_1, x_2 >= 0.
 
-**Rúbrica (30 puntos)**
+**Rúbrica (40 puntos)**
 
-- Logro completo · 30 pts · Declara objetivo max Z, ambas restricciones de recurso <= y x >= 0.
-- Crédito parcial · 15 pts · Escribe el objetivo de maximización con sus dos utilidades unitarias correctas, aunque la formulación de los recursos esté incompleta.
+- Logro completo · 40 pts · Declara objetivo max Z, ambas restricciones de recurso <= y x >= 0.
+- Crédito parcial · 20 pts · Escribe el objetivo de maximización con sus dos utilidades unitarias correctas, aunque la formulación de los recursos esté incompleta.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C1-A-2
@@ -1504,31 +1504,31 @@ Una planta fabrica 2 tipos de placas electrónicas (x_1, x_2 >= 0) con ganancia 
 Para el modelo anterior (2x_1 + 3x_2 <= 60, x_1 + 2x_2 <= 35), evalúa el plan (x_1, x_2) = (18, 8) y calcula sus holguras.
 
 - A) Factible; sobran 1 h de montaje y 0 h de prueba; Z=$446. **[sin crédito]** Se intercambiaron las holguras: montaje consume 60 y prueba 34.
-- B) Factible; sobran 0 h de montaje y 1 h de prueba; Z=$446. **[correcta]** Correcto (25/25): 2(18)+3(8)=60<=60 y 18+2(8)=34<=35; Z=270+176=446.
+- B) Factible; sobran 0 h de montaje y 1 h de prueba; Z=$446. **[correcta]** Correcto (32/32): 2(18)+3(8)=60<=60 y 18+2(8)=34<=35; Z=270+176=446.
 - C) Factible; sobran 0 h de montaje y 0 h de prueba; Z=$446. **[sin crédito]** Verificaste factibilidad y Z, pero en prueba queda 35 - 34 = 1h de holgura.
-- D) Infactible por producir 26 placas frente a un supuesto máximo de 25. **[sin crédito]** 0/25: no existe restricción x_1 + x_2 <= 25 en el modelo.
+- D) Infactible por producir 26 placas frente a un supuesto máximo de 25. **[sin crédito]** 0/32: no existe restricción x_1 + x_2 <= 25 en el modelo.
 
 **Solución** · Montaje: 2(18)+3(8) = 60 <= 60 (s_1 = 0). Prueba: 18+2(8) = 34 <= 35 (s_2 = 1). Z = 15(18)+22(8) = $446.
 
-**Rúbrica (25 puntos)**
+**Rúbrica (32 puntos)**
 
-- Logro completo · 25 pts · Evalúa ambas desigualdades, calcula holguras exactas y Z.
+- Logro completo · 32 pts · Evalúa ambas desigualdades, calcula holguras exactas y Z.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C1-A-3
 
 En un plan de inventario semanal: I_t = I_{t-1} + p_t - d_t. Si I_0 = 20, p_1 = 30 y d_1 = 35, ¿qué significa I_1 = 15 y qué pasaría si d_1 fuera 55 con I_1 >= 0?
 
-- A) Es un costo de bodegaje de $15; con demanda 55 se sigue cubriendo el pedido sin incumplir la cota. **[sin crédito]** 0/25: I_1 está en unidades físicas y -5 viola I_1 >= 0.
+- A) Es un costo de bodegaje de $15; con demanda 55 se sigue cubriendo el pedido sin incumplir la cota. **[sin crédito]** 0/16: I_1 está en unidades físicas y -5 viola I_1 >= 0.
 - B) Quedan 15 unidades; con demanda 55 quedan 5 por reposición automática. **[sin crédito]** La producción está fijada en 30 y esa reposición no forma parte del plan.
-- C) Quedan 15 unidades al cierre; con demanda 55 faltan 5 y se viola I_1>=0. **[correcta]** Correcto (25/25): interpretas el stock físico y detectas infactibilidad por I_1 >= 0.
+- C) Quedan 15 unidades al cierre; con demanda 55 faltan 5 y se viola I_1>=0. **[correcta]** Correcto (16/16): interpretas el stock físico y detectas infactibilidad por I_1 >= 0.
 - D) Es la producción neta de 15 unidades; con demanda 55 se agotan las existencias sin déficit. **[sin crédito]** Reconoces que hay falta de stock, pero I_1 es inventario final, no producción, y 20+30-55 = -5 < 0.
 
 **Solución** · I_1 = 20 + 30 - 35 = 15 unidades al final de semana 1. Si d_1 = 55, 20 + 30 - 55 = -5 < 0, infactible bajo I_1 >= 0.
 
-**Rúbrica (25 puntos)**
+**Rúbrica (16 puntos)**
 
-- Logro completo · 25 pts · Interpreta unidades físicas de I_1 e identifica infactibilidad ante demanda excedente.
+- Logro completo · 16 pts · Interpreta unidades físicas de I_1 e identifica infactibilidad ante demanda excedente.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C1-A-4
@@ -1536,59 +1536,59 @@ En un plan de inventario semanal: I_t = I_{t-1} + p_t - d_t. Si I_0 = 20, p_1 = 
 Un equipo formula un horario de servidores verificando solo capacidad y demanda sin función objetivo. Justifica si el modelo es CSP o COP y qué riesgo tiene para la gerencia.
 
 - A) CSP: verifica capacidad y demanda y escoge automáticamente el plan de menor costo eléctrico. **[sin crédito]** Clasificas bien como CSP, pero un CSP no optimiza costo.
-- B) COP: la presencia de desigualdades determina el objetivo aun sin introducir una medida de preferencia. **[sin crédito]** 0/20: sin función objetivo no es un COP.
+- B) COP: la presencia de desigualdades determina el objetivo aun sin introducir una medida de preferencia. **[sin crédito]** 0/12: sin función objetivo no es un COP.
 - C) COP: la capacidad no utilizada se minimiza de forma implícita al satisfacer la demanda. **[sin crédito]** Cumplir demanda no minimiza automáticamente el uso de recursos.
-- D) CSP: garantiza capacidad y demanda, pero puede devolver un plan más caro que otro factible. **[correcta]** Correcto (20/20): distingue CSP de COP y explica el riesgo económico/operativo.
+- D) CSP: garantiza capacidad y demanda, pero puede devolver un plan más caro que otro factible. **[correcta]** Correcto (12/12): distingue CSP de COP y explica el riesgo económico/operativo.
 
 **Solución** · Sin función objetivo es un CSP (Satisfaction Problem). Cumple restricciones pero puede elegir una solución factible muy costosa.
 
 **Verificación manual** · Clasificación CSP/COP sin parámetros de un modelo.
 
-**Rúbrica (20 puntos)**
+**Rúbrica (12 puntos)**
 
-- Logro completo · 20 pts · Clasifica como CSP y justifica la ausencia de criterio de optimización.
+- Logro completo · 12 pts · Clasifica como CSP y justifica la ausencia de criterio de optimización.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### Forma B
 
 | Objetivo | Nivel cognitivo | Formato | Puntos |
 | --- | --- | --- | --- |
-| Formulación lineal indexada | Crear | formulacion | 30 |
-| Verificación de factibilidad y holgura | Aplicar | numerica | 25 |
-| Consistencia dimensional y balance | Analizar | seleccion | 25 |
-| Distinción CSP vs. COP | Entender | seleccion | 20 |
+| Formulación lineal indexada | Crear | formulacion | 40 |
+| Verificación de factibilidad y holgura | Aplicar | numerica | 32 |
+| Consistencia dimensional y balance | Analizar | seleccion | 16 |
+| Distinción CSP vs. COP | Entender | seleccion | 12 |
 
 ### C1-B-1
 
 Una panadería hornea 2 lotes (x_1, x_2 >= 0) con utilidad $18 y $25. El lote 1 usa 3 kg de harina y 1h de horno; el lote 2 usa 2 kg de harina y 2h de horno. Hay 72 kg de harina y 40h de horno. ¿Cuál es el modelo correcto?
 
 - A) max Z=18x_1+25x_2; 3x_1+x_2<=72, 2x_1+2x_2<=40; x>=0. **[crédito parcial 50%]** Evidencia parcial. Objetivo correcto, pero invertiste filas y columnas en las restricciones.
-- B) min Z=18x_1+25x_2; 3x_1+2x_2>=72, x_1+2x_2>=40; x>=0. **[sin crédito]** 0/30: objetivo y sentido de desigualdad invertidos.
+- B) min Z=18x_1+25x_2; 3x_1+2x_2>=72, x_1+2x_2>=40; x>=0. **[sin crédito]** 0/40: objetivo y sentido de desigualdad invertidos.
 - C) max Z=25x_1+18x_2; 3x_1+2x_2<=72, x_1+2x_2<=40; x>=0. El lote 1 queda valorado a $25. **[sin crédito]** Los límites de recursos sirven, pero las utilidades se intercambiaron.
-- D) max Z=18x_1+25x_2; 3x_1+2x_2<=72, x_1+2x_2<=40; x>=0. **[correcta]** Correcto (30/30): modelo lineal completo y consistente.
+- D) max Z=18x_1+25x_2; 3x_1+2x_2<=72, x_1+2x_2<=40; x>=0. **[correcta]** Correcto (40/40): modelo lineal completo y consistente.
 
 **Solución** · max Z = 18x_1 + 25x_2 sujeto a 3x_1 + 2x_2 <= 72, x_1 + 2x_2 <= 40, x_1, x_2 >= 0.
 
-**Rúbrica (30 puntos)**
+**Rúbrica (40 puntos)**
 
-- Logro completo · 30 pts · Declara objetivo max Z, restricciones <= y no negatividad.
-- Crédito parcial · 15 pts · Escribe el objetivo de maximización con sus dos utilidades unitarias correctas, aunque la formulación de los recursos esté incompleta.
+- Logro completo · 40 pts · Declara objetivo max Z, restricciones <= y no negatividad.
+- Crédito parcial · 20 pts · Escribe el objetivo de maximización con sus dos utilidades unitarias correctas, aunque la formulación de los recursos esté incompleta.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C1-B-2
 
 Para el modelo anterior (3x_1 + 2x_2 <= 72, x_1 + 2x_2 <= 40), evalúa el plan (x_1, x_2) = (16, 12) y calcula sus holguras.
 
-- A) Factible; sobran 0 kg de harina y 0 h de horno; Z=$588. **[correcta]** Correcto (25/25): ambas restricciones quedan activas y Z = 288 + 300 = $588.
+- A) Factible; sobran 0 kg de harina y 0 h de horno; Z=$588. **[correcta]** Correcto (32/32): ambas restricciones quedan activas y Z = 288 + 300 = $588.
 - B) Factible; sobran 0 kg de harina y 2 h de horno; Z=$588. **[sin crédito]** Z es $588 y es factible, pero 16 + 2(12) = 40 -> holgura 0h.
-- C) Infactible en harina porque el consumo alcanza el límite de 72 kg. **[sin crédito]** 0/25: 3(16) + 2(12) = 48 + 24 = 72 <= 72.
+- C) Infactible en harina porque el consumo alcanza el límite de 72 kg. **[sin crédito]** 0/32: 3(16) + 2(12) = 48 + 24 = 72 <= 72.
 - D) Factible; sobran 0 kg de harina y 0 h de horno; Z=$616. **[sin crédito]** El valor del objetivo se obtiene como 18(16)+25(12)=$588.
 
 **Solución** · Harina: 3(16)+2(12)=72 (s_1=0). Horno: 16+2(12)=40 (s_2=0). Z = 18(16)+25(12) = $588.
 
-**Rúbrica (25 puntos)**
+**Rúbrica (32 puntos)**
 
-- Logro completo · 25 pts · Evalúa ambas desigualdades, calcula holguras exactas y Z.
+- Logro completo · 32 pts · Evalúa ambas desigualdades, calcula holguras exactas y Z.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C1-B-3
@@ -1596,33 +1596,33 @@ Para el modelo anterior (3x_1 + 2x_2 <= 72, x_1 + 2x_2 <= 40), evalúa el plan (
 En un balance mensual I_t = I_{t-1} + p_t - d_t con I_0 = 15, p_1 = 25 y d_1 = 30, ¿qué representa I_1 = 10 y qué sucede si d_1 = 45 manteniendo I_1 >= 0?
 
 - A) Quedan 10 unidades; con demanda 45 el inventario se recorta a cero sin afectar la demanda satisfecha. **[sin crédito]** Recortar un saldo negativo a cero ocultaría cinco unidades no atendidas.
-- B) Quedan 10 unidades al final del mes; con demanda 45 faltan 5 y se viola I_1>=0. **[correcta]** Correcto (25/25): interpreta correctamente el inventario final y la infactibilidad.
+- B) Quedan 10 unidades al final del mes; con demanda 45 faltan 5 y se viola I_1>=0. **[correcta]** Correcto (16/16): interpreta correctamente el inventario final y la infactibilidad.
 - C) Es un déficit de 10 unidades; con demanda 45 se agotan las existencias sin faltantes. **[sin crédito]** Notas que d_1=45 excede la disponibilidad, pero I_1=10 es excedente positivo, no déficit.
-- D) I_1 mide costo mensual; con demanda 45 sube el gasto, no cambia el saldo. **[sin crédito]** 0/25: I_1 mide unidades físicas en bodega.
+- D) I_1 mide costo mensual; con demanda 45 sube el gasto, no cambia el saldo. **[sin crédito]** 0/16: I_1 mide unidades físicas en bodega.
 
 **Solución** · I_1 = 15 + 25 - 30 = 10 unidades. Con d_1 = 45 resulta 15 + 25 - 45 = -5 < 0, violando I_1 >= 0.
 
-**Rúbrica (25 puntos)**
+**Rúbrica (16 puntos)**
 
-- Logro completo · 25 pts · Interpreta I_1 e identifica la violación de I_1 >= 0.
+- Logro completo · 16 pts · Interpreta I_1 e identifica la violación de I_1 >= 0.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C1-B-4
 
 Un analista modela el despacho de camiones imponiendo que toda tienda reciba su demanda sin superar la flota, pero omite el costo de combustible. Justifica qué tipo de problema es y su limitación.
 
-- A) COP: se minimiza combustible aunque se haya descartado toda restricción sobre el despacho. **[sin crédito]** 0/20: tiene restricciones y carece de función objetivo.
+- A) COP: se minimiza combustible aunque se haya descartado toda restricción sobre el despacho. **[sin crédito]** 0/12: tiene restricciones y carece de función objetivo.
 - B) COP: el límite de flota minimiza automáticamente el combustible. **[sin crédito]** La capacidad de flota limita planes, pero no establece su orden de preferencia.
-- C) CSP: verifica demanda y flota sin comparar el gasto de combustible. **[correcta]** Correcto (20/20): diferencia CSP de COP y explica la consecuencia operativa.
+- C) CSP: verifica demanda y flota sin comparar el gasto de combustible. **[correcta]** Correcto (12/12): diferencia CSP de COP y explica la consecuencia operativa.
 - D) CSP: verifica demanda y flota y selecciona automáticamente la ruta de distancia mínima. **[sin crédito]** Es CSP, pero sin función objetivo no prioriza distancia ni costo.
 
 **Solución** · Al no haber función objetivo es un CSP: verifica factibilidad, no optimalidad económica.
 
 **Verificación manual** · Clasificación CSP/COP sin parámetros de un modelo.
 
-**Rúbrica (20 puntos)**
+**Rúbrica (12 puntos)**
 
-- Logro completo · 20 pts · Clasifica como CSP y justifica la ausencia de optimización.
+- Logro completo · 12 pts · Clasifica como CSP y justifica la ausencia de optimización.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ## C2 · Método gráfico · semana 5
@@ -1631,26 +1631,26 @@ Un analista modela el despacho de camiones imponiendo que toda tienda reciba su 
 
 | Objetivo | Nivel cognitivo | Formato | Puntos |
 | --- | --- | --- | --- |
-| Formulación lineal (habilidad previa O1) | Crear | formulacion | 25 |
-| Evaluación de vértices y óptimo gráfico | Aplicar | numerica | 30 |
-| Lectura de rectas de nivel y óptimos múltiples | Entender | seleccion | 25 |
-| Región no acotada con óptimo finito | Evaluar | seleccion | 20 |
+| Formulación lineal (habilidad previa O1) | Crear | formulacion | 40 |
+| Evaluación de vértices y óptimo gráfico | Aplicar | numerica | 32 |
+| Lectura de rectas de nivel y óptimos múltiples | Entender | seleccion | 16 |
+| Región no acotada con óptimo finito | Evaluar | seleccion | 12 |
 
 ### C2-A-1
 
 [Acumulada O1] Un taller arma routers (x_1) y switches (x_2) con ganancias $40 y $30. Cada router requiere 2h de placa y 1h de firmware; cada switch 1h de placa y 2h de firmware. Hay 10h de placa y 8h de firmware. Formula el PL.
 
-- A) min Z=40x_1+30x_2; 2x_1+x_2>=10, x_1+2x_2>=8; x>=0. **[sin crédito]** 0/25: objetivo y restricciones invertidos.
+- A) min Z=40x_1+30x_2; 2x_1+x_2>=10, x_1+2x_2>=8; x>=0. **[sin crédito]** 0/40: objetivo y restricciones invertidos.
 - B) max Z=40x_1+30x_2; 2x_1+x_2<=8, x_1+2x_2<=10; x>=0. **[sin crédito]** Se intercambiaron las disponibilidades de placa y firmware.
-- C) max Z=40x_1+30x_2; 2x_1+x_2<=10, x_1+2x_2<=8; x>=0. **[correcta]** Correcto (25/25): formulación exacta lista para graficar.
+- C) max Z=40x_1+30x_2; 2x_1+x_2<=10, x_1+2x_2<=8; x>=0. **[correcta]** Correcto (40/40): formulación exacta lista para graficar.
 - D) max Z=40x_1+30x_2; 2x_1+x_2<=10, x_1+2x_2<=8; x libres. **[crédito parcial 50%]** Evidencia parcial. Ecuaciones correctas, pero omitiste la no negatividad x_1, x_2 >= 0.
 
 **Solución** · max Z = 40x_1 + 30x_2 s.a. 2x_1 + x_2 <= 10, x_1 + 2x_2 <= 8, x_1, x_2 >= 0.
 
-**Rúbrica (25 puntos)**
+**Rúbrica (40 puntos)**
 
-- Logro completo · 25 pts · Objetivo, restricciones y x >= 0 completos.
-- Crédito parcial · 13 pts · Escribe el objetivo y ambas cotas correctas; todavía falta declarar el dominio no negativo.
+- Logro completo · 40 pts · Objetivo, restricciones y x >= 0 completos.
+- Crédito parcial · 20 pts · Escribe el objetivo y ambas cotas correctas; todavía falta declarar el dominio no negativo.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C2-A-2
@@ -1658,32 +1658,32 @@ Un analista modela el despacho de camiones imponiendo que toda tienda reciba su 
 Resuelve gráficamente el PL anterior (max Z = 40x_1 + 30x_2, 2x_1 + x_2 <= 10, x_1 + 2x_2 <= 8, x >= 0) hallando el vértice óptimo y Z*.
 
 - A) (5, 0), Z=$200; se usa todo el recurso de placa. **[sin crédito]** Evaluaste un vértice factible pero omitiste la intersección interior (4, 2) que da $220.
-- B) (2, 4), Z=$200; se usarían 10 horas de firmware. **[sin crédito]** 0/30: (2, 4) viola x_1 + 2x_2 <= 8 (2+8=10>8).
+- B) (2, 4), Z=$200; se usarían 10 horas de firmware. **[sin crédito]** 0/32: (2, 4) viola x_1 + 2x_2 <= 8 (2+8=10>8).
 - C) (0, 4), Z=$120; se usa todo el recurso de firmware. **[sin crédito]** El punto del eje es factible, pero el cruce genera más utilidad.
-- D) (4, 2), Z=$220; es el cruce de ambas cotas. **[correcta]** Correcto (30/30): intersección exacta en (4, 2) y Z* = 220.
+- D) (4, 2), Z=$220; es el cruce de ambas cotas. **[correcta]** Correcto (32/32): intersección exacta en (4, 2) y Z* = 220.
 
 **Solución** · De 2x_1+x_2=10 y x_1+2x_2=8 se obtiene (4, 2). Z(4,2) = 160+60 = 220 > Z(5,0)=200 > Z(0,4)=120.
 
-**Rúbrica (30 puntos)**
+**Rúbrica (32 puntos)**
 
-- Logro completo · 30 pts · Identifica todos los vértices, resuelve intersección (4,2) y Z*=220.
+- Logro completo · 32 pts · Identifica todos los vértices, resuelve intersección (4,2) y Z*=220.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C2-A-3
 
 Si la ganancia del router cambia a $60 y la del switch se mantiene en $30 (Z = 60x_1 + 30x_2), ¿qué ocurre gráficamente entre (4, 2) y (5, 0)?
 
-- A) Todo el segmento da $300; el objetivo es 30 veces la cota de placa. **[correcta]** Correcto (25/25): detectas paralelismo y segmento óptimo completo.
+- A) Todo el segmento da $300; el objetivo es 30 veces la cota de placa. **[correcta]** Correcto (16/16): detectas paralelismo y segmento óptimo completo.
 - B) Ambos vértices dan $300, pero solo (5, 0) puede ser óptimo por estar sobre un eje. **[crédito parcial 50%]** Evidencia parcial. Calculaste Z = 300 en ambos, pero toda combinación convexa entre ellos también es óptima.
-- C) El segmento queda infactible porque la nueva recta de nivel no cruza la segunda frontera. **[sin crédito]** 0/25: cambiar c no altera la región factible.
+- C) El segmento queda infactible porque la nueva recta de nivel no cruza la segunda frontera. **[sin crédito]** 0/16: cambiar c no altera la región factible.
 - D) La arista sigue factible, pero solo (4, 2) alcanza el máximo. **[sin crédito]** Ambos extremos y todas sus combinaciones dan el mismo valor.
 
 **Solución** · 60x_1+30x_2 = 30(2x_1+x_2), paralela a 2x_1+x_2=10. Todo el segmento entre (4,2) y (5,0) alcanza Z* = 300.
 
-**Rúbrica (25 puntos)**
+**Rúbrica (16 puntos)**
 
-- Logro completo · 25 pts · Identifica paralelismo y segmento de óptimos múltiples con Z*=300.
-- Crédito parcial · 13 pts · Calcula el mismo valor de objetivo en los dos extremos; aún no justifica todo el conjunto de óptimos.
+- Logro completo · 16 pts · Identifica paralelismo y segmento de óptimos múltiples con Z*=300.
+- Crédito parcial · 8 pts · Calcula el mismo valor de objetivo en los dos extremos; aún no justifica todo el conjunto de óptimos.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C2-A-4
@@ -1691,57 +1691,57 @@ Si la ganancia del router cambia a $60 y la del switch se mantiene en $30 (Z = 6
 En min Z = 4x_1 + 5x_2 sujeto a x_1 + x_2 >= 6, x_1, x_2 >= 0, la región factible es no acotada. Justifica si Z* es finito o no acotado.
 
 - A) Mínimo 30 en (0, 6); al ser x_2 más caro, usarlo primero minimiza el costo total. **[sin crédito]** La unidad más barata es x_1, por lo que 24 mejora a 30.
-- B) Mínimo 24 en (6, 0); cubrir seis unidades con x_1 cuesta menos que hacerlo con x_2. **[correcta]** Correcto (20/20): distingues región no acotada de objetivo no acotado y hallas Z*=24.
+- B) Mínimo 24 en (6, 0); cubrir seis unidades con x_1 cuesta menos que hacerlo con x_2. **[correcta]** Correcto (12/12): distingues región no acotada de objetivo no acotado y hallas Z*=24.
 - C) El mínimo es finito, pero sin una cota superior para x_1 no se puede calcular su valor. **[sin crédito]** Aciertas que es finito, pero sí se calcula evaluando los vértices (6,0)->24 y (0,6)->30.
-- D) El problema no está acotado porque la región queda abierta hacia arriba y hacia la derecha. **[sin crédito]** 0/20: región no acotada no implica óptimo no acotado.
+- D) El problema no está acotado porque la región queda abierta hacia arriba y hacia la derecha. **[sin crédito]** 0/12: región no acotada no implica óptimo no acotado.
 
 **Solución** · Vértices: (6,0) con Z=24 y (0,6) con Z=30. Como c=(4,5)>0 y x>=0, el mínimo global finito es Z*=24 en (6,0).
 
-**Rúbrica (20 puntos)**
+**Rúbrica (12 puntos)**
 
-- Logro completo · 20 pts · Justifica dirección de mejora vs. región y entrega Z*=24.
+- Logro completo · 12 pts · Justifica dirección de mejora vs. región y entrega Z*=24.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### Forma B
 
 | Objetivo | Nivel cognitivo | Formato | Puntos |
 | --- | --- | --- | --- |
-| Formulación lineal (habilidad previa O1) | Crear | formulacion | 25 |
-| Evaluación de vértices y óptimo gráfico | Aplicar | numerica | 30 |
-| Lectura de rectas de nivel y óptimos múltiples | Entender | seleccion | 25 |
-| Región no acotada con óptimo finito | Evaluar | seleccion | 20 |
+| Formulación lineal (habilidad previa O1) | Crear | formulacion | 40 |
+| Evaluación de vértices y óptimo gráfico | Aplicar | numerica | 32 |
+| Lectura de rectas de nivel y óptimos múltiples | Entender | seleccion | 16 |
+| Región no acotada con óptimo finito | Evaluar | seleccion | 12 |
 
 ### C2-B-1
 
 [Acumulada O1] Una planta produce sensores A (x_1) y B (x_2) con utilidad $50 y $40. Sensor A usa 2h de calibración y 1h de empaque; sensor B usa 1h de calibración y 2h de empaque. Se dispone de 12h de calibración y 9h de empaque. Formula el PL.
 
 - A) max Z=50x_1+40x_2; 2x_1+x_2<=9, x_1+2x_2<=12; x>=0. **[sin crédito]** Se intercambiaron las disponibilidades de calibración y empaque.
-- B) max Z=50x_1+40x_2; 2x_1+x_2<=12, x_1+2x_2<=9; x>=0. **[correcta]** Correcto (25/25): formulación lineal exacta.
+- B) max Z=50x_1+40x_2; 2x_1+x_2<=12, x_1+2x_2<=9; x>=0. **[correcta]** Correcto (40/40): formulación lineal exacta.
 - C) max Z=50x_1+40x_2; 2x_1+x_2<=12, x_1+2x_2<=9; x libres. **[crédito parcial 50%]** Evidencia parcial. Faltó declarar x_1, x_2 >= 0.
-- D) min Z=50x_1+40x_2; 2x_1+x_2>=12, x_1+2x_2>=9; x>=0. **[sin crédito]** 0/25: objetivo y restricciones incorrectos.
+- D) min Z=50x_1+40x_2; 2x_1+x_2>=12, x_1+2x_2>=9; x>=0. **[sin crédito]** 0/40: objetivo y restricciones incorrectos.
 
 **Solución** · max Z = 50x_1 + 40x_2 s.a. 2x_1 + x_2 <= 12, x_1 + 2x_2 <= 9, x_1, x_2 >= 0.
 
-**Rúbrica (25 puntos)**
+**Rúbrica (40 puntos)**
 
-- Logro completo · 25 pts · Objetivo, restricciones y x >= 0 completos.
-- Crédito parcial · 13 pts · Escribe el objetivo y ambas cotas correctas; todavía falta declarar el dominio no negativo.
+- Logro completo · 40 pts · Objetivo, restricciones y x >= 0 completos.
+- Crédito parcial · 20 pts · Escribe el objetivo y ambas cotas correctas; todavía falta declarar el dominio no negativo.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C2-B-2
 
 Resuelve gráficamente el PL anterior (max Z = 50x_1 + 40x_2, 2x_1 + x_2 <= 12, x_1 + 2x_2 <= 9, x >= 0) hallando el vértice óptimo y Z*.
 
-- A) (4, 4), Z=$360; se usarían doce horas de empaque. **[sin crédito]** 0/30: (4, 4) viola x_1 + 2x_2 <= 9 (12 > 9).
+- A) (4, 4), Z=$360; se usarían doce horas de empaque. **[sin crédito]** 0/32: (4, 4) viola x_1 + 2x_2 <= 9 (12 > 9).
 - B) (0, 4.5), Z=$180; se usan las nueve horas disponibles de empaque. **[sin crédito]** Saturar empaque por sí solo no garantiza el óptimo.
-- C) (5, 2), Z=$330; se usan ambos recursos por completo. **[correcta]** Correcto (30/30): intersección en (5, 2) y Z* = 250 + 80 = 330.
+- C) (5, 2), Z=$330; se usan ambos recursos por completo. **[correcta]** Correcto (32/32): intersección en (5, 2) y Z* = 250 + 80 = 330.
 - D) (6, 0), Z=$300; se usan las doce horas de calibración. **[sin crédito]** Faltó evaluar la intersección (5, 2) que da $330.
 
 **Solución** · 2x_1+x_2=12 y x_1+2x_2=9 -> (5, 2). Z(5,2) = 250+80 = 330 > 300 > 180.
 
-**Rúbrica (30 puntos)**
+**Rúbrica (32 puntos)**
 
-- Logro completo · 30 pts · Identifica vértices, intersección (5,2) y Z*=330.
+- Logro completo · 32 pts · Identifica vértices, intersección (5,2) y Z*=330.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C2-B-3
@@ -1749,32 +1749,32 @@ Resuelve gráficamente el PL anterior (max Z = 50x_1 + 40x_2, 2x_1 + x_2 <= 12, 
 Si la utilidad del sensor A pasa a $80 y la de B sigue en $40 (Z = 80x_1 + 40x_2), ¿qué ocurre entre (5, 2) y (6, 0)?
 
 - A) Ambos extremos dan $480, pero el interior del segmento no puede ser óptimo porque no es un vértice. **[crédito parcial 50%]** Evidencia parcial. Z=480 es correcto, pero por convexidad todo el segmento es óptimo.
-- B) El objetivo crece sin límite porque al duplicar la utilidad del sensor A desaparece su máximo factible. **[sin crédito]** 0/25: la región es acotada.
+- B) El objetivo crece sin límite porque al duplicar la utilidad del sensor A desaparece su máximo factible. **[sin crédito]** 0/16: la región es acotada.
 - C) El tramo sigue factible, pero solo (6, 0) alcanza el máximo. **[sin crédito]** La recta objetivo coincide con la arista en el máximo, no solo con el extremo del eje.
-- D) Todo el segmento da $480; el objetivo es 40 veces la cota de calibración. **[correcta]** Correcto (25/25): paralelismo exacto y segmento completo con Z*=480.
+- D) Todo el segmento da $480; el objetivo es 40 veces la cota de calibración. **[correcta]** Correcto (16/16): paralelismo exacto y segmento completo con Z*=480.
 
 **Solución** · 80x_1+40x_2 = 40(2x_1+x_2), paralela a la restricción 2x_1+x_2=12. Z* = 480 en todo el segmento.
 
-**Rúbrica (25 puntos)**
+**Rúbrica (16 puntos)**
 
-- Logro completo · 25 pts · Identifica paralelismo y segmento de óptimos múltiples con Z*=480.
-- Crédito parcial · 13 pts · Calcula el mismo valor de objetivo en los dos extremos; aún no justifica todo el conjunto de óptimos.
+- Logro completo · 16 pts · Identifica paralelismo y segmento de óptimos múltiples con Z*=480.
+- Crédito parcial · 8 pts · Calcula el mismo valor de objetivo en los dos extremos; aún no justifica todo el conjunto de óptimos.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C2-B-4
 
 En min Z = 3x_1 + 6x_2 sujeto a x_1 + x_2 >= 5, x_1, x_2 >= 0, la región es no acotada. Justifica si existe mínimo finito.
 
-- A) Mínimo 15 en (5, 0); se cubren las cinco unidades con x_1, que cuesta tres por unidad. **[correcta]** Correcto (20/20): justifica y encuentra (5, 0) con Z*=15.
+- A) Mínimo 15 en (5, 0); se cubren las cinco unidades con x_1, que cuesta tres por unidad. **[correcta]** Correcto (12/12): justifica y encuentra (5, 0) con Z*=15.
 - B) Mínimo 30 en (0, 5); cubrir toda la cota con x_2 minimiza el costo. **[sin crédito]** Z(0,5)=30 > Z(5,0)=15; aciertas que es finito pero elegiste el vértice más caro.
-- C) No existe mínimo porque las cantidades pueden crecer arbitrariamente manteniendo factibilidad. **[sin crédito]** 0/20: una región no acotada puede tener mínimo finito.
+- C) No existe mínimo porque las cantidades pueden crecer arbitrariamente manteniendo factibilidad. **[sin crédito]** 0/12: una región no acotada puede tener mínimo finito.
 - D) Mínimo 18 en (2, 2); repartir la carga en partes iguales utiliza ambos recursos. **[sin crédito]** (2, 2) tiene costo 18, pero no cumple el mínimo total de cinco.
 
 **Solución** · Vértices: (5,0)->15 y (0,5)->30. Mínimo global finito Z* = 15 en (5,0).
 
-**Rúbrica (20 puntos)**
+**Rúbrica (12 puntos)**
 
-- Logro completo · 20 pts · Justifica dirección de mejora vs. región y entrega Z*=15.
+- Logro completo · 12 pts · Justifica dirección de mejora vs. región y entrega Z*=15.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ## C3 · Método Simplex · semana 7
@@ -1783,25 +1783,25 @@ En min Z = 3x_1 + 6x_2 sujeto a x_1 + x_2 >= 5, x_1, x_2 >= 0, la región es no 
 
 | Objetivo | Nivel cognitivo | Formato | Puntos |
 | --- | --- | --- | --- |
-| Forma estándar con holguras | Crear | formulacion | 25 |
-| Criterios de entrada, salida y pivoteo | Aplicar | numerica | 30 |
-| Lectura geométrica del vértice Simplex (habilidad previa O2) | Entender | seleccion | 25 |
-| Criterio de parada y necesidad de Fase I | Evaluar | seleccion | 20 |
+| Forma estándar con holguras | Crear | formulacion | 40 |
+| Criterios de entrada, salida y pivoteo | Aplicar | numerica | 32 |
+| Lectura geométrica del vértice Simplex (habilidad previa O2) | Entender | seleccion | 16 |
+| Criterio de parada y necesidad de Fase I | Evaluar | seleccion | 12 |
 
 ### C3-A-1
 
 Convierte a forma estándar: max Z = 4x_1 + 3x_2 sujeto a 2x_1 + x_2 <= 10, x_1 + x_2 <= 7, x_1, x_2 >= 0.
 
-- A) 2x_1+x_2+s_1=10, x_1+x_2+s_2=7; x,s>=0. **[correcta]** Correcto (25/25): holguras no negativas correctamente incorporadas.
+- A) 2x_1+x_2+s_1=10, x_1+x_2+s_2=7; x,s>=0. **[correcta]** Correcto (40/40): holguras no negativas correctamente incorporadas.
 - B) 2x_1+x_2+s_1=10, x_1+x_2-s_2=7; x,s>=0. **[sin crédito]** S_1 está bien, pero <= 7 suma +s_2, no -s_2.
-- C) 2x_1+x_2=10, x_1+x_2=7; x>=0, sin holguras. **[sin crédito]** 0/25: omitiste las variables de holgura.
+- C) 2x_1+x_2=10, x_1+x_2=7; x>=0, sin holguras. **[sin crédito]** 0/40: omitiste las variables de holgura.
 - D) 2x_1+x_2+s_1=10, x_1+x_2+s_1=7; x,s>=0. **[sin crédito]** Cada recurso necesita su propia holgura; pueden sobrar cantidades diferentes.
 
 **Solución** · 2x_1 + x_2 + s_1 = 10, x_1 + x_2 + s_2 = 7 con todas las variables >= 0.
 
-**Rúbrica (25 puntos)**
+**Rúbrica (40 puntos)**
 
-- Logro completo · 25 pts · Agrega +s_1, +s_2 >= 0 en ambas desigualdades.
+- Logro completo · 40 pts · Agrega +s_1, +s_2 >= 0 en ambas desigualdades.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C3-A-2
@@ -1809,31 +1809,31 @@ Convierte a forma estándar: max Z = 4x_1 + 3x_2 sujeto a 2x_1 + x_2 <= 10, x_1 
 Para el modelo anterior, parte de s_1=10, s_2=7, con fila Z: -4x_1 - 3x_2 = 0. Aplica la regla del costo reducido más negativo y la razón mínima. ¿Qué variable entra, cuál sale y cuál es la nueva solución básica?
 
 - A) Entra x_2, sale s_2 por razón 7; x_2=7, s_1=3, Z=21. Quedan tres unidades del primer recurso. **[sin crédito]** Ese pivote puede ser factible, pero no usa la columna más negativa según la regla indicada.
-- B) Entra x_1, sale s_1 por razón 5; x_1=5, s_2=2, Z=20. **[correcta]** Correcto (30/30): entrada, razón mínima y pivoteo exactos.
+- B) Entra x_1, sale s_1 por razón 5; x_1=5, s_2=2, Z=20. **[correcta]** Correcto (32/32): entrada, razón mínima y pivoteo exactos.
 - C) Entra x_1, sale s_2 por razón 7; x_1=7, s_1=-4, Z=28. **[sin crédito]** Elegiste bien x_1, pero 7 > 5 viola la primera restricción (14 > 10).
-- D) Entra x_2, sale s_1 por razón 10; x_2=10, s_2=-3, Z=30. **[sin crédito]** 0/30: -4 mejora más rápido que -3 por unidad.
+- D) Entra x_2, sale s_1 por razón 10; x_2=10, s_2=-3, Z=30. **[sin crédito]** 0/32: -4 mejora más rápido que -3 por unidad.
 
 **Solución** · Entra x_1. Razones: s_1 -> 10/2 = 5, s_2 -> 7/1 = 7. Sale s_1. Al pivotar: x_1=5, s_2=7-5=2, Z=20.
 
-**Rúbrica (30 puntos)**
+**Rúbrica (32 puntos)**
 
-- Logro completo · 30 pts · Identifica columna pivote, razón mínima y actualiza base/Z.
+- Logro completo · 32 pts · Identifica columna pivote, razón mínima y actualiza base/Z.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C3-A-3
 
 [Acumulada O2] Tras el pivoteo anterior (x_1=5, x_2=0, s_1=0, s_2=2), ¿a qué vértice de R^2 corresponde y qué significa s_2 = 2?
 
-- A) (5, 0); es un punto interior porque la segunda restricción todavía admite cambios. **[sin crédito]** 0/25: toda solución básica factible del Simplex es un vértice.
+- A) (5, 0); es un punto interior porque la segunda restricción todavía admite cambios. **[sin crédito]** 0/16: toda solución básica factible del Simplex es un vértice.
 - B) (5, 0); las dos unidades representan un exceso sobre el máximo del segundo recurso. **[sin crédito]** Una holgura positiva mide cuánto falta para alcanzar el máximo, no el exceso.
-- C) (5, 0); quedan dos unidades del segundo recurso porque solo se consumieron cinco de siete. **[correcta]** Correcto (25/25): conectas la tabla Simplex con el vértice geométrico y su holgura.
+- C) (5, 0); quedan dos unidades del segundo recurso porque solo se consumieron cinco de siete. **[correcta]** Correcto (16/16): conectas la tabla Simplex con el vértice geométrico y su holgura.
 - D) (5, 2); ambas restricciones quedan saturadas y las dos variables de decisión son positivas. **[sin crédito]** Confundiste x_2 (no básica = 0) con s_2 = 2.
 
 **Solución** · (x_1, x_2) = (5, 0) es el vértice donde s_1=0 (restricción 1 activa) y s_2=2 (sobran 2 unidades de la segunda).
 
-**Rúbrica (25 puntos)**
+**Rúbrica (16 puntos)**
 
-- Logro completo · 25 pts · Asocia (x_1,x_2)=(5,0) con vértice e interpreta holgura s_2=2.
+- Logro completo · 16 pts · Asocia (x_1,x_2)=(5,0) con vértice e interpreta holgura s_2=2.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C3-A-4
@@ -1841,56 +1841,56 @@ Para el modelo anterior, parte de s_1=10, s_2=7, con fila Z: -4x_1 - 3x_2 = 0. A
 ¿Cuándo se detiene el Simplex declarando optimalidad y por qué una restricción x_1 + x_2 >= 4 impide iniciar en el origen?
 
 - A) Para si Z>=0; el origen falla porque la primera fila no deja disponibilidad sobrante. **[sin crédito]** Entiendes que el origen es infactible, pero la parada depende de los costos reducidos en la fila Z, no del signo de Z.
-- B) Nunca termina cuando el modelo incluye una variable de exceso. **[sin crédito]** 0/20: Fase I resuelve la inicialización y luego Fase II converge.
+- B) Nunca termina cuando el modelo incluye una variable de exceso. **[sin crédito]** 0/12: Fase I resuelve la inicialización y luego Fase II converge.
 - C) Para si se agota alguna holgura; el origen sirve con una variable de exceso igual a cuatro. **[sin crédito]** Agotar una holgura identifica una frontera, no certifica optimalidad; el exceso sería negativo.
-- D) Para si ningún costo reducido mejora Z; el origen exige e_1=-4 y requiere Fase I. **[correcta]** Correcto (20/20): condición de optimalidad y justificación de Fase I exactas.
+- D) Para si ningún costo reducido mejora Z; el origen exige e_1=-4 y requiere Fase I. **[correcta]** Correcto (12/12): condición de optimalidad y justificación de Fase I exactas.
 
 **Solución** · Optimalidad en max: todos los coeficientes de las no básicas en la fila Z son >= 0. En (0,0), 0+0-e_1=4 -> e_1=-4 < 0 (infactible), exigiendo Fase I.
 
-**Rúbrica (20 puntos)**
+**Rúbrica (12 puntos)**
 
-- Logro completo · 20 pts · Explica costos reducidos de parada y violación e_1 < 0 en (0,0).
+- Logro completo · 12 pts · Explica costos reducidos de parada y violación e_1 < 0 en (0,0).
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### Forma B
 
 | Objetivo | Nivel cognitivo | Formato | Puntos |
 | --- | --- | --- | --- |
-| Forma estándar con holguras | Crear | formulacion | 25 |
-| Criterios de entrada, salida y pivoteo | Aplicar | numerica | 30 |
-| Lectura geométrica del vértice Simplex (habilidad previa O2) | Entender | seleccion | 25 |
-| Criterio de parada y necesidad de Fase I | Evaluar | seleccion | 20 |
+| Forma estándar con holguras | Crear | formulacion | 40 |
+| Criterios de entrada, salida y pivoteo | Aplicar | numerica | 32 |
+| Lectura geométrica del vértice Simplex (habilidad previa O2) | Entender | seleccion | 16 |
+| Criterio de parada y necesidad de Fase I | Evaluar | seleccion | 12 |
 
 ### C3-B-1
 
 Convierte a forma estándar: max Z = 5x_1 + 2x_2 sujeto a 3x_1 + x_2 <= 12, x_1 + x_2 <= 6, x_1, x_2 >= 0.
 
 - A) 3x_1+x_2+s_1=12, x_1+x_2-s_2=6; x,s>=0. **[sin crédito]** Signo incorrecto en s_2.
-- B) 3x_1+x_2=12, x_1+x_2=6; x>=0, sin holguras. **[sin crédito]** 0/25: faltan variables de holgura.
+- B) 3x_1+x_2=12, x_1+x_2=6; x>=0, sin holguras. **[sin crédito]** 0/40: faltan variables de holgura.
 - C) 3x_1+x_2+s_1=12, x_1+x_2+s_1=6; x,s>=0. **[sin crédito]** Compartir holgura obliga a que ambos recursos tengan el mismo sobrante.
-- D) 3x_1+x_2+s_1=12, x_1+x_2+s_2=6; x,s>=0. **[correcta]** Correcto (25/25): forma estándar exacta.
+- D) 3x_1+x_2+s_1=12, x_1+x_2+s_2=6; x,s>=0. **[correcta]** Correcto (40/40): forma estándar exacta.
 
 **Solución** · 3x_1 + x_2 + s_1 = 12, x_1 + x_2 + s_2 = 6 con x_1, x_2, s_1, s_2 >= 0.
 
-**Rúbrica (25 puntos)**
+**Rúbrica (40 puntos)**
 
-- Logro completo · 25 pts · Agrega +s_1, +s_2 >= 0 en ambas desigualdades.
+- Logro completo · 40 pts · Agrega +s_1, +s_2 >= 0 en ambas desigualdades.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C3-B-2
 
 Parte de s_1=12, s_2=6, con fila Z: -5x_1 - 2x_2 = 0. Aplica la regla del costo reducido más negativo y la razón mínima. ¿Qué variable entra, cuál sale y cuál es la nueva solución básica?
 
-- A) Entra x_1, sale s_1 por razón 4; x_1=4, s_2=2, Z=20. **[correcta]** Correcto (30/30): pivoteo y valores exactos.
+- A) Entra x_1, sale s_1 por razón 4; x_1=4, s_2=2, Z=20. **[correcta]** Correcto (32/32): pivoteo y valores exactos.
 - B) Entra x_1, sale s_2 por razón 6; x_1=6, s_1=-6, Z=30. **[sin crédito]** X_1=6 viola 3(6)<=12.
-- C) Entra x_2, sale s_2 por razón 6; x_2=6, s_1=6, Z=12. **[sin crédito]** 0/30: -5 tiene mayor mejora por unidad.
+- C) Entra x_2, sale s_2 por razón 6; x_2=6, s_1=6, Z=12. **[sin crédito]** 0/32: -5 tiene mayor mejora por unidad.
 - D) Entra x_1, sale s_1 por razón 4; x_1=4, s_2=6, Z=20. Se conserva toda la segunda holgura. **[sin crédito]** La segunda holgura se recalcula como 6-4=2.
 
 **Solución** · Entra x_1. Razones: 12/3=4 y 6/1=6 -> sale s_1. Nueva base: x_1=4, s_2=6-4=2, Z=5(4)=20.
 
-**Rúbrica (30 puntos)**
+**Rúbrica (32 puntos)**
 
-- Logro completo · 30 pts · Identifica columna pivote, razón mínima y actualiza base/Z.
+- Logro completo · 32 pts · Identifica columna pivote, razón mínima y actualiza base/Z.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C3-B-3
@@ -1898,31 +1898,31 @@ Parte de s_1=12, s_2=6, con fila Z: -5x_1 - 2x_2 = 0. Aplica la regla del costo 
 [Acumulada O2] Después del pivoteo anterior (x_1=4, x_2=0, s_1=0, s_2=2), ¿qué vértice de R^2 representa y qué indica s_2 = 2?
 
 - A) (4, 0); quedan dos unidades de capacidad del primer recurso y ninguna del segundo. **[sin crédito]** La primera restricción queda activa; s_2 corresponde al segundo recurso.
-- B) (4, 0); quedan dos unidades del segundo recurso porque solo se consumieron cuatro de seis. **[correcta]** Correcto (25/25): enlace exacto entre álgebra Simplex y geometría O2.
+- B) (4, 0); quedan dos unidades del segundo recurso porque solo se consumieron cuatro de seis. **[correcta]** Correcto (16/16): enlace exacto entre álgebra Simplex y geometría O2.
 - C) (4, 2); la segunda holgura se interpreta como cantidad positiva de x_2 en el vértice. **[sin crédito]** X_2 vale 0, no 2.
-- D) (4, 0); el plan es infactible porque la segunda restricción no se satisface con igualdad. **[sin crédito]** 0/25: s_2 = 2 >= 0 es factible.
+- D) (4, 0); el plan es infactible porque la segunda restricción no se satisface con igualdad. **[sin crédito]** 0/16: s_2 = 2 >= 0 es factible.
 
 **Solución** · El vértice es (x_1,x_2)=(4,0), sobre la frontera 3x_1+x_2=12 (s_1=0), con holgura s_2=2 en x_1+x_2<=6.
 
-**Rúbrica (25 puntos)**
+**Rúbrica (16 puntos)**
 
-- Logro completo · 25 pts · Asocia (4,0) con vértice e interpreta holgura s_2=2.
+- Logro completo · 16 pts · Asocia (4,0) con vértice e interpreta holgura s_2=2.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C3-B-4
 
 Justifica cuándo termina el Simplex con óptimo certificado y por qué una igualdad 2x_1 + x_2 = 8 requiere inicialización artificial.
 
-- A) La igualdad fija el número de pivotes y el método para en el segundo. **[sin crédito]** 0/20: el número de iteraciones depende del poliedro.
+- A) La igualdad fija el número de pivotes y el método para en el segundo. **[sin crédito]** 0/12: el número de iteraciones depende del poliedro.
 - B) Para cuando una base resulta factible; esta igualdad admite el origen si se elige x_1 como entrante. **[sin crédito]** La factibilidad es el inicio de la optimización; el origen sigue sin cumplir la igualdad.
-- C) Para si ningún costo reducido mejora Z; el origen incumple 0=8 y requiere una base factible. **[correcta]** Correcto (20/20): condición de optimalidad y justificación de Fase I claras.
+- C) Para si ningún costo reducido mejora Z; el origen incumple 0=8 y requiere una base factible. **[correcta]** Correcto (12/12): condición de optimalidad y justificación de Fase I claras.
 - D) Para cuando todas las holguras se agotan; para esta igualdad basta agregar una holgura positiva. **[sin crédito]** La igualdad no tiene base identidad natural, pero el criterio de parada son los costos reducidos, no holguras nulas.
 
 **Solución** · Optimalidad: ningún costo reducido permite mejorar Z. Una igualdad 2x_1+x_2=8 viola (0,0) y exige variable artificial en Fase I.
 
-**Rúbrica (20 puntos)**
+**Rúbrica (12 puntos)**
 
-- Logro completo · 20 pts · Explica costos reducidos de parada e infactibilidad del origen en =8.
+- Logro completo · 12 pts · Explica costos reducidos de parada e infactibilidad del origen en =8.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ## C4 · Programación entera y ramificación · semana 10
@@ -1931,28 +1931,28 @@ Justifica cuándo termina el Simplex con óptimo certificado y por qué una igua
 
 | Objetivo | Nivel cognitivo | Formato | Puntos |
 | --- | --- | --- | --- |
-| Activación Big-M e implicación binaria | Crear | formulacion | 25 |
-| Fallo del redondeo vs. óptimo entero | Aplicar | numerica | 25 |
-| Árbol Branch & Bound y cota de relajación (habilidad previa O3) | Analizar | seleccion | 30 |
-| Cierre de árbol sin mejorar incumbente | Entender | seleccion | 20 |
+| Activación Big-M e implicación binaria | Crear | formulacion | 40 |
+| Fallo del redondeo vs. óptimo entero | Aplicar | numerica | 32 |
+| Árbol Branch & Bound y cota de relajación (habilidad previa O3) | Analizar | seleccion | 16 |
+| Cierre de árbol sin mejorar incumbente | Entender | seleccion | 12 |
 
 ### C4-A-1
 
 Una bodega i in {1,2} tiene costo fijo F_i si se abre (y_i in {0,1}) y capacidad M_i para almacenar x_i >= 0. Además, si abre bodega 2 debe abrir bodega 1. Formula activación e implicación.
 
-- A) x_i<=M_i para i=1,2; y_1+y_2<=1. **[sin crédito]** 0/25: desacopla x_i de y_i y modela exclusión en vez de implicación.
+- A) x_i<=M_i para i=1,2; y_1+y_2<=1. **[sin crédito]** 0/40: desacopla x_i de y_i y modela exclusión en vez de implicación.
 - B) x_i>=M_i y_i para i=1,2; y_2<=y_1. **[sin crédito]** Activar requiere una cota superior; la cota inferior incluso permite flujo en una bodega cerrada.
-- C) x_i<=M_i y_i para i=1,2; y_2<=y_1. **[correcta]** Correcto (25/25): acoplamiento capacidad-binaria e implicación exactos.
+- C) x_i<=M_i y_i para i=1,2; y_2<=y_1. **[correcta]** Correcto (40/40): acoplamiento capacidad-binaria e implicación exactos.
 - D) x_i<=M_i y_i para i=1,2; y_1<=y_2. **[crédito parcial 50%]** Evidencia parcial. Activación correcta, pero y_1 <= y_2 invierte la implicación.
 
 **Solución** · Activación: x_i <= M_i y_i. Implicación (y_2=1 -> y_1=1): y_2 <= y_1.
 
 **Verificación manual** · Activación e implicación con capacidades simbólicas M_i.
 
-**Rúbrica (25 puntos)**
+**Rúbrica (40 puntos)**
 
-- Logro completo · 25 pts · Escribe x_i <= M_i y_i y y_2 <= y_1.
-- Crédito parcial · 13 pts · Escribe la vinculación entre capacidad y apertura de cada instalación; todavía falta orientar la implicación.
+- Logro completo · 40 pts · Escribe x_i <= M_i y_i y y_2 <= y_1.
+- Crédito parcial · 20 pts · Escribe la vinculación entre capacidad y apertura de cada instalación; todavía falta orientar la implicación.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C4-A-2
@@ -1960,31 +1960,31 @@ Una bodega i in {1,2} tiene costo fijo F_i si se abre (y_i in {0,1}) y capacidad
 En max Z = 5x_1 + 4x_2 sujeto a 2x_1 + 3x_2 <= 9, 3x_1 + 2x_2 <= 10 y x_1, x_2 enteros no negativos, la relajación da (2.4, 1.4) y Z=17.6. Compara (2,2), (3,0) y (2,1).
 
 - A) (2,2) respeta ambas cotas, lleva 10 unidades y da 18. **[sin crédito]** Evaluaste Z=18, pero olvidaste verificar 2x_1 + 3x_2 <= 9.
-- B) El mejor valor entero es 18, obtenido al redondear 17.6 de la relajación. **[sin crédito]** 0/25: el redondeo no garantiza factibilidad.
+- B) El mejor valor entero es 18, obtenido al redondear 17.6 de la relajación. **[sin crédito]** 0/32: el redondeo no garantiza factibilidad.
 - C) (2,2) viola una cota; (2,1) da 14 y (3,0) viola la segunda capacidad. **[sin crédito]** (3,0) consume nueve unidades de la segunda cota de diez, así que es factible.
-- D) (2,2) viola una cota; (3,0) da 15 y (2,1) da 14. **[correcta]** Correcto (25/25): verifica factibilidad de candidatos enteros y halla Z*=15.
+- D) (2,2) viola una cota; (3,0) da 15 y (2,1) da 14. **[correcta]** Correcto (32/32): verifica factibilidad de candidatos enteros y halla Z*=15.
 
 **Solución** · (2,2): 2(2)+3(2)=10>9 (infactible). (3,0): 9<=10 y 6<=9 -> Z=15. (2,1): 8<=10 y 7<=9 -> Z=14. Z*=15.
 
-**Rúbrica (25 puntos)**
+**Rúbrica (32 puntos)**
 
-- Logro completo · 25 pts · Verifica restricciones en los puntos enteros y selecciona Z*=15.
+- Logro completo · 32 pts · Verifica restricciones en los puntos enteros y selecciona Z*=15.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C4-A-3
 
 [Acumulada O3->O5] En Branch & Bound de maximización (resuelto por Simplex en cada nodo), Z_inc = 39 en (3,3). El nodo N4 da relajación x = (4.5, 1) con Z_RL = 41.2, y sus hijos dan N5: infactible, N6: entero (5,0) con Z=40. ¿Qué ocurre con Z_inc y la poda?
 
-- A) Se abre N4; N5 se poda por infactibilidad y N6 mejora la incumbente de 39 a 40. **[correcta]** Correcto (30/30): aplica correctamente ramificación, poda por infactibilidad y actualización de incumbente.
+- A) Se abre N4; N5 se poda por infactibilidad y N6 mejora la incumbente de 39 a 40. **[correcta]** Correcto (16/16): aplica correctamente ramificación, poda por infactibilidad y actualización de incumbente.
 - B) Se poda N4 por su coordenada fraccionaria y se mantiene 39 como óptimo. **[sin crédito]** Recuerdas Z_inc=39, pero un nodo fraccionario con cota > Z_inc se ramifica, no se poda.
-- C) Se usa la infactibilidad de N5 para actualizar la incumbente y declarar el problema con valor infinito. **[sin crédito]** 0/30: un nodo infactible se poda y no produce incumbente.
+- C) Se usa la infactibilidad de N5 para actualizar la incumbente y declarar el problema con valor infinito. **[sin crédito]** 0/16: un nodo infactible se poda y no produce incumbente.
 - D) Se poda N5 y se mantiene 39 porque el entero de N6 no alcanza la cota 41.2 del padre. **[sin crédito]** Para actualizar se compara 40 con 39, no con la cota relajada del padre.
 
 **Solución** · Como 41.2 > 39, N4 se ramifica (x_1<=4 y x_1>=5). N5 es infactible (poda). N6 es entero con Z=40 > 39, actualizando Z_inc=40.
 
-**Rúbrica (30 puntos)**
+**Rúbrica (16 puntos)**
 
-- Logro completo · 30 pts · Justifica ramificar N4, podar N5 y actualizar Z_inc=40 en N6.
+- Logro completo · 16 pts · Justifica ramificar N4, podar N5 y actualizar Z_inc=40 en N6.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C4-A-4
@@ -1992,59 +1992,59 @@ En max Z = 5x_1 + 4x_2 sujeto a 2x_1 + 3x_2 <= 9, 3x_1 + 2x_2 <= 10 y x_1, x_2 e
 En minimización entera con Z_inc = 18, solo queda el nodo activo N7 cuya relajación lineal entrega cota Z_RL = 18.4. Justifica por qué puede cerrarse el algoritmo con Z* = 18.
 
 - A) N7 se poda por integralidad redondeando la relajación a 18 y adoptando ese valor como nuevo plan. **[sin crédito]** Redondear un objetivo no produce un plan; se poda porque la cota descarta mejoras.
-- B) 18.4 es cota inferior de N7; incluso el mejor descendiente posible no podría mejorar 18. **[correcta]** Correcto (20/20): justificación rigurosa de cota inferior en minimización.
+- B) 18.4 es cota inferior de N7; incluso el mejor descendiente posible no podría mejorar 18. **[correcta]** Correcto (12/12): justificación rigurosa de cota inferior en minimización.
 - C) N7 se poda porque un valor fraccionario en la relajación impide que sus hijos tengan soluciones enteras. **[sin crédito]** Aciertas la poda, pero el motivo es 18.4 >= Z_inc (cota), no que sea fraccionario.
-- D) Se ramifica N7 hasta hallar un entero, aunque la cota sea mayor que 18. **[sin crédito]** 0/20: ramificar N7 jamás bajará de 18.4.
+- D) Se ramifica N7 hasta hallar un entero, aunque la cota sea mayor que 18. **[sin crédito]** 0/12: ramificar N7 jamás bajará de 18.4.
 
 **Solución** · La relajación lineal en minimización acota por debajo cualquier solución entera del subárbol: 18.4 >= 18 cierra la rama por cota.
 
-**Rúbrica (20 puntos)**
+**Rúbrica (12 puntos)**
 
-- Logro completo · 20 pts · Explica que Z_RL es cota inferior >= Z_inc en minimización.
+- Logro completo · 12 pts · Explica que Z_RL es cota inferior >= Z_inc en minimización.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### Forma B
 
 | Objetivo | Nivel cognitivo | Formato | Puntos |
 | --- | --- | --- | --- |
-| Activación Big-M e implicación binaria | Crear | formulacion | 25 |
-| Fallo del redondeo vs. óptimo entero | Aplicar | numerica | 25 |
-| Árbol Branch & Bound y cota de relajación (habilidad previa O3) | Analizar | seleccion | 30 |
-| Cierre de árbol sin mejorar incumbente | Entender | seleccion | 20 |
+| Activación Big-M e implicación binaria | Crear | formulacion | 40 |
+| Fallo del redondeo vs. óptimo entero | Aplicar | numerica | 32 |
+| Árbol Branch & Bound y cota de relajación (habilidad previa O3) | Analizar | seleccion | 16 |
+| Cierre de árbol sin mejorar incumbente | Entender | seleccion | 12 |
 
 ### C4-B-1
 
 Un servidor j in {1,2} tiene capacidad K_j si se enciende (y_j in {0,1}) para procesar x_j >= 0 peticiones. Por respaldo, encender servidor 1 obliga a encender servidor 2. Formula activación e implicación.
 
 - A) x_j>=K_j y_j para j=1,2; y_1<=y_2. **[sin crédito]** La implicación sirve, pero la desigualdad de capacidad no apaga el flujo cuando y_j=0.
-- B) x_j<=K_j y_j para j=1,2; y_1<=y_2. **[correcta]** Correcto (25/25): activación e implicación y_1 -> y_2 exactas.
+- B) x_j<=K_j y_j para j=1,2; y_1<=y_2. **[correcta]** Correcto (40/40): activación e implicación y_1 -> y_2 exactas.
 - C) x_j<=K_j y_j para j=1,2; y_2<=y_1. **[crédito parcial 50%]** Evidencia parcial. Activación bien, implicación invertida.
-- D) x_j<=K_j para j=1,2; y_1+y_2=1. **[sin crédito]** 0/25: falta acoplamiento y modela exclusión.
+- D) x_j<=K_j para j=1,2; y_1+y_2=1. **[sin crédito]** 0/40: falta acoplamiento y modela exclusión.
 
 **Solución** · x_j <= K_j y_j y y_1 <= y_2.
 
 **Verificación manual** · Activación e implicación con capacidades simbólicas K_j.
 
-**Rúbrica (25 puntos)**
+**Rúbrica (40 puntos)**
 
-- Logro completo · 25 pts · Escribe x_j <= K_j y_j y y_1 <= y_2.
-- Crédito parcial · 13 pts · Escribe la vinculación entre capacidad y apertura de cada instalación; todavía falta orientar la implicación.
+- Logro completo · 40 pts · Escribe x_j <= K_j y_j y y_1 <= y_2.
+- Crédito parcial · 20 pts · Escribe la vinculación entre capacidad y apertura de cada instalación; todavía falta orientar la implicación.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C4-B-2
 
 En max Z = 6x_1 + 5x_2 s.a. 2x_1 + 2x_2 <= 7, 3x_1 + x_2 <= 8, x_1, x_2 in Z_+, el óptimo continuo es (2.25, 1.25) con Z=19.75. Evalúa (2,2), (2,1) y (1,2).
 
-- A) El mejor valor entero es 20, obtenido al redondear 19.75 de la relajación. **[sin crédito]** 0/25: 19.75 es cota superior continua, inalcanzable en enteros.
+- A) El mejor valor entero es 20, obtenido al redondear 19.75 de la relajación. **[sin crédito]** 0/32: 19.75 es cota superior continua, inalcanzable en enteros.
 - B) (2,2) viola una cota; (1,2) da 16 y (2,1) viola la segunda capacidad. **[sin crédito]** La segunda capacidad permite hasta ocho y (2,1) consume siete.
-- C) (2,2) viola una cota; (2,1) da 17 y (1,2) da 16. **[correcta]** Correcto (25/25): descarta (2,2) por infactibilidad y halla Z*=17.
+- C) (2,2) viola una cota; (2,1) da 17 y (1,2) da 16. **[correcta]** Correcto (32/32): descarta (2,2) por infactibilidad y halla Z*=17.
 - D) (2,2) respeta ambas cotas, lleva ocho unidades y da 22. **[sin crédito]** Z=22 bien evaluado, pero 2(2)+2(2)=8 > 7.
 
 **Solución** · (2,2): 8>7 (infactible). (2,1): 6<=7, 7<=8 -> Z=17. (1,2): 6<=7, 5<=8 -> Z=16. Z*=17.
 
-**Rúbrica (25 puntos)**
+**Rúbrica (32 puntos)**
 
-- Logro completo · 25 pts · Verifica restricciones en puntos enteros y halla Z*=17.
+- Logro completo · 32 pts · Verifica restricciones en puntos enteros y halla Z*=17.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C4-B-3
@@ -2052,31 +2052,31 @@ En max Z = 6x_1 + 5x_2 s.a. 2x_1 + 2x_2 <= 7, 3x_1 + x_2 <= 8, x_1, x_2 in Z_+, 
 [Acumulada O3->O5] En maximización con Z_inc = 28, el nodo N3 (Simplex relajado) da x=(3.5, 2) con Z_RL = 31. Al ramificar, N4 es entero con Z=30 y N5 tiene Z_RL = 27.5. ¿Qué ocurre?
 
 - A) N4 sube la incumbente a 30; N5 sigue abierto hasta encontrar una solución entera. **[sin crédito]** Actualizaste Z_inc=30, pero N5 con cota 27.5 <= 30 se poda por cota.
-- B) N3 se poda al tener una coordenada fraccionaria y se conserva el valor de 28 como óptimo. **[sin crédito]** 0/30: 31 > 28 exige ramificar.
+- B) N3 se poda al tener una coordenada fraccionaria y se conserva el valor de 28 como óptimo. **[sin crédito]** 0/16: 31 > 28 exige ramificar.
 - C) Se poda N5, pero se conserva 28 porque N4 no alcanza la cota 31. **[sin crédito]** El 31 es cota del padre; el plan entero de valor 30 sí mejora la incumbente de 28.
-- D) N4 sube la incumbente a 30; N5 se poda porque su cota 27.5 ya no puede mejorarla. **[correcta]** Correcto (30/30): actualización de incumbente y poda por cota exactas.
+- D) N4 sube la incumbente a 30; N5 se poda porque su cota 27.5 ya no puede mejorarla. **[correcta]** Correcto (16/16): actualización de incumbente y poda por cota exactas.
 
 **Solución** · N3 (31>28) ramifica. N4 entero actualiza Z_inc=30. N5 tiene cota 27.5 <= 30 y se poda por cota.
 
-**Rúbrica (30 puntos)**
+**Rúbrica (16 puntos)**
 
-- Logro completo · 30 pts · Actualiza Z_inc=30 en N4 y poda N5 por cota 27.5<=30.
+- Logro completo · 16 pts · Actualiza Z_inc=30 en N4 y poda N5 por cota 27.5<=30.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C4-B-4
 
 En maximización entera, Z_inc = 50 y el único nodo pendiente N8 tiene cota relajada Z_RL = 49.8. Justifica la terminación del algoritmo.
 
-- A) 49.8 es cota superior de N8; ningún descendiente puede superar el 50 de la incumbente. **[correcta]** Correcto (20/20): argumento exacto de cota superior.
+- A) 49.8 es cota superior de N8; ningún descendiente puede superar el 50 de la incumbente. **[correcta]** Correcto (12/12): argumento exacto de cota superior.
 - B) N8 se poda solo porque una cota decimal demuestra que ningún descendiente satisface integralidad. **[sin crédito]** La razón es que 49.8 <= Z_inc, no ser decimal.
-- C) Se ramifica N8 hasta llegar a 50, pese a la cota de 49.8. **[sin crédito]** 0/20: las cotas solo empeoran o se mantienen al ramificar.
+- C) Se ramifica N8 hasta llegar a 50, pese a la cota de 49.8. **[sin crédito]** 0/12: las cotas solo empeoran o se mantienen al ramificar.
 - D) N8 reemplaza la incumbente por 49.8 porque es el último nodo abierto y su relajación es factible. **[sin crédito]** Una solución relajada no reemplaza un entero válido, y su cota ni siquiera lo mejora.
 
 **Solución** · Cota superior 49.8 < Z_inc = 50 -> imposible mejorar 50; poda por cota y termina.
 
-**Rúbrica (20 puntos)**
+**Rúbrica (12 puntos)**
 
-- Logro completo · 20 pts · Explica que Z_RL es cota superior <= Z_inc en maximización.
+- Logro completo · 12 pts · Explica que Z_RL es cota superior <= Z_inc en maximización.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ## C5 · Programación con restricciones y transporte · semana 11
@@ -2085,25 +2085,25 @@ En maximización entera, Z_inc = 50 y el único nodo pendiente N8 tiene cota rel
 
 | Objetivo | Nivel cognitivo | Formato | Puntos |
 | --- | --- | --- | --- |
-| Propagación CP sobre dominios discretos | Entender | seleccion | 25 |
-| Transporte desbalanceado con ruta prohibida | Crear | formulacion | 25 |
-| Costo óptimo de transporte y holgura | Analizar | numerica | 25 |
-| Cotas y variables enteras en decisiones logísticas (habilidad previa O4/O5) | Evaluar | seleccion | 25 |
+| Propagación CP sobre dominios discretos | Entender | seleccion | 16 |
+| Transporte desbalanceado con ruta prohibida | Crear | formulacion | 40 |
+| Costo óptimo de transporte y holgura | Analizar | numerica | 32 |
+| Cotas y variables enteras en decisiones logísticas (habilidad previa O4/O5) | Evaluar | seleccion | 12 |
 
 ### C5-A-1
 
 Tres tareas tienen dominios D(t_1)=D(t_2)=D(t_3)={1,2,3}. Se impone AllDifferent(t_1,t_2,t_3), t_1=2, t_3>t_2 y t_2!=3. ¿Qué valores quedan tras propagar?
 
-- A) t_1=2; al quitar 2 y 3 del dominio de t_2 queda 1; la tercera tarea queda en 3. **[correcta]** Correcto (25/25): propagación en cascada sin retroceso -> (2, 1, 3).
+- A) t_1=2; al quitar 2 y 3 del dominio de t_2 queda 1; la tercera tarea queda en 3. **[correcta]** Correcto (16/16): propagación en cascada sin retroceso -> (2, 1, 3).
 - B) t_1=2 y ambos dominios restantes son {1,3}; la propagación termina al retirar el 2. **[sin crédito]** Propagaste AllDifferent tras t_1=2, pero faltó aplicar t_2 != 3 y luego t_3 > t_2.
-- C) La instancia es infactible porque t_2 y t_3 comparten el dominio después de fijar t_1. **[sin crédito]** 0/25: (2, 1, 3) satisface todas las restricciones.
+- C) La instancia es infactible porque t_2 y t_3 comparten el dominio después de fijar t_1. **[sin crédito]** 0/16: (2, 1, 3) satisface todas las restricciones.
 - D) t_1=2, t_2=3, t_3=1; basta reservar valores distintos para las tres tareas. **[sin crédito]** Esa asignación viola tanto t_2!=3 como t_3>t_2.
 
 **Solución** · t_1=2 -> D(t_2)={1,3}, D(t_3)={1,3}. t_2!=3 -> t_2=1. AllDifferent/t_3>t_2 -> t_3=3.
 
-**Rúbrica (25 puntos)**
+**Rúbrica (16 puntos)**
 
-- Logro completo · 25 pts · Propaga singleton, exclusión y desigualdad llegando a (2,1,3).
+- Logro completo · 16 pts · Propaga singleton, exclusión y desigualdad llegando a (2,1,3).
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C5-A-2
@@ -2111,32 +2111,32 @@ Tres tareas tienen dominios D(t_1)=D(t_2)=D(t_3)={1,2,3}. Se impone AllDifferent
 Plantas P1 (S_1=60), P2 (S_2=50) abastecen clientes C1 (D_1=45), C2 (D_2=45). La ruta P1->C2 está prohibida y el arco P2->C1 tiene capacidad máxima 20. Formula las restricciones de oferta, demanda y arco.
 
 - A) Oferta <= S_i; demanda = D_j; x_{12}=0; 20<=x_{21}<=50. Todos los envíos son no negativos. **[sin crédito]** Se convirtió un máximo de tráfico del arco en una obligación mínima.
-- B) Oferta <= S_i; demanda = D_j; x_{12}=0; 0<=x_{21}<=20. **[correcta]** Correcto (25/25): <= para oferta excedente, = para demanda, 0 en ruta prohibida y cota 20.
+- B) Oferta <= S_i; demanda = D_j; x_{12}=0; 0<=x_{21}<=20. **[correcta]** Correcto (40/40): <= para oferta excedente, = para demanda, 0 en ruta prohibida y cota 20.
 - C) Oferta = S_i; demanda = D_j; x_{12}=0; 0<=x_{21}<=20. **[crédito parcial 50%]** Evidencia parcial. Arco prohibido y capacidad bien, pero Oferta = 110 != Demanda = 90 vuelve infactible el modelo.
-- D) Oferta <= S_i; demanda <= D_j; x_{12}>=0; 0<=x_{21}<=20. **[sin crédito]** 0/25: Demanda <= permitiría enviar 0 y no prohíbe x_{12}.
+- D) Oferta <= S_i; demanda <= D_j; x_{12}>=0; 0<=x_{21}<=20. **[sin crédito]** 0/40: Demanda <= permitiría enviar 0 y no prohíbe x_{12}.
 
 **Solución** · x_{11}+x_{12}<=60, x_{21}+x_{22}<=50; x_{11}+x_{21}=45, x_{12}+x_{22}=45; x_{12}=0, 0<=x_{21}<=20.
 
-**Rúbrica (25 puntos)**
+**Rúbrica (40 puntos)**
 
-- Logro completo · 25 pts · Usa <= en oferta excedente, = en demanda, x_{12}=0 y x_{21}<=20.
-- Crédito parcial · 13 pts · Elimina la ruta prohibida y aplica el tope al arco restante; todavía falta distinguir disponibilidad y consumo obligatorio.
+- Logro completo · 40 pts · Usa <= en oferta excedente, = en demanda, x_{12}=0 y x_{21}<=20.
+- Crédito parcial · 20 pts · Elimina la ruta prohibida y aplica el tope al arco restante; todavía falta distinguir disponibilidad y consumo obligatorio.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C5-A-3
 
 En el problema anterior con costos c_{11}=3, c_{21}=4, c_{22}=5, el óptimo envía x_{11}=45, x_{21}=0, x_{22}=45. ¿Cuál es el costo total y cuánta oferta queda sin usar en cada planta?
 
-- A) $405; sobran 15 unidades en P1 y 5 en P2. **[sin crédito]** 0/25: revisa c_{11}=3 y c_{22}=5.
+- A) $405; sobran 15 unidades en P1 y 5 en P2. **[sin crédito]** 0/32: revisa c_{11}=3 y c_{22}=5.
 - B) $360; sobran 5 unidades en P1 y 15 en P2. **[sin crédito]** Los sobrantes se obtienen restando el despacho a la oferta de cada planta.
-- C) $360; sobran 15 unidades en P1 y 5 en P2. **[correcta]** Correcto (25/25): costo y holguras de oferta exactos.
+- C) $360; sobran 15 unidades en P1 y 5 en P2. **[correcta]** Correcto (32/32): costo y holguras de oferta exactos.
 - D) $360; no sobra oferta ni en P1 ni en P2. **[sin crédito]** Costo $360 correcto, pero 110 - 90 = 20 unidades quedan en plantas.
 
 **Solución** · Z* = 45(3) + 45(5) = 135 + 225 = $360. Holguras: P1 = 60-45 = 15, P2 = 50-45 = 5.
 
-**Rúbrica (25 puntos)**
+**Rúbrica (32 puntos)**
 
-- Logro completo · 25 pts · Calcula $360 e identifica holguras 15 en P1 y 5 en P2.
+- Logro completo · 32 pts · Calcula $360 e identifica holguras 15 en P1 y 5 en P2.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C5-A-4
@@ -2144,59 +2144,59 @@ En el problema anterior con costos c_{11}=3, c_{21}=4, c_{22}=5, el óptimo env�
 [Acumulada O4/O5] Si usar la ruta P2->C2 exige contratar un camión dedicado (y_{22} in {0,1} con costo fijo $100 y x_{22} <= 50 y_{22}), justifica por qué cambia de PL a MILP y cómo se acota en Branch & Bound.
 
 - A) PL porque el flujo x_{22} sigue siendo continuo; basta calcular el costo fijo después de resolver. **[sin crédito]** X_{22} es continuo, pero basta una variable binaria y_{22} para convertirlo en MILP.
-- B) MILP por y_{22}; la relajación da una cota superior para minimizar. **[sin crédito]** 0/25: en minimización la relajación entrega cota inferior.
+- B) MILP por y_{22}; la relajación da una cota superior para minimizar. **[sin crédito]** 0/12: en minimización la relajación entrega cota inferior.
 - C) MILP por y_{22}; la solución relajada se acepta si redondear y_{22} mantiene el valor del objetivo. **[sin crédito]** El redondeo no certifica todas las restricciones ni convierte la cota en solución válida.
-- D) MILP por y_{22} binaria; admitir valores en [0,1] produce una cota inferior para podar. **[correcta]** Correcto (25/25): conectas activación binaria (O4) con cota inferior de minimización (O5).
+- D) MILP por y_{22} binaria; admitir valores en [0,1] produce una cota inferior para podar. **[correcta]** Correcto (12/12): conectas activación binaria (O4) con cota inferior de minimización (O5).
 
 **Solución** · La binaria y_{22} convierte el transporte en MILP (carga fija). Su relajación lineal aporta la cota inferior usada para podar ramas en B&B.
 
 **Verificación manual** · Justificación del método ante una carga fija; no se solicita un valor óptimo.
 
-**Rúbrica (25 puntos)**
+**Rúbrica (12 puntos)**
 
-- Logro completo · 25 pts · Justifica paso a MILP por y_{22} y rol de cota inferior en minimización.
+- Logro completo · 12 pts · Justifica paso a MILP por y_{22} y rol de cota inferior en minimización.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### Forma B
 
 | Objetivo | Nivel cognitivo | Formato | Puntos |
 | --- | --- | --- | --- |
-| Propagación CP sobre dominios discretos | Entender | seleccion | 25 |
-| Transporte desbalanceado con ruta prohibida | Crear | formulacion | 25 |
-| Costo óptimo de transporte y holgura | Analizar | numerica | 25 |
-| Cotas y variables enteras en decisiones logísticas (habilidad previa O4/O5) | Evaluar | seleccion | 25 |
+| Propagación CP sobre dominios discretos | Entender | seleccion | 16 |
+| Transporte desbalanceado con ruta prohibida | Crear | formulacion | 40 |
+| Costo óptimo de transporte y holgura | Analizar | numerica | 32 |
+| Cotas y variables enteras en decisiones logísticas (habilidad previa O4/O5) | Evaluar | seleccion | 12 |
 
 ### C5-B-1
 
 Tres turnos s_1, s_2, s_3 tienen dominios {1,2,3} con AllDifferent(s_1,s_2,s_3). Se fija s_2 = 1, s_1 != 3 y s_3 > s_1. ¿Qué asignación única resulta tras propagar?
 
 - A) s_2=1 y los dominios restantes son {2,3}; la propagación termina al retirar el 1. **[sin crédito]** Faltó aplicar s_1 != 3.
-- B) La instancia es infactible porque dos variables comparten el dominio {2,3} tras la primera reducción. **[sin crédito]** 0/25: (2, 1, 3) es factible.
+- B) La instancia es infactible porque dos variables comparten el dominio {2,3} tras la primera reducción. **[sin crédito]** 0/16: (2, 1, 3) es factible.
 - C) s_1=3, s_2=1, s_3=2; basta reservar un turno distinto para cada variable. **[sin crédito]** El turno de s_1 está prohibido y la precedencia queda invertida.
-- D) s_2=1; al quitar 1 y 3 del dominio de s_1 queda 2; el tercer turno queda en 3. **[correcta]** Correcto (25/25): (s_1, s_2, s_3) = (2, 1, 3).
+- D) s_2=1; al quitar 1 y 3 del dominio de s_1 queda 2; el tercer turno queda en 3. **[correcta]** Correcto (16/16): (s_1, s_2, s_3) = (2, 1, 3).
 
 **Solución** · s_2=1 -> {2,3}; s_1!=3 -> s_1=2; s_3=3.
 
-**Rúbrica (25 puntos)**
+**Rúbrica (16 puntos)**
 
-- Logro completo · 25 pts · Propaga singleton, exclusión y desigualdad llegando a (2,1,3).
+- Logro completo · 16 pts · Propaga singleton, exclusión y desigualdad llegando a (2,1,3).
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C5-B-2
 
 Bodegas B1 (S_1=70), B2 (S_2=40) abastecen tiendas T1 (D_1=50), T2 (D_2=40). La ruta B2->T1 está prohibida y el arco B1->T2 tiene capacidad máxima 25. Formula las restricciones.
 
-- A) Oferta <= S_i; demanda = D_j; x_{21}=0; 0<=x_{12}<=25. **[correcta]** Correcto (25/25): modelo desbalanceado con ruta cerrada y capacidad exactos.
+- A) Oferta <= S_i; demanda = D_j; x_{21}=0; 0<=x_{12}<=25. **[correcta]** Correcto (40/40): modelo desbalanceado con ruta cerrada y capacidad exactos.
 - B) Oferta = S_i; demanda = D_j; x_{21}=0; 0<=x_{12}<=25. **[crédito parcial 50%]** Evidencia parcial. Ofertas con = son infactibles (110 != 90).
-- C) Oferta <= S_i; demanda <= D_j; x_{21}>=0; 0<=x_{12}<=25. **[sin crédito]** 0/25: viola cobertura y prohibición.
+- C) Oferta <= S_i; demanda <= D_j; x_{21}>=0; 0<=x_{12}<=25. **[sin crédito]** 0/40: viola cobertura y prohibición.
 - D) Oferta <= S_i; demanda = D_j; x_{21}=0; 25<=x_{12}<=70. Todos los envíos son no negativos. **[sin crédito]** El arco admite hasta veinticinco unidades, pero no exige despachar esa cantidad.
 
 **Solución** · x_{11}+x_{12}<=70, x_{21}+x_{22}<=40; x_{11}+x_{21}=50, x_{12}+x_{22}=40; x_{21}=0, 0<=x_{12}<=25.
 
-**Rúbrica (25 puntos)**
+**Rúbrica (40 puntos)**
 
-- Logro completo · 25 pts · Usa <= en oferta excedente, = en demanda, x_{21}=0 y x_{12}<=25.
-- Crédito parcial · 13 pts · Elimina la ruta prohibida y aplica el tope al arco restante; todavía falta distinguir disponibilidad y consumo obligatorio.
+- Logro completo · 40 pts · Usa <= en oferta excedente, = en demanda, x_{21}=0 y x_{12}<=25.
+- Crédito parcial · 20 pts · Elimina la ruta prohibida y aplica el tope al arco restante; todavía falta distinguir disponibilidad y consumo obligatorio.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C5-B-3
@@ -2204,33 +2204,33 @@ Bodegas B1 (S_1=70), B2 (S_2=40) abastecen tiendas T1 (D_1=50), T2 (D_2=40). La 
 Con c_{11}=4, c_{12}=6, c_{22}=3, el envío óptimo es x_{11}=50, x_{12}=0, x_{22}=40. Calcula el costo total y la oferta sobrante.
 
 - A) $320; sobra toda la diferencia de 20 unidades en B2. **[sin crédito]** B2 despacha sus 40 unidades; el sobrante corresponde a B1.
-- B) $320; sobran 20 unidades en B1 y ninguna en B2. **[correcta]** Correcto (25/25): costo y holguras exactos.
+- B) $320; sobran 20 unidades en B1 y ninguna en B2. **[correcta]** Correcto (32/32): costo y holguras exactos.
 - C) $320; no sobra oferta en ninguna de las dos bodegas. **[sin crédito]** Faltó reportar la holgura de 20 en B1.
-- D) $440; sobran 20 unidades en B1 y ninguna en B2. **[sin crédito]** 0/25: verifica 50(4)+40(3).
+- D) $440; sobran 20 unidades en B1 y ninguna en B2. **[sin crédito]** 0/32: verifica 50(4)+40(3).
 
 **Solución** · Z* = 50(4)+40(3) = $320. Sobrante B1 = 70-50 = 20, B2 = 40-40 = 0.
 
-**Rúbrica (25 puntos)**
+**Rúbrica (32 puntos)**
 
-- Logro completo · 25 pts · Calcula $320 e identifica holgura 20 en B1 y 0 en B2.
+- Logro completo · 32 pts · Calcula $320 e identifica holgura 20 en B1 y 0 en B2.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C5-B-4
 
 [Acumulada O4/O5] Si habilitar B1->T1 cuesta $150 fijos mediante y_{11} in {0,1} y x_{11} <= 70 y_{11}, justifica el cambio de modelo y cómo opera la relajación en Branch & Bound.
 
-- A) MILP por y_{11}; la relajación da una cota superior para minimizar. **[sin crédito]** 0/25: en minimización es cota inferior.
+- A) MILP por y_{11}; la relajación da una cota superior para minimizar. **[sin crédito]** 0/12: en minimización es cota inferior.
 - B) MILP por y_{11}; la relajación fija esa variable a uno en todas las ramas, aunque el arco no se use. **[sin crédito]** Relajar permite valores en [0,1]; fijar a uno elimina planes legítimos.
-- C) MILP por y_{11} binaria; admitir valores en [0,1] produce una cota inferior de costo. **[correcta]** Correcto (25/25): justificación precisa de MILP y cota inferior.
+- C) MILP por y_{11} binaria; admitir valores en [0,1] produce una cota inferior de costo. **[correcta]** Correcto (12/12): justificación precisa de MILP y cota inferior.
 - D) PL porque x_{11} es real; la activación solo corrige el costo al finalizar el cálculo. **[sin crédito]** Y_{11} binaria obliga a MILP.
 
 **Solución** · La binaria y_{11} exige MILP; su relajación continua entrega cota inferior para podar en B&B.
 
 **Verificación manual** · Justificación del método ante una carga fija; no se solicita un valor óptimo.
 
-**Rúbrica (25 puntos)**
+**Rúbrica (12 puntos)**
 
-- Logro completo · 25 pts · Justifica MILP por y_{11} y cota inferior en minimización.
+- Logro completo · 12 pts · Justifica MILP por y_{11} y cota inferior en minimización.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ## C6 · Transbordo y asignación · semana 13
@@ -2239,28 +2239,28 @@ Con c_{11}=4, c_{12}=6, c_{22}=3, el envío óptimo es x_{11}=50, x_{12}=0, x_{2
 
 | Objetivo | Nivel cognitivo | Formato | Puntos |
 | --- | --- | --- | --- |
-| Conservación de flujo en transbordo | Crear | formulacion | 25 |
-| Óptimo global vs. heurística miope en asignación | Aplicar | numerica | 30 |
-| Conveniencia del hub en transbordo | Analizar | seleccion | 25 |
-| Asignación como caso especial de transporte (habilidad previa O7) | Entender | seleccion | 20 |
+| Conservación de flujo en transbordo | Crear | formulacion | 40 |
+| Óptimo global vs. heurística miope en asignación | Aplicar | numerica | 32 |
+| Conveniencia del hub en transbordo | Analizar | seleccion | 16 |
+| Asignación como caso especial de transporte (habilidad previa O7) | Entender | seleccion | 12 |
 
 ### C6-A-1
 
 Un nodo intermedio H recibe flujo de O1 y O2 (x_{O1,H}, x_{O2,H}) y despacha hacia D1 y D2 (x_{H,D1}, x_{H,D2}) sin oferta ni demanda propia. Escribe su ecuación de balance.
 
-- A) x_{O1,H}+x_{O2,H}+x_{H,D1}+x_{H,D2}=0. **[sin crédito]** 0/25: sumar todo con + fuerza cero flujo.
+- A) x_{O1,H}+x_{O2,H}+x_{H,D1}+x_{H,D2}=0. **[sin crédito]** 0/40: sumar todo con + fuerza cero flujo.
 - B) x_{O1,H}-x_{O2,H}=x_{H,D1}-x_{H,D2}. Se cancelan entre sí las dos entradas. **[sin crédito]** Los flujos de un mismo sentido se suman, no se cancelan entre sí.
-- C) (x_{O1,H}+x_{O2,H})-(x_{H,D1}+x_{H,D2})=0. **[correcta]** Correcto (25/25): flujo entrante menos saliente igual a 0.
+- C) (x_{O1,H}+x_{O2,H})-(x_{H,D1}+x_{H,D2})=0. **[correcta]** Correcto (40/40): flujo entrante menos saliente igual a 0.
 - D) (x_{O1,H}+x_{O2,H})-(x_{H,D1}+x_{H,D2})<=0. **[crédito parcial 50%]** Evidencia parcial. <= 0 permitiría crear flujo de la nada en H; debe ser igualdad = 0.
 
 **Solución** · x_{O1,H} + x_{O2,H} - x_{H,D1} - x_{H,D2} = 0.
 
 **Verificación manual** · Ecuación simbólica de conservación sin flujos ni capacidades.
 
-**Rúbrica (25 puntos)**
+**Rúbrica (40 puntos)**
 
-- Logro completo · 25 pts · Igualdad entrante - saliente = 0.
-- Crédito parcial · 13 pts · Agrupa todas las entradas y salidas con los signos correctos; falta exigir que el balance del nodo puro sea exactamente cero.
+- Logro completo · 40 pts · Igualdad entrante - saliente = 0.
+- Crédito parcial · 20 pts · Agrupa todas las entradas y salidas con los signos correctos; falta exigir que el balance del nodo puro sea exactamente cero.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C6-A-2
@@ -2268,31 +2268,31 @@ Un nodo intermedio H recibe flujo de O1 y O2 (x_{O1,H}, x_{O2,H}) y despacha hac
 Los tiempos para las tareas A, B y C son (6, 10, 14) para Téc1, (8, 15, 11) para Téc2 y (12, 9, 13) para Téc3. ¿Qué ocurre al elegir el mínimo por fila y cuál es la asignación 1 a 1 óptima?
 
 - A) El mínimo por fila repite A; 1→A, 2→A, 3→B suman 23 y son admisibles. **[sin crédito]** Elegiste los mínimos por fila pero asignaste A dos veces (viola 1 a 1).
-- B) El mínimo por fila repite A; 1→B, 2→A, 3→C suman 31 y minimizan el tiempo. **[sin crédito]** 0/30: existe una permutación de costo 26.
+- B) El mínimo por fila repite A; 1→B, 2→A, 3→C suman 31 y minimizan el tiempo. **[sin crédito]** 0/32: existe una permutación de costo 26.
 - C) El mínimo por fila repite A; 1→A, 2→B, 3→C suman 34 y minimizan el tiempo. **[sin crédito]** Ese plan es factible, pero el intercambio de las tareas de los técnicos 2 y 3 ahorra ocho.
-- D) Elegir mínimos por fila asigna A dos veces; el óptimo 1→A, 2→C, 3→B cuesta 26. **[correcta]** Correcto (30/30): detecta el conflicto de la heurística miope y encuentra el óptimo global 26.
+- D) Elegir mínimos por fila asigna A dos veces; el óptimo 1→A, 2→C, 3→B cuesta 26. **[correcta]** Correcto (32/32): detecta el conflicto de la heurística miope y encuentra el óptimo global 26.
 
 **Solución** · Permutaciones válidas: (A,C,B)=6+11+9=26 (óptimo), (B,A,C)=10+8+13=31, (A,B,C)=6+15+13=34.
 
-**Rúbrica (30 puntos)**
+**Rúbrica (32 puntos)**
 
-- Logro completo · 30 pts · Detecta conflicto miope y halla asignación óptima global = 26.
+- Logro completo · 32 pts · Detecta conflicto miope y halla asignación óptima global = 26.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C6-A-3
 
 Enviar 50 TB directo O->D cuesta $12/TB (cap 30 TB). Vía hub H cuesta $5 + $4 = $9/TB (cap 60 TB). ¿Por qué conviene el hub H y cuál es el ahorro frente a usar el enlace directo al máximo?
 
-- A) Todo por H cuesta $450, frente a $540; ahorro $90. **[correcta]** Correcto (25/25): compara costos por ruta y cuantifica el ahorro de $90.
+- A) Todo por H cuesta $450, frente a $540; ahorro $90. **[correcta]** Correcto (16/16): compara costos por ruta y cuantifica el ahorro de $90.
 - B) Usar 30 TB directos y 20 por H es óptimo y cuesta $540. **[sin crédito]** Calculaste $540, pero H tiene capacidad 60 >= 50 y es más barato.
-- C) Enviar 50 TB es infactible porque el enlace directo tiene capacidad de solo 30 TB. **[sin crédito]** 0/25: H soporta hasta 60 TB.
+- C) Enviar 50 TB es infactible porque el enlace directo tiene capacidad de solo 30 TB. **[sin crédito]** 0/16: H soporta hasta 60 TB.
 - D) Todo por H cuesta $450, frente a $600 usando el directo al máximo; ahorro $150. **[sin crédito]** $600 supone 50 TB directos; la alternativa factible satura con 30 y envía 20 por el hub.
 
 **Solución** · 50 TB por H: 50*9 = $450. Con 30 directo + 20 por H: 30(12)+20(9) = $540. Ahorro: $90.
 
-**Rúbrica (25 puntos)**
+**Rúbrica (16 puntos)**
 
-- Logro completo · 25 pts · Justifica costo $9<$12, capacidad 60>=50 y ahorro $90.
+- Logro completo · 16 pts · Justifica costo $9<$12, capacidad 60>=50 y ahorro $90.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C6-A-4
@@ -2300,61 +2300,61 @@ Enviar 50 TB directo O->D cuesta $12/TB (cap 30 TB). Vía hub H cuesta $5 + $4 =
 [Acumulada O7] Justifica en qué se convierte un modelo de transporte cuando hay m=n=4, S_i=1, D_j=1 y se agregan variables binarias x_{ij} in {0,1} (o qué pasa si m=5 técnicos y n=3 tareas).
 
 - A) Asignación 1 a 1; con 5 técnicos y 3 tareas, filas =1 y columnas <=1 para dejar técnicos libres. **[sin crédito]** Filas =1 exige asignar a todos los técnicos; la desigualdad debe aplicarse a sus filas.
-- B) Asignación 1 a 1; con 5 técnicos y 3 tareas, filas <=1 y columnas =1; dos técnicos quedan libres. **[correcta]** Correcto (20/20): conecta transporte (O7) con asignación cuadrada y rectangular (O9).
+- B) Asignación 1 a 1; con 5 técnicos y 3 tareas, filas <=1 y columnas =1; dos técnicos quedan libres. **[correcta]** Correcto (12/12): conecta transporte (O7) con asignación cuadrada y rectangular (O9).
 - C) Asignación 1 a 1; con 5 técnicos y 3 tareas, tanto filas como columnas siguen obligadas a sumar uno. **[sin crédito]** Aciertas la relación con S_i=D_j=1, pero con m=5 > n=3 las igualdades serían infactibles.
-- D) Transporte sin relación con asignación: capacidad y demanda unitarias no limitan el número de tareas por técnico. **[sin crédito]** 0/20: asignación es caso particular de transporte.
+- D) Transporte sin relación con asignación: capacidad y demanda unitarias no limitan el número de tareas por técnico. **[sin crédito]** 0/12: asignación es caso particular de transporte.
 
 **Solución** · Asignación = transporte con oferta 1 y demanda 1. Si hay más técnicos que tareas (5>3), los técnicos usan <= 1.
 
 **Verificación manual** · Relación estructural transporte-asignación, sin matriz de costos o compatibilidad.
 
-**Rúbrica (20 puntos)**
+**Rúbrica (12 puntos)**
 
-- Logro completo · 20 pts · Explica S_i=D_j=1 y ajuste <= 1 en asignación rectangular.
+- Logro completo · 12 pts · Explica S_i=D_j=1 y ajuste <= 1 en asignación rectangular.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### Forma B
 
 | Objetivo | Nivel cognitivo | Formato | Puntos |
 | --- | --- | --- | --- |
-| Conservación de flujo en transbordo | Crear | formulacion | 25 |
-| Óptimo global vs. heurística miope en asignación | Aplicar | numerica | 30 |
-| Conveniencia del hub en transbordo | Analizar | seleccion | 25 |
-| Asignación como caso especial de transporte (habilidad previa O7) | Entender | seleccion | 20 |
+| Conservación de flujo en transbordo | Crear | formulacion | 40 |
+| Óptimo global vs. heurística miope en asignación | Aplicar | numerica | 32 |
+| Conveniencia del hub en transbordo | Analizar | seleccion | 16 |
+| Asignación como caso especial de transporte (habilidad previa O7) | Entender | seleccion | 12 |
 
 ### C6-B-1
 
 Un router R recibe tráfico de N1 y N2 (x_{N1,R}, x_{N2,R}) y lo reenvía a S1 y S2 (x_{R,S1}, x_{R,S2}) sin tráfico local. Escribe la ecuación de conservación.
 
 - A) x_{N1,R}-x_{N2,R}=x_{R,S1}-x_{R,S2}. **[sin crédito]** Restar dos entradas o dos salidas no mide el flujo total del router.
-- B) (x_{N1,R}+x_{N2,R})-(x_{R,S1}+x_{R,S2})=0. **[correcta]** Correcto (25/25): balance exacto en R.
+- B) (x_{N1,R}+x_{N2,R})-(x_{R,S1}+x_{R,S2})=0. **[correcta]** Correcto (40/40): balance exacto en R.
 - C) (x_{N1,R}+x_{N2,R})-(x_{R,S1}+x_{R,S2})>=0. **[crédito parcial 50%]** Evidencia parcial. Un router puro no retiene tráfico; debe ser = 0.
-- D) x_{N1,R}+x_{R,S1}=0; se emparejan los arcos de N1 y S1. **[sin crédito]** 0/25: mezcla flujos sin conservar.
+- D) x_{N1,R}+x_{R,S1}=0; se emparejan los arcos de N1 y S1. **[sin crédito]** 0/40: mezcla flujos sin conservar.
 
 **Solución** · x_{N1,R} + x_{N2,R} - x_{R,S1} - x_{R,S2} = 0.
 
 **Verificación manual** · Ecuación simbólica de conservación sin flujos ni capacidades.
 
-**Rúbrica (25 puntos)**
+**Rúbrica (40 puntos)**
 
-- Logro completo · 25 pts · Igualdad entrante - saliente = 0.
-- Crédito parcial · 13 pts · Agrupa todas las entradas y salidas con los signos correctos; falta exigir que el balance del nodo puro sea exactamente cero.
+- Logro completo · 40 pts · Igualdad entrante - saliente = 0.
+- Crédito parcial · 20 pts · Agrupa todas las entradas y salidas con los signos correctos; falta exigir que el balance del nodo puro sea exactamente cero.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C6-B-2
 
 Matriz de costos 3x3: P1=(5, 9, 12), P2=(7, 14, 10), P3=(11, 8, 12). Halla el mínimo global de asignación 1 a 1.
 
-- A) P1→B, P2→A, P3→C; el costo mínimo suma $28. **[sin crédito]** 0/30: existe permutación de $23.
+- A) P1→B, P2→A, P3→C; el costo mínimo suma $28. **[sin crédito]** 0/32: existe permutación de $23.
 - B) P1→C, P2→A, P3→B; el costo mínimo suma $27. Se cubren las tres columnas sin repetir. **[sin crédito]** Es una asignación factible, sin embargo el costo de $23 es menor.
-- C) P1→A, P2→C, P3→B; el costo total es $23. **[correcta]** Correcto (30/30): óptimo global $23.
+- C) P1→A, P2→C, P3→B; el costo total es $23. **[correcta]** Correcto (32/32): óptimo global $23.
 - D) P1→A, P2→A, P3→B; el costo mínimo suma $20. **[sin crédito]** Asignaste A dos veces violando 1 a 1.
 
 **Solución** · Permutación óptima: P1->A (5) + P2->C (10) + P3->B (8) = $23.
 
-**Rúbrica (30 puntos)**
+**Rúbrica (32 puntos)**
 
-- Logro completo · 30 pts · Evita colisión miope y halla óptimo global = $23.
+- Logro completo · 32 pts · Evita colisión miope y halla óptimo global = $23.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C6-B-3
@@ -2362,33 +2362,33 @@ Matriz de costos 3x3: P1=(5, 9, 12), P2=(7, 14, 10), P3=(11, 8, 12). Halla el m�
 Enviar 40 Gbps directo cuesta $14/Gbps (cap 20). Por el hub H cuesta $6 + $5 = $11/Gbps (cap 50). ¿Por qué usar H y cuánto ahorra frente a saturar el directo?
 
 - A) La opción óptima envía 20 Gbps directos y 20 por H, a un costo de $500. **[sin crédito]** El directo es más caro, no conviene usarlo.
-- B) Enviar 40 Gbps es infactible porque la capacidad directa es de 20 Gbps. **[sin crédito]** 0/25: H tiene capacidad 50 >= 40.
+- B) Enviar 40 Gbps es infactible porque la capacidad directa es de 20 Gbps. **[sin crédito]** 0/16: H tiene capacidad 50 >= 40.
 - C) Todo por H cuesta $440 frente a $560 usando el directo al máximo; ahorro $120. **[sin crédito]** $560 supone que los 40 Gbps van directos, pero el arco solo admite 20.
-- D) Enviar los 40 Gbps por H cuesta $440, frente a $500 con el directo saturado; se ahorran $60. **[correcta]** Correcto (25/25): compara costos y calcula ahorro $60.
+- D) Enviar los 40 Gbps por H cuesta $440, frente a $500 con el directo saturado; se ahorran $60. **[correcta]** Correcto (16/16): compara costos y calcula ahorro $60.
 
 **Solución** · 40*11 = $440 vs. 20(14)+20(11) = $500. Ahorro: $60.
 
-**Rúbrica (25 puntos)**
+**Rúbrica (16 puntos)**
 
-- Logro completo · 25 pts · Justifica $11<$14, cap 50>=40 y ahorro $60.
+- Logro completo · 16 pts · Justifica $11<$14, cap 50>=40 y ahorro $60.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C6-B-4
 
 [Acumulada O7] Justifica cómo se relaciona la asignación 1 a 1 con el modelo de transporte (O7) y qué restricción cambia si 3 personas postulan a 4 tareas opcionales (máximo 1 tarea por persona).
 
-- A) Transporte unitario; en el caso rectangular filas y columnas permiten a lo más una asignación. **[correcta]** Correcto (20/20): relación exacta y ajuste rectangular correcto.
+- A) Transporte unitario; en el caso rectangular filas y columnas permiten a lo más una asignación. **[correcta]** Correcto (12/12): relación exacta y ajuste rectangular correcto.
 - B) Transporte unitario; en el caso rectangular todas las filas y columnas deben sumar exactamente uno. **[sin crédito]** Con 3 personas y 4 tareas, tareas = 1 sería infactible.
-- C) Modelo sin red: al ser opcionales las tareas desaparecen los arcos entre personas y tareas. **[sin crédito]** 0/20: es una red bipartita.
+- C) Modelo sin red: al ser opcionales las tareas desaparecen los arcos entre personas y tareas. **[sin crédito]** 0/12: es una red bipartita.
 - D) Transporte unitario; filas <=1 y columnas =1 porque todas las tareas opcionales requieren cobertura. **[sin crédito]** Una igualdad de columna contradice la opcionalidad y exige cuatro asignaciones con tres personas.
 
 **Solución** · Es transporte bipartito con ofertas y demandas unitarias. Con más tareas que personas, las tareas llevan <= 1.
 
 **Verificación manual** · Relación estructural transporte-asignación, sin matriz de costos o compatibilidad.
 
-**Rúbrica (20 puntos)**
+**Rúbrica (12 puntos)**
 
-- Logro completo · 20 pts · Explica S_i=D_j=1 y ajuste <= 1 en tareas sobrantes.
+- Logro completo · 12 pts · Explica S_i=D_j=1 y ajuste <= 1 en tareas sobrantes.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ## C7 · Vendedor viajero e integración · semana 17
@@ -2397,25 +2397,25 @@ Enviar 40 Gbps directo cuesta $14/Gbps (cap 20). Por el hub H cuesta $6 + $5 = $
 
 | Objetivo | Nivel cognitivo | Formato | Puntos |
 | --- | --- | --- | --- |
-| Eliminación de subciclos DFJ en TSP | Crear | formulacion | 25 |
-| Sensibilidad a demanda/capacidad y verificación (habilidad previa O11) | Aplicar | numerica | 25 |
-| Ruta válida vs. demostración de optimalidad en TSP | Entender | seleccion | 25 |
-| Defensa técnica en 4 pilares | Evaluar | seleccion | 25 |
+| Eliminación de subciclos DFJ en TSP | Crear | formulacion | 40 |
+| Sensibilidad a demanda/capacidad y verificación (habilidad previa O11) | Aplicar | numerica | 32 |
+| Ruta válida vs. demostración de optimalidad en TSP | Entender | seleccion | 16 |
+| Defensa técnica en 4 pilares | Evaluar | seleccion | 12 |
 
 ### C7-A-1
 
 En un TSP de 5 nodos, la solución con solo restricciones de grado produce los subciclos (1->2->1) y (3->4->5->3). Escribe la restricción DFJ para eliminar el subciclo S={1,2}.
 
-- A) x_{12}+x_{21}<=1; se permite a lo más un arco interno. **[correcta]** Correcto (25/25): corta el subciclo de tamaño 2 imponiendo <= 1 arco interno.
+- A) x_{12}+x_{21}<=1; se permite a lo más un arco interno. **[correcta]** Correcto (40/40): corta el subciclo de tamaño 2 imponiendo <= 1 arco interno.
 - B) x_{12}+x_{21}<=2; se permite a lo más un arco interno por ciudad. **[sin crédito]** <= |S| sigue permitiendo ambos arcos del subciclo; debe ser <= |S| - 1 = 1.
-- C) x_{12}=0 y x_{21}=0; se prohíbe cualquier conexión directa entre las dos ciudades. **[sin crédito]** 0/25: prohibir ambos arcos podría eliminar el óptimo global si 1->2 forma parte del tour.
+- C) x_{12}=0 y x_{21}=0; se prohíbe cualquier conexión directa entre las dos ciudades. **[sin crédito]** 0/40: prohibir ambos arcos podría eliminar el óptimo global si 1->2 forma parte del tour.
 - D) x_{12}+x_{21}=1; se obliga a incluir un arco entre las dos ciudades en todo recorrido. **[sin crédito]** El corte DFJ limita el máximo; un tour válido también podría incluir cero arcos internos.
 
 **Solución** · DFJ para S={1,2}: x_{12} + x_{21} <= |S|-1 = 1.
 
-**Rúbrica (25 puntos)**
+**Rúbrica (40 puntos)**
 
-- Logro completo · 25 pts · Formula x_{12} + x_{21} <= 1.
+- Logro completo · 40 pts · Formula x_{12} + x_{21} <= 1.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C7-A-2
@@ -2423,31 +2423,31 @@ En un TSP de 5 nodos, la solución con solo restricciones de grado produce los s
 [Acumulada O11/O12] Dos generadores: G1 ($20/kW, cap=30), G2 ($35/kW, cap=30). Si la demanda sube de D=25 a D=40 kW, calcula el nuevo óptimo PL, el costo adicional y verifica factibilidad.
 
 - A) G1=10 y G2=30; $1250 (+$750); ambos respetan 30 kW. **[sin crédito]** Es factible pero usa el generador más caro antes de agotar el barato.
-- B) G1=30 y G2=10; $950 (+$450); ambos respetan 30 kW. **[correcta]** Correcto (25/25): cálculo exacto, delta de costo y verificación independiente.
+- B) G1=30 y G2=10; $950 (+$450); ambos respetan 30 kW. **[correcta]** Correcto (32/32): cálculo exacto, delta de costo y verificación independiente.
 - C) G1=40 y G2=0; $800 (+$300); G1 cubre las 40 unidades. **[sin crédito]** Calculaste bien $20/kW, pero G1 satura en 30 kW (violaste capacidad).
-- D) Es infactible porque 40 kW exceden el tope de 30 de un generador. **[sin crédito]** 0/25: capacidad conjunta = 60 kW >= 40.
+- D) Es infactible porque 40 kW exceden el tope de 30 de un generador. **[sin crédito]** 0/32: capacidad conjunta = 60 kW >= 40.
 
 **Solución** · D=25: 25*20 = $500. D=40: 30*20 + 10*35 = 600 + 350 = $950 (+$450). Verificación: 30<=30, 10<=30, suma=40.
 
-**Rúbrica (25 puntos)**
+**Rúbrica (32 puntos)**
 
-- Logro completo · 25 pts · Calcula Z*=950, delta=$450 y verifica capacidades.
+- Logro completo · 32 pts · Calcula Z*=950, delta=$450 y verifica capacidades.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C7-A-3
 
 Tienes un tour TSP válido de costo 48 y la relajación de asignación (sin subciclos) tiene costo 44. ¿Qué puedes concluir sobre el óptimo verdadero Z*?
 
-- A) Z*=48; hallar un recorrido válido demuestra por sí solo optimalidad global. **[sin crédito]** 0/25: existe una brecha de 4 entre 44 y 48.
+- A) Z*=48; hallar un recorrido válido demuestra por sí solo optimalidad global. **[sin crédito]** 0/16: existe una brecha de 4 entre 44 y 48.
 - B) 48<=Z*; un recorrido factible solo aporta una cota inferior en un problema de costo. **[sin crédito]** En minimización un plan factible da una cota superior.
-- C) 44<=Z*<=48; el recorrido pone el techo de costo y todavía falta cerrar la brecha. **[correcta]** Correcto (25/25): distingues factibilidad (cota superior) de certificación de optimalidad.
+- C) 44<=Z*<=48; el recorrido pone el techo de costo y todavía falta cerrar la brecha. **[correcta]** Correcto (16/16): distingues factibilidad (cota superior) de certificación de optimalidad.
 - D) Z*=44; la relajación tiene menor costo que cualquier recorrido evaluado. **[sin crédito]** 44 viene de la relajación (puede tener subciclos), solo es cota inferior.
 
 **Solución** · Cota inferior = 44 (relajación), cota superior = 48 (tour válido). Se requieren cortes DFJ o ramificación para cerrar el gap.
 
-**Rúbrica (25 puntos)**
+**Rúbrica (16 puntos)**
 
-- Logro completo · 25 pts · Establece 44 <= Z* <= 48 y necesidad de cerrar brecha.
+- Logro completo · 16 pts · Establece 44 <= Z* <= 48 y necesidad de cerrar brecha.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C7-A-4
@@ -2455,58 +2455,58 @@ Tienes un tour TSP válido de costo 48 y la relajación de asignación (sin subc
 En una revisión técnica presentas un modelo MILP de logística con redundancia y costos fijos, omitiendo un gasto pasado de hace 3 años. Justifica los 4 pilares de tu defensa.
 
 - A) Flujo continuo y arranque binario; capacidad y demanda; MILP; basta el valor objetivo sin verificar supuestos ni factibilidad. **[sin crédito]** Identificas dominio, restricciones y método; falta explicar qué supuestos limitan la validez del resultado.
-- B) Flujo continuo y arranque binario; capacidad y demanda; MILP; imputar el gasto hundido. **[sin crédito]** 0/25: los costos hundidos no se incluyen en optimización.
+- B) Flujo continuo y arranque binario; capacidad y demanda; MILP; imputar el gasto hundido. **[sin crédito]** 0/12: los costos hundidos no se incluyen en optimización.
 - C) Flujo continuo y arranque continuo; capacidad y demanda; Simplex; suponer que redondear preserva la factibilidad de la redundancia. **[sin crédito]** El arranque requiere una decisión binaria; redondear la relajación puede romper las restricciones.
-- D) Flujo continuo y arranque binario; demanda y capacidad; MILP sin gasto hundido; demanda conocida. **[correcta]** Correcto (25/25): defensa completa en los 4 pilares técnicos.
+- D) Flujo continuo y arranque binario; demanda y capacidad; MILP sin gasto hundido; demanda conocida. **[correcta]** Correcto (12/12): defensa completa en los 4 pilares técnicos.
 
 **Solución** · Usa variables continuas para el flujo y binarias para el arranque. Impón demanda, capacidad y redundancia. Resuelve el MILP y excluye el gasto hundido del objetivo. Declara que las demandas y capacidades se toman como conocidas.
 
 **Verificación manual** · Argumentación técnica de un caso sin instancia cuantitativa.
 
-**Rúbrica (25 puntos)**
+**Rúbrica (12 puntos)**
 
-- Logro completo · 25 pts · Cubre los 4 pilares (dominio, restricciones, método, límites).
+- Logro completo · 12 pts · Cubre los 4 pilares (dominio, restricciones, método, límites).
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### Forma B
 
 | Objetivo | Nivel cognitivo | Formato | Puntos |
 | --- | --- | --- | --- |
-| Eliminación de subciclos DFJ en TSP | Crear | formulacion | 25 |
-| Sensibilidad a demanda/capacidad y verificación (habilidad previa O11) | Aplicar | numerica | 25 |
-| Ruta válida vs. demostración de optimalidad en TSP | Entender | seleccion | 25 |
-| Defensa técnica en 4 pilares | Evaluar | seleccion | 25 |
+| Eliminación de subciclos DFJ en TSP | Crear | formulacion | 40 |
+| Sensibilidad a demanda/capacidad y verificación (habilidad previa O11) | Aplicar | numerica | 32 |
+| Ruta válida vs. demostración de optimalidad en TSP | Entender | seleccion | 16 |
+| Defensa técnica en 4 pilares | Evaluar | seleccion | 12 |
 
 ### C7-B-1
 
 En un TSP de 6 nodos, la relajación de grado entrega los subciclos (2->3->4->2) y (1->5->6->1). Escribe la restricción DFJ para eliminar S={2,3,4}.
 
 - A) sum_{i,j in S, i!=j} x_{ij}<=3; S={2,3,4}. **[sin crédito]** <= 3 permite los 3 arcos del subciclo; debe ser <= 2.
-- B) x_{23}=0 sin cota para los demás arcos internos. **[sin crédito]** 0/25: prohibir un arco suelto puede descartar el tour óptimo.
+- B) x_{23}=0 sin cota para los demás arcos internos. **[sin crédito]** 0/40: prohibir un arco suelto puede descartar el tour óptimo.
 - C) sum_{i,j in S, i!=j} x_{ij}=2; S={2,3,4}. **[sin crédito]** Exigir dos arcos internos excluye recorridos válidos que usen uno o ninguno.
-- D) sum_{i,j in S, i!=j} x_{ij}<=2; S={2,3,4}. **[correcta]** Correcto (25/25): con |S|=3, cota <= 2 rompe el subciclo.
+- D) sum_{i,j in S, i!=j} x_{ij}<=2; S={2,3,4}. **[correcta]** Correcto (40/40): con |S|=3, cota <= 2 rompe el subciclo.
 
 **Solución** · DFJ para |S|=3: sum_{i,j in S, i!=j} x_{ij} <= 2.
 
-**Rúbrica (25 puntos)**
+**Rúbrica (40 puntos)**
 
-- Logro completo · 25 pts · Formula sum x_{ij} <= 2 sobre S={2,3,4}.
+- Logro completo · 40 pts · Formula sum x_{ij} <= 2 sobre S={2,3,4}.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C7-B-2
 
 [Acumulada O11/O12] Enlaces: L1 ($15/Gbps, cap=40), L2 ($30/Gbps, cap=40). Si la demanda sube de D=35 a D=55 Gbps, calcula el nuevo óptimo PL, el incremento y verifica factibilidad.
 
-- A) L1=40 y L2=15; $1050 (+$525); ambos respetan 40 Gbps. **[correcta]** Correcto (25/25): cálculo exacto, delta $525 y verificación.
+- A) L1=40 y L2=15; $1050 (+$525); ambos respetan 40 Gbps. **[correcta]** Correcto (32/32): cálculo exacto, delta $525 y verificación.
 - B) L1=55 y L2=0; $825 (+$300); el primero cubre las 55 unidades. **[sin crédito]** Violaste la capacidad de 40 Gbps de L1.
-- C) Es infactible porque 55 Gbps exceden la capacidad individual de ambos enlaces. **[sin crédito]** 0/25: 40+40 = 80 >= 55.
+- C) Es infactible porque 55 Gbps exceden la capacidad individual de ambos enlaces. **[sin crédito]** 0/32: 40+40 = 80 >= 55.
 - D) L1=15 y L2=40; $1425 (+$900); ambos respetan 40 Gbps. **[sin crédito]** El reparto factible coloca todo lo posible en el enlace de mayor tarifa.
 
 **Solución** · D=35: 35*15=$525. D=55: 40*15 + 15*30 = 600 + 450 = $1050 (+$525).
 
-**Rúbrica (25 puntos)**
+**Rúbrica (32 puntos)**
 
-- Logro completo · 25 pts · Calcula Z*=1050, delta=$525 y verifica capacidades.
+- Logro completo · 32 pts · Calcula Z*=1050, delta=$525 y verifica capacidades.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C7-B-3
@@ -2514,33 +2514,33 @@ En un TSP de 6 nodos, la relajación de grado entrega los subciclos (2->3->4->2)
 Tienes un recorrido válido de costo 62 y la relajación de asignación (con 2 subciclos) da costo 57. ¿Qué concluyes sobre Z*?
 
 - A) 62<=Z*; el costo de un recorrido válido es una cota inferior para el óptimo. **[sin crédito]** En minimización el costo factible da una cota superior.
-- B) 57<=Z*<=62; la relajación da el piso de costo y todavía falta cerrar la brecha. **[correcta]** Correcto (25/25): interpretación precisa de cotas en TSP.
+- B) 57<=Z*<=62; la relajación da el piso de costo y todavía falta cerrar la brecha. **[correcta]** Correcto (16/16): interpretación precisa de cotas en TSP.
 - C) Z*=57; el valor relajado es menor y por eso ya certifica el recorrido óptimo. **[sin crédito]** 57 tiene subciclos, no es tour válido.
-- D) Z*=62; un recorrido válido certifica el mínimo sin más comprobación. **[sin crédito]** 0/25: hay brecha de 5 unidades.
+- D) Z*=62; un recorrido válido certifica el mínimo sin más comprobación. **[sin crédito]** 0/16: hay brecha de 5 unidades.
 
 **Solución** · 57 (cota inferior relajada) <= Z* <= 62 (tour válido).
 
-**Rúbrica (25 puntos)**
+**Rúbrica (16 puntos)**
 
-- Logro completo · 25 pts · Establece 57 <= Z* <= 62 y necesidad de cerrar brecha.
+- Logro completo · 16 pts · Establece 57 <= Z* <= 62 y necesidad de cerrar brecha.
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### C7-B-4
 
 Defiende ante gerencia la elección de CP vs. MILP en un problema de horarios sin costos fijos lineales, explicando los 4 pilares técnicos.
 
-- A) Inicios continuos; precedencias y NoOverlap en Simplex; redondear el orden. **[sin crédito]** 0/25: NoOverlap es disyuntivo/combinatorio.
+- A) Inicios continuos; precedencias y NoOverlap en Simplex; redondear el orden. **[sin crédito]** 0/12: NoOverlap es disyuntivo/combinatorio.
 - B) Inicios discretos; conservar precedencias y omitir NoOverlap; CP; resolver empates de máquina tras obtener el horario. **[sin crédito]** Omitir NoOverlap permite que dos actividades ocupen simultáneamente el mismo recurso.
-- C) Inicios discretos; precedencias y NoOverlap; CP por propagación; duraciones conocidas. **[correcta]** Correcto (25/25): defensa sólida en los 4 pilares.
+- C) Inicios discretos; precedencias y NoOverlap; CP por propagación; duraciones conocidas. **[correcta]** Correcto (12/12): defensa sólida en los 4 pilares.
 - D) Inicios discretos; precedencias y NoOverlap; CP por ser siempre más rápido; omitir los supuestos sobre duraciones. **[sin crédito]** Falta justificar dominio, restricciones globales y límites.
 
 **Solución** · Defensa: (1) dominio discreto, (2) NoOverlap/precedencias, (3) CP con propagación, (4) límites de determinismo.
 
 **Verificación manual** · Elección de método y supuestos sin duraciones ni precedencias concretas.
 
-**Rúbrica (25 puntos)**
+**Rúbrica (12 puntos)**
 
-- Logro completo · 25 pts · Cubre los 4 pilares (dominio, restricciones, método, límites).
+- Logro completo · 12 pts · Cubre los 4 pilares (dominio, restricciones, método, límites).
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ## Proyectos
