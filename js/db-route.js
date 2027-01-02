@@ -10,6 +10,7 @@
   const LAB_KEY = "pybook_db_lab_v1";
   const WELCOME_ID = "db-bienvenida";
   const LAB_ID = "db-laboratorio";
+  const LABS_GUIDE_ID = "db-laboratorios";
   const FINAL_EXAM_ID = "db-examen-final";
   const MAX_ROWS = 200;
   const DEFAULT_TIMEOUT_MS = 15000;
@@ -371,7 +372,8 @@
     });
     const finalPassed = examResults[FINAL_EXAM_ID]?.passed;
     const finalRow = html`<li class="nav-chapter-row ${cur === FINAL_EXAM_ID ? "active" : ""} ${finalPassed ? "done" : ""}"><div class="nav-row"><a href="#${FINAL_EXAM_ID}" class="nav-label" data-id="${FINAL_EXAM_ID}">Examen final SQL${finalPassed ? " ✓" : ""}</a></div></li>`;
-    return html`${welcomeRow}${mods}${finalRow}`;
+    const labsRow = html`<li class="nav-chapter-row ${cur === LABS_GUIDE_ID ? "active" : ""}"><div class="nav-row"><a href="#${LABS_GUIDE_ID}" class="nav-label" data-id="${LABS_GUIDE_ID}">Laboratorios (2 datasets)</a></div></li>`;
+    return html`${welcomeRow}${labsRow}${mods}${finalRow}`;
   }
 
   function renderWelcome(article, catalog) {
@@ -388,6 +390,7 @@
       el("p", { text: "Aprende modelado relacional, consultas SQL, normalización, transacciones ACID, índices y uso seguro desde Python con esquemas pequeños, trazas verificadas y ejercicios con pauta (el laboratorio interactivo en navegador fue retirado; tu progreso e intentos se conservan)." }),
       el("div", { class: "db-hero-actions" }, [
         el("a", { href: `#${catalog.modules[0].lessons[0].id}`, class: "db-btn db-btn-primary", text: "Empezar M01 · C1" }),
+        el("a", { href: `#${LABS_GUIDE_ID}`, class: "db-btn", text: "Laboratorios (2 datasets)" }),
         el("a", { href: `#${FINAL_EXAM_ID}`, class: "db-btn", text: "Examen final" }),
       ]),
       el("div", { class: "db-meta-row" }, [
@@ -1228,6 +1231,62 @@
     article.appendChild(shell);
   }
 
+  async function renderDbLabs(article) {
+    const [w1, w2, w3] = await Promise.all([
+      fetch("db/data/laboratorios/w1-er-taller-nexo.json").then((r) => r.json()),
+      fetch("db/data/laboratorios/w2-algebra-relacional-sql.json").then((r) => r.json()),
+      fetch("db/data/laboratorios/w3-dependencias-normalizacion.json").then((r) => r.json()),
+    ]);
+    const shell = el("div", { class: "db-course-shell" });
+    shell.appendChild(el("section", { class: "db-hero", "data-db-labs": "6.1" }, [
+      el("p", { class: "db-hero-kicker", text: "Datasets sintéticos verificados en SQLite 3.45.2 WASM" }),
+      el("h1", { text: "Laboratorios de Bases de datos · Modelado y SQL" }),
+      el("p", { text: "Compara dos datasets sintéticos con duplicados, NULL y filas sin pareja (LEFT JOIN), practica integridad referencial en Taller Nexo y normalización A/B. Las consultas equivalentes se comparan por multiconjunto salvo que el enunciado exija orden." }),
+    ]));
+
+    // W2: Álgebra relacional ↔ SQL (2 datasets)
+    const w2Card = el("section", { class: "db-module-card", "data-db-lab": w2.id }, [
+      el("h2", { style: "margin:0;", text: w2.title }),
+      el("pre", { class: "db-code-block", text: `${w2.schemaSql}\n\n${(w2.datasets || []).map((ds) => `-- ${ds.name}\n${ds.seedSql}`).join("\n\n")}` }),
+    ]);
+    (w2.translations || []).forEach((tr) => {
+      const box = el("div", { class: "db-quiz-card", style: "margin-top:0.5rem;" }, [
+        el("h3", { style: "margin:0;", text: tr.op }),
+        el("p", { style: "margin:0;", text: `Álgebra: ${tr.algebra}` }),
+        el("p", { style: "margin:0;color:var(--fg-muted);", text: tr.prediction || "" }),
+        el("details", { class: "db-details" }, [
+          el("summary", { text: "Ver SQL correcto, error común y resultados en ambos datasets" }),
+          el("pre", { class: "db-code-block", text: tr.sql || tr.sqlFixed || tr.sqlDistinct || tr.sqlSet || "" }),
+          tr.sqlBuggy ? el("p", { style: "margin:0.3rem 0;", text: `Error común (convierte LEFT JOIN en INNER JOIN): ${tr.sqlBuggy}` }) : null,
+          tr.expectedByDataset ? el("p", { style: "margin:0.3rem 0;", text: `ds-a: ${JSON.stringify(tr.expectedByDataset["ds-a"])} | ds-b: ${JSON.stringify(tr.expectedByDataset["ds-b"])}` }) : null,
+          tr.expectedFixedByDataset ? el("p", { style: "margin:0.3rem 0;", text: `Corregido ds-a: ${JSON.stringify(tr.expectedFixedByDataset["ds-a"])} | ds-b: ${JSON.stringify(tr.expectedFixedByDataset["ds-b"])}` }) : null,
+        ]),
+      ]);
+      w2Card.appendChild(box);
+    });
+    shell.appendChild(w2Card);
+
+    // W1: ER Taller Nexo y restricciones inválidas
+    const w1Card = el("section", { class: "db-module-card", "data-db-lab": w1.id }, [
+      el("h2", { style: "margin:0;", text: w1.title || "ER Taller Nexo y restricciones" }),
+      el("p", { style: "margin:0;", text: `Incluye ${(w1.invalidInserts || []).length} inserciones inválidas que SQLite debe rechazar con PRAGMA foreign_keys = ON y restricciones CHECK/UNIQUE.` }),
+      el("details", { class: "db-details" }, [
+        el("summary", { text: "Ver casos inválidos y esquema de verificación" }),
+        el("pre", { class: "db-code-block", text: (w1.invalidInserts || []).map((x) => typeof x === "string" ? x : `${x.label || x.id || ""}: ${x.sql || ""}`).join("\n") }),
+      ]),
+    ]);
+    shell.appendChild(w1Card);
+
+    // W3: Dependencias funcionales y normalización
+    const w3Card = el("section", { class: "db-module-card", "data-db-lab": w3.id }, [
+      el("h2", { style: "margin:0;", text: w3.title || "Dependencias funcionales y normalización" }),
+      el("p", { style: "margin:0;", text: "Formas A y B con esquemas distintos para practicar cierre de atributos, claves candidatas y eliminación de anomalías de actualización." }),
+    ]);
+    shell.appendChild(w3Card);
+
+    article.replaceChildren(shell);
+  }
+
   async function renderDbRoute(id, token) {
     clearActive();
     await loadCss("css/db.css");
@@ -1245,6 +1304,10 @@
       setTopbar("Bases de datos y diseño de datos");
       setPrevNext(null, routes[0]);
       renderWelcome(article, catalog);
+    } else if (id === LABS_GUIDE_ID) {
+      setTopbar("Laboratorios SQL · Bases de datos");
+      setPrevNext({ id: WELCOME_ID, title: "Portada BD" }, routes[0]);
+      await renderDbLabs(article);
     } else if (id === LAB_ID) {
       setTopbar("Laboratorio SQLite retirado · Bases de datos");
       setPrevNext({ id: WELCOME_ID, title: "Portada BD" }, routes[0]);
