@@ -1273,10 +1273,14 @@
               </details>
             `
           : "";
+        const publicRubricHint = !isReviewed && hasCriteria
+          ? html`<p style="margin:0.35rem 0 0;font-size:0.84rem;color:var(--fg-muted);"><strong>Rúbrica pública previa al intento (${t.points} pts):</strong> ${t.criteria.map((c) => `${c.label} (${c.points} pts)`).join(" · ")}. La pauta de solución se revela tras entregar.</p>`
+          : "";
         return html`
           <article class="callout">
             <div class="callout-title">${t.title}</div>
             <p>${t.prompt}</p>
+            ${publicRubricHint}
             <label for="t35-dev-${t.id}"><strong>Tu respuesta de desarrollo:</strong></label>
             <textarea id="t35-dev-${t.id}" class="tel335-textarea" data-t35-dev="${slotIdx}" placeholder="Escribe tu diagnóstico, diseño, criterios o prueba verificable..."${raw(!isRunning ? " disabled" : "")}>${draft.text || ""}</textarea>
             ${rubricHtml}
@@ -1303,7 +1307,7 @@
                 <strong>Parte I (auto-corregida):</strong> ${autoPts}/40 pts ·
                 <strong>Parte II (autoevaluación con rúbrica):</strong> ${devPts}/60 pts${anyDevPending ? " (pendiente de completar)" : ""} ·
                 <strong>Total:</strong> ${totalPts}/100 pts →
-                <strong class="${passed ? "tel335-quiz-feedback is-ok" : "tel335-quiz-feedback is-err"}">${passed ? "✓ Alcanza el criterio orientativo (≥ 55)" : "✗ Por debajo del criterio orientativo (< 55)"}</strong>
+                <strong class="${passed ? "tel335-quiz-feedback is-ok" : "tel335-quiz-feedback is-err"}">${passed ? "✓ Alcanza el criterio orientativo (≥ 55 · revisión humana pendiente para Parte II)" : "✗ Por debajo del criterio orientativo (< 55)"}</strong>
               </p>
               ${returnToDraftBtn}
             </section>
