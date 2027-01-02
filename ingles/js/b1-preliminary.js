@@ -828,10 +828,21 @@
             rows: "6",
             value: att.writing[it.id] || "",
             disabled: wLocked,
-            placeholder: "Escribe tu texto en inglés (~100 palabras)…",
-            "aria-label": it.part,
+            placeholder: "Intento 1 · Escribe tu texto en inglés (~100 palabras)…",
+            "aria-label": `${it.part} (intento 1)`,
           });
           ta.addEventListener("input", () => { if (!wLocked) { att.writing[it.id] = ta.value; persist(); } });
+          att.writingRevision = att.writingRevision && typeof att.writingRevision === "object" ? att.writingRevision : {};
+          const ta2 = el(doc, "textarea", {
+            className: "b1p-textarea",
+            rows: "5",
+            value: att.writingRevision[it.id] || "",
+            disabled: wLocked,
+            "data-b1p-writing-v2": it.id,
+            placeholder: "Intento 2 (revisión mejorada tras comprobar el checklist)…",
+            "aria-label": `${it.part} (intento 2)`,
+          });
+          ta2.addEventListener("input", () => { if (!wLocked) { att.writingRevision[it.id] = ta2.value; persist(); } });
           out.push(
             el(doc, "article", { className: "b1p-qcard" }, [
               el(doc, "div", { className: "b1p-qhead" }, [
@@ -839,7 +850,10 @@
                 el(doc, "span", { className: "b1p-status is-pending", textContent: "Pendiente de revisión humana" }),
               ]),
               el(doc, "p", { className: "b1p-prompt", textContent: it.prompt }),
+              el(doc, "label", { className: "b1p-note", textContent: "Intento 1 (borrador inicial)" }),
               ta,
+              el(doc, "label", { className: "b1p-note", textContent: "Intento 2 (versión revisada para comparar con la rúbrica; autoevaluación ≠ revisión humana)" }),
+              ta2,
               el(doc, "ul", { className: "b1p-checklist" }, (it.checklist || []).map((c) => el(doc, "li", { textContent: `☐ ${c}` }))),
             ])
           );
