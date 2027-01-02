@@ -130,6 +130,61 @@ try {
   }
   await mCtx.close();
 
+  // Continuar entre cursos: Python -> Aplicación web -> Inglés -> recarga -> referencia inválida
+  const cCtx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const cPage = await cCtx.newPage();
+  cPage.on("pageerror", (e) => errs.push(`[continuar pageerror] ${e.message}`));
+  const steps = [
+    { hash: "#m0-leccion-1", course: "python", ready: "#mark-complete-btn" },
+    { hash: "#tel335-m01-l1", course: "tel335", ready: ".tel335-lesson h1" },
+    { hash: "#ingles-a1-u1-l1", course: "ingles", ready: "h1" },
+  ];
+  let prevTitle = "";
+  for (const s of steps) {
+    await cPage.goto(`${base}/${s.hash}`, { waitUntil: "domcontentloaded" });
+    await cPage.waitForSelector(s.ready);
+    await cPage.waitForFunction((h) => {
+      try { return JSON.parse(localStorage.getItem("pybook_last_chapter_v1") || '""') === h.slice(1); }
+      catch { return false; }
+    }, s.hash);
+    await cPage.goto(`${base}/#portada`, { waitUntil: "domcontentloaded" });
+    await cPage.waitForFunction(
+      ({ h, c }) => {
+        const cta = document.getElementById("portada-primary-cta");
+        const card = document.querySelector(`.welcome-course[data-course-key="${c}"]`);
+        return cta?.classList.contains("has-recent")
+          && cta.getAttribute("href") === h
+          && card?.getAttribute("data-recent") === "true";
+      },
+      { h: s.hash, c: s.course }
+    );
+    const title = (await cPage.locator(".welcome-cta-title").innerText()).trim();
+    assert.ok(title.length > 0 && title !== prevTitle, `El título de Continuar debe cambiar en ${s.course}: '${title}'`);
+    assert.equal(await cPage.locator('.welcome-course[data-recent="true"]').count(), 1, `Solo una tarjeta reciente (${s.course})`);
+    assert.match(await cPage.locator(`.welcome-course[data-course-key="${s.course}"] .welcome-recent-tag`).innerText(), /Reciente/i);
+    prevTitle = title;
+  }
+
+  // Último destino (Inglés) se conserva tras recargar
+  await cPage.reload({ waitUntil: "domcontentloaded" });
+  await cPage.waitForFunction(() => {
+    const cta = document.getElementById("portada-primary-cta");
+    return cta?.classList.contains("has-recent") && cta.getAttribute("href") === "#ingles-a1-u1-l1";
+  });
+  assert.equal((await cPage.locator(".welcome-cta-title").innerText()).trim(), prevTitle);
+  assert.equal(await cPage.locator('.welcome-course[data-course-key="ingles"]').getAttribute("data-recent"), "true");
+
+  // Referencia inválida -> vuelve a Explorar cursos sin tarjeta reciente
+  for (const bad of ["capitulo-que-no-existe", "tel335-m99-l99"]) {
+    await cPage.evaluate((b) => localStorage.setItem("pybook_last_chapter_v1", JSON.stringify(b)), bad);
+    await cPage.reload({ waitUntil: "domcontentloaded" });
+    await cPage.waitForSelector("#portada-primary-cta");
+    await cPage.waitForTimeout(250);
+    assert.match(await cPage.locator("#portada-primary-cta").innerText(), /Explorar cursos/);
+    assert.equal(await cPage.locator('.welcome-course[data-recent="true"]').count(), 0);
+  }
+  await cCtx.close();
+
   assert.equal(errs.length, 0, `Errores detectados:\n${errs.join("\n")}`);
   console.log(JSON.stringify({
     device: { platform: `${os.platform()} ${os.release()}`, cpu: os.cpus()[0]?.model, ramGB: Number((os.totalmem() / 1024 ** 3).toFixed(1)), chromium: browser.version() },
