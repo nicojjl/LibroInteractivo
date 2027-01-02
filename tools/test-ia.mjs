@@ -125,6 +125,7 @@ try {
   // Examen M01 IA: alternativa (30 pts) por sí sola no aprueba; exige caso aplicado (70 pts) y revisión humana
   await page.goto(`${baseUrl}#ia-m01-examen`, { waitUntil: "domcontentloaded" });
   await page.waitForSelector('[data-ia-exam-case="ia-m01-examen"]');
+  assert.equal(await page.locator('[data-ia-exam-solution="ia-m01-examen"]').isHidden(), true, "La solución comentada debe estar oculta antes de entregar");
   await page.locator('[data-ia-exam-q="m01-ex-q1"] button[data-opt-id="a"]').click();
   await page.getByRole("button", { name: "Registrar resultado del examen" }).click();
   assert.doesNotMatch(await page.textContent("#ia-exam-status"), /Aprobado/i, "No debe marcar Aprobado solo por alternativa en IA");
@@ -141,7 +142,11 @@ try {
 
   // Devolución revisada vinculada estrictamente a examId + attemptId en el certamen IA
   await page.waitForSelector("[data-ia-attempt]");
+  assert.equal(await page.locator('[data-ia-exam-solution="ia-m01-examen"]').isHidden(), false, "La solución debe revelarse tras entregar");
   const iaAtt1 = await page.locator("[data-ia-attempt]").first().getAttribute("data-ia-attempt");
+  await page.click(`[data-ia-export-btn="${iaAtt1}"]`);
+  const iaExp = JSON.parse(await page.inputValue(`[data-ia-export="${iaAtt1}"]`));
+  assert.ok(iaExp.prompt?.prompt && Array.isArray(iaExp.rubric) && iaExp.rubric.length > 0 && iaExp.caseText);
 
   // Rechaza devolución de práctica (pybook_ia_review_v1) y de otro certamen
   await page.fill('[data-ia-exam-review-input="ia-m01-examen"]', JSON.stringify({
@@ -181,8 +186,9 @@ try {
   await page.waitForSelector("#ia-exam-status");
   assert.match(await page.textContent("#ia-exam-status"), /Requiere ajustes/i);
 
-  // Segundo intento #2
+  // Segundo intento #2 -> solución vuelve a ocultarse hasta entregar
   await page.getByRole("button", { name: /Reintentar con nuevo orden/ }).click();
+  assert.equal(await page.locator('[data-ia-exam-solution="ia-m01-examen"]').isHidden(), true, "La solución debe ocultarse en un intento nuevo");
   await page.locator('[data-ia-exam-q="m01-ex-q1"] button[data-opt-id="a"]').click();
   await page.fill('[data-ia-exam-case="ia-m01-examen"] textarea', "1 corregir limpiarCache; 2 corregir manual; 3 pendiente sin medición. 3600 entrada + 3000 salida = 6600/16000 (margen 9400).");
   await page.getByRole("button", { name: "Registrar resultado del examen" }).click();
@@ -204,7 +210,7 @@ try {
   assert.match(await page.textContent('[data-ia-exam-review-msg="ia-m01-examen"]'), /NO cambió/i);
   assert.match(await page.textContent("#ia-exam-status"), /En revisión/i);
 
-  // Devolución aprobada dirigida al intento #2 + identidad declarada + recarga
+  // Rechaza suma incoherente por criterio
   await page.fill('[data-ia-exam-review-input="ia-m01-examen"]', JSON.stringify({
     schema: "pybook_ia_exam_review_v1",
     examId: "ia-m01-examen",
@@ -212,11 +218,31 @@ try {
     reviewer: "Revisor IA (declarado)",
     passed: true,
     casePts: 60,
+    notes: "Suma incoherente.",
+    criteria: [{ id: "c1", points: 20, comment: "Incompleto" }],
+  }));
+  await page.click('[data-ia-exam-apply-review="ia-m01-examen"]');
+  assert.match(await page.textContent('[data-ia-exam-review-msg="ia-m01-examen"]'), /no coincide/i);
+
+  // Devolución aprobada por criterio dirigida al intento #2 + identidad declarada + recarga
+  await page.fill('[data-ia-exam-review-input="ia-m01-examen"]', JSON.stringify({
+    schema: "pybook_ia_exam_review_v1",
+    examId: "ia-m01-examen",
+    attemptId: iaAtt2,
+    reviewer: "Revisor IA (declarado)",
+    passed: true,
+    casePts: 60,
+    totalScore: 90,
     notes: "Citas, veredicto y presupuesto correctos.",
+    criteria: [
+      { id: "c1", points: 35, comment: "Veredicto fundamentado con evidencia." },
+      { id: "c2", points: 25, comment: "Presupuesto con margen explícito." },
+    ],
   }));
   await page.click('[data-ia-exam-apply-review="ia-m01-examen"]');
   assert.match(await page.textContent("#ia-exam-status"), /Revisado · Aprobado/i);
   assert.match(await page.textContent(`[data-ia-attempt-review="${iaAtt2}"]`), /Identidad declarada/i);
+  assert.match(await page.textContent(`[data-ia-attempt-review="${iaAtt2}"]`), /Presupuesto con margen explícito/i);
   await page.reload({ waitUntil: "domcontentloaded" });
   await page.waitForSelector("#ia-exam-status");
   assert.match(await page.textContent("#ia-exam-status"), /Revisado · Aprobado/i);

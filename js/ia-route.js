@@ -689,6 +689,7 @@
       shell.appendChild(card);
     }
     const submitNote = el("div", { class: "ia-feedback", id: "ia-exam-submit-msg", role: "status", "aria-live": "polite", hidden: true });
+    let solutionBox = null;
     const historySec = el("section", { class: "ia-card", "data-ia-exam-history": id });
     const getExamHist = (stObj) => (Array.isArray(stObj.examHistory?.[id]) ? stObj.examHistory[id] : []);
     const hasUsefulCaseEvidence = (txt) => {
@@ -723,11 +724,17 @@
           el("p", { style: "margin:0;font-size:0.82rem;color:var(--fg-muted);", text: `Auto: alt. ${att.mcHits}/${att.mcTotal} (${att.mcPts}/${att.mcWeight} pts) · Enviado: ${att.submittedAt}` }),
         ]);
         if (rev) {
-          item.appendChild(el("div", { class: "ia-callout", "data-ia-attempt-review": att.attemptId }, [
+          const revNodes = [
             el("p", { style: "margin:0 0 0.2rem;font-weight:700;", text: `Devolución vinculada a ${att.examId} / ${att.attemptId} · Revisor declarado: ${rev.reviewer}` }),
             el("p", { style: "margin:0 0 0.2rem;font-size:0.78rem;color:var(--fg-muted);", text: rev.identityNote }),
             el("p", { style: "margin:0;font-size:0.86rem;", text: `${rev.notes} (Auto: ${rev.mcPts}/${rev.mcWeight} + Caso humano: ${rev.casePts}/${rev.caseWeight} = ${rev.totalScore}/100)` }),
-          ]));
+          ];
+          if (Array.isArray(rev.criteria) && rev.criteria.length) {
+            const ul = el("ul", { style: "margin:0.35rem 0 0;padding-left:1.2rem;font-size:0.84rem;" });
+            rev.criteria.forEach((c) => ul.appendChild(el("li", { text: `${c.id} (${c.points} pts): ${c.comment}` })));
+            revNodes.push(ul);
+          }
+          item.appendChild(el("div", { class: "ia-callout", "data-ia-attempt-review": att.attemptId }, revNodes));
         }
         const expOut = el("textarea", { class: "ia-textarea", rows: 2, readonly: true, hidden: true, "data-ia-export": att.attemptId });
         item.appendChild(el("div", { class: "ia-btn-row" }, [
@@ -744,10 +751,13 @@
                 examId: id,
                 attemptId: att.attemptId,
                 attemptNumber: att.attemptNumber,
+                prompt: ac ? { title: ac.title || "", prompt: ac.prompt || "", context: ac.context || "" } : { title: exam.title || id },
+                rubric: ac?.rubric || [],
                 mcHits: att.mcHits,
                 mcTotal: att.mcTotal,
                 mcPts: att.mcPts,
                 mcWeight: att.mcWeight,
+                caseWeight: att.caseWeight,
                 caseText: att.caseText,
               }, null, 2);
             },
@@ -809,7 +819,27 @@
             revMsg.textContent = `✗ Devolución rechazada: requiere reviewer, notes, passed (boolean) y casePts (0–${target.caseWeight}).`;
             return;
           }
+          let criteria = null;
+          if (p.criteria !== undefined) {
+            if (!Array.isArray(p.criteria) || !p.criteria.length || p.criteria.some((c) => !c?.id || typeof c.points !== "number" || !Number.isFinite(c.points) || c.points < 0 || !String(c.comment || "").trim())) {
+              revMsg.hidden = false;
+              revMsg.textContent = "✗ Devolución rechazada: criteria debe incluir id, points (>=0) y comment por criterio.";
+              return;
+            }
+            const sumCrit = Math.round(p.criteria.reduce((s, c) => s + Number(c.points), 0) * 100) / 100;
+            if (Math.abs(sumCrit - casePts) > 0.01) {
+              revMsg.hidden = false;
+              revMsg.textContent = `✗ Devolución rechazada: la suma por criterios (${sumCrit}) no coincide con casePts (${casePts}).`;
+              return;
+            }
+            criteria = p.criteria.map((c) => ({ id: String(c.id), points: Number(c.points), comment: String(c.comment).trim() }));
+          }
           const totalScore = Math.round((target.mcPts + casePts) * 100) / 100;
+          if (p.totalScore !== undefined && Math.abs(Number(p.totalScore) - totalScore) > 0.01) {
+            revMsg.hidden = false;
+            revMsg.textContent = `✗ Devolución rechazada: totalScore (${p.totalScore}) no coincide con auto + caso (${totalScore}).`;
+            return;
+          }
           const revObj = {
             schema: "pybook_ia_exam_review_v1",
             examId: id,
@@ -823,6 +853,7 @@
             caseWeight: target.caseWeight,
             totalScore,
             notes,
+            ...(criteria ? { criteria } : {}),
             reviewedAt: new Date().toISOString(),
           };
           target.review = revObj;
@@ -962,6 +993,10 @@
           ? `Intento #${attemptNumber} (${attemptId}) registrado: alternativas ${hits}/${mcTotal} (${mcPts}/${mcWeight} pts). Estado pendiente de revisión humana vinculada a este intento.`
           : (rec.passed ? `Aprobado (${hits}/${mcTotal}).` : `Resultado: ${hits}/${mcTotal} (requiere 100%).`);
         lastRevMsg = "";
+        if (solutionBox) {
+          solutionBox.hidden = false;
+          solutionBox.style.display = "";
+        }
         renderExamHistory();
         PyBook.nav?.renderSidebar?.();
       },
@@ -976,7 +1011,7 @@
         curSt.quizSeeds[`exam:${id}`] = nextSeed;
         curSt.notes[`exam:${id}`] = "";
         const prev = curSt.exams[id] || {};
-        curSt.exams[id] = { ...prev, orderSeed: nextSeed, chosenById: {} };
+        curSt.exams[id] = { ...prev, orderSeed: nextSeed, chosenById: {}, status: "drafting" };
         saveState(curSt);
         renderExamOrProject(article, id);
       },
@@ -1051,11 +1086,13 @@
       }
       acCard.appendChild(el("div", { class: "ia-meta-row" }, [caseTotal]));
       updateCaseTotal();
+      const showSol = Boolean(st.exams[id]?.attemptId && st.exams[id]?.status !== "drafting");
       if (ac.solution) {
-        acCard.appendChild(el("details", { class: "ia-details" }, [
-          el("summary", { text: "Ver pauta de referencia del caso práctico" }),
+        solutionBox = el("details", { class: "ia-details", "data-ia-exam-solution": id, hidden: !showSol, style: showSol ? "" : "display:none;" }, [
+          el("summary", { text: "Ver solución comentada (revelada tras entregar)" }),
           el("p", { style: "margin:0.4rem 0 0;font-size:0.86rem;", text: ac.solution }),
-        ]));
+        ]);
+        acCard.appendChild(solutionBox);
       }
       shell.appendChild(acCard);
     }
