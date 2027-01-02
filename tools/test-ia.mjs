@@ -138,6 +138,88 @@ try {
   await page.getByRole("button", { name: "Registrar resultado del examen" }).click();
   assert.match(await page.textContent("#ia-exam-status"), /pendiente de revisión humana/i);
   assert.doesNotMatch(await page.textContent("#ia-exam-status"), /Aprobado/i);
+
+  // Devolución revisada vinculada estrictamente a examId + attemptId en el certamen IA
+  await page.waitForSelector("[data-ia-attempt]");
+  const iaAtt1 = await page.locator("[data-ia-attempt]").first().getAttribute("data-ia-attempt");
+
+  // Rechaza devolución de práctica (pybook_ia_review_v1) y de otro certamen
+  await page.fill('[data-ia-exam-review-input="ia-m01-examen"]', JSON.stringify({
+    schema: "pybook_ia_review_v1",
+    corpusVersion: "2.4.0",
+    reviewer: "Revisor",
+    passed: true,
+    notes: "Devolución de práctica",
+  }));
+  await page.click('[data-ia-exam-apply-review="ia-m01-examen"]');
+  assert.match(await page.textContent('[data-ia-exam-review-msg="ia-m01-examen"]'), /rechazada/i);
+  await page.fill('[data-ia-exam-review-input="ia-m01-examen"]', JSON.stringify({
+    schema: "pybook_ia_exam_review_v1",
+    examId: "ia-m02-examen",
+    attemptId: iaAtt1,
+    reviewer: "Revisor",
+    passed: true,
+    casePts: 60,
+    notes: "Otro certamen",
+  }));
+  await page.click('[data-ia-exam-apply-review="ia-m01-examen"]');
+  assert.match(await page.textContent('[data-ia-exam-review-msg="ia-m01-examen"]'), /no coincide/i);
+
+  // Devolución rechazada (passed:false) + recarga
+  await page.fill('[data-ia-exam-review-input="ia-m01-examen"]', JSON.stringify({
+    schema: "pybook_ia_exam_review_v1",
+    examId: "ia-m01-examen",
+    attemptId: iaAtt1,
+    reviewer: "Revisor IA (declarado)",
+    passed: false,
+    casePts: 15,
+    notes: "Falta detallar el margen de presupuesto.",
+  }));
+  await page.click('[data-ia-exam-apply-review="ia-m01-examen"]');
+  assert.match(await page.textContent("#ia-exam-status"), /Requiere ajustes/i);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#ia-exam-status");
+  assert.match(await page.textContent("#ia-exam-status"), /Requiere ajustes/i);
+
+  // Segundo intento #2
+  await page.getByRole("button", { name: /Reintentar con nuevo orden/ }).click();
+  await page.locator('[data-ia-exam-q="m01-ex-q1"] button[data-opt-id="a"]').click();
+  await page.fill('[data-ia-exam-case="ia-m01-examen"] textarea', "1 corregir limpiarCache; 2 corregir manual; 3 pendiente sin medición. 3600 entrada + 3000 salida = 6600/16000 (margen 9400).");
+  await page.getByRole("button", { name: "Registrar resultado del examen" }).click();
+  assert.equal(await page.locator("[data-ia-attempt]").count(), 2);
+  const iaAtt2 = await page.locator("[data-ia-attempt]").first().getAttribute("data-ia-attempt");
+  assert.notEqual(iaAtt1, iaAtt2);
+
+  // Aislamiento: una devolución aprobada al intento #1 NO cambia la nota del intento #2
+  await page.fill('[data-ia-exam-review-input="ia-m01-examen"]', JSON.stringify({
+    schema: "pybook_ia_exam_review_v1",
+    examId: "ia-m01-examen",
+    attemptId: iaAtt1,
+    reviewer: "Revisor Tardío",
+    passed: true,
+    casePts: 65,
+    notes: "Revisión tardía del intento 1.",
+  }));
+  await page.click('[data-ia-exam-apply-review="ia-m01-examen"]');
+  assert.match(await page.textContent('[data-ia-exam-review-msg="ia-m01-examen"]'), /NO cambió/i);
+  assert.match(await page.textContent("#ia-exam-status"), /En revisión/i);
+
+  // Devolución aprobada dirigida al intento #2 + identidad declarada + recarga
+  await page.fill('[data-ia-exam-review-input="ia-m01-examen"]', JSON.stringify({
+    schema: "pybook_ia_exam_review_v1",
+    examId: "ia-m01-examen",
+    attemptId: iaAtt2,
+    reviewer: "Revisor IA (declarado)",
+    passed: true,
+    casePts: 60,
+    notes: "Citas, veredicto y presupuesto correctos.",
+  }));
+  await page.click('[data-ia-exam-apply-review="ia-m01-examen"]');
+  assert.match(await page.textContent("#ia-exam-status"), /Revisado · Aprobado/i);
+  assert.match(await page.textContent(`[data-ia-attempt-review="${iaAtt2}"]`), /Identidad declarada/i);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#ia-exam-status");
+  assert.match(await page.textContent("#ia-exam-status"), /Revisado · Aprobado/i);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false, "Overflow en #ia-m01-examen a 390px");
 
   // Laboratorio NotaClave reproducible (#ia-notaclave) con ejecutor de regresión local

@@ -150,12 +150,14 @@
     const mods = catalog.modules.map((m) => {
       const ls = m.lessons.map((l) => html`<li class="nav-chapter-row ${cur === l.id ? "active" : ""} ${done.has(l.id) ? "done" : ""}"><div class="nav-row"><a href="#${l.id}" class="nav-label" data-id="${l.id}">${l.code} · ${l.title}</a></div></li>`);
       const exRec = st.exams?.[m.examId];
-      const passed = exRec?.passed === true && exRec?.status === "passed";
+      const passed = exRec?.passed === true && (exRec?.status === "reviewed_passed" || exRec?.status === "passed");
       const exLabel = passed
         ? `Examen ${m.code} ✓`
         : exRec?.status === "pending_review"
           ? `Examen ${m.code} (en revisión)`
-          : `Examen ${m.code}`;
+          : exRec?.status === "reviewed_failed"
+            ? `Examen ${m.code} (ajustes)`
+            : `Examen ${m.code}`;
       const ex = m.examId ? html`<li class="nav-chapter-row ${cur === m.examId ? "active" : ""} ${passed ? "done" : ""}"><div class="nav-row"><a href="#${m.examId}" class="nav-label" data-id="${m.examId}">${exLabel}</a></div></li>` : "";
       return html`<li class="nav-group is-expanded" data-node-id="${course}-group-${m.id}"><div class="nav-row is-module"><span class="nav-label"><strong>${m.code} · ${m.title}</strong></span></div><ul class="nav-list nav-children">${ls}${ex}</ul></li>`;
     });
@@ -434,6 +436,8 @@
     const getStatusText = (rec) => {
       if (!rec) return "Pendiente";
       if (hasPractice) {
+        if (rec.status === "reviewed_passed") return `Revisado · Aprobado ✓ (${rec.review?.score ?? 0}/100 pts)`;
+        if (rec.status === "reviewed_failed") return `Revisado · Requiere ajustes (${rec.review?.score ?? 0}/100 pts)`;
         if (rec.status === "pending_review") return "En revisión · pendiente de revisión humana";
         if (rec.status === "incomplete") return "Práctica y evidencia pendientes";
         return "Práctica pendiente (intento previo solo alternativa)";
@@ -558,16 +562,234 @@
     }
     if (exam.rubricNote) shell.appendChild(el("details", { class: "hub-card hub-details" }, [el("summary", { text: "Pauta y justificación esperada" }), el("p", { style: "margin:0.35rem 0 0;", text: exam.rubricNote })]));
     const submitNote = el("div", { class: "hub-fb", id: "hub-exam-submit-msg", role: "status", "aria-live": "polite", hidden: true });
+    const historySec = el("section", { class: "hub-sec", "data-hub-exam-history": id });
+    const getHist = (stObj) => (Array.isArray(stObj.examHistory?.[id]) ? stObj.examHistory[id] : []);
+    const hasUsefulEvidence = (txt) => {
+      const clean = String(txt || "").trim();
+      const tokens = clean.toLowerCase().match(/[a-záéíóúüñ0-9_]+/gi) || [];
+      return clean.length >= 15 && new Set(tokens).size >= 3;
+    };
+
+    let lastRevMsg = "";
+    const renderHistory = () => {
+      historySec.textContent = "";
+      const curSt = getState(course);
+      const hist = getHist(curSt);
+      if (!hist.length) return;
+      historySec.appendChild(el("h2", { text: `Historial de intentos y devoluciones (${hist.length})` }));
+      const latest = hist[hist.length - 1];
+      [...hist].reverse().forEach((att) => {
+        const rev = att.review;
+        const badge = att.status === "reviewed_passed"
+          ? `Revisado · Aprobado ✓ (${rev.score}/100 pts)`
+          : att.status === "reviewed_failed"
+            ? `Revisado · Requiere ajustes (${rev.score}/100 pts)`
+            : "En revisión (pendiente de devolución humana)";
+        const card = el("div", { class: "hub-card", "data-hub-attempt": att.attemptId }, [
+          el("div", { class: "hub-row", style: "justify-content:space-between;" }, [
+            el("strong", { text: `Intento #${att.attemptNumber} · ${att.attemptId}` }),
+            el("span", { class: "hub-pill", "data-hub-attempt-status": att.attemptId, text: badge }),
+          ]),
+          el("p", { style: "margin:0;font-size:0.82rem;color:var(--fg-muted);", text: `Auto: alt. ${att.mcHits}/${att.mcTotal} · Enviado: ${att.submittedAt}` }),
+        ]);
+        if (rev) {
+          card.appendChild(el("div", { class: "hub-callout", "data-hub-attempt-review": att.attemptId }, [
+            el("p", { style: "margin:0 0 0.2rem;font-weight:700;", text: `Devolución vinculada a ${att.examId} / ${att.attemptId} · Revisor declarado: ${rev.reviewer}` }),
+            el("p", { style: "margin:0 0 0.2rem;font-size:0.78rem;color:var(--fg-muted);", text: rev.identityNote }),
+            el("p", { style: "margin:0;font-size:0.86rem;", text: `${rev.notes} (Puntaje: ${rev.score}/100)` }),
+          ]));
+        }
+        const expOut = el("textarea", { class: "hub-textarea", rows: 2, readonly: true, hidden: true, "data-hub-export": att.attemptId });
+        card.appendChild(el("div", { class: "hub-row" }, [
+          el("button", {
+            type: "button",
+            class: "hub-btn",
+            "data-hub-export-btn": att.attemptId,
+            text: "Exportar intento (JSON)",
+            onclick: () => {
+              expOut.hidden = false;
+              expOut.value = JSON.stringify({
+                schema: "pybook_linux_exam_submission_v1",
+                scope: "exam",
+                examId: id,
+                attemptId: att.attemptId,
+                attemptNumber: att.attemptNumber,
+                mcHits: att.mcHits,
+                mcTotal: att.mcTotal,
+                evidence: att.evidence,
+                checkedRubric: att.checkedRubric,
+              }, null, 2);
+            },
+          }),
+        ]));
+        card.appendChild(expOut);
+        historySec.appendChild(card);
+      });
+
+      const revInput = el("textarea", {
+        class: "hub-textarea",
+        rows: 3,
+        "data-hub-exam-review-input": id,
+        placeholder: `{"schema":"pybook_linux_exam_review_v1","examId":"${id}","attemptId":"${latest.attemptId}","reviewer":"Nombre","passed":true,"score":85,"notes":"Observaciones..."}`,
+      });
+      const revMsg = el("div", {
+        class: "hub-fb",
+        "data-hub-exam-review-msg": id,
+        role: "status",
+        "aria-live": "polite",
+        hidden: !lastRevMsg,
+        text: lastRevMsg,
+      });
+      const applyBtn = el("button", {
+        type: "button",
+        class: "hub-btn hub-btn-primary",
+        "data-hub-exam-apply-review": id,
+        text: "Aplicar devolución revisada al intento",
+        onclick: () => {
+          let p;
+          try { p = JSON.parse(revInput.value); } catch {
+            revMsg.hidden = false;
+            revMsg.textContent = "✗ JSON inválido: revisa la sintaxis.";
+            return;
+          }
+          if (!p || typeof p !== "object" || p.schema !== "pybook_linux_exam_review_v1") {
+            revMsg.hidden = false;
+            revMsg.textContent = "✗ Devolución rechazada: se requiere schema \"pybook_linux_exam_review_v1\" (una devolución de práctica no altera este certamen).";
+            return;
+          }
+          if (p.examId !== id) {
+            revMsg.hidden = false;
+            revMsg.textContent = `✗ Devolución rechazada: examId "${p.examId || ""}" no coincide con "${id}".`;
+            return;
+          }
+          const st2 = getState(course);
+          const hist2 = getHist(st2);
+          const target = hist2.find((a) => a.attemptId === p.attemptId);
+          if (!target) {
+            revMsg.hidden = false;
+            revMsg.textContent = `✗ Devolución rechazada: attemptId "${p.attemptId || ""}" no pertenece a este certamen.`;
+            return;
+          }
+          const reviewer = String(p.reviewer || "").trim();
+          const notes = String(p.notes || "").trim();
+          const score = p.score;
+          if (!reviewer || !notes || typeof p.passed !== "boolean" || typeof score !== "number" || !Number.isFinite(score) || score < 0 || score > 100) {
+            revMsg.hidden = false;
+            revMsg.textContent = "✗ Devolución rechazada: requiere reviewer, notes, passed (boolean) y score (0–100).";
+            return;
+          }
+          const revObj = {
+            schema: "pybook_linux_exam_review_v1",
+            examId: id,
+            attemptId: target.attemptId,
+            reviewer,
+            identityNote: "Identidad declarada por el revisor; sin verificación criptográfica externa.",
+            passed: p.passed,
+            score,
+            notes,
+            reviewedAt: new Date().toISOString(),
+          };
+          target.review = revObj;
+          target.status = p.passed ? "reviewed_passed" : "reviewed_failed";
+          st2.examHistory = st2.examHistory && typeof st2.examHistory === "object" ? st2.examHistory : {};
+          st2.examHistory[id] = hist2;
+
+          const latest2 = hist2[hist2.length - 1];
+          const isLatest = target.attemptId === latest2.attemptId;
+          if (isLatest) {
+            st2.exams = st2.exams || {};
+            st2.exams[id] = {
+              ...(st2.exams[id] || {}),
+              attemptId: target.attemptId,
+              attemptNumber: target.attemptNumber,
+              passed: p.passed,
+              status: target.status,
+              review: revObj,
+              mcHits: target.mcHits,
+              mcTotal: target.mcTotal,
+              updatedAt: revObj.reviewedAt,
+            };
+          }
+          saveState(course, st2);
+          if (isLatest) pill.textContent = getStatusText(st2.exams[id]);
+          lastRevMsg = isLatest
+            ? `✓ Devolución aplicada a ${target.attemptId} (revisor declarado: ${reviewer}): ${p.passed ? "Aprobado" : "Requiere ajustes"} (${score}/100).`
+            : `✓ Devolución archivada en intento previo ${target.attemptId} (revisor declarado: ${reviewer}). La nota del intento vigente (${latest2.attemptId}) NO cambió.`;
+          renderHistory();
+          PyBook.nav?.renderSidebar?.();
+        },
+      });
+
+      historySec.appendChild(el("div", { class: "hub-card", "data-hub-exam-review-loader": id }, [
+        el("h3", { style: "margin:0;", text: "Cargar devolución revisada del certamen (JSON)" }),
+        el("p", { style: "margin:0;font-size:0.82rem;color:var(--fg-muted);", text: "Vinculada estrictamente a examId y attemptId. Una devolución de práctica o de otro intento no cambia la nota de otro intento. Identidad del revisor: declarada." }),
+        revInput,
+        el("div", { class: "hub-row" }, [applyBtn]),
+        revMsg,
+      ]));
+    };
+
     shell.appendChild(el("div", { class: "hub-row" }, [
       el("button", { type: "button", class: "hub-btn hub-btn-primary", text: "Registrar resultado", onclick: () => {
         const hits = exam.questions.filter((q, qi) => chosen[q.id || String(qi)] === q.answer).length;
         const mcPassed = hits === mcTotal;
-        const evidenceComplete = Boolean(String(draft.evidence || "").trim());
-        const passed = !hasPractice && mcPassed;
-        const status = hasPractice ? (evidenceComplete ? "pending_review" : "incomplete") : (passed ? "passed" : "incomplete");
+        const evidenceComplete = hasUsefulEvidence(draft.evidence);
+        const cur = getState(course);
+        cur.exams = cur.exams || {};
+        if (hasPractice && !evidenceComplete) {
+          const rec = {
+            passed: false,
+            status: "incomplete",
+            hits,
+            total: mcTotal,
+            mcHits: hits,
+            mcTotal,
+            mcPassed,
+            evidenceComplete: false,
+            seed: draft.seed,
+            answers: { ...chosen },
+            evidence: draft.evidence || "",
+            checkedRubric: { ...(draft.checkedRubric || {}) },
+            updatedAt: new Date().toISOString(),
+          };
+          cur.exams[id] = rec;
+          saveState(course, cur);
+          pill.textContent = getStatusText(rec);
+          mcPill.textContent = getMcText(rec) || "";
+          mcPill.hidden = !mcPill.textContent;
+          submitNote.hidden = false;
+          submitNote.textContent = `Alternativas verificadas: ${hits}/${mcTotal}. Entrega incompleta: pega comandos, salidas y justificación verificables (mín. 15 caracteres / 3 términos). Responder solo la alternativa no aprueba este certamen.`;
+          PyBook.nav?.renderSidebar?.();
+          return;
+        }
+        const hist = getHist(cur);
+        const attemptNumber = hist.length + 1;
+        const attemptId = `${id}-int${attemptNumber}-${Date.now().toString(36)}`;
+        const submittedAt = new Date().toISOString();
+        const status = hasPractice ? "pending_review" : (mcPassed ? "passed" : "incomplete");
+        if (hasPractice) {
+          hist.push({
+            attemptId,
+            attemptNumber,
+            examId: id,
+            submittedAt,
+            seed: draft.seed,
+            mcHits: hits,
+            mcTotal,
+            answers: { ...chosen },
+            evidence: draft.evidence || "",
+            checkedRubric: { ...(draft.checkedRubric || {}) },
+            status: "pending_review",
+            review: null,
+          });
+          cur.examHistory = cur.examHistory && typeof cur.examHistory === "object" ? cur.examHistory : {};
+          cur.examHistory[id] = hist;
+        }
         const rec = {
-          passed,
+          passed: !hasPractice && mcPassed,
           status,
+          attemptId: hasPractice ? attemptId : undefined,
+          attemptNumber: hasPractice ? attemptNumber : undefined,
           hits,
           total: mcTotal,
           mcHits: hits,
@@ -578,20 +800,19 @@
           answers: { ...chosen },
           evidence: draft.evidence || "",
           checkedRubric: { ...(draft.checkedRubric || {}) },
-          updatedAt: new Date().toISOString(),
+          updatedAt: submittedAt,
         };
-        const cur = getState(course); cur.exams = cur.exams || {}; cur.exams[id] = rec; saveState(course, cur);
+        cur.exams[id] = rec;
+        saveState(course, cur);
         pill.textContent = getStatusText(rec);
         mcPill.textContent = getMcText(rec) || "";
         mcPill.hidden = !mcPill.textContent;
         submitNote.hidden = false;
-        if (hasPractice) {
-          submitNote.textContent = evidenceComplete
-            ? `Intento guardado: alternativas ${hits}/${mcTotal}. Evidencia registrada; estado pendiente de revisión humana (aún no aprobado).`
-            : `Alternativas verificadas: ${hits}/${mcTotal}. Falta pegar tu evidencia práctica y salidas verificables. Este examen no se aprueba solo con la alternativa.`;
-        } else {
-          submitNote.textContent = passed ? `Aprobado (${hits}/${mcTotal}).` : `Resultado: ${hits}/${mcTotal}.`;
-        }
+        submitNote.textContent = hasPractice
+          ? `Intento #${attemptNumber} (${attemptId}) registrado: alternativas ${hits}/${mcTotal}. Estado pendiente de revisión humana vinculada a este intento.`
+          : (rec.passed ? `Aprobado (${hits}/${mcTotal}).` : `Resultado: ${hits}/${mcTotal}.`);
+        lastRevMsg = "";
+        renderHistory();
         PyBook.nav?.renderSidebar?.();
       }}),
       el("button", { type: "button", class: "hub-btn", text: "Nuevo intento (mezclar opciones)", onclick: () => {
@@ -600,6 +821,10 @@
       }}),
     ]));
     shell.appendChild(submitNote);
+    if (hasPractice) {
+      renderHistory();
+      shell.appendChild(historySec);
+    }
     article.textContent = ""; article.appendChild(shell);
   }
 

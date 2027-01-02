@@ -122,8 +122,108 @@ try {
   assert.match(await page.textContent('[data-linux-review-box="forma-d"]'), /Operador Senior/);
 
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false, "Overflow en #linux-laboratorios a 390px");
+
+  // 6. Certamen #linux-m01-examen: devolución vinculada a examId + attemptId, aislamiento de práctica e intento previo
+  await page.goto(`http://127.0.0.1:${srv.address().port}/index.html#linux-m01-examen`, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector('[data-hub-practice-section="linux-m01-examen"]');
+
+  // Entrega incompleta (solo alternativa) -> no se agrega al historial ni aprueba
+  await page.locator('[data-hub-q] button[data-opt-id="a"]').click();
+  await page.getByRole("button", { name: "Registrar resultado" }).click();
+  assert.match(await page.textContent("#hub-exam-submit-msg"), /Entrega incompleta/i);
+  assert.equal(await page.locator("[data-hub-attempt]").count(), 0);
+
+  // Intento #1 completo -> en revisión
+  await page.fill('[data-hub-evidence="linux-m01-examen"]', "ls -l /tmp/nexo-p1/.env.example -> -rw-r----- root nexo; test -r OK desde /tmp");
+  await page.getByRole("button", { name: "Registrar resultado" }).click();
+  await page.waitForSelector("[data-hub-attempt]");
+  const lxAtt1 = await page.locator("[data-hub-attempt]").first().getAttribute("data-hub-attempt");
+
+  // Rechaza devolución de práctica (schema pybook_linux_review_v1)
+  await page.fill('[data-hub-exam-review-input="linux-m01-examen"]', JSON.stringify({
+    schema: "pybook_linux_review_v1",
+    formId: "forma-a",
+    reviewer: "Docente",
+    passed: true,
+    notes: "Devolución de práctica",
+  }));
+  await page.click('[data-hub-exam-apply-review="linux-m01-examen"]');
+  assert.match(await page.textContent('[data-hub-exam-review-msg="linux-m01-examen"]'), /rechazada/i);
+  assert.doesNotMatch(await page.textContent("#hub-exam-status"), /Aprobado/i);
+
+  // Rechaza devolución de otro certamen / otro intento
+  await page.fill('[data-hub-exam-review-input="linux-m01-examen"]', JSON.stringify({
+    schema: "pybook_linux_exam_review_v1",
+    examId: "linux-m02-examen",
+    attemptId: lxAtt1,
+    reviewer: "Docente",
+    passed: true,
+    score: 90,
+    notes: "Otro certamen",
+  }));
+  await page.click('[data-hub-exam-apply-review="linux-m01-examen"]');
+  assert.match(await page.textContent('[data-hub-exam-review-msg="linux-m01-examen"]'), /no coincide/i);
+
+  // Devolución rechazada (passed:false) al intento #1 + recarga
+  await page.fill('[data-hub-exam-review-input="linux-m01-examen"]', JSON.stringify({
+    schema: "pybook_linux_exam_review_v1",
+    examId: "linux-m01-examen",
+    attemptId: lxAtt1,
+    reviewer: "Docente Linux (declarado)",
+    passed: false,
+    score: 45,
+    notes: "Falta demostrar fallo de lectura para nobody.",
+  }));
+  await page.click('[data-hub-exam-apply-review="linux-m01-examen"]');
+  assert.match(await page.textContent("#hub-exam-status"), /Requiere ajustes/i);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#hub-exam-status");
+  assert.match(await page.textContent("#hub-exam-status"), /Requiere ajustes/i);
+
+  // Segundo intento #2
+  await page.getByRole("button", { name: /Nuevo intento/ }).click();
+  await page.locator('[data-hub-q] button[data-opt-id="a"]').click();
+  await page.fill('[data-hub-evidence="linux-m01-examen"]', "chmod 640 /tmp/nexo-p1/.env.example; sudo -u nexo test -r OK; sudo -u nobody test -r FAIL; ruta absoluta verificada.");
+  await page.getByRole("button", { name: "Registrar resultado" }).click();
+  assert.equal(await page.locator("[data-hub-attempt]").count(), 2);
+  const lxAtt2 = await page.locator("[data-hub-attempt]").first().getAttribute("data-hub-attempt");
+  assert.notEqual(lxAtt1, lxAtt2);
+
+  // Aislamiento: una devolución APROBADA dirigida al intento #1 NO cambia la nota del intento #2
+  await page.fill('[data-hub-exam-review-input="linux-m01-examen"]', JSON.stringify({
+    schema: "pybook_linux_exam_review_v1",
+    examId: "linux-m01-examen",
+    attemptId: lxAtt1,
+    reviewer: "Docente Tardío",
+    passed: true,
+    score: 95,
+    notes: "Revisión tardía del intento 1.",
+  }));
+  await page.click('[data-hub-exam-apply-review="linux-m01-examen"]');
+  assert.match(await page.textContent('[data-hub-exam-review-msg="linux-m01-examen"]'), /NO cambió/i);
+  assert.match(await page.textContent("#hub-exam-status"), /En revisión/i);
+  assert.doesNotMatch(await page.textContent("#hub-exam-status"), /Aprobado/i);
+
+  // Devolución aprobada dirigida al intento #2 + identidad declarada + recarga
+  await page.fill('[data-hub-exam-review-input="linux-m01-examen"]', JSON.stringify({
+    schema: "pybook_linux_exam_review_v1",
+    examId: "linux-m01-examen",
+    attemptId: lxAtt2,
+    reviewer: "Docente Linux (declarado)",
+    passed: true,
+    score: 92,
+    notes: "Evidencia completa y permiso mínimo correcto.",
+  }));
+  await page.click('[data-hub-exam-apply-review="linux-m01-examen"]');
+  assert.match(await page.textContent("#hub-exam-status"), /Revisado · Aprobado/i);
+  assert.match(await page.textContent(`[data-hub-attempt-review="${lxAtt2}"]`), /Identidad declarada/i);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#hub-exam-status");
+  assert.match(await page.textContent("#hub-exam-status"), /Revisado · Aprobado/i);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false, "Overflow en #linux-m01-examen a 390px");
+
   assert.deepEqual(errors, [], errors.join("\n"));
-  console.log(`✅ test-linux-w5-practica OK (4 incidentes NexoAPI incl. systemd forma-d, SHA-256, Chromium 390px correcto/fallando/incompleto/recarga/revisión, 0 errores).`);
+  console.log(`✅ test-linux-w5-practica OK (4 incidentes + certamen examId/attemptId + aislamiento + recarga + 390px, 0 errores).`);
 } finally {
   if (browser) await browser.close();
   srv.close();
