@@ -596,6 +596,49 @@
     },
   };
 
+  function evaluateIndependentFeasibility(blockId, effForm, draft) {
+    const tol = 1e-6;
+    const nums = String(draft.xOpt || "").match(/-?\d+(?:[.,]\d+)?/g);
+    const x = nums ? nums.map((s) => Number(s.replace(",", "."))) : null;
+    if (blockId === "bloque-1" && effForm === "A") {
+      if (!x || x.length !== 2) return { checked: true, feasible: false, detail: "Ingresa un punto (x1, x2) válido para verificar factibilidad y objetivo." };
+      const [x1, x2] = x;
+      const cons = [
+        { name: "2x1 + x2 <= 100 [h maq]", lhs: 2 * x1 + x2, rhs: 100 },
+        { name: "x1 + x2 <= 80 [h mo]", lhs: x1 + x2, rhs: 80 },
+        { name: "x1 <= 40 [u]", lhs: x1, rhs: 40 },
+        { name: "x1 >= 0", lhs: -x1, rhs: 0 },
+        { name: "x2 >= 0", lhs: -x2, rhs: 0 },
+      ];
+      const violated = cons.filter((c) => c.lhs > c.rhs + tol);
+      const zCalc = 30 * x1 + 20 * x2;
+      const zOk = numsEqual(draft.zOpt, zCalc);
+      if (violated.length) {
+        const msg = violated.map((v) => `${v.name} (${v.lhs} > ${v.rhs}, exceso ${(v.lhs - v.rhs).toFixed(2)})`).join("; ");
+        return { checked: true, feasible: false, zCalc, detail: `Infactible: viola ${msg}. Aunque Z(${x1}, ${x2}) = ${zCalc}, el punto queda fuera de la región factible.` };
+      }
+      return { checked: true, feasible: true, zCalc, zOk, detail: `Factible: cumple las 5 restricciones (holguras: s1=${100 - (2 * x1 + x2)}, s2=${80 - (x1 + x2)}, s3=${40 - x1}). Objetivo calculado Z=${zCalc}${zOk ? " (coincide con Z ingresado)" : " (no coincide con Z ingresado)"}.` };
+    }
+    if (blockId === "bloque-1" && effForm === "B") {
+      if (!x || x.length !== 2) return { checked: true, feasible: false, detail: "Ingresa un punto (x1, x2) válido." };
+      const [x1, x2] = x;
+      const cons = [
+        { name: "x1 + 2x2 <= 80 [h maq]", lhs: x1 + 2 * x2, rhs: 80 },
+        { name: "2x1 + x2 <= 100 [h mo]", lhs: 2 * x1 + x2, rhs: 100 },
+        { name: "x2 <= 35 [u]", lhs: x2, rhs: 35 },
+        { name: "x1 >= 0", lhs: -x1, rhs: 0 },
+        { name: "x2 >= 0", lhs: -x2, rhs: 0 },
+      ];
+      const violated = cons.filter((c) => c.lhs > c.rhs + tol);
+      const zCalc = 40 * x1 + 30 * x2;
+      if (violated.length) {
+        return { checked: true, feasible: false, zCalc, detail: `Infactible: viola ${violated.map((v) => `${v.name} (${v.lhs} > ${v.rhs})`).join("; ")}.` };
+      }
+      return { checked: true, feasible: true, zCalc, detail: `Factible: Z(${x1}, ${x2}) = ${zCalc}.` };
+    }
+    return { checked: false, feasible: true, detail: "" };
+  }
+
   function numericFieldsForBlock(blockId) {
     if (blockId === "bloque-1") {
       return [
@@ -658,6 +701,7 @@
       const evalResults = isReviewed
         ? checks.map((c) => ({ ...c, ok: c.test(draft) }))
         : [];
+      const feasCheck = isReviewed ? evaluateIndependentFeasibility(blockId, effForm, draft) : { checked: false };
       const autoPassed = evalResults.filter((r) => r.ok).length;
       const fields = numericFieldsForBlock(blockId);
 
@@ -744,7 +788,8 @@
                 <section class="opt-meta-card opt-block" role="status" data-opt-bloque-pauta>
                   <h2>Corrección automática y pauta revelada</h2>
                   <p><strong>Resultados numéricos exactos:</strong> ${autoPassed}/${evalResults.length} verificados automáticamente.</p>
-                  <p><strong>Criterios pendientes de revisión humana:</strong> Formulación (${bloque.puntaje.formulacion} pts), procedimiento abierto en Cálculo y Explicación (${bloque.puntaje.explicacion} pts).</p>
+                  ${feasCheck.checked ? html`<p data-opt-bloque-feasibility><strong>Comprobación independiente de factibilidad y objetivo (tol. 1e-6):</strong> ${feasCheck.feasible ? "✓" : "✗"} ${feasCheck.detail}</p>` : ""}
+                  <p><strong>Autoevaluación vs. revisión humana:</strong> la verificación numérica es automática; la formulación, unidades, procedimiento abierto en Cálculo y Explicación (${bloque.puntaje.explicacion} pts) quedan <strong>pendientes de revisión humana</strong>.</p>
                   <ul>
                     ${evalResults.map((r) => html`<li><strong>${r.ok ? "✓ Pasó" : "✗ Revisar"}</strong> · ${r.label} (esperado: <code>${r.expected}</code>; ingresado: <code>${draft[r.key] || "vacío"}</code>)</li>`)}
                   </ul>
@@ -753,6 +798,7 @@
                     <p><code>${formSpec.solucionVerificada}</code></p>
                     ${formSpec.casoInviable ? html`<p><strong>Caso inviable / relajación:</strong> ${formSpec.casoInviable}</p>` : ""}
                     ${formSpec.contrasteSolverManual ? html`<p><strong>Contraste solver vs manual:</strong> ${formSpec.contrasteSolverManual}</p>` : ""}
+                    ${formSpec.problemaInedito ? html`<p><strong>Transferencia inédita (óptimos alternativos):</strong> ${formSpec.problemaInedito.enunciado} — ${formSpec.problemaInedito.optimosAlternativos}</p>` : ""}
                   </div>
                 </section>
               ` : ""}

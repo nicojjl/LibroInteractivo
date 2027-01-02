@@ -39,7 +39,13 @@
           "enunciado": "max Z = 30 x1 + 20 x2 s.a. 2 x1 + x2 <= 100 [h maq], x1 + x2 <= 80 [h mo], x1 <= 40 [u], x1, x2 >= 0.",
           "solucionVerificada": "(x1, x2) = (20, 60), Z* = 1800 (holguras: s1=0, s2=0, s3=20)",
           "casoInviable": "Subcaso inviable: si agregas la demanda mínima x1 >= 50 y x2 >= 50, con 2x1 + x2 <= 100 el consumo mínimo es 150 > 100 (región vacía). Identifica la restricción conflictiva antes de pivotear.",
-          "contrasteSolverManual": "Contraste manual vs solver: el Simplex manual en vértices (0,0) -> (40,0) -> (20,60) coincide exactamente con Z* = 1800 y holguras (0,0,20)."
+          "contrasteSolverManual": "Contraste manual vs solver: el Simplex manual en vértices (0,0) -> (40,0) -> (20,60) coincide exactamente con Z* = 1800 y holguras (0,0,20).",
+          "problemaInedito": {
+            "enunciado": "Problema inédito con óptimos alternativos: max Z = 20 x1 + 10 x2 [$] s.a. 2 x1 + x2 <= 80 [h maq], x1 <= 30 [u], x2 <= 60 [u], x1, x2 >= 0.",
+            "zOpt": 800,
+            "optimosAlternativos": "Cualquier punto del segmento entre (30, 20) y (10, 60) con 2 x1 + x2 = 80 alcanza Z* = $800.",
+            "notaAutoevaluacion": "Autoevaluación con pauta: la factibilidad y Z se verifican con tolerancia 1e-6; la formulación, unidades y explicación requieren revisión humana independiente."
+          }
         },
         "B": {
           "enunciado": "max Z = 40 x1 + 30 x2 s.a. x1 + 2 x2 <= 80 [h maq], 2 x1 + x2 <= 100 [h mo], x2 <= 35 [u], x1, x2 >= 0.",

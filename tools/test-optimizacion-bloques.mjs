@@ -101,6 +101,27 @@ try {
     }
   }
 
+  // 2b. Caso casi correcto inviable (21, 60) en Bloque 1 Forma A -> reporta restricción violada 2x1 + x2 <= 100
+  await page.goto(`${base}/#opt-bloque-1~A`, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#opt-blq-new");
+  await page.click("#opt-blq-new");
+  await page.click("#opt-blq-start");
+  await page.fill('[data-blq-field="zOpt"]', "1830");
+  await page.fill('[data-blq-field="xOpt"]', "(21, 60)");
+  await page.fill('[data-blq-field="slacks"]', "(-2, -1, 19)");
+  await page.click("#opt-blq-submit");
+  await page.waitForSelector("[data-opt-bloque-feasibility]");
+  assert.match(await page.textContent("[data-opt-bloque-feasibility]"), /Infactible: viola 2x1\s*\+\s*x2\s*(?:<=|≤)\s*100/);
+
+  // 2c. Entrega vacía en Bloque 1 Forma B -> 0/3
+  await page.goto(`${base}/#opt-bloque-1~B`, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#opt-blq-new");
+  await page.click("#opt-blq-new");
+  await page.click('[data-blq-form="B"]');
+  await page.click("#opt-blq-start");
+  await page.click("#opt-blq-submit");
+  assert.match(await page.textContent("[data-opt-bloque-pauta]"), /0\/3/);
+
   // 3. C1 y simulacro final siguen intactos con claves independientes
   assert.equal(await page.evaluate(() => localStorage.getItem("pybook_opt_certamen_v1")), null);
   await page.goto(`${base}/#opt-c1`, { waitUntil: "domcontentloaded" });
