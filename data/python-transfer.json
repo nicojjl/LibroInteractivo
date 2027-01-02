@@ -878,5 +878,158 @@
         ]
       }
     }
+  ],
+  "pairsAB": [
+    {
+      "id": "pair-acumulacion-vacia",
+      "topic": "Acumulación con entrada vacía",
+      "formA": {
+        "prompt": "Escribe suma_segura(valores) que devuelva (cantidad, total, promedio) con promedio 0.0 si la lista está vacía.",
+        "cases": [
+          {
+            "input": [],
+            "expected": [
+              0,
+              0,
+              0.0
+            ]
+          },
+          {
+            "input": [
+              10,
+              20,
+              30
+            ],
+            "expected": [
+              3,
+              60,
+              20.0
+            ]
+          }
+        ],
+        "reference": "def suma_segura(valores):\n    n = len(valores)\n    if n == 0:\n        return (0, 0, 0.0)\n    t = sum(valores)\n    return (n, t, t / n)"
+      },
+      "formB": {
+        "prompt": "Escribe saldo_cierre(movs) que ignore montos iguales a 0, acumule enteros y devuelva (activos, total, media) con media 0.0 si no hay movimientos distintos de cero.",
+        "cases": [
+          {
+            "input": [
+              0,
+              0
+            ],
+            "expected": [
+              0,
+              0,
+              0.0
+            ]
+          },
+          {
+            "input": [
+              500,
+              0,
+              -200,
+              300
+            ],
+            "expected": [
+              3,
+              600,
+              200.0
+            ]
+          }
+        ],
+        "reference": "def saldo_cierre(movs):\n    activos = [m for m in movs if m != 0]\n    if not activos:\n        return (0, 0, 0.0)\n    t = sum(activos)\n    return (len(activos), t, t / len(activos))"
+      },
+      "commonError": "Dividir por len(movs) sin filtrar ceros o lanzar ZeroDivisionError con lista vacía."
+    },
+    {
+      "id": "pair-borde-rango",
+      "topic": "Condiciones de borde",
+      "formA": {
+        "prompt": "Escribe tramo_tarifa(monto): 0 si monto <= 0; 10% descuento si monto >= 20000 (inclusive); sin descuento en otro caso.",
+        "cases": [
+          {
+            "input": 0,
+            "expected": 0
+          },
+          {
+            "input": 19999,
+            "expected": 19999
+          },
+          {
+            "input": 20000,
+            "expected": 18000
+          }
+        ],
+        "reference": "def tramo_tarifa(monto):\n    if monto <= 0:\n        return 0\n    return monto - (monto // 10) if monto >= 20000 else monto"
+      },
+      "formB": {
+        "prompt": "Escribe clasificar_temp(t): 'baja' si t < 15, 'normal' si 15 <= t <= 25 (extremos incluidos), 'alta' si t > 25.",
+        "cases": [
+          {
+            "input": 14,
+            "expected": "baja"
+          },
+          {
+            "input": 15,
+            "expected": "normal"
+          },
+          {
+            "input": 25,
+            "expected": "normal"
+          },
+          {
+            "input": 26,
+            "expected": "alta"
+          }
+        ],
+        "reference": "def clasificar_temp(t):\n    if t < 15:\n        return 'baja'\n    if t <= 25:\n        return 'normal'\n    return 'alta'"
+      },
+      "commonError": "Usar > en vez de >= en el umbral inclusivo (falla exactamente en el borde 20000 o 25)."
+    },
+    {
+      "id": "pair-referencias-aliasing",
+      "topic": "Seguimiento de referencias y mutación",
+      "formA": {
+        "prompt": "Escribe agregar_etiqueta(nota, tag) que devuelva una NUEVA lista de etiquetas sin mutar nota['tags'] y evitando duplicados.",
+        "cases": [
+          {
+            "input": {
+              "tags": [
+                "a"
+              ]
+            },
+            "tag": "b",
+            "expectedNew": [
+              "a",
+              "b"
+            ],
+            "expectedOrig": [
+              "a"
+            ]
+          }
+        ],
+        "reference": "def agregar_etiqueta(nota, tag):\n    base = list(nota.get('tags', []))\n    if tag not in base:\n        base.append(tag)\n    return base"
+      },
+      "formB": {
+        "prompt": "Escribe clonar_matriz(m) que cree una copia independiente por fila para que cambiar copia[0][0] no altere m[0][0].",
+        "cases": [
+          {
+            "input": [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            "expectedOrig00": 1
+          }
+        ],
+        "reference": "def clonar_matriz(m):\n    return [list(fila) for fila in m]"
+      },
+      "commonError": "Usar lista[:] o m.copy() creyendo que copia filas internas (aliasing superficial)."
+    }
   ]
 }
