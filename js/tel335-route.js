@@ -5,10 +5,13 @@
   const PROGRESS_KEY = "pybook_tel335_progress_v1";
   const ATTEMPTS_KEY = "pybook_tel335_attempts_v1";
   const WELCOME_ID = "tel335-bienvenida";
+  const PROJECT_ID = "tel335-proyecto-continuo";
+  const PROJECT_KEY = "pybook_tel335_proyecto_v1";
   const NET_SIM_ID = "tel335-simulador-red";
 
   const moduleCache = new Map();
   let evalsCache = null;
+  let projectCache = null;
   let activeExamTimerId = null;
   let activeExamStorageHandler = null;
 
@@ -202,6 +205,7 @@
     const { expandedNodes, html, raw } = ctx;
     const doneSet = getCompletedSet();
     const isWelcome = ctx.currentChapterId === WELCOME_ID;
+    const isProject = ctx.currentChapterId === PROJECT_ID;
     const isNetSim = ctx.currentChapterId === NET_SIM_ID;
 
     const parts = [
@@ -210,6 +214,15 @@
           <div class="nav-row ${isWelcome ? "active" : ""}" data-chapter-row="${WELCOME_ID}">
             <span class="nav-caret-spacer" aria-hidden="true"></span>
             <a href="#${WELCOME_ID}" class="nav-label" data-id="${WELCOME_ID}"${raw(isWelcome ? ' aria-current="page"' : "")}>Programa</a>
+            <span class="nav-status-icon" aria-hidden="true"></span>
+          </div>
+        </li>
+      `,
+      html`
+        <li>
+          <div class="nav-row ${isProject ? "active" : ""}" data-chapter-row="${PROJECT_ID}">
+            <span class="nav-caret-spacer" aria-hidden="true"></span>
+            <a href="#${PROJECT_ID}" class="nav-label" data-id="${PROJECT_ID}"${raw(isProject ? ' aria-current="page"' : "")}>Proyecto ReservaSala (6 hitos)</a>
             <span class="nav-status-icon" aria-hidden="true"></span>
           </div>
         </li>
@@ -318,6 +331,7 @@
             </div>
             <div class="opt-hero-actions">
               <a href="#${nextLesson.id}" class="code-btn opt-primary-btn" id="tel335-resume-btn">${primaryCtaLabel}</a>
+              <a href="#${PROJECT_ID}" class="code-btn" id="tel335-project-btn">Proyecto ReservaSala (6 hitos)</a>
             </div>
           </header>
 
@@ -1552,6 +1566,144 @@
     return `Aplicación web · ${ev.code} · ${ev.rawTitle}`;
   }
 
+  async function ensureProjectData() {
+    if (projectCache) return projectCache;
+    const res = await fetch("tel335/data/proyecto-continuo.json");
+    if (!res.ok) throw new Error(`HTTP ${res.status} al cargar tel335/data/proyecto-continuo.json`);
+    projectCache = await res.json();
+    return projectCache;
+  }
+
+  function getProjectState() {
+    const raw = PyBook.storage?.get(PROJECT_KEY, null);
+    if (raw && typeof raw === "object" && !Array.isArray(raw)) {
+      return {
+        evidence: raw.evidence && typeof raw.evidence === "object" ? raw.evidence : {},
+        checks: raw.checks && typeof raw.checks === "object" ? raw.checks : {},
+      };
+    }
+    return { evidence: {}, checks: {} };
+  }
+
+  function saveProjectState(st) {
+    PyBook.storage?.set(PROJECT_KEY, st);
+  }
+
+  async function renderProjectView(catalog) {
+    const ctx = PyBook._ctx;
+    const { els, html, raw } = ctx;
+    const proj = await ensureProjectData();
+    const st = getProjectState();
+    const milestones = proj.milestones || [];
+    const lessonTitleMap = new Map();
+    for (const m of catalog?.modules || []) {
+      for (const l of m.lessons || []) lessonTitleMap.set(l.id, `${l.code} · ${l.rawTitle}`);
+    }
+    const countWithEvidence = () => milestones.filter((h) => String(st.evidence[h.id] || "").trim().length > 0).length;
+
+    const seed = proj.seedData || {};
+    const hitoCards = milestones.map((h, idx) => {
+      const checks = Array.isArray(h.acceptanceCriteria) ? h.acceptanceCriteria : [];
+      const hEv = String(st.evidence[h.id] || "");
+      const hasEv = hEv.trim().length > 0;
+      return html`
+        <details class="opt-module-card" data-tel335-hito="${h.id}"${raw(idx === 0 ? " open" : "")}>
+          <summary class="opt-module-summary">
+            <span class="opt-module-summary-main">
+              <span class="opt-module-title">Hito ${h.order} · ${h.title}</span>
+              <span class="opt-module-meta">${h.goal}</span>
+            </span>
+            <span class="opt-badge opt-badge-official" data-hito-badge="${h.id}">${hasEv ? "Borrador guardado" : "Pendiente"}</span>
+          </summary>
+          <div style="padding:0.75rem 0 0;display:flex;flex-direction:column;gap:0.65rem;">
+            <p style="margin:0;"><strong>Entregable:</strong> ${h.deliverable}</p>
+            <p style="margin:0;"><strong>Subconjunto semilla:</strong> ${h.seedSubset}</p>
+            <p style="margin:0;"><strong>Prueba feliz (${h.happyPathTest?.name}):</strong> ${h.happyPathTest?.steps}</p>
+            <p style="margin:0;"><strong>Caso borde (${h.edgeCaseTest?.name}):</strong> ${h.edgeCaseTest?.steps}</p>
+            <div>
+              <strong>Clases conectadas:</strong>
+              <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+                ${(h.lessons || []).map((lid) => html`<li><a href="#${lid}">${lessonTitleMap.get(lid) || lid}</a></li>`)}
+              </ul>
+            </div>
+            <fieldset style="border:1px solid var(--border);border-radius:8px;padding:0.6rem 0.75rem;margin:0;">
+              <legend style="font-weight:700;padding:0 0.25rem;">Criterios de aceptación (autoverificación, revisión humana pendiente)</legend>
+              ${checks.map((c, ci) => {
+                const ck = `${h.id}:${ci}`;
+                return html`
+                  <label style="display:flex;gap:0.5rem;align-items:flex-start;margin:0.35rem 0;cursor:pointer;">
+                    <input type="checkbox" data-hito-check="${ck}"${raw(st.checks[ck] ? " checked" : "")} />
+                    <span>${c}</span>
+                  </label>
+                `;
+              })}
+            </fieldset>
+            <label style="display:flex;flex-direction:column;gap:0.3rem;font-weight:700;">
+              Evidencia del hito (pendiente de revisión humana)
+              <textarea class="opt-solver-textarea" rows="4" data-hito-evidence="${h.id}" placeholder="Pega aquí tu enlace/diff, comandos ejecutados, salida de pruebas o registro de verificación (${h.verificationEvidence || ""})...">${hEv}</textarea>
+            </label>
+          </div>
+        </details>
+      `;
+    });
+
+    PyBook.setSafeHtml(
+      els.article,
+      html`
+        <section class="opt-welcome tel335-welcome" data-tel335-project="reservasala">
+          <header class="opt-hero">
+            <p class="tel335-welcome-note" style="margin:0 0 0.25rem;"><a href="#${WELCOME_ID}">← Aplicación web</a> · Proyecto integrador continuo</p>
+            <h1>${proj.project}</h1>
+            <p class="opt-lead">${proj.purpose}</p>
+            <div class="opt-stats-row">
+              <span class="opt-stat-chip"><strong>Hitos:</strong> ${milestones.length}</span>
+              <span class="opt-stat-chip"><strong>Dominio ficticio:</strong> ${proj.domain}</span>
+              <span class="opt-stat-chip" id="tel335-project-progress"><strong>Con evidencia:</strong> ${countWithEvidence()}/${milestones.length}</span>
+            </div>
+            <p class="tel335-welcome-note" style="margin:0.65rem 0 0;">Modalidad: entrega documentada y pruebas locales reproducibles. Los borradores se guardan localmente y requieren revisión humana antes de considerarse aprobados.</p>
+          </header>
+
+          <section class="opt-module-card" style="padding:0.9rem 1rem;" aria-label="Datos semilla reproducibles">
+            <h2 style="margin:0 0 0.5rem;font-size:1.1rem;">Datos semilla reproducibles</h2>
+            <p style="margin:0 0 0.5rem;font-size:0.88rem;color:var(--fg-muted);">Salas: ${(seed.rooms || []).length} · Usuarios: ${(seed.users || []).length} · Reservas iniciales: ${(seed.reservations || []).length}</p>
+            <details>
+              <summary style="cursor:pointer;font-weight:600;color:var(--accent-link);">Ver JSON semilla (rooms, users, reservations)</summary>
+              <pre style="margin:0.5rem 0 0;padding:0.75rem;border:1px solid var(--border);border-radius:8px;background:var(--bg);overflow-x:auto;font-size:0.8rem;">${JSON.stringify(seed, null, 2)}</pre>
+            </details>
+          </section>
+
+          <section aria-labelledby="tel335-hitos-heading">
+            <h2 id="tel335-hitos-heading" style="margin:0.5rem 0;">Recorrido de 6 hitos (M01–M14)</h2>
+            <div class="opt-syllabus-grid">${hitoCards}</div>
+          </section>
+        </section>
+      `
+    );
+
+    const progEl = els.article.querySelector("#tel335-project-progress");
+    els.article.querySelectorAll("[data-hito-check]").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        const key = cb.getAttribute("data-hito-check");
+        st.checks[key] = cb.checked;
+        saveProjectState(st);
+      });
+    });
+    els.article.querySelectorAll("[data-hito-evidence]").forEach((ta) => {
+      ta.addEventListener("input", () => {
+        const hid = ta.getAttribute("data-hito-evidence");
+        st.evidence[hid] = ta.value;
+        saveProjectState(st);
+        const badge = els.article.querySelector(`[data-hito-badge="${hid}"]`);
+        if (badge) badge.textContent = ta.value.trim().length > 0 ? "Borrador guardado" : "Pendiente";
+        if (progEl) progEl.textContent = `Con evidencia: ${countWithEvidence()}/${milestones.length}`;
+      });
+    });
+
+    if (els.markCompleteBtn) els.markCompleteBtn.hidden = true;
+    setPrevNext({ id: WELCOME_ID, title: "Aplicación web · Programa" }, null);
+    return "Proyecto ReservaSala (6 hitos)";
+  }
+
   async function renderTel335Route(chapterId, myToken) {
     const ctx = PyBook._ctx;
     if (!ctx) return false;
@@ -1588,6 +1740,27 @@
           `
         );
       }
+      updateSidebarStats(catalog);
+      PyBook.nav?.renderSidebar?.();
+      PyBook.progress?.updateProgressUI?.();
+      const wasInitial = ctx.isInitialPageLoad;
+      ctx.isInitialPageLoad = false;
+      if (!wasInitial) {
+        const h1 = els.article?.querySelector("h1");
+        if (h1) { h1.setAttribute("tabindex", "-1"); h1.focus({ preventScroll: true }); }
+        PyBook.announce?.(`Vista cargada: ${pageTitle}`);
+      }
+      return true;
+    }
+
+    if (chapterId === PROJECT_ID) {
+      ctx.currentChapterId = PROJECT_ID;
+      document.body.dataset.course = "tel335";
+      expandedNodes.add("course-tel335");
+      const pageTitle = await renderProjectView(catalog);
+      if (myToken !== undefined && myToken !== ctx.activeRenderToken) return false;
+      if (els.topbarTitle) els.topbarTitle.textContent = pageTitle;
+      document.title = `${pageTitle} — LibroInteractivo`;
       updateSidebarStats(catalog);
       PyBook.nav?.renderSidebar?.();
       PyBook.progress?.updateProgressUI?.();
