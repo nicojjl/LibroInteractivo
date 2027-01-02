@@ -18,6 +18,18 @@
           "orderMatters": true,
           "checkColumns": true,
           "explanation": "Usa INNER JOIN por categoria_id = c.id para evitar repetir el nombre de la categoría en productos."
+        },
+        {
+          "id": "t2",
+          "title": "Modelado · Categorías con productos repetidos (sin exigir orden)",
+          "prompt": "Devuelve categoria y total_productos para las categorías que agrupan 2 o más productos. El orden de filas no importa.",
+          "starterSql": "SELECT c.nombre AS categoria, COUNT(p.id) AS total_productos\nFROM categorias c\nJOIN productos p ON p.categoria_id = c.id\nGROUP BY c.id, c.nombre;",
+          "referenceSql": "SELECT c.nombre AS categoria, COUNT(p.id) AS total_productos FROM categorias c JOIN productos p ON p.categoria_id = c.id GROUP BY c.id, c.nombre HAVING COUNT(p.id) >= 2;",
+          "orderMatters": false,
+          "checkColumns": true,
+          "designJustificationPrompt": "Justifica por qué productos referencia a categorias(id) en lugar de repetir el nombre de la categoría como texto libre (anomalías de actualización y duplicados).",
+          "designReferenceNote": "Normalizar en categorias(id) evita inconsistencias ortográficas y permite renombrar una categoría actualizando una sola fila.",
+          "explanation": "HAVING COUNT(p.id) >= 2 filtra categorías con múltiples productos sin exigir ORDER BY."
         }
       ],
       "equivalentsAccepted": "JOIN o INNER JOIN en cualquier orden de tablas; alias libres si los nombres de columna coinciden.",
@@ -93,6 +105,18 @@
           "referenceSql": "SELECT c.nombre, COUNT(p.id) AS disponibles FROM categorias c LEFT JOIN productos p ON p.categoria_id = c.id AND p.stock > 0 GROUP BY c.id, c.nombre ORDER BY c.nombre;",
           "orderMatters": true,
           "explanation": "Mover p.stock > 0 de WHERE a ON evita descartar las categorías vacías o con stock 0."
+        },
+        {
+          "id": "t2",
+          "title": "Consulta · Categorías sin stock disponible (LEFT JOIN + NULL, sin orden)",
+          "prompt": "Devuelve el nombre de cada categoría que NO tiene ningún producto con stock > 0 (incluye categorías sin productos). El orden de filas no importa.",
+          "starterSql": "SELECT c.nombre\nFROM categorias c\nLEFT JOIN productos p ON p.categoria_id = c.id AND p.stock > 0;",
+          "referenceSql": "SELECT c.nombre FROM categorias c LEFT JOIN productos p ON p.categoria_id = c.id AND p.stock > 0 WHERE p.id IS NULL;",
+          "orderMatters": false,
+          "checkColumns": true,
+          "designJustificationPrompt": "Explica qué ocurre si colocas p.stock > 0 en WHERE en lugar de ON y por qué debes comparar con IS NULL y no = NULL.",
+          "designReferenceNote": "Poner p.stock > 0 en WHERE convierte el LEFT JOIN en INNER JOIN descartando las filas rellenadas con NULL; = NULL siempre evalúa UNKNOWN.",
+          "explanation": "Con el filtro en ON, las categorías sin filas coincidentes producen p.id IS NULL."
         }
       ],
       "equivalentsAccepted": "LEFT JOIN ... ON p.categoria_id = c.id AND p.stock > 0, o CTE filtrado antes del LEFT JOIN.",
@@ -193,7 +217,22 @@
           "starterSql": "-- Envuelve los UPDATE en BEGIN ... COMMIT\nUPDATE cuentas_stock SET stock = stock - 2 WHERE id = 1;\nUPDATE cuentas_stock SET stock = stock + 2 WHERE id = 2;\nSELECT id, stock FROM cuentas_stock ORDER BY id;",
           "referenceSql": "BEGIN; UPDATE cuentas_stock SET stock = stock - 2 WHERE id = 1; UPDATE cuentas_stock SET stock = stock + 2 WHERE id = 2; COMMIT; SELECT id, stock FROM cuentas_stock ORDER BY id;",
           "orderMatters": true,
+          "requireTransaction": true,
+          "designJustificationPrompt": "Explica qué pasaría ante un fallo entre los dos UPDATE sin transacción explícita y cómo garantiza atomicidad BEGIN ... COMMIT.",
+          "designReferenceNote": "Sin transacción el primer UPDATE se confirma solo y se pierden 2 unidades; BEGIN ... COMMIT confirma o revierte ambos cambios juntos.",
           "explanation": "La transacción garantiza que ambas cuentas cambien juntas preservando la suma total de inventario."
+        },
+        {
+          "id": "t2",
+          "title": "Transacción · Estado final intacto tras ROLLBACK",
+          "prompt": "Inicia BEGIN, actualiza stock de id=1 (+5), ejecuta ROLLBACK para deshacer el cambio y termina verificando el estado final con SELECT id, stock FROM cuentas_stock ORDER BY id.",
+          "starterSql": "BEGIN;\nUPDATE cuentas_stock SET stock = stock + 5 WHERE id = 1;\n-- Revierte el cambio con ROLLBACK antes de consultar el estado final\nSELECT id, stock FROM cuentas_stock ORDER BY id;",
+          "referenceSql": "BEGIN; UPDATE cuentas_stock SET stock = stock + 5 WHERE id = 1; ROLLBACK; SELECT id, stock FROM cuentas_stock ORDER BY id;",
+          "orderMatters": true,
+          "requireRollback": true,
+          "designJustificationPrompt": "Describe cuándo debes ejecutar ROLLBACK frente a COMMIT y cómo compruebas el estado final de la tabla.",
+          "designReferenceNote": "ROLLBACK se ejecuta ante violación de restricción o regla de negocio; la lectura posterior confirma que los saldos volvieron al estado inicial.",
+          "explanation": "ROLLBACK deshace el UPDATE y deja la tabla exactamente con sus valores iniciales."
         }
       ],
       "equivalentsAccepted": "Cualquier orden equivalente de los dos UPDATE dentro de BEGIN ... COMMIT.",
@@ -219,6 +258,18 @@
           "referenceSql": "SELECT cliente, SUM(total) AS total_pagado FROM eventos_venta WHERE estado = 'PAGADA' GROUP BY cliente ORDER BY cliente;",
           "orderMatters": true,
           "explanation": "Un índice compuesto (estado, cliente, total) incluso permitiría resolver esta consulta como índice cubriente."
+        },
+        {
+          "id": "t2",
+          "title": "Diagnóstico · Conteo de clientes distintos sin duplicados (sin orden)",
+          "prompt": "Devuelve estado y clientes_unicos (cantidad de clientes distintos, sin inflar duplicados por cliente). El orden de filas no importa.",
+          "starterSql": "SELECT estado, COUNT(cliente) AS clientes_unicos\nFROM eventos_venta\nGROUP BY estado;",
+          "referenceSql": "SELECT estado, COUNT(DISTINCT cliente) AS clientes_unicos FROM eventos_venta GROUP BY estado;",
+          "orderMatters": false,
+          "checkColumns": true,
+          "designJustificationPrompt": "Explica por qué COUNT(cliente) infla el resultado cuando un cliente tiene varias ventas en el mismo estado y qué índice apoyaría este diagnóstico.",
+          "designReferenceNote": "COUNT(DISTINCT cliente) deduplica dentro de cada estado; un índice (estado, cliente) permite escanear grupos y valores distintos sin leer la tabla completa.",
+          "explanation": "COUNT(DISTINCT cliente) evita contar dos veces al mismo cliente dentro del mismo estado."
         }
       ],
       "equivalentsAccepted": "WHERE estado = 'PAGADA' con GROUP BY cliente o CTE filtrado antes de agrupar.",

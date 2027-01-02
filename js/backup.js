@@ -318,6 +318,17 @@
         };
         jsonStr = JSON.stringify(payload, null, 2);
       }
+
+      const dbProgress = storage.get("pybook_db_progress_v1", null);
+      const dbLab = storage.get("pybook_db_lab_v1", null);
+      if ((Array.isArray(dbProgress) && dbProgress.length) || (dbLab && typeof dbLab === "object" && !Array.isArray(dbLab))) {
+        const payload = JSON.parse(jsonStr);
+        payload.basesDeDatos = {
+          progress: Array.isArray(dbProgress) ? dbProgress : [],
+          lab: dbLab || null,
+        };
+        jsonStr = JSON.stringify(payload, null, 2);
+      }
       const dateTag = new Date().toISOString().slice(0, 10);
       downloadBlob(`python-book-respaldo-${dateTag}.json`, jsonStr, "application/json;charset=utf-8");
 
@@ -463,6 +474,19 @@
           return { ok: false, error: "El progreso de Ingeniería con IA del respaldo es inválido." };
         }
       }
+      const hasDb = data?.schema === "pybook_progress_export_v1" &&
+        data.version === 1 && Object.hasOwn(data, "basesDeDatos");
+      if (hasDb) {
+        const db = data.basesDeDatos;
+        const isPlainObj = (v) => Boolean(v) && typeof v === "object" && !Array.isArray(v);
+        const validDb = isPlainObj(db) &&
+          Array.isArray(db.progress) &&
+          db.progress.every((id) => typeof id === "string" && id.startsWith("db-")) &&
+          (db.lab == null || isPlainObj(db.lab));
+        if (!validDb) {
+          return { ok: false, error: "El progreso de Bases de datos del respaldo es inválido." };
+        }
+      }
       const res = evalMod.importProgressSnapshot(rawJson, buildStorageAdapterForEval());
       if (res.ok && hasCertamenes && !storage.set(certamenKey, data.certamenes)) {
         return { ok: false, error: "No se pudo guardar el historial de certámenes." };
@@ -507,6 +531,13 @@
         if (!storage.set("pybook_ia_progress_v1", [...new Set(ia.progress)]) ||
             (ia.state != null && !storage.set("pybook_ia_state_v1", ia.state))) {
           return { ok: false, error: "No se pudo guardar el historial de Ingeniería con IA." };
+        }
+      }
+      if (res.ok && hasDb) {
+        const db = data.basesDeDatos;
+        if (!storage.set("pybook_db_progress_v1", [...new Set(db.progress)]) ||
+            (db.lab != null && !storage.set("pybook_db_lab_v1", db.lab))) {
+          return { ok: false, error: "No se pudo guardar el historial de Bases de datos." };
         }
       }
       if (res.ok && englishWrites.size) {

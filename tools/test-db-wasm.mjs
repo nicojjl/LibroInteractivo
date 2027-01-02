@@ -194,6 +194,46 @@ try {
       assert.equal(graded.ok, true, `Examen falló con solución de referencia: ${ex.id}:${task.id} -> ${graded.reason}`);
     }
   }
+  // Dos soluciones equivalentes distintas aceptadas (db-m04-examen:t2 LEFT JOIN + NULL vs NOT EXISTS)
+  const m04 = examsData.exams.find((e) => e.id === "db-m04-examen");
+  const m04t2 = m04.tasks.find((t) => t.id === "t2");
+  const eqAlt = await runWorkerCall(page, {
+    type: "grade",
+    setupPrimary: m04.primaryDataset,
+    setupAlt: m04.alternateDataset,
+    studentSql: "SELECT c.nombre FROM categorias c WHERE NOT EXISTS (SELECT 1 FROM productos p WHERE p.categoria_id = c.id AND p.stock > 0);",
+    refSql: m04t2.referenceSql,
+    orderMatters: false,
+    checkColumns: true,
+    expectConstraintError: false,
+  });
+  assert.equal(eqAlt.ok, true, "Debe aceptar consulta equivalente distinta sin exigir orden");
+
+  // UI M08: 50 sin transacción, 100 con BEGIN...COMMIT, entrega vacía 0, ROLLBACK t2, justificación separada y recarga
+  await page.goto(`${baseUrl}/#db-m08-examen`, { waitUntil: "networkidle" });
+  await page.locator('[data-db-task="t1"]').waitFor({ state: "visible" });
+  // Entrega vacía => 0/100
+  await page.locator('[data-db-task="t1"] textarea.db-sql-editor').first().fill("");
+  await page.locator('[data-db-task="t1"] button', { hasText: /Comprobar/i }).click();
+  await page.waitForFunction(() => document.querySelector('[data-db-task="t1"] [data-db-task-score]')?.dataset.dbTaskScore === "0");
+  // Sin transacción => 50/100
+  await page.locator('[data-db-task="t1"] textarea.db-sql-editor').first().fill("UPDATE cuentas_stock SET stock = stock - 2 WHERE id = 1; UPDATE cuentas_stock SET stock = stock + 2 WHERE id = 2; SELECT id, stock FROM cuentas_stock ORDER BY id;");
+  await page.locator('[data-db-task="t1"] button', { hasText: /Comprobar/i }).click();
+  await page.waitForFunction(() => document.querySelector('[data-db-task="t1"] [data-db-task-score]')?.dataset.dbTaskScore === "50");
+  // Con BEGIN ... COMMIT => 100/100
+  await page.locator('[data-db-task="t1"] textarea.db-sql-editor').first().fill("BEGIN; UPDATE cuentas_stock SET stock = stock - 2 WHERE id = 1; UPDATE cuentas_stock SET stock = stock + 2 WHERE id = 2; COMMIT; SELECT id, stock FROM cuentas_stock ORDER BY id;");
+  await page.locator('[data-db-task="t1"] button', { hasText: /Comprobar/i }).click();
+  await page.waitForFunction(() => document.querySelector('[data-db-task="t1"] [data-db-task-score]')?.dataset.dbTaskScore === "100");
+  // Justificación de diseño separada + ROLLBACK t2
+  await page.fill('[data-db-design-input="t1"]', "Sin transacción podría confirmarse solo el primer UPDATE y perder 2 unidades.");
+  await page.locator('[data-db-task="t2"] textarea.db-sql-editor').first().fill("BEGIN; UPDATE cuentas_stock SET stock = stock + 5 WHERE id = 1; ROLLBACK; SELECT id, stock FROM cuentas_stock ORDER BY id;");
+  await page.locator('[data-db-task="t2"] button', { hasText: /Comprobar/i }).click();
+  await page.waitForFunction(() => document.querySelector('[data-db-task="t2"] [data-db-task-score]')?.dataset.dbTaskScore === "100");
+  await page.reload({ waitUntil: "networkidle" });
+  await page.locator('[data-db-task="t1"]').waitFor({ state: "visible" });
+  assert.equal(await page.getAttribute('[data-db-task="t1"] [data-db-task-score]', "data-db-task-score"), "100");
+  assert.equal(await page.getAttribute('[data-db-task="t2"] [data-db-task-score]', "data-db-task-score"), "100");
+  assert.match(await page.textContent('[data-db-design-status="t1"]'), /pendiente de revisión humana/i);
   // Anti-hardcode en db-m01-examen
   const m01 = examsData.exams.find((e) => e.id === "db-m01-examen");
   const hard = await runWorkerCall(page, {

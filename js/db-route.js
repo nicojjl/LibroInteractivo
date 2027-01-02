@@ -966,6 +966,21 @@
     return txRanges.some(([b, c]) => updateIdxs.every((u) => u > b && u < c));
   }
 
+  function hasExplicitRollback(sql) {
+    const cleaned = stripSqlCommentsAndStrings(sql);
+    const stmts = cleaned.split(";").map((part) => part.replace(/\s+/g, " ").trim()).filter(Boolean);
+    const isBegin = (st) => /^BEGIN(?:\s+(?:DEFERRED|IMMEDIATE|EXCLUSIVE))?(?:\s+TRANSACTION)?$/i.test(st);
+    const isCommit = (st) => /^(?:COMMIT|END)(?:\s+TRANSACTION)?$/i.test(st);
+    const isRollback = (st) => /^ROLLBACK(?:\s+TRANSACTION)?$/i.test(st);
+    let openBegin = -1;
+    for (let i = 0; i < stmts.length; i++) {
+      if (isBegin(stmts[i])) openBegin = i;
+      else if (isRollback(stmts[i]) && openBegin >= 0) return true;
+      else if (isCommit(stmts[i])) openBegin = -1;
+    }
+    return false;
+  }
+
   async function renderExam(article, examId, catalog) {
     const examsData = await ensureExams();
     const exam = (examsData.exams || []).find((e) => e.id === examId);
@@ -1098,19 +1113,37 @@
             let humanReviewNote = "";
             const isSyntaxErr = /OperationalError|syntax error|no such table|no such column/i.test(strict.reason || "");
 
-            const needsTx = Boolean(task.requireTransaction || exam.id === "db-m08-examen");
+            const needsTx = Boolean(task.requireTransaction || (exam.id === "db-m08-examen" && !task.requireRollback));
+            const needsRollback = Boolean(task.requireRollback);
             const hasTx = !needsTx || hasWrappingTransaction(sql);
+            const hasRb = !needsRollback || hasExplicitRollback(sql);
 
-            if (strict.ok && hasTx) {
+            if (!String(sql || "").trim()) {
+              score = 0;
+              level = "zero";
+              reason = "Entrega vacía: escribe una consulta SQL antes de comprobar.";
+              criteria = [{ label: "Consulta SQL no vacía", ok: false, note: "Editor vacío" }];
+            } else if (strict.ok && hasTx && hasRb) {
               score = 100;
               level = "full";
               criteria = [
                 { label: "Sintaxis SQL válida", ok: true },
                 { label: task.expectConstraintError ? "Dispara la restricción esperada (IntegrityError)" : "Dataset principal", ok: true },
                 { label: task.expectConstraintError ? "Verificado en ambos datasets" : "Dataset alternativo", ok: true },
-                { label: "Columnas/alias y orden exigidos", ok: true },
+                { label: task.orderMatters ? "Columnas/alias y orden exigidos" : "Columnas/valores (orden no exigido)", ok: true },
                 ...(needsTx ? [{ label: "Transacción explícita BEGIN ... COMMIT envolviendo los UPDATE", ok: true }] : []),
+                ...(needsRollback ? [{ label: "Transacción revertida con BEGIN ... ROLLBACK y estado final intacto", ok: true }] : []),
               ];
+            } else if (strict.ok && needsRollback && !hasRb) {
+              score = 50;
+              level = "mid";
+              reason = "Crédito parcial (50%): el estado final coincide en ambos datasets, pero falta una secuencia real BEGIN ... ROLLBACK (comentarios o cadenas no cuentan).";
+              criteria = [
+                { label: "Sintaxis SQL válida", ok: true },
+                { label: "Estado final intacto en ambos datasets", ok: true },
+                { label: "Secuencia real BEGIN ... ROLLBACK", ok: false, note: "Falta BEGIN o ROLLBACK real" },
+              ];
+              if (rub?.mid) humanReviewNote = rub.mid;
             } else if (strict.ok && !hasTx) {
               score = 50;
               level = "mid";
@@ -1223,7 +1256,46 @@
         el("p", { style: "margin:0.4rem 0;font-size:0.86rem;color:var(--fg-muted);", text: task.explanation || "" }),
         el("pre", { class: "db-code-block", text: task.referenceSql || "" }),
       ]);
-      card.append(editor, el("div", { class: "db-btn-row" }, [checkBtn]), status, criteriaBox, detail, solDetails);
+      card.append(editor, el("div", { class: "db-btn-row" }, [checkBtn]), status, criteriaBox, detail);
+      if (task.designJustificationPrompt) {
+        const dKey = `${key}:design`;
+        const dArea = el("textarea", {
+          class: "db-sql-editor",
+          rows: 3,
+          "data-db-design-input": task.id,
+          placeholder: "Justifica tu decisión de diseño (este feedback es independiente del puntaje SQL automático)...",
+        });
+        dArea.value = String(st.examDrafts[dKey] || "");
+        const dStatus = el("p", {
+          style: "margin:0.25rem 0 0;font-size:0.84rem;color:var(--fg-muted);",
+          "data-db-design-status": task.id,
+          text: dArea.value.trim().length >= 15
+            ? "Justificación guardada (feedback separado: pendiente de revisión humana)."
+            : "Justificación pendiente (no se mezcla con el puntaje SQL automático).",
+        });
+        dArea.addEventListener("input", () => {
+          const curSt = getLabState();
+          curSt.examDrafts[dKey] = dArea.value;
+          saveLabState(curSt);
+          dStatus.textContent = dArea.value.trim().length >= 15
+            ? "Justificación guardada (feedback separado: pendiente de revisión humana)."
+            : "Justificación pendiente (no se mezcla con el puntaje SQL automático).";
+        });
+        const dWrap = el("div", { style: "margin-top:0.65rem;padding-top:0.55rem;border-top:1px solid var(--border);" }, [
+          el("label", { style: "font-weight:700;font-size:0.88rem;", text: "Justificación de diseño (feedback separado)" }),
+          el("p", { style: "margin:0.2rem 0 0.35rem;font-size:0.84rem;color:var(--fg-muted);", text: task.designJustificationPrompt }),
+          dArea,
+          dStatus,
+        ]);
+        if (task.designReferenceNote) {
+          dWrap.appendChild(el("details", { class: "db-schema-details", style: "margin-top:0.3rem;" }, [
+            el("summary", { text: "Ver pauta de referencia para la justificación" }),
+            el("p", { style: "margin:0.3rem 0 0;font-size:0.84rem;", text: task.designReferenceNote }),
+          ]));
+        }
+        card.appendChild(dWrap);
+      }
+      card.appendChild(solDetails);
       shell.appendChild(card);
     }
 
