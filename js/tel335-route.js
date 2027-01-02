@@ -331,7 +331,6 @@
             </div>
             <div class="opt-hero-actions">
               <a href="#${nextLesson.id}" class="code-btn opt-primary-btn" id="tel335-resume-btn">${primaryCtaLabel}</a>
-              <a href="#${PROJECT_ID}" class="code-btn" id="tel335-project-btn">Proyecto ReservaSala (6 hitos)</a>
             </div>
           </header>
 
@@ -343,7 +342,7 @@
                 <button type="button" class="code-btn" id="tel335-collapse-all">Contraer todos</button>
               </div>
             </div>
-            <p class="tel335-welcome-note">Cada módulo termina con un certamen de 90 min (formas A/B).</p>
+            <p class="tel335-welcome-note">Cada módulo termina con un certamen de 90 min (formas A/B). · <a href="#${PROJECT_ID}" id="tel335-project-btn">Proyecto continuo ReservaSala (6 hitos)</a></p>
             <div class="opt-syllabus-grid">${moduleCards}</div>
           </section>
         </section>
