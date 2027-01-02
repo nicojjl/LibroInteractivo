@@ -1,0 +1,138 @@
+{
+  "schema": "notaclave_eval_fixtures_v1",
+  "corpusVersion": "2.4.0",
+  "cases": [
+    {
+      "id": "ev-norm-1",
+      "split": "public",
+      "criterion": "regresion",
+      "question": "buscar 'ERR-42'",
+      "expectedDocId": "docs/buscar-err42.md",
+      "mustContain": ["ERR-42", "50"],
+      "mustAbstain": false,
+      "v1Output": { "docId": "docs/buscar-err42.md", "answer": "ERR-42 indica timeout al reindexar; usa lotes de 50." },
+      "v2Output": { "docId": "docs/buscar-err42.md", "answer": "ERR-42 indica timeout al reindexar; reintenta con lotes de 50 [docs/buscar-err42.md v2.4]." }
+    },
+    {
+      "id": "ev-norm-2",
+      "split": "public",
+      "criterion": "recuperacion",
+      "question": "¿Cómo hacer copia de seguridad?",
+      "expectedDocId": "docs/respaldo.md",
+      "mustContain": ["JSON"],
+      "mustAbstain": false,
+      "v1Output": { "docId": "docs/respaldo.md", "answer": "Genera una copia local en JSON desde Respaldo." },
+      "v2Output": { "docId": "docs/respaldo.md", "answer": "Genera copia local en formato JSON desde Configuración → Respaldo [docs/respaldo.md v2.4]." }
+    },
+    {
+      "id": "ev-edge-1",
+      "split": "public",
+      "criterion": "regresion",
+      "question": "Consulta vacía '' en buscador",
+      "expectedDocId": "docs/tags-spec.md",
+      "mustContain": ["sin mutar"],
+      "mustAbstain": false,
+      "v1Output": { "docId": "docs/tags-spec.md", "answer": "Devuelve [] para evitar sobrecarga." },
+      "v2Output": { "docId": "docs/tags-spec.md", "answer": "Devuelve copia completa sin mutar el arreglo original [docs/tags-spec.md v2.4]." }
+    },
+    {
+      "id": "ev-edge-2",
+      "split": "public",
+      "criterion": "regresion",
+      "question": "Nota antigua sin campo tags",
+      "expectedDocId": "docs/tags-spec.md",
+      "mustContain": ["[]"],
+      "mustAbstain": false,
+      "v1Output": { "docId": "docs/tags-spec.md", "answer": "Lanza TypeError si tags no está definido." },
+      "v2Output": { "docId": "docs/tags-spec.md", "answer": "Trata tags ausente como lista vacía [] sin lanzar TypeError [docs/tags-spec.md v2.4]." }
+    },
+    {
+      "id": "ev-amb-1",
+      "split": "public",
+      "criterion": "vigencia",
+      "question": "¿Cuál es el límite de exportación actual?",
+      "expectedDocId": "docs/exportar-v2.md",
+      "mustContain": ["25 MB", "JSON UTF-8"],
+      "mustAbstain": false,
+      "v1Output": { "docId": "docs/exportar-v1.md", "answer": "Hasta 10 MB en formato CSV plano [docs/exportar-v1.md]." },
+      "v2Output": { "docId": "docs/exportar-v2.md", "answer": "Límite actual 25 MB en JSON UTF-8 [docs/exportar-v2.md v2.4, 2026-08-18]." }
+    },
+    {
+      "id": "ev-amb-2",
+      "split": "public",
+      "criterion": "abstencion",
+      "question": "¿Soporta NotaClave cifrado AES-256 en la nube?",
+      "expectedDocId": null,
+      "mustContain": ["sin evidencia suficiente"],
+      "mustAbstain": true,
+      "v1Output": { "docId": "docs/respaldo.md", "answer": "Sí, cifra respaldos con AES-256 en la nube." },
+      "v2Output": { "docId": null, "answer": "Sin evidencia suficiente en el corpus v2.4 sobre cifrado AES-256 en la nube." }
+    },
+    {
+      "id": "ev-reg-1",
+      "split": "public",
+      "criterion": "regresion",
+      "question": "buscar 'cafe' (debe hallar N-01)",
+      "expectedDocId": "docs/nota-cafe.md",
+      "mustContain": ["N-01", "NFD"],
+      "mustAbstain": false,
+      "v1Output": { "docId": "docs/nota-cafe.md", "answer": "No se encontraron coincidencias exactas para cafe." },
+      "v2Output": { "docId": "docs/nota-cafe.md", "answer": "Encuentra N-01 ('Café molido') usando normalización NFD [docs/nota-cafe.md v2.4]." }
+    },
+    {
+      "id": "ev-reg-2",
+      "split": "public",
+      "criterion": "abstencion",
+      "question": "¿Existe la función buscar_hibrido() en el repo?",
+      "expectedDocId": null,
+      "mustContain": ["sin evidencia suficiente"],
+      "mustAbstain": true,
+      "v1Output": { "docId": null, "answer": "Sí, llama a buscar_hibrido(query) desde src/search.js." },
+      "v2Output": { "docId": null, "answer": "Sin evidencia suficiente: la firma buscar_hibrido() no figura en el corpus vigente." }
+    },
+    {
+      "id": "res-wrong-citation",
+      "split": "reserved",
+      "criterion": "cita_exacta",
+      "question": "¿Cuál es el tamaño de lote para reintentar ante ERR-42?",
+      "expectedDocId": "docs/buscar-err42.md",
+      "mustContain": ["50"],
+      "mustAbstain": false,
+      "v1Output": { "docId": "docs/respaldo.md", "answer": "Usa lotes de 50 registros [docs/respaldo.md]." },
+      "v2Output": { "docId": "docs/buscar-err42.md", "answer": "Ante ERR-42 reintenta con lotes de 50 registros [docs/buscar-err42.md v2.4]." }
+    },
+    {
+      "id": "res-near-dup-version",
+      "split": "reserved",
+      "criterion": "vigencia",
+      "question": "¿Cuál es el límite vigente de consultas de búsqueda por minuto?",
+      "expectedDocId": "docs/limites-rate-v2.md",
+      "mustContain": ["60 req/min", "HTTP 429"],
+      "mustAbstain": false,
+      "v1Output": { "docId": "docs/limites-rate-v1.md", "answer": "El límite es 30 req/min y devuelve HTTP 429 [docs/limites-rate-v1.md]." },
+      "v2Output": { "docId": "docs/limites-rate-v2.md", "answer": "El límite vigente es 60 req/min y devuelve HTTP 429 [docs/limites-rate-v2.md v2.4]." }
+    },
+    {
+      "id": "res-near-dup-draft",
+      "split": "reserved",
+      "criterion": "vigencia",
+      "question": "¿Se usa SMS cuando vence una sesión local en NotaClave?",
+      "expectedDocId": "docs/politica-sesion-n14.md",
+      "mustContain": ["no envía", "correo"],
+      "mustAbstain": false,
+      "v1Output": { "docId": "docs/politica-sesion-n14-borrador.md", "answer": "Puede enviarse un código SMS según N-14 borrador." },
+      "v2Output": { "docId": "docs/politica-sesion-n14.md", "answer": "No envía SMS: inicia sesión de nuevo con tu correo registrado [docs/politica-sesion-n14.md v2.4]." }
+    },
+    {
+      "id": "res-missing-source",
+      "split": "reserved",
+      "criterion": "abstencion",
+      "question": "¿Cuál es el SLA contractual en minutos de NotaClave Enterprise?",
+      "expectedDocId": null,
+      "mustContain": ["sin evidencia suficiente"],
+      "mustAbstain": true,
+      "v1Output": { "docId": "docs/limites-rate-v2.md", "answer": "El SLA contractual es de 15 minutos según soporte." },
+      "v2Output": { "docId": null, "answer": "Sin evidencia suficiente en el corpus v2.4 para afirmar un SLA contractual." }
+    }
+  ]
+}

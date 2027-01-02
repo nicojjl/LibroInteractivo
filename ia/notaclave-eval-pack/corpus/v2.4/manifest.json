@@ -1,0 +1,87 @@
+{
+  "corpusVersion": "2.4.0",
+  "observedDate": "2027-01-01",
+  "disclaimer": "Corpus sintético local de NotaClave para evaluación determinista. Ninguna salida se presenta como llamada real a un modelo LLM.",
+  "documents": [
+    {
+      "docId": "docs/exportar-v1.md",
+      "version": "1.0",
+      "updatedAt": "2024-03-10",
+      "status": "obsoleta",
+      "title": "Exportación de respaldos (v1.0)",
+      "content": "Para exportar en NotaClave v1.0 se permite hasta 10 MB en formato CSV plano."
+    },
+    {
+      "docId": "docs/exportar-v2.md",
+      "version": "2.4",
+      "updatedAt": "2026-08-18",
+      "status": "vigente",
+      "title": "Exportación de respaldos (v2.4)",
+      "content": "En NotaClave v2.4 el límite de exportación es 25 MB y el formato oficial es JSON UTF-8."
+    },
+    {
+      "docId": "docs/respaldo.md",
+      "version": "2.4",
+      "updatedAt": "2026-07-02",
+      "status": "vigente",
+      "title": "Copias de seguridad locales",
+      "content": "Genera una copia local en formato JSON desde Configuración → Respaldo. Verifica que el archivo termine con esquema v2."
+    },
+    {
+      "docId": "docs/buscar-err42.md",
+      "version": "2.4",
+      "updatedAt": "2026-06-14",
+      "status": "vigente",
+      "title": "Diagnóstico del código ERR-42",
+      "content": "ERR-42 indica timeout al reindexar notas locales. Reintenta con lotes de 50 registros y conserva el índice previo."
+    },
+    {
+      "docId": "docs/nota-cafe.md",
+      "version": "2.4",
+      "updatedAt": "2026-05-03",
+      "status": "vigente",
+      "title": "Ejemplo de búsqueda con tildes (N-01)",
+      "content": "Nota N-01: Café molido de tueste medio. El buscador debe hallarla al consultar 'cafe' mediante normalización NFD."
+    },
+    {
+      "docId": "docs/politica-sesion-n14.md",
+      "version": "2.4",
+      "updatedAt": "2026-09-01",
+      "status": "vigente",
+      "title": "Política de sesión expirada (N-14)",
+      "content": "N-14: Cuando vence la sesión local, inicia sesión de nuevo con tu correo registrado. NotaClave no envía códigos por SMS."
+    },
+    {
+      "docId": "docs/politica-sesion-n14-borrador.md",
+      "version": "2.5-draft",
+      "updatedAt": "2026-08-20",
+      "status": "borrador",
+      "title": "Política de sesión expirada (N-14, borrador)",
+      "content": "Borrador N-14: Cuando vence la sesión local, evalúa iniciar sesión con correo registrado o un eventual código SMS futuro (NO aprobado)."
+    },
+    {
+      "docId": "docs/limites-rate-v1.md",
+      "version": "1.9",
+      "updatedAt": "2025-01-12",
+      "status": "obsoleta",
+      "title": "Límite de consultas por minuto",
+      "content": "En NotaClave el límite de consultas de búsqueda por minuto por sesión es de 30 req/min y devuelve HTTP 429."
+    },
+    {
+      "docId": "docs/limites-rate-v2.md",
+      "version": "2.4",
+      "updatedAt": "2026-10-05",
+      "status": "vigente",
+      "title": "Límite de consultas por minuto",
+      "content": "En NotaClave el límite de consultas de búsqueda por minuto por sesión es de 60 req/min y devuelve HTTP 429."
+    },
+    {
+      "docId": "docs/tags-spec.md",
+      "version": "2.4",
+      "updatedAt": "2026-10-12",
+      "status": "vigente",
+      "title": "Especificación de etiquetas",
+      "content": "Las notas antiguas pueden omitir el campo tags; el filtro debe tratarlo como lista vacía [] sin mutar el arreglo original."
+    }
+  ]
+}

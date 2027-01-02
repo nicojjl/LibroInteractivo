@@ -34,8 +34,18 @@ for (const c of data.cases) {
   if (c.v2Pass) v2Passed++;
 }
 
+import { execFileSync } from "node:child_process";
 assert.ok(v2Passed > v1Passed, "V2 debe superar a V1 sobre el mismo conjunto");
 assert.equal(preservedFailures, data.cases.length - v1Passed);
 assert.ok(data.unseenTask?.id && data.unseenTask?.deliverables?.length === 4, "Debe incluir tarea inédita con 4 entregables");
 
-console.log(`✅ test-ia-w5-evals OK (V1=${v1Passed}/${data.cases.length} vs V2=${v2Passed}/${data.cases.length}, ${preservedFailures} fallos conservados, fecha=${data.toolBehaviorNotes.observedDate}, tarea inédita lista).`);
+// Ejecutar el paquete local reproducible NotaClave v2.4 (8 públicos + 4 reservados)
+const packOut = execFileSync(process.execPath, [path.join(ROOT, "ia/notaclave-eval-pack/run-evals.mjs")], { encoding: "utf8" });
+assert.match(packOut, /NO ejecuta llamadas reales a un modelo LLM/);
+assert.match(packOut, /V2.*12\/12 casos OK/);
+assert.match(packOut, /res-wrong-citation/);
+assert.match(packOut, /res-near-dup-version/);
+assert.match(packOut, /res-near-dup-draft/);
+assert.match(packOut, /res-missing-source/);
+
+console.log(`✅ test-ia-w5-evals OK (V1=${v1Passed}/${data.cases.length} vs V2=${v2Passed}/${data.cases.length}, paquete reproducible 12/12 con 4 reservados).`);

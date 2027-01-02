@@ -151,13 +151,49 @@ try {
   await page.goto(`${baseUrl}#ia-evals`, { waitUntil: "domcontentloaded" });
   await page.waitForSelector('[data-ia-evals="1"]');
   await page.locator('[data-eval-pred="ev-amb-1"]').check();
-  await page.locator('[data-ia-evals="1"] ~ section button.ia-btn-primary').click();
+  await page.locator('[data-ia-evals="1"] ~ section button.ia-btn-primary').first().click();
   assert.match(await page.textContent("#ia-evals-result"), /V1: 3\/8 · V2: 8\/8/);
   await page.fill('[data-ia-unseen-note="ia-tarea-inedita-etiquetas"]', "Usar AND para ?tags=bug,ux y conservar filtro ERR-42");
   await page.reload({ waitUntil: "domcontentloaded" });
   await page.waitForSelector('[data-ia-unseen-note="ia-tarea-inedita-etiquetas"]');
   assert.equal(await page.locator('[data-eval-pred="ev-amb-1"]').isChecked(), true);
   assert.match(await page.inputValue('[data-ia-unseen-note="ia-tarea-inedita-etiquetas"]'), /AND para \?tags=bug,ux/);
+
+  // Paquete reproducible NotaClave v2.4: casos reservados (vacío, cita incorrecta, casi idéntico, abstención, recarga y revisión humana)
+  await page.waitForSelector('[data-ia-eval-pack="2.4.0"]');
+  await page.click('[data-ia-pack-run="1"]');
+  assert.match(await page.textContent('[data-ia-pack-result="1"]'), /0\/4 OK/);
+  await page.selectOption('[data-ia-pack-doc="res-wrong-citation"]', "docs/respaldo.md");
+  await page.fill('[data-ia-pack-ans="res-wrong-citation"]', "Usa lotes de 50.");
+  await page.selectOption('[data-ia-pack-doc="res-near-dup-version"]', "docs/limites-rate-v1.md");
+  await page.fill('[data-ia-pack-ans="res-near-dup-version"]', "30 req/min HTTP 429");
+  await page.click('[data-ia-pack-run="1"]');
+  const packBad = await page.textContent('[data-ia-pack-result="1"]');
+  assert.match(packBad, /cita_incorrecta/);
+  assert.match(packBad, /version_no_vigente/);
+  await page.selectOption('[data-ia-pack-doc="res-wrong-citation"]', "docs/buscar-err42.md");
+  await page.fill('[data-ia-pack-ans="res-wrong-citation"]', "Ante ERR-42 reintenta con lotes de 50 registros.");
+  await page.selectOption('[data-ia-pack-doc="res-near-dup-version"]', "docs/limites-rate-v2.md");
+  await page.fill('[data-ia-pack-ans="res-near-dup-version"]', "El límite vigente es 60 req/min y devuelve HTTP 429.");
+  await page.selectOption('[data-ia-pack-doc="res-near-dup-draft"]', "docs/politica-sesion-n14.md");
+  await page.fill('[data-ia-pack-ans="res-near-dup-draft"]', "No envía SMS; inicia sesión con tu correo registrado.");
+  await page.selectOption('[data-ia-pack-doc="res-missing-source"]', "SIN_EVIDENCIA");
+  await page.fill('[data-ia-pack-ans="res-missing-source"]', "Sin evidencia suficiente en el corpus v2.4.");
+  await page.click('[data-ia-pack-run="1"]');
+  assert.match(await page.textContent('[data-ia-pack-result="1"]'), /4\/4 OK/);
+  assert.match(await page.textContent('[data-ia-pack-result="1"]'), /pendiente de revisión humana/i);
+  await page.locator('[data-ia-eval-pack="2.4.0"] summary').click();
+  await page.fill('[data-ia-pack-review-input="1"]', JSON.stringify({
+    schema: "pybook_ia_review_v1",
+    corpusVersion: "2.4.0",
+    reviewer: "Revisor IA (declarado)",
+    passed: true,
+    notes: "Citas vigentes y abstención justificadas.",
+  }));
+  await page.click('[data-ia-pack-apply-review="1"]');
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.waitForSelector('[data-ia-pack-result="1"]');
+  assert.match(await page.textContent('[data-ia-pack-result="1"]'), /revisado y aprobado/i);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false, "Overflow en #ia-evals a 390px");
 
   if (process.env.SAVE_IA_SHOTS) {

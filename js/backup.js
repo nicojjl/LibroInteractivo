@@ -307,6 +307,17 @@
         };
         jsonStr = JSON.stringify(payload, null, 2);
       }
+
+      const iaProgress = storage.get("pybook_ia_progress_v1", null);
+      const iaState = storage.get("pybook_ia_state_v1", null);
+      if ((Array.isArray(iaProgress) && iaProgress.length) || (iaState && typeof iaState === "object" && !Array.isArray(iaState))) {
+        const payload = JSON.parse(jsonStr);
+        payload.ingenieriaIA = {
+          progress: Array.isArray(iaProgress) ? iaProgress : [],
+          state: iaState || null,
+        };
+        jsonStr = JSON.stringify(payload, null, 2);
+      }
       const dateTag = new Date().toISOString().slice(0, 10);
       downloadBlob(`python-book-respaldo-${dateTag}.json`, jsonStr, "application/json;charset=utf-8");
 
@@ -439,6 +450,19 @@
           return { ok: false, error: "El progreso de Linux del respaldo es inválido." };
         }
       }
+      const hasIa = data?.schema === "pybook_progress_export_v1" &&
+        data.version === 1 && Object.hasOwn(data, "ingenieriaIA");
+      if (hasIa) {
+        const ia = data.ingenieriaIA;
+        const isPlainObj = (v) => Boolean(v) && typeof v === "object" && !Array.isArray(v);
+        const validIa = isPlainObj(ia) &&
+          Array.isArray(ia.progress) &&
+          ia.progress.every((id) => typeof id === "string" && id.startsWith("ia-")) &&
+          (ia.state == null || isPlainObj(ia.state));
+        if (!validIa) {
+          return { ok: false, error: "El progreso de Ingeniería con IA del respaldo es inválido." };
+        }
+      }
       const res = evalMod.importProgressSnapshot(rawJson, buildStorageAdapterForEval());
       if (res.ok && hasCertamenes && !storage.set(certamenKey, data.certamenes)) {
         return { ok: false, error: "No se pudo guardar el historial de certámenes." };
@@ -476,6 +500,13 @@
         if (!storage.set("pybook_linux_progress_v1", [...new Set(lx.progress)]) ||
             (lx.state != null && !storage.set("pybook_linux_state_v1", lx.state))) {
           return { ok: false, error: "No se pudo guardar el historial de Linux." };
+        }
+      }
+      if (res.ok && hasIa) {
+        const ia = data.ingenieriaIA;
+        if (!storage.set("pybook_ia_progress_v1", [...new Set(ia.progress)]) ||
+            (ia.state != null && !storage.set("pybook_ia_state_v1", ia.state))) {
+          return { ok: false, error: "No se pudo guardar el historial de Ingeniería con IA." };
         }
       }
       if (res.ok && englishWrites.size) {

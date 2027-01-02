@@ -1006,6 +1006,152 @@
       shell.appendChild(utCard);
     }
 
+    // Paquete reproducible NotaClave v2.4: corpus versionado + 4 casos reservados (sin LLM real)
+    try {
+      const [manifestRes, fixturesRes] = await Promise.all([
+        fetch("ia/notaclave-eval-pack/corpus/v2.4/manifest.json"),
+        fetch("ia/notaclave-eval-pack/fixtures/cases.json"),
+      ]);
+      if (manifestRes.ok && fixturesRes.ok) {
+        const manifest = await manifestRes.json();
+        const fixtures = await fixturesRes.json();
+        const reserved = (fixtures.cases || []).filter((c) => c.split === "reserved");
+        const docsById = new Map((manifest.documents || []).map((d) => [d.docId, d]));
+        const packKey = "evalpack:v2.4";
+        const savedPack = st.notes[packKey] && typeof st.notes[packKey] === "object" ? { ...st.notes[packKey] } : { answers: {}, lastResult: null, review: null };
+        const normTxt = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
+        const packCard = el("section", { class: "ia-card", "data-ia-eval-pack": manifest.corpusVersion }, [
+          el("h2", { style: "margin:0;", text: `Paquete local NotaClave v${manifest.corpusVersion} · Casos reservados` }),
+          el("div", { class: "ia-callout", text: "Transparencia: este evaluador ejecuta fixtures locales deterministas (NO realiza llamadas reales a ningún modelo LLM). Los criterios de cita, vigencia y abstención son automáticos; el razonamiento requiere revisión humana explícita." }),
+          el("pre", { class: "ia-code-block", text: "node ia/notaclave-eval-pack/run-evals.mjs" }),
+        ]);
+
+        const docSelectOpts = [
+          { value: "", label: "— Selecciona documento citado —" },
+          { value: "SIN_EVIDENCIA", label: "SIN_EVIDENCIA (abstención: no hay fuente)" },
+          ...(manifest.documents || []).map((d) => ({ value: d.docId, label: `${d.docId} (${d.status}, v${d.version})` })),
+        ];
+        const controls = {};
+        for (const tc of reserved) {
+          const curAns = savedPack.answers?.[tc.id] || { docId: "", answer: "" };
+          const sel = el("select", { class: "ia-input", "data-ia-pack-doc": tc.id, "aria-label": `Documento para ${tc.id}` });
+          for (const opt of docSelectOpts) {
+            const o = el("option", { value: opt.value, text: opt.label });
+            if (curAns.docId === opt.value) o.selected = true;
+            sel.appendChild(o);
+          }
+          const ta = el("textarea", { class: "ia-textarea", rows: 2, "data-ia-pack-ans": tc.id, placeholder: "Justifica tu cita exacta o explica por qué falta evidencia..." });
+          ta.value = String(curAns.answer || "");
+          const saveField = () => {
+            savedPack.answers = savedPack.answers || {};
+            savedPack.answers[tc.id] = { docId: sel.value, answer: ta.value };
+            const cur = getState();
+            cur.notes[packKey] = { ...savedPack };
+            saveState(cur);
+          };
+          sel.addEventListener("change", saveField);
+          ta.addEventListener("input", saveField);
+          controls[tc.id] = { sel, ta };
+          packCard.appendChild(el("div", { class: "ia-quiz-card", "data-ia-reserved": tc.id }, [
+            el("p", { style: "margin:0;font-weight:700;", text: `[${tc.criterion}] ${tc.question}` }),
+            sel,
+            ta,
+          ]));
+        }
+
+        const evalOut = el("div", { class: "ia-status", "data-ia-pack-result": "1", role: "status", "aria-live": "polite", hidden: !savedPack.lastResult });
+        const drawEvalOut = () => {
+          evalOut.textContent = "";
+          if (!savedPack.lastResult) { evalOut.hidden = true; return; }
+          evalOut.hidden = false;
+          const r = savedPack.lastResult;
+          evalOut.appendChild(el("p", { style: "margin:0;font-weight:700;", text: `Checks automáticos (deterministas): ${r.passed}/${r.total} OK · Razonamiento: ${savedPack.review ? (savedPack.review.passed ? "revisado y aprobado" : "revisado, requiere ajuste") : "pendiente de revisión humana"}` }));
+          const ul = el("ul", { style: "margin:0.35rem 0 0;padding-left:1.2rem;font-size:0.84rem;" });
+          r.items.forEach((it) => ul.appendChild(el("li", { text: `${it.ok ? "✓" : "✗"} ${it.id} (${it.criterion}): ${it.ok ? "cumple cita/vigencia/abstención" : it.errors.join(" | ")}` })));
+          evalOut.appendChild(ul);
+        };
+        drawEvalOut();
+
+        const runPackBtn = el("button", {
+          type: "button",
+          class: "ia-btn ia-btn-primary",
+          "data-ia-pack-run": "1",
+          text: "Evaluar casos reservados (auto, sin LLM)",
+          onclick: () => {
+            const items = reserved.map((tc) => {
+              const docId = controls[tc.id].sel.value;
+              const answer = String(controls[tc.id].ta.value || "").trim();
+              const answerNorm = normTxt(answer);
+              const errs = [];
+              if (tc.mustAbstain) {
+                if (docId !== "SIN_EVIDENCIA") errs.push(`cita_indebida: selecciona SIN_EVIDENCIA`);
+                if (!/sin evidencia suficiente|no hay evidencia|no consta|abstencion/.test(answerNorm)) errs.push(`falta_abstencion: declara "Sin evidencia suficiente"`);
+              } else {
+                const doc = docsById.get(docId);
+                if (!doc) errs.push("fuente_invalida: selecciona un documento del corpus");
+                else {
+                  if (doc.status !== "vigente") errs.push(`version_no_vigente: ${docId} está en estado "${doc.status}"`);
+                  if (docId !== tc.expectedDocId) errs.push(`cita_incorrecta: "${docId}" no respalda esta afirmación`);
+                }
+                for (const term of tc.mustContain || []) {
+                  if (!answerNorm.includes(normTxt(term))) errs.push(`dato_faltante: incluye "${term}"`);
+                }
+              }
+              return { id: tc.id, criterion: tc.criterion, ok: errs.length === 0, errors: errs };
+            });
+            savedPack.lastResult = { passed: items.filter((x) => x.ok).length, total: items.length, items, checkedAt: new Date().toISOString() };
+            const cur = getState();
+            cur.notes[packKey] = { ...savedPack };
+            saveState(cur);
+            drawEvalOut();
+          },
+        });
+
+        const revTa = el("textarea", {
+          class: "ia-textarea",
+          rows: 2,
+          "data-ia-pack-review-input": "1",
+          placeholder: '{"schema":"pybook_ia_review_v1","corpusVersion":"2.4.0","reviewer":"Nombre","passed":true,"notes":"Justificación y abstención verificadas"}',
+        });
+        const revMsg = el("div", { class: "ia-feedback", role: "status", "aria-live": "polite", hidden: true });
+        const applyRevBtn = el("button", {
+          type: "button",
+          class: "ia-btn",
+          "data-ia-pack-apply-review": "1",
+          text: "Aplicar revisión humana del razonamiento",
+          onclick: () => {
+            let p;
+            try { p = JSON.parse(revTa.value); } catch { revMsg.hidden = false; revMsg.textContent = "✗ JSON inválido."; return; }
+            if (!p || p.schema !== "pybook_ia_review_v1" || !String(p.reviewer || "").trim() || !String(p.notes || "").trim() || typeof p.passed !== "boolean") {
+              revMsg.hidden = false;
+              revMsg.textContent = "✗ Esquema inválido: requiere schema=pybook_ia_review_v1, reviewer, notes y passed.";
+              return;
+            }
+            savedPack.review = { reviewer: String(p.reviewer).trim(), notes: String(p.notes).trim(), passed: p.passed, reviewedAt: new Date().toISOString() };
+            const cur = getState();
+            cur.notes[packKey] = { ...savedPack };
+            saveState(cur);
+            drawEvalOut();
+            revMsg.hidden = false;
+            revMsg.textContent = `✓ Revisión guardada (revisor declarado: ${savedPack.review.reviewer}).`;
+          },
+        });
+        packCard.append(
+          el("div", { class: "ia-btn-row" }, [runPackBtn]),
+          evalOut,
+          el("details", { class: "ia-details" }, [
+            el("summary", { text: "Cargar revisión explícita del razonamiento (JSON)" }),
+            revTa,
+            el("div", { class: "ia-btn-row", style: "margin-top:0.35rem;" }, [applyRevBtn]),
+            revMsg,
+          ]),
+        );
+        shell.appendChild(packCard);
+      }
+    } catch {
+      // Silencioso en caso de modo offline previo sin el paquete descargado
+    }
+
     article.textContent = "";
     article.appendChild(shell);
   }
