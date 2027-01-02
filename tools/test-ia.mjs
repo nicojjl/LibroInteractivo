@@ -147,6 +147,19 @@ try {
   assert.match(await page.textContent('[data-ia-reg-runner="1"] .ia-status'), /inicial: 2\/3 OK.*incorrecto: 1\/3 OK.*corregido: 3\/3 OK/);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false, "Overflow en #ia-notaclave a 390px");
 
+  // Suite reproducible V1 vs V2 (#ia-evals) con predicción y tarea inédita persistida
+  await page.goto(`${baseUrl}#ia-evals`, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector('[data-ia-evals="1"]');
+  await page.locator('[data-eval-pred="ev-amb-1"]').check();
+  await page.locator('[data-ia-evals="1"] ~ section button.ia-btn-primary').click();
+  assert.match(await page.textContent("#ia-evals-result"), /V1: 3\/8 · V2: 8\/8/);
+  await page.fill('[data-ia-unseen-note="ia-tarea-inedita-etiquetas"]', "Usar AND para ?tags=bug,ux y conservar filtro ERR-42");
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.waitForSelector('[data-ia-unseen-note="ia-tarea-inedita-etiquetas"]');
+  assert.equal(await page.locator('[data-eval-pred="ev-amb-1"]').isChecked(), true);
+  assert.match(await page.inputValue('[data-ia-unseen-note="ia-tarea-inedita-etiquetas"]'), /AND para \?tags=bug,ux/);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false, "Overflow en #ia-evals a 390px");
+
   if (process.env.SAVE_IA_SHOTS) {
     fs.mkdirSync(process.env.SAVE_IA_SHOTS, { recursive: true });
     await page.goto(`${baseUrl}#ia-m05-l1`, { waitUntil: "domcontentloaded" });

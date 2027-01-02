@@ -350,7 +350,8 @@
     });
     const finalRow = html`<li class="nav-chapter-row ${cur === FINAL_PROJECT_ID ? "active" : ""}"><div class="nav-row"><a href="#${FINAL_PROJECT_ID}" class="nav-label" data-id="${FINAL_PROJECT_ID}">Proyecto final con rúbrica</a></div></li>`;
     const labsRow = html`<li class="nav-chapter-row ${cur === LABS_ID ? "active" : ""}"><div class="nav-row"><a href="#${LABS_ID}" class="nav-label" data-id="${LABS_ID}">Laboratorio NotaClave</a></div></li>`;
-    return html`${welcomeRow}${labsRow}${mods}${finalRow}`;
+    const evalsRow = html`<li class="nav-chapter-row ${cur === EVALS_ID ? "active" : ""}"><div class="nav-row"><a href="#${EVALS_ID}" class="nav-label" data-id="${EVALS_ID}">Evals V1 vs V2</a></div></li>`;
+    return html`${welcomeRow}${labsRow}${evalsRow}${mods}${finalRow}`;
   }
 
   function renderWelcome(article, catalog) {
@@ -367,6 +368,7 @@
       el("div", { class: "ia-hero-actions" }, [
         el("a", { href: `#${catalog.modules[0].lessons[0].id}`, class: "ia-btn ia-btn-primary", text: "Empezar M01 · C1" }),
         el("a", { href: `#${LABS_ID}`, class: "ia-btn", text: "Laboratorio NotaClave" }),
+        el("a", { href: `#${EVALS_ID}`, class: "ia-btn", text: "Evals V1 vs V2" }),
         el("a", { href: `#${FINAL_PROJECT_ID}`, class: "ia-btn", text: "Proyecto final y rúbrica" }),
       ]),
       el("div", { class: "ia-meta-row" }, [
@@ -918,6 +920,96 @@
     article.appendChild(shell);
   }
 
+  async function renderEvalsPage(article) {
+    const { w5 } = await ensureIaLabs();
+    const st = getState();
+    const predMap = st.notes["evals:preds"] && typeof st.notes["evals:preds"] === "object" ? { ...st.notes["evals:preds"] } : {};
+    const shell = el("div", { class: "ia-course-shell" });
+    shell.appendChild(el("section", { class: "ia-hero", "data-ia-evals": "1" }, [
+      el("p", { class: "ia-hero-kicker", text: "Ejecución local con fixtures · sin cuenta externa" }),
+      el("h1", { text: w5.title }),
+      el("p", { text: w5.toolBehaviorNotes?.disclaimer || "" }),
+      el("div", { class: "ia-meta-row" }, [
+        el("span", { class: "ia-pill", text: `Observado: ${w5.toolBehaviorNotes?.observedDate || ""}` }),
+        el("span", { class: "ia-pill", text: `${(w5.cases || []).length} casos de evaluación` }),
+      ]),
+    ]));
+
+    const cmpCard = el("section", { class: "ia-card" }, [
+      el("h2", { style: "margin:0;", text: "1. Predice qué casos fallará V1 antes de ejecutar" }),
+      el("p", { style: "margin:0;font-size:0.88rem;", text: `V1: ${w5.instructionsCompared.v1.rules} · V2: ${w5.instructionsCompared.v2.rules}` }),
+    ]);
+    const list = el("div", { class: "ia-triage-list" });
+    (w5.cases || []).forEach((c) => {
+      const cb = el("input", { type: "checkbox", "data-eval-pred": c.id });
+      cb.checked = Boolean(predMap[c.id]);
+      cb.addEventListener("change", () => {
+        predMap[c.id] = cb.checked;
+        const cur = getState();
+        cur.notes["evals:preds"] = { ...predMap };
+        saveState(cur);
+      });
+      list.appendChild(el("label", { class: "ia-triage-card", style: "flex-direction:row;align-items:flex-start;gap:0.55rem;cursor:pointer;" }, [
+        cb,
+        el("div", { style: "flex:1;" }, [
+          el("strong", { text: `[${c.kind}] ${c.input}` }),
+          el("div", { class: "ia-note-label", text: `Auto: ${c.autoCheck} | Humano: ${c.humanCheck}` }),
+        ]),
+      ]));
+    });
+    const outBox = el("div", { class: "ia-status", id: "ia-evals-result", role: "status", "aria-live": "polite", hidden: true });
+    const tableWrap = el("div", { class: "ia-table-wrap", hidden: true });
+    const runBtn = el("button", {
+      type: "button",
+      class: "ia-btn ia-btn-primary",
+      text: "Ejecutar suite V1 vs V2 y contrastar predicción",
+      onclick: () => {
+        const cases = w5.cases || [];
+        const v1Ok = cases.filter((c) => c.v1Pass).length;
+        const v2Ok = cases.filter((c) => c.v2Pass).length;
+        const exactPreds = cases.filter((c) => Boolean(predMap[c.id]) === !c.v1Pass).length;
+        outBox.hidden = false;
+        outBox.textContent = `Línea base V1: ${v1Ok}/${cases.length} · V2: ${v2Ok}/${cases.length} · Aciertos en tu predicción de fallos V1: ${exactPreds}/${cases.length}.`;
+        const tbl = el("table", { class: "ia-table" });
+        tbl.appendChild(el("thead", {}, [el("tr", {}, ["Caso", "V1", "V2", "Detalle"].map((h) => el("th", { text: h })))]));
+        const tb = el("tbody");
+        cases.forEach((c) => tb.appendChild(el("tr", { class: !c.v1Pass ? "is-reg" : "" }, [
+          el("td", { text: `${c.id} (${c.kind})` }),
+          el("td", { text: c.v1Pass ? "PASS" : "FAIL" }),
+          el("td", { text: c.v2Pass ? "PASS" : "FAIL" }),
+          el("td", { text: c.v1Failure || "Cumple contrato automático." }),
+        ])));
+        tbl.appendChild(tb);
+        tableWrap.textContent = "";
+        tableWrap.appendChild(tbl);
+        tableWrap.hidden = false;
+      },
+    });
+    cmpCard.append(list, el("div", { class: "ia-btn-row" }, [runBtn]), outBox, tableWrap);
+    shell.appendChild(cmpCard);
+
+    if (w5.unseenTask) {
+      const ut = w5.unseenTask;
+      const utCard = el("section", { class: "ia-card", "data-ia-unseen-task": ut.id }, [
+        el("h2", { style: "margin:0;", text: ut.title }),
+        el("p", { style: "margin:0;", text: ut.prompt }),
+        el("ul", { style: "margin:0;padding-left:1.25rem;" }, (ut.deliverables || []).map((d) => el("li", { text: d }))),
+      ]);
+      const ta = el("textarea", { class: "ia-textarea", rows: 4, "data-ia-unseen-note": ut.id, placeholder: "Redacta tu decisión AND/OR, tus 4 evals, hallazgo archivo#línea y rollback..." });
+      ta.value = String(st.notes[`unseen:${ut.id}`] || "");
+      ta.addEventListener("input", () => {
+        const cur = getState();
+        cur.notes[`unseen:${ut.id}`] = ta.value;
+        saveState(cur);
+      });
+      utCard.append(el("label", { style: "font-weight:700;", text: "Tu entrega (pendiente de revisión humana)" }), ta);
+      shell.appendChild(utCard);
+    }
+
+    article.textContent = "";
+    article.appendChild(shell);
+  }
+
   async function renderIaRoute(id, token) {
     await loadCss("css/ia.css");
     const catalog = await ensureIaCatalog();
@@ -937,6 +1029,10 @@
       setTopbar("Laboratorio NotaClave · IA");
       setPrevNext(null, routes[0]);
       await renderNotaClaveLab(article);
+    } else if (id === EVALS_ID) {
+      setTopbar("Evals V1 vs V2 · IA");
+      setPrevNext({ id: LABS_ID, title: "Laboratorio NotaClave" }, { id: FINAL_PROJECT_ID, title: "Proyecto final" });
+      await renderEvalsPage(article);
     } else if (id === FINAL_PROJECT_ID || /^ia-m\d+-examen$/.test(id)) {
       const idx = routes.findIndex((r) => r.id === id);
       setTopbar(id === FINAL_PROJECT_ID ? "Proyecto final · NotaClave" : `Examen ${id.match(/m\d+/)[0].toUpperCase()} · IA`);
