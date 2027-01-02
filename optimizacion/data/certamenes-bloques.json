@@ -18,17 +18,34 @@
       "id": "bloque-1",
       "titulo": "Bloque I · Fundamentos, PL y Simplex (O0–O3)",
       "semana": 6,
-      "controlesBase": ["opt-c1", "opt-c2", "opt-c3"],
-      "puntaje": { "formulacion": 35, "calculo": 40, "explicacion": 25, "total": 100 },
-      "aprendizajes": ["Formular con unidades homogéneas", "Resolver PL 2D por vértices/Simplex", "Interpretar holguras y sensibilidad básica"],
+      "controlesBase": [
+        "opt-c1",
+        "opt-c2",
+        "opt-c3"
+      ],
+      "puntaje": {
+        "formulacion": 35,
+        "calculo": 40,
+        "explicacion": 25,
+        "total": 100
+      },
+      "aprendizajes": [
+        "Formular con unidades homogéneas",
+        "Resolver PL 2D por vértices/Simplex",
+        "Interpretar holguras y sensibilidad básica"
+      ],
       "formas": {
         "A": {
           "enunciado": "max Z = 30 x1 + 20 x2 s.a. 2 x1 + x2 <= 100 [h maq], x1 + x2 <= 80 [h mo], x1 <= 40 [u], x1, x2 >= 0.",
-          "solucionVerificada": "(x1, x2) = (20, 60), Z* = 1800 (holguras: s1=0, s2=0, s3=20)"
+          "solucionVerificada": "(x1, x2) = (20, 60), Z* = 1800 (holguras: s1=0, s2=0, s3=20)",
+          "casoInviable": "Subcaso inviable: si agregas la demanda mínima x1 >= 50 y x2 >= 50, con 2x1 + x2 <= 100 el consumo mínimo es 150 > 100 (región vacía). Identifica la restricción conflictiva antes de pivotear.",
+          "contrasteSolverManual": "Contraste manual vs solver: el Simplex manual en vértices (0,0) -> (40,0) -> (20,60) coincide exactamente con Z* = 1800 y holguras (0,0,20)."
         },
         "B": {
           "enunciado": "max Z = 40 x1 + 30 x2 s.a. x1 + 2 x2 <= 80 [h maq], 2 x1 + x2 <= 100 [h mo], x2 <= 35 [u], x1, x2 >= 0.",
-          "solucionVerificada": "(x1, x2) = (40, 20), Z* = 2200 (holguras: s1=0, s2=0, s3=15)"
+          "solucionVerificada": "(x1, x2) = (40, 20), Z* = 2200 (holguras: s1=0, s2=0, s3=15)",
+          "casoInviable": "Subcaso inviable: exigir x1 + x2 >= 80 cuando las cotas superiores limitan el máximo factible a 60 genera conjunto factible vacío.",
+          "contrasteSolverManual": "Contraste manual vs solver: la base óptima manual (40,20) coincide exactamente con Z* = 2200 y holguras (0,0,15)."
         }
       }
     },
@@ -36,17 +53,33 @@
       "id": "bloque-2",
       "titulo": "Bloque II · Enteros, B&B, CSP y transporte (O4–O7)",
       "semana": 11,
-      "controlesBase": ["opt-c4", "opt-c5"],
-      "puntaje": { "formulacion": 35, "calculo": 40, "explicacion": 25, "total": 100 },
-      "aprendizajes": ["Modelar integralidad y activación binaria", "Trazar árbol Branch & Bound y justificar podas", "Resolver red de transporte verificando balances"],
+      "controlesBase": [
+        "opt-c4",
+        "opt-c5"
+      ],
+      "puntaje": {
+        "formulacion": 35,
+        "calculo": 40,
+        "explicacion": 25,
+        "total": 100
+      },
+      "aprendizajes": [
+        "Modelar integralidad y activación binaria",
+        "Trazar árbol Branch & Bound y justificar podas",
+        "Resolver red de transporte verificando balances"
+      ],
       "formas": {
         "A": {
           "enunciado": "Parte 1 (B&B): max 5x1+4x2 s.a. x1+x2<=5, 10x1+6x2<=45, enteras >=0. Parte 2 (Transporte): O=(10,15), D=(12,13), C=[[4,7],[6,3]].",
-          "solucionVerificada": "LP=(15/4,5/4), Z=95/4; IP=(3,2), Z*=23; Transp costo=$91 con [[10,0],[2,13]]"
+          "solucionVerificada": "LP=(15/4,5/4), Z=95/4; IP=(3,2), Z*=23; Transp costo=$91 con [[10,0],[2,13]]",
+          "casoInviable": "Relajación no entera y subcaso inviable: LP raíz da (15/4, 5/4) con Z_LP = 95/4 (23.75, fraccionaria). Una rama x1 >= 4 combinada con x2 >= 2 que exceda capacidad se poda por infactibilidad.",
+          "contrasteSolverManual": "Contraste manual vs solver: el árbol B&B manual poda las ramas con cota <= 23 y coincide con el óptimo entero (3,2), Z* = 23 y transporte = $91."
         },
         "B": {
           "enunciado": "Parte 1 (B&B): max 6x1+5x2 s.a. x1+x2<=5, 8x1+4x2<=27, enteras >=0. Parte 2 (Transporte): O=(14,16), D=(18,12), C=[[5,8],[7,4]].",
-          "solucionVerificada": "LP=(7/4,13/4), Z=107/4; IP=(1,4), Z*=26; Transp costo=$146 con [[14,0],[4,12]]"
+          "solucionVerificada": "LP=(7/4,13/4), Z=107/4; IP=(1,4), Z*=26; Transp costo=$146 con [[14,0],[4,12]]",
+          "casoInviable": "Relajación no entera y subcaso inviable: LP raíz entrega Z_LP = 107/4 (26.75, no entera). Al exigir simultáneamente cotas incompatibles, la rama se cierra como infactible sin actualizar incumbente.",
+          "contrasteSolverManual": "Contraste manual vs solver: coincide con el óptimo entero (1,4), Z* = 26 y transporte = $146."
         }
       }
     },
@@ -54,17 +87,33 @@
       "id": "bloque-3",
       "titulo": "Bloque III · Redes, asignación, TSP e integración (O8–O12)",
       "semana": 17,
-      "controlesBase": ["opt-c6", "opt-c7"],
-      "puntaje": { "formulacion": 35, "calculo": 40, "explicacion": 25, "total": 100 },
-      "aprendizajes": ["Plantear asignación 1-a-1 con binarias", "Detectar y eliminar subciclos en TSP", "Justificar decisiones y supuestos técnicos"],
+      "controlesBase": [
+        "opt-c6",
+        "opt-c7"
+      ],
+      "puntaje": {
+        "formulacion": 35,
+        "calculo": 40,
+        "explicacion": 25,
+        "total": 100
+      },
+      "aprendizajes": [
+        "Plantear asignación 1-a-1 con binarias",
+        "Detectar y eliminar subciclos en TSP",
+        "Justificar decisiones y supuestos técnicos"
+      ],
       "formas": {
         "A": {
           "enunciado": "Asignación 3x3: [[9,2,7],[6,4,3],[5,8,1]]. TSP 4 nodos: [[0,2,9,10],[2,0,8,4],[9,8,0,3],[10,4,3,0]] (explicar por qué (0-1)+(2-3) de costo 10 es inválido).",
-          "solucionVerificada": "Asig costo=$9, perm=(1,0,2); TSP tour mínimo=(0,1,3,2), costo=18 (vs 10 con 2 subciclos)"
+          "solucionVerificada": "Asig costo=$9, perm=(1,0,2); TSP tour mínimo=(0,1,3,2), costo=18 (vs 10 con 2 subciclos)",
+          "casoInviable": "Subcaso con subciclos: la asignación de grado 2 sin DFJ/MTZ produce dos ciclos disjuntos de costo 10 (infactible como tour TSP único); el tour válido mínimo cuesta 18.",
+          "contrasteSolverManual": "Contraste manual vs solver: el tour (0,1,3,2) y su reverso/rotaciones coinciden exactamente con costo = 18."
         },
         "B": {
           "enunciado": "Asignación 3x3: [[8,3,6],[5,7,2],[4,9,1]]. TSP 4 nodos: [[0,3,10,7],[3,0,6,4],[10,6,0,2],[7,4,2,0]] (explicar por qué (0-1)+(2-3) de costo 10 es inválido).",
-          "solucionVerificada": "Asig costo=$9, perm=(1,0,2); TSP tour mínimo=(0,1,2,3), costo=18 (vs 10 con 2 subciclos)"
+          "solucionVerificada": "Asig costo=$9, perm=(1,0,2); TSP tour mínimo=(0,1,2,3), costo=18 (vs 10 con 2 subciclos)",
+          "casoInviable": "Subcaso con subciclos: eliminar la conectividad global produce una solución inválida como recorrido único aunque sea más barata.",
+          "contrasteSolverManual": "Contraste manual vs solver: el tour (0,1,2,3) y sus equivalentes rotados/invertidos coinciden con costo = 18."
         }
       }
     }

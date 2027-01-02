@@ -751,6 +751,8 @@
                   <div class="callout">
                     <div class="callout-title">Pauta oficial verificada · Forma ${effForm}</div>
                     <p><code>${formSpec.solucionVerificada}</code></p>
+                    ${formSpec.casoInviable ? html`<p><strong>Caso inviable / relajación:</strong> ${formSpec.casoInviable}</p>` : ""}
+                    ${formSpec.contrasteSolverManual ? html`<p><strong>Contraste solver vs manual:</strong> ${formSpec.contrasteSolverManual}</p>` : ""}
                   </div>
                 </section>
               ` : ""}
