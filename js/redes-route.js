@@ -574,6 +574,56 @@
     });
 
     hydratePilotFigures(els.article);
+    const MODULE_MICROTASKS = {
+      "redes-m01-l4": { prompt: "Predice si 192.168.10.70/26 y 192.168.10.130/26 pertenecen a la misma subred antes de calcular sus bloques.", check: "No: .70 pertenece a 192.168.10.64/26 (.65–.126) y .130 a 192.168.10.128/26 (.129–.190)." },
+      "redes-m02-l4": { prompt: "En una LAN con switch recién reiniciado, predice qué puertos reciben la primera solicitud ARP de PC-A hacia PC-B.", check: "Todos los puertos de la misma VLAN excepto el puerto origen (difusión FF:FF:FF:FF:FF:FF); la respuesta ARP vuelve en unicast." },
+      "redes-m03-l4": { prompt: "Predice el prefijo mínimo para un departamento de 50 equipos y otro de 14 equipos dentro de un /24 sin solapamientos.", check: "50 hosts → /26 (64 dirs, 62 usables); 14 hosts → /28 (16 dirs, 14 usables). Ordenar de mayor a menor evita desperdicio y solapamientos." },
+      "redes-m04-l4": { prompt: "Si dos switches comparten un troncal sin VLAN 20 permitida, predice qué equipos pierden comunicación y cuáles siguen funcionando.", check: "Solo los equipos en VLAN 20 entre ambos switches pierden alcance; VLAN 10 y el tráfico local en un mismo switch siguen operando." },
+      "redes-m05-l4": { prompt: "Un router conoce la ruta de ida a la sucursal pero no la de retorno. Predice el resultado del ping y qué evidencia lo confirma.", check: "El ping falla por timeout aunque el paquete llegue al destino: falta ruta de retorno en el router remoto." },
+      "redes-m06-l4": { prompt: "Predice qué cambia si una ACL bloquea UDP/53 pero permite IP/ICMP.", check: "El ping por IP responde, pero los nombres DNS no resuelven (falla L7 antes de abrir TCP/HTTPS)." },
+      "redes-m07-l4": { prompt: "En doble pila (IPv4+IPv6), predice por qué un ping IPv4 exitoso no descarta un fallo IPv6.", check: "Cada pila mantiene prefijo, NDP/ARP, ruta por defecto y reglas ACL independientes." },
+      "redes-m08-l4": { prompt: "Antes de abrir el portal HTTPS, predice qué prueba separa un fallo DNS de un fallo en puerto 443.", check: "Resolver primero con nslookup/getent (DNS) y luego probar conexión TCP/443 o curl por IP/nombre." },
+    };
+    const mt = MODULE_MICROTASKS[lesson.id];
+    if (mt) {
+      const shellEl = els.article.querySelector(".redes-shell");
+      const markSec = shellEl?.querySelector("#redes-mark-btn")?.closest("section");
+      if (shellEl) {
+        const mtKey = "pybook_redes_microtasks_v1";
+        const readMt = () => {
+          const r = PyBook.storage?.get(mtKey, null);
+          return r && typeof r === "object" && !Array.isArray(r) ? r : {};
+        };
+        const mtBox = document.createElement("section");
+        mtBox.className = "redes-block";
+        mtBox.dataset.redesMicrotask = lesson.id;
+        const h2 = document.createElement("h2");
+        h2.textContent = "Microtarea de predicción y aplicación del módulo";
+        const p = document.createElement("p");
+        p.textContent = mt.prompt;
+        const ta = document.createElement("textarea");
+        ta.rows = 3;
+        ta.dataset.redesMtInput = lesson.id;
+        ta.style.cssText = "width:100%;box-sizing:border-box;padding:0.45rem 0.6rem;border:1px solid var(--control-border);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;";
+        ta.placeholder = "Anota tu predicción y la evidencia antes de contrastar...";
+        ta.value = String(readMt()[lesson.id] || "");
+        ta.addEventListener("input", () => {
+          const cur = readMt();
+          cur[lesson.id] = ta.value;
+          PyBook.storage?.set(mtKey, cur);
+        });
+        const det = document.createElement("details");
+        det.className = "redes-details";
+        det.style.marginTop = "0.5rem";
+        const sum = document.createElement("summary");
+        sum.textContent = "Contrastar mi predicción con la respuesta esperada";
+        const cp = document.createElement("p");
+        cp.textContent = mt.check;
+        det.append(sum, cp);
+        mtBox.append(h2, p, ta, det);
+        if (markSec) shellEl.insertBefore(mtBox, markSec); else shellEl.appendChild(mtBox);
+      }
+    }
     if (lesson.id === "redes-m03-l4") {
       mountVlsmPractice(els.article);
     } else if (lesson.id === "redes-m08-l2") {
