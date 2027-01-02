@@ -1232,13 +1232,15 @@
   }
 
   async function renderDbLabs(article) {
-    const [w1, w2, w3] = await Promise.all([
+    const [w1, w2, w3, w4, w5] = await Promise.all([
       fetch("db/data/laboratorios/w1-er-taller-nexo.json").then((r) => r.json()),
       fetch("db/data/laboratorios/w2-algebra-relacional-sql.json").then((r) => r.json()),
       fetch("db/data/laboratorios/w3-dependencias-normalizacion.json").then((r) => r.json()),
+      fetch("db/data/laboratorios/w4-ventanas-indices-explain.json").then((r) => r.json()),
+      fetch("db/data/laboratorios/w5-aislamiento-bloqueos-nosql.json").then((r) => r.json()),
     ]);
     const shell = el("div", { class: "db-course-shell" });
-    shell.appendChild(el("section", { class: "db-hero", "data-db-labs": "6.1" }, [
+    shell.appendChild(el("section", { class: "db-hero", "data-db-labs": "6.2" }, [
       el("p", { class: "db-hero-kicker", text: "Datasets sintéticos verificados en SQLite 3.45.2 WASM" }),
       el("h1", { text: "Laboratorios de Bases de datos · Modelado y SQL" }),
       el("p", { text: "Compara dos datasets sintéticos con duplicados, NULL y filas sin pareja (LEFT JOIN), practica integridad referencial en Taller Nexo y normalización A/B. Las consultas equivalentes se comparan por multiconjunto salvo que el enunciado exija orden." }),
@@ -1283,6 +1285,37 @@
       el("p", { style: "margin:0;", text: "Formas A y B con esquemas distintos para practicar cierre de atributos, claves candidatas y eliminación de anomalías de actualización." }),
     ]);
     shell.appendChild(w3Card);
+
+    // W4: Funciones de ventana, índices y EXPLAIN QUERY PLAN específico de SQLite
+    const w4Card = el("section", { class: "db-module-card", "data-db-lab": w4.id }, [
+      el("h2", { style: "margin:0;", text: w4.title }),
+      el("p", { style: "margin:0;", text: w4.indexComparison?.whyResultIdentical || "" }),
+      el("pre", { class: "db-code-block", text: `${w4.indexComparison?.planSql || ""}\n\n${w4.indexComparison?.indexSql || ""}\n\n-- No sargable (sigue en SCAN):\n${w4.indexComparison?.nonSargablePlanSql || ""}` }),
+      el("p", { style: "margin:0.4rem 0;", text: w4.windowReport?.tieExplanation || "" }),
+    ]);
+    if (Array.isArray(w4.sqliteVsPostgres) && w4.sqliteVsPostgres.length) {
+      const wrap = el("div", { class: "db-table-wrap" }), tbl = el("table", { class: "db-table" });
+      tbl.appendChild(el("thead", {}, [el("tr", {}, ["Aspecto", "SQLite (específico)", "PostgreSQL"].map((h) => el("th", { text: h })))]));
+      const tb = el("tbody");
+      w4.sqliteVsPostgres.forEach((row) => tb.appendChild(el("tr", {}, [row.aspect, row.sqlite, row.postgres].map((v) => el("td", { text: v })))));
+      tbl.appendChild(tb); wrap.appendChild(tbl); w4Card.appendChild(wrap);
+    }
+    shell.appendChild(w4Card);
+
+    // W5: Transacciones (ROLLBACK/COMMIT), dos sesiones WAL y Relacional vs Documento
+    const w5Card = el("section", { class: "db-module-card", "data-db-lab": w5.id }, [
+      el("h2", { style: "margin:0;", text: w5.title }),
+      el("p", { style: "margin:0;", text: `Escenario de fallo parcial: ${w5.withVsWithoutTransaction?.scenario || ""}` }),
+      el("p", { style: "margin:0.3rem 0;", text: `Sin transacción (50/100 en M08): ${w5.withVsWithoutTransaction?.withoutTransactionResult || ""}` }),
+      el("p", { style: "margin:0.3rem 0;", text: `Con BEGIN ... COMMIT/ROLLBACK (100/100 en M08): ${w5.withVsWithoutTransaction?.withTransactionResult || ""}` }),
+      el("details", { class: "db-details" }, [
+        el("summary", { text: "Ver secuencia de dos sesiones WAL, respaldo en caliente y Relacional vs Documento" }),
+        el("ol", {}, (w5.twoSessionsWal?.steps || []).map((s) => el("li", { text: s }))),
+        el("p", { style: "margin:0.35rem 0;", text: w5.backupRestore?.method || "" }),
+        el("p", { style: "margin:0.35rem 0;", text: `Relacional: ${w5.relationalVsDocument?.relational?.strengths || ""} · Documento: ${w5.relationalVsDocument?.document?.tradeoffs || ""}` }),
+      ]),
+    ]);
+    shell.appendChild(w5Card);
 
     article.replaceChildren(shell);
   }
