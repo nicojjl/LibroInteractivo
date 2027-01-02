@@ -790,6 +790,9 @@
         if (paperExpired) {
           out.push(el(doc, "div", { className: "b1p-expired-banner", role: "alert", "data-b1p-expired": `${key}:${pKey}`, textContent: `Tiempo agotado en ${paper.title}. Se bloqueó la edición y se conservó lo respondido para corregirlo.` }));
         }
+        if (pKey === "listening" && data.audioProvenance?.disclosure) {
+          out.push(el(doc, "p", { className: "b1p-note", "data-b1p-audio-disclosure": "tts", textContent: `Origen del audio: ${data.audioProvenance.disclosure} Variante: ${data.audioProvenance.variant}.` }));
+        }
 
         let r2HeaderRendered = false;
         for (const it of paper.items) {
