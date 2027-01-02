@@ -329,6 +329,21 @@
         };
         jsonStr = JSON.stringify(payload, null, 2);
       }
+
+      const redesProgress = storage.get("pybook_redes_progress_v1", null);
+      const redesLabs = storage.get("pybook_redes_labs_v1", null);
+      const redesPractica = storage.get("pybook_redes_practica_v1", null);
+      const redesQuiz = storage.get("pybook_redes_quiz_v1", null);
+      if ((Array.isArray(redesProgress) && redesProgress.length) || redesLabs || redesPractica || redesQuiz) {
+        const payload = JSON.parse(jsonStr);
+        payload.redes = {
+          progress: Array.isArray(redesProgress) ? redesProgress : [],
+          labs: redesLabs || null,
+          practica: redesPractica || null,
+          quiz: redesQuiz || null,
+        };
+        jsonStr = JSON.stringify(payload, null, 2);
+      }
       const dateTag = new Date().toISOString().slice(0, 10);
       downloadBlob(`python-book-respaldo-${dateTag}.json`, jsonStr, "application/json;charset=utf-8");
 
@@ -487,6 +502,21 @@
           return { ok: false, error: "El progreso de Bases de datos del respaldo es inválido." };
         }
       }
+      const hasRedes = data?.schema === "pybook_progress_export_v1" &&
+        data.version === 1 && Object.hasOwn(data, "redes");
+      if (hasRedes) {
+        const rd = data.redes;
+        const isPlainObj = (v) => Boolean(v) && typeof v === "object" && !Array.isArray(v);
+        const validRd = isPlainObj(rd) &&
+          Array.isArray(rd.progress) &&
+          rd.progress.every((id) => typeof id === "string" && id.startsWith("redes-")) &&
+          (rd.labs == null || isPlainObj(rd.labs)) &&
+          (rd.practica == null || isPlainObj(rd.practica)) &&
+          (rd.quiz == null || isPlainObj(rd.quiz));
+        if (!validRd) {
+          return { ok: false, error: "El progreso de Redes del respaldo es inválido." };
+        }
+      }
       const res = evalMod.importProgressSnapshot(rawJson, buildStorageAdapterForEval());
       if (res.ok && hasCertamenes && !storage.set(certamenKey, data.certamenes)) {
         return { ok: false, error: "No se pudo guardar el historial de certámenes." };
@@ -538,6 +568,15 @@
         if (!storage.set("pybook_db_progress_v1", [...new Set(db.progress)]) ||
             (db.lab != null && !storage.set("pybook_db_lab_v1", db.lab))) {
           return { ok: false, error: "No se pudo guardar el historial de Bases de datos." };
+        }
+      }
+      if (res.ok && hasRedes) {
+        const rd = data.redes;
+        if (!storage.set("pybook_redes_progress_v1", [...new Set(rd.progress)]) ||
+            (rd.labs != null && !storage.set("pybook_redes_labs_v1", rd.labs)) ||
+            (rd.practica != null && !storage.set("pybook_redes_practica_v1", rd.practica)) ||
+            (rd.quiz != null && !storage.set("pybook_redes_quiz_v1", rd.quiz))) {
+          return { ok: false, error: "No se pudo guardar el historial de Redes." };
         }
       }
       if (res.ok && englishWrites.size) {

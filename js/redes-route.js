@@ -1095,7 +1095,7 @@
         const rec = stObj[c.id];
         return rec && ["symptom", "hypothesis", "evidence", "closure"].every((k) => String(rec[k] || "").trim().length > 0);
       }).length;
-      const { html } = ctx;
+      const { html, raw } = ctx;
       const body = html`
         <header class="redes-hero">
           <p class="redes-eyebrow"><a href="#${WELCOME_ID}">Redes</a> · Módulo opcional final</p>
@@ -1116,7 +1116,7 @@
           return html`
           <section class="redes-block" id="${c.id}" data-redes-pf-case="${c.id}">
             <h2>${c.num ? `${c.num}. ` : ""}${c.title} · <em>${c.level}</em></h2>
-            <p><strong data-redes-pf-status="${c.id}">${done ? "Entrega guardada (pendiente de revisión humana)" : "Entrega pendiente"}</strong></p>
+            <p><strong data-redes-pf-status="${c.id}">${done ? (rec.selfEvaluated ? "Entrega guardada · autoevaluada con pauta (revisión humana pendiente)" : "Entrega guardada (pendiente de revisión humana)") : "Entrega pendiente"}</strong></p>
             ${c.problem ? html`<p><strong>Problema del cliente:</strong> ${c.problem}</p>` : ""}
             ${c.assumptions ? html`<p><strong>Supuestos:</strong> ${c.assumptions}</p>` : ""}
             <figure class="redes-fig"><img src="${c.figure}" alt="Esquema: ${c.title}" loading="lazy" /></figure>
@@ -1142,6 +1142,29 @@
               <h3>Decisiones antes de ver la solución</h3>
               <ol>${c.studentDecisions.map((d) => html`<li>${d}</li>`)}</ol>
             ` : ""}
+            ${c.syntheticEvidence ? html`
+              <h3>Evidencia sintética del entorno</h3>
+              <pre class="redes-code" data-redes-pf-evidence="${c.id}" style="overflow-x:auto;">${c.syntheticEvidence}</pre>
+            ` : ""}
+            ${c.verifiableCheck ? html`
+              <div class="redes-pf-check" data-redes-pf-check="${c.id}" style="display:grid;gap:0.45rem;margin:0.75rem 0;padding:0.8rem;border:1px solid var(--border);border-radius:8px;background:var(--code-card-bg);">
+                <h3 style="margin:0;">Comprobación verificable (${c.verifiableCheck.category})</h3>
+                <p style="margin:0;font-size:0.9rem;">${c.verifiableCheck.question}</p>
+                <div style="display:grid;gap:0.4rem;">
+                  ${(c.verifiableCheck.options || []).map((opt) => {
+                    const picked = rec.checkChoice === opt.id;
+                    return html`<button type="button" class="code-btn" data-redes-pf-opt="${c.id}:${opt.id}" aria-pressed="${picked ? "true" : "false"}" style="text-align:left;white-space:normal;padding:0.5rem 0.7rem;${picked ? (opt.ok ? "border-color:var(--viz-add);background:var(--viz-add-bg);" : "border-color:var(--viz-del);background:var(--viz-del-bg);") : ""}">${opt.text}</button>`;
+                  })}
+                </div>
+                <p role="status" aria-live="polite" data-redes-pf-check-fb="${c.id}" style="margin:0;font-size:0.86rem;">${(() => {
+                  const sel = (c.verifiableCheck.options || []).find((o) => o.id === rec.checkChoice);
+                  if (!sel) return "Acepta soluciones equivalentes que cumplan las restricciones; distingue errores de máscara, gateway, ruta y lectura de evidencia.";
+                  return sel.ok
+                    ? `✓ ${sel.variant === "alternative" ? "Alternativa válida aceptada" : "Solución válida aceptada"}: ${sel.feedback}`
+                    : `✗ [${sel.errorKind || "error"}] ${sel.feedback}`;
+                })()}</p>
+              </div>
+            ` : ""}
             <div class="redes-pf-delivery" style="display:grid;gap:0.6rem;margin:0.85rem 0;padding:0.8rem;border:1px solid var(--border);border-radius:8px;background:var(--callout-bg);">
               <h3 style="margin:0;">Tu entrega de diagnóstico (antes de revelar la solución)</h3>
               <label style="display:flex;flex-direction:column;gap:0.25rem;font-weight:600;font-size:0.88rem;">
@@ -1159,6 +1182,10 @@
               <label style="display:flex;flex-direction:column;gap:0.25rem;font-weight:600;font-size:0.88rem;">
                 Criterio de cierre y prueba de recuperación
                 <textarea rows="2" data-redes-pf-field="${c.id}:closure" style="width:100%;box-sizing:border-box;padding:0.45rem 0.6rem;border:1px solid var(--control-border);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;" placeholder="Cómo confirmas que el servicio quedó operativo y recuperable...">${String(rec.closure || "")}</textarea>
+              </label>
+              <label style="display:flex;align-items:center;gap:0.45rem;font-size:0.84rem;font-weight:500;">
+                <input type="checkbox" data-redes-pf-selfeval="${c.id}"${raw(rec.selfEvaluated ? " checked" : "")} />
+                Autoevaluación realizada con la pauta publicada (NO equivale a revisión humana)
               </label>
             </div>
             <details class="redes-details">
@@ -1184,17 +1211,59 @@
       `;
       PyBook.setSafeHtml(els.article, html`<div class="redes-shell">${body}</div>`);
       const progSpan = els.article.querySelector("#redes-pf-progress");
+      const pfById = new Map(pfCases.map((item) => [item.id, item]));
+      const refreshStatus = (caseId) => {
+        const cur = readPfState();
+        const rec = cur[caseId] || {};
+        const done = ["symptom", "hypothesis", "evidence", "closure"].every((k) => String(rec[k] || "").trim().length > 0);
+        const statusEl = els.article.querySelector(`[data-redes-pf-status="${caseId}"]`);
+        if (statusEl) {
+          statusEl.textContent = done
+            ? (rec.selfEvaluated ? "Entrega guardada · autoevaluada con pauta (revisión humana pendiente)" : "Entrega guardada (pendiente de revisión humana)")
+            : "Entrega pendiente";
+        }
+        if (progSpan) progSpan.textContent = `${countDelivered(cur)}/${pfCases.length} fichas con entrega completa`;
+      };
       els.article.querySelectorAll("[data-redes-pf-field]").forEach((ta) => {
         ta.addEventListener("input", () => {
           const [caseId, field] = (ta.getAttribute("data-redes-pf-field") || "").split(":");
           if (!caseId || !field) return;
           savePfField(caseId, field, ta.value);
-          const cur = readPfState();
-          const rec = cur[caseId] || {};
-          const done = ["symptom", "hypothesis", "evidence", "closure"].every((k) => String(rec[k] || "").trim().length > 0);
-          const statusEl = els.article.querySelector(`[data-redes-pf-status="${caseId}"]`);
-          if (statusEl) statusEl.textContent = done ? "Entrega guardada (pendiente de revisión humana)" : "Entrega pendiente";
-          if (progSpan) progSpan.textContent = `${countDelivered(cur)}/${pfCases.length} fichas con entrega completa`;
+          refreshStatus(caseId);
+        });
+      });
+      els.article.querySelectorAll("[data-redes-pf-selfeval]").forEach((cb) => {
+        cb.addEventListener("change", () => {
+          const caseId = cb.getAttribute("data-redes-pf-selfeval");
+          if (!caseId) return;
+          savePfField(caseId, "selfEvaluated", Boolean(cb.checked));
+          refreshStatus(caseId);
+        });
+      });
+      els.article.querySelectorAll("[data-redes-pf-opt]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const [caseId, optId] = (btn.getAttribute("data-redes-pf-opt") || "").split(":");
+          const item = pfById.get(caseId);
+          const sel = (item?.verifiableCheck?.options || []).find((o) => o.id === optId);
+          if (!caseId || !sel) return;
+          savePfField(caseId, "checkChoice", optId);
+          savePfField(caseId, "checkOk", Boolean(sel.ok));
+          els.article.querySelectorAll(`[data-redes-pf-check="${caseId}"] [data-redes-pf-opt]`).forEach((b) => {
+            const isThis = b.getAttribute("data-redes-pf-opt") === `${caseId}:${optId}`;
+            b.setAttribute("aria-pressed", isThis ? "true" : "false");
+            b.style.borderColor = "";
+            b.style.background = "";
+            if (isThis) {
+              b.style.borderColor = sel.ok ? "var(--viz-add)" : "var(--viz-del)";
+              b.style.background = sel.ok ? "var(--viz-add-bg)" : "var(--viz-del-bg)";
+            }
+          });
+          const fbEl = els.article.querySelector(`[data-redes-pf-check-fb="${caseId}"]`);
+          if (fbEl) {
+            fbEl.textContent = sel.ok
+              ? `✓ ${sel.variant === "alternative" ? "Alternativa válida aceptada" : "Solución válida aceptada"}: ${sel.feedback}`
+              : `✗ [${sel.errorKind || "error"}] ${sel.feedback}`;
+          }
         });
       });
       setPrevNext({ id: GUIAS_INDEX_ID, title: "Guías y casos (19–52)" }, null);

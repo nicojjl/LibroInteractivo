@@ -95,7 +95,42 @@
       "verification": "1) Desconectar el cable WAN del router y comprobar que las 4 cámaras siguen grabando en el NVR. 2) Verificar acceso remoto únicamente mediante cuenta autorizada/VPN (sin abrir RTSP directo a Internet). 3) Reiniciar SW-PoE y NVR y confirmar que vuelven a grabar sin intervención manual.",
       "inducedFault": "Un instalador conecta CAM-4 al puerto Gi1/6 del switch sin PoE (o desactiva PoE en Gi1/4): la cámara no enciende ni obtiene IP aunque el cable esté firme. Pista: revisar presupuesto/estado PoE por puerto antes de cambiar IP.",
       "rubric": "Diseño y tabla de puertos (35 pts), cálculo PoE + retención con unidades (30 pts), pruebas sin Internet/reinicio y detección de falla inducida (25 pts), análisis del caso alternativo (10 pts).",
-      "alternative": "Si el cliente amplía a 6 cámaras @ 6 Mbps e incluye 1 PTZ de 25 W: la potencia sube a 5×12 + 25 = 85 W (supera 64 W → obliga a cambiar el switch PoE o usar inyector dedicado) y la grabación sube a 388.80 GB/día (retención cae de 23.1 a 10.3 días, exigiendo mayor disco o bajar bitrate)."
+      "alternative": "Si el cliente amplía a 6 cámaras @ 6 Mbps e incluye 1 PTZ de 25 W: la potencia sube a 5×12 + 25 = 85 W (supera 64 W → obliga a cambiar el switch PoE o usar inyector dedicado) y la grabación sube a 388.80 GB/día (retención cae de 23.1 a 10.3 días, exigiendo mayor disco o bajar bitrate).",
+      "syntheticEvidence": "SW-PoE> show power inline\nGi1/1..3: on (12.0W c/u)  Total: 36.0W / 64.0W\nGi1/4:    off (admin-disabled)\nNVR:      192.168.10.20 (disco 4 TB, WAN desconectada -> GRABANDO)",
+      "verifiableCheck": {
+        "category": "poe-red",
+        "question": "CAM-4 no enciende ni pide IP, pero las otras 3 cámaras siguen grabando. ¿Qué par de acciones/diagnósticos cumple las restricciones?",
+        "options": [
+          {
+            "id": "a",
+            "ok": true,
+            "variant": "primary",
+            "text": "Habilitar PoE en Gi1/4 (total 48 W <= 64 W, margen 16 W) y mantener el NVR local independiente de Internet.",
+            "feedback": "Válido: la falla es falta de alimentación PoE en Gi1/4 y 48 W cabe dentro de 64 W."
+          },
+          {
+            "id": "b",
+            "ok": true,
+            "variant": "alternative",
+            "text": "Mover CAM-4 a un inyector PoE o NVR con puertos PoE propios dedicados, preservando la red 192.168.10.0/24.",
+            "feedback": "Alternativa válida: restituye energía PoE respetando aislamiento y retención local."
+          },
+          {
+            "id": "c",
+            "ok": false,
+            "errorKind": "mascara",
+            "text": "Cambiar la máscara de 192.168.10.0/24 a /16 porque falta espacio de direcciones IP.",
+            "feedback": "Error de máscara: /24 tiene 254 hosts útiles; la cámara ni siquiera enciende físicamente."
+          },
+          {
+            "id": "d",
+            "ok": false,
+            "errorKind": "gateway",
+            "text": "Cambiar el gateway del NVR a la IP pública del ISP para que CAM-4 aparezca en línea.",
+            "feedback": "Error de gateway: la grabación es local y la causa raíz está en Gi1/4 sin PoE."
+          }
+        ]
+      }
     },
     {
       "id": "rp-02",
@@ -178,7 +213,42 @@
       "verification": "Rol instalador en papel: 1) Desconectar WAN del router y simular apertura de puerta → verificar que falla Ethernet y el evento llega por LTE con número de ticket y confirmación ACK. 2) Cortar energía AC → confirmar transición inmediata a batería y notificación 'AC fail' sin perder supervisión. 3) Restaurar ambos y verificar vuelta a canal primario.",
       "inducedFault": "La SIM de la pasarela LTE está activa para datos pero tiene bloqueado el APN de la central (o sin saldo): en operación normal todo figura 'verde' por Ethernet, y el fallo solo se descubre al cortar WAN. Solución: prueba periódica mensual forzada por LTE.",
       "rubric": "Diferenciación sensores/panel/pasarela/router (30 pts), cálculo de autonomía (25 pts), ensayo WAN+energía con confirmación ACK y falla inducida (30 pts), caso alternativo (15 pts).",
-      "alternative": "Si se añade una sirena exterior y radio adicional (+6 W → 24 W totales): la batería pasa de 3.73 h a 67.2 / 24 = 2.80 h. Si el contrato exige 4 h de autonomía, se requiere batería de mayor capacidad (ej. ≥ 12 Ah) aunque el diseño Ethernet/LTE no cambie."
+      "alternative": "Si se añade una sirena exterior y radio adicional (+6 W → 24 W totales): la batería pasa de 3.73 h a 67.2 / 24 = 2.80 h. Si el contrato exige 4 h de autonomía, se requiere batería de mayor capacidad (ej. ≥ 12 Ah) aunque el diseño Ethernet/LTE no cambie.",
+      "syntheticEvidence": "Panel> status\nAC_Power: OK  Battery: 12V 7Ah (67.2 Wh util @ 18W -> 3.73h)\nWAN_Eth:  DOWN (fibra cortada)\nLTE_GW:   SIM ACTIVE | APN: blocked | Last_ACK: NONE",
+      "verifiableCheck": {
+        "category": "sucursal-salida",
+        "question": "Con la fibra cortada, el panel suena localmente pero no llega ninguna alerta a la central. ¿Qué acción resuelve el incidente?",
+        "options": [
+          {
+            "id": "a",
+            "ok": true,
+            "variant": "primary",
+            "text": "Corregir el APN/datos de la SIM en la pasarela LTE y ejecutar una prueba forzada con confirmación ACK.",
+            "feedback": "Válido: el respaldo celular está activo pero bloqueado en APN."
+          },
+          {
+            "id": "b",
+            "ok": true,
+            "variant": "alternative",
+            "text": "Instalar una SIM secundaria con APN habilitado y mantener el ensayo mensual por LTE sin depender de Ethernet.",
+            "feedback": "Alternativa válida: restablece el canal secundario con verificación periódica."
+          },
+          {
+            "id": "c",
+            "ok": false,
+            "errorKind": "lectura-evidencia",
+            "text": "Reemplazar la batería 12 V / 7 Ah porque es la causa de que no salga tráfico LTE.",
+            "feedback": "Error de lectura de evidencia: AC_Power está OK; el fallo explícito es APN: blocked."
+          },
+          {
+            "id": "d",
+            "ok": false,
+            "errorKind": "ruta",
+            "text": "Añadir una ruta estática hacia la LAN local desde el router Ethernet caído.",
+            "feedback": "Error de ruta: WAN_Eth está DOWN; añadir rutas ahí no levanta el respaldo LTE."
+          }
+        ]
+      }
     },
     {
       "id": "rp-03",
@@ -249,7 +319,42 @@
       "verification": "1) Desde un teléfono en 'Cafe-Invitados', comprobar navegación web (salida a Internet OK). 2) Intentar ping o conexión a la IP de la caja e impresora en 10.10.10.0/24 (bloqueado por R1). 3) Desde el equipo del personal en VLAN 10, confirmar impresión normal y acceso a Internet.",
       "inducedFault": "Alguien deja el puerto Gi0/2 del AP como acceso VLAN 10 en vez de troncal 802.1Q: los invitados pierden red o caen dentro de la VLAN 10 de caja e impresoras. Se detecta revisando la IP asignada a un invitado (10.10.10.x en lugar de 10.10.20.x).",
       "rubric": "Diseño VLAN/troncal/PoE (30 pts), matriz y ubicación correcta de ACL (30 pts), pruebas de aislamiento y detección de falla inducida (25 pts), alternativa (15 pts).",
-      "alternative": "Si el café quiere un portal cautivo con cupón horario para invitados y límite de ancho de banda: la topología física y VLAN 10/20 se conservan iguales; solo se añade política de QoS/portal cautivo en el router/controlador sobre VLAN 20."
+      "alternative": "Si el café quiere un portal cautivo con cupón horario para invitados y límite de ancho de banda: la topología física y VLAN 10/20 se conservan iguales; solo se añade política de QoS/portal cautivo en el router/controlador sobre VLAN 20.",
+      "syntheticEvidence": "SW-PoE> show interfaces trunk\nPort   Mode  Vlans-allowed\nGi0/1  on    10,20\nGi0/2  off   access VLAN 10   <-- AP-Cafe\nInvitado-Tel> ip addr: 10.10.10.45/24 gw 10.10.10.1",
+      "verifiableCheck": {
+        "category": "vlan-puertos",
+        "question": "Un cliente conectado al SSID 'Cafe-Invitados' recibió IP 10.10.10.45 y ve la caja. ¿Qué corrección elimina la fuga?",
+        "options": [
+          {
+            "id": "a",
+            "ok": true,
+            "variant": "primary",
+            "text": "Configurar Gi0/2 en modo troncal 802.1Q (VLAN 10 y 20) y mantener ACL first-match bloqueando 10.10.20.0/24 → 10.10.10.0/24.",
+            "feedback": "Válido: el AP debe etiquetar ambos SSIDs en un puerto troncal hacia el switch."
+          },
+          {
+            "id": "b",
+            "ok": true,
+            "variant": "alternative",
+            "text": "Si el AP fuera de un solo SSID dedicado a clientes, aislar Gi0/2 como acceso VLAN 20 y conservar la ACL en el router.",
+            "feedback": "Alternativa válida para radio dedicada: evita tráfico en VLAN 10 y mantiene filtrado L3."
+          },
+          {
+            "id": "c",
+            "ok": false,
+            "errorKind": "mascara",
+            "text": "Cambiar la máscara de invitados a /25 sin tocar Gi0/2.",
+            "feedback": "Error de máscara: no separa VLAN 20 de VLAN 10 mientras Gi0/2 siga en acceso VLAN 10."
+          },
+          {
+            "id": "d",
+            "ok": false,
+            "errorKind": "lectura-evidencia",
+            "text": "Apagar el Wi-Fi del router porque el cable Gi0/1 tiene un bucle.",
+            "feedback": "Error de lectura de evidencia: Gi0/1 es un troncal válido; el error está en Gi0/2."
+          }
+        ]
+      }
     },
     {
       "id": "rp-04",
@@ -326,7 +431,42 @@
       "verification": "1) Comprobar estado físico Fa0/10 (up/up) y concesión fija .50. 2) Enviar página de prueba desde PC-1 y PC-2. 3) Reiniciar la impresora y verificar que conserva .50 y ambos puestos vuelven a imprimir.",
       "inducedFault": "Se reemplazó el router sin migrar la reserva DHCP; la impresora tomó .73 mientras PC-1 y PC-2 siguen apuntando a .50. Se diagnostica comparando MAC en la tabla DHCP vs. la IP configurada en el puerto TCP/IP del PC.",
       "rubric": "Asignación estable justificada (30 pts), tabla de contraste de las 3 señales (30 pts), prueba desde 2 puestos + falla inducida (25 pts), alternativa (15 pts).",
-      "alternative": "Si la oficina exige que invitados no puedan imprimir: se mantiene la reserva DHCP de la impresora pero se mueve a VLAN 10 separada de invitados (VLAN 20) con ACL en el router, combinando el patrón del Caso 3."
+      "alternative": "Si la oficina exige que invitados no puedan imprimir: se mantiene la reserva DHCP de la impresora pero se mueve a VLAN 10 separada de invitados (VLAN 20) con ACL en el router, combinando el patrón del Caso 3.",
+      "syntheticEvidence": "SW-Oficina> show interface Fa0/10 -> up/up\nRouter> show dhcp leases | grep 00:11:22:AA:BB:CC\n10.20.1.73  MAC 00:11:22:AA:BB:CC  (dynamic)\nPC-1> puerto TCP/IP configurado -> 10.20.1.50 (ping timeout)",
+      "verifiableCheck": {
+        "category": "servicios-lan",
+        "question": "Tras cambiar el router nadie imprime. ¿Qué indica la evidencia y cómo lo resuelves?",
+        "options": [
+          {
+            "id": "a",
+            "ok": true,
+            "variant": "primary",
+            "text": "La impresora cambió de IP (.73 vs .50): migrar la reserva DHCP MAC→10.20.1.50 en el nuevo router.",
+            "feedback": "Válido: evita colisiones con el pool y restaura impresión en todos los PCs sin tocar cada cliente."
+          },
+          {
+            "id": "b",
+            "ok": true,
+            "variant": "alternative",
+            "text": "Asignar IP estática 10.20.1.50/24 fuera del rango DHCP en la propia impresora y verificar ARP/TCP 9100.",
+            "feedback": "Alternativa válida: garantiza dirección estable fuera del pool dinámico."
+          },
+          {
+            "id": "c",
+            "ok": false,
+            "errorKind": "lectura-evidencia",
+            "text": "Cambiar el cable de red porque la impresora está apagada.",
+            "feedback": "Error de lectura de evidencia: Fa0/10 figura up/up y aparece un lease DHCP activo (.73)."
+          },
+          {
+            "id": "d",
+            "ok": false,
+            "errorKind": "gateway",
+            "text": "Cambiar el gateway de PC-1 a 10.20.1.73 para imprimir directamente.",
+            "feedback": "Error de gateway: la impresora no enruta tráfico; ambos están en la misma subred."
+          }
+        ]
+      }
     },
     {
       "id": "rp-05",
@@ -409,7 +549,42 @@
       "verification": "Escenario de mesa con datos sintéticos: 1) Invitados → 10.30.30.10 (bloqueado). 2) Oficina → 10.30.30.10 (bloqueado). 3) POS → 198.51.100.50:443 (permitido). 4) POS → sitio genérico de Internet (bloqueado). 5) Confirmar que una caída de WAN permite registro local de ventas en efectivo y que el POS conmuta solo si tiene SIM de respaldo.",
       "inducedFault": "Un técnico agrega el puerto de la caja a VLAN 10 'para probar más rápido' y olvida volverla a VLAN 30: la caja funciona temporalmente pero pierde la segmentación de pagos. Se detecta revisando `show vlan`/puerto y la subred 10.30.10.x.",
       "rubric": "Segmentación y tabla de puertos (30 pts), delimitación proveedor/tienda (20 pts), matriz ACL y falla inducida (35 pts), alternativa (15 pts).",
-      "alternative": "Si el proveedor instala su propio router dedicado 4G/fibra para el POS: los equipos de pago salen de SW-Segmentado y se conectan a esa red aislada; VLAN 10 y VLAN 20 conservan la misma topología."
+      "alternative": "Si el proveedor instala su propio router dedicado 4G/fibra para el POS: los equipos de pago salen de SW-Segmentado y se conectan a esa red aislada; VLAN 10 y VLAN 20 conservan la misma topología.",
+      "syntheticEvidence": "SW-Local> show vlan brief\nVLAN 10 Oficina: Gi0/1, Gi0/2, Gi0/5(CAJA-01)\nVLAN 30 Pagos:   Gi0/6(POS-01)\nFirewall: permit VLAN30 -> 198.51.100.50:443 | deny VLAN20 -> any_lan",
+      "verifiableCheck": {
+        "category": "vlan-puertos",
+        "question": "La caja CAJA-01 funciona pero perdió aislamiento de pagos. ¿Cuál diagnóstico/ajuste es correcto?",
+        "options": [
+          {
+            "id": "a",
+            "ok": true,
+            "variant": "primary",
+            "text": "Devolver Gi0/5 a VLAN 30 (Pagos) y validar que solo alcance 198.51.100.50:443.",
+            "feedback": "Válido: restaura la segmentación de pagos sin ampliar ACLs."
+          },
+          {
+            "id": "b",
+            "ok": true,
+            "variant": "alternative",
+            "text": "Mover ambos terminales de pago a una VLAN dedicada de pagos aislada con lista blanca TLS 443 hacia el adquirente.",
+            "feedback": "Alternativa válida equivalente que preserva mínimo privilegio."
+          },
+          {
+            "id": "c",
+            "ok": false,
+            "errorKind": "ruta",
+            "text": "Agregar una ruta por defecto desde VLAN 10 hacia VLAN 20.",
+            "feedback": "Error de ruta: las VLAN se separan en capa 2/firewall; no resuelve la membresía de Gi0/5."
+          },
+          {
+            "id": "d",
+            "ok": false,
+            "errorKind": "lectura-evidencia",
+            "text": "Cambiar la regla del firewall para permitir todo tráfico entre VLAN 10, 20 y 30.",
+            "feedback": "Error de lectura/seguridad: rompe por completo la segmentación de pagos."
+          }
+        ]
+      }
     },
     {
       "id": "rp-06",
@@ -480,7 +655,42 @@
       "verification": "Puntos de prueba simulados: centro Piso 1 (-54 dBm, 0% pérdida), esquina Piso 1 (-66 dBm), centro Piso 2 (-56 dBm, 0% pérdida), esquina Piso 2 (-68 dBm). Caminar de Piso 1 a Piso 2 verificando cambio de BSSID de AP-P1 a AP-P2 sin pérdida prolongada.",
       "inducedFault": "Ambos APs quedaron configurados en el mismo canal (Ch 36): aunque la señal es -55 dBm en ambos pisos, la latencia y pérdida suben por interferencia co-canal. Se corrige separando a Ch 36 y Ch 149.",
       "rubric": "Ubicación + retorno cableado PoE (30 pts), separación señal/interferencia/capacidad (30 pts), plan de pruebas y falla inducida (25 pts), alternativa (15 pts).",
-      "alternative": "Si es imposible pasar cable entre pisos (edificio patrimonial): se mantiene la separación de canales pero se usa un enlace troncal inalámbrico dedicado (mesh tri-banda en canal propio), documentando la menor capacidad pico y dependencia de ubicación con línea vista en la escalera."
+      "alternative": "Si es imposible pasar cable entre pisos (edificio patrimonial): se mantiene la separación de canales pero se usa un enlace troncal inalámbrico dedicado (mesh tri-banda en canal propio), documentando la menor capacidad pico y dependencia de ubicación con línea vista en la escalera.",
+      "syntheticEvidence": "AP-P1: 5GHz Ch=36  RSSI=-55dBm  Retransmits=28%\nAP-P2: 5GHz Ch=36  RSSI=-56dBm  Retransmits=31%\nUplink AP-P1 <-> AP-P2: Cat6 1Gbps OK (VLAN 10,20)",
+      "verifiableCheck": {
+        "category": "vlan-puertos",
+        "question": "Hay buena señal (-55 dBm) en ambos pisos pero la latencia y retransmisiones son altas. ¿Qué haces?",
+        "options": [
+          {
+            "id": "a",
+            "ok": true,
+            "variant": "primary",
+            "text": "Separar canales no solapados en 5 GHz (ej. AP-P1 Ch 36, AP-P2 Ch 149) manteniendo ambos uplinks cableados.",
+            "feedback": "Válido: elimina interferencia co-canal preservando el backbone Ethernet."
+          },
+          {
+            "id": "b",
+            "ok": true,
+            "variant": "alternative",
+            "text": "Usar cualquier par de canales disjuntos permitidos en la región (ej. Ch 44 y Ch 157) con potencia ajustada.",
+            "feedback": "Alternativa válida: cumple el mismo principio de cero solape co-canal."
+          },
+          {
+            "id": "c",
+            "ok": false,
+            "errorKind": "lectura-evidencia",
+            "text": "Subir potencia de ambos APs al máximo porque la señal está débil.",
+            "feedback": "Error de lectura de evidencia: -55 dBm ya es señal fuerte; más potencia empeora la interferencia co-canal."
+          },
+          {
+            "id": "d",
+            "ok": false,
+            "errorKind": "mascara",
+            "text": "Dividir la subred Wi-Fi en /26 para bajar las retransmisiones de radio.",
+            "feedback": "Error de máscara: la contención ocurre en capa física/radio (Ch 36 repetido)."
+          }
+        ]
+      }
     },
     {
       "id": "rp-07",
@@ -556,7 +766,42 @@
       "verification": "Métricas objetivo de referencia: latencia unidireccional < 150 ms, jitter < 30 ms, pérdida < 1%. Medir durante una subida intensa: (a) sin QoS: latencia 240 ms, jitter 65 ms, pérdida 4.5% (voz cortada); (b) con QoS: latencia 28 ms, jitter 6 ms, pérdida 0.2% (voz clara).",
       "inducedFault": "El switch sí prioriza voz, pero el router/gateway WAN no tiene shaping ni cola QoS en salida: la congestión ocurre en el módem del ISP igual que antes. Se detecta viendo llamadas impecables internamente (extensión a extensión) y degradadas solo hacia afuera.",
       "rubric": "Cálculo PoE + ancho de banda (25 pts), diagnóstico de subida/jitter/pérdida (30 pts), diseño QoS + falla inducida (30 pts), alternativa (15 pts).",
-      "alternative": "Si la oficina duplica a 12 teléfonos IP (12 × 7 W = 84 W): supera el presupuesto de 64 W del switch PoE (no alcanza potencia aunque sobren puertos con switch más grande) y se duplica la reserva VoIP a ~1.05 Mbps por sentido."
+      "alternative": "Si la oficina duplica a 12 teléfonos IP (12 × 7 W = 84 W): supera el presupuesto de 64 W del switch PoE (no alcanza potencia aunque sobren puertos con switch más grande) y se duplica la reserva VoIP a ~1.05 Mbps por sentido.",
+      "syntheticEvidence": "Ext 101 <-> Ext 102 (LAN): MOS=4.4, jitter=2ms (OK)\nExt 101 -> PSTN (WAN):     MOS=2.1, jitter=95ms (cuando hay subidas)\nSW-PoE: QoS Voice VLAN activo | Router WAN: QoS/shaping = OFF",
+      "verifiableCheck": {
+        "category": "poe-red",
+        "question": "Las llamadas internas se escuchan bien pero las externas se cortan al subir archivos. ¿Qué corrige el problema?",
+        "options": [
+          {
+            "id": "a",
+            "ok": true,
+            "variant": "primary",
+            "text": "Activar QoS/shaping de salida en el router WAN priorizando voz (G.711 ~523 kbps para 6 llamadas).",
+            "feedback": "Válido: el cuello de botella está en la cola de salida hacia el ISP."
+          },
+          {
+            "id": "b",
+            "ok": true,
+            "variant": "alternative",
+            "text": "Configurar cola de baja latencia (LLQ) y tráfico moldeado por debajo del ancho de banda real de subida del ISP.",
+            "feedback": "Alternativa válida: impide bufferbloat en el módem del proveedor."
+          },
+          {
+            "id": "c",
+            "ok": false,
+            "errorKind": "lectura-evidencia",
+            "text": "Cambiar el switch PoE porque no tiene potencia para las llamadas externas.",
+            "feedback": "Error de lectura de evidencia: las llamadas internas tienen MOS 4.4 y jitter 2 ms."
+          },
+          {
+            "id": "d",
+            "ok": false,
+            "errorKind": "gateway",
+            "text": "Quitar la puerta de enlace predeterminada de los teléfonos IP.",
+            "feedback": "Error de gateway: sin gateway no salen llamadas externas hacia la central/PSTN."
+          }
+        ]
+      }
     },
     {
       "id": "rp-08",
@@ -639,7 +884,42 @@
       "verification": "Prueba de restauración: 1) Borrar una carpeta ficticia 'proyectos_demo/' en el recurso compartido. 2) Restaurarla desde la copia externa a un directorio de prueba. 3) Comparar cantidad de archivos, tamaños y checksum SHA-256 contra el inventario esperado.",
       "inducedFault": "La tarea automática de respaldo apunta a una carpeta distinta dentro del mismo volumen RAID del NAS y nunca sale al disco externo: el panel muestra 'respaldo exitoso' cada noche, pero no protege contra robo ni fallo de volumen. Se descubre revisando ruta destino y fecha del disco offsite.",
       "rubric": "Distinción compartido vs. respaldo (25 pts), permisos y regla 3-2-1 (25 pts), cálculo de ventanas + restauración/falla (35 pts), alternativa (15 pts).",
-      "alternative": "Si el switch se actualiza a 1 Gbps real (~800 Mbps útiles): la copia completa de 500 GB baja de 13.89 h a ~1.39 h (83 min) y la incremental de 15 GB a ~2.5 min, permitiendo ventanas de respaldo mucho más frecuentes sin afectar el horario laboral."
+      "alternative": "Si el switch se actualiza a 1 Gbps real (~800 Mbps útiles): la copia completa de 500 GB baja de 13.89 h a ~1.39 h (83 min) y la incremental de 15 GB a ~2.5 min, permitiendo ventanas de respaldo mucho más frecuentes sin afectar el horario laboral.",
+      "syntheticEvidence": "NAS> backup_job.conf\nSOURCE=/volume1/datos (500 GB, delta 15 GB/dia)\nDEST=/volume1/respaldos_auto   <-- MISMO VOLUMEN RAID\nUSB_OFFSITE: /mnt/usb_ext (no montado) | Last_UI_Status: OK",
+      "verifiableCheck": {
+        "category": "servicios-lan",
+        "question": "El panel dice 'respaldo exitoso', pero ante pérdida del volumen RAID se pierde todo. ¿Cuál decisión corrige el diseño?",
+        "options": [
+          {
+            "id": "a",
+            "ok": true,
+            "variant": "primary",
+            "text": "Redirigir el destino a almacenamiento externo/offsite (USB desmontable y/o nube cifrada) cumpliendo regla 3-2-1 y probar restauración.",
+            "feedback": "Válido: separa el dominio de fallo y valida recuperación real."
+          },
+          {
+            "id": "b",
+            "ok": true,
+            "variant": "alternative",
+            "text": "Replicar snapshots cifrados a un segundo NAS remoto en otra sede/red con verificación periódica de integridad.",
+            "feedback": "Alternativa válida: también cumple copia fuera del volumen principal."
+          },
+          {
+            "id": "c",
+            "ok": false,
+            "errorKind": "lectura-evidencia",
+            "text": "Confiar en el estado 'OK' del panel porque RAID ya equivale a respaldo offsite.",
+            "feedback": "Error de lectura de evidencia: destino está en /volume1 (mismo dominio de fallo); RAID no protege de borrado ni robo."
+          },
+          {
+            "id": "d",
+            "ok": false,
+            "errorKind": "mascara",
+            "text": "Cambiar la subred del NAS de /24 a /23 para separar el respaldo.",
+            "feedback": "Error de máscara: el problema es destino local idéntico, no tamaño de subred."
+          }
+        ]
+      }
     },
     {
       "id": "rp-09",
@@ -710,7 +990,42 @@
       "verification": "1) Comprobar enrutamiento simétrico en ambos extremos (`10.20.0.10 → 10.10.0.50:443` permitido; `tcp/445` denegado). 2) Simular caída del túnel: Sede B pierde acceso al ERP en Sede A, pero **conserva** su salida local a Internet y servicios locales (impresión, DHCP).",
       "inducedFault": "Sede A tiene la ruta hacia `10.20.0.0/24`, pero en Sede B falta la ruta de retorno hacia `10.10.0.0/24` (o la ACL solo permite ida): el paquete sale por el túnel y nunca regresa. Se confirma revisando tabla de rutas en ambos routers.",
       "rubric": "Comparativa dedicado vs. VPN (25 pts), solución de solape + rutas simétricas (30 pts), matriz y falla inducida (30 pts), alternativa (15 pts).",
-      "alternative": "Si la Sede B tiene impresoras/servidores antiguos con IPs fijas que impiden renumerar este mes: se conserva `192.168.1.0/24` localmente y se aplica NAT 1:1 temporal (prefijo virtual `10.20.0.0/24`) en el túnel, documentando su deuda técnica para renumerar después."
+      "alternative": "Si la Sede B tiene impresoras/servidores antiguos con IPs fijas que impiden renumerar este mes: se conserva `192.168.1.0/24` localmente y se aplica NAT 1:1 temporal (prefijo virtual `10.20.0.0/24`) en el túnel, documentando su deuda técnica para renumerar después.",
+      "syntheticEvidence": "R-SedeA> show ip route\n  10.10.0.0/24 is directly connected, LAN\n  10.20.0.0/24 via 172.16.0.2 (tun0)\nR-SedeB> show ip route\n  10.20.0.0/24 is directly connected, LAN\n  0.0.0.0/0 via 203.0.113.1 (ISP)   <-- falta ruta a 10.10.0.0/24",
+      "verifiableCheck": {
+        "category": "sucursal-salida",
+        "question": "Desde Sede A (10.10.0.10) el ping hacia el ERP en Sede B (10.20.0.50) no responde. ¿Qué falla y qué arreglos sirven?",
+        "options": [
+          {
+            "id": "a",
+            "ok": true,
+            "variant": "primary",
+            "text": "Falta ruta de retorno en R-SedeB: agregar 10.10.0.0/24 via 172.16.0.1 (tun0) y permitir ERP TCP/443 en ACL.",
+            "feedback": "Válido: los paquetes llegan a Sede B pero vuelven por ISP en lugar del túnel."
+          },
+          {
+            "id": "b",
+            "ok": true,
+            "variant": "alternative",
+            "text": "Publicar ambas redes (10.10.0.0/24 y 10.20.0.0/24) mediante un protocolo de enrutamiento dinámico/IPsec selector simétrico por tun0.",
+            "feedback": "Alternativa válida: garantiza ida y retorno coherentes sin ruta estática manual."
+          },
+          {
+            "id": "c",
+            "ok": false,
+            "errorKind": "mascara",
+            "text": "Cambiar la máscara de Sede A a 10.10.0.0/16 para alcanzar 10.20.0.50 directamente por ARP.",
+            "feedback": "Error de máscara: /16 no contiene a 10.20.0.50 y además no corrige la ruta de retorno en Sede B."
+          },
+          {
+            "id": "d",
+            "ok": false,
+            "errorKind": "gateway",
+            "text": "Cambiar el gateway del PC de Sede A al ISP local saltando R-SedeA.",
+            "feedback": "Error de gateway: sacaría el tráfico privado fuera del túnel VPN."
+          }
+        ]
+      }
     },
     {
       "id": "rp-10",
@@ -793,7 +1108,42 @@
       "verification": "Tres incidentes con primera medición: (1) *Solo PC-7 sin red:* medir estado físico/LED del puerto Gi1/7 y cable. (2) *Todos navegan lento por Wi-Fi pero cable va perfecto:* medir canal, cantidad de clientes y pérdida en los APs (Gi1/19–20). (3) *Todos abren el servidor local pero nadie abre sitios externos:* verificar gateway y salida WAN/DNS en el router (Gi1/21).",
       "inducedFault": "El servidor local usa por error la IP pública en lugar de su IP privada `10.10.x.x`: si se cae Internet, la clase tampoco puede acceder a guías locales aunque estén en el mismo rack. Se detecta comparando DNS/URL contra la subred LAN.",
       "rubric": "Cálculo exacto de puertos (25 pts), separación local vs. Internet (25 pts), priorización en los 3 incidentes + falla inducida (35 pts), alternativa (15 pts).",
-      "alternative": "Si el curso crece a 24 puestos alumno (+8 PCs = 29 puertos mínimos): el switch de 24 puertos deja de alcanzar; se requiere migrar a un switch de 48 puertos (o añadir un segundo switch de 16p con uplink de 1 Gbps, como en el Caso 12)."
+      "alternative": "Si el curso crece a 24 puestos alumno (+8 PCs = 29 puertos mínimos): el switch de 24 puertos deja de alcanzar; se requiere migrar a un switch de 48 puertos (o añadir un segundo switch de 16p con uplink de 1 Gbps, como en el Caso 12).",
+      "syntheticEvidence": "Bloque asignado: 192.168.40.0/24 (256 IPs)\nNecesidades VLSM: Alumnos=16 hosts, Servidores=4 hosts, Gestion_APs=2 hosts\nAsignacion propuesta:\n  A: 192.168.40.0/27 (30 utiles, .0-.31)\n  B: 192.168.40.32/29 (6 utiles, .32-.39)\n  C: 192.168.40.40/30 (2 utiles, .40-.43)",
+      "verifiableCheck": {
+        "category": "vlsm",
+        "question": "Verifica el plan VLSM anterior para la sala de clases y el servidor local privado. ¿Qué afirmación es correcta?",
+        "options": [
+          {
+            "id": "a",
+            "ok": true,
+            "variant": "primary",
+            "text": "Es válido sin solapamientos (/27 cubre 16, /29 cubre 4, /30 cubre 2) y el servidor local debe usar su IP privada 192.168.40.x.",
+            "feedback": "Válido: alineado en potencias de dos, 0 solapamientos y funciona aunque caiga Internet."
+          },
+          {
+            "id": "b",
+            "ok": true,
+            "variant": "alternative",
+            "text": "También es válido asignar /26 para Alumnos (crecimiento futuro) seguido de /29 en .64 y /30 en .72, sin solaparse.",
+            "feedback": "Alternativa válida: reserva holgura de crecimiento manteniendo alineación y cero solape."
+          },
+          {
+            "id": "c",
+            "ok": false,
+            "errorKind": "mascara",
+            "text": "Usar /28 (14 útiles) para Alumnos (16 hosts) y colocar B en 192.168.40.16/29.",
+            "feedback": "Error de máscara: /28 solo entrega 14 IPs útiles (< 16 necesarios) y además deja riesgo de crecimiento nulo."
+          },
+          {
+            "id": "d",
+            "ok": false,
+            "errorKind": "ruta",
+            "text": "Apuntar el servidor local a su IP pública para que funcione si cae el enlace al ISP.",
+            "feedback": "Error de ruta: usar IP pública fuerza dependencia de Internet/hairpinning y rompe acceso offline local."
+          }
+        ]
+      }
     },
     {
       "id": "rp-11",
@@ -857,7 +1207,42 @@
       "verification": "Simulación con tiempos: `t=0 s` desconectar WAN1; `t=5, 10, 15 s` 3 sondas fallidas; `t=18 s` ruta por defecto cambia a WAN2; `t=20 s` nuevo tráfico sale por IP pública de ISP-2. Reconectar WAN1 en `t=60 s`: exige 6 sondas OK (`t=65..90 s`) antes de regresar a WAN1 en `t=90 s`.",
       "inducedFault": "La sonda de salud apunta solo a la puerta de enlace del módem ISP-1 (`192.168.100.1`), no a un destino real más allá del ISP: si se corta la fibra aguas arriba, el módem sigue respondiendo y **nunca** conmuta a WAN2. Solución: sondear una IP externa confiable por WAN1.",
       "rubric": "Servicios críticos y diversidad física (25 pts), cronograma failover + histéresis (30 pts), evidencia de prueba + falla inducida (30 pts), alternativa (15 pts).",
-      "alternative": "Si el negocio no tolera 20 s de corte ni cambio de IP pública en sesiones VPN: se conserva el Dual-WAN pero se agrega una solución SD-WAN / túnel hacia un concentrador en la nube con sondas sub-segundo, asumiendo mayor costo mensual y complejidad."
+      "alternative": "Si el negocio no tolera 20 s de corte ni cambio de IP pública en sesiones VPN: se conserva el Dual-WAN pero se agrega una solución SD-WAN / túnel hacia un concentrador en la nube con sondas sub-segundo, asumiendo mayor costo mensual y complejidad.",
+      "syntheticEvidence": "Router-DualWAN> show track\n  WAN1 (metric 1, fibra): probe=192.168.100.1 (modem ISP) -> UP\n  WAN2 (metric 10, LTE):  standby\nPrueba: ping 192.168.100.1 OK | ping 198.51.100.1 TIMEOUT (fibra cortada)",
+      "verifiableCheck": {
+        "category": "sucursal-salida",
+        "question": "Se cortó la fibra aguas arriba pero el router sigue mandando tráfico por WAN1. ¿Qué lo soluciona?",
+        "options": [
+          {
+            "id": "a",
+            "ok": true,
+            "variant": "primary",
+            "text": "Cambiar la sonda de salud para probar un destino externo real más allá del módem (ej. 198.51.100.1/IPs SLA) para activar failover a WAN2.",
+            "feedback": "Válido: detecta corte real aguas arriba y conmuta la ruta por defecto hacia WAN2."
+          },
+          {
+            "id": "b",
+            "ok": true,
+            "variant": "alternative",
+            "text": "Usar doble sonda (dos destinos externos independientes en Internet) antes de declarar WAN1 caída y evitar falsos conmutos.",
+            "feedback": "Alternativa válida: mejora resiliencia de detección de salida real."
+          },
+          {
+            "id": "c",
+            "ok": false,
+            "errorKind": "lectura-evidencia",
+            "text": "Invertir la métrica permanentemente dejando LTE siempre como primaria aunque la fibra funcione.",
+            "feedback": "Error de lectura de evidencia: no corrige el monitoreo defectuoso contra el módem local."
+          },
+          {
+            "id": "d",
+            "ok": false,
+            "errorKind": "mascara",
+            "text": "Cambiar la máscara de la LAN a /25 para forzar la salida por WAN2.",
+            "feedback": "Error de máscara: no afecta la sonda ni la selección de ruta WAN."
+          }
+        ]
+      }
     },
     {
       "id": "rp-12",
@@ -935,7 +1320,42 @@
       "verification": "Verificación encadenada: (a) Física: LED p16 ambos extremos `1 Gbps`, etiquetas legibles. (b) Lógica: MAC de PC-15 aparece en `SW-A p16` y DHCP entrega `10.60.0.x`. (c) Servicio: ping a `10.60.0.1`, DNS y navegación desde SW-A y SW-B sin caída de los 14 PCs previos.",
       "inducedFault": "Alguien conecta además un cable de respaldo `SW-A p14 ↔ SW-B p15` en switches no administrables (sin STP): la oficina completa se congela en segundos. Se soluciona desconectando el segundo enlace redundante hasta contar con STP o LACP.",
       "rubric": "Conteo de puertos y capacidad de subida (25 pts), riesgo de bucle vs. conexión correcta (25 pts), plan reversible + verificación física/lógica/servicio y falla inducida (35 pts), alternativa (15 pts).",
-      "alternative": "Si la oficina planea seguir creciendo con 10 equipos más este año: SW-A ya no tiene puertos libres (0/16). Conviene reemplazar SW-A por un switch de 24/48p (o crear un núcleo con SFP+ de 10 Gbps) en lugar de encadenar un tercer switch en serie."
+      "alternative": "Si la oficina planea seguir creciendo con 10 equipos más este año: SW-A ya no tiene puertos libres (0/16). Conviene reemplazar SW-A por un switch de 24/48p (o crear un núcleo con SFP+ de 10 Gbps) en lugar de encadenar un tercer switch en serie.",
+      "syntheticEvidence": "SW-A (no administrable, sin STP): p1..14 PCs | p15 Router | p16 <-> SW-B p16\nSW-B (no administrable, sin STP): p1..8 PCs | p9 AP | p16 <-> SW-A p16\nIncidente: se conectó un cable extra SW-A p14 <-> SW-B p15 -> red congelada",
+      "verifiableCheck": {
+        "category": "vlan-puertos",
+        "question": "La oficina entera quedó sin red segundos después de añadir el segundo cable. ¿Qué explica y resuelve el bucle?",
+        "options": [
+          {
+            "id": "a",
+            "ok": true,
+            "variant": "primary",
+            "text": "Desconectar el segundo cable (SW-A p14 ↔ SW-B p15) para eliminar la tormenta de broadcast en switches sin STP.",
+            "feedback": "Válido: devuelve topología en árbol sin bucle de capa 2."
+          },
+          {
+            "id": "b",
+            "ok": true,
+            "variant": "alternative",
+            "text": "Reemplazar por switches administrables y habilitar RSTP/STP (o LACP agregado en enlaces dedicados) si se requiere redundancia.",
+            "feedback": "Alternativa válida: permite redundancia controlada bloqueando el bucle lógicamente."
+          },
+          {
+            "id": "c",
+            "ok": false,
+            "errorKind": "gateway",
+            "text": "Cambiar el gateway predeterminado en los 22 PCs para que no usen SW-A.",
+            "feedback": "Error de gateway: la tormenta broadcast ocurre en capa 2 antes de llegar al router."
+          },
+          {
+            "id": "d",
+            "ok": false,
+            "errorKind": "ruta",
+            "text": "Añadir una ruta estática 0.0.0.0/0 en el router hacia SW-B.",
+            "feedback": "Error de ruta: el bucle es L2 entre switches no administrables, no un problema de rutas IP."
+          }
+        ]
+      }
     }
   ],
   "integrativeEval": {
