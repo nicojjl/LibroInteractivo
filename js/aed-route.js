@@ -9,9 +9,13 @@
   const PROGRESS_KEY = "pybook_aed_progress_v1";
   const STATE_KEY = "pybook_aed_state_v1";
   const WELCOME_ID = "aed-bienvenida";
+  const PROGRAM_ID = "aed-programa";
+  const LABS_ID = "aed-laboratorios";
   const FINAL_EXAM_ID = "aed-examen-final";
   const moduleCache = new Map();
   let examsCache = null;
+  let programCache = null;
+  let labsCache = null;
 
   const getDoneSet = () => { const r = PyBook.storage?.get(PROGRESS_KEY, []); return new Set(Array.isArray(r) ? r : []); };
   const saveDoneSet = (s) => PyBook.storage?.set(PROGRESS_KEY, [...s]);
@@ -95,6 +99,31 @@
     if (!res.ok) throw new Error(`HTTP ${res.status} al cargar aed/data/exams.json`);
     examsCache = await res.json();
     return examsCache;
+  }
+
+  async function ensureProgram() {
+    if (programCache) return programCache;
+    const res = await fetch("aed/data/programa-12-modulos.json");
+    if (!res.ok) throw new Error(`HTTP ${res.status} al cargar aed/data/programa-12-modulos.json`);
+    programCache = await res.json();
+    return programCache;
+  }
+
+  async function ensureLabs() {
+    if (labsCache) return labsCache;
+    const files = [
+      "aed/data/laboratorios/w2-complejidad-recurrencias.json",
+      "aed/data/laboratorios/w3-lineales-heap-hash.json",
+      "aed/data/laboratorios/w4-arboles-grafos.json",
+      "aed/data/laboratorios/w5-voraces-dp.json",
+    ];
+    const items = await Promise.all(files.map(async (f) => {
+      const r = await fetch(f);
+      if (!r.ok) throw new Error(`HTTP ${r.status} al cargar ${f}`);
+      return r.json();
+    }));
+    labsCache = items;
+    return labsCache;
   }
 
   function el(tag, attrs = {}, children = []) {
@@ -224,7 +253,9 @@
       return html`<li class="nav-group is-expanded" data-node-id="aed-group-${m.id}"><div class="nav-row is-module"><span class="nav-label"><strong>${m.code} · ${m.title}</strong></span></div><ul class="nav-list nav-children">${ls}${ex}</ul></li>`;
     });
     const fin = html`<li class="nav-chapter-row ${cur === FINAL_EXAM_ID ? "active" : ""}"><div class="nav-row"><a href="#${FINAL_EXAM_ID}" class="nav-label" data-id="${FINAL_EXAM_ID}">Certamen final AED</a></div></li>`;
-    return html`${w}${mods}${fin}`;
+    const prog = html`<li class="nav-chapter-row ${cur === PROGRAM_ID ? "active" : ""}"><div class="nav-row"><a href="#${PROGRAM_ID}" class="nav-label" data-id="${PROGRAM_ID}">Programa 12 módulos</a></div></li>`;
+    const labs = html`<li class="nav-chapter-row ${cur === LABS_ID ? "active" : ""}"><div class="nav-row"><a href="#${LABS_ID}" class="nav-label" data-id="${LABS_ID}">Laboratorios (trazas)</a></div></li>`;
+    return html`${w}${prog}${mods}${labs}${fin}`;
   }
 
   function renderWelcome(article, catalog) {
@@ -238,6 +269,8 @@
       el("p", { text: "De contar operaciones reales en bucles hacia pilas, colas, mapas, árboles, búsqueda binaria, ordenamiento estable, grafos de Telemática y programación dinámica." }),
       el("div", { class: "aed-actions" }, [
         el("a", { href: `#${catalog.modules[0].lessons[0].id}`, class: "aed-btn aed-btn-primary", text: "Empezar M01 · C1" }),
+        el("a", { href: `#${PROGRAM_ID}`, class: "aed-btn", text: "Programa 12 módulos" }),
+        el("a", { href: `#${LABS_ID}`, class: "aed-btn", text: "Laboratorios de trazas" }),
         el("a", { href: `#${FINAL_EXAM_ID}`, class: "aed-btn", text: "Certamen final" }),
       ]),
       el("div", { class: "aed-meta" }, [el("span", { class: "aed-pill", text: `${count}/${lessons.length} clases completadas` })]),
@@ -572,6 +605,161 @@
     article.textContent = ""; article.appendChild(shell);
   }
 
+  async function renderProgram(article) {
+    const prog = await ensureProgram();
+    const shell = el("div", { class: "aed-shell" });
+    shell.appendChild(el("section", { class: "aed-hero" }, [
+      el("p", { class: "aed-kicker", text: "Hoja de ruta verificable" }),
+      el("h1", { text: prog.title || "Programa AED (12 módulos)" }),
+      el("p", { text: prog.orderingRule || "" }),
+      el("div", { class: "aed-meta" }, [
+        el("span", { class: "aed-pill", text: prog.language || "Python 3.12" }),
+        el("a", { href: `#${LABS_ID}`, class: "aed-btn aed-btn-primary", text: "Abrir laboratorios" }),
+      ]),
+    ]));
+    const wrap = el("div", { class: "aed-table-wrap" });
+    const table = el("table", { class: "aed-table" });
+    table.appendChild(el("thead", {}, [el("tr", {}, ["Unidad", "Tema y resultado verificable", "Prerrequisitos", "Estado"].map((h) => el("th", { text: h })))]));
+    const tb = el("tbody");
+    for (const m of prog.modules || []) {
+      const linksCell = el("td");
+      (m.pythonPrereqs || []).forEach((p, idx) => {
+        if (idx) linksCell.appendChild(document.createTextNode(" · "));
+        linksCell.appendChild(el("a", { href: p, text: p.replace("#", "") }));
+      });
+      if (m.aedLinks?.length) {
+        linksCell.appendChild(document.createElement("br"));
+        m.aedLinks.forEach((a, idx) => {
+          if (idx) linksCell.appendChild(document.createTextNode(" · "));
+          linksCell.appendChild(el("a", { href: `#${a}`, text: a }));
+        });
+      }
+      if (m.labFile) {
+        linksCell.appendChild(document.createElement("br"));
+        linksCell.appendChild(el("a", { href: `#${LABS_ID}`, text: "Ir al lab" }));
+      }
+      const statusCell = el("td", {}, [el("span", { class: "aed-pill", text: m.status === "completo" ? "Completo" : "En progreso" })]);
+      if (m.pending) statusCell.appendChild(el("div", { style: "font-size:0.78rem;color:var(--fg-muted);margin-top:0.25rem;", text: m.pending }));
+      tb.appendChild(el("tr", {}, [
+        el("td", {}, [el("strong", { text: m.unit })]),
+        el("td", {}, [
+          el("strong", { text: m.title }),
+          el("div", { style: "font-size:0.82rem;color:var(--fg-muted);", text: m.verifiableOutcome || "" }),
+          el("div", { style: "font-size:0.78rem;color:var(--fg-muted);", text: m.examSpec || "" }),
+        ]),
+        linksCell,
+        statusCell,
+      ]));
+    }
+    table.appendChild(tb);
+    wrap.appendChild(table);
+    shell.appendChild(el("section", { class: "aed-section", "data-aed-program": "12" }, [
+      el("h2", { text: `Unidades U01–U${String((prog.modules || []).length).padStart(2, "0")}` }),
+      wrap,
+    ]));
+    article.textContent = ""; article.appendChild(shell);
+  }
+
+  async function renderLabs(article) {
+    const labs = await ensureLabs();
+    const st = getState();
+    const labNotes = st.labNotes && typeof st.labNotes === "object" ? { ...st.labNotes } : {};
+    const shell = el("div", { class: "aed-shell" });
+    shell.appendChild(el("section", { class: "aed-hero" }, [
+      el("p", { class: "aed-kicker", text: "Laboratorios reproducibles de desarrollo" }),
+      el("h1", { text: "Laboratorios AED · Trazas, complejidad y grafos" }),
+      el("p", { text: "Registra tu demostración, traza o justificación de complejidad en cada laboratorio antes de revelar la pauta. Los borradores se guardan localmente en pybook_aed_state_v1." }),
+      el("div", { class: "aed-meta" }, [
+        el("span", { class: "aed-pill", text: `${labs.length} laboratorios` }),
+        el("a", { href: `#${PROGRAM_ID}`, class: "aed-btn", text: "Ver programa 12 módulos" }),
+      ]),
+    ]));
+
+    for (const lab of labs) {
+      const card = el("section", { class: "aed-section aed-card", "data-aed-lab": lab.id });
+      card.appendChild(el("h2", { style: "margin:0;border:none;padding:0;", text: lab.title }));
+      if (lab.asymptoticProof) {
+        card.appendChild(el("p", { style: "margin:0;", text: `Demostración: ${lab.asymptoticProof.function} → ${lab.asymptoticProof.claim}.` }));
+      }
+      if (lab.recurrenceTree?.levels?.length) {
+        const w = el("div", { class: "aed-table-wrap" }), t = el("table", { class: "aed-table" });
+        t.appendChild(el("thead", {}, [el("tr", {}, ["Nivel", "Nodos", "Costo/nodo", "Total nivel"].map((h) => el("th", { text: h })))]));
+        const tb = el("tbody");
+        lab.recurrenceTree.levels.forEach((lv) => tb.appendChild(el("tr", {}, [String(lv.level), String(lv.nodes), String(lv.costPerNode), String(lv.levelTotal)].map((v) => el("td", { text: v })))));
+        t.appendChild(tb); w.appendChild(t); card.appendChild(w);
+      }
+      if (lab.structures?.length) {
+        const w = el("div", { class: "aed-table-wrap" }), t = el("table", { class: "aed-table" });
+        t.appendChild(el("thead", {}, [el("tr", {}, ["Estructura", "Complejidad", "Invariante"].map((h) => el("th", { text: h })))]));
+        const tb = el("tbody");
+        lab.structures.forEach((s) => tb.appendChild(el("tr", {}, [s.name, s.ops, s.invariant].map((v) => el("td", { text: v })))));
+        t.appendChild(tb); w.appendChild(t); card.appendChild(w);
+        if (lab.designChoiceQuestion?.prompt) {
+          card.appendChild(el("p", { style: "margin:0;font-weight:600;", text: lab.designChoiceQuestion.prompt }));
+        }
+      }
+      if (lab.avlRotations?.length) {
+        const w = el("div", { class: "aed-table-wrap" }), t = el("table", { class: "aed-table" });
+        t.appendChild(el("thead", {}, [el("tr", {}, ["Caso", "Inserción", "Raíz esperada", "Rotación"].map((h) => el("th", { text: h })))]));
+        const tb = el("tbody");
+        lab.avlRotations.forEach((r) => tb.appendChild(el("tr", {}, [r.case, (r.insertOrder || []).join(", "), String(r.expectedRoot), r.rotation].map((v) => el("td", { text: v })))));
+        t.appendChild(tb); w.appendChild(t); card.appendChild(w);
+      }
+      if (lab.mstVsShortestPath) {
+        card.appendChild(el("p", { style: "margin:0;", text: `Nodos: ${(lab.mstVsShortestPath.nodes || []).join(", ")} · Aristas: ${(lab.mstVsShortestPath.edges || []).map((e) => `${e[0]}-${e[1]}(${e[2]})`).join(", ")}.` }));
+      }
+      if (lab.greedyComparison && lab.dpSpec) {
+        card.appendChild(el("p", { style: "margin:0;", text: `Compara voraz en [${lab.greedyComparison.works.coins.join(",")}] (target=${lab.greedyComparison.works.target}) vs [${lab.greedyComparison.fails.coins.join(",")}] (target=${lab.greedyComparison.fails.target}). Estado DP: ${lab.dpSpec.state}` }));
+      }
+
+      const taId = `aed-lab-note-${lab.id}`;
+      const ta = el("textarea", {
+        id: taId,
+        class: "aed-textarea",
+        rows: 4,
+        "data-aed-lab-input": lab.id,
+        placeholder: "Escribe tu traza manual, testigos (c1, c2, n0), justificación de complejidad o elección de estructura antes de abrir la pauta...",
+      });
+      ta.value = String(labNotes[lab.id] || "");
+      ta.addEventListener("input", () => {
+        const cur = getState();
+        cur.labNotes = cur.labNotes && typeof cur.labNotes === "object" ? cur.labNotes : {};
+        cur.labNotes[lab.id] = ta.value;
+        saveState(cur);
+      });
+      card.append(el("label", { for: taId, style: "font-weight:700;", text: "Tu entrega y traza (pendiente de revisión humana)" }), ta);
+
+      const det = el("details", { class: "aed-details" }, [el("summary", { text: "Ver pauta y verificación de referencia" })]);
+      if (lab.asymptoticProof) {
+        det.appendChild(el("p", { style: "margin:0.4rem 0;", text: `O: ${lab.asymptoticProof.upperBoundO.inequality} · Ω: ${lab.asymptoticProof.lowerBoundOmega.inequality}. ${lab.asymptoticProof.edgeCountercheck}` }));
+      }
+      if (lab.recurrenceTree?.closedForm) {
+        det.appendChild(el("p", { style: "margin:0.4rem 0;", text: `${lab.recurrenceTree.closedForm}. ${lab.recurrenceTree.note}` }));
+      }
+      if (lab.timerCounterexample?.description) {
+        det.appendChild(el("p", { style: "margin:0.4rem 0;", text: `${lab.timerCounterexample.description} ${lab.timerCounterexample.lesson}` }));
+      }
+      if (lab.collisionDiagnosis) {
+        det.appendChild(el("p", { style: "margin:0.4rem 0;", text: `Colisión: ${lab.collisionDiagnosis.setup} ${lab.collisionDiagnosis.symptom} Fix: ${lab.collisionDiagnosis.fix}` }));
+      }
+      if (lab.designChoiceQuestion?.expected) {
+        det.appendChild(el("p", { style: "margin:0.4rem 0;", text: `Respuesta esperada: ${lab.designChoiceQuestion.expected}` }));
+      }
+      if (lab.mstVsShortestPath?.note) {
+        det.appendChild(el("p", { style: "margin:0.4rem 0;", text: lab.mstVsShortestPath.note }));
+      }
+      if (lab.greedyComparison?.fails) {
+        det.appendChild(el("p", { style: "margin:0.4rem 0;", text: `Voraz falla: [${lab.greedyComparison.fails.greedy.join("+")}] vs óptimo [${lab.greedyComparison.fails.optimal.join("+")}]. ${lab.greedyComparison.fails.why}` }));
+      }
+      if (lab.dpSpec?.transition) {
+        det.appendChild(el("p", { style: "margin:0.4rem 0;", text: `DP: ${lab.dpSpec.transition} ${lab.dpSpec.reconstruction}` }));
+      }
+      card.appendChild(det);
+      shell.appendChild(card);
+    }
+    article.textContent = ""; article.appendChild(shell);
+  }
+
   async function renderAedRoute(id, token) {
     await loadCss("css/aed.css");
     const catalog = await ensureAedCatalog();
@@ -582,6 +770,10 @@
     const routes = flatRoutes(catalog);
     if (id === WELCOME_ID) {
       setTopbar("Algoritmos y estructuras de datos"); setPrevNext(null, routes[0]); renderWelcome(article, catalog);
+    } else if (id === PROGRAM_ID) {
+      setTopbar("Programa 12 módulos · AED"); setPrevNext(null, routes[0]); await renderProgram(article);
+    } else if (id === LABS_ID) {
+      setTopbar("Laboratorios · AED"); setPrevNext(null, { id: FINAL_EXAM_ID, title: "Certamen final AED" }); await renderLabs(article);
     } else if (id === FINAL_EXAM_ID || /^aed-m\d+-examen$/.test(id)) {
       const idx = routes.findIndex((r) => r.id === id);
       setTopbar(id === FINAL_EXAM_ID ? "Certamen final AED" : `Examen ${id.match(/m\d+/)[0].toUpperCase()} · AED`);

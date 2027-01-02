@@ -110,6 +110,19 @@ try {
   assert.doesNotMatch(await page.textContent("#aed-exam-status"), /Aprobado/i);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false, "Overflow en #aed-m01-examen a 390px");
 
+  // Programa 12 módulos y Laboratorios de trazas accesibles y persistentes
+  await page.goto(`${baseUrl}#aed-programa`, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector('[data-aed-program="12"]');
+  assert.equal(await page.locator('[data-aed-program="12"] tbody tr').count(), 12, "Deben listarse las 12 unidades");
+  await page.goto(`${baseUrl}#aed-laboratorios`, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector('[data-aed-lab="aed-w2-complejidad-recurrencias"]');
+  assert.equal(await page.locator("[data-aed-lab]").count(), 4, "Deben mostrarse los 4 laboratorios AED");
+  await page.fill('[data-aed-lab-input="aed-w2-complejidad-recurrencias"]', "c1=3, c2=10, n0=1");
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.waitForSelector('[data-aed-lab-input="aed-w2-complejidad-recurrencias"]');
+  assert.equal(await page.inputValue('[data-aed-lab-input="aed-w2-complejidad-recurrencias"]'), "c1=3, c2=10, n0=1");
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false, "Overflow en #aed-laboratorios a 390px");
+
   if (process.env.SAVE_AED_SHOTS) {
     fs.mkdirSync(process.env.SAVE_AED_SHOTS, { recursive: true });
     await page.screenshot({ path: path.join(process.env.SAVE_AED_SHOTS, "aed-grafo-390.png"), fullPage: true });
